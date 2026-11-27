@@ -38,6 +38,9 @@ with sync_playwright() as p:
     page.wait_for_selector('#screenEnd:not([hidden])', timeout=15000)
     report['placement_items_shown'] = n
     report['placement_start'] = page.evaluate("() => window.__parcours.store.profile.placement.start")
+    page.evaluate("() => document.querySelector('#endNext').click()")
+    time.sleep(0.5)
+    report['welcomed_after_placement'] = page.evaluate("() => !!window.__parcours.store.profile.welcomed")
     page.screenshot(path=f'{args.shots}/x1-placement-end.png')
     # wheel
     page.evaluate("() => window.__parcours.end()")

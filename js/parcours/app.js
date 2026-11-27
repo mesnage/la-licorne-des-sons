@@ -84,7 +84,7 @@ function setupScreen() {
   $('#setupWheel').checked = !!localStorage.getItem('licorne.rewards.v1');
   $('#setupStart').onclick = () => {
     const p = store.createProfile({ avatar, wheel: $('#setupWheel').checked, limit: Number($('#setupLimit').value), school: [...picked] });
-    if ($('#setupPlacement').checked) startPlacement(); else { home(); welcome(); }
+    if ($('#setupPlacement').checked) startPlacement(); else home();
     return p;
   };
 }
@@ -95,6 +95,8 @@ function home() {
   const p = store.profile;
   if (!p) return setupScreen();
   show('screenHome');
+  // Paillette introduces herself the first time the home screen opens (always after a tap: setup or placement)
+  if (!p.welcomed) welcome();
   const d = store.nextDay(), m = mission(d), w = worldOf(d);
   const tired = store.minutesToday() >= p.settings.limit && !p.extraToday?.includes(dayKey());
   $('#homeAvatar').textContent = p.avatar;
