@@ -1,0 +1,205 @@
+"""French grapheme segmenter + skill tagging for the Paillette parcours (v3).
+
+segment(word) -> list of (letters, skill_id). Rules are deliberately conservative: anything the
+rules cannot classify returns skill 'UNKNOWN' so the validator rejects it instead of guessing.
+"""
+import re, unicodedata
+
+VOWELS = set("aeiouyéèêàâîôûë")
+
+# skill -> mission where it becomes available (single source of truth, mirrors the plan table)
+SKILL_DAY = {
+    # World 1
+    'a': 1, 'i': 2, 'l': 3, 'r': 5, 'o': 6, 'm': 8, 'u': 9, 'é': 10,
+    # World 2
+    's': 15, 'f': 16, 'n': 18, 'e_schwa': 19, 'ch': 21, 'ou': 22, 'v': 24,
+    # World 3
+    'p': 29, 't': 31, 'e_silent': 33, 'on': 35, 'j': 37, 'CL1': 38, 'd': 39,
+    # World 4
+    'an': 43, 'c': 45, 'in': 47, 'b': 49, 'CL2': 51, 'silent_final': 53,
+    # World 5
+    'g': 57, 'CL3': 57, 'qu': 58, 'oi': 59, 'è': 61, 'ê': 61, 'e_closed': 63, 'double': 63, 'au': 65, 'en': 67,
+    # World 6
+    'ai': 71, 'ei': 71, 'eau': 73, 's_z': 75, 'ss': 75, 'c_soft': 77, 'ç': 77, 'g_soft': 79, 'eu': 81,
+    'er_final': 82, 'ez_final': 82,
+    # World 7
+    'un': 85, 'gn': 86, 'ill': 88, 'ain': 91, 'ein': 91, 'm_nasal': 92,
+    'ph': 94, 'oin': 95, 'ien': 95, 'ent_verb': 96,
+}
+CL1 = {'pl', 'pr', 'tr', 'fl', 'fr', 'vr'}
+CL2 = {'bl', 'br', 'cl', 'cr', 'dr'}
+CL3 = {'gl', 'gr'}
+
+# Function words taught as whole units (exceptions) before they are decodable.
+FUNCTION_WORDS = {'et': 25, 'est': 25, 'un': 36, 'les': 54, 'des': 54, "c'est": 54, 'dans': 54, 'avec': 45}
+# words whose pronunciation the rules get wrong: explicit segmentation
+OVERRIDES = {
+    'mer': [('m', 'm'), ('e', 'e_closed'), ('r', 'r')],
+    'fer': [('f', 'f'), ('e', 'e_closed'), ('r', 'r')],
+    'ver': [('v', 'v'), ('e', 'e_closed'), ('r', 'r')],
+    'hiver': None,  # forbidden (h)
+    'fier': [('f', 'f'), ('i', 'i'), ('e', 'e_closed'), ('r', 'r')],
+    'sel': [('s', 's'), ('e', 'e_closed'), ('l', 'l')],
+    'ciel': [('c', 'c_soft'), ('i', 'i'), ('e', 'e_closed'), ('l', 'l')],
+    'loup': [('l', 'l'), ('ou', 'ou'), ('p', 'silent_final')],
+    'drap': [('d', 'd'), ('r', 'r'), ('a', 'a'), ('p', 'silent_final'), ('', 'CL2')],
+    'sirop': [('s', 's'), ('i', 'i'), ('r', 'r'), ('o', 'o'), ('p', 'silent_final')],
+    'femme': None, 'monsieur': None, 'ville': None, 'mille': None,
+}
+# verbs whose final -ent is silent (3rd person plural) are marked with a trailing '+' in content: "chantent+"
+
+
+def strip(w):
+    return w.lower().strip(".,!?;:«»\"")
+
+
+def segment(word):
+    raw = word
+    verb3pl = word.endswith('+')
+    w = strip(word.rstrip('+'))
+    if w in OVERRIDES:
+        return OVERRIDES[w] or [(w, 'UNKNOWN')]
+    if w.startswith(("l'", "d'")):
+        return [(w[0], w[0] if w[0] == 'l' else 'd')] + segment(w[2:])
+    out = []
+    i, n = 0, len(w)
+
+    def nxt(k=0):
+        return w[i + k] if i + k < n else ''
+
+    def is_v(ch):
+        return ch in VOWELS
+
+    while i < n:
+        rest = w[i:]
+        prev = w[i - 1] if i else ''
+        # verb ending -ent
+        if verb3pl and rest == 'ent':
+            out.append(('ent', 'ent_verb')); break
+        # nasal candidates (not followed by vowel or by same nasal consonant)
+        def nasal(g, skill, extra_ok=True):
+            j = i + len(g)
+            after = w[j] if j < n else ''
+            if after and (is_v(after) or after in 'nm'):
+                return False
+            return extra_ok
+        took = False
+        for g, sk in (('eau', 'eau'), ('ain', 'ain'), ('ein', 'ein'), ('oin', 'oin')):
+            if rest.startswith(g) and (g == 'eau' or nasal(g, sk)):
+                out.append((g, sk)); i += len(g); took = True; break
+        if took: continue
+        if rest.startswith('ien') and nasal('ien', 'ien'):
+            out.append(('ien', 'ien')); i += 3; continue
+        if rest.startswith(('ouill', 'euill')):
+            out.append((rest[:2], rest[:2])); out.append(('ill', 'ill')); i += 5; continue
+        if rest[:4] in ('aill', 'eill') or rest in ('ail', 'eil'):  # ail(le), eil(le) = one unit
+            g = rest[:4] if rest[:4] in ('aill', 'eill') else rest
+            out.append((g, 'ill')); i += len(g); continue
+        if rest.startswith('ille') and prev and not is_v(prev):  # fille, bille
+            out.append(('i', 'i')); out.append(('ll', 'ill')); i += 3; continue
+        two = rest[:2]
+        if two in ('ch', 'ph', 'gn', 'qu', 'ou', 'oi', 'au', 'ai', 'ei', 'eu', 'ss'):
+            out.append((two, two)); i += 2; continue
+        if two in ('on', 'an', 'en', 'in', 'un') and nasal(two, two):
+            out.append((two, two)); i += 2; continue
+        if two in ('am', 'om', 'em', 'im') and nxt(2) in ('p', 'b'):
+            out.append((two, 'm_nasal')); i += 2; continue
+        if (two == 'er' and i + 2 == n and n > 3) or (two == 'ez' and i + 2 == n):
+            out.append((two, two + '_final')); i += 2; continue
+        if two in ('ll', 'mm', 'nn', 'tt', 'pp', 'rr', 'ff') :
+            out.append((two, 'double')); i += 2; continue
+        ch = w[i]
+        if ch in 'aiouàâîôû':
+            out.append((ch, {'à': 'a', 'â': 'a', 'î': 'i', 'ô': 'o', 'û': 'u'}.get(ch, ch))); i += 1; continue
+        if ch in 'éèê':
+            out.append((ch, ch)); i += 1; continue
+        if ch == 'ç':
+            out.append((ch, 'ç')); i += 1; continue
+        if ch == 'e':
+            last = i == n - 1
+            if last:
+                # monosyllable C(C)e = schwa (le, je, que, de); else silent
+                cons_before = all(not is_v(c) for c in w[:i]) and i > 0
+                if cons_before or w in ('que',):
+                    out.append(('e', 'e_schwa'))
+                elif prev and (not is_v(prev) or prev in 'iuéo'):
+                    out.append(('e', 'e_silent'))
+                else:
+                    out.append(('e', 'UNKNOWN'))
+                i += 1; continue
+            if w[i:] in ('es',) and i > 0:
+                if all(not is_v(c) for c in w[:i]):  # les, des, mes: handled as function words
+                    out.append(('es', 'UNKNOWN')); i += 2; continue
+                out.append(('e', 'e_silent')); out.append(('s', 'silent_final')); i += 2; continue
+            # inside a word
+            a1, a2 = nxt(1), nxt(2)
+            if a1 and not is_v(a1) and (a2 == '' or (a2 and not is_v(a2) and (a1 + a2) not in CL1 | CL2 | CL3 | {'ch', 'ph', 'gn'})):
+                # closed syllable: e + consonant + (end or consonant)
+                if a1 == a2:
+                    out.append(('e', 'e_closed'))
+                elif a2 == '' and a1 in 'cflr':
+                    out.append(('e', 'e_closed'))
+                elif a2 == '':
+                    out.append(('e', 'UNKNOWN'))
+                else:
+                    out.append(('e', 'e_closed'))
+            else:
+                out.append(('e', 'e_schwa'))
+            i += 1; continue
+        # consonants
+        if ch == 's':
+            if prev and is_v(prev) and nxt(1) and is_v(nxt(1)):
+                out.append(('s', 's_z'))
+            elif i == n - 1 and n > 2:
+                out.append(('s', 'silent_final'))
+            else:
+                out.append(('s', 's'))
+            i += 1; continue
+        if ch == 'c':
+            out.append(('c', 'c_soft' if nxt(1) in ('e', 'i', 'é', 'è', 'ê') else 'c')); i += 1; continue
+        if ch == 'g':
+            out.append(('g', 'g_soft' if nxt(1) in ('e', 'i', 'é', 'è', 'ê') else 'g')); i += 1; continue
+        if ch in 'tdx' and i == n - 1:
+            out.append((ch, 'silent_final')); i += 1; continue
+        if ch in 'lrmnfvpbtdj':
+            out.append((ch, ch)); i += 1; continue
+        out.append((ch, 'UNKNOWN')); i += 1
+    # clusters
+    tags = []
+    for k in range(len(out) - 1):
+        pair = out[k][0] + out[k + 1][0]
+        if pair in CL1: tags.append('CL1')
+        elif pair in CL2: tags.append('CL2')
+        elif pair in CL3: tags.append('CL3')
+    return out + [('', t) for t in tags]
+
+
+def skills_of(word):
+    w = strip(word.rstrip('+'))
+    if w in FUNCTION_WORDS:
+        return {'FW:' + w}
+    return {sk for _, sk in segment(word)}
+
+
+def available_day(word):
+    """Earliest mission at which the written word is decodable (or 999 if never / unknown)."""
+    w = strip(word.rstrip('+'))
+    days = []
+    if w in FUNCTION_WORDS:
+        # a function word is available from its own mission, or earlier if fully decodable
+        dec = max((SKILL_DAY.get(sk, 999) for _, sk in segment(w)), default=999)
+        return min(FUNCTION_WORDS[w], dec)
+    for _, sk in segment(word):
+        days.append(SKILL_DAY.get(sk, 999))
+    return max(days) if days else 999
+
+
+def tiles(word):
+    return [g for g, sk in segment(word) if g]
+
+
+if __name__ == '__main__':
+    for t in ['ami', 'lama', 'Momo', 'banane', 'mouton', 'chantent+', 'fille', 'soleil', 'maison', 'cerise',
+              'girafe', 'petit', 'avec', 'mer', 'elle', 'lampe', 'pain', 'chien', 'tulipe', 'les', 'nez', 'laver',
+              'poisson', 'garçon', 'tables', 'enfant', 'menton', 'bonbon', "l'ami", 'que', 'le', 'rue', 'joie']:
+        print(t, segment(t), available_day(t))

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6e6d9">
+<title>Paillette · 100 missions pour apprendre à lire</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=review-16">
+<link rel="stylesheet" href="css/curriculum-play.css?v=roue-dinos-1">
+<link rel="stylesheet" href="css/meadow-game.css?v=perf-19">
+<link rel="stylesheet" href="css/parcours.css?v=p3-1">
+</head>
+<body class="painted-game parcours">
+<p id="bootStatus" class="boot" role="status">Paillette prépare le voyage…</p>
+
+<!-- First run, for the parent -->
+<main id="screenSetup" data-screen hidden class="p-screen p-card-screen">
+  <h1>Bienvenue !</h1>
+  <p>Paillette va apprendre à lire à votre enfant en 100 petites missions de 10 minutes, une correspondance entre les lettres et les sons à la fois. Tout reste sur cet appareil, sans compte.</p>
+  <h2>Choisissez l’animal de votre enfant</h2>
+  <div id="setupAvatars" class="chips"></div>
+  <label class="p-set"><span>Roue des cadeaux de la famille (un tour par mission finie)</span><input id="setupWheel" type="checkbox"></label>
+  <label class="p-set"><span>Temps de jeu par jour</span><select id="setupLimit"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label>
+  <h2>Sons déjà vus à l’école <small>(facultatif)</small></h2>
+  <div id="setupSchool" class="chips"></div>
+  <label class="p-set"><span>Commencer par le petit jeu de départ (3 minutes) pour sauter ce qu’il sait déjà</span><input id="setupPlacement" type="checkbox" checked></label>
+  <button id="setupStart" class="p-next big" type="button">C’est parti !</button>
+</main>
+
+<!-- Child home -->
+<main id="screenHome" data-screen hidden class="p-screen">
+  <header class="p-home-top">
+    <span id="homeAvatar" class="avatar big"></span>
+    <div id="homeProfiles" class="chips"></div>
+    <button id="btnParent" class="p-parent" type="button" aria-label="Espace des parents">👪 Parents</button>
+  </header>
+  <section class="p-hero">
+    <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-hero-art">
+    <p id="homeWorld" class="p-world-name"></p>
+    <button id="btnContinue" class="p-continue" type="button"><span>Continuer l’aventure</span><small id="homeMission"></small></button>
+    <p id="homeTired" class="p-tired" hidden>😴 Paillette dort. On continue demain !</p>
+    <div class="p-progress"><i id="homeProgress"></i><span id="homeProgressLabel"></span></div>
+    <p id="homeAudio" class="p-test" hidden></p>
+  </section>
+  <section class="p-strip">
+    <h2>Mes étoiles</h2>
+    <div id="homeCalendar" class="calendar"></div>
+    <div class="p-strip-buttons">
+      <button id="btnBooks" class="p-tile-btn" type="button">📚 Mes livres</button>
+      <button id="btnRoom" class="p-tile-btn" type="button">🧸 Ma chambre</button>
+    </div>
+  </section>
+  <details class="p-map-box"><summary>La carte des 100 missions</summary><div id="homeMap" class="map"></div></details>
+</main>
+
+<!-- Mission -->
+<main id="screenMission" data-screen hidden class="p-mission">
+  <header class="adventure-header p-mission-head">
+    <button id="btnPause" class="p-round" type="button" aria-label="Pause">⏸</button>
+    <span id="mTitle" class="p-mtitle"></span>
+    <button id="btnReplay" class="p-round" type="button" aria-label="Réécouter">👂</button>
+  </header>
+  <div id="adventureHud" class="p-hud">
+    <div id="mStops" class="stops"></div>
+    <span class="p-gems" aria-label="Cristaux"><b aria-hidden="true">💎</b><span id="mGems">0</span></span>
+    <div class="p-bar"><i id="mBar"></i></div>
+  </div>
+  <div id="pWorld" class="pilot-world" aria-hidden="true"></div>
+  <p id="mNote" class="p-note" role="status" hidden></p>
+  <section id="pPanel" class="pilot-panel p-panel" aria-live="polite">
+    <div class="p-panel-head"><h2 id="pStopName"></h2><button id="btnHelp" class="p-help" type="button" aria-label="Aide" hidden>💡</button></div>
+    <div id="pStim" class="p-stim"></div>
+    <div id="pChoices" class="p-choices"></div>
+    <div id="pActions" class="p-actions"></div>
+  </section>
+</main>
+
+<!-- Ending ritual -->
+<main id="screenEnd" data-screen hidden class="p-screen p-card-screen p-end">
+  <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-hero-art">
+  <h1 id="endTitle"></h1>
+  <p id="endSticker" class="p-sticker">⭐ Un autocollant pour ton calendrier !</p>
+  <div id="endStrip" class="p-endstrip" hidden></div>
+  <p id="endGems" class="p-end-gems" hidden></p>
+  <p id="endChestBar" class="p-chestbar" hidden></p>
+  <div id="endTomorrow" class="p-tomorrow" hidden></div>
+  <div id="endChest" class="p-chest" hidden><span class="p-chest-icon">🎁</span><p id="endChestText"></p></div>
+  <button id="endSpin" class="p-next" type="button" hidden>🎡 Tourner la roue des cadeaux</button>
+  <div id="endWheel" class="p-wheel" hidden></div>
+  <button id="endGrown" class="p-next secondary" type="button">👩‍👧 Avec un grand (2 minutes)</button>
+  <details id="endHome" class="p-home-act"><summary>Pour les parents : à la maison</summary><p id="endHomeText"></p></details>
+  <button id="endNext" class="p-next big" type="button" data-home></button>
+</main>
+
+<main id="screenBooks" data-screen hidden class="p-screen p-card-screen">
+  <h1>📚 Mes livres</h1>
+  <div id="booksList" class="books"></div>
+  <div id="bookReader" class="book-reader" hidden></div>
+  <button class="p-next" type="button" data-home>Retour</button>
+</main>
+
+<main id="screenRoom" data-screen hidden class="p-screen p-card-screen">
+  <h1>🧸 Ma chambre</h1>
+  <p id="roomStickers"></p>
+  <h2>Mes peluches</h2><div id="roomPlush" class="plushes"></div>
+  <h2>Les costumes de Paillette</h2><div id="roomCostumes" class="plushes"></div>
+  <button class="p-next" type="button" data-home>Retour</button>
+</main>
+
+<main id="screenParent" data-screen hidden class="p-screen p-card-screen p-parent-screen">
+  <h1>Espace des parents</h1>
+  <nav class="p-tabs" role="tablist">
+    <button data-ptab="week" role="tab" type="button">Cette semaine</button>
+    <button data-ptab="sounds" role="tab" type="button">Ses sons</button>
+    <button data-ptab="home" role="tab" type="button">À la maison</button>
+    <button data-ptab="settings" role="tab" type="button">Réglages</button>
+  </nav>
+  <div id="parentBody" class="p-parent-body"></div>
+  <button id="parentClose" class="p-next" type="button">Retour au jeu</button>
+</main>
+
+<dialog id="pauseDialog" class="p-dialog"><h2>Une petite pause ?</h2><button id="pauseResume" class="p-next" type="button">Reprendre</button><button id="pauseQuit" class="p-next secondary" type="button">Retour à la maison</button></dialog>
+<dialog id="gateDialog" class="p-dialog"><p class="gate-q"></p><div class="gate-a chips"></div><form method="dialog"><button class="p-next secondary">Annuler</button></form></dialog>
+<dialog id="grownDialog" class="p-dialog"><h2>Avec un grand</h2><p>Votre enfant lit à voix haute. Touchez ✓ si c’est bien lu, ✗ sinon. Ne l’aidez pas.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></dialog>
+<p id="caption" class="p-caption" hidden></p>
+<noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
+<script type="module" src="js/parcours/app.js?v=p3-2"></script>
+</body>
+</html>

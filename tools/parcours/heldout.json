@@ -1,0 +1,68 @@
+{
+ "H1": {
+  "when": "pilote : avant D001 et après D014 ; jamais montré dans le jeu",
+  "real": [
+   "mûri",
+   "rimé",
+   "muré",
+   "mimi"
+  ],
+  "invented": [
+   "lalé",
+   "milé",
+   "lémi",
+   "lélo",
+   "léma",
+   "mimu",
+   "ruro",
+   "ruma"
+  ]
+ },
+ "H7": {
+  "when": "D099 et post-test final",
+  "real": [
+   "lavabo",
+   "pirate",
+   "cartable",
+   "chocolat",
+   "marmotte",
+   "parapluie",
+   "escargot",
+   "dimanche",
+   "balançoire",
+   "champignon"
+  ],
+  "invented": [
+   "bourul",
+   "cuchoubo",
+   "cinri",
+   "loloin",
+   "dronci",
+   "fléplil",
+   "maudeucha",
+   "jachijon",
+   "turaglon",
+   "tréreur"
+  ],
+  "text": [
+   "Dimanche, le pirate a perdu son cartable.",
+   "Il le cherche sous le lavabo.",
+   "Une marmotte a trouvé le cartable dans le grenier.",
+   "Dedans, le pirate trouve du chocolat !"
+  ],
+  "questions": [
+   [
+    "Qu’a perdu le pirate ?",
+    "son cartable"
+   ],
+   [
+    "Qui a trouvé le cartable ?",
+    "une marmotte"
+   ],
+   [
+    "Qu’y a-t-il dedans ?",
+    "du chocolat"
+   ]
+  ]
+ }
+}
