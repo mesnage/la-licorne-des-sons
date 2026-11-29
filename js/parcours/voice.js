@@ -28,14 +28,38 @@ export function coverage(keys) {
   return { total: list.length, missing: list.filter(k => !known.has(k)) };
 }
 
-/** Plays a sequence of clip keys and pauses (numbers, ms). `secret` lines (answer options) never get captions. */
-export async function speak(parts, { secret = false } = {}) {
-  const list = parts.filter(p => p !== null && p !== undefined);
-  const missing = list.filter(p => typeof p === 'string' && !known.has(p));
-  if (missing.length && testMode) onCaption(secret ? '🔇 (voix à générer)' : '🔇 « ' + missing.map(k => captions[k] || k).join(' … ') + ' »');
-  else onCaption('');
-  await say(list.filter(p => typeof p === 'number' || known.has(p)));
+let vtok = 0, fast = false;
+const sleepers = new Set();
+/** Automated runs only (?fast): missing lines and pauses take no time. */
+export const setFast = on => { fast = !!on; };
+function sleep(ms) {
+  if (fast || ms <= 0) return Promise.resolve();
+  return new Promise(res => { const t = setTimeout(done, ms); function done() { clearTimeout(t); sleepers.delete(done); res(); } sleepers.add(done); });
 }
-export const stop = () => { hush(); onCaption(''); };
+/** Seconds a line would take to say (about 13 characters a second at rate .85). */
+export const estimate = key => 0.4 + String(captions[key] ?? key.slice(key.indexOf(':') + 1)).length / 13;
+
+/** Plays clip keys and pauses (numbers, ms) in order. Resolves true when everything was said, false when it was
+ * cut short (stop() or a newer speak()). Missing clips: in test mode the adult sees the line as a caption for as
+ * long as it would take to say it; otherwise they are skipped. `secret` lines (answer options) never get captions. */
+export async function speak(parts, { secret = false } = {}) {
+  const my = ++vtok;
+  hush();
+  if (fast) { onCaption(''); return true; }
+  const list = parts.filter(p => p !== null && p !== undefined && p !== 0);
+  preload(list.filter(p => typeof p === 'string' && known.has(p)));
+  for (const part of list) {
+    if (my !== vtok) return false;
+    if (typeof part === 'number') { await sleep(part); continue; }
+    if (known.has(part)) { onCaption(''); await say([part]); continue; }
+    if (!testMode) continue;
+    onCaption(secret ? '🔇 (voix à générer)' : '🔇 « ' + (captions[part] || part) + ' »');
+    await sleep(estimate(part) * 1000);
+  }
+  if (my !== vtok) return false;
+  onCaption('');
+  return true;
+}
+export const stop = () => { vtok++; hush(); sleepers.forEach(f => f()); onCaption(''); };
 export const warm = keys => preload(keys.filter(k => known.has(k)));
 export { sfx };

@@ -62,3 +62,4 @@ with sync_playwright() as p:
     report['errors'] = errors
     print(json.dumps(report, ensure_ascii=False))
     b.close()
+raise SystemExit(1 if report.get('errors') else 0)

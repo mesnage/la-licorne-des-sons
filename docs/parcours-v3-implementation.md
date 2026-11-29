@@ -20,6 +20,18 @@ python3 tools/parcours/smoke-browser.py --url http://localhost:8080/parcours.htm
 python3 tools/parcours/smoke-extra.py   --url http://localhost:8080/parcours.html   # placement, wheel, bedroom
 ```
 
+All checks in one command (starts its own local server; exit code 0 = ready):
+
+```sh
+bash tools/parcours/check-all.sh "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+`tools/parcours/stress-browser.py` (part of it) drives the real page: pause/Escape/Back/phone locked in the middle of
+the praise, quitting mid-feedback, mashing doors, retries, five reloads, every mp3 refused, storage refusing writes,
+every button tappable at 320×568, 390×844, 844×390, 768×1024 and 1024×768 and after a rotation, a double tap on
+« Continuer », a second tab, eight missions in a row (one scene, bounded memory), missing voices blocking the start,
+and all 100 missions in fast mode.
+
 ## Voices (Robin, ElevenLabs) — required before a child plays
 
 ```sh
@@ -47,6 +59,23 @@ where it stopped. Listen to `audio/parcours/review.html` before the pilot. The p
   No streaks, no losses, no timers.
 - **Parents**: arithmetic gate; week, sounds (status, accuracy, typical response time), home activities, settings,
   export, delete.
+
+## Stability rules (rounds 4–6)
+
+- Every delayed action in a mission carries the session token and waits while paused (`whenRunning`, `alive`).
+- Pause button, Escape, Back and a hidden page all open the same picture-only pause screen; « ▶ » replays the item.
+- Nothing is recorded while paused or off screen; a first answer is recorded once; answer times exclude pauses;
+  an item brought back after two misses is not brought back again; taps are ignored for 0.9 s after a miss.
+- Sideways phones (height < 540) and phones narrower than 360 px use answer cards, never doors.
+- A mission whose voices are missing does not start unless test mode (captions) is on.
+- Another tab saving pauses this one, which then takes that progress instead of overwriting it.
+- Saved half-missions carry `v: 5`; older ones restart. Errors are kept in `licorne.parcours.diag` (parents' area).
+
+## To check on real devices (cannot be automated here)
+
+- iPad, Safari and home-screen app: sound after locking and unlocking, rotation mid-question, touch on door signs.
+- Android phone: the Back gesture during a mission (should pause), sideways layout.
+- Real minutes per mission against the 6–7 minute estimate.
 
 ## Still to do before merging into the main game
 

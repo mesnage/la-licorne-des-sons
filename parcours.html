@@ -43,6 +43,8 @@
     <p id="homeTired" class="p-tired" hidden>😴 Paillette dort. On continue demain !</p>
     <div class="p-progress"><i id="homeProgress"></i><span id="homeProgressLabel"></span></div>
     <p id="homeAudio" class="p-test" hidden></p>
+
+    <p id="homeStorage" class="p-test" hidden>⚠️ La progression ne peut pas être enregistrée sur cet appareil (navigation privée ou stockage plein). Les missions de ce soir seront perdues à la fermeture.</p>
   </section>
   <section class="p-strip">
     <h2>Mes étoiles</h2>
@@ -121,11 +123,15 @@
   <button id="parentClose" class="p-next" type="button">Retour au jeu</button>
 </main>
 
-<dialog id="pauseDialog" class="p-dialog"><h2>Une petite pause ?</h2><button id="pauseResume" class="p-next" type="button">Reprendre</button><button id="pauseQuit" class="p-next secondary" type="button">Retour à la maison</button></dialog>
+<dialog id="pauseDialog" class="p-dialog p-pause" aria-label="Pause">
+  <div class="p-pause-art" aria-hidden="true"><img src="assets/storybook/paillette-et-caneton.svg" alt=""><span>💤</span></div>
+  <button id="pauseResume" class="p-pause-play" type="button" aria-label="Reprendre"><span aria-hidden="true">▶</span></button>
+  <button id="pauseQuit" class="p-pause-home" type="button" aria-label="Retour à la maison"><span aria-hidden="true">🏠</span></button>
+</dialog>
 <dialog id="gateDialog" class="p-dialog"><p class="gate-q"></p><div class="gate-a chips"></div><form method="dialog"><button class="p-next secondary">Annuler</button></form></dialog>
 <dialog id="grownDialog" class="p-dialog"><h2>Avec un grand</h2><p>Votre enfant lit à voix haute. Touchez ✓ si c’est bien lu, ✗ sinon. Ne l’aidez pas.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=p3-2"></script>
+<script type="module" src="js/parcours/app.js?v=p3-9"></script>
 </body>
 </html>

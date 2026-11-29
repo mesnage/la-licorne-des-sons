@@ -2,6 +2,7 @@
 import { status, accuracy } from './mastery.js';
 import { dayKey } from './store.js';
 import { coverage } from './voice.js';
+import { diagnostics } from './diag.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -29,10 +30,10 @@ export function openParent({ content, store, onClose }) {
     const words = new Set(done.flatMap(d => content.missions[d - 1].words.map(w => w.t)));
     const weak = Object.entries(p.skills).filter(([, s]) => status(s) === 'à revoir').map(([k]) => content.graphemes[k]?.g || k);
     box.append(el('p', 'p-week-line', `<strong>Cette semaine :</strong> ${done.length} mission${done.length > 1 ? 's' : ''}, ${newSounds.length} nouveau${newSounds.length > 1 ? 'x' : ''} son${newSounds.length > 1 ? 's' : ''}${newSounds.length ? ' (' + newSounds.map(esc).join(', ') + ')' : ''}, ${words.size} mots lus${weak.length ? `, à revoir : ${weak.map(esc).join(', ')}` : ''}.`));
-    const bars = el('div', 'p-bars');
+    const bars = el('div', 'p-wbars');
     for (let i = 6; i >= 0; i--) {
       const d = new Date(now - i * 864e5), k = dayKey(d), m = p.minutes[k] || 0;
-      bars.append(el('div', 'p-bar', `<i style="height:${Math.min(100, m / 20 * 100)}%"></i><small>${d.toLocaleDateString('fr-FR', { weekday: 'short' })}</small><b>${Math.round(m)} min</b>`));
+      bars.append(el('div', 'p-wbar', `<i style="height:${Math.min(100, m / 20 * 100)}%"></i><small>${d.toLocaleDateString('fr-FR', { weekday: 'short' })}</small><b>${Math.round(m)} min</b>`));
     }
     box.append(el('h3', '', 'Minutes de jeu'), bars);
     const next = store.nextDay();
@@ -108,6 +109,11 @@ export function openParent({ content, store, onClose }) {
     const all = content.missions.flatMap(m => [m.titleAudio, m.narr.a, m.q.a, ...m.words.map(w => w.a), ...m.pseudo.map(w => w.a), ...m.story.map(x => x.a)]);
     const cov = coverage(all);
     box.append(el('h3', '', 'Voix'), el('p', 'p-small', `${cov.total - cov.missing.length} / ${cov.total} voix principales disponibles. Les voix manquantes se génèrent avec <code>python3 tools/parcours/voice_build.py --generate</code>.`));
+    // what went wrong recently, to send with a bug report (nothing leaves the device by itself)
+    const diag = diagnostics();
+    box.append(el('h3', '', 'Diagnostic'), el('p', 'p-small', store.persistent ? 'L’enregistrement fonctionne sur cet appareil.' : '⚠️ L’enregistrement ne fonctionne pas sur cet appareil (navigation privée ou stockage plein).'),
+      el('p', 'p-small', diag.length ? `${diag.length} erreur(s) récente(s) :` : 'Aucune erreur enregistrée.'));
+    if (diag.length) box.append(el('pre', 'p-diag', esc(diag.slice(-8).map(d => `${d.at.slice(5, 16)} ${d.screen} ${d.step} ${d.msg}`).join('\n'))));
     const exp = el('button', 'p-next', 'Exporter la progression'); exp.type = 'button';
     exp.onclick = () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' })); a.download = 'paillette-progression.json'; a.click(); };
     const del = el('button', 'p-next danger', 'Effacer la progression de cet enfant'); del.type = 'button';

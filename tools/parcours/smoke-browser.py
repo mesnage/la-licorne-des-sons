@@ -1,7 +1,7 @@
 """Browser smoke test of parcours.html: first run, one mission end to end, resume after reload, parent area.
 python3 tools/parcours/smoke-browser.py --url http://localhost:8090/parcours.html --shots /tmp/shots [--days 1,12,45]
 """
-import argparse, os, time, json
+import argparse, os, sys, time, json
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
@@ -90,3 +90,5 @@ with sync_playwright() as p:
     report['errors'] = errors
     print(json.dumps(report, ensure_ascii=False))
     b.close()
+# page errors fail the run (the 404 of a not-yet-generated voice manifest is expected)
+sys.exit(1 if any(e.startswith('pageerror') for e in errors) else 0)

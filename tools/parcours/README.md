@@ -15,6 +15,8 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `voice_build.py` | Generates the missing clips with Robin (ElevenLabs) on the Mac; `--missions 1-10` = starter pack |
 | `parcours.test.mjs` | Node tests of the engine (`node --test tools/parcours/parcours.test.mjs`) |
 | `smoke-browser.py`, `smoke-extra.py` | Browser checks at 390×844 with Playwright and Chrome |
+| `stress-browser.py` | Interruptions, taps, reloads, failures, five screen sizes, memory, all 100 missions |
+| `check-all.sh` | Every check above in one command (own local server); exit code 0 = ready |
 
 ```sh
 pip install wordfreq            # once
