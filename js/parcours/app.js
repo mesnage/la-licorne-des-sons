@@ -5,7 +5,7 @@ import { createStore, dayKey, STORE_KEY } from './store.js';
 import { gateOpen, status } from './mastery.js';
 import { newSeed } from './rng.js';
 import { createRenderer } from './steps.js';
-import { initVoice, speak, stop, sfx, setTestMode, setFast, coverage, has } from './voice.js';
+import { initVoice, speak, stop, sfx, setTestMode, setFast, coverage, has, isTalking } from './voice.js';
 import { openParent } from './parent.js';
 import { logDiag } from './diag.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
@@ -687,7 +687,7 @@ export { status };
 if (new URLSearchParams(location.search).has('debug')) {
   window.__parcours = {
     get run() { return run; }, get store() { return store; }, get content() { return content; }, get paused() { return paused; },
-    get world() { return world; }, get worldReady() { return worldReady; }, get begins() { return begins; },
+    get world() { return world; }, get worldReady() { return worldReady; }, get begins() { return begins; }, get talking() { return isTalking(); },
     step() { return run?.session.steps[run.index]; },
     end(opts) { rewards.earn(); store.update(p => { p.chests = [0, 1, 2]; }); endScreen({ title: 'Belle aventure !', sticker: true, spin: true, day: 12, crystals: 20, ...opts }); },
     room() { room(); },

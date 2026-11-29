@@ -8,6 +8,7 @@ const THINK = { F1: 3, F2: 3, F4: 6, F5: 5, F7: 5, F8: 4, F8P: 5, F9: 4, STORY: 
 export function clipSeconds(content, key) {
   if (key === null || key === undefined) return 0;
   if (Array.isArray(key)) return key.reduce((t, k) => t + clipSeconds(content, k), 0);
+  if (content.durations?.[key] !== undefined) return content.durations[key];   // measured recording, when known
   if (typeof key === 'number') return key / 1000;
   if (key.startsWith('P:') || key.startsWith('PP:')) return 0.7;
   const text = content.captions?.[key] ?? key.slice(key.indexOf(':') + 1);

@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
  "count": 2007,
- "characters": 49994,
+ "characters": 49950,
  "clips": [
   {
    "key": "PI:again",
@@ -419,7 +419,7 @@
   },
   {
    "key": "PM:003b",
-   "text": ": la langue monte derrière les dents. l et a, ça fait « la ». l et i, ça fait « li ».",
+   "text": "la langue monte derrière les dents. l et a, ça fait « la ». l et i, ça fait « li ».",
    "kind": "model",
    "day": 3
   },
@@ -431,7 +431,7 @@
   },
   {
    "key": "PM:005b",
-   "text": ". r et i, ça fait « ri ». r et a, « ra ».",
+   "text": "r et i, ça fait « ri ». r et a, « ra ».",
    "kind": "model",
    "day": 5
   },
@@ -443,7 +443,7 @@
   },
   {
    "key": "PM:006b",
-   "text": ". l et o, ça fait « lo ». r et o, « ro ».",
+   "text": "l et o, ça fait « lo ». r et o, « ro ».",
    "kind": "model",
    "day": 6
   },
@@ -455,7 +455,7 @@
   },
   {
    "key": "PM:008b",
-   "text": ". m et a, ça fait « ma ». m et i, « mi ».",
+   "text": "m et a, ça fait « ma ». m et i, « mi ».",
    "kind": "model",
    "day": 8
   },
@@ -467,7 +467,7 @@
   },
   {
    "key": "PM:009b",
-   "text": ". l et u, ça fait « lu ». m et u, « mu ».",
+   "text": "l et u, ça fait « lu ». m et u, « mu ».",
    "kind": "model",
    "day": 9
   },
@@ -491,7 +491,7 @@
   },
   {
    "key": "PM:015b",
-   "text": ". s et a, ça fait « sa ». s et i, « si ».",
+   "text": "s et a, ça fait « sa ». s et i, « si ».",
    "kind": "model",
    "day": 15
   },
@@ -503,7 +503,7 @@
   },
   {
    "key": "PM:016b",
-   "text": ". f et i, ça fait « fi ». f et a, « fa ».",
+   "text": "f et i, ça fait « fi ». f et a, « fa ».",
    "kind": "model",
    "day": 16
   },
@@ -515,7 +515,7 @@
   },
   {
    "key": "PM:018b",
-   "text": ". n et i, ça fait « ni ». n et a, « na ».",
+   "text": "n et i, ça fait « ni ». n et a, « na ».",
    "kind": "model",
    "day": 18
   },
@@ -527,7 +527,7 @@
   },
   {
    "key": "PM:019b",
-   "text": ". Le, me, ne.",
+   "text": "Le, me, ne.",
    "kind": "model",
    "day": 19
   },
@@ -569,7 +569,7 @@
   },
   {
    "key": "PM:024b",
-   "text": ". Pose ta main sur ta gorge ! v et é, ça fait « vé ».",
+   "text": "Pose ta main sur ta gorge ! v et é, ça fait « vé ».",
    "kind": "model",
    "day": 24
   },
@@ -587,7 +587,7 @@
   },
   {
    "key": "PM:025c",
-   "text": ": le chou est mou.",
+   "text": "le chou est mou.",
    "kind": "model",
    "day": 25
   },
@@ -599,7 +599,7 @@
   },
   {
    "key": "PM:029b",
-   "text": "! p et a, ça fait « pa ». p et i, « pi ».",
+   "text": "p et a, ça fait « pa ». p et i, « pi ».",
    "kind": "model",
    "day": 29
   },
@@ -611,7 +611,7 @@
   },
   {
    "key": "PM:031b",
-   "text": "! Comme une horloge : tic, tac. t et a, ça fait « ta ».",
+   "text": "Comme une horloge : tic, tac. t et a, ça fait « ta ».",
    "kind": "model",
    "day": 31
   },
@@ -647,7 +647,7 @@
   },
   {
    "key": "PM:037b",
-   "text": ". j et u, ça fait « ju ». j et o, « jo ».",
+   "text": "j et u, ça fait « ju ». j et o, « jo ».",
    "kind": "model",
    "day": 37
   },
@@ -665,7 +665,7 @@
   },
   {
    "key": "PM:039b",
-   "text": "! d et o, ça fait « do ». Attention : le ventre du d est à gauche.",
+   "text": "d et o, ça fait « do ». Attention : le ventre du d est à gauche.",
    "kind": "model",
    "day": 39
   },
@@ -719,7 +719,7 @@
   },
   {
    "key": "PM:049b",
-   "text": "! Attention : le ventre du b est à droite. b et a, ça fait « ba ».",
+   "text": "Attention : le ventre du b est à droite. b et a, ça fait « ba ».",
    "kind": "model",
    "day": 49
   },
@@ -821,7 +821,7 @@
   },
   {
    "key": "PM:067b",
-   "text": ". Comme dans « dent » et « tente ».",
+   "text": "Comme dans « dent » et « tente ».",
    "kind": "model",
    "day": 67
   },
@@ -833,7 +833,7 @@
   },
   {
    "key": "PM:071b",
-   "text": ": « lait ». Et e et i font pareil : « reine ».",
+   "text": "« lait ». Et e et i font pareil : « reine ».",
    "kind": "model",
    "day": 71
   },
@@ -857,7 +857,7 @@
   },
   {
    "key": "PM:075b",
-   "text": ". « rose », « maison ». Deux s, eux, sifflent : « poisson ».",
+   "text": "« rose », « maison ». Deux s, eux, sifflent : « poisson ».",
    "kind": "model",
    "day": 75
   },
@@ -869,7 +869,7 @@
   },
   {
    "key": "PM:076b",
-   "text": ". Deux s font",
+   "text": "Deux s font",
    "kind": "model",
    "day": 76
   },
@@ -887,7 +887,7 @@
   },
   {
    "key": "PM:077c",
-   "text": ": « garçon ».",
+   "text": "« garçon ».",
    "kind": "model",
    "day": 77
   },
@@ -923,7 +923,7 @@
   },
   {
    "key": "PM:082b",
-   "text": ": « laver », « nez », « chez ».",
+   "text": "« laver », « nez », « chez ».",
    "kind": "model",
    "day": 82
   },

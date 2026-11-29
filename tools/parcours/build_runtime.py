@@ -69,11 +69,15 @@ def spoken(text, key, kind):
         if not clip or 'P:robin:' + clip not in MANIFEST:
             continue
         chunk = text[last:mt.start()].strip(' ,')
+        if last:  # a part that starts right after a sound must not start with « . » (read « point »)
+            chunk = chunk.lstrip('.;:!?… ')
         if re.search(r'\w', chunk):
             parts.append(need(key + ('' if n == 0 else chr(97 + n)), chunk, kind)); n += 1
         parts.append('P:robin:' + clip)
         last = mt.end()
     tail = text[last:].strip(' ,')
+    if last:
+        tail = tail.lstrip('.;:!?… ')
     if re.search(r'\w', tail):
         parts.append(need(key + ('' if n == 0 else chr(97 + n)), tail, kind))
     return parts if len(parts) != 1 else parts[0]

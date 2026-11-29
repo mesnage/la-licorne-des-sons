@@ -44,6 +44,16 @@ python3 tools/parcours/voice_build.py --generate --missions 1-10   # starter pac
 python3 tools/parcours/voice_build.py --generate              # everything: 2,007 clips, about 50,000 characters
 ```
 
+Status (29 Nov): 1,171 of 2,007 clips are generated, which covers every mission from 1 to 56 (and the shared lines).
+The monthly ElevenLabs quota (Starter, about 40,000 characters) ran out at mission 59; the remaining 836 clips
+(about 21,000 characters) can be generated after the reset on 4 December with the same command. Missions without
+their voices do not start for the child (the adult sees how many lines are missing).
+
+`python3 tools/parcours/voice_check.py` listens to every clip with offline speech recognition (Whisper small) and
+lists the suspects in `tools/parcours/voice-check.json`: 49 of 1,171, mostly single words and numbers that the
+recognizer itself mishears (« deux » heard as « 2 »); invented words are not judged by it and need a human ear.
+`voice_build.py --redo KEY,KEY` makes a new take of a clip; a clip whose text changes is regenerated automatically.
+
 Clips are written to `audio/parcours/` with `manifest.json`, in mission order, so an interrupted run is playable up to
 where it stopped. Listen to `audio/parcours/review.html` before the pilot. The picture sheet
 `tools/parcours/pictures.html` lists the 184 pictured words once, for a parent to tick ambiguous emoji.

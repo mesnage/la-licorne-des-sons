@@ -5,6 +5,11 @@
     python3 tools/parcours/voice_build.py --generate   # paid requests for missing clips only (no retries)
     python3 tools/parcours/voice_build.py --generate --only PW:,PI:   # a subset of key prefixes
     python3 tools/parcours/voice_build.py --generate --missions 1-10  # starter pack: shared prompts + missions 1-10
+    python3 tools/parcours/voice_build.py --generate --redo PI:pareil,PVW:002   # new take of some clips (another seed)
+    python3 tools/parcours/voice_build.py --generate --limit 150      # at most 150 clips in this run
+
+A clip is (re)generated when it is missing, when its text in the plan changed since it was generated
+(audio/parcours/texts.json keeps the text of every clip), or when it is listed in --redo.
 
 Voice: « Guillaume – Narrator » (French, standard accent, male, made for educational voice-overs), the voice
 already auditioned for the phoneme tests (tools/voice/ELEVENLABS.md): Robin's own voice is not available on
@@ -41,8 +46,14 @@ def main():
         a, _, b = sys.argv[sys.argv.index('--missions') + 1].partition('-')
         lo, hi = int(a), int(b or a)
     in_range = lambda c: c.get('day', 0) == 0 or lo <= c.get('day', 0) <= hi
-    todo = [c for c in plan['clips'] if c['key'] not in manifest and (not only or c['key'].startswith(only)) and in_range(c)]
+    texts_path = OUT / 'texts.json'
+    texts = json.loads(texts_path.read_text()) if texts_path.exists() else {}
+    redo = set(sys.argv[sys.argv.index('--redo') + 1].split(',')) if '--redo' in sys.argv else set()
+    stale = lambda c: c['key'] not in manifest or (c['key'] in texts and texts[c['key']] != c['text']) or c['key'] in redo
+    todo = [c for c in plan['clips'] if stale(c) and (not only or c['key'].startswith(only)) and (in_range(c) or c['key'] in redo)]
     todo.sort(key=lambda c: (c.get('day', 0), c['key']))  # mission order: an interrupted run is playable up to where it stopped
+    if '--limit' in sys.argv:
+        todo = todo[:int(sys.argv[sys.argv.index('--limit') + 1])]
     chars = sum(len(c['text']) for c in todo)
     print(f'{len(todo)} clips to generate, {chars} characters ({len(manifest)} already in audio/parcours/manifest.json)')
     if '--generate' not in sys.argv:
@@ -57,14 +68,16 @@ def main():
     voice = json.loads(ROBIN.read_text()) if '--voice' in sys.argv and 'robin' in sys.argv else GUILLAUME
     print('Voice:', voice['voice_name'], flush=True)
     body_base = {k: voice[k] for k in ['model_id', 'language_code', 'voice_settings', 'seed']}
+    redo_seed = body_base['seed'] + 7   # a new take for clips that were heard wrong
     lock, done, stop = threading.Lock(), [0], threading.Event()
 
     def one(clip):
         if stop.is_set():
             return
-        name = hashlib.sha256(clip['key'].encode()).hexdigest()[:20] + '.mp3'
+        name = hashlib.sha256((clip['key'] + '|' + clip['text'] + ('|redo' if clip['key'] in redo else '')).encode()).hexdigest()[:20] + '.mp3'
         try:
-            raw, headers = request('/v1/text-to-speech/' + voice['voice_id'] + '?output_format=' + voice['output_format'], dict(body_base, text=clip['text']))
+            body = dict(body_base, text=clip['text'], **({'seed': redo_seed} if clip['key'] in redo else {}))
+            raw, headers = request('/v1/text-to-speech/' + voice['voice_id'] + '?output_format=' + voice['output_format'], body)
         except Exception as e:  # quota reached, network down…: keep what is done, retry nothing
             stop.set(); print(f'Stopped at {clip["key"]} (mission {clip.get("day", 0)}): {str(e)[:120]}', flush=True); return
         if not raw or 'audio/' not in headers.get('Content-Type', ''):
@@ -72,7 +85,9 @@ def main():
         (OUT / name).write_bytes(raw)
         with lock:
             manifest[clip['key']] = 'parcours/' + name
+            texts[clip['key']] = clip['text']
             manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
+            texts_path.write_text(json.dumps(texts, ensure_ascii=False, indent=0))
             done[0] += 1
             if done[0] % 25 == 0 or done[0] == len(todo):
                 print(f'{done[0]}/{len(todo)} (mission {clip.get("day", 0)})', flush=True)

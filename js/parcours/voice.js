@@ -28,7 +28,9 @@ export function coverage(keys) {
   return { total: list.length, missing: list.filter(k => !known.has(k)) };
 }
 
-let vtok = 0, fast = false;
+let vtok = 0, fast = false, talking = false;
+/** True while a line is being said (automated checks wait for the voice like a child would). */
+export const isTalking = () => talking;
 const sleepers = new Set();
 /** Automated runs only (?fast): missing lines and pauses take no time. */
 export const setFast = on => { fast = !!on; };
@@ -46,6 +48,7 @@ export async function speak(parts, { secret = false } = {}) {
   const my = ++vtok;
   hush();
   if (fast) { onCaption(''); return true; }
+  talking = true;
   // a spoken text may be several clips (text, recorded sound, text…): arrays are flattened
   const list = parts.flat(3).filter(p => p !== null && p !== undefined && p !== 0);
   preload(list.filter(p => typeof p === 'string' && known.has(p)));
@@ -59,8 +62,9 @@ export async function speak(parts, { secret = false } = {}) {
   }
   if (my !== vtok) return false;
   onCaption('');
+  talking = false;
   return true;
 }
-export const stop = () => { vtok++; hush(); sleepers.forEach(f => f()); onCaption(''); };
+export const stop = () => { vtok++; talking = false; hush(); sleepers.forEach(f => f()); onCaption(''); };
 export const warm = keys => preload(keys.filter(k => known.has(k)));
 export { sfx };
