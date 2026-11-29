@@ -24,7 +24,7 @@ export async function initVoice(content, { showCaption } = {}) {
 export const setTestMode = on => { testMode = !!on; };
 export const has = key => !key || typeof key !== 'string' || known.has(key);
 export function coverage(keys) {
-  const list = [...new Set(keys.filter(k => typeof k === 'string'))];
+  const list = [...new Set(keys.flat(3).filter(k => typeof k === 'string'))];
   return { total: list.length, missing: list.filter(k => !known.has(k)) };
 }
 
@@ -37,7 +37,7 @@ function sleep(ms) {
   return new Promise(res => { const t = setTimeout(done, ms); function done() { clearTimeout(t); sleepers.delete(done); res(); } sleepers.add(done); });
 }
 /** Seconds a line would take to say (about 13 characters a second at rate .85). */
-export const estimate = key => 0.4 + String(captions[key] ?? key.slice(key.indexOf(':') + 1)).length / 13;
+export const estimate = key => key.startsWith('P:') ? 0.8 : 0.4 + String(captions[key] ?? key.slice(key.indexOf(':') + 1)).length / 13;
 
 /** Plays clip keys and pauses (numbers, ms) in order. Resolves true when everything was said, false when it was
  * cut short (stop() or a newer speak()). Missing clips: in test mode the adult sees the line as a caption for as
@@ -46,7 +46,8 @@ export async function speak(parts, { secret = false } = {}) {
   const my = ++vtok;
   hush();
   if (fast) { onCaption(''); return true; }
-  const list = parts.filter(p => p !== null && p !== undefined && p !== 0);
+  // a spoken text may be several clips (text, recorded sound, text…): arrays are flattened
+  const list = parts.flat(3).filter(p => p !== null && p !== undefined && p !== 0);
   preload(list.filter(p => typeof p === 'string' && known.has(p)));
   for (const part of list) {
     if (my !== vtok) return false;

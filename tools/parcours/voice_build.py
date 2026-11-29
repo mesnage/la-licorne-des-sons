@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Generate the parcours voice clips with Robin (ElevenLabs), on the owner's Mac.
+"""Generate the parcours voice clips (ElevenLabs), on the owner's Mac.
 
     python3 tools/parcours/voice_build.py              # dry run: counts, characters, nothing sent
     python3 tools/parcours/voice_build.py --generate   # paid requests for missing clips only (no retries)
     python3 tools/parcours/voice_build.py --generate --only PW:,PI:   # a subset of key prefixes
     python3 tools/parcours/voice_build.py --generate --missions 1-10  # starter pack: shared prompts + missions 1-10
 
-Reads tools/parcours/voice-plan.json (written by build_runtime.py) and the voice settings of the approved
-Robin plan (tools/voice/previews/robin-full-game-plan.json). Writes audio/parcours/<hash>.mp3 and merges
+Voice: « Guillaume – Narrator » (French, standard accent, male, made for educational voice-overs), the voice
+already auditioned for the phoneme tests (tools/voice/ELEVENLABS.md): Robin's own voice is not available on
+ElevenLabs. `--voice robin` uses the earlier Robin plan instead. Reads tools/parcours/voice-plan.json (written by
+build_runtime.py). Writes audio/parcours/<hash>.mp3 and merges
 audio/parcours/manifest.json after every saved clip, so an interrupted run keeps what was generated.
 Every clip is "pending human listening": run the listening page (audio/parcours/review.html) before the pilot.
 """
-import hashlib, html, json, sys, time
+import hashlib, html, json, sys, time, threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,6 +23,9 @@ sys.path.insert(0, str(ROOT / 'tools' / 'voice'))
 PLAN = HERE / 'voice-plan.json'
 ROBIN = ROOT / 'tools' / 'voice' / 'previews' / 'robin-full-game-plan.json'
 OUT = ROOT / 'audio' / 'parcours'
+GUILLAUME = {'voice_id': 'ohItIVrXTBI80RrUECOD', 'voice_name': 'Guillaume - Narrator', 'model_id': 'eleven_v4', 'language_code': 'fr',
+             'voice_settings': {'stability': 0.5, 'similarity_boost': 0.75}, 'seed': 42, 'output_format': 'mp3_44100_128'}
+WORKERS = 3   # ElevenLabs Starter allows 3 requests at a time
 
 
 def main():
@@ -48,20 +54,32 @@ def main():
         print('Dry run. Add --generate to send the requests.')
         return
     from elevenlabs_s import request  # reads ELEVENLABS_API_KEY from .env.local, never prints it
-    voice = json.loads(ROBIN.read_text())
+    voice = json.loads(ROBIN.read_text()) if '--voice' in sys.argv and 'robin' in sys.argv else GUILLAUME
+    print('Voice:', voice['voice_name'], flush=True)
     body_base = {k: voice[k] for k in ['model_id', 'language_code', 'voice_settings', 'seed']}
-    for i, clip in enumerate(todo, 1):
+    lock, done, stop = threading.Lock(), [0], threading.Event()
+
+    def one(clip):
+        if stop.is_set():
+            return
         name = hashlib.sha256(clip['key'].encode()).hexdigest()[:20] + '.mp3'
-        body = dict(body_base, text=clip['text'])
-        raw, headers = request('/v1/text-to-speech/' + voice['voice_id'] + '?output_format=' + voice['output_format'], body)
+        try:
+            raw, headers = request('/v1/text-to-speech/' + voice['voice_id'] + '?output_format=' + voice['output_format'], dict(body_base, text=clip['text']))
+        except Exception as e:  # quota reached, network down…: keep what is done, retry nothing
+            stop.set(); print(f'Stopped at {clip["key"]} (mission {clip.get("day", 0)}): {str(e)[:120]}', flush=True); return
         if not raw or 'audio/' not in headers.get('Content-Type', ''):
-            raise SystemExit('Unexpected response for ' + clip['key'] + ': stopped, nothing retried.')
+            stop.set(); print('Unexpected response for ' + clip['key'] + ': stopped, nothing retried.', flush=True); return
         (OUT / name).write_bytes(raw)
-        manifest[clip['key']] = 'parcours/' + name
-        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
-        if i % 20 == 0 or i == len(todo):
-            print(f'{i}/{len(todo)}', flush=True)
-        time.sleep(0.15)
+        with lock:
+            manifest[clip['key']] = 'parcours/' + name
+            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
+            done[0] += 1
+            if done[0] % 25 == 0 or done[0] == len(todo):
+                print(f'{done[0]}/{len(todo)} (mission {clip.get("day", 0)})', flush=True)
+
+    # mission order, a few at a time: an interrupted run is playable up to the last complete mission
+    with ThreadPoolExecutor(WORKERS) as pool:
+        list(pool.map(one, todo))
     # listening page, grouped by kind
     rows = []
     for c in plan['clips']:

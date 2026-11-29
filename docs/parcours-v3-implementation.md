@@ -32,12 +32,16 @@ every button tappable at 320×568, 390×844, 844×390, 768×1024 and 1024×768 a
 « Continuer », a second tab, eight missions in a row (one scene, bounded memory), missing voices blocking the start,
 and all 100 missions in fast mode.
 
-## Voices (Robin, ElevenLabs) — required before a child plays
+## Voices (ElevenLabs, « Guillaume – Narrator ») — required before a child plays
+
+Robin's own ElevenLabs voice is not available, so the new lines use « Guillaume – Narrator » (French, standard accent,
+male, made for educational voice-overs), the voice already auditioned in `tools/voice/ELEVENLABS.md`. Existing
+recordings of single words and phonemes are reused. `--voice robin` switches back if that voice returns.
 
 ```sh
 python3 tools/parcours/voice_build.py                         # dry run: clips and characters per mission range
-python3 tools/parcours/voice_build.py --generate --missions 1-10   # starter pack: 183 clips, about 5,000 characters
-python3 tools/parcours/voice_build.py --generate              # everything: 1,815 clips, about 48,000 characters
+python3 tools/parcours/voice_build.py --generate --missions 1-10   # starter pack: about 5,700 characters
+python3 tools/parcours/voice_build.py --generate              # everything: 2,007 clips, about 50,000 characters
 ```
 
 Clips are written to `audio/parcours/` with `manifest.json`, in mission order, so an interrupted run is playable up to
@@ -59,6 +63,19 @@ where it stopped. Listen to `audio/parcours/review.html` before the pilot. The p
   No streaks, no losses, no timers.
 - **Parents**: arithmetic gate; week, sounds (status, accuracy, typical response time), home activities, settings,
   export, delete.
+
+## Pedagogy rules (rounds 7–9)
+
+- No starting game: every child starts at mission 1 (letters seen at school still skip their explanation).
+- Home: « L'aventure » plus four revision workshops (Les lettres, Les sons, Les mots, Les phrases), ten items each
+  on what the adventure has taught, weakest first; « Les sons » opens on day one.
+- Listening games: the word first, then one explicit question (« commence par… », « finit par… »), the sound's
+  letter on a card, « oui / non » under the thumbs; `tools/parcours/oral_check.py` (run by the validator) refuses
+  wrong first/last sounds, accent-dependent syllable counts, non-rhymes and same-sounding « pas pareil » pairs.
+- Nothing the voice reads may contain sound notation (/a/) or stretched letters (aaaa): the build cuts them out and
+  inserts the recorded phoneme; word audio is the word alone (never the old `W:` « Trouve le mot… » prompts).
+- Words of the day: concrete, pictured, tied to the story, recalled the next day in the warm-up.
+- Sentence game: wrong versions differ by one grapheme in one word (« une orange » / « une otange »).
 
 ## Stability rules (rounds 4–6)
 

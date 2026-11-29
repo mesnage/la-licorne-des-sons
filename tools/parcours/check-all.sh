@@ -17,7 +17,7 @@ run() { echo "== $1"; shift; "$@" > /tmp/parcours-check.log 2>&1 || { fail=1; ta
 run "content build" python3 tools/parcours/build_runtime.py
 run "node tests" node --test tools/parcours/parcours.test.mjs
 run "smoke (missions 1, 12, 45)" python3 tools/parcours/smoke-browser.py --url "$URL" --browser-path "$BROWSER" --days 1,12,45 --shots /tmp/parcours-shots
-run "extras (placement, wheel, bedroom)" python3 tools/parcours/smoke-extra.py --url "$URL" --browser-path "$BROWSER"
+run "extras (workshops, wheel, bedroom)" python3 tools/parcours/smoke-extra.py --url "$URL" --browser-path "$BROWSER"
 run "stress (all scenarios)" python3 tools/parcours/stress-browser.py --url "$URL" --browser-path "$BROWSER"
 if [ $fail -eq 0 ]; then echo "ALL CHECKS PASSED"; else echo "SOME CHECKS FAILED"; fi
 exit $fail

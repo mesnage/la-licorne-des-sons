@@ -25,7 +25,6 @@ with sync_playwright() as p:
     page.goto(args.url + '?debug', wait_until='networkidle')
     page.wait_for_selector('#screenSetup:not([hidden])', timeout=8000)
     shot(page, '01-setup')
-    page.uncheck('#setupPlacement')
     page.click('#setupStart')
     page.wait_for_selector('#screenHome:not([hidden])')
     time.sleep(0.5)

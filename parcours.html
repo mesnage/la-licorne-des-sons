@@ -25,7 +25,6 @@
   <label class="p-set"><span>Temps de jeu par jour</span><select id="setupLimit"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label>
   <h2>Sons déjà vus à l’école <small>(facultatif)</small></h2>
   <div id="setupSchool" class="chips"></div>
-  <label class="p-set"><span>Commencer par le petit jeu de départ (3 minutes) pour sauter ce qu’il sait déjà</span><input id="setupPlacement" type="checkbox" checked></label>
   <button id="setupStart" class="p-next big" type="button">C’est parti !</button>
 </main>
 
@@ -39,12 +38,16 @@
   <section class="p-hero">
     <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-hero-art">
     <p id="homeWorld" class="p-world-name"></p>
-    <button id="btnContinue" class="p-continue" type="button"><span>Continuer l’aventure</span><small id="homeMission"></small></button>
+    <button id="btnContinue" class="p-continue" type="button"><span>L’aventure</span><small id="homeMission"></small></button>
     <p id="homeTired" class="p-tired" hidden>😴 Paillette dort. On continue demain !</p>
     <div class="p-progress"><i id="homeProgress"></i><span id="homeProgressLabel"></span></div>
     <p id="homeAudio" class="p-test" hidden></p>
 
     <p id="homeStorage" class="p-test" hidden>⚠️ La progression ne peut pas être enregistrée sur cet appareil (navigation privée ou stockage plein). Les missions de ce soir seront perdues à la fermeture.</p>
+  </section>
+  <section class="p-ateliers" aria-labelledby="ateliersTitle">
+    <h2 id="ateliersTitle">Les ateliers <small>pour réviser ce que tu as appris</small></h2>
+    <div id="homeWorkshops" class="p-workshops"></div>
   </section>
   <section class="p-strip">
     <h2>Mes étoiles</h2>
@@ -132,6 +135,6 @@
 <dialog id="grownDialog" class="p-dialog"><h2>Avec un grand</h2><p>Votre enfant lit à voix haute. Touchez ✓ si c’est bien lu, ✗ sinon. Ne l’aidez pas.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=p3-9"></script>
+<script type="module" src="js/parcours/app.js?v=p4-3"></script>
 </body>
 </html>

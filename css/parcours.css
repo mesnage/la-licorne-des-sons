@@ -129,7 +129,7 @@
 .p-stone{min-width:72px;min-height:72px;border-radius:40% 36% 22% 26%/34% 30% 14% 16%;border:2px solid #b9af9b;border-bottom-width:7px;background:#d8d0bf;font-family:var(--read);font-size:36px;color:#1f2125}
 .p-stone:disabled{opacity:.25}
 .p-unicorn{font-size:44px}
-.p-oral{display:flex;align-items:center;gap:16px}
+.p-oral{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px}
 .p-emoji.huge{font-size:84px}
 .p-story{display:flex;flex-direction:column;align-items:center;gap:8px}
 .p-story img{width:110px}
@@ -269,3 +269,20 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 .p-pause-play span{transform:translateX(5px)}
 .p-pause-home{width:64px;height:64px;border-radius:50%;border:2px solid var(--edge);background:#fff;font-size:30px;cursor:pointer}
 @media (orientation:landscape) and (max-height:540px){.p-pause{display:flex;align-items:center;gap:18px}.p-pause-art{width:130px;margin:0}.p-pause-play{width:100px;height:100px;margin:0}}
+
+/* revision workshops on the home screen (the four chapters of the first versions) */
+.p-ateliers{background:var(--paper);border-radius:24px;padding:12px 14px;margin:0 0 14px}
+.p-ateliers h2{font-size:20px;margin:2px 0 10px;color:var(--plum)}.p-ateliers h2 small{display:block;font-size:13px;font-weight:500;color:#7b7466}
+.p-workshops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.p-workshop{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:118px;padding:10px 8px;border-radius:22px;border:2px solid var(--edge);background:#fff;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+.p-workshop b{font-size:19px}.p-workshop small{font-size:12.5px;color:#7b7466;text-align:center;line-height:1.25}
+.p-workshop-icon,.p-workshop svg{width:52px;height:52px}
+.p-workshop.locked{opacity:.55;box-shadow:none}
+@media (min-width:700px){.p-workshops{grid-template-columns:repeat(4,1fr)}}
+/* oral games: the sound asked about, and a word under each answer picture for the adult */
+.p-soundcard{display:inline-grid;place-items:center;min-width:64px;height:64px;padding:0 12px;border-radius:18px;background:#fff6d8;border:3px solid #e2c36a;font-family:var(--read);font-size:40px;font-weight:600}
+.p-choice.p-captioned{flex-direction:column;gap:0}
+.p-cap{font-family:'Paillette Display',system-ui,sans-serif;font-size:15px;color:#6b6457;line-height:1.1}
+.p-vocab{flex-direction:column;text-align:center;gap:6px}.p-vocab-text{display:flex;flex-direction:column;gap:2px}
+.p-vocab-word{font-size:30px;color:var(--plum)}.p-vocab-text small{font-size:16px;color:#5d584d}
+@media (max-width:360px){.p-emoji.huge{font-size:60px}.p-soundcard{min-width:52px;height:52px;font-size:32px}.p-oral .p-listen.big{min-height:52px;font-size:17px}}

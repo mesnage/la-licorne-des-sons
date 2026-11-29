@@ -1,5 +1,6 @@
 /* Paillette · 100 missions pour apprendre à lire — controller (screens, mission runner, rewards). */
-import { buildMission, buildRemedial, buildPlacement, placementStart, check, STOPS, STOP_LABELS, STOP_ICONS } from './session.js';
+import { buildMission, buildRemedial, buildPlacement, placementStart, buildWorkshop, workshopOpen, WORKSHOPS, check, STOPS, STOP_LABELS, STOP_ICONS } from './session.js';
+import { illustration } from '../illustrations.js';
 import { createStore, dayKey, STORE_KEY } from './store.js';
 import { gateOpen, status } from './mastery.js';
 import { newSeed } from './rng.js';
@@ -181,7 +182,7 @@ function setupScreen() {
   $('#setupStart').onclick = () => {
     const p = store.createProfile({ avatar, wheel: $('#setupWheel').checked, limit: Number($('#setupLimit').value), school: [...picked] });
     testOn = QS.has('test') || p.settings.captions !== false; setTestMode(testOn);
-    if ($('#setupPlacement').checked) startPlacement(); else home();
+    home();
     return p;
   };
 }
@@ -193,7 +194,7 @@ function home() {
   if (!p) return setupScreen();
   testOn = QS.has('test') || p.settings.captions !== false; setTestMode(testOn);
   show('screenHome');
-  // Paillette introduces herself the first time the home screen opens (always after a tap: setup or placement)
+  // Paillette introduces herself the first time the home screen opens (always after a tap on the setup screen)
   if (!p.welcomed) welcome();
   const d = store.nextDay(), m = mission(d), w = worldOf(d);
   const tired = store.minutesToday() >= p.settings.limit && !p.extraToday?.includes(dayKey());
@@ -210,6 +211,7 @@ function home() {
   $('#homeProgress').style.setProperty('--p', doneCount + '%');
   $('#homeProgressLabel').textContent = `${doneCount} / 100 missions`;
   calendar($('#homeCalendar'), p);
+  workshops(p);
   map($('#homeMap'), p);
   $('#homeProfiles').replaceChildren(...store.profiles.filter(x => x.id !== p.id).map(x => {
     const b = el('button', 'avatar small', x.avatar); b.type = 'button'; b.setAttribute('aria-label', 'Changer de joueur');
@@ -219,6 +221,26 @@ function home() {
   $('#homeAudio').textContent = voiceless
     ? `Pour les parents : les voix de la mission ${d} ne sont pas encore prêtes (${cov.missing.length} manquantes). Sur l’ordinateur : python3 tools/parcours/voice_build.py --generate --missions ${d}-${Math.min(100, d + 9)}`
     : `Mode test : ${cov.missing.length} voix de cette mission restent à générer (sous-titres affichés).`;
+}
+
+/** The four revision workshops, always visible next to the adventure; a workshop opens once it has something to revise. */
+function workshops(p) {
+  $('#homeWorkshops').replaceChildren(...WORKSHOPS.map(w => {
+    const open = workshopOpen(w, p);
+    const b = el('button', 'p-workshop' + (open ? '' : ' locked'), `${illustration(w.icon, 'p-workshop-icon')}<b>${w.title}</b><small>${open ? w.text : `🔒 après la mission ${w.after}`}</small>`);
+    b.type = 'button'; b.disabled = !open; b.dataset.workshop = w.id;
+    b.addEventListener('click', once(() => startWorkshop(w)));
+    return b;
+  }));
+}
+
+function startWorkshop(w) {
+  const session = buildWorkshop(content, w.id, store.profile, { seed: newSeed() });
+  if (!session.steps.length) return note('Rien à réviser pour l’instant.');
+  // the same rule as missions: no workshop without its voices unless test mode is on
+  const missing = coverage(missionKeys(session)).missing;
+  if (missing.length && !testOn) return note(`Pour les parents : ${missing.length} voix manquantes pour cet atelier.`);
+  begin(session);
 }
 
 /** Paillette introduces herself once (after a tap, so the audio is unlocked); tapping her plays it again. */
@@ -268,6 +290,8 @@ function previousNew(d) {
 
 function startNext() {
   const p = store.profile;
+  // an unfinished workshop is not resumed by the adventure button
+  if (p.current?.session?.kind === 'WORKSHOP') store.update(q => { q.current = null; });
   if (p.current && p.current.v !== SESSION_VERSION) store.update(q => { q.current = null; });
   else if (p.current && !p.current.finished) return resume();
   startMission(store.nextDay());
@@ -288,7 +312,6 @@ function startMission(day) {
   begin(buildMission(content, day, p, { seed: newSeed(), testOut }));
 }
 
-function startPlacement() { begin(buildPlacement(content, newSeed()), 'Paillette découvre ce que tu sais déjà.'); }
 
 function begin(session, notice) {
   const id = 'S' + Date.now().toString(36);
@@ -304,11 +327,12 @@ function enterMission(notice) {
   run = { ...cur, crystals: cur.crystals || 0, tickAt: Date.now(), tries: 0, assisted: false, lastStop: null, locked: false };
   show('screenMission');
   const d = cur.session.day, m = d ? mission(d) : null;
-  $('#mTitle').textContent = m ? `Mission ${d} · ${m.title}` : (cur.session.kind === 'PLACEMENT' ? 'Le petit jeu de départ' : 'Petit entraînement');
+  const ws = WORKSHOPS.find(w => w.id === cur.session.workshop);
+  $('#mTitle').textContent = m ? `Mission ${d} · ${m.title}` : ws ? `Atelier · ${ws.title}` : 'Petit entraînement';
   hud();
-  mountWorld(d ? worldOf(d).habitat : 'meadow');
+  mountWorld(worldOf(d || Math.min(100, store.nextDay() || 1)).habitat);
   if (notice) note(notice);
-  opening(run, m && cur.index === 0 ? m.titleAudio : null);
+  opening(run, m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null));
 }
 
 /** Every mission (and every resume) opens on the first stop's card while the painted world loads, with the title
@@ -519,6 +543,12 @@ async function finishMission() {
     store.update(q => { q.placement = { start, at: Date.now() }; for (let d = 1; d < start; d++) q.done[d] = { at: Date.now(), placed: true }; q.current = null; });
     run = null;
     return endScreen({ title: start > 1 ? `Tu connais déjà plein de sons ! On commence à la mission ${start}.` : 'C’est parti pour la première mission !', sticker: false });
+  }
+  if (session.kind === 'WORKSHOP') {
+    const crystals = run.crystals;
+    store.update(q => { q.current = null; q.sessions++; q.workshops = (q.workshops || 0) + 1; });
+    run = null;
+    return endScreen({ title: 'Atelier terminé ! Bravo !', sticker: false, crystals });
   }
   if (session.kind === 'REMEDIAL') {
     store.update(q => { q.current = null; q.sessions++; });

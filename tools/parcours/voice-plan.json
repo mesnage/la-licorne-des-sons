@@ -1,11 +1,11 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 1815,
- "characters": 47951,
+ "count": 2007,
+ "characters": 49994,
  "clips": [
   {
    "key": "PI:again",
-   "text": "Écoute encore.",
+   "text": "Essaie encore. Écoute bien.",
    "kind": "prompt",
    "day": 0
   },
@@ -29,103 +29,109 @@
   },
   {
    "key": "PI:end",
-   "text": "Belle aventure ! Paillette a retrouvé un nouveau son.",
+   "text": "Bravo ! La mission est finie. Paillette est très fière de toi.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f1",
-   "text": "Écoute. Touche le bon son.",
+   "text": "Écoute bien ce son. Où est-il écrit ? Touche-le !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:f2_debut",
+   "text": "Est-ce que ce mot commence par le son…",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:f2_fin",
+   "text": "Est-ce que ce mot finit par le son…",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f2_fusion",
-   "text": "Écoute les sons, et trouve l'image.",
+   "text": "Écoute ces sons, colle-les ensemble, et trouve l'image.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f2_paire",
-   "text": "Écoute bien. C'est pareil, ou pas pareil ?",
+   "text": "Écoute bien ces deux mots. Ils sont pareils, ou pas pareils ?",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f2_phrase",
-   "text": "Écoute la phrase. Combien de mots ?",
+   "text": "Écoute la phrase. Combien de mots entends-tu ?",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f2_plus",
-   "text": "Un, ou plusieurs ? Touche la bonne image.",
+   "text": "Écoute bien. Il y en a un seul, ou plusieurs ?",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f2_rime",
-   "text": "Est-ce que ces deux mots riment ?",
-   "kind": "prompt",
-   "day": 0
-  },
-  {
-   "key": "PI:f2_son",
-   "text": "Écoute le mot. Est-ce qu'on entend ce son :",
+   "text": "Est-ce que ces deux mots finissent pareil, comme dans une chanson ?",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f2_syll",
-   "text": "Écoute le mot. Combien de syllabes ? Tape dans tes mains.",
+   "text": "Écoute le mot, et tape chaque morceau dans tes mains. Combien de fois as-tu tapé ?",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f3",
-   "text": "Touche les sons un par un, puis écoute le mot.",
+   "text": "Touche chaque son, un par un. Puis écoute le mot.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f4",
-   "text": "Lis le mot dans ta tête, puis touche la bonne image.",
+   "text": "Lis le mot. Puis touche l'image qui va avec.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f5",
-   "text": "Lis le mot. Puis choisis la voix qui le dit.",
+   "text": "Lis le mot. Puis écoute les trois boutons, et touche celui qui dit ce mot.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f6",
-   "text": "Écoute le mot, et construis-le avec les pierres.",
+   "text": "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f7",
-   "text": "Un mot de licorne ! Lis-le, puis choisis la voix qui le dit.",
+   "text": "Un mot de licorne ! Il n'existe pas, mais on peut le lire. Lis-le, puis touche le bouton qui le dit.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f8",
-   "text": "Lis la phrase. Puis choisis la voix qui dit la même chose.",
+   "text": "Lis la phrase. Puis écoute les trois boutons, et touche celui qui lit cette phrase.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f8p",
-   "text": "Lis la phrase, puis touche la bonne image.",
+   "text": "Lis la phrase. Puis touche l'image qui va avec.",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:f9",
-   "text": "Vrai mot, ou mot de licorne ?",
+   "text": "Ce mot existe-t-il vraiment ? Si c'est un vrai mot, touche le livre. Si c'est un mot inventé, touche la licorne.",
    "kind": "prompt",
    "day": 0
   },
@@ -214,14 +220,44 @@
    "day": 0
   },
   {
-   "key": "PI:placement",
-   "text": "Paillette découvre ce que tu sais déjà.",
+   "key": "PI:plusieurs",
+   "text": "Plusieurs",
    "kind": "prompt",
    "day": 0
   },
   {
-   "key": "PI:plusieurs",
-   "text": "Plusieurs",
+   "key": "PI:praise1",
+   "text": "Bravo !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:praise2",
+   "text": "Super !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:praise3",
+   "text": "Oui, c'est ça !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:praise4",
+   "text": "Bien lu !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:praise5",
+   "text": "Génial !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:praise6",
+   "text": "Très bien !",
    "kind": "prompt",
    "day": 0
   },
@@ -281,7 +317,7 @@
   },
   {
    "key": "PI:story",
-   "text": "Écoute l'histoire.",
+   "text": "Écoute bien l'histoire.",
    "kind": "prompt",
    "day": 0
   },
@@ -305,13 +341,19 @@
   },
   {
    "key": "PI:un",
-   "text": "Un",
+   "text": "Un seul",
    "kind": "prompt",
    "day": 0
   },
   {
    "key": "PI:vocab",
    "text": "Le mot du jour.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:vocab_recall",
+   "text": "Tu te souviens du mot du jour ? Touche l'image du mot…",
    "kind": "prompt",
    "day": 0
   },
@@ -334,128 +376,260 @@
    "day": 0
   },
   {
+   "key": "PI:workshop",
+   "text": "Un atelier pour réviser. Dix petits jeux, et c'est fini !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:yn_help",
+   "text": "Pouce levé, c'est oui. Pouce baissé, c'est non.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
    "key": "PM:001",
-   "text": "Regarde cette lettre : a. Elle chante /a/, comme au début d'« ananas ». Ouvre grand la bouche : aaaa.",
+   "text": "Regarde cette lettre : a. Elle chante",
+   "kind": "model",
+   "day": 1
+  },
+  {
+   "key": "PM:001b",
+   "text": "comme au début d'« ananas ». Ouvre grand la bouche :",
    "kind": "model",
    "day": 1
   },
   {
    "key": "PM:002",
-   "text": "Voici i, avec son petit point. Il chante /i/, comme dans « souris ». Souris très fort : iiii.",
+   "text": "Voici la lettre i, avec son petit point. Elle chante",
+   "kind": "model",
+   "day": 2
+  },
+  {
+   "key": "PM:002b",
+   "text": "comme dans « lit ». Fais un grand sourire :",
    "kind": "model",
    "day": 2
   },
   {
    "key": "PM:003",
-   "text": "Voici l. On le fait durer : llll. Avec a, il devient la. Avec i, il devient li. Écoute : l… a, la !",
+   "text": "Voici la lettre l. Elle chante",
+   "kind": "model",
+   "day": 3
+  },
+  {
+   "key": "PM:003b",
+   "text": ": la langue monte derrière les dents. l et a, ça fait « la ». l et i, ça fait « li ».",
    "kind": "model",
    "day": 3
   },
   {
    "key": "PM:005",
-   "text": "Voici r. Il ronronne au fond de la gorge : rrrr. Avec i, il fait ri. Avec a, ra.",
+   "text": "Voici la lettre r. Elle ronronne au fond de la gorge, comme un chat :",
+   "kind": "model",
+   "day": 5
+  },
+  {
+   "key": "PM:005b",
+   "text": ". r et i, ça fait « ri ». r et a, « ra ».",
    "kind": "model",
    "day": 5
   },
   {
    "key": "PM:006",
-   "text": "Voici o. Il est tout rond, comme ta bouche quand tu dis /o/. Avec l, je lis lo. Avec r, ro.",
+   "text": "Voici la lettre o. Elle est toute ronde, comme ta bouche quand tu dis",
+   "kind": "model",
+   "day": 6
+  },
+  {
+   "key": "PM:006b",
+   "text": ". l et o, ça fait « lo ». r et o, « ro ».",
    "kind": "model",
    "day": 6
   },
   {
    "key": "PM:008",
-   "text": "Voici m. Ferme la bouche et fais mmmm, comme quand c'est bon. Avec a, ma. Avec i, mi.",
+   "text": "Voici la lettre m. Ferme la bouche, comme quand c'est bon :",
+   "kind": "model",
+   "day": 8
+  },
+  {
+   "key": "PM:008b",
+   "text": ". m et a, ça fait « ma ». m et i, « mi ».",
    "kind": "model",
    "day": 8
   },
   {
    "key": "PM:009",
-   "text": "Voici u. Avance les lèvres comme pour siffler : uuuu. Avec l, je lis lu. Avec m, mu.",
+   "text": "Voici la lettre u. Avance les lèvres, comme pour siffler :",
+   "kind": "model",
+   "day": 9
+  },
+  {
+   "key": "PM:009b",
+   "text": ". l et u, ça fait « lu ». m et u, « mu ».",
    "kind": "model",
    "day": 9
   },
   {
    "key": "PM:010",
-   "text": "Voici é, avec son petit accent. Il fait /é/, en souriant un peu. Avec r, ré. Avec l, lé.",
+   "text": "Voici é, avec son petit accent. Il chante",
+   "kind": "model",
+   "day": 10
+  },
+  {
+   "key": "PM:010b",
+   "text": "en souriant un peu. r et é, ça fait « ré ». l et é, « lé ».",
    "kind": "model",
    "day": 10
   },
   {
    "key": "PM:015",
-   "text": "Voici s. Il siffle comme un serpent : ssss. Avec a, sa. Avec i, si. Avec o, so.",
+   "text": "Voici la lettre s. Elle siffle comme un serpent :",
+   "kind": "model",
+   "day": 15
+  },
+  {
+   "key": "PM:015b",
+   "text": ". s et a, ça fait « sa ». s et i, « si ».",
    "kind": "model",
    "day": 15
   },
   {
    "key": "PM:016",
-   "text": "Voici f. Pose tes dents sur ta lèvre et souffle : ffff. Avec i, fi. Avec a, fa.",
+   "text": "Voici la lettre f. Pose tes dents sur ta lèvre et souffle :",
+   "kind": "model",
+   "day": 16
+  },
+  {
+   "key": "PM:016b",
+   "text": ". f et i, ça fait « fi ». f et a, « fa ».",
    "kind": "model",
    "day": 16
   },
   {
    "key": "PM:018",
-   "text": "Voici n. Le son passe par le nez : nnnn. Avec i, ni. Avec a, na.",
+   "text": "Voici la lettre n. Le son passe par le nez :",
+   "kind": "model",
+   "day": 18
+  },
+  {
+   "key": "PM:018b",
+   "text": ". n et i, ça fait « ni ». n et a, « na ».",
    "kind": "model",
    "day": 18
   },
   {
    "key": "PM:019",
-   "text": "Voici e, sans accent. Dans « le », « me », « ne », il fait un tout petit son, comme quand on hésite… euh. Le, me, ne.",
+   "text": "Voici e, sans accent. Dans « le », « me », « ne », il fait un tout petit son :",
+   "kind": "model",
+   "day": 19
+  },
+  {
+   "key": "PM:019b",
+   "text": ". Le, me, ne.",
    "kind": "model",
    "day": 19
   },
   {
    "key": "PM:021",
-   "text": "Voici c et h ensemble : ch. Deux lettres, un seul son : chhhh, comme pour dire « chut ». Avec a, cha.",
+   "text": "Voici c et h, collés ensemble : ch. Deux lettres, un seul son :",
+   "kind": "model",
+   "day": 21
+  },
+  {
+   "key": "PM:021b",
+   "text": "comme pour dire « chut ». ch et a, ça fait « cha ».",
    "kind": "model",
    "day": 21
   },
   {
    "key": "PM:022",
-   "text": "Voici o et u, collés sur une même pierre : ou. Ensemble ils font /ou/, comme un loup qui hurle : ouuuu.",
+   "text": "Voici o et u, collés ensemble : ou. Deux lettres, un seul son :",
+   "kind": "model",
+   "day": 22
+  },
+  {
+   "key": "PM:022b",
+   "text": "comme le loup qui hurle. « loup », « chou ».",
    "kind": "model",
    "day": 22
   },
   {
    "key": "PM:023",
-   "text": "Écoute bien : lu… lou. mu… mou. Avec u seul, la bouche siffle. Avec ou, la bouche est ronde.",
+   "text": "Écoute bien : « lu »… « lou ». « mu »… « mou ». Avec u, la bouche siffle. Avec ou, la bouche est toute ronde.",
    "kind": "model",
    "day": 23
   },
   {
    "key": "PM:024",
-   "text": "Voici v. Comme f, mais la gorge vibre : vvvv. Pose ta main sur ta gorge ! Avec é, vé. Avec i, vi.",
+   "text": "Voici la lettre v. Comme f, mais ta gorge vibre :",
+   "kind": "model",
+   "day": 24
+  },
+  {
+   "key": "PM:024b",
+   "text": ". Pose ta main sur ta gorge ! v et é, ça fait « vé ».",
    "kind": "model",
    "day": 24
   },
   {
    "key": "PM:025",
-   "text": "Voici deux petits mots très utiles. « et », qui se lit /é/, relie deux choses : Momo et Lulu. « est » se lit /è/ : le chou est mou.",
+   "text": "Voici deux petits mots très utiles. « et », qui se lit",
+   "kind": "model",
+   "day": 25
+  },
+  {
+   "key": "PM:025b",
+   "text": "relie deux choses : Momo et Lulu. « est » se lit",
+   "kind": "model",
+   "day": 25
+  },
+  {
+   "key": "PM:025c",
+   "text": ": le chou est mou.",
    "kind": "model",
    "day": 25
   },
   {
    "key": "PM:029",
-   "text": "Voici p. Les lèvres se collent puis s'ouvrent d'un coup : p ! Sans voix, juste un petit pop. Avec a, pa. Avec i, pi.",
+   "text": "Voici la lettre p. Les lèvres se collent, puis s'ouvrent d'un coup :",
+   "kind": "model",
+   "day": 29
+  },
+  {
+   "key": "PM:029b",
+   "text": "! p et a, ça fait « pa ». p et i, « pi ».",
    "kind": "model",
    "day": 29
   },
   {
    "key": "PM:031",
-   "text": "Voici t. Le bout de la langue tape derrière les dents : t ! Comme une horloge : t, t, t. Avec a, ta. Avec é, té.",
+   "text": "Voici la lettre t. Le bout de la langue tape derrière les dents :",
+   "kind": "model",
+   "day": 31
+  },
+  {
+   "key": "PM:031b",
+   "text": "! Comme une horloge : tic, tac. t et a, ça fait « ta ».",
    "kind": "model",
    "day": 31
   },
   {
    "key": "PM:033",
-   "text": "Regarde la fin de « lune » : il y a un e, mais on ne l'entend pas. Il se tait. lun… lune. Le e muet reste écrit, mais chut !",
+   "text": "Regarde la fin de « lune » : il y a un e, mais on ne l'entend pas. Il est muet, il ne dit rien. On lit « lune ».",
    "kind": "model",
    "day": 33
   },
   {
    "key": "PM:035",
-   "text": "Voici o et n ensemble : on. Ils font un son rond qui passe par le nez : ooonnn. Comme dans « mouton ».",
+   "text": "Voici o et n, collés ensemble : on. Un son rond qui passe par le nez :",
+   "kind": "model",
+   "day": 35
+  },
+  {
+   "key": "PM:035b",
+   "text": "comme dans « mouton ».",
    "kind": "model",
    "day": 35
   },
@@ -467,25 +641,43 @@
   },
   {
    "key": "PM:037",
-   "text": "Voici j. Les lèvres en avant, ça vibre doucement : jjjj. Avec u, ju. Avec o, jo.",
+   "text": "Voici la lettre j. Avance les lèvres, ça vibre doucement :",
+   "kind": "model",
+   "day": 37
+  },
+  {
+   "key": "PM:037b",
+   "text": ". j et u, ça fait « ju ». j et o, « jo ».",
    "kind": "model",
    "day": 37
   },
   {
    "key": "PM:038",
-   "text": "Parfois, deux consonnes se suivent : p et l. On les dit vite, collées : pl… plume. p, r : pr… prune.",
+   "text": "Parfois, deux lettres sont collées : p et l. On les dit vite, ensemble : « plume ». p et r : « prune ».",
    "kind": "model",
    "day": 38
   },
   {
    "key": "PM:039",
-   "text": "Voici d. Comme t, mais la gorge vibre : d ! Avec o, do. Avec i, di. Attention : d a son ventre à gauche.",
+   "text": "Voici la lettre d. Comme t, mais la gorge vibre :",
+   "kind": "model",
+   "day": 39
+  },
+  {
+   "key": "PM:039b",
+   "text": "! d et o, ça fait « do ». Attention : le ventre du d est à gauche.",
    "kind": "model",
    "day": 39
   },
   {
    "key": "PM:043",
-   "text": "Voici a et n ensemble : an. Un son qui passe par le nez, bouche ouverte : aaannn. Comme dans « maman ».",
+   "text": "Voici a et n, collés ensemble : an. Un son qui passe par le nez, la bouche grande ouverte :",
+   "kind": "model",
+   "day": 43
+  },
+  {
+   "key": "PM:043b",
+   "text": "comme dans « maman ».",
    "kind": "model",
    "day": 43
   },
@@ -497,19 +689,37 @@
   },
   {
    "key": "PM:045",
-   "text": "Voici c. Devant a, o, u, il fait /k/, du fond de la gorge : k ! Avec a, ca. Avec o, co. Avec ou, cou.",
+   "text": "Voici la lettre c. Devant a, o et u, elle fait",
+   "kind": "model",
+   "day": 45
+  },
+  {
+   "key": "PM:045b",
+   "text": "du fond de la gorge. c et a, ça fait « ca ». c et o, « co ».",
    "kind": "model",
    "day": 45
   },
   {
    "key": "PM:047",
-   "text": "Voici i et n ensemble : in. Un son qui passe par le nez, bouche souriante : iiinnn. Comme dans « lapin ».",
+   "text": "Voici i et n, collés ensemble : in. Un son qui passe par le nez, en souriant :",
+   "kind": "model",
+   "day": 47
+  },
+  {
+   "key": "PM:047b",
+   "text": "comme dans « lapin ».",
    "kind": "model",
    "day": 47
   },
   {
    "key": "PM:049",
-   "text": "Voici b. Les lèvres se collent et la gorge vibre : b ! Attention : b a son ventre à droite. Avec a, ba. Avec é, bé.",
+   "text": "Voici la lettre b. Les lèvres se collent et la gorge vibre :",
+   "kind": "model",
+   "day": 49
+  },
+  {
+   "key": "PM:049b",
+   "text": "! Attention : le ventre du b est à droite. b et a, ça fait « ba ».",
    "kind": "model",
    "day": 49
   },
@@ -521,169 +731,277 @@
   },
   {
    "key": "PM:051",
-   "text": "Encore des consonnes collées : c et r font cr… crabe. b et l font bl… blé. d et r font dr… drôle.",
+   "text": "Encore des lettres collées : c et r, comme dans « crabe ». b et l, comme dans « blé ». d et r, comme dans « drôle ».",
    "kind": "model",
    "day": 51
   },
   {
    "key": "PM:053",
-   "text": "Regarde « chat » : à la fin, le t est écrit mais ne se dit pas. Comme le e muet, il se tait. Et dans « amis », le s veut dire : il y en a plusieurs.",
+   "text": "Regarde « chat » : à la fin, le t est écrit, mais on ne l'entend pas. Et dans « amis », le s veut dire qu'il y en a plusieurs.",
    "kind": "model",
    "day": 53
   },
   {
    "key": "PM:054",
-   "text": "Voici quatre petits mots : « les » et « des » se lisent /lé/ et /dé/, pour plusieurs choses. « dans », c'est à l'intérieur. « c'est » sert à montrer : c'est un loup !",
+   "text": "Voici quatre petits mots. « les » et « des » veulent dire qu'il y en a plusieurs. « dans », c'est à l'intérieur. « c'est » sert à montrer : c'est un loup !",
    "kind": "model",
    "day": 54
   },
   {
    "key": "PM:057",
-   "text": "Voici g. Devant a, o, u, il fait /g/, du fond de la gorge, avec la voix : g ! Avec a, ga. Avec o, go. Et avec r : gr, comme un tigre qui grogne.",
+   "text": "Voici la lettre g. Devant a, o et u, elle fait",
+   "kind": "model",
+   "day": 57
+  },
+  {
+   "key": "PM:057b",
+   "text": "du fond de la gorge. g et a, ça fait « ga ». Comme dans « gâteau » et « tigre ».",
    "kind": "model",
    "day": 57
   },
   {
    "key": "PM:058",
-   "text": "Voici q et u, toujours ensemble : qu. Ils font /k/, comme c. qu et i : qui. qu et e : que.",
+   "text": "Voici q et u, toujours ensemble : qu. Ils font",
+   "kind": "model",
+   "day": 58
+  },
+  {
+   "key": "PM:058b",
+   "text": "comme c. qu et i : « qui ». qu et e : « que ».",
    "kind": "model",
    "day": 58
   },
   {
    "key": "PM:059",
-   "text": "Voici o et i ensemble : oi. Ils font /wa/, comme quand on s'étonne : oua ! roi, moi, toi.",
+   "text": "Voici o et i, collés ensemble : oi. Ils se lisent comme dans « roi », « moi », « toi ».",
    "kind": "model",
    "day": 59
   },
   {
    "key": "PM:061",
-   "text": "Voici è et ê. Ils font /è/, la bouche un peu plus ouverte que pour é. mère, fête. é : bouche souriante. è : bouche ouverte.",
+   "text": "Voici è et ê. Ils font",
+   "kind": "model",
+   "day": 61
+  },
+  {
+   "key": "PM:061b",
+   "text": "la bouche un peu plus ouverte que pour é : « mère », « fête ».",
    "kind": "model",
    "day": 61
   },
   {
    "key": "PM:063",
-   "text": "Le e peut aussi faire /è/, sans accent, quand il est suivi de deux consonnes : elle, belle, mer. Et deux lettres pareilles, ll, mm, tt, se lisent comme une seule.",
+   "text": "Le e sans accent fait aussi",
+   "kind": "model",
+   "day": 63
+  },
+  {
+   "key": "PM:063b",
+   "text": "quand deux lettres pareilles le suivent : « elle », « belle ». Et deux lettres pareilles se lisent comme une seule.",
    "kind": "model",
    "day": 63
   },
   {
    "key": "PM:065",
-   "text": "Voici a et u ensemble : au. Ils font /o/, comme o tout seul. au, comme dans « auto » et « jaune ».",
+   "text": "Voici a et u, collés ensemble : au. Ils font",
+   "kind": "model",
+   "day": 65
+  },
+  {
+   "key": "PM:065b",
+   "text": "comme o tout seul : « auto », « jaune ».",
    "kind": "model",
    "day": 65
   },
   {
    "key": "PM:067",
-   "text": "Voici e et n ensemble : en. Ils font le même son que an : /an/. Deux façons d'écrire le même son, comme dans « dent » et « tante ».",
+   "text": "Voici e et n, collés ensemble : en. Ils font le même son que an :",
+   "kind": "model",
+   "day": 67
+  },
+  {
+   "key": "PM:067b",
+   "text": ". Comme dans « dent » et « tente ».",
    "kind": "model",
    "day": 67
   },
   {
    "key": "PM:071",
-   "text": "Voici a et i ensemble : ai. Ils font /è/, comme è. Et e et i : ei, pareil. lait, reine.",
+   "text": "Voici a et i, collés ensemble : ai. Ils font",
+   "kind": "model",
+   "day": 71
+  },
+  {
+   "key": "PM:071b",
+   "text": ": « lait ». Et e et i font pareil : « reine ».",
    "kind": "model",
    "day": 71
   },
   {
    "key": "PM:073",
-   "text": "Voici trois lettres ensemble : e, a, u. eau. Elles font /o/, comme dans « bateau » et « gâteau ».",
+   "text": "Voici trois lettres collées : e, a, u. Elles font",
+   "kind": "model",
+   "day": 73
+  },
+  {
+   "key": "PM:073b",
+   "text": "comme dans « bateau » et « gâteau ».",
    "kind": "model",
    "day": 73
   },
   {
    "key": "PM:075",
-   "text": "Entre deux voyelles, s change de son : il bourdonne comme une abeille : /z/. rose, maison. Pour garder /s/ entre deux voyelles, on écrit deux s : poisson.",
+   "text": "Quand s est entre deux voyelles, il bourdonne comme une abeille :",
+   "kind": "model",
+   "day": 75
+  },
+  {
+   "key": "PM:075b",
+   "text": ". « rose », « maison ». Deux s, eux, sifflent : « poisson ».",
    "kind": "model",
    "day": 75
   },
   {
    "key": "PM:076",
-   "text": "Écoute : poison… poisson. Un s entre deux voyelles fait /z/. Deux s font /s/.",
+   "text": "Écoute : poison… poisson. Un s entre deux voyelles fait",
+   "kind": "model",
+   "day": 76
+  },
+  {
+   "key": "PM:076b",
+   "text": ". Deux s font",
    "kind": "model",
    "day": 76
   },
   {
    "key": "PM:077",
-   "text": "Devant e et i, c devient doux : /s/. cerise, citron. Pour avoir /s/ devant a, o, u, on lui met une petite queue : ç. garçon.",
+   "text": "Devant e et i, la lettre c devient douce :",
+   "kind": "model",
+   "day": 77
+  },
+  {
+   "key": "PM:077b",
+   "text": "comme dans « cerise » et « citron ». Avec une petite queue, ç fait aussi",
+   "kind": "model",
+   "day": 77
+  },
+  {
+   "key": "PM:077c",
+   "text": ": « garçon ».",
    "kind": "model",
    "day": 77
   },
   {
    "key": "PM:079",
-   "text": "Devant e et i, g devient doux, comme j : /j/. girafe, rouge, page.",
+   "text": "Devant e et i, la lettre g devient douce :",
+   "kind": "model",
+   "day": 79
+  },
+  {
+   "key": "PM:079b",
+   "text": "comme dans « girafe » et « page ».",
    "kind": "model",
    "day": 79
   },
   {
    "key": "PM:081",
-   "text": "Voici e et u ensemble : eu. Ils font /eu/, les lèvres en avant : feu, bleu. Parfois un peu plus ouvert : fleur, peur. Les deux sont justes.",
+   "text": "Voici e et u, collés ensemble : eu. Ils font",
+   "kind": "model",
+   "day": 81
+  },
+  {
+   "key": "PM:081b",
+   "text": "les lèvres en avant : « feu », « bleu », « fleur ».",
    "kind": "model",
    "day": 81
   },
   {
    "key": "PM:082",
-   "text": "À la fin d'un mot, er et ez se lisent souvent /é/ : laver, jouer, nez, chez.",
+   "text": "À la fin d'un mot, er et ez se lisent souvent",
+   "kind": "model",
+   "day": 82
+  },
+  {
+   "key": "PM:082b",
+   "text": ": « laver », « nez », « chez ».",
    "kind": "model",
    "day": 82
   },
   {
    "key": "PM:085",
-   "text": "Voici u et n ensemble : un. Ils font /un/. Chez certaines personnes, il sonne comme in : les deux sont justes. brun, lundi.",
+   "text": "Voici u et n, collés ensemble : un. Pour beaucoup de gens, il sonne comme in : « brun », « lundi ». Les deux sont justes.",
    "kind": "model",
    "day": 85
   },
   {
    "key": "PM:086",
-   "text": "Voici g et n ensemble : gn. Ils font /gne/, comme dans « montagne » et « agneau ».",
+   "text": "Voici g et n, collés ensemble : gn. Comme dans « montagne » et « agneau ».",
    "kind": "model",
    "day": 86
   },
   {
    "key": "PM:088",
-   "text": "Dans « fille », i et ll font /ille/. Dans « soleil » et « abeille », ei et l font /eille/. Dans « paille », ail fait /aille/.",
+   "text": "Les lettres ill se lisent comme dans « fille ». Et eil, comme dans « soleil » et « abeille ». Et ail, comme dans « paille ».",
    "kind": "model",
    "day": 88
   },
   {
    "key": "PM:091",
-   "text": "Voici ain et ein. Ils font /in/, comme in : pain, plein. Encore deux habits pour le même son.",
+   "text": "Voici ain et ein. Ils font",
+   "kind": "model",
+   "day": 91
+  },
+  {
+   "key": "PM:091b",
+   "text": "comme in : « pain », « plein ». Encore deux façons d'écrire le même son.",
    "kind": "model",
    "day": 91
   },
   {
    "key": "PM:092",
-   "text": "Devant p et b, on n'écrit pas n mais m : lampe, jambe, tambour, ombre. Le son ne change pas.",
+   "text": "Devant p et b, on n'écrit pas n mais m : « lampe », « jambe », « tambour ». Le son ne change pas.",
    "kind": "model",
    "day": 92
   },
   {
    "key": "PM:094",
-   "text": "Voici p et h ensemble : ph. Ils font /f/, comme f : photo, éléphant, dauphin.",
+   "text": "Voici p et h, collés ensemble : ph. Ils font",
+   "kind": "model",
+   "day": 94
+  },
+  {
+   "key": "PM:094b",
+   "text": "comme f : « photo », « éléphant », « dauphin ».",
    "kind": "model",
    "day": 94
   },
   {
    "key": "PM:095",
-   "text": "Voici oin, qui fait /ouin/ : loin, coin. Et ien, qui fait /iin/ : chien, bien, rien.",
+   "text": "Voici oin, comme dans « loin » et « coin ». Et ien, comme dans « chien » et « bien ».",
    "kind": "model",
    "day": 95
   },
   {
    "key": "PM:096",
-   "text": "Il chante. Ils chantent. Quand plusieurs font l'action, on écrit e, n, t à la fin du verbe… mais on ne l'entend pas !",
+   "text": "Il chante. Ils chantent. Quand ils sont plusieurs, on écrit e, n, t à la fin… mais on ne l'entend pas !",
    "kind": "model",
    "day": 96
   },
   {
    "key": "PN:001",
-   "text": "Dans la prairie, les étoiles ont perdu leur chant. Paillette souffle sur la première : elle se met à chanter /a/ !",
+   "text": "Dans la prairie, les étoiles ont perdu leur chant. Paillette souffle sur la première : elle se met à chanter",
    "kind": "narration",
    "day": 1
   },
   {
    "key": "PN:002",
-   "text": "Une deuxième étoile se rallume. Elle chante /i/ si fort que Momo le caneton en tombe sur les fesses.",
+   "text": "Une deuxième étoile se rallume. Elle chante",
+   "kind": "narration",
+   "day": 2
+  },
+  {
+   "key": "PN:002b",
+   "text": "si fort que Momo le caneton en tombe sur les fesses.",
    "kind": "narration",
    "day": 2
   },
@@ -1300,6 +1618,12 @@
    "day": 90
   },
   {
+   "key": "PO:05a876f7c8",
+   "text": "les pommes",
+   "kind": "option",
+   "day": 84
+  },
+  {
    "key": "PO:05e2c8bfac",
    "text": "dans le bassin",
    "kind": "option",
@@ -1363,7 +1687,7 @@
    "key": "PO:102e5cc2ed",
    "text": "elle chante",
    "kind": "option",
-   "day": 77
+   "day": 1
   },
   {
    "key": "PO:10d5ce8062",
@@ -1450,12 +1774,6 @@
    "day": 14
   },
   {
-   "key": "PO:1b994e817c",
-   "text": "la couverture",
-   "kind": "option",
-   "day": 97
-  },
-  {
    "key": "PO:1c0e46ae04",
    "text": "de cadeaux",
    "kind": "option",
@@ -1496,12 +1814,6 @@
    "text": "au bout du fil",
    "kind": "option",
    "day": 4
-  },
-  {
-   "key": "PO:2146374c52",
-   "text": "si tu sais nager",
-   "kind": "option",
-   "day": 99
   },
   {
    "key": "PO:22a94017fc",
@@ -1600,6 +1912,18 @@
    "day": 78
   },
   {
+   "key": "PO:2f393ce7c9",
+   "text": "elle danse",
+   "kind": "option",
+   "day": 1
+  },
+  {
+   "key": "PO:3088eae4c4",
+   "text": "la rivière",
+   "kind": "option",
+   "day": 32
+  },
+  {
    "key": "PO:3125146a84",
    "text": "une minute",
    "kind": "option",
@@ -1616,12 +1940,6 @@
    "text": "un arbre",
    "kind": "option",
    "day": 28
-  },
-  {
-   "key": "PO:34973d3fe0",
-   "text": "les dernières pages",
-   "kind": "option",
-   "day": 97
   },
   {
    "key": "PO:35bd7c6eb9",
@@ -1664,12 +1982,6 @@
    "text": "les poissons",
    "kind": "option",
    "day": 27
-  },
-  {
-   "key": "PO:3cd9bd727f",
-   "text": "pour Momo",
-   "kind": "option",
-   "day": 32
   },
   {
    "key": "PO:3dc0b856c6",
@@ -1736,12 +2048,6 @@
    "text": "une soupe",
    "kind": "option",
    "day": 25
-  },
-  {
-   "key": "PO:489135bbf7",
-   "text": "ton âge",
-   "kind": "option",
-   "day": 99
   },
   {
    "key": "PO:4ab58e1659",
@@ -1912,16 +2218,16 @@
    "day": 16
   },
   {
-   "key": "PO:5fd3527aca",
-   "text": "son chant",
-   "kind": "option",
-   "day": 1
-  },
-  {
    "key": "PO:5ff0f2a4e1",
    "text": "le mouton",
    "kind": "option",
    "day": 36
+  },
+  {
+   "key": "PO:623bea2442",
+   "text": "des pages",
+   "kind": "option",
+   "day": 97
   },
   {
    "key": "PO:6574dc8244",
@@ -1940,12 +2246,6 @@
    "text": "que la rivière dort",
    "kind": "option",
    "day": 33
-  },
-  {
-   "key": "PO:6972708ca8",
-   "text": "sa couleur",
-   "kind": "option",
-   "day": 1
   },
   {
    "key": "PO:6d56e39521",
@@ -1990,12 +2290,6 @@
    "day": 63
   },
   {
-   "key": "PO:72d3f3b814",
-   "text": "le titre",
-   "kind": "option",
-   "day": 97
-  },
-  {
    "key": "PO:72e3368948",
    "text": "par terre",
    "kind": "option",
@@ -2024,6 +2318,12 @@
    "text": "sur le dos d'un mouton",
    "kind": "option",
    "day": 44
+  },
+  {
+   "key": "PO:79f9955355",
+   "text": "les nuages",
+   "kind": "option",
+   "day": 84
   },
   {
    "key": "PO:7a810491c9",
@@ -2080,6 +2380,12 @@
    "day": 6
   },
   {
+   "key": "PO:7e97d0cf0c",
+   "text": "la reine",
+   "kind": "option",
+   "day": 99
+  },
+  {
    "key": "PO:7f677d9f58",
    "text": "une bulle de fumée rose",
    "kind": "option",
@@ -2116,12 +2422,6 @@
    "day": 5
   },
   {
-   "key": "PO:8361710a15",
-   "text": "boulangère",
-   "kind": "option",
-   "day": 84
-  },
-  {
    "key": "PO:83db1a2726",
    "text": "Momo le caneton",
    "kind": "option",
@@ -2143,7 +2443,7 @@
    "key": "PO:86818228da",
    "text": "elle dort",
    "kind": "option",
-   "day": 5
+   "day": 1
   },
   {
    "key": "PO:8686cf5962",
@@ -2200,12 +2500,6 @@
    "day": 45
   },
   {
-   "key": "PO:8d1ae8a0cd",
-   "text": "son chapeau",
-   "kind": "option",
-   "day": 1
-  },
-  {
    "key": "PO:8d4f4c7caa",
    "text": "la vache",
    "kind": "option",
@@ -2224,12 +2518,6 @@
    "day": 75
   },
   {
-   "key": "PO:925578ec60",
-   "text": "il a dormi un an",
-   "kind": "option",
-   "day": 42
-  },
-  {
    "key": "PO:958d041f47",
    "text": "un chat",
    "kind": "option",
@@ -2246,6 +2534,12 @@
    "text": "la langue des chats",
    "kind": "option",
    "day": 13
+  },
+  {
+   "key": "PO:988520df39",
+   "text": "le gardien du château",
+   "kind": "option",
+   "day": 99
   },
   {
    "key": "PO:98f9a8abae",
@@ -2318,6 +2612,12 @@
    "text": "un oreiller",
    "kind": "option",
    "day": 25
+  },
+  {
+   "key": "PO:a0d25b641f",
+   "text": "le castor",
+   "kind": "option",
+   "day": 32
   },
   {
    "key": "PO:a12034e19e",
@@ -2402,12 +2702,6 @@
    "text": "le plus court",
    "kind": "option",
    "day": 20
-  },
-  {
-   "key": "PO:b21f91d690",
-   "text": "grâce à ses amis",
-   "kind": "option",
-   "day": 42
   },
   {
    "key": "PO:b22c6742dd",
@@ -2506,12 +2800,6 @@
    "day": 33
   },
   {
-   "key": "PO:c05ea4b776",
-   "text": "reine",
-   "kind": "option",
-   "day": 84
-  },
-  {
    "key": "PO:c0926a2dbc",
    "text": "le pompier en peluche",
    "kind": "option",
@@ -2534,12 +2822,6 @@
    "text": "un fil de lumière",
    "kind": "option",
    "day": 3
-  },
-  {
-   "key": "PO:c2545d273a",
-   "text": "si tu sais lire de nouveaux mots",
-   "kind": "option",
-   "day": 99
   },
   {
    "key": "PO:c36131882b",
@@ -2614,6 +2896,12 @@
    "day": 67
   },
   {
+   "key": "PO:cbce1d44ac",
+   "text": "le loup",
+   "kind": "option",
+   "day": 99
+  },
+  {
    "key": "PO:cc0f0cb22e",
    "text": "il est tombé",
    "kind": "option",
@@ -2642,12 +2930,6 @@
    "text": "il mange la tarte",
    "kind": "option",
    "day": 34
-  },
-  {
-   "key": "PO:d3e7f2acbc",
-   "text": "pour la rivière",
-   "kind": "option",
-   "day": 32
   },
   {
    "key": "PO:d400cd9769",
@@ -2752,6 +3034,12 @@
    "day": 30
   },
   {
+   "key": "PO:dddf2fbf82",
+   "text": "les livres trop hauts",
+   "kind": "option",
+   "day": 84
+  },
+  {
    "key": "PO:de07f5005a",
    "text": "avec une grande feuille",
    "kind": "option",
@@ -2774,12 +3062,6 @@
    "text": "trois",
    "kind": "option",
    "day": 53
-  },
-  {
-   "key": "PO:e15dc52429",
-   "text": "pour le castor lui-même",
-   "kind": "option",
-   "day": 32
   },
   {
    "key": "PO:e36463fc50",
@@ -2878,12 +3160,6 @@
    "day": 29
   },
   {
-   "key": "PO:f85db75b7e",
-   "text": "grâce à la pluie",
-   "kind": "option",
-   "day": 42
-  },
-  {
    "key": "PO:f8de08e5cb",
    "text": "trois galets",
    "kind": "option",
@@ -2900,12 +3176,6 @@
    "text": "dans un arbre",
    "kind": "option",
    "day": 46
-  },
-  {
-   "key": "PO:fdcc4a58c5",
-   "text": "gardienne des livres trop hauts",
-   "kind": "option",
-   "day": 84
   },
   {
    "key": "PO:fe661384e0",
@@ -2933,7 +3203,7 @@
   },
   {
    "key": "PQ:001",
-   "text": "Qu'est-ce que l'étoile a retrouvé ?",
+   "text": "Que fait l'étoile quand Paillette souffle dessus ?",
    "kind": "question",
    "day": 1
   },
@@ -3119,7 +3389,7 @@
   },
   {
    "key": "PQ:032",
-   "text": "Pour qui est le dernier cadeau ?",
+   "text": "Qui a préparé les cadeaux ?",
    "kind": "question",
    "day": 32
   },
@@ -3179,7 +3449,7 @@
   },
   {
    "key": "PQ:042",
-   "text": "Pourquoi le mouton va-t-il mieux ?",
+   "text": "Qui était malade ?",
    "kind": "question",
    "day": 42
   },
@@ -3431,7 +3701,7 @@
   },
   {
    "key": "PQ:084",
-   "text": "Quel est le nouveau métier de la girafe ?",
+   "text": "Qu'est-ce que la girafe attrape avec son long cou ?",
    "kind": "question",
    "day": 84
   },
@@ -3509,7 +3779,7 @@
   },
   {
    "key": "PQ:097",
-   "text": "Que manque-t-il au Grand Livre ?",
+   "text": "Qu'est-ce qui manque au Grand Livre ?",
    "kind": "question",
    "day": 97
   },
@@ -3521,7 +3791,7 @@
   },
   {
    "key": "PQ:099",
-   "text": "Que veut savoir le gardien ?",
+   "text": "Qui te lance un défi ?",
    "kind": "question",
    "day": 99
   },
@@ -3532,16 +3802,16 @@
    "day": 100
   },
   {
-   "key": "PS3:006a8228a5",
-   "text": "Lili est ravi.",
-   "kind": "variant",
-   "day": 25
+   "key": "PS3:0042689b04",
+   "text": "Un loup arrive !",
+   "kind": "oral",
+   "day": 54
   },
   {
-   "key": "PS3:00902935c1",
-   "text": "Le chaton a vu un lapin.",
+   "key": "PS3:018f834ab3",
+   "text": "Lili a ru.",
    "kind": "variant",
-   "day": 48
+   "day": 12
   },
   {
    "key": "PS3:0249b6d88a",
@@ -3550,28 +3820,10 @@
    "day": 98
   },
   {
-   "key": "PS3:025904274b",
-   "text": "Il est arbre !",
+   "key": "PS3:02872d7a0f",
+   "text": "La girafe mange une otange.",
    "kind": "variant",
-   "day": 52
-  },
-  {
-   "key": "PS3:02ab474f54",
-   "text": "Les amis ont froid.",
-   "kind": "variant",
-   "day": 68
-  },
-  {
-   "key": "PS3:02bb2ee5e9",
-   "text": "Le fou a roulé.",
-   "kind": "variant",
-   "day": 22
-  },
-  {
-   "key": "PS3:02f3ee91cb",
-   "text": "Lulu belle fête !",
-   "kind": "variant",
-   "day": 70
+   "day": 79
   },
   {
    "key": "PS3:0326537c19",
@@ -3586,46 +3838,28 @@
    "day": 70
   },
   {
-   "key": "PS3:03ad282d99",
-   "text": "Un chat a perdu une dent.",
+   "key": "PS3:03856d9a7e",
+   "text": "C'est un moup !",
    "kind": "variant",
-   "day": 69
+   "day": 54
   },
   {
-   "key": "PS3:03f2a6f594",
-   "text": "Les bois dansent et les chats mangent.",
+   "key": "PS3:03bf580bbd",
+   "text": "Il la cherche dans le râteau.",
    "kind": "variant",
-   "day": 96
+   "day": 97
   },
   {
-   "key": "PS3:041c2aba5f",
-   "text": "Le arbre est sur une étagère.",
+   "key": "PS3:045b5a7a7a",
+   "text": "Un lapin a couru sur le femin.",
    "kind": "variant",
-   "day": 84
+   "day": 47
   },
   {
-   "key": "PS3:046e11b696",
-   "text": "Elle aime la tête par la fenêtre.",
+   "key": "PS3:04a0ea2cbc",
+   "text": "Le chou a rouné.",
    "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:048a530d89",
-   "text": "La abeille a trouvé une bille sous la feuille.",
-   "kind": "variant",
-   "day": 90
-  },
-  {
-   "key": "PS3:04af587780",
-   "text": "Le Momo Livre est sur la table.",
-   "kind": "variant",
-   "day": 100
-  },
-  {
-   "key": "PS3:04b5dcfc01",
-   "text": "Momo a sali.",
-   "kind": "variant",
-   "day": 17
+   "day": 22
   },
   {
    "key": "PS3:04d8146afb",
@@ -3640,22 +3874,40 @@
    "day": 46
   },
   {
-   "key": "PS3:068346b5b7",
-   "text": "Il la aime dans le château.",
+   "key": "PS3:0535c55198",
+   "text": "Le pompier a mal à la lambe.",
+   "kind": "variant",
+   "day": 93
+  },
+  {
+   "key": "PS3:055b598119",
+   "text": "Elle est dans un tivre ?",
    "kind": "variant",
    "day": 97
   },
   {
-   "key": "PS3:07c8b9f48b",
-   "text": "Le loup a avalé avec les lapins.",
+   "key": "PS3:0784db916b",
+   "text": "Un enfant a perdu une pent.",
    "kind": "variant",
-   "day": 56
+   "day": 69
+  },
+  {
+   "key": "PS3:08b31cd410",
+   "text": "Elle lit à la veine.",
+   "kind": "variant",
+   "day": 84
   },
   {
    "key": "PS3:08e8724551",
    "text": "Le vent souffle sur la tente.",
    "kind": "sentence",
    "day": 68
+  },
+  {
+   "key": "PS3:08f2223c2b",
+   "text": "Le vélo est sur le chol.",
+   "kind": "variant",
+   "day": 26
   },
   {
    "key": "PS3:091c93b727",
@@ -3682,16 +3934,22 @@
    "day": 44
   },
   {
+   "key": "PS3:0a60db1375",
+   "text": "Fifi a chéché.",
+   "kind": "variant",
+   "day": 21
+  },
+  {
+   "key": "PS3:0a6d53d49f",
+   "text": "La fille a trouvé une balle sous la feuille.",
+   "kind": "variant",
+   "day": 90
+  },
+  {
    "key": "PS3:0acbf1e8d5",
    "text": "Le loup a un petit bol.",
    "kind": "sentence",
    "day": 56
-  },
-  {
-   "key": "PS3:0af2199d20",
-   "text": "Les amis chantent.",
-   "kind": "variant",
-   "day": 96
   },
   {
    "key": "PS3:0b2ed6cb67",
@@ -3712,22 +3970,10 @@
    "day": 11
   },
   {
-   "key": "PS3:0c81ce8364",
-   "text": "Le ami a une voiture noire.",
-   "kind": "variant",
-   "day": 59
-  },
-  {
    "key": "PS3:0dc24c09f7",
    "text": "Le mouton a fini la soupe.",
    "kind": "sentence",
    "day": 42
-  },
-  {
-   "key": "PS3:0e465c889a",
-   "text": "Un enfant téléphone à un dauphin.",
-   "kind": "variant",
-   "day": 94
   },
   {
    "key": "PS3:0e8b933528",
@@ -3736,10 +3982,22 @@
    "day": 84
   },
   {
-   "key": "PS3:0eccd98a5a",
-   "text": "Le Lulu Livre est sur la table.",
+   "key": "PS3:0e9c8b2c4b",
+   "text": "La girafe a un manteau route.",
    "kind": "variant",
-   "day": 100
+   "day": 80
+  },
+  {
+   "key": "PS3:0f371ed5fb",
+   "text": "Elle passe la tête par la senêtre.",
+   "kind": "variant",
+   "day": 84
+  },
+  {
+   "key": "PS3:0f882097bf",
+   "text": "Une abeille est sur la jeuille.",
+   "kind": "variant",
+   "day": 88
   },
   {
    "key": "PS3:0fdb2ac2aa",
@@ -3748,10 +4006,34 @@
    "day": 94
   },
   {
-   "key": "PS3:102d843f91",
-   "text": "Le chat a pris les pages.",
+   "key": "PS3:103f5cb4d7",
+   "text": "La reine mange un râteau.",
    "kind": "variant",
-   "day": 98
+   "day": 84
+  },
+  {
+   "key": "PS3:10a38ee18f",
+   "text": "Fifi a filé sur le chi.",
+   "kind": "variant",
+   "day": 28
+  },
+  {
+   "key": "PS3:115594895f",
+   "text": "Quelle belle tête !",
+   "kind": "variant",
+   "day": 70
+  },
+  {
+   "key": "PS3:117be12622",
+   "text": "Le cochon a cajé le café.",
+   "kind": "variant",
+   "day": 46
+  },
+  {
+   "key": "PS3:11d1a11d47",
+   "text": "Un crabe est sur la sable.",
+   "kind": "variant",
+   "day": 51
   },
   {
    "key": "PS3:12550c70e9",
@@ -3778,40 +4060,34 @@
    "day": 12
   },
   {
-   "key": "PS3:14a13df03c",
-   "text": "Lulu a raté le pâté.",
+   "key": "PS3:13f9ac2a47",
+   "text": "La chèvre est à la sête.",
    "kind": "variant",
-   "day": 31
+   "day": 61
   },
   {
-   "key": "PS3:15135dd385",
-   "text": "C'est arbre !",
-   "kind": "variant",
-   "day": 55
-  },
-  {
-   "key": "PS3:15536df6b3",
-   "text": "Il a i, il a ri !",
-   "kind": "variant",
-   "day": 6
-  },
-  {
-   "key": "PS3:1589764ed4",
-   "text": "Mon bain a du pain dans la main.",
-   "kind": "variant",
-   "day": 91
-  },
-  {
-   "key": "PS3:16365095c1",
-   "text": "Elle arbre dans la mare.",
-   "kind": "variant",
-   "day": 66
-  },
-  {
-   "key": "PS3:163f357138",
-   "text": "Le dansent a pris les pages.",
+   "key": "PS3:143fbb001a",
+   "text": "Une page est dans la risière.",
    "kind": "variant",
    "day": 98
+  },
+  {
+   "key": "PS3:14fe0e85bc",
+   "text": "Le père de Momo a une crêpe sur la tante.",
+   "kind": "variant",
+   "day": 62
+  },
+  {
+   "key": "PS3:1515252856",
+   "text": "Momo a li.",
+   "kind": "variant",
+   "day": 12
+  },
+  {
+   "key": "PS3:15b1eed9fd",
+   "text": "Le crocodile a une cralate.",
+   "kind": "variant",
+   "day": 52
   },
   {
    "key": "PS3:16c51cbd8d",
@@ -3820,22 +4096,46 @@
    "day": 33
   },
   {
-   "key": "PS3:170da4fbb7",
-   "text": "Le balai a un beau chapeau.",
+   "key": "PS3:16ef6387c3",
+   "text": "Le sama a mal.",
    "kind": "variant",
-   "day": 73
+   "day": 19
   },
   {
-   "key": "PS3:18db1d13b8",
-   "text": "Le an passe.",
+   "key": "PS3:17a2d8f4ef",
+   "text": "Le lama a fini le meru.",
    "kind": "variant",
-   "day": 93
+   "day": 20
   },
   {
-   "key": "PS3:1960e910eb",
-   "text": "Lulu est sur le vélo et Fifi a ri.",
+   "key": "PS3:17ceacc09f",
+   "text": "La girafe aiche les livres.",
    "kind": "variant",
-   "day": 27
+   "day": 84
+  },
+  {
+   "key": "PS3:18b4bc9e34",
+   "text": "Une mouche est sur la marte.",
+   "kind": "variant",
+   "day": 34
+  },
+  {
+   "key": "PS3:19cc1e71fc",
+   "text": "Le mion a une prune.",
+   "kind": "variant",
+   "day": 42
+  },
+  {
+   "key": "PS3:19f7931760",
+   "text": "Fifi a rilé.",
+   "kind": "variant",
+   "day": 16
+  },
+  {
+   "key": "PS3:1a9de9b378",
+   "text": "Les petits lapins sont dans la camane.",
+   "kind": "variant",
+   "day": 56
   },
   {
    "key": "PS3:1ae337389a",
@@ -3844,22 +4144,28 @@
    "day": 48
   },
   {
-   "key": "PS3:1b6d182399",
-   "text": "Le lu a roulé sur le mur.",
+   "key": "PS3:1b1c751fa0",
+   "text": "Momo a ralé.",
    "kind": "variant",
-   "day": 23
+   "day": 10
   },
   {
-   "key": "PS3:1c31d39531",
-   "text": "Les chats sont sur le canapé.",
+   "key": "PS3:1b9f492b63",
+   "text": "Momo est rafi.",
    "kind": "variant",
-   "day": 55
+   "day": 25
   },
   {
-   "key": "PS3:1cbd08fcff",
-   "text": "Momo a poli le vélo.",
+   "key": "PS3:1c3cff6e5c",
+   "text": "Le bébé a un dé et une balane.",
    "kind": "variant",
-   "day": 30
+   "day": 50
+  },
+  {
+   "key": "PS3:1c6be757b7",
+   "text": "Le vent a pris les fages.",
+   "kind": "variant",
+   "day": 98
   },
   {
    "key": "PS3:1d208e4fd0",
@@ -3868,22 +4174,10 @@
    "day": 100
   },
   {
-   "key": "PS3:1d515ca40e",
-   "text": "Le manger a une échelle.",
+   "key": "PS3:1d518f94ad",
+   "text": "Le roi et la reine danchent.",
    "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:1db413670b",
-   "text": "Le melon est sur le melon.",
-   "kind": "variant",
-   "day": 35
-  },
-  {
-   "key": "PS3:1dcf7e4366",
-   "text": "Une lave est sur la tarte.",
-   "kind": "variant",
-   "day": 34
+   "day": 100
   },
   {
    "key": "PS3:1e2689d2c6",
@@ -3892,10 +4186,22 @@
    "day": 12
   },
   {
-   "key": "PS3:201dca6373",
-   "text": "Le balai est ravi.",
+   "key": "PS3:1e45d0b168",
+   "text": "Le loup a un petit sol.",
    "kind": "variant",
-   "day": 97
+   "day": 56
+  },
+  {
+   "key": "PS3:1ec1b9ee55",
+   "text": "Momo va chez le choulanger.",
+   "kind": "variant",
+   "day": 82
+  },
+  {
+   "key": "PS3:1eefa41122",
+   "text": "Le boulanger a un gros nez touge.",
+   "kind": "variant",
+   "day": 83
   },
   {
    "key": "PS3:20223df5a4",
@@ -3904,10 +4210,34 @@
    "day": 92
   },
   {
+   "key": "PS3:20ad6f893d",
+   "text": "Le vent souffle sur la tête.",
+   "kind": "variant",
+   "day": 68
+  },
+  {
+   "key": "PS3:20dda01e69",
+   "text": "Le roi est rasi.",
+   "kind": "variant",
+   "day": 97
+  },
+  {
+   "key": "PS3:2132393352",
+   "text": "Les lapins ont vi.",
+   "kind": "variant",
+   "day": 56
+  },
+  {
    "key": "PS3:213d62b883",
    "text": "C'est un loup !",
    "kind": "sentence",
    "day": 54
+  },
+  {
+   "key": "PS3:21b12e1f79",
+   "text": "Un éléphant méléphone à un dauphin.",
+   "kind": "variant",
+   "day": 94
   },
   {
    "key": "PS3:21be5f14a9",
@@ -3916,10 +4246,10 @@
    "day": 28
   },
   {
-   "key": "PS3:2215bd2e2a",
-   "text": "Le chaton a dormi sur une dune.",
+   "key": "PS3:22411a2a36",
+   "text": "Le lapin a filé sur le femin.",
    "kind": "variant",
-   "day": 40
+   "day": 48
   },
   {
    "key": "PS3:226870f526",
@@ -3928,34 +4258,40 @@
    "day": 14
   },
   {
-   "key": "PS3:2302e794c7",
-   "text": "Il a dé sur la dune !",
-   "kind": "variant",
-   "day": 42
-  },
-  {
    "key": "PS3:2309eedcff",
    "text": "C'est la fête !",
    "kind": "sentence",
    "day": 70
   },
   {
-   "key": "PS3:232b646ddc",
-   "text": "Le fa a mal.",
-   "kind": "variant",
-   "day": 19
-  },
-  {
    "key": "PS3:23834cf2cf",
    "text": "Lili a lu.",
+   "kind": "sentence",
+   "day": 12
+  },
+  {
+   "key": "PS3:23b833f079",
+   "text": "Le nâté est pour Momo.",
    "kind": "variant",
-   "day": 9
+   "day": 32
+  },
+  {
+   "key": "PS3:2497f88713",
+   "text": "Quelle balle journée !",
+   "kind": "variant",
+   "day": 84
   },
   {
    "key": "PS3:249cbea103",
    "text": "Le mouton de Julie est malade.",
    "kind": "sentence",
    "day": 42
+  },
+  {
+   "key": "PS3:24c0a66f6e",
+   "text": "Une lumière laillit !",
+   "kind": "variant",
+   "day": 100
   },
   {
    "key": "PS3:24c91bdd71",
@@ -3970,46 +4306,40 @@
    "day": 28
   },
   {
-   "key": "PS3:25ab304729",
-   "text": "Les bois chantent ensemble.",
+   "key": "PS3:2560782808",
+   "text": "Ils marchent très foin.",
    "kind": "variant",
-   "day": 100
+   "day": 98
   },
   {
-   "key": "PS3:264206fe62",
-   "text": "Le loup a fier du feu.",
+   "key": "PS3:25c2e15db9",
+   "text": "Le garçon a une glace à la cetise.",
    "kind": "variant",
-   "day": 81
+   "day": 77
   },
   {
-   "key": "PS3:27b864c80c",
-   "text": "Le bé a une banane.",
+   "key": "PS3:27582a3b04",
+   "text": "Il est très mier.",
    "kind": "variant",
-   "day": 49
+   "day": 69
   },
   {
-   "key": "PS3:2941e3bcc6",
-   "text": "Le lo est sur le sol.",
+   "key": "PS3:27be982bc7",
+   "text": "Le chaton est sur le velon.",
    "kind": "variant",
-   "day": 26
+   "day": 35
   },
   {
-   "key": "PS3:2aee448d83",
-   "text": "Le lit chat dort sur le tapis.",
+   "key": "PS3:28274b38f0",
+   "text": "Le chou a soulé sur le mur.",
    "kind": "variant",
-   "day": 53
+   "day": 23
   },
   {
-   "key": "PS3:2af6666773",
-   "text": "La arbre aime le lait.",
+   "key": "PS3:28dbf5747a",
+   "text": "Julie a une jolie lupe.",
    "kind": "variant",
-   "day": 71
-  },
-  {
-   "key": "PS3:2afb1c5501",
-   "text": "Le goûter a une échelle.",
-   "kind": "variant",
-   "day": 84
+   "day": 37
   },
   {
    "key": "PS3:2b15cb1d8e",
@@ -4018,40 +4348,22 @@
    "day": 42
   },
   {
-   "key": "PS3:2bb648e399",
-   "text": "Le jeton de maman est sur le mouton.",
+   "key": "PS3:2bb3c8fe4b",
+   "text": "Les enfants ont une nomme.",
    "kind": "variant",
-   "day": 44
+   "day": 70
+  },
+  {
+   "key": "PS3:2bba340112",
+   "text": "Le chou a soulé.",
+   "kind": "variant",
+   "day": 22
   },
   {
    "key": "PS3:2bbbb588ce",
    "text": "Le vent souffle sur les tentes.",
    "kind": "sentence",
    "day": 70
-  },
-  {
-   "key": "PS3:2bc6536a1e",
-   "text": "Le balai a perdu une lettre.",
-   "kind": "variant",
-   "day": 97
-  },
-  {
-   "key": "PS3:2cd4324a09",
-   "text": "Un chaton a vu une plume et une prune.",
-   "kind": "variant",
-   "day": 41
-  },
-  {
-   "key": "PS3:2d3a42ebe3",
-   "text": "Le an a vu un lapin.",
-   "kind": "variant",
-   "day": 48
-  },
-  {
-   "key": "PS3:2d5ddc09b0",
-   "text": "Une aime est dans la prairie.",
-   "kind": "variant",
-   "day": 98
   },
   {
    "key": "PS3:2e45ab8730",
@@ -4078,16 +4390,10 @@
    "day": 51
   },
   {
-   "key": "PS3:2fadba748e",
-   "text": "Le an est loin.",
+   "key": "PS3:30cf59ea26",
+   "text": "Papi a poli le vépo.",
    "kind": "variant",
-   "day": 95
-  },
-  {
-   "key": "PS3:3028e9a4d2",
-   "text": "La arbre mange une orange.",
-   "kind": "variant",
-   "day": 79
+   "day": 30
   },
   {
    "key": "PS3:30ee05b9dd",
@@ -4096,16 +4402,16 @@
    "day": 72
   },
   {
-   "key": "PS3:310fb6c695",
-   "text": "Momo a mal ? Momo rira.",
+   "key": "PS3:31aac38820",
+   "text": "Le cheval est ravi et Momo a si.",
    "kind": "variant",
-   "day": 11
+   "day": 26
   },
   {
-   "key": "PS3:31ca1f4550",
-   "text": "Une mouche est sur la lune.",
+   "key": "PS3:328868dc58",
+   "text": "Le soir, ils ont toutes les fages.",
    "kind": "variant",
-   "day": 33
+   "day": 98
   },
   {
    "key": "PS3:32bf90d365",
@@ -4126,52 +4432,40 @@
    "day": 79
   },
   {
-   "key": "PS3:344cab417f",
-   "text": "Le fier, ils ont toutes les pages.",
+   "key": "PS3:33f19c62e3",
+   "text": "Il est bien caché dans le coin.",
    "kind": "variant",
-   "day": 98
+   "day": 95
   },
   {
-   "key": "PS3:3461c83d19",
-   "text": "Le beau est beau.",
+   "key": "PS3:365fc44811",
+   "text": "Les chiens dansent et les chats rangent.",
    "kind": "variant",
-   "day": 74
+   "day": 96
   },
   {
-   "key": "PS3:35b3bed9d2",
-   "text": "Une aime est sur la montagne.",
+   "key": "PS3:378c71bf34",
+   "text": "Il veut un râteau.",
    "kind": "variant",
-   "day": 98
+   "day": 82
   },
   {
-   "key": "PS3:36737e943f",
-   "text": "Le fou est mou et salé.",
+   "key": "PS3:37b2dcff1d",
+   "text": "Le mouton a fini la souche.",
    "kind": "variant",
-   "day": 28
+   "day": 42
   },
   {
-   "key": "PS3:367bad95f5",
-   "text": "Les amis ont une pomme.",
+   "key": "PS3:384d93ef52",
+   "text": "Le poisson est dans la cassebole !",
    "kind": "variant",
-   "day": 70
+   "day": 76
   },
   {
-   "key": "PS3:37665a6c3d",
-   "text": "Lili est très fier.",
+   "key": "PS3:386acba0eb",
+   "text": "Il est bien caché dans le feu.",
    "kind": "variant",
-   "day": 100
-  },
-  {
-   "key": "PS3:377acb8169",
-   "text": "Momo a gagné la course.",
-   "kind": "variant",
-   "day": 87
-  },
-  {
-   "key": "PS3:38d945c828",
-   "text": "La arbre a une belle robe.",
-   "kind": "variant",
-   "day": 70
+   "day": 95
   },
   {
    "key": "PS3:39ad54e33a",
@@ -4180,58 +4474,70 @@
    "day": 56
   },
   {
+   "key": "PS3:39bd3511b6",
+   "text": "Il a lu ! Il a mamé !",
+   "kind": "variant",
+   "day": 13
+  },
+  {
    "key": "PS3:3a5820bfc1",
    "text": "Les petits lapins sont dans la cabane.",
    "kind": "sentence",
    "day": 56
   },
   {
-   "key": "PS3:3adc3c0b5a",
-   "text": "Les bois ont une pomme.",
+   "key": "PS3:3b6d0aa8fd",
+   "text": "La chaupe a chaud.",
+   "kind": "variant",
+   "day": 66
+  },
+  {
+   "key": "PS3:3cdbe20900",
+   "text": "Le chou a roulé sur le véfo.",
+   "kind": "variant",
+   "day": 28
+  },
+  {
+   "key": "PS3:3d51771dff",
+   "text": "Les enfants fantent.",
+   "kind": "variant",
+   "day": 96
+  },
+  {
+   "key": "PS3:3d5f34fcf9",
+   "text": "Le pantalon de maman est sur le souton.",
+   "kind": "variant",
+   "day": 44
+  },
+  {
+   "key": "PS3:3e3f51461e",
+   "text": "L'autruche taute.",
    "kind": "variant",
    "day": 70
   },
   {
-   "key": "PS3:3b1470ac46",
-   "text": "Un banane est sur la table.",
+   "key": "PS3:3ee3be4525",
+   "text": "Le chou est fifi !",
    "kind": "variant",
-   "day": 51
+   "day": 28
   },
   {
-   "key": "PS3:3c802a276a",
-   "text": "Lulu, toc, toc !",
+   "key": "PS3:3f07a338ad",
+   "text": "Un agneau mignon est sur la monjagne.",
    "kind": "variant",
-   "day": 56
+   "day": 86
   },
   {
-   "key": "PS3:3ca92ab10c",
-   "text": "Lulu a gagné la course.",
+   "key": "PS3:3f0a6d8517",
+   "text": "Les mondes fantent ensemble.",
    "kind": "variant",
-   "day": 87
+   "day": 100
   },
   {
-   "key": "PS3:3cf52e977b",
-   "text": "Momo belle fête !",
+   "key": "PS3:3f1142bcce",
+   "text": "Papa est sur le vépo.",
    "kind": "variant",
-   "day": 70
-  },
-  {
-   "key": "PS3:3d0c99977b",
-   "text": "Le lira a mal.",
-   "kind": "variant",
-   "day": 19
-  },
-  {
-   "key": "PS3:3f5ead34e5",
-   "text": "Lulu est sur le canapé avec Lulu.",
-   "kind": "variant",
-   "day": 45
-  },
-  {
-   "key": "PS3:3f6dbceb28",
-   "text": "Le lu est mou.",
-   "kind": "variant",
-   "day": 25
+   "day": 29
   },
   {
    "key": "PS3:3f9062aba3",
@@ -4240,34 +4546,10 @@
    "day": 42
   },
   {
-   "key": "PS3:3fa45c49c6",
-   "text": "Le chaton a dormi.",
+   "key": "PS3:41056955a2",
+   "text": "Le mouton a lormi.",
    "kind": "variant",
    "day": 42
-  },
-  {
-   "key": "PS3:40151098e1",
-   "text": "Les chats de Momo partent les chercher.",
-   "kind": "variant",
-   "day": 98
-  },
-  {
-   "key": "PS3:40c8450e1d",
-   "text": "Il a cheval.",
-   "kind": "variant",
-   "day": 42
-  },
-  {
-   "key": "PS3:411c94678c",
-   "text": "Momo rois sont dans la voiture.",
-   "kind": "variant",
-   "day": 60
-  },
-  {
-   "key": "PS3:4160165736",
-   "text": "Et ami, tu lis les livres !",
-   "kind": "variant",
-   "day": 100
   },
   {
    "key": "PS3:4232cea331",
@@ -4276,27 +4558,15 @@
    "day": 8
   },
   {
+   "key": "PS3:42555af1ca",
+   "text": "Le cheval a lavé le véfo.",
+   "kind": "variant",
+   "day": 24
+  },
+  {
    "key": "PS3:42a9ada841",
    "text": "Les souris sont sur le canapé.",
    "kind": "sentence",
-   "day": 55
-  },
-  {
-   "key": "PS3:432d91167f",
-   "text": "Le avalé est pour Momo.",
-   "kind": "variant",
-   "day": 32
-  },
-  {
-   "key": "PS3:43b0d23feb",
-   "text": "Les amis sont sur le canapé.",
-   "kind": "variant",
-   "day": 55
-  },
-  {
-   "key": "PS3:43b6529c22",
-   "text": "C'est banane !",
-   "kind": "variant",
    "day": 55
   },
   {
@@ -4306,22 +4576,22 @@
    "day": 21
   },
   {
-   "key": "PS3:43f20dcae2",
-   "text": "Le jeton a une prune.",
+   "key": "PS3:43f412ec6c",
+   "text": "Momo a lal.",
    "kind": "variant",
-   "day": 42
+   "day": 8
   },
   {
-   "key": "PS3:446c7b18b2",
-   "text": "Elle est dans un aime ?",
+   "key": "PS3:4410170a44",
+   "text": "Lulu a li, Momo a ri.",
    "kind": "variant",
-   "day": 97
+   "day": 14
   },
   {
-   "key": "PS3:4474bf5d42",
-   "text": "Le boulanger joue du tambour dans la chambre.",
+   "key": "PS3:44f1544c4e",
+   "text": "Les envants ont une pomme.",
    "kind": "variant",
-   "day": 92
+   "day": 70
   },
   {
    "key": "PS3:4562b84477",
@@ -4342,27 +4612,45 @@
    "day": 93
   },
   {
+   "key": "PS3:470ad02a17",
+   "text": "C'est le moup !",
+   "kind": "variant",
+   "day": 56
+  },
+  {
+   "key": "PS3:4717e17ff7",
+   "text": "La chèvre a une belle fobe.",
+   "kind": "variant",
+   "day": 70
+  },
+  {
+   "key": "PS3:47aa2f2877",
+   "text": "Qui a pilé le masque ?",
+   "kind": "variant",
+   "day": 58
+  },
+  {
+   "key": "PS3:47b032ec4b",
+   "text": "Il a sal.",
+   "kind": "variant",
+   "day": 42
+  },
+  {
    "key": "PS3:47b8fc849f",
    "text": "Le pompier a mal à la jambe.",
    "kind": "sentence",
    "day": 93
   },
   {
-   "key": "PS3:47f3af79eb",
-   "text": "La arbre aime les livres.",
-   "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:4824def61e",
-   "text": "C'est un bouche !",
-   "kind": "variant",
-   "day": 58
-  },
-  {
    "key": "PS3:48b91021bd",
    "text": "Le chou a roulé sur le vélo.",
    "kind": "sentence",
+   "day": 28
+  },
+  {
+   "key": "PS3:48d881ab9f",
+   "text": "Le chou est mou et sali.",
+   "kind": "variant",
    "day": 28
   },
   {
@@ -4372,16 +4660,22 @@
    "day": 73
   },
   {
-   "key": "PS3:49db1c54db",
-   "text": "Momo, un ours brun a mis du parfum.",
-   "kind": "variant",
-   "day": 85
-  },
-  {
    "key": "PS3:4a238c381a",
    "text": "Fifi a séché.",
    "kind": "sentence",
    "day": 21
+  },
+  {
+   "key": "PS3:4a266beea2",
+   "text": "Le serpent entre dans la tante.",
+   "kind": "variant",
+   "day": 67
+  },
+  {
+   "key": "PS3:4a4d3bc8b6",
+   "text": "Le chou est rou.",
+   "kind": "variant",
+   "day": 25
   },
   {
    "key": "PS3:4a8727afc6",
@@ -4396,40 +4690,16 @@
    "day": 53
   },
   {
-   "key": "PS3:4b5cd6da2b",
-   "text": "La aime a le livre !",
+   "key": "PS3:4c0a66dbfd",
+   "text": "Momo est sur le canaté avec Lulu.",
    "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:4bd2ac3868",
-   "text": "Les amis ont ri.",
-   "kind": "variant",
-   "day": 56
-  },
-  {
-   "key": "PS3:4be22021ae",
-   "text": "Un melon a vu un mouton.",
-   "kind": "variant",
-   "day": 36
+   "day": 45
   },
   {
    "key": "PS3:4c3feaced6",
    "text": "Julie a une soupe.",
    "kind": "sentence",
    "day": 42
-  },
-  {
-   "key": "PS3:4cc32efda8",
-   "text": "Le aucun passe.",
-   "kind": "variant",
-   "day": 93
-  },
-  {
-   "key": "PS3:4cc547e76d",
-   "text": "Les amis lapins sont dans la cabane.",
-   "kind": "variant",
-   "day": 56
   },
   {
    "key": "PS3:4cda2a9e5f",
@@ -4444,22 +4714,22 @@
    "day": 84
   },
   {
-   "key": "PS3:4d3a954d75",
-   "text": "Momo a filé sur le chou.",
+   "key": "PS3:4d7b4bfb55",
+   "text": "C'est la tête !",
    "kind": "variant",
-   "day": 28
+   "day": 70
   },
   {
    "key": "PS3:4e0ff006bf",
    "text": "Lulu a ramé.",
-   "kind": "variant",
-   "day": 10
+   "kind": "sentence",
+   "day": 14
   },
   {
-   "key": "PS3:4edbcd84ed",
-   "text": "Le boulanger a mal à la jambe.",
+   "key": "PS3:4e2510c8ef",
+   "text": "Le cheval est mavi.",
    "kind": "variant",
-   "day": 93
+   "day": 28
   },
   {
    "key": "PS3:4f2ec63d85",
@@ -4468,10 +4738,10 @@
    "day": 56
   },
   {
-   "key": "PS3:4f3bad5e9a",
-   "text": "La arbre a le livre !",
+   "key": "PS3:4f4646604c",
+   "text": "Il a du tucre ?",
    "kind": "variant",
-   "day": 84
+   "day": 56
   },
   {
    "key": "PS3:4f578045d4",
@@ -4480,52 +4750,16 @@
    "day": 78
   },
   {
-   "key": "PS3:4f862a39d2",
-   "text": "Il a i ? Lili a ri !",
-   "kind": "variant",
-   "day": 7
-  },
-  {
-   "key": "PS3:5092a2b07f",
-   "text": "Une abeille jaillit !",
-   "kind": "variant",
-   "day": 100
-  },
-  {
-   "key": "PS3:50e1c7c25d",
-   "text": "Momo a ri, Momo a ri.",
-   "kind": "variant",
-   "day": 14
-  },
-  {
    "key": "PS3:51283ad207",
    "text": "La chèvre a une belle robe.",
    "kind": "sentence",
    "day": 70
   },
   {
-   "key": "PS3:518b24b20f",
-   "text": "Le fou est mou.",
+   "key": "PS3:516c900e8b",
+   "text": "C'est la faute !",
    "kind": "variant",
-   "day": 25
-  },
-  {
-   "key": "PS3:518fe0c4f1",
-   "text": "Le lu a roulé sur le sol.",
-   "kind": "variant",
-   "day": 28
-  },
-  {
-   "key": "PS3:51dfd85499",
-   "text": "Lulu a fini.",
-   "kind": "variant",
-   "day": 18
-  },
-  {
-   "key": "PS3:520d43cff6",
-   "text": "Une araignée est sur la feuille.",
-   "kind": "variant",
-   "day": 88
+   "day": 70
   },
   {
    "key": "PS3:5292a27b70",
@@ -4534,34 +4768,70 @@
    "day": 38
   },
   {
+   "key": "PS3:52f50138a8",
+   "text": "Une aleille est sur la feuille.",
+   "kind": "variant",
+   "day": 88
+  },
+  {
+   "key": "PS3:531eee6eb6",
+   "text": "Le vent souffle sur les tenves.",
+   "kind": "variant",
+   "day": 70
+  },
+  {
+   "key": "PS3:53c1a45213",
+   "text": "Le chou est chini !",
+   "kind": "variant",
+   "day": 28
+  },
+  {
    "key": "PS3:53f87129e7",
    "text": "Lulu rit.",
    "kind": "oral",
    "day": 12
   },
   {
-   "key": "PS3:553f910997",
-   "text": "Le jeton a dormi sur une dune.",
+   "key": "PS3:5414247334",
+   "text": "Sami a sali.",
    "kind": "variant",
-   "day": 40
+   "day": 15
   },
   {
-   "key": "PS3:573908b1ab",
-   "text": "Lili a mal.",
+   "key": "PS3:55a01e84eb",
+   "text": "L'autruche saute sur une auto vaune.",
    "kind": "variant",
-   "day": 8
+   "day": 65
   },
   {
-   "key": "PS3:5783d986bb",
-   "text": "La arbre est très grande.",
+   "key": "PS3:55e34d2bb6",
+   "text": "Et toi, tu lis les vivres !",
+   "kind": "variant",
+   "day": 100
+  },
+  {
+   "key": "PS3:5600eff548",
+   "text": "Lulu a mal ? Momo mira.",
+   "kind": "variant",
+   "day": 11
+  },
+  {
+   "key": "PS3:56d9a42e14",
+   "text": "Le boulanger a une évelle.",
+   "kind": "variant",
+   "day": 84
+  },
+  {
+   "key": "PS3:5784d0b57a",
+   "text": "Elle aime la mur.",
    "kind": "variant",
    "day": 72
   },
   {
-   "key": "PS3:57877ce455",
-   "text": "Lulu a ri à Lulu.",
+   "key": "PS3:57be798128",
+   "text": "Elle est dans un lèvre ?",
    "kind": "variant",
-   "day": 14
+   "day": 97
   },
   {
    "key": "PS3:58595a4f2a",
@@ -4570,22 +4840,16 @@
    "day": 100
   },
   {
-   "key": "PS3:587f83dd14",
-   "text": "Momo, toc, toc !",
+   "key": "PS3:58940e857e",
+   "text": "Momo a raté le nâté.",
    "kind": "variant",
-   "day": 56
+   "day": 31
   },
   {
-   "key": "PS3:594c0ba836",
-   "text": "Le loup a un lit bol.",
+   "key": "PS3:59615b697d",
+   "text": "La girafe a le tivre !",
    "kind": "variant",
-   "day": 56
-  },
-  {
-   "key": "PS3:599b02e099",
-   "text": "Le fa a fini le menu.",
-   "kind": "variant",
-   "day": 20
+   "day": 84
   },
   {
    "key": "PS3:59d104d1cf",
@@ -4594,10 +4858,10 @@
    "day": 86
   },
   {
-   "key": "PS3:5a1fd41695",
-   "text": "Lulu place les pages dans le livre.",
+   "key": "PS3:5a4ae013a6",
+   "text": "Les chapins sont cachés.",
    "kind": "variant",
-   "day": 100
+   "day": 56
   },
   {
    "key": "PS3:5a55edfdbc",
@@ -4606,10 +4870,22 @@
    "day": 61
   },
   {
-   "key": "PS3:5bf1702af7",
-   "text": "Lulu a une soupe.",
+   "key": "PS3:5ac5d702e7",
+   "text": "Le lutin a vu un sapin.",
    "kind": "variant",
-   "day": 42
+   "day": 48
+  },
+  {
+   "key": "PS3:5b7f5c85de",
+   "text": "Le vent souffle sur la tante.",
+   "kind": "variant",
+   "day": 68
+  },
+  {
+   "key": "PS3:5c1315a9f2",
+   "text": "Elle aime la per.",
+   "kind": "variant",
+   "day": 72
   },
   {
    "key": "PS3:5c6eaa1c72",
@@ -4618,16 +4894,34 @@
    "day": 84
   },
   {
-   "key": "PS3:5e397cd58e",
-   "text": "Le bonbon est dans la casserole !",
-   "kind": "variant",
-   "day": 76
-  },
-  {
    "key": "PS3:5e5a409280",
    "text": "Julie a une jolie jupe.",
    "kind": "sentence",
    "day": 37
+  },
+  {
+   "key": "PS3:5ee98975d8",
+   "text": "Le crocodile a une cravame.",
+   "kind": "variant",
+   "day": 52
+  },
+  {
+   "key": "PS3:5eec81cb4c",
+   "text": "Le pompier joue du tambour dans la sambre.",
+   "kind": "variant",
+   "day": 92
+  },
+  {
+   "key": "PS3:5ef00bb7b4",
+   "text": "Non, elle est sous le tajis !",
+   "kind": "variant",
+   "day": 97
+  },
+  {
+   "key": "PS3:5f1a82507f",
+   "text": "Les envants ont froid.",
+   "kind": "variant",
+   "day": 68
   },
   {
    "key": "PS3:5f58652ca7",
@@ -4636,34 +4930,22 @@
    "day": 98
   },
   {
-   "key": "PS3:5fd9500582",
-   "text": "Lulu a vu le chou.",
+   "key": "PS3:5f6f73523e",
+   "text": "Le Grand Livre est sur la tableau.",
+   "kind": "variant",
+   "day": 100
+  },
+  {
+   "key": "PS3:5fab33e09f",
+   "text": "Le chou a roulé sur le mélo.",
    "kind": "variant",
    "day": 28
-  },
-  {
-   "key": "PS3:60095db08f",
-   "text": "Les chats ont ri.",
-   "kind": "variant",
-   "day": 56
-  },
-  {
-   "key": "PS3:6049d087fa",
-   "text": "Il a du banane ?",
-   "kind": "variant",
-   "day": 56
   },
   {
    "key": "PS3:606732f76f",
    "text": "Momo a ri, ri, ri !",
    "kind": "sentence",
    "day": 14
-  },
-  {
-   "key": "PS3:60722e1a2a",
-   "text": "La aime mange une orange.",
-   "kind": "variant",
-   "day": 79
   },
   {
    "key": "PS3:61c62172fa",
@@ -4690,22 +4972,16 @@
    "day": 32
   },
   {
-   "key": "PS3:62a9baaa3c",
-   "text": "Le lu a roulé sur le vélo.",
+   "key": "PS3:626c6a065a",
+   "text": "Les chiens dansent et les chaton mangent.",
    "kind": "variant",
-   "day": 28
+   "day": 96
   },
   {
-   "key": "PS3:62b2d8a27d",
-   "text": "Le chaton est dans la casserole !",
+   "key": "PS3:6374d15b81",
+   "text": "Le loup a peur du jeu.",
    "kind": "variant",
-   "day": 76
-  },
-  {
-   "key": "PS3:62e7eb79e1",
-   "text": "Le chat chat dort sur le tapis.",
-   "kind": "variant",
-   "day": 53
+   "day": 81
   },
   {
    "key": "PS3:644ea0807f",
@@ -4714,22 +4990,16 @@
    "day": 71
   },
   {
-   "key": "PS3:64c7285ded",
-   "text": "Le fou est pour Fifi.",
+   "key": "PS3:648ca58a51",
+   "text": "Lulu a mal ? Momo lira.",
    "kind": "variant",
-   "day": 32
+   "day": 11
   },
   {
-   "key": "PS3:65e338dc60",
-   "text": "Momo marchent très loin.",
+   "key": "PS3:654b773dfb",
+   "text": "Le train page.",
    "kind": "variant",
-   "day": 98
-  },
-  {
-   "key": "PS3:65edff3fdb",
-   "text": "Une aime est sur la feuille.",
-   "kind": "variant",
-   "day": 88
+   "day": 93
   },
   {
    "key": "PS3:66a00185ec",
@@ -4738,10 +5008,16 @@
    "day": 96
   },
   {
-   "key": "PS3:67b4595c52",
-   "text": "Le chi a une voiture noire.",
+   "key": "PS3:66c4298d53",
+   "text": "Le choulanger a une échelle.",
    "kind": "variant",
-   "day": 59
+   "day": 84
+  },
+  {
+   "key": "PS3:675b90c828",
+   "text": "La chèvre a une belle roche.",
+   "kind": "variant",
+   "day": 70
   },
   {
    "key": "PS3:67c7efed6b",
@@ -4750,21 +5026,9 @@
    "day": 83
   },
   {
-   "key": "PS3:682bdcc562",
-   "text": "Le jeton a dormi.",
-   "kind": "variant",
-   "day": 42
-  },
-  {
    "key": "PS3:685d6bea6a",
    "text": "Momo place les pages dans le livre.",
    "kind": "sentence",
-   "day": 100
-  },
-  {
-   "key": "PS3:6897b74738",
-   "text": "Les bois jouent dans le jardin.",
-   "kind": "variant",
    "day": 100
   },
   {
@@ -4774,10 +5038,16 @@
    "day": 9
   },
   {
-   "key": "PS3:68d966c5f1",
-   "text": "Le animal a lavé le vélo.",
+   "key": "PS3:691b5ccb76",
+   "text": "Une page est dans la praichie.",
    "kind": "variant",
-   "day": 24
+   "day": 98
+  },
+  {
+   "key": "PS3:6995833997",
+   "text": "Le lama a sal.",
+   "kind": "variant",
+   "day": 19
   },
   {
    "key": "PS3:69a302a4b6",
@@ -4786,28 +5056,34 @@
    "day": 80
   },
   {
-   "key": "PS3:6a35cb7172",
-   "text": "Le goûter a un gros nez rouge.",
+   "key": "PS3:69c28f6ae6",
+   "text": "Momo est très mier.",
    "kind": "variant",
-   "day": 83
+   "day": 100
   },
   {
-   "key": "PS3:6b20999ea4",
-   "text": "Le fil est ravi.",
+   "key": "PS3:6a660449f5",
+   "text": "Le père de Momo a une crêpe sur la fête.",
+   "kind": "variant",
+   "day": 62
+  },
+  {
+   "key": "PS3:6a9dca5613",
+   "text": "Le lutin a vu un fapin.",
+   "kind": "variant",
+   "day": 48
+  },
+  {
+   "key": "PS3:6b6ce7f155",
+   "text": "Julie a une jolie jupon.",
+   "kind": "variant",
+   "day": 37
+  },
+  {
+   "key": "PS3:6cb963d4a0",
+   "text": "Fifi a filé sur le cha.",
    "kind": "variant",
    "day": 28
-  },
-  {
-   "key": "PS3:6b42d70775",
-   "text": "Le dent entre dans la tente.",
-   "kind": "variant",
-   "day": 67
-  },
-  {
-   "key": "PS3:6c73bebfc0",
-   "text": "Lulu a poli le vélo.",
-   "kind": "variant",
-   "day": 30
   },
   {
    "key": "PS3:6cf58d83c9",
@@ -4816,10 +5092,10 @@
    "day": 7
   },
   {
-   "key": "PS3:6dceaffc62",
-   "text": "Il a lulu ! Il a ramé !",
+   "key": "PS3:6dcfe04c56",
+   "text": "Momo est sur le vélo et Fifi a chi.",
    "kind": "variant",
-   "day": 13
+   "day": 27
   },
   {
    "key": "PS3:6dd5265d81",
@@ -4834,28 +5110,34 @@
    "day": 25
   },
   {
+   "key": "PS3:6e049925d2",
+   "text": "Un lion a vu un moufon.",
+   "kind": "variant",
+   "day": 36
+  },
+  {
    "key": "PS3:6e69479ac0",
    "text": "Le mouton est malade.",
    "kind": "sentence",
    "day": 39
   },
   {
-   "key": "PS3:6f762ebff0",
-   "text": "Le ami est ravi.",
+   "key": "PS3:6e6b54f6ea",
+   "text": "Le mouton de Julie est salade.",
    "kind": "variant",
-   "day": 97
+   "day": 42
   },
   {
-   "key": "PS3:6f7a795af0",
-   "text": "Les chats sont dans la cabane.",
+   "key": "PS3:6e80560cd6",
+   "text": "Le tigre a une crête.",
    "kind": "variant",
-   "day": 54
+   "day": 70
   },
   {
-   "key": "PS3:6f908f0458",
-   "text": "Il est très four.",
+   "key": "PS3:6ecad5ba45",
+   "text": "Momo place les pages dans le tivre.",
    "kind": "variant",
-   "day": 69
+   "day": 100
   },
   {
    "key": "PS3:6ff486a83c",
@@ -4864,10 +5146,22 @@
    "day": 40
   },
   {
-   "key": "PS3:70a1451dbf",
-   "text": "Momo est sur le vélo.",
+   "key": "PS3:702ee07fb4",
+   "text": "Le mouton est lalade.",
    "kind": "variant",
-   "day": 29
+   "day": 39
+  },
+  {
+   "key": "PS3:7031b8b9ab",
+   "text": "Le migre a une crêpe.",
+   "kind": "variant",
+   "day": 70
+  },
+  {
+   "key": "PS3:707140fc4b",
+   "text": "Les petits lapins sont dans la cabine.",
+   "kind": "variant",
+   "day": 56
   },
   {
    "key": "PS3:7222ca5541",
@@ -4876,22 +5170,16 @@
    "day": 28
   },
   {
-   "key": "PS3:72ec214584",
-   "text": "Le chi arrive en voiture.",
+   "key": "PS3:730b919882",
+   "text": "Le mouton est rafi.",
    "kind": "variant",
-   "day": 70
+   "day": 42
   },
   {
-   "key": "PS3:7320318298",
-   "text": "Le chaton est malade.",
+   "key": "PS3:733fc30d42",
+   "text": "Lili rila.",
    "kind": "variant",
-   "day": 39
-  },
-  {
-   "key": "PS3:7332b033d6",
-   "text": "Lili a ri.",
-   "kind": "variant",
-   "day": 12
+   "day": 5
   },
   {
    "key": "PS3:7366067f4e",
@@ -4900,16 +5188,10 @@
    "day": 84
   },
   {
-   "key": "PS3:7378728ecf",
-   "text": "Le loup a un chat bol.",
+   "key": "PS3:73852a43c1",
+   "text": "Elle passe la tête par la fechêtre.",
    "kind": "variant",
-   "day": 56
-  },
-  {
-   "key": "PS3:73c1deff3b",
-   "text": "Un forêt téléphone à un dauphin.",
-   "kind": "variant",
-   "day": 94
+   "day": 84
   },
   {
    "key": "PS3:74683d47cd",
@@ -4918,16 +5200,16 @@
    "day": 58
   },
   {
-   "key": "PS3:754b19506b",
-   "text": "Le bé a un dé et une banane.",
+   "key": "PS3:7580afe6fc",
+   "text": "Lili a ru à Momo.",
    "kind": "variant",
-   "day": 50
+   "day": 14
   },
   {
-   "key": "PS3:75a7694659",
-   "text": "Mon aucun a du pain dans la main.",
+   "key": "PS3:7668b9b102",
+   "text": "Ils marchent très coin.",
    "kind": "variant",
-   "day": 91
+   "day": 98
   },
   {
    "key": "PS3:768ee0823e",
@@ -4936,16 +5218,46 @@
    "day": 97
   },
   {
-   "key": "PS3:769e6d94c6",
-   "text": "Le fou est fini !",
+   "key": "PS3:77497e2b9f",
+   "text": "Il a filé sur la lune !",
+   "kind": "variant",
+   "day": 42
+  },
+  {
+   "key": "PS3:7752c75462",
+   "text": "Le bébé a un dé et une danane.",
+   "kind": "variant",
+   "day": 50
+  },
+  {
+   "key": "PS3:77ee5412d4",
+   "text": "Momo a chi.",
    "kind": "variant",
    "day": 28
   },
   {
-   "key": "PS3:79134f6f52",
-   "text": "Lulu est sur le vélo.",
+   "key": "PS3:77fc44d01f",
+   "text": "Une moule est sur la tarte.",
    "kind": "variant",
-   "day": 29
+   "day": 34
+  },
+  {
+   "key": "PS3:78dcec79ec",
+   "text": "Quelle belle faute !",
+   "kind": "variant",
+   "day": 70
+  },
+  {
+   "key": "PS3:78e41494fc",
+   "text": "Une pluie est sur le livre.",
+   "kind": "variant",
+   "day": 38
+  },
+  {
+   "key": "PS3:78fca02f8f",
+   "text": "Le tuchu est pour Fifi.",
+   "kind": "variant",
+   "day": 32
   },
   {
    "key": "PS3:793c278dc2",
@@ -4954,28 +5266,40 @@
    "day": 100
   },
   {
-   "key": "PS3:794380c538",
-   "text": "Elle arbre la mer.",
+   "key": "PS3:794f0a7b5e",
+   "text": "La fille a trouvé une bille sous la jeuille.",
    "kind": "variant",
-   "day": 72
+   "day": 90
   },
   {
-   "key": "PS3:79547ccbfa",
-   "text": "Le chaton est ravi.",
+   "key": "PS3:79de540976",
+   "text": "La girafe a un manteau touge.",
    "kind": "variant",
-   "day": 42
+   "day": 80
   },
   {
-   "key": "PS3:7adb238ad6",
-   "text": "il chante",
-   "kind": "oral",
-   "day": 96
+   "key": "PS3:7a01deab95",
+   "text": "Un crabe est sur la jable.",
+   "kind": "variant",
+   "day": 51
   },
   {
-   "key": "PS3:7b15bf4e82",
-   "text": "Elle a une armoire et une balle.",
+   "key": "PS3:7a25a97961",
+   "text": "Le dent a pris les pages.",
    "kind": "variant",
-   "day": 64
+   "day": 98
+  },
+  {
+   "key": "PS3:7a7164a93d",
+   "text": "Le bateau est sur seau.",
+   "kind": "variant",
+   "day": 74
+  },
+  {
+   "key": "PS3:7a8f805248",
+   "text": "Le roi a perdu une lettne.",
+   "kind": "variant",
+   "day": 97
   },
   {
    "key": "PS3:7b923ea682",
@@ -4984,28 +5308,10 @@
    "day": 75
   },
   {
-   "key": "PS3:7c0a25a147",
-   "text": "Il est banane !",
+   "key": "PS3:7d5bfcdfe5",
+   "text": "Le roi a perdu une mettre.",
    "kind": "variant",
-   "day": 52
-  },
-  {
-   "key": "PS3:7c5b3fc04a",
-   "text": "Lili est sur le vélo et Fifi a ri.",
-   "kind": "variant",
-   "day": 27
-  },
-  {
-   "key": "PS3:7cd0452992",
-   "text": "Elle arbre la tête par la fenêtre.",
-   "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:7cebbb9841",
-   "text": "Le an a filé sur le chemin.",
-   "kind": "variant",
-   "day": 48
+   "day": 97
   },
   {
    "key": "PS3:7da3faab36",
@@ -5014,22 +5320,40 @@
    "day": 25
   },
   {
-   "key": "PS3:7f48166254",
-   "text": "Lulu a une jolie jupe.",
+   "key": "PS3:7e59c3b146",
+   "text": "C'est drôse !",
    "kind": "variant",
-   "day": 37
+   "day": 55
   },
   {
-   "key": "PS3:7f4ac1460c",
-   "text": "Momo a lu à Momo.",
+   "key": "PS3:7ea420f8b8",
+   "text": "Le château est cheau.",
+   "kind": "variant",
+   "day": 74
+  },
+  {
+   "key": "PS3:7ef877be57",
+   "text": "Il a mamé, ramé, ramé !",
    "kind": "variant",
    "day": 14
   },
   {
-   "key": "PS3:7f6089c74b",
-   "text": "Un beau mignon est sur la montagne.",
+   "key": "PS3:7f44e1fd31",
+   "text": "Les lapins sont dans la camane.",
    "kind": "variant",
-   "day": 86
+   "day": 54
+  },
+  {
+   "key": "PS3:7f5fca1dd0",
+   "text": "Les souris sont sur le cachapé.",
+   "kind": "variant",
+   "day": 55
+  },
+  {
+   "key": "PS3:7f8a44136c",
+   "text": "Papa est sur le chélo.",
+   "kind": "variant",
+   "day": 29
   },
   {
    "key": "PS3:80a4553d91",
@@ -5038,22 +5362,16 @@
    "day": 64
   },
   {
-   "key": "PS3:81290e7e76",
-   "text": "Le animal est ravi.",
+   "key": "PS3:80ae5b34e2",
+   "text": "Les amis de Momo partent les lercher.",
    "kind": "variant",
-   "day": 28
+   "day": 98
   },
   {
-   "key": "PS3:81ff4eede8",
-   "text": "Les amis jouent dans le jardin.",
+   "key": "PS3:81143d64fe",
+   "text": "Le gâteau est beau.",
    "kind": "variant",
-   "day": 100
-  },
-  {
-   "key": "PS3:822680d25c",
-   "text": "Le filé est pour Momo.",
-   "kind": "variant",
-   "day": 32
+   "day": 74
   },
   {
    "key": "PS3:8289a8c79a",
@@ -5068,10 +5386,34 @@
    "day": 36
   },
   {
+   "key": "PS3:8305d899a5",
+   "text": "Elle lit à la reite.",
+   "kind": "variant",
+   "day": 84
+  },
+  {
+   "key": "PS3:833a986664",
+   "text": "Momo a raté le pâvé.",
+   "kind": "variant",
+   "day": 31
+  },
+  {
+   "key": "PS3:834f9d5379",
+   "text": "Le pantalon de maman est sur le moufon.",
+   "kind": "variant",
+   "day": 44
+  },
+  {
    "key": "PS3:83517e254f",
    "text": "Lundi, un ours brun a mis du parfum.",
    "kind": "sentence",
    "day": 85
+  },
+  {
+   "key": "PS3:84299336aa",
+   "text": "Le chou est mou et ralé.",
+   "kind": "variant",
+   "day": 28
   },
   {
    "key": "PS3:84bf061d7f",
@@ -5080,28 +5422,28 @@
    "day": 56
   },
   {
-   "key": "PS3:851961c1c3",
-   "text": "Le aucun a trouvé la lettre.",
+   "key": "PS3:84fd02dd99",
+   "text": "Lili lira.",
    "kind": "variant",
-   "day": 97
+   "day": 5
   },
   {
-   "key": "PS3:853fc7503e",
-   "text": "Le chaton a une prune.",
+   "key": "PS3:8529ac5583",
+   "text": "Une vache est sur la fune.",
    "kind": "variant",
-   "day": 42
+   "day": 33
   },
   {
-   "key": "PS3:8566dc8ea6",
-   "text": "Lili a raté le pâté.",
+   "key": "PS3:854ffff358",
+   "text": "Lulu a mamé.",
    "kind": "variant",
-   "day": 31
+   "day": 14
   },
   {
-   "key": "PS3:858e64c0d4",
-   "text": "Le chat souffle sur les tentes.",
+   "key": "PS3:858f1dfe96",
+   "text": "Papi a poli le chélo.",
    "kind": "variant",
-   "day": 70
+   "day": 30
   },
   {
    "key": "PS3:859d9b7518",
@@ -5110,22 +5452,40 @@
    "day": 95
   },
   {
-   "key": "PS3:864e9fad43",
-   "text": "Lili place les pages dans le livre.",
+   "key": "PS3:85a236007a",
+   "text": "Julie a une foupe.",
    "kind": "variant",
-   "day": 100
+   "day": 42
   },
   {
-   "key": "PS3:87990a5c13",
-   "text": "Le chat entre dans la tente.",
+   "key": "PS3:85df6d6c8a",
+   "text": "Le loup a dîné avec les latins.",
    "kind": "variant",
-   "day": 67
+   "day": 56
   },
   {
-   "key": "PS3:87ea5b393b",
-   "text": "Une frite est sur le livre.",
+   "key": "PS3:85e9b1bc71",
+   "text": "Elle a une pelle et une ralle.",
    "kind": "variant",
-   "day": 38
+   "day": 64
+  },
+  {
+   "key": "PS3:86958e6283",
+   "text": "Il a filé sur la pune !",
+   "kind": "variant",
+   "day": 42
+  },
+  {
+   "key": "PS3:8791bd12f4",
+   "text": "Le roi arrive en doiture.",
+   "kind": "variant",
+   "day": 70
+  },
+  {
+   "key": "PS3:87a1a51905",
+   "text": "Le chien a trouvé la mettre.",
+   "kind": "variant",
+   "day": 97
   },
   {
    "key": "PS3:88eff45121",
@@ -5134,16 +5494,10 @@
    "day": 14
   },
   {
-   "key": "PS3:891eeb3c79",
-   "text": "Lulu a sali.",
+   "key": "PS3:8989d8c7a2",
+   "text": "Le livre est sur une étagète.",
    "kind": "variant",
-   "day": 17
-  },
-  {
-   "key": "PS3:89345b11ef",
-   "text": "Lulu va chez le boulanger.",
-   "kind": "variant",
-   "day": 82
+   "day": 84
   },
   {
    "key": "PS3:8a6288d740",
@@ -5152,34 +5506,58 @@
    "day": 100
   },
   {
-   "key": "PS3:8a7538045f",
-   "text": "Un an a couru sur le chemin.",
+   "key": "PS3:8b1621d4bd",
+   "text": "Un enfant a perdu une vent.",
    "kind": "variant",
-   "day": 47
+   "day": 69
   },
   {
-   "key": "PS3:8b8257736c",
-   "text": "Lili a ri, ri, ri !",
+   "key": "PS3:8be15d461e",
+   "text": "Elle a une belle nomme.",
    "kind": "variant",
-   "day": 14
+   "day": 63
   },
   {
-   "key": "PS3:8c5945cb63",
-   "text": "Le chaton de Julie est malade.",
+   "key": "PS3:8c569d9f6d",
+   "text": "Momo place les pages dans le lèvre.",
    "kind": "variant",
-   "day": 42
+   "day": 100
   },
   {
-   "key": "PS3:8d0323d004",
-   "text": "Le banane a une cravate.",
+   "key": "PS3:8cc06d6a1d",
+   "text": "Elle a une balle pomme.",
    "kind": "variant",
-   "day": 52
+   "day": 63
+  },
+  {
+   "key": "PS3:8cedccba83",
+   "text": "Un lion a vu un souton.",
+   "kind": "variant",
+   "day": 36
+  },
+  {
+   "key": "PS3:8cef85aa48",
+   "text": "Le cheval est rafi.",
+   "kind": "variant",
+   "day": 28
   },
   {
    "key": "PS3:8d37c107c2",
    "text": "Le garçon a une glace à la cerise.",
    "kind": "sentence",
    "day": 77
+  },
+  {
+   "key": "PS3:8d7b3633fc",
+   "text": "Trois rois sont dans la doiture.",
+   "kind": "variant",
+   "day": 60
+  },
+  {
+   "key": "PS3:8d890e1552",
+   "text": "Une patte est dans la prairie.",
+   "kind": "variant",
+   "day": 98
   },
   {
    "key": "PS3:8dae455f53",
@@ -5194,10 +5572,16 @@
    "day": 84
   },
   {
-   "key": "PS3:8ed388617c",
-   "text": "Lulu rira.",
+   "key": "PS3:8e7ee083f8",
+   "text": "Le roi tape dans ses mains.",
+   "kind": "oral",
+   "day": 96
+  },
+  {
+   "key": "PS3:8f07901e42",
+   "text": "Le chou est fou.",
    "kind": "variant",
-   "day": 5
+   "day": 25
   },
   {
    "key": "PS3:8f44a4a109",
@@ -5206,16 +5590,10 @@
    "day": 54
   },
   {
-   "key": "PS3:8f89d5ad3c",
-   "text": "Momo saute.",
+   "key": "PS3:8fe18637b2",
+   "text": "Un oiseau est sur la maipon.",
    "kind": "variant",
-   "day": 70
-  },
-  {
-   "key": "PS3:8fcbaadc13",
-   "text": "Le ami a un beau chapeau.",
-   "kind": "variant",
-   "day": 73
+   "day": 75
   },
   {
    "key": "PS3:9007914da3",
@@ -5230,22 +5608,34 @@
    "day": 82
   },
   {
-   "key": "PS3:907843ad58",
-   "text": "Le arbre a un grand gant.",
+   "key": "PS3:9099740c24",
+   "text": "Fifi a salé.",
    "kind": "variant",
-   "day": 57
+   "day": 17
   },
   {
-   "key": "PS3:911bcbe499",
-   "text": "Elle armoire la mer.",
+   "key": "PS3:90ae63b6b5",
+   "text": "Il teige sur la plage.",
    "kind": "variant",
-   "day": 72
+   "day": 80
   },
   {
-   "key": "PS3:91386711e0",
-   "text": "Le loup a blé avec les lapins.",
+   "key": "PS3:913ef1cf5b",
+   "text": "Le Grand Livre est sur la sable.",
    "kind": "variant",
-   "day": 56
+   "day": 100
+  },
+  {
+   "key": "PS3:917658b7b3",
+   "text": "Lulu a ru.",
+   "kind": "variant",
+   "day": 9
+  },
+  {
+   "key": "PS3:917c8e45cf",
+   "text": "Nono a vu le chi.",
+   "kind": "variant",
+   "day": 28
   },
   {
    "key": "PS3:9190c24053",
@@ -5254,22 +5644,10 @@
    "day": 20
   },
   {
-   "key": "PS3:91ae3f458f",
-   "text": "Le aime est sur une étagère.",
-   "kind": "variant",
-   "day": 84
-  },
-  {
    "key": "PS3:91d4515fd8",
    "text": "Un lapin a couru sur le chemin.",
    "kind": "sentence",
    "day": 47
-  },
-  {
-   "key": "PS3:921abfdcd4",
-   "text": "Il est aucun caché dans le foin.",
-   "kind": "variant",
-   "day": 95
   },
   {
    "key": "PS3:92b2257d5a",
@@ -5278,28 +5656,10 @@
    "day": 68
   },
   {
-   "key": "PS3:92b4a859f7",
-   "text": "Momo belle journée !",
-   "kind": "variant",
-   "day": 84
-  },
-  {
    "key": "PS3:92be58b4e3",
    "text": "Momo a raté le pâté.",
    "kind": "sentence",
    "day": 31
-  },
-  {
-   "key": "PS3:9304392131",
-   "text": "Un dent a perdu une dent.",
-   "kind": "variant",
-   "day": 69
-  },
-  {
-   "key": "PS3:93cc12498f",
-   "text": "La aime aime le lait.",
-   "kind": "variant",
-   "day": 71
   },
   {
    "key": "PS3:93de30fcac",
@@ -5308,16 +5668,34 @@
    "day": 57
   },
   {
+   "key": "PS3:93e1625f80",
+   "text": "Il a ralé, ramé, ramé !",
+   "kind": "variant",
+   "day": 14
+  },
+  {
    "key": "PS3:9409e01cd2",
    "text": "Non, elle est sous le tapis !",
    "kind": "sentence",
    "day": 97
   },
   {
-   "key": "PS3:949ebe0f3f",
-   "text": "Le lu est mou et salé.",
+   "key": "PS3:9448ef6f8e",
+   "text": "La taupe a vaud.",
    "kind": "variant",
-   "day": 28
+   "day": 66
+  },
+  {
+   "key": "PS3:944ef4796d",
+   "text": "Le mouton est salade.",
+   "kind": "variant",
+   "day": 39
+  },
+  {
+   "key": "PS3:949f691fdc",
+   "text": "Le roi a une voiture boire.",
+   "kind": "variant",
+   "day": 59
   },
   {
    "key": "PS3:9522404dcb",
@@ -5330,18 +5708,6 @@
    "text": "un chat",
    "kind": "oral",
    "day": 53
-  },
-  {
-   "key": "PS3:9620346a06",
-   "text": "Lulu rois sont dans la voiture.",
-   "kind": "variant",
-   "day": 60
-  },
-  {
-   "key": "PS3:96843cd2f1",
-   "text": "Elle dent à la reine.",
-   "kind": "variant",
-   "day": 84
   },
   {
    "key": "PS3:969bd1967a",
@@ -5362,10 +5728,28 @@
    "day": 74
   },
   {
-   "key": "PS3:97d85d4db7",
-   "text": "Momo, elle est sous le tapis !",
+   "key": "PS3:974989f68a",
+   "text": "Une dumière jaillit !",
    "kind": "variant",
-   "day": 97
+   "day": 100
+  },
+  {
+   "key": "PS3:974e9115ef",
+   "text": "Un éléphant téléphone à un lauphin.",
+   "kind": "variant",
+   "day": 94
+  },
+  {
+   "key": "PS3:974eb16edc",
+   "text": "Quelle belle fournée !",
+   "kind": "variant",
+   "day": 84
+  },
+  {
+   "key": "PS3:98e1367e63",
+   "text": "Nono a fifi.",
+   "kind": "variant",
+   "day": 18
   },
   {
    "key": "PS3:9905d4305f",
@@ -5386,16 +5770,22 @@
    "day": 53
   },
   {
-   "key": "PS3:9a5a7d7bac",
-   "text": "Il est an caché dans le foin.",
+   "key": "PS3:9a9a38c9e5",
+   "text": "Momo a mamé.",
    "kind": "variant",
-   "day": 95
+   "day": 10
   },
   {
-   "key": "PS3:9aef1ff792",
-   "text": "Le arbre a une crêpe.",
+   "key": "PS3:9ac29d8f66",
+   "text": "Maman a chanté pour le moufon.",
    "kind": "variant",
-   "day": 70
+   "day": 43
+  },
+  {
+   "key": "PS3:9accabf026",
+   "text": "Le chou a roulé sur le chol.",
+   "kind": "variant",
+   "day": 28
   },
   {
    "key": "PS3:9b1720c0ec",
@@ -5404,22 +5794,16 @@
    "day": 74
   },
   {
-   "key": "PS3:9b26a9aa59",
-   "text": "Lili a ramé.",
+   "key": "PS3:9b33c3104a",
+   "text": "Le mélo est sur le sol.",
    "kind": "variant",
-   "day": 10
+   "day": 26
   },
   {
-   "key": "PS3:9d922a78ec",
-   "text": "Il a mu ! Il a ramé !",
+   "key": "PS3:9cd5a07b39",
+   "text": "La famille de la grenouille dort au soteil.",
    "kind": "variant",
-   "day": 13
-  },
-  {
-   "key": "PS3:9de265babf",
-   "text": "Elle armoire dans la mare.",
-   "kind": "variant",
-   "day": 66
+   "day": 89
   },
   {
    "key": "PS3:9e231aa2d4",
@@ -5434,52 +5818,58 @@
    "day": 98
   },
   {
-   "key": "PS3:9e82de0c94",
-   "text": "Le lu est fini !",
-   "kind": "variant",
-   "day": 28
-  },
-  {
    "key": "PS3:9e97896b22",
    "text": "Les enfants ont une pomme.",
    "kind": "sentence",
    "day": 70
   },
   {
-   "key": "PS3:9f0c0f3e55",
-   "text": "Lulu pour la glace au citron !",
+   "key": "PS3:9f49034507",
+   "text": "Momo est sur le vélo et Fifi a si.",
    "kind": "variant",
-   "day": 78
+   "day": 27
   },
   {
-   "key": "PS3:9f5a382b7d",
-   "text": "Momo saute sur une auto jaune.",
+   "key": "PS3:a1a6412b2b",
+   "text": "Le livre est sur une énagère.",
    "kind": "variant",
-   "day": 65
+   "day": 84
   },
   {
-   "key": "PS3:a1a32b4f8f",
-   "text": "Il chat un gâteau.",
-   "kind": "variant",
-   "day": 82
-  },
-  {
-   "key": "PS3:a1f036a833",
-   "text": "Le fou a roulé sur le mur.",
-   "kind": "variant",
-   "day": 23
-  },
-  {
-   "key": "PS3:a2cd2919a9",
-   "text": "Le ami a perdu une lettre.",
+   "key": "PS3:a1e2125996",
+   "text": "Le chien a trouvé la lettne.",
    "kind": "variant",
    "day": 97
   },
   {
-   "key": "PS3:a513f7f3d1",
-   "text": "Un arbre est sur la table.",
+   "key": "PS3:a1fa3d3406",
+   "text": "Mon copain a du pain dans la moi.",
    "kind": "variant",
-   "day": 51
+   "day": 91
+  },
+  {
+   "key": "PS3:a49c2d72ed",
+   "text": "Le chou a soulé sur le sol.",
+   "kind": "variant",
+   "day": 28
+  },
+  {
+   "key": "PS3:a4a9c755a4",
+   "text": "Le chien est coin.",
+   "kind": "variant",
+   "day": 95
+  },
+  {
+   "key": "PS3:a4b09f2b22",
+   "text": "Les souris sont sur le canavé.",
+   "kind": "variant",
+   "day": 55
+  },
+  {
+   "key": "PS3:a4d01de91c",
+   "text": "Le poisson est dans la casserore !",
+   "kind": "variant",
+   "day": 76
   },
   {
    "key": "PS3:a51f3e174a",
@@ -5488,28 +5878,22 @@
    "day": 29
   },
   {
-   "key": "PS3:a5635ebb7e",
-   "text": "Le ami arrive en voiture.",
-   "kind": "variant",
-   "day": 70
-  },
-  {
    "key": "PS3:a56a0515ac",
    "text": "le chou est mou",
    "kind": "oral",
    "day": 25
   },
   {
-   "key": "PS3:a585b72a3a",
-   "text": "Il a mé, ramé, ramé !",
+   "key": "PS3:a5831b0a0b",
+   "text": "Qui a piqué le dasque ?",
    "kind": "variant",
-   "day": 14
+   "day": 58
   },
   {
-   "key": "PS3:a60b65b245",
-   "text": "Lili a marché.",
+   "key": "PS3:a5f07dba6f",
+   "text": "Un agneau mignon est sur la pontagne.",
    "kind": "variant",
-   "day": 21
+   "day": 86
   },
   {
    "key": "PS3:a62aec64ce",
@@ -5518,28 +5902,10 @@
    "day": 83
   },
   {
-   "key": "PS3:a64e8ceb10",
-   "text": "Lulu saute sur une auto jaune.",
+   "key": "PS3:a777a8d22a",
+   "text": "Le bateau est sur beau.",
    "kind": "variant",
-   "day": 65
-  },
-  {
-   "key": "PS3:a6517b798f",
-   "text": "La aime de la grenouille dort au soleil.",
-   "kind": "variant",
-   "day": 89
-  },
-  {
-   "key": "PS3:a6d79400b9",
-   "text": "Les amis sont cachés.",
-   "kind": "variant",
-   "day": 56
-  },
-  {
-   "key": "PS3:a73af9403b",
-   "text": "Le jeton a caché le café.",
-   "kind": "variant",
-   "day": 46
+   "day": 74
   },
   {
    "key": "PS3:a789e4cbf3",
@@ -5548,28 +5914,10 @@
    "day": 98
   },
   {
-   "key": "PS3:a7935bf4ea",
-   "text": "Les bois de Momo partent les chercher.",
+   "key": "PS3:a8ac8d7916",
+   "text": "Le vent souffle sur les nentes.",
    "kind": "variant",
-   "day": 98
-  },
-  {
-   "key": "PS3:a7bed84939",
-   "text": "Le fier joue du tambour dans la chambre.",
-   "kind": "variant",
-   "day": 92
-  },
-  {
-   "key": "PS3:a931fa935b",
-   "text": "Elle a une arbre et une balle.",
-   "kind": "variant",
-   "day": 64
-  },
-  {
-   "key": "PS3:a9948e642f",
-   "text": "Le fil est ravi et Momo a ri.",
-   "kind": "variant",
-   "day": 26
+   "day": 70
   },
   {
    "key": "PS3:a9a577351e",
@@ -5578,16 +5926,46 @@
    "day": 67
   },
   {
-   "key": "PS3:a9e3da75d4",
-   "text": "Il a avalé sur la dune !",
+   "key": "PS3:aa14d8c33c",
+   "text": "L'autruche faute.",
+   "kind": "variant",
+   "day": 70
+  },
+  {
+   "key": "PS3:aa8d628947",
+   "text": "Le garçon a une glace à la ceride.",
+   "kind": "variant",
+   "day": 77
+  },
+  {
+   "key": "PS3:ab0dbefe7b",
+   "text": "Un oiseau est sur la chaison.",
+   "kind": "variant",
+   "day": 75
+  },
+  {
+   "key": "PS3:abcf47257d",
+   "text": "L'autruche saute sur une auto jaute.",
+   "kind": "variant",
+   "day": 65
+  },
+  {
+   "key": "PS3:ac0188821b",
+   "text": "Le lion a une pruche.",
    "kind": "variant",
    "day": 42
   },
   {
-   "key": "PS3:aa8d5c4c0d",
-   "text": "Les amis chantent ensemble.",
+   "key": "PS3:ac15a1c57d",
+   "text": "Le roi a un beau papeau.",
    "kind": "variant",
-   "day": 100
+   "day": 73
+  },
+  {
+   "key": "PS3:accd92a3f6",
+   "text": "Il aime joue avec les enfants.",
+   "kind": "variant",
+   "day": 83
   },
   {
    "key": "PS3:ace4520b03",
@@ -5608,28 +5986,40 @@
    "day": 72
   },
   {
-   "key": "PS3:af43d6b016",
-   "text": "La aime a trouvé une bille sous la feuille.",
+   "key": "PS3:adc324baf8",
+   "text": "Le cheval a lavé le mélo.",
    "kind": "variant",
-   "day": 90
+   "day": 24
   },
   {
-   "key": "PS3:af81f011e1",
-   "text": "Une aime jaillit !",
+   "key": "PS3:ae1324634b",
+   "text": "Lundi, un ours brun a mis du jarfum.",
    "kind": "variant",
-   "day": 100
+   "day": 85
   },
   {
-   "key": "PS3:afa4179a2f",
-   "text": "Le jeton est malade.",
+   "key": "PS3:ae6576ec13",
+   "text": "La girafe aime les vivres.",
    "kind": "variant",
-   "day": 39
+   "day": 84
   },
   {
-   "key": "PS3:afea607cf0",
-   "text": "Momo a séché.",
+   "key": "PS3:ae8fdf500d",
+   "text": "Le roi a une voiture poire.",
    "kind": "variant",
-   "day": 21
+   "day": 59
+  },
+  {
+   "key": "PS3:aeafecd71c",
+   "text": "Le souton a dormi.",
+   "kind": "variant",
+   "day": 42
+  },
+  {
+   "key": "PS3:afe4f80a9e",
+   "text": "Fifi a sami.",
+   "kind": "variant",
+   "day": 17
   },
   {
    "key": "PS3:b02975f714",
@@ -5644,10 +6034,22 @@
    "day": 24
   },
   {
-   "key": "PS3:b139a9a69a",
-   "text": "Les bois chantent.",
+   "key": "PS3:b0f0ca5529",
+   "text": "Le serpent entre dans la tête.",
    "kind": "variant",
-   "day": 96
+   "day": 67
+  },
+  {
+   "key": "PS3:b144934326",
+   "text": "Nono a vu le cha.",
+   "kind": "variant",
+   "day": 28
+  },
+  {
+   "key": "PS3:b14ed7ce0a",
+   "text": "Maman a chanté pour le souton.",
+   "kind": "variant",
+   "day": 43
   },
   {
    "key": "PS3:b190e47cf2",
@@ -5656,52 +6058,10 @@
    "day": 98
   },
   {
-   "key": "PS3:b24d303929",
-   "text": "Lulu a filé sur le chou.",
-   "kind": "variant",
-   "day": 28
-  },
-  {
-   "key": "PS3:b264afc49f",
-   "text": "Le jeton de Julie est malade.",
-   "kind": "variant",
-   "day": 42
-  },
-  {
-   "key": "PS3:b333fdb11d",
-   "text": "Le aucun est loin.",
-   "kind": "variant",
-   "day": 95
-  },
-  {
-   "key": "PS3:b3451c9ff3",
-   "text": "Il arbre sur la plage.",
-   "kind": "variant",
-   "day": 80
-  },
-  {
-   "key": "PS3:b35c120278",
-   "text": "La aime mange un gâteau.",
-   "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:b456c2695e",
-   "text": "Le momo est sur le sol.",
-   "kind": "variant",
-   "day": 26
-  },
-  {
    "key": "PS3:b5054c3147",
    "text": "Le chou a roulé sur le sol.",
    "kind": "sentence",
    "day": 28
-  },
-  {
-   "key": "PS3:b506d70661",
-   "text": "Le fleur, ils ont toutes les pages.",
-   "kind": "variant",
-   "day": 98
   },
   {
    "key": "PS3:b51bc2358a",
@@ -5710,40 +6070,10 @@
    "day": 66
   },
   {
-   "key": "PS3:b5434d3991",
-   "text": "Elle chat à la reine.",
-   "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:b59405b102",
-   "text": "Momo a fini.",
-   "kind": "variant",
-   "day": 18
-  },
-  {
-   "key": "PS3:b63932fe86",
-   "text": "Lulu a salé.",
-   "kind": "variant",
-   "day": 15
-  },
-  {
    "key": "PS3:b6ad4f7abe",
    "text": "Le chou est fini !",
    "kind": "sentence",
    "day": 28
-  },
-  {
-   "key": "PS3:b7bea2af56",
-   "text": "Lulu, un ours brun a mis du parfum.",
-   "kind": "variant",
-   "day": 85
-  },
-  {
-   "key": "PS3:b7fb00c165",
-   "text": "Lulu est ravi.",
-   "kind": "variant",
-   "day": 25
   },
   {
    "key": "PS3:b825500d7d",
@@ -5758,22 +6088,22 @@
    "day": 84
   },
   {
-   "key": "PS3:b8d3789db2",
-   "text": "C'est la armoire !",
+   "key": "PS3:b8d44e7ed8",
+   "text": "Il aime jouer avec les envants.",
+   "kind": "variant",
+   "day": 83
+  },
+  {
+   "key": "PS3:b9a11f3873",
+   "text": "Le roi arrive en voilure.",
    "kind": "variant",
    "day": 70
   },
   {
-   "key": "PS3:ba4ac8c8f6",
-   "text": "Le animal est ravi et Momo a ri.",
+   "key": "PS3:ba2e5d2acc",
+   "text": "Le soir, ils ont joutes les pages.",
    "kind": "variant",
-   "day": 26
-  },
-  {
-   "key": "PS3:bab739119c",
-   "text": "Momo rira.",
-   "kind": "variant",
-   "day": 5
+   "day": 98
   },
   {
    "key": "PS3:bac6994586",
@@ -5782,58 +6112,58 @@
    "day": 84
   },
   {
-   "key": "PS3:bb7780a517",
-   "text": "Momo a une soupe.",
+   "key": "PS3:bbd981fb34",
+   "text": "Les mondes chantent enpemble.",
    "kind": "variant",
-   "day": 42
+   "day": 100
   },
   {
-   "key": "PS3:bbabb24b6f",
-   "text": "Le bonbon a une glace à la cerise.",
+   "key": "PS3:bc6d7b2560",
+   "text": "Elle a une pelle et une belle.",
    "kind": "variant",
-   "day": 77
+   "day": 64
   },
   {
-   "key": "PS3:bbaca9df5c",
-   "text": "Elle est dans un abeille ?",
-   "kind": "variant",
-   "day": 97
-  },
-  {
-   "key": "PS3:bc44f32c0b",
-   "text": "Le banane a un grand gant.",
-   "kind": "variant",
-   "day": 57
-  },
-  {
-   "key": "PS3:bd6817667e",
-   "text": "Lulu a filé.",
-   "kind": "variant",
-   "day": 16
-  },
-  {
-   "key": "PS3:bd685aaa82",
-   "text": "Momo a salé.",
+   "key": "PS3:bc86020e1f",
+   "text": "Sami a ralé.",
    "kind": "variant",
    "day": 15
   },
   {
-   "key": "PS3:bdec05e27b",
-   "text": "La arbre est à la fête.",
+   "key": "PS3:bcbf2cbd90",
+   "text": "C'est un boustique !",
    "kind": "variant",
-   "day": 61
+   "day": 58
   },
   {
-   "key": "PS3:be848c50a3",
-   "text": "Momo a vu le chou.",
+   "key": "PS3:bdaf5ed0d2",
+   "text": "Le migre a un grand gant.",
    "kind": "variant",
-   "day": 28
+   "day": 57
   },
   {
-   "key": "PS3:bf0d35655f",
-   "text": "Le lion est sur le melon.",
+   "key": "PS3:bde6c13539",
+   "text": "Les enfants jouent dans le fardin.",
    "kind": "variant",
-   "day": 35
+   "day": 100
+  },
+  {
+   "key": "PS3:be55479932",
+   "text": "Le lion a dormi sur une pune.",
+   "kind": "variant",
+   "day": 40
+  },
+  {
+   "key": "PS3:be6893ebec",
+   "text": "Le roi a un beau chajeau.",
+   "kind": "variant",
+   "day": 73
+  },
+  {
+   "key": "PS3:be8840e3d5",
+   "text": "Une vache est sur la luche.",
+   "kind": "variant",
+   "day": 33
   },
   {
    "key": "PS3:bf3248d5b4",
@@ -5842,28 +6172,22 @@
    "day": 54
   },
   {
-   "key": "PS3:c128e8193e",
-   "text": "Le dent souffle sur la tente.",
+   "key": "PS3:bf9388a777",
+   "text": "La famille de la grenouille dort au voleil.",
    "kind": "variant",
-   "day": 68
+   "day": 89
   },
   {
-   "key": "PS3:c13fe8e676",
-   "text": "Le balai et la reine dansent.",
+   "key": "PS3:c12b8c32a1",
+   "text": "Momo va chez le boupanger.",
    "kind": "variant",
-   "day": 100
+   "day": 82
   },
   {
-   "key": "PS3:c15d9a40e3",
-   "text": "La armoire a chaud.",
+   "key": "PS3:c16b15187f",
+   "text": "Le cheval est ravi et Momo a chi.",
    "kind": "variant",
-   "day": 66
-  },
-  {
-   "key": "PS3:c182be680b",
-   "text": "Le beau est sur l'eau.",
-   "kind": "variant",
-   "day": 74
+   "day": 26
   },
   {
    "key": "PS3:c1b0ed809c",
@@ -5872,46 +6196,40 @@
    "day": 28
   },
   {
-   "key": "PS3:c1def3cc71",
-   "text": "Le chat souffle sur la tente.",
-   "kind": "variant",
-   "day": 68
-  },
-  {
-   "key": "PS3:c206dde2eb",
-   "text": "La aime aime les livres.",
-   "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:c20771169b",
-   "text": "La abeille de la grenouille dort au soleil.",
-   "kind": "variant",
-   "day": 89
-  },
-  {
    "key": "PS3:c3076aafc7",
    "text": "Trois rois sont dans la voiture.",
    "kind": "sentence",
    "day": 60
   },
   {
-   "key": "PS3:c3c0774f3a",
-   "text": "Le lu a roulé.",
+   "key": "PS3:c34d2a6e53",
+   "text": "Une page est sur la monjagne.",
    "kind": "variant",
-   "day": 22
+   "day": 98
+  },
+  {
+   "key": "PS3:c3c3280e8d",
+   "text": "Le chien est foin.",
+   "kind": "variant",
+   "day": 95
+  },
+  {
+   "key": "PS3:c3c9b0a427",
+   "text": "Un mouton a vu une pluie et une prune.",
+   "kind": "variant",
+   "day": 41
+  },
+  {
+   "key": "PS3:c3da2c9199",
+   "text": "Trois rois sont dans la voilure.",
+   "kind": "variant",
+   "day": 60
   },
   {
    "key": "PS3:c496ef41dc",
    "text": "Maman a chanté pour le mouton.",
    "kind": "sentence",
    "day": 43
-  },
-  {
-   "key": "PS3:c499f1e5c3",
-   "text": "Qui a blé le masque ?",
-   "kind": "variant",
-   "day": 58
   },
   {
    "key": "PS3:c4e704ab69",
@@ -5932,10 +6250,10 @@
    "day": 49
   },
   {
-   "key": "PS3:c5c4adb4a2",
-   "text": "La arbre a un manteau rouge.",
+   "key": "PS3:c5a26333a7",
+   "text": "Le mouton a fini la foupe.",
    "kind": "variant",
-   "day": 80
+   "day": 42
   },
   {
    "key": "PS3:c5e933354b",
@@ -5950,10 +6268,16 @@
    "day": 70
   },
   {
-   "key": "PS3:c67b53ef89",
-   "text": "Le fier a mal à la jambe.",
+   "key": "PS3:c62da91aca",
+   "text": "Le boulanger a un gros nez route.",
    "kind": "variant",
-   "day": 93
+   "day": 83
+  },
+  {
+   "key": "PS3:c67046c397",
+   "text": "Un lapin a couru sur le chechin.",
+   "kind": "variant",
+   "day": 47
   },
   {
    "key": "PS3:c7056c4c0a",
@@ -5968,28 +6292,16 @@
    "day": 64
   },
   {
-   "key": "PS3:c90488fe22",
-   "text": "La aime a un manteau rouge.",
-   "kind": "variant",
-   "day": 80
-  },
-  {
-   "key": "PS3:c905847910",
-   "text": "Le manger a un gros nez rouge.",
-   "kind": "variant",
-   "day": 83
-  },
-  {
    "key": "PS3:c93b60575a",
    "text": "Une abeille est sur la feuille.",
    "kind": "sentence",
    "day": 88
   },
   {
-   "key": "PS3:caa6e341de",
-   "text": "Il aime sur la plage.",
+   "key": "PS3:ca6992d078",
+   "text": "Le lama a fini le nenu.",
    "kind": "variant",
-   "day": 80
+   "day": 20
   },
   {
    "key": "PS3:cabe60b7a3",
@@ -5998,46 +6310,34 @@
    "day": 26
   },
   {
-   "key": "PS3:caf0efbf09",
-   "text": "Une lune est sur la lune.",
-   "kind": "variant",
-   "day": 33
-  },
-  {
-   "key": "PS3:cbcce7a553",
-   "text": "Une abeille est dans la prairie.",
-   "kind": "variant",
-   "day": 98
-  },
-  {
    "key": "PS3:cc9a22738b",
    "text": "Lili a ri, Momo a ri.",
    "kind": "variant",
    "day": 14
   },
   {
-   "key": "PS3:cd1550cca0",
-   "text": "Le avalé a un dé et une banane.",
+   "key": "PS3:cd06fded03",
+   "text": "La girafe manche une orange.",
    "kind": "variant",
-   "day": 50
+   "day": 79
   },
   {
-   "key": "PS3:cd53cb605d",
-   "text": "Il armoire jouer avec les enfants.",
+   "key": "PS3:cd3715b48e",
+   "text": "Le roi est mavi.",
    "kind": "variant",
-   "day": 83
+   "day": 97
   },
   {
-   "key": "PS3:cdbca8d810",
-   "text": "La arbre mange un gâteau.",
+   "key": "PS3:cd6672ef2b",
+   "text": "Le lapin a filé sur le chechin.",
    "kind": "variant",
-   "day": 84
+   "day": 48
   },
   {
-   "key": "PS3:cddbd43e5c",
-   "text": "Un chaton a couru sur le chemin.",
+   "key": "PS3:cdbe40d887",
+   "text": "Il est drôse !",
    "kind": "variant",
-   "day": 47
+   "day": 52
   },
   {
    "key": "PS3:cde2e9e395",
@@ -6046,16 +6346,28 @@
    "day": 69
   },
   {
+   "key": "PS3:ce6cf905da",
+   "text": "Le loup a dîné avec les chapins.",
+   "kind": "variant",
+   "day": 56
+  },
+  {
+   "key": "PS3:ce929d3a4c",
+   "text": "Mon copain a du pain dans la bain.",
+   "kind": "variant",
+   "day": 91
+  },
+  {
    "key": "PS3:ceaeaec379",
    "text": "L'autruche saute sur une auto jaune.",
    "kind": "sentence",
    "day": 65
   },
   {
-   "key": "PS3:cf8aac0f82",
-   "text": "Il a du arbre ?",
+   "key": "PS3:cf26e3dc78",
+   "text": "Le bébé a une balane.",
    "kind": "variant",
-   "day": 56
+   "day": 49
   },
   {
    "key": "PS3:cfa930c7b1",
@@ -6064,10 +6376,16 @@
    "day": 81
   },
   {
-   "key": "PS3:cfd63679ae",
-   "text": "Le chou est pour Fifi.",
+   "key": "PS3:cfc763de3e",
+   "text": "Lulu a ralé.",
    "kind": "variant",
-   "day": 32
+   "day": 14
+  },
+  {
+   "key": "PS3:d02fb7c84c",
+   "text": "Le loup a un petit rol.",
+   "kind": "variant",
+   "day": 56
   },
   {
    "key": "PS3:d065e23747",
@@ -6076,22 +6394,16 @@
    "day": 69
   },
   {
-   "key": "PS3:d0a4820822",
-   "text": "Le chaton a filé sur le chemin.",
+   "key": "PS3:d186e7d03c",
+   "text": "Les lapins sont dans la cabine.",
    "kind": "variant",
-   "day": 48
+   "day": 54
   },
   {
-   "key": "PS3:d0c8b7d016",
-   "text": "Il a lé, ramé, ramé !",
+   "key": "PS3:d1d9704a0f",
+   "text": "La chèvre est à la tête.",
    "kind": "variant",
-   "day": 14
-  },
-  {
-   "key": "PS3:d1b8c6d4ae",
-   "text": "Le arbre de Momo a une crêpe sur la tête.",
-   "kind": "variant",
-   "day": 62
+   "day": 61
   },
   {
    "key": "PS3:d1ddf3b687",
@@ -6100,10 +6412,10 @@
    "day": 48
   },
   {
-   "key": "PS3:d265bc655a",
-   "text": "Une abeille est dans la rivière.",
+   "key": "PS3:d24ad4d2f1",
+   "text": "Momo a si.",
    "kind": "variant",
-   "day": 98
+   "day": 28
   },
   {
    "key": "PS3:d29133e426",
@@ -6112,34 +6424,22 @@
    "day": 87
   },
   {
-   "key": "PS3:d291556341",
-   "text": "Il a animal.",
-   "kind": "variant",
-   "day": 42
-  },
-  {
-   "key": "PS3:d3835daad4",
-   "text": "Il arbre jouer avec les enfants.",
-   "kind": "variant",
-   "day": 83
-  },
-  {
    "key": "PS3:d3d574e040",
    "text": "Elle est dans un livre ?",
    "kind": "sentence",
    "day": 97
   },
   {
-   "key": "PS3:d4771efb3c",
-   "text": "Un jeton a vu une plume et une prune.",
+   "key": "PS3:d4410ea39f",
+   "text": "Elle saute dans la mari.",
    "kind": "variant",
-   "day": 41
+   "day": 66
   },
   {
-   "key": "PS3:d4a4c05765",
-   "text": "Momo pour la glace au citron !",
+   "key": "PS3:d523cb9a1f",
+   "text": "Les lapins ont chi.",
    "kind": "variant",
-   "day": 78
+   "day": 56
   },
   {
    "key": "PS3:d641b1d03b",
@@ -6154,28 +6454,22 @@
    "day": 30
   },
   {
-   "key": "PS3:d7f9a853a2",
-   "text": "Momo a filé.",
+   "key": "PS3:d8485b159f",
+   "text": "Le pâvé est pour Momo.",
    "kind": "variant",
-   "day": 16
+   "day": 32
   },
   {
-   "key": "PS3:d806d0931d",
-   "text": "Momo a chanté pour le mouton.",
+   "key": "PS3:d88442b0f2",
+   "text": "Les lapins sont cafés.",
    "kind": "variant",
-   "day": 43
+   "day": 56
   },
   {
-   "key": "PS3:d9d044801e",
-   "text": "Un chaton a vu un mouton.",
+   "key": "PS3:da0800f130",
+   "text": "Et toi, tu lion les livres !",
    "kind": "variant",
-   "day": 36
-  },
-  {
-   "key": "PS3:da354b6b53",
-   "text": "Il la abeille dans le château.",
-   "kind": "variant",
-   "day": 97
+   "day": 100
   },
   {
    "key": "PS3:da45c3495b",
@@ -6184,10 +6478,10 @@
    "day": 70
   },
   {
-   "key": "PS3:db18a4f690",
-   "text": "La armoire est à la fête.",
+   "key": "PS3:db9d9ec57e",
+   "text": "La reine mange un château.",
    "kind": "variant",
-   "day": 61
+   "day": 84
   },
   {
    "key": "PS3:dbabab3e8a",
@@ -6196,10 +6490,16 @@
    "day": 97
   },
   {
-   "key": "PS3:dc79e0b31d",
-   "text": "Il dent un gâteau.",
+   "key": "PS3:dbabf7b677",
+   "text": "Nono a mini.",
    "kind": "variant",
-   "day": 82
+   "day": 18
+  },
+  {
+   "key": "PS3:dc1a9608df",
+   "text": "Le bébé a une danane.",
+   "kind": "variant",
+   "day": 49
   },
   {
    "key": "PS3:dcc8e084bc",
@@ -6208,40 +6508,22 @@
    "day": 21
   },
   {
+   "key": "PS3:dd41a874f2",
+   "text": "Il veut un château.",
+   "kind": "variant",
+   "day": 82
+  },
+  {
    "key": "PS3:dd79f2a448",
    "text": "Le mouton est ravi.",
    "kind": "sentence",
    "day": 42
   },
   {
-   "key": "PS3:ddca7100a8",
-   "text": "C'est la arbre !",
-   "kind": "variant",
-   "day": 70
-  },
-  {
-   "key": "PS3:debf44b61f",
-   "text": "Le armoire de Momo a une crêpe sur la tête.",
-   "kind": "variant",
-   "day": 62
-  },
-  {
    "key": "PS3:dee6b79076",
    "text": "Le lama a mal.",
    "kind": "sentence",
    "day": 19
-  },
-  {
-   "key": "PS3:defb7b1a84",
-   "text": "Une aime est dans la rivière.",
-   "kind": "variant",
-   "day": 98
-  },
-  {
-   "key": "PS3:defbef5afa",
-   "text": "Momo a une jolie jupe.",
-   "kind": "variant",
-   "day": 37
   },
   {
    "key": "PS3:df88c9e375",
@@ -6256,10 +6538,10 @@
    "day": 6
   },
   {
-   "key": "PS3:dfdcefa191",
-   "text": "Elle a une arbre pomme.",
+   "key": "PS3:dfb5a91bd3",
+   "text": "Momo est mavi.",
    "kind": "variant",
-   "day": 63
+   "day": 25
   },
   {
    "key": "PS3:e00a3abeab",
@@ -6268,40 +6550,34 @@
    "day": 68
   },
   {
+   "key": "PS3:e04f8cc5ab",
+   "text": "Julie a une souche.",
+   "kind": "variant",
+   "day": 42
+  },
+  {
    "key": "PS3:e0a41058f7",
    "text": "Il a lu ! Il a ramé !",
    "kind": "sentence",
    "day": 13
   },
   {
-   "key": "PS3:e123a974e0",
-   "text": "Le fil a lavé le vélo.",
+   "key": "PS3:e0f9d45151",
+   "text": "Le pompier joue du fambour dans la chambre.",
    "kind": "variant",
-   "day": 24
+   "day": 92
   },
   {
-   "key": "PS3:e15d4bc671",
-   "text": "Le jeton a fini la soupe.",
+   "key": "PS3:e159cc88b9",
+   "text": "Les enfants chanchent.",
    "kind": "variant",
-   "day": 42
+   "day": 96
   },
   {
-   "key": "PS3:e1a799ecb4",
-   "text": "Elle a une armoire pomme.",
+   "key": "PS3:e238aaf318",
+   "text": "La reine aime le chait.",
    "kind": "variant",
-   "day": 63
-  },
-  {
-   "key": "PS3:e20631383d",
-   "text": "Qui a avalé le masque ?",
-   "kind": "variant",
-   "day": 58
-  },
-  {
-   "key": "PS3:e2ed43a8d4",
-   "text": "Il est très mer.",
-   "kind": "variant",
-   "day": 69
+   "day": 71
   },
   {
    "key": "PS3:e359cd0499",
@@ -6316,22 +6592,16 @@
    "day": 52
   },
   {
-   "key": "PS3:e4301238a8",
-   "text": "Lili a mal ? Momo rira.",
+   "key": "PS3:e50edf8a1f",
+   "text": "La reine aime le lit.",
    "kind": "variant",
-   "day": 11
+   "day": 71
   },
   {
-   "key": "PS3:e4440f5ed5",
-   "text": "Les chats lapins sont dans la cabane.",
+   "key": "PS3:e5d1388c8a",
+   "text": "Un mouton a vu une plume et une pruche.",
    "kind": "variant",
-   "day": 56
-  },
-  {
-   "key": "PS3:e4d7f5a1a9",
-   "text": "Le fou a roulé sur le vélo.",
-   "kind": "variant",
-   "day": 28
+   "day": 41
   },
   {
    "key": "PS3:e617570c88",
@@ -6352,82 +6622,58 @@
    "day": 55
   },
   {
-   "key": "PS3:e842e501e5",
-   "text": "Le jeton est ravi.",
-   "kind": "variant",
-   "day": 42
-  },
-  {
-   "key": "PS3:e85cdfe879",
-   "text": "Le loup a fleur du feu.",
-   "kind": "variant",
-   "day": 81
-  },
-  {
    "key": "PS3:e8735c56e1",
    "text": "Le chaton est sur le melon.",
    "kind": "sentence",
    "day": 35
   },
   {
-   "key": "PS3:eb12f954c2",
-   "text": "Le bouche a une cravate.",
+   "key": "PS3:e95e4d5e9f",
+   "text": "Il a ri ? Momo a ri !",
    "kind": "variant",
-   "day": 52
+   "day": 7
   },
   {
-   "key": "PS3:eb97209cff",
-   "text": "Les amis sont dans la cabane.",
+   "key": "PS3:ea1a0cec8d",
+   "text": "Le train patte.",
    "kind": "variant",
-   "day": 54
+   "day": 93
   },
   {
-   "key": "PS3:ed396f71fa",
-   "text": "Les chats sont cachés.",
-   "kind": "variant",
-   "day": 56
-  },
-  {
-   "key": "PS3:ed8d8946ca",
-   "text": "Le fou a roulé sur le sol.",
-   "kind": "variant",
-   "day": 28
-  },
-  {
-   "key": "PS3:ededbd27bf",
-   "text": "Un bateau mignon est sur la montagne.",
-   "kind": "variant",
-   "day": 86
-  },
-  {
-   "key": "PS3:ee316bcfa9",
-   "text": "Une lune est sur la tarte.",
-   "kind": "variant",
-   "day": 34
-  },
-  {
-   "key": "PS3:ee3ba7d715",
-   "text": "Lulu a chanté pour le mouton.",
-   "kind": "variant",
-   "day": 43
-  },
-  {
-   "key": "PS3:f04cfc9346",
-   "text": "C'est un banane !",
-   "kind": "variant",
-   "day": 58
-  },
-  {
-   "key": "PS3:f0ef5ca139",
-   "text": "Un bateau est sur la maison.",
-   "kind": "variant",
-   "day": 75
-  },
-  {
-   "key": "PS3:f160a23ed6",
-   "text": "Une abeille est sur la montagne.",
+   "key": "PS3:ea593f8a12",
+   "text": "Une page est sur la pontagne.",
    "kind": "variant",
    "day": 98
+  },
+  {
+   "key": "PS3:eb76f30dfe",
+   "text": "Le chou a roulé sur le fur.",
+   "kind": "variant",
+   "day": 23
+  },
+  {
+   "key": "PS3:ef7aaa8f5d",
+   "text": "Elle va à la per.",
+   "kind": "variant",
+   "day": 64
+  },
+  {
+   "key": "PS3:f10b7d6127",
+   "text": "Elle saute dans la gare.",
+   "kind": "variant",
+   "day": 66
+  },
+  {
+   "key": "PS3:f1457b2f0f",
+   "text": "Momo est sur le cachapé avec Lulu.",
+   "kind": "variant",
+   "day": 45
+  },
+  {
+   "key": "PS3:f186dfbc27",
+   "text": "Fifi a fisé.",
+   "kind": "variant",
+   "day": 16
   },
   {
    "key": "PS3:f187be6694",
@@ -6436,34 +6682,40 @@
    "day": 42
   },
   {
-   "key": "PS3:f1a797524d",
-   "text": "Le lira a fini le menu.",
-   "kind": "variant",
-   "day": 20
-  },
-  {
    "key": "PS3:f228fb8cbc",
    "text": "Momo a ramé.",
    "kind": "sentence",
    "day": 10
   },
   {
-   "key": "PS3:f2b3f0fe11",
-   "text": "Le ami et la reine dansent.",
+   "key": "PS3:f2357b2ed7",
+   "text": "Le petit chat dort sur le tajis.",
    "kind": "variant",
-   "day": 100
+   "day": 53
   },
   {
-   "key": "PS3:f2ff6604b6",
-   "text": "ils chantent",
-   "kind": "oral",
-   "day": 96
+   "key": "PS3:f236349408",
+   "text": "La raleine est très grande.",
+   "kind": "variant",
+   "day": 72
   },
   {
-   "key": "PS3:f31400c583",
-   "text": "Le chaton a caché le café.",
+   "key": "PS3:f2705de64f",
+   "text": "Le chaton est sur le meton.",
    "kind": "variant",
-   "day": 46
+   "day": 35
+  },
+  {
+   "key": "PS3:f2b8b3749a",
+   "text": "Une plume est sur le rivre.",
+   "kind": "variant",
+   "day": 38
+  },
+  {
+   "key": "PS3:f35f88a42a",
+   "text": "Les amis de Momo tartent les chercher.",
+   "kind": "variant",
+   "day": 98
   },
   {
    "key": "PS3:f368edc039",
@@ -6472,28 +6724,28 @@
    "day": 17
   },
   {
-   "key": "PS3:f3865c4da7",
-   "text": "La aime est très grande.",
-   "kind": "variant",
-   "day": 72
-  },
-  {
    "key": "PS3:f3b427abde",
    "text": "Elle a une pelle et une balle.",
    "kind": "sentence",
    "day": 64
   },
   {
-   "key": "PS3:f443c946f1",
-   "text": "Lulu marchent très loin.",
+   "key": "PS3:f3d25fa1bd",
+   "text": "Le cochon a caché le cané.",
    "kind": "variant",
-   "day": 98
+   "day": 46
   },
   {
-   "key": "PS3:f46e7c5b5b",
-   "text": "Un beau est sur la maison.",
+   "key": "PS3:f43c2b4307",
+   "text": "Lili a li à Lulu.",
    "kind": "variant",
-   "day": 75
+   "day": 14
+  },
+  {
+   "key": "PS3:f4689a9de0",
+   "text": "Le roi et la reine fansent.",
+   "kind": "variant",
+   "day": 100
   },
   {
    "key": "PS3:f4a9a79e12",
@@ -6508,22 +6760,22 @@
    "day": 26
   },
   {
-   "key": "PS3:f4d97df6f2",
-   "text": "Et balai, tu lis les livres !",
+   "key": "PS3:f51414f46f",
+   "text": "Le lion a dormi sur une lune.",
    "kind": "variant",
-   "day": 100
+   "day": 40
   },
   {
-   "key": "PS3:f5ae56adf7",
-   "text": "Le an a trouvé la lettre.",
+   "key": "PS3:f54c939476",
+   "text": "Le futu est pour Fifi.",
+   "kind": "variant",
+   "day": 32
+  },
+  {
+   "key": "PS3:f665a407fc",
+   "text": "Il la cherche dans le gâteau.",
    "kind": "variant",
    "day": 97
-  },
-  {
-   "key": "PS3:f68395314b",
-   "text": "Le bateau est beau.",
-   "kind": "variant",
-   "day": 74
   },
   {
    "key": "PS3:f691e856b9",
@@ -6532,40 +6784,10 @@
    "day": 95
   },
   {
-   "key": "PS3:f784825a17",
-   "text": "Lili est sur le canapé avec Lulu.",
+   "key": "PS3:f77849f72a",
+   "text": "Le petit chat dort sur le papis.",
    "kind": "variant",
-   "day": 45
-  },
-  {
-   "key": "PS3:f787f8e691",
-   "text": "Lulu a séché.",
-   "kind": "variant",
-   "day": 21
-  },
-  {
-   "key": "PS3:f7c1ae801b",
-   "text": "La armoire a une belle robe.",
-   "kind": "variant",
-   "day": 70
-  },
-  {
-   "key": "PS3:f85d51717b",
-   "text": "Lulu belle journée !",
-   "kind": "variant",
-   "day": 84
-  },
-  {
-   "key": "PS3:f872db81f1",
-   "text": "Le cadeau est sur l'eau.",
-   "kind": "variant",
-   "day": 74
-  },
-  {
-   "key": "PS3:f8c44111c7",
-   "text": "La arbre a chaud.",
-   "kind": "variant",
-   "day": 66
+   "day": 53
   },
   {
    "key": "PS3:f8d36a041a",
@@ -6574,22 +6796,22 @@
    "day": 56
   },
   {
-   "key": "PS3:f9236e449c",
-   "text": "Le dent souffle sur les tentes.",
+   "key": "PS3:f930ba745c",
+   "text": "Lundi, un ours brun a lis du parfum.",
    "kind": "variant",
-   "day": 70
+   "day": 85
   },
   {
-   "key": "PS3:f9cfe83939",
-   "text": "Le chaton a une glace à la cerise.",
+   "key": "PS3:f98b7f3abf",
+   "text": "Non, elle est sous le papis !",
    "kind": "variant",
-   "day": 77
+   "day": 97
   },
   {
-   "key": "PS3:fa00a2a07a",
-   "text": "Les bois ont froid.",
+   "key": "PS3:fa6484a6f4",
+   "text": "La girafe a le lèvre !",
    "kind": "variant",
-   "day": 68
+   "day": 84
   },
   {
    "key": "PS3:fb1ff6c28e",
@@ -6598,22 +6820,52 @@
    "day": 100
   },
   {
-   "key": "PS3:fc880751e7",
-   "text": "Le chaton a fini la soupe.",
+   "key": "PS3:fb9aa13fb6",
+   "text": "Momo a charché.",
+   "kind": "variant",
+   "day": 21
+  },
+  {
+   "key": "PS3:fba927cd81",
+   "text": "Toc, joc, toc !",
+   "kind": "variant",
+   "day": 56
+  },
+  {
+   "key": "PS3:fbe45cef8a",
+   "text": "Le loup a peur du fou.",
+   "kind": "variant",
+   "day": 81
+  },
+  {
+   "key": "PS3:fc334599c1",
+   "text": "Il a lu ! Il a ralé !",
+   "kind": "variant",
+   "day": 13
+  },
+  {
+   "key": "PS3:fcfc7dc011",
+   "text": "Le mouton est mavi.",
    "kind": "variant",
    "day": 42
   },
   {
-   "key": "PS3:fd5c8ef433",
-   "text": "Le avalé a une banane.",
+   "key": "PS3:fd5756b649",
+   "text": "Le mouton de Julie est lalade.",
    "kind": "variant",
-   "day": 49
+   "day": 42
   },
   {
-   "key": "PS3:fd8de83855",
-   "text": "Lili va chez le boulanger.",
+   "key": "PS3:fd6492f471",
+   "text": "La baleine est très granle.",
    "kind": "variant",
-   "day": 82
+   "day": 72
+  },
+  {
+   "key": "PS3:fd98284c55",
+   "text": "Une page est dans la mivière.",
+   "kind": "variant",
+   "day": 98
   },
   {
    "key": "PS3:fda088c8ed",
@@ -6622,22 +6874,16 @@
    "day": 63
   },
   {
-   "key": "PS3:fde16ae2d8",
-   "text": "Le chaton de maman est sur le mouton.",
+   "key": "PS3:fdd53c00d3",
+   "text": "Les enfants vouent dans le jardin.",
    "kind": "variant",
-   "day": 44
+   "day": 100
   },
   {
-   "key": "PS3:fe27d4e3ee",
-   "text": "Le armoire a une crêpe.",
+   "key": "PS3:fde2df42e6",
+   "text": "Le pompier a mal à la jamme.",
    "kind": "variant",
-   "day": 70
-  },
-  {
-   "key": "PS3:fe457ab122",
-   "text": "Les amis dansent et les chats mangent.",
-   "kind": "variant",
-   "day": 96
+   "day": 93
   },
   {
    "key": "PS3:fe582e883f",
@@ -6646,32 +6892,20 @@
    "day": 42
   },
   {
-   "key": "PS3:fe6f1ecbe1",
-   "text": "Lulu, elle est sous le tapis !",
+   "key": "PS3:fe9ee48196",
+   "text": "Fifi a séré.",
    "kind": "variant",
-   "day": 97
+   "day": 21
   },
   {
-   "key": "PS3:ff2c4d563c",
-   "text": "Lulu saute.",
+   "key": "PS3:ff7c72fd9b",
+   "text": "Momo a li, ri, ri !",
    "kind": "variant",
-   "day": 70
-  },
-  {
-   "key": "PS3:ff40d8e4ec",
-   "text": "Une flûte est sur le livre.",
-   "kind": "variant",
-   "day": 38
-  },
-  {
-   "key": "PS3:ff889c76db",
-   "text": "Elle va à la four.",
-   "kind": "variant",
-   "day": 64
+   "day": 14
   },
   {
    "key": "PT:001",
-   "text": "L'étoile qui chante /a/",
+   "text": "L'étoile qui chante",
    "kind": "title",
    "day": 1
   },
@@ -7271,337 +7505,337 @@
   },
   {
    "key": "PV:001",
-   "text": "Le mot du jour : une prairie. Une prairie, c'est un grand champ plein d’herbe et de fleurs.",
+   "text": "Le mot du jour : briller. Briller, c'est faire de la lumière, comme une étoile.",
    "kind": "vocab",
    "day": 1
   },
   {
    "key": "PV:002",
-   "text": "Le mot du jour : se rallumer. Se rallumer, c'est briller de nouveau.",
+   "text": "Le mot du jour : un caneton. Un caneton, c'est un bébé canard, comme Momo.",
    "kind": "vocab",
    "day": 2
   },
   {
    "key": "PV:003",
-   "text": "Le mot du jour : une acrobate. Une acrobate, c'est une artiste qui fait des équilibres.",
+   "text": "Le mot du jour : une coccinelle. Une coccinelle, c'est un petit insecte rouge avec des points noirs.",
    "kind": "vocab",
    "day": 3
   },
   {
    "key": "PV:004",
-   "text": "Le mot du jour : saluer. Saluer, c'est faire un signe pour dire bonjour.",
+   "text": "Le mot du jour : saluer. Saluer, c'est faire coucou de la main pour dire bonjour.",
    "kind": "vocab",
    "day": 4
   },
   {
    "key": "PV:005",
-   "text": "Le mot du jour : un ruisseau. Un ruisseau, c'est une toute petite rivière.",
+   "text": "Le mot du jour : une patte. Une patte, c'est le pied d’un animal.",
    "kind": "vocab",
    "day": 5
   },
   {
    "key": "PV:006",
-   "text": "Le mot du jour : un anneau. Un anneau, c'est un petit cercle, comme une bague.",
+   "text": "Le mot du jour : un collier. Un collier, c'est un bijou qu’on met autour du cou.",
    "kind": "vocab",
    "day": 6
   },
   {
    "key": "PV:007",
-   "text": "Le mot du jour : éteint. Éteint, c'est qui ne brille plus.",
+   "text": "Le mot du jour : allumer. Allumer, c'est faire venir la lumière.",
    "kind": "vocab",
    "day": 7
   },
   {
    "key": "PV:008",
-   "text": "Le mot du jour : un moulin. Un moulin, c'est une maison dont les grands bras tournent avec le vent.",
+   "text": "Le mot du jour : un câlin. Un câlin, c'est serrer quelqu’un très fort dans ses bras.",
    "kind": "vocab",
    "day": 8
   },
   {
    "key": "PV:009",
-   "text": "Le mot du jour : à voix haute. À voix haute, c'est en parlant assez fort pour que les autres entendent.",
+   "text": "Le mot du jour : un ours en peluche. Un ours en peluche, c'est un jouet tout doux en forme d’ours.",
    "kind": "vocab",
    "day": 9
   },
   {
    "key": "PV:010",
-   "text": "Le mot du jour : une barque. Une barque, c'est un petit bateau qu’on fait avancer avec des rames.",
+   "text": "Le mot du jour : ramer. Ramer, c'est faire avancer un bateau avec des rames.",
    "kind": "vocab",
    "day": 10
   },
   {
    "key": "PV:011",
-   "text": "Le mot du jour : un chardon. Un chardon, c'est une plante qui pique.",
+   "text": "Le mot du jour : faire le clown. Faire le clown, c'est faire des grimaces pour faire rire.",
    "kind": "vocab",
    "day": 11
   },
   {
    "key": "PV:012",
-   "text": "Le mot du jour : une phrase. Une phrase, c'est des mots qui disent quelque chose ensemble.",
+   "text": "Le mot du jour : une phrase. Une phrase, c'est plusieurs mots qui racontent quelque chose.",
    "kind": "vocab",
    "day": 12
   },
   {
    "key": "PV:013",
-   "text": "Le mot du jour : secret. Secret, c'est que tout le monde ne connaît pas.",
+   "text": "Le mot du jour : un secret. Un secret, c'est quelque chose qu’on dit tout bas, rien qu’à un ami.",
    "kind": "vocab",
    "day": 13
   },
   {
    "key": "PV:014",
-   "text": "Le mot du jour : faire la fête. Faire la fête, c'est s’amuser tous ensemble.",
+   "text": "Le mot du jour : une fête. Une fête, c'est un moment où l’on s’amuse tous ensemble.",
    "kind": "vocab",
    "day": 14
   },
   {
    "key": "PV:015",
-   "text": "Le mot du jour : l’entrée. L’entrée, c'est l’endroit par où l’on entre.",
+   "text": "Le mot du jour : siffler. Siffler, c'est faire un bruit fin avec la bouche, comme un serpent.",
    "kind": "vocab",
    "day": 15
   },
   {
    "key": "PV:016",
-   "text": "Le mot du jour : filer. Filer, c'est partir très vite.",
+   "text": "Le mot du jour : le vent. Le vent, c'est l’air qui bouge et fait voler les feuilles.",
    "kind": "vocab",
    "day": 16
   },
   {
    "key": "PV:017",
-   "text": "Le mot du jour : une trace. Une trace, c'est une marque laissée par un pied ou une patte.",
+   "text": "Le mot du jour : la boue. La boue, c'est de la terre mouillée qui colle aux pattes.",
    "kind": "vocab",
    "day": 17
   },
   {
    "key": "PV:018",
-   "text": "Le mot du jour : la mousse. La mousse, c'est une petite plante douce qui pousse sur les arbres et les pierres.",
+   "text": "Le mot du jour : un nid. Un nid, c'est la petite maison que l’oiseau fabrique.",
    "kind": "vocab",
    "day": 18
   },
   {
    "key": "PV:019",
-   "text": "Le mot du jour : à force de. À force de, c'est parce qu’on a fait quelque chose longtemps.",
+   "text": "Le mot du jour : fatigué. Fatigué, c'est quand on a besoin de se reposer.",
    "kind": "vocab",
    "day": 19
   },
   {
    "key": "PV:020",
-   "text": "Le mot du jour : un carrefour. Un carrefour, c'est un endroit où plusieurs chemins se croisent.",
+   "text": "Le mot du jour : un chemin. Un chemin, c'est un petit passage pour marcher.",
    "kind": "vocab",
    "day": 20
   },
   {
    "key": "PV:021",
-   "text": "Le mot du jour : chuchoter. Chuchoter, c'est parler tout bas.",
+   "text": "Le mot du jour : chuchoter. Chuchoter, c'est parler tout bas, tout doucement.",
    "kind": "vocab",
    "day": 21
   },
   {
    "key": "PV:022",
-   "text": "Le mot du jour : dévaler. Dévaler, c'est descendre très vite.",
+   "text": "Le mot du jour : rouler. Rouler, c'est tourner en avançant, comme un ballon.",
    "kind": "vocab",
    "day": 22
   },
   {
    "key": "PV:023",
-   "text": "Le mot du jour : cache-cache. Cache-cache, c'est un jeu où l’on se cache et l’autre cherche.",
+   "text": "Le mot du jour : cache-cache. Cache-cache, c'est un jeu : on se cache, et un ami nous cherche.",
    "kind": "vocab",
    "day": 23
   },
   {
    "key": "PV:024",
-   "text": "Le mot du jour : couvert de. Couvert de, c'est plein de, sur toute la surface.",
+   "text": "Le mot du jour : laver. Laver, c'est rendre propre avec de l’eau.",
    "kind": "vocab",
    "day": 24
   },
   {
    "key": "PV:025",
-   "text": "Le mot du jour : la sieste. La sieste, c'est un petit sommeil dans la journée.",
+   "text": "Le mot du jour : la sieste. La sieste, c'est un petit dodo dans la journée.",
    "kind": "vocab",
    "day": 25
   },
   {
    "key": "PV:026",
-   "text": "Le mot du jour : accroché. Accroché, c'est tenu en hauteur, suspendu.",
+   "text": "Le mot du jour : un message. Un message, c'est des mots écrits pour quelqu’un.",
    "kind": "vocab",
    "day": 26
   },
   {
    "key": "PV:027",
-   "text": "Le mot du jour : se répondre. Se répondre, c'est parler chacun son tour.",
+   "text": "Le mot du jour : une grenouille. Une grenouille, c'est un petit animal vert qui saute et qui fait « croâ ».",
    "kind": "vocab",
    "day": 27
   },
   {
    "key": "PV:028",
-   "text": "Le mot du jour : de nouveau. De nouveau, c'est encore une fois.",
+   "text": "Le mot du jour : une soupe. Une soupe, c'est un plat chaud avec des légumes et de l’eau.",
    "kind": "vocab",
    "day": 28
   },
   {
    "key": "PV:029",
-   "text": "Le mot du jour : pédaler. Pédaler, c'est faire tourner les pédales d’un vélo.",
+   "text": "Le mot du jour : pédaler. Pédaler, c'est faire tourner les pédales pour avancer à vélo.",
    "kind": "vocab",
    "day": 29
   },
   {
    "key": "PV:030",
-   "text": "Le mot du jour : un galet. Un galet, c'est un caillou rond et lisse.",
+   "text": "Le mot du jour : un caillou. Un caillou, c'est une petite pierre.",
    "kind": "vocab",
    "day": 30
   },
   {
    "key": "PV:031",
-   "text": "Le mot du jour : un barrage. Un barrage, c'est un mur qui retient l’eau.",
+   "text": "Le mot du jour : un castor. Un castor, c'est un animal qui coupe les arbres avec ses grandes dents.",
    "kind": "vocab",
    "day": 31
   },
   {
    "key": "PV:032",
-   "text": "Le mot du jour : préparer. Préparer, c'est faire quelque chose à l’avance.",
+   "text": "Le mot du jour : un cadeau. Un cadeau, c'est une surprise qu’on offre à quelqu’un.",
    "kind": "vocab",
    "day": 32
   },
   {
    "key": "PV:033",
-   "text": "Le mot du jour : se refléter. Se refléter, c'est se voir dans l’eau comme dans un miroir.",
+   "text": "Le mot du jour : un miroir. Un miroir, c'est une glace où l’on se voit.",
    "kind": "vocab",
    "day": 33
   },
   {
    "key": "PV:034",
-   "text": "Le mot du jour : gourmand. Gourmand, c'est qui aime beaucoup manger.",
+   "text": "Le mot du jour : gourmand. Gourmand, c'est qui adore manger des bonnes choses.",
    "kind": "vocab",
    "day": 34
   },
   {
    "key": "PV:035",
-   "text": "Le mot du jour : un potager. Un potager, c'est un jardin où l’on fait pousser des légumes.",
+   "text": "Le mot du jour : un chaton. Un chaton, c'est un bébé chat.",
    "kind": "vocab",
    "day": 35
   },
   {
    "key": "PV:036",
-   "text": "Le mot du jour : timide. Timide, c'est qui n’ose pas parler ou se montrer.",
+   "text": "Le mot du jour : timide. Timide, c'est qui n’ose pas parler et qui se cache un peu.",
    "kind": "vocab",
    "day": 36
   },
   {
    "key": "PV:037",
-   "text": "Le mot du jour : jongler. Jongler, c'est lancer et rattraper plusieurs objets sans arrêt.",
+   "text": "Le mot du jour : jongler. Jongler, c'est lancer et rattraper plusieurs balles sans les faire tomber.",
    "kind": "vocab",
    "day": 37
   },
   {
    "key": "PV:038",
-   "text": "Le mot du jour : protéger. Protéger, c'est mettre à l’abri du danger.",
+   "text": "Le mot du jour : un parapluie. Un parapluie, c'est ce qui nous protège de la pluie.",
    "kind": "vocab",
    "day": 38
   },
   {
    "key": "PV:039",
-   "text": "Le mot du jour : le hoquet. Le hoquet, c'est un petit bruit « hic » qu’on ne peut pas arrêter.",
+   "text": "Le mot du jour : le hoquet. Le hoquet, c'est des petits « hic » qu’on ne peut pas arrêter.",
    "kind": "vocab",
    "day": 39
   },
   {
    "key": "PV:040",
-   "text": "Le mot du jour : un gué. Un gué, c'est un endroit où l’on peut traverser une rivière à pied.",
+   "text": "Le mot du jour : traverser. Traverser, c'est aller de l’autre côté.",
    "kind": "vocab",
    "day": 40
   },
   {
    "key": "PV:041",
-   "text": "Le mot du jour : flotter. Flotter, c'est rester à la surface de l’eau.",
+   "text": "Le mot du jour : flotter. Flotter, c'est rester sur l’eau sans couler.",
    "kind": "vocab",
    "day": 41
   },
   {
    "key": "PV:042",
-   "text": "Le mot du jour : grâce à. Grâce à, c'est à cause de quelque chose de bien.",
+   "text": "Le mot du jour : malade. Malade, c'est quand on ne se sent pas bien et qu’on doit se soigner.",
    "kind": "vocab",
    "day": 42
   },
   {
    "key": "PV:043",
-   "text": "Le mot du jour : l’écho. L’écho, c'est le son qui revient quand on crie dans la montagne.",
+   "text": "Le mot du jour : l’écho. L’écho, c'est le son qui revient quand on crie fort dans la montagne.",
    "kind": "vocab",
    "day": 43
   },
   {
    "key": "PV:044",
-   "text": "Le mot du jour : étendre le linge. Étendre le linge, c'est accrocher les vêtements mouillés pour qu’ils sèchent.",
+   "text": "Le mot du jour : le linge. Le linge, c'est les vêtements qu’on lave.",
    "kind": "vocab",
    "day": 44
   },
   {
    "key": "PV:045",
-   "text": "Le mot du jour : sursauter. Sursauter, c'est faire un petit saut parce qu’on a eu peur.",
+   "text": "Le mot du jour : sursauter. Sursauter, c'est faire un petit bond quand on a peur.",
    "kind": "vocab",
    "day": 45
   },
   {
    "key": "PV:046",
-   "text": "Le mot du jour : un col. Un col, c'est le passage le plus bas entre deux montagnes.",
+   "text": "Le mot du jour : une cabane. Une cabane, c'est une petite maison en bois.",
    "kind": "vocab",
    "day": 46
   },
   {
    "key": "PV:047",
-   "text": "Le mot du jour : partout. Partout, c'est dans tous les endroits.",
+   "text": "Le mot du jour : un sapin. Un sapin, c'est un arbre qui reste vert, même en hiver.",
    "kind": "vocab",
    "day": 47
   },
   {
    "key": "PV:048",
-   "text": "Le mot du jour : creux. Creux, c'est vide à l’intérieur.",
+   "text": "Le mot du jour : un lutin. Un lutin, c'est un tout petit personnage magique des histoires.",
    "kind": "vocab",
    "day": 48
   },
   {
    "key": "PV:049",
-   "text": "Le mot du jour : le sommet. Le sommet, c'est le point le plus haut d’une montagne.",
+   "text": "Le mot du jour : le sommet. Le sommet, c'est le haut de la montagne.",
    "kind": "vocab",
    "day": 49
   },
   {
    "key": "PV:050",
-   "text": "Le mot du jour : une partie. Une partie, c'est un jeu du début à la fin.",
+   "text": "Le mot du jour : un dé. Un dé, c'est un petit cube avec des points, pour jouer.",
    "kind": "vocab",
    "day": 50
   },
   {
    "key": "PV:051",
-   "text": "Le mot du jour : un exploit. Un exploit, c'est quelque chose de très difficile qu’on a réussi.",
+   "text": "Le mot du jour : une cloche. Une cloche, c'est elle fait « ding dong » quand on la secoue.",
    "kind": "vocab",
    "day": 51
   },
   {
    "key": "PV:052",
-   "text": "Le mot du jour : inviter. Inviter, c'est demander à quelqu’un de venir.",
+   "text": "Le mot du jour : inviter. Inviter, c'est demander à quelqu’un de venir chez soi.",
    "kind": "vocab",
    "day": 52
   },
   {
    "key": "PV:053",
-   "text": "Le mot du jour : sur la pointe des pattes. Sur la pointe des pattes, c'est tout doucement, sans faire de bruit.",
+   "text": "Le mot du jour : sur la pointe des pieds. Sur la pointe des pieds, c'est marcher tout doucement, sur le bout des pieds.",
    "kind": "vocab",
    "day": 53
   },
   {
    "key": "PV:054",
-   "text": "Le mot du jour : emprunter. Emprunter, c'est prendre quelque chose qu’on rendra plus tard.",
+   "text": "Le mot du jour : emprunter. Emprunter, c'est prendre quelque chose pour un moment, puis le rendre.",
    "kind": "vocab",
    "day": 54
   },
   {
    "key": "PV:055",
-   "text": "Le mot du jour : un toboggan. Un toboggan, c'est une pente sur laquelle on glisse.",
+   "text": "Le mot du jour : un toboggan. Un toboggan, c'est une pente pour glisser.",
    "kind": "vocab",
    "day": 55
   },
   {
    "key": "PV:056",
-   "text": "Le mot du jour : partager. Partager, c'est donner une partie de ce qu’on a aux autres.",
+   "text": "Le mot du jour : partager. Partager, c'est donner une part de ce qu’on a aux autres.",
    "kind": "vocab",
    "day": 56
   },
@@ -7613,7 +7847,7 @@
   },
   {
    "key": "PV:058",
-   "text": "Le mot du jour : le coupable. Le coupable, c'est celui qui a fait la bêtise.",
+   "text": "Le mot du jour : un moustique. Un moustique, c'est un petit insecte qui pique.",
    "kind": "vocab",
    "day": 58
   },
@@ -7625,67 +7859,67 @@
   },
   {
    "key": "PV:060",
-   "text": "Le mot du jour : une place. Une place, c'est un grand espace au milieu d’un village.",
+   "text": "Le mot du jour : une couronne. Une couronne, c'est le chapeau en or du roi et de la reine.",
    "kind": "vocab",
    "day": 60
   },
   {
    "key": "PV:061",
-   "text": "Le mot du jour : allumé. Allumé, c'est avec de la lumière.",
+   "text": "Le mot du jour : une chèvre. Une chèvre, c'est un animal avec des cornes et une petite barbe.",
    "kind": "vocab",
    "day": 61
   },
   {
    "key": "PV:062",
-   "text": "Le mot du jour : faire sauter. Faire sauter, c'est lancer en l’air pour retourner.",
+   "text": "Le mot du jour : une crêpe. Une crêpe, c'est une galette très fine qu’on fait dans une poêle.",
    "kind": "vocab",
    "day": 62
   },
   {
    "key": "PV:063",
-   "text": "Le mot du jour : cueillir. Cueillir, c'est prendre un fruit sur l’arbre.",
+   "text": "Le mot du jour : cueillir. Cueillir, c'est prendre un fruit sur l’arbre ou une fleur dans le jardin.",
    "kind": "vocab",
    "day": 63
   },
   {
    "key": "PV:064",
-   "text": "Le mot du jour : les vacances. Les vacances, c'est les jours où l’on ne travaille pas.",
+   "text": "Le mot du jour : les vacances. Les vacances, c'est les jours où l’on ne va pas à l’école.",
    "kind": "vocab",
    "day": 64
   },
   {
    "key": "PV:065",
-   "text": "Le mot du jour : par-dessus. Par-dessus, c'est en passant au-dessus.",
+   "text": "Le mot du jour : rapide. Rapide, c'est qui va très vite.",
    "kind": "vocab",
    "day": 65
   },
   {
    "key": "PV:066",
-   "text": "Le mot du jour : se rafraîchir. Se rafraîchir, c'est avoir moins chaud.",
+   "text": "Le mot du jour : une mare. Une mare, c'est un tout petit lac, avec des grenouilles.",
    "kind": "vocab",
    "day": 66
   },
   {
    "key": "PV:067",
-   "text": "Le mot du jour : curieux. Curieux, c'est qui veut tout savoir.",
+   "text": "Le mot du jour : curieux. Curieux, c'est qui veut tout voir et tout savoir.",
    "kind": "vocab",
    "day": 67
   },
   {
    "key": "PV:068",
-   "text": "Le mot du jour : se serrer. Se serrer, c'est se mettre tout près les uns des autres.",
+   "text": "Le mot du jour : une couverture. Une couverture, c'est un grand tissu chaud pour le lit.",
    "kind": "vocab",
    "day": 68
   },
   {
    "key": "PV:069",
-   "text": "Le mot du jour : brillant. Brillant, c'est qui renvoie la lumière.",
+   "text": "Le mot du jour : une dent de lait. Une dent de lait, c'est une dent de bébé qui tombe toute seule.",
    "kind": "vocab",
    "day": 69
   },
   {
    "key": "PV:070",
-   "text": "Le mot du jour : durer. Durer, c'est continuer pendant un certain temps.",
+   "text": "Le mot du jour : un feu d’artifice. Un feu d’artifice, c'est des lumières qui éclatent dans le ciel, pour la fête.",
    "kind": "vocab",
    "day": 70
   },
@@ -7697,19 +7931,19 @@
   },
   {
    "key": "PV:072",
-   "text": "Le mot du jour : nager. Nager, c'est avancer dans l’eau.",
+   "text": "Le mot du jour : une baleine. Une baleine, c'est le plus gros animal de la mer.",
    "kind": "vocab",
    "day": 72
   },
   {
    "key": "PV:073",
-   "text": "Le mot du jour : un conte. Un conte, c'est une histoire inventée, souvent avec des rois et des fées.",
+   "text": "Le mot du jour : un conte. Un conte, c'est une histoire avec des rois, des fées ou des loups.",
    "kind": "vocab",
    "day": 73
   },
   {
    "key": "PV:074",
-   "text": "Le mot du jour : naviguer. Naviguer, c'est voyager sur l’eau en bateau.",
+   "text": "Le mot du jour : naviguer. Naviguer, c'est voyager en bateau.",
    "kind": "vocab",
    "day": 74
   },
@@ -7721,55 +7955,55 @@
   },
   {
    "key": "PV:076",
-   "text": "Le mot du jour : hors de. Hors de, c'est à l’extérieur de.",
+   "text": "Le mot du jour : une casserole. Une casserole, c'est une marmite pour faire cuire à la maison.",
    "kind": "vocab",
    "day": 76
   },
   {
    "key": "PV:077",
-   "text": "Le mot du jour : fondre. Fondre, c'est devenir liquide en chauffant.",
+   "text": "Le mot du jour : fondre. Fondre, c'est devenir de l’eau en chauffant, comme la glace.",
    "kind": "vocab",
    "day": 77
   },
   {
    "key": "PV:078",
-   "text": "Le mot du jour : goûter. Goûter, c'est manger un peu pour connaître le goût.",
+   "text": "Le mot du jour : goûter. Goûter, c'est manger un tout petit peu pour savoir si c’est bon.",
    "kind": "vocab",
    "day": 78
   },
   {
    "key": "PV:079",
-   "text": "Le mot du jour : une étagère. Une étagère, c'est une planche où l’on pose des livres.",
+   "text": "Le mot du jour : une étagère. Une étagère, c'est une planche au mur pour ranger les livres.",
    "kind": "vocab",
    "day": 79
   },
   {
    "key": "PV:080",
-   "text": "Le mot du jour : un bonhomme de neige. Un bonhomme de neige, c'est une statue faite avec de la neige.",
+   "text": "Le mot du jour : un bonhomme de neige. Un bonhomme de neige, c'est un personnage fait avec des boules de neige.",
    "kind": "vocab",
    "day": 80
   },
   {
    "key": "PV:081",
-   "text": "Le mot du jour : une cheminée. Une cheminée, c'est un endroit dans la maison où l’on fait du feu.",
+   "text": "Le mot du jour : une cheminée. Une cheminée, c'est l’endroit de la maison où l’on fait du feu.",
    "kind": "vocab",
    "day": 81
   },
   {
    "key": "PV:082",
-   "text": "Le mot du jour : une recette. Une recette, c'est les étapes pour préparer un plat.",
+   "text": "Le mot du jour : un boulanger. Un boulanger, c'est celui qui fait le pain.",
    "kind": "vocab",
    "day": 82
   },
   {
    "key": "PV:083",
-   "text": "Le mot du jour : attendre. Attendre, c'est rester jusqu’à ce que quelque chose arrive.",
+   "text": "Le mot du jour : attendre. Attendre, c'est rester là jusqu’à ce que quelque chose arrive.",
    "kind": "vocab",
    "day": 83
   },
   {
    "key": "PV:084",
-   "text": "Le mot du jour : un métier. Un métier, c'est le travail que l’on fait.",
+   "text": "Le mot du jour : un métier. Un métier, c'est le travail qu’on fait, comme boulanger ou pompier.",
    "kind": "vocab",
    "day": 84
   },
@@ -7787,7 +8021,7 @@
   },
   {
    "key": "PV:087",
-   "text": "Le mot du jour : la ligne d’arrivée. La ligne d’arrivée, c'est le trait où se termine une course.",
+   "text": "Le mot du jour : une araignée. Une araignée, c'est un petit animal à huit pattes qui fait une toile.",
    "kind": "vocab",
    "day": 87
   },
@@ -7799,7 +8033,7 @@
   },
   {
    "key": "PV:089",
-   "text": "Le mot du jour : un bassin. Un bassin, c'est un petit lac fabriqué dans un jardin.",
+   "text": "Le mot du jour : un bassin. Un bassin, c'est un petit lac dans un jardin.",
    "kind": "vocab",
    "day": 89
   },
@@ -7811,13 +8045,13 @@
   },
   {
    "key": "PV:091",
-   "text": "Le mot du jour : pétrir. Pétrir, c'est écraser et mélanger une pâte avec les mains.",
+   "text": "Le mot du jour : un cuisinier. Un cuisinier, c'est celui qui prépare les repas.",
    "kind": "vocab",
    "day": 91
   },
   {
    "key": "PV:092",
-   "text": "Le mot du jour : un prince. Un prince, c'est le fils d’un roi et d’une reine.",
+   "text": "Le mot du jour : un prince. Un prince, c'est le fils du roi et de la reine.",
    "kind": "vocab",
    "day": 92
   },
@@ -7829,43 +8063,643 @@
   },
   {
    "key": "PV:094",
-   "text": "Le mot du jour : royal. Royal, c'est qui appartient au roi et à la reine.",
+   "text": "Le mot du jour : un appareil photo. Un appareil photo, c'est ce qui sert à prendre des photos.",
    "kind": "vocab",
    "day": 94
   },
   {
    "key": "PV:095",
-   "text": "Le mot du jour : le foin. Le foin, c'est de l’herbe séchée que mangent les chevaux.",
+   "text": "Le mot du jour : le foin. Le foin, c'est de l’herbe séchée que mangent les vaches et les chevaux.",
    "kind": "vocab",
    "day": 95
   },
   {
    "key": "PV:096",
-   "text": "Le mot du jour : une salle. Une salle, c'est une grande pièce.",
+   "text": "Le mot du jour : danser. Danser, c'est bouger en rythme avec la musique.",
    "kind": "vocab",
    "day": 96
   },
   {
    "key": "PV:097",
-   "text": "Le mot du jour : il manque. Il manque, c'est il n’y a pas ce qu’il faudrait.",
+   "text": "Le mot du jour : une lettre. Une lettre, c'est un message écrit qu’on envoie par la poste.",
    "kind": "vocab",
    "day": 97
   },
   {
    "key": "PV:098",
-   "text": "Le mot du jour : rapporter. Rapporter, c'est ramener à l’endroit d’où ça vient.",
+   "text": "Le mot du jour : une page. Une page, c'est une feuille d’un livre.",
    "kind": "vocab",
    "day": 98
   },
   {
    "key": "PV:099",
-   "text": "Le mot du jour : un défi. Un défi, c'est une épreuve difficile qu’on essaie de réussir.",
+   "text": "Le mot du jour : un défi. Un défi, c'est une chose difficile qu’on essaie de réussir.",
    "kind": "vocab",
    "day": 99
   },
   {
    "key": "PV:100",
-   "text": "Le mot du jour : un royaume. Un royaume, c'est le pays d’un roi.",
+   "text": "Le mot du jour : un royaume. Un royaume, c'est le pays d’un roi et d’une reine.",
+   "kind": "vocab",
+   "day": 100
+  },
+  {
+   "key": "PVW:001",
+   "text": "briller",
+   "kind": "vocab",
+   "day": 1
+  },
+  {
+   "key": "PVW:002",
+   "text": "un caneton",
+   "kind": "vocab",
+   "day": 2
+  },
+  {
+   "key": "PVW:003",
+   "text": "une coccinelle",
+   "kind": "vocab",
+   "day": 3
+  },
+  {
+   "key": "PVW:004",
+   "text": "saluer",
+   "kind": "vocab",
+   "day": 4
+  },
+  {
+   "key": "PVW:005",
+   "text": "une patte",
+   "kind": "vocab",
+   "day": 5
+  },
+  {
+   "key": "PVW:006",
+   "text": "un collier",
+   "kind": "vocab",
+   "day": 6
+  },
+  {
+   "key": "PVW:007",
+   "text": "allumer",
+   "kind": "vocab",
+   "day": 7
+  },
+  {
+   "key": "PVW:008",
+   "text": "un câlin",
+   "kind": "vocab",
+   "day": 8
+  },
+  {
+   "key": "PVW:009",
+   "text": "un ours en peluche",
+   "kind": "vocab",
+   "day": 9
+  },
+  {
+   "key": "PVW:010",
+   "text": "ramer",
+   "kind": "vocab",
+   "day": 10
+  },
+  {
+   "key": "PVW:011",
+   "text": "faire le clown",
+   "kind": "vocab",
+   "day": 11
+  },
+  {
+   "key": "PVW:012",
+   "text": "une phrase",
+   "kind": "vocab",
+   "day": 12
+  },
+  {
+   "key": "PVW:013",
+   "text": "un secret",
+   "kind": "vocab",
+   "day": 13
+  },
+  {
+   "key": "PVW:014",
+   "text": "une fête",
+   "kind": "vocab",
+   "day": 14
+  },
+  {
+   "key": "PVW:015",
+   "text": "siffler",
+   "kind": "vocab",
+   "day": 15
+  },
+  {
+   "key": "PVW:016",
+   "text": "le vent",
+   "kind": "vocab",
+   "day": 16
+  },
+  {
+   "key": "PVW:017",
+   "text": "la boue",
+   "kind": "vocab",
+   "day": 17
+  },
+  {
+   "key": "PVW:018",
+   "text": "un nid",
+   "kind": "vocab",
+   "day": 18
+  },
+  {
+   "key": "PVW:019",
+   "text": "fatigué",
+   "kind": "vocab",
+   "day": 19
+  },
+  {
+   "key": "PVW:020",
+   "text": "un chemin",
+   "kind": "vocab",
+   "day": 20
+  },
+  {
+   "key": "PVW:021",
+   "text": "chuchoter",
+   "kind": "vocab",
+   "day": 21
+  },
+  {
+   "key": "PVW:022",
+   "text": "rouler",
+   "kind": "vocab",
+   "day": 22
+  },
+  {
+   "key": "PVW:023",
+   "text": "cache-cache",
+   "kind": "vocab",
+   "day": 23
+  },
+  {
+   "key": "PVW:024",
+   "text": "laver",
+   "kind": "vocab",
+   "day": 24
+  },
+  {
+   "key": "PVW:025",
+   "text": "la sieste",
+   "kind": "vocab",
+   "day": 25
+  },
+  {
+   "key": "PVW:026",
+   "text": "un message",
+   "kind": "vocab",
+   "day": 26
+  },
+  {
+   "key": "PVW:027",
+   "text": "une grenouille",
+   "kind": "vocab",
+   "day": 27
+  },
+  {
+   "key": "PVW:028",
+   "text": "une soupe",
+   "kind": "vocab",
+   "day": 28
+  },
+  {
+   "key": "PVW:029",
+   "text": "pédaler",
+   "kind": "vocab",
+   "day": 29
+  },
+  {
+   "key": "PVW:030",
+   "text": "un caillou",
+   "kind": "vocab",
+   "day": 30
+  },
+  {
+   "key": "PVW:031",
+   "text": "un castor",
+   "kind": "vocab",
+   "day": 31
+  },
+  {
+   "key": "PVW:032",
+   "text": "un cadeau",
+   "kind": "vocab",
+   "day": 32
+  },
+  {
+   "key": "PVW:033",
+   "text": "un miroir",
+   "kind": "vocab",
+   "day": 33
+  },
+  {
+   "key": "PVW:034",
+   "text": "gourmand",
+   "kind": "vocab",
+   "day": 34
+  },
+  {
+   "key": "PVW:035",
+   "text": "un chaton",
+   "kind": "vocab",
+   "day": 35
+  },
+  {
+   "key": "PVW:036",
+   "text": "timide",
+   "kind": "vocab",
+   "day": 36
+  },
+  {
+   "key": "PVW:037",
+   "text": "jongler",
+   "kind": "vocab",
+   "day": 37
+  },
+  {
+   "key": "PVW:038",
+   "text": "un parapluie",
+   "kind": "vocab",
+   "day": 38
+  },
+  {
+   "key": "PVW:039",
+   "text": "le hoquet",
+   "kind": "vocab",
+   "day": 39
+  },
+  {
+   "key": "PVW:040",
+   "text": "traverser",
+   "kind": "vocab",
+   "day": 40
+  },
+  {
+   "key": "PVW:041",
+   "text": "flotter",
+   "kind": "vocab",
+   "day": 41
+  },
+  {
+   "key": "PVW:042",
+   "text": "malade",
+   "kind": "vocab",
+   "day": 42
+  },
+  {
+   "key": "PVW:043",
+   "text": "l’écho",
+   "kind": "vocab",
+   "day": 43
+  },
+  {
+   "key": "PVW:044",
+   "text": "le linge",
+   "kind": "vocab",
+   "day": 44
+  },
+  {
+   "key": "PVW:045",
+   "text": "sursauter",
+   "kind": "vocab",
+   "day": 45
+  },
+  {
+   "key": "PVW:046",
+   "text": "une cabane",
+   "kind": "vocab",
+   "day": 46
+  },
+  {
+   "key": "PVW:047",
+   "text": "un sapin",
+   "kind": "vocab",
+   "day": 47
+  },
+  {
+   "key": "PVW:048",
+   "text": "un lutin",
+   "kind": "vocab",
+   "day": 48
+  },
+  {
+   "key": "PVW:049",
+   "text": "le sommet",
+   "kind": "vocab",
+   "day": 49
+  },
+  {
+   "key": "PVW:050",
+   "text": "un dé",
+   "kind": "vocab",
+   "day": 50
+  },
+  {
+   "key": "PVW:051",
+   "text": "une cloche",
+   "kind": "vocab",
+   "day": 51
+  },
+  {
+   "key": "PVW:052",
+   "text": "inviter",
+   "kind": "vocab",
+   "day": 52
+  },
+  {
+   "key": "PVW:053",
+   "text": "sur la pointe des pieds",
+   "kind": "vocab",
+   "day": 53
+  },
+  {
+   "key": "PVW:054",
+   "text": "emprunter",
+   "kind": "vocab",
+   "day": 54
+  },
+  {
+   "key": "PVW:055",
+   "text": "un toboggan",
+   "kind": "vocab",
+   "day": 55
+  },
+  {
+   "key": "PVW:056",
+   "text": "partager",
+   "kind": "vocab",
+   "day": 56
+  },
+  {
+   "key": "PVW:057",
+   "text": "une gare",
+   "kind": "vocab",
+   "day": 57
+  },
+  {
+   "key": "PVW:058",
+   "text": "un moustique",
+   "kind": "vocab",
+   "day": 58
+  },
+  {
+   "key": "PVW:059",
+   "text": "un hibou",
+   "kind": "vocab",
+   "day": 59
+  },
+  {
+   "key": "PVW:060",
+   "text": "une couronne",
+   "kind": "vocab",
+   "day": 60
+  },
+  {
+   "key": "PVW:061",
+   "text": "une chèvre",
+   "kind": "vocab",
+   "day": 61
+  },
+  {
+   "key": "PVW:062",
+   "text": "une crêpe",
+   "kind": "vocab",
+   "day": 62
+  },
+  {
+   "key": "PVW:063",
+   "text": "cueillir",
+   "kind": "vocab",
+   "day": 63
+  },
+  {
+   "key": "PVW:064",
+   "text": "les vacances",
+   "kind": "vocab",
+   "day": 64
+  },
+  {
+   "key": "PVW:065",
+   "text": "rapide",
+   "kind": "vocab",
+   "day": 65
+  },
+  {
+   "key": "PVW:066",
+   "text": "une mare",
+   "kind": "vocab",
+   "day": 66
+  },
+  {
+   "key": "PVW:067",
+   "text": "curieux",
+   "kind": "vocab",
+   "day": 67
+  },
+  {
+   "key": "PVW:068",
+   "text": "une couverture",
+   "kind": "vocab",
+   "day": 68
+  },
+  {
+   "key": "PVW:069",
+   "text": "une dent de lait",
+   "kind": "vocab",
+   "day": 69
+  },
+  {
+   "key": "PVW:070",
+   "text": "un feu d’artifice",
+   "kind": "vocab",
+   "day": 70
+  },
+  {
+   "key": "PVW:071",
+   "text": "une bibliothèque",
+   "kind": "vocab",
+   "day": 71
+  },
+  {
+   "key": "PVW:072",
+   "text": "une baleine",
+   "kind": "vocab",
+   "day": 72
+  },
+  {
+   "key": "PVW:073",
+   "text": "un conte",
+   "kind": "vocab",
+   "day": 73
+  },
+  {
+   "key": "PVW:074",
+   "text": "naviguer",
+   "kind": "vocab",
+   "day": 74
+  },
+  {
+   "key": "PVW:075",
+   "text": "le toit",
+   "kind": "vocab",
+   "day": 75
+  },
+  {
+   "key": "PVW:076",
+   "text": "une casserole",
+   "kind": "vocab",
+   "day": 76
+  },
+  {
+   "key": "PVW:077",
+   "text": "fondre",
+   "kind": "vocab",
+   "day": 77
+  },
+  {
+   "key": "PVW:078",
+   "text": "goûter",
+   "kind": "vocab",
+   "day": 78
+  },
+  {
+   "key": "PVW:079",
+   "text": "une étagère",
+   "kind": "vocab",
+   "day": 79
+  },
+  {
+   "key": "PVW:080",
+   "text": "un bonhomme de neige",
+   "kind": "vocab",
+   "day": 80
+  },
+  {
+   "key": "PVW:081",
+   "text": "une cheminée",
+   "kind": "vocab",
+   "day": 81
+  },
+  {
+   "key": "PVW:082",
+   "text": "un boulanger",
+   "kind": "vocab",
+   "day": 82
+  },
+  {
+   "key": "PVW:083",
+   "text": "attendre",
+   "kind": "vocab",
+   "day": 83
+  },
+  {
+   "key": "PVW:084",
+   "text": "un métier",
+   "kind": "vocab",
+   "day": 84
+  },
+  {
+   "key": "PVW:085",
+   "text": "éternuer",
+   "kind": "vocab",
+   "day": 85
+  },
+  {
+   "key": "PVW:086",
+   "text": "magnifique",
+   "kind": "vocab",
+   "day": 86
+  },
+  {
+   "key": "PVW:087",
+   "text": "une araignée",
+   "kind": "vocab",
+   "day": 87
+  },
+  {
+   "key": "PVW:088",
+   "text": "une ruche",
+   "kind": "vocab",
+   "day": 88
+  },
+  {
+   "key": "PVW:089",
+   "text": "un bassin",
+   "kind": "vocab",
+   "day": 89
+  },
+  {
+   "key": "PVW:090",
+   "text": "préféré",
+   "kind": "vocab",
+   "day": 90
+  },
+  {
+   "key": "PVW:091",
+   "text": "un cuisinier",
+   "kind": "vocab",
+   "day": 91
+  },
+  {
+   "key": "PVW:092",
+   "text": "un prince",
+   "kind": "vocab",
+   "day": 92
+  },
+  {
+   "key": "PVW:093",
+   "text": "renverser",
+   "kind": "vocab",
+   "day": 93
+  },
+  {
+   "key": "PVW:094",
+   "text": "un appareil photo",
+   "kind": "vocab",
+   "day": 94
+  },
+  {
+   "key": "PVW:095",
+   "text": "le foin",
+   "kind": "vocab",
+   "day": 95
+  },
+  {
+   "key": "PVW:096",
+   "text": "danser",
+   "kind": "vocab",
+   "day": 96
+  },
+  {
+   "key": "PVW:097",
+   "text": "une lettre",
+   "kind": "vocab",
+   "day": 97
+  },
+  {
+   "key": "PVW:098",
+   "text": "une page",
+   "kind": "vocab",
+   "day": 98
+  },
+  {
+   "key": "PVW:099",
+   "text": "un défi",
+   "kind": "vocab",
+   "day": 99
+  },
+  {
+   "key": "PVW:100",
+   "text": "un royaume",
    "kind": "vocab",
    "day": 100
   },
@@ -7880,6 +8714,12 @@
    "text": "aime",
    "kind": "word",
    "day": 71
+  },
+  {
+   "key": "PW:ami",
+   "text": "ami",
+   "kind": "word",
+   "day": 6
   },
   {
    "key": "PW:amis",
@@ -7918,22 +8758,40 @@
    "day": 24
   },
   {
+   "key": "PW:avec",
+   "text": "avec",
+   "kind": "word",
+   "day": 45
+  },
+  {
    "key": "PW:bada",
    "text": "bada",
    "kind": "word",
    "day": 50
   },
   {
+   "key": "PW:balle",
+   "text": "balle",
+   "kind": "word",
+   "day": 63
+  },
+  {
    "key": "PW:beau",
    "text": "beau",
    "kind": "word",
-   "day": 73
+   "day": 66
   },
   {
    "key": "PW:beaubol",
    "text": "beaubol",
    "kind": "word",
    "day": 74
+  },
+  {
+   "key": "PW:beaubout",
+   "text": "beaubout",
+   "kind": "word",
+   "day": 66
   },
   {
    "key": "PW:belle",
@@ -7960,20 +8818,32 @@
    "day": 59
   },
   {
+   "key": "PW:bois",
+   "text": "bois",
+   "kind": "word",
+   "day": 59
+  },
+  {
    "key": "PW:boldol",
    "text": "boldol",
    "kind": "word",
    "day": 50
   },
   {
-   "key": "PW:brin",
-   "text": "brin",
+   "key": "PW:bouche",
+   "text": "bouche",
    "kind": "word",
-   "day": 85
+   "day": 49
   },
   {
-   "key": "PW:brunbrin",
-   "text": "brunbrin",
+   "key": "PW:bouteille",
+   "text": "bouteille",
+   "kind": "word",
+   "day": 41
+  },
+  {
+   "key": "PW:brunbras",
+   "text": "brunbras",
    "kind": "word",
    "day": 85
   },
@@ -8038,6 +8908,12 @@
    "day": 45
   },
   {
+   "key": "PW:case",
+   "text": "case",
+   "kind": "word",
+   "day": 75
+  },
+  {
    "key": "PW:casecasse",
    "text": "casecasse",
    "kind": "word",
@@ -8054,6 +8930,12 @@
    "text": "caça",
    "kind": "word",
    "day": 78
+  },
+  {
+   "key": "PW:chambre",
+   "text": "chambre",
+   "kind": "word",
+   "day": 92
   },
   {
    "key": "PW:chante",
@@ -8128,6 +9010,12 @@
    "day": 46
   },
   {
+   "key": "PW:cou",
+   "text": "cou",
+   "kind": "word",
+   "day": 45
+  },
+  {
    "key": "PW:couci",
    "text": "couci",
    "kind": "word",
@@ -8164,10 +9052,22 @@
    "day": 51
   },
   {
+   "key": "PW:crocodile",
+   "text": "crocodile",
+   "kind": "word",
+   "day": 51
+  },
+  {
    "key": "PW:crêpe",
    "text": "crêpe",
    "kind": "word",
    "day": 61
+  },
+  {
+   "key": "PW:dans",
+   "text": "dans",
+   "kind": "word",
+   "day": 54
   },
   {
    "key": "PW:dansent",
@@ -8176,8 +9076,8 @@
    "day": 96
   },
   {
-   "key": "PW:dentdans",
-   "text": "dentdans",
+   "key": "PW:dent=dans",
+   "text": "dent=dans",
    "kind": "word",
    "day": 67
   },
@@ -8254,6 +9154,12 @@
    "day": 68
   },
   {
+   "key": "PW:ensemble",
+   "text": "ensemble",
+   "kind": "word",
+   "day": 92
+  },
+  {
    "key": "PW:entre",
    "text": "entre",
    "kind": "word",
@@ -8296,6 +9202,12 @@
    "day": 57
   },
   {
+   "key": "PW:fil",
+   "text": "fil",
+   "kind": "word",
+   "day": 4
+  },
+  {
    "key": "PW:filé",
    "text": "filé",
    "kind": "word",
@@ -8312,6 +9224,24 @@
    "text": "flûte",
    "kind": "word",
    "day": 38
+  },
+  {
+   "key": "PW:fou",
+   "text": "fou",
+   "kind": "word",
+   "day": 22
+  },
+  {
+   "key": "PW:four",
+   "text": "four",
+   "kind": "word",
+   "day": 22
+  },
+  {
+   "key": "PW:froid",
+   "text": "froid",
+   "kind": "word",
+   "day": 68
   },
   {
    "key": "PW:frère",
@@ -8356,10 +9286,28 @@
    "day": 30
   },
   {
+   "key": "PW:gare",
+   "text": "gare",
+   "kind": "word",
+   "day": 57
+  },
+  {
    "key": "PW:gauche",
    "text": "gauche",
    "kind": "word",
    "day": 65
+  },
+  {
+   "key": "PW:gel",
+   "text": "gel",
+   "kind": "word",
+   "day": 80
+  },
+  {
+   "key": "PW:gilet",
+   "text": "gilet",
+   "kind": "word",
+   "day": 80
   },
   {
    "key": "PW:globe",
@@ -8372,12 +9320,6 @@
    "text": "grande",
    "kind": "word",
    "day": 72
-  },
-  {
-   "key": "PW:grenier",
-   "text": "grenier",
-   "kind": "word",
-   "day": 55
   },
   {
    "key": "PW:i",
@@ -8402,6 +9344,12 @@
    "text": "il",
    "kind": "word",
    "day": 3
+  },
+  {
+   "key": "PW:image",
+   "text": "image",
+   "kind": "word",
+   "day": 2
   },
   {
    "key": "PW:in",
@@ -8464,8 +9412,8 @@
    "day": 71
   },
   {
-   "key": "PW:laitlé",
-   "text": "laitlé",
+   "key": "PW:laitlit",
+   "text": "laitlit",
    "kind": "word",
    "day": 71
   },
@@ -8492,6 +9440,12 @@
    "text": "lavé",
    "kind": "word",
    "day": 24
+  },
+  {
+   "key": "PW:le",
+   "text": "le",
+   "kind": "word",
+   "day": 19
   },
   {
    "key": "PW:lentement",
@@ -8524,6 +9478,12 @@
    "day": 5
   },
   {
+   "key": "PW:loin",
+   "text": "loin",
+   "kind": "word",
+   "day": 95
+  },
+  {
    "key": "PW:lola",
    "text": "Lola",
    "kind": "word",
@@ -8546,6 +9506,12 @@
    "text": "Lulu",
    "kind": "word",
    "day": 9
+  },
+  {
+   "key": "PW:lundilapin",
+   "text": "lundilapin",
+   "kind": "word",
+   "day": 85
   },
   {
    "key": "PW:lunette",
@@ -8584,10 +9550,28 @@
    "day": 79
   },
   {
+   "key": "PW:magnifique",
+   "text": "magnifique",
+   "kind": "word",
+   "day": 86
+  },
+  {
+   "key": "PW:mal",
+   "text": "mal",
+   "kind": "word",
+   "day": 8
+  },
+  {
    "key": "PW:malade",
    "text": "malade",
    "kind": "word",
    "day": 39
+  },
+  {
+   "key": "PW:maman",
+   "text": "maman",
+   "kind": "word",
+   "day": 43
   },
   {
    "key": "PW:man",
@@ -8612,6 +9596,12 @@
    "text": "mangent",
    "kind": "word",
    "day": 96
+  },
+  {
+   "key": "PW:manger",
+   "text": "manger",
+   "kind": "word",
+   "day": 82
   },
   {
    "key": "PW:manteau",
@@ -8656,16 +9646,40 @@
    "day": 19
   },
   {
+   "key": "PW:mer",
+   "text": "mer",
+   "kind": "word",
+   "day": 41
+  },
+  {
+   "key": "PW:merci",
+   "text": "merci",
+   "kind": "word",
+   "day": 69
+  },
+  {
    "key": "PW:message",
    "text": "message",
    "kind": "word",
    "day": 41
   },
   {
+   "key": "PW:midi",
+   "text": "midi",
+   "kind": "word",
+   "day": 39
+  },
+  {
    "key": "PW:mignon",
    "text": "mignon",
    "kind": "word",
    "day": 86
+  },
+  {
+   "key": "PW:moi",
+   "text": "moi",
+   "kind": "word",
+   "day": 59
   },
   {
    "key": "PW:moins",
@@ -8692,10 +9706,16 @@
    "day": 44
   },
   {
-   "key": "PW:motoauto",
-   "text": "motoauto",
+   "key": "PW:motmou",
+   "text": "motmou",
    "kind": "word",
    "day": 66
+  },
+  {
+   "key": "PW:mou",
+   "text": "mou",
+   "kind": "word",
+   "day": 22
   },
   {
    "key": "PW:moule",
@@ -8726,6 +9746,12 @@
    "text": "mère",
    "kind": "word",
    "day": 61
+  },
+  {
+   "key": "PW:mèremur",
+   "text": "mèremur",
+   "kind": "word",
+   "day": 71
   },
   {
    "key": "PW:mé",
@@ -8800,10 +9826,22 @@
    "day": 29
   },
   {
+   "key": "PW:os",
+   "text": "os",
+   "kind": "word",
+   "day": 6
+  },
+  {
    "key": "PW:ou",
    "text": "ou",
    "kind": "word",
    "day": 22
+  },
+  {
+   "key": "PW:page",
+   "text": "page",
+   "kind": "word",
+   "day": 79
   },
   {
    "key": "PW:pages",
@@ -8822,6 +9860,12 @@
    "text": "palais",
    "kind": "word",
    "day": 71
+  },
+  {
+   "key": "PW:papa",
+   "text": "papa",
+   "kind": "word",
+   "day": 29
   },
   {
    "key": "PW:papi",
@@ -8890,6 +9934,12 @@
    "day": 94
   },
   {
+   "key": "PW:pile",
+   "text": "pile",
+   "kind": "word",
+   "day": 34
+  },
+  {
    "key": "PW:pilé",
    "text": "pilé",
    "kind": "word",
@@ -8906,6 +9956,12 @@
    "text": "piqué",
    "kind": "word",
    "day": 58
+  },
+  {
+   "key": "PW:plante",
+   "text": "plante",
+   "kind": "word",
+   "day": 43
   },
   {
    "key": "PW:pointu",
@@ -8944,8 +10000,14 @@
    "day": 92
   },
   {
-   "key": "PW:potpeau",
-   "text": "potpeau",
+   "key": "PW:pompon",
+   "text": "pompon",
+   "kind": "word",
+   "day": 93
+  },
+  {
+   "key": "PW:pot=peau",
+   "text": "pot=peau",
    "kind": "word",
    "day": 66
   },
@@ -8954,6 +10016,18 @@
    "text": "pou",
    "kind": "word",
    "day": 30
+  },
+  {
+   "key": "PW:pouce",
+   "text": "pouce",
+   "kind": "word",
+   "day": 77
+  },
+  {
+   "key": "PW:pour",
+   "text": "pour",
+   "kind": "word",
+   "day": 32
   },
   {
    "key": "PW:prairie",
@@ -9034,8 +10108,8 @@
    "day": 24
   },
   {
-   "key": "PW:reinerenne",
-   "text": "reinerenne",
+   "key": "PW:reine=renne",
+   "text": "reine=renne",
    "kind": "word",
    "day": 71
   },
@@ -9052,6 +10126,12 @@
    "day": 5
   },
   {
+   "key": "PW:robe",
+   "text": "robe",
+   "kind": "word",
+   "day": 5
+  },
+  {
    "key": "PW:roulé",
    "text": "roulé",
    "kind": "word",
@@ -9062,6 +10142,12 @@
    "text": "route",
    "kind": "word",
    "day": 34
+  },
+  {
+   "key": "PW:rue",
+   "text": "rue",
+   "kind": "word",
+   "day": 33
   },
   {
    "key": "PW:râteau",
@@ -9080,6 +10166,12 @@
    "text": "Rémi",
    "kind": "word",
    "day": 10
+  },
+  {
+   "key": "PW:sable",
+   "text": "sable",
+   "kind": "word",
+   "day": 51
   },
   {
    "key": "PW:sali",
@@ -9154,6 +10246,18 @@
    "day": 16
   },
   {
+   "key": "PW:sol",
+   "text": "sol",
+   "kind": "word",
+   "day": 15
+  },
+  {
+   "key": "PW:son",
+   "text": "son",
+   "kind": "word",
+   "day": 35
+  },
+  {
    "key": "PW:sonsan",
    "text": "sonsan",
    "kind": "word",
@@ -9172,6 +10276,12 @@
    "day": 68
   },
   {
+   "key": "PW:sur",
+   "text": "sur",
+   "kind": "word",
+   "day": 15
+  },
+  {
    "key": "PW:susou",
    "text": "susou",
    "kind": "word",
@@ -9182,6 +10292,12 @@
    "text": "séché",
    "kind": "word",
    "day": 21
+  },
+  {
+   "key": "PW:table",
+   "text": "table",
+   "kind": "word",
+   "day": 31
   },
   {
    "key": "PW:tableau",
@@ -9196,6 +10312,12 @@
    "day": 44
   },
   {
+   "key": "PW:tant",
+   "text": "tant",
+   "kind": "word",
+   "day": 67
+  },
+  {
    "key": "PW:tante",
    "text": "tante",
    "kind": "word",
@@ -9208,10 +10330,34 @@
    "day": 33
   },
   {
+   "key": "PW:temps",
+   "text": "temps",
+   "kind": "word",
+   "day": 67
+  },
+  {
+   "key": "PW:temps=tant",
+   "text": "temps=tant",
+   "kind": "word",
+   "day": 67
+  },
+  {
+   "key": "PW:terre",
+   "text": "terre",
+   "kind": "word",
+   "day": 63
+  },
+  {
    "key": "PW:tiré",
    "text": "tiré",
    "kind": "word",
    "day": 31
+  },
+  {
+   "key": "PW:toi",
+   "text": "toi",
+   "kind": "word",
+   "day": 59
   },
   {
    "key": "PW:ton",
@@ -9232,6 +10378,12 @@
    "day": 59
   },
   {
+   "key": "PW:trou",
+   "text": "trou",
+   "kind": "word",
+   "day": 38
+  },
+  {
    "key": "PW:trouvé",
    "text": "trouvé",
    "kind": "word",
@@ -9247,7 +10399,7 @@
    "key": "PW:tutu",
    "text": "tutu",
    "kind": "word",
-   "day": 31
+   "day": 9
   },
   {
    "key": "PW:té",
@@ -9262,26 +10414,20 @@
    "day": 61
   },
   {
-   "key": "PW:unin",
-   "text": "unin",
+   "key": "PW:un=in",
+   "text": "un=in",
    "kind": "word",
    "day": 85
   },
   {
-   "key": "PW:usine",
-   "text": "usine",
+   "key": "PW:une",
+   "text": "une",
    "kind": "word",
-   "day": 9
+   "day": 33
   },
   {
-   "key": "PW:van",
-   "text": "van",
-   "kind": "word",
-   "day": 67
-  },
-  {
-   "key": "PW:ventvan",
-   "text": "ventvan",
+   "key": "PW:ventvin",
+   "text": "ventvin",
    "kind": "word",
    "day": 67
   },
@@ -9290,6 +10436,12 @@
    "text": "veut",
    "kind": "word",
    "day": 81
+  },
+  {
+   "key": "PW:vin",
+   "text": "vin",
+   "kind": "word",
+   "day": 67
   },
   {
    "key": "PW:voilà",

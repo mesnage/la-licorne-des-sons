@@ -7,7 +7,7 @@ import { reviewWeight } from './mastery.js';
 export const STOPS = ['warm', 'new', 'read', 'build', 'mystery', 'story'];
 export const STOP_LABELS = { warm: 'Réveil', new: 'Nouveau son', read: 'Lecture', build: 'Construction', mystery: 'Mots de licorne', story: 'Histoire' };
 export const STOP_ICONS = { warm: '☀️', new: '✨', read: '📖', build: '🧱', mystery: '🦄', story: '🌙' };
-const SCORED = new Set(['F1', 'F2', 'F4', 'F5', 'F6', 'F7', 'F8', 'F8P', 'F9', 'STORY']);
+const SCORED = new Set(['F1', 'F2', 'F4', 'F5', 'F6', 'F7', 'F8', 'F8P', 'F9', 'STORY', 'VOCABR']);
 // confusable graphemes, offered first as foils so the choice is informative
 const CONF = { a: ['o', 'an'], i: ['é', 'u'], o: ['ou', 'a', 'on'], u: ['ou', 'i'], 'é': ['è', 'i', 'e'], ou: ['u', 'o', 'on'],
   l: ['r', 'n'], r: ['l'], m: ['n'], n: ['m', 'gn'], f: ['v', 's'], v: ['f'], s: ['ch', 'z'], ch: ['j', 's'], j: ['ch'],
@@ -58,8 +58,9 @@ function f1(content, card, day, R, extra = {}) {
   const preferred = (CONF[card.g] || []).map(g => pool.find(c => c.g === g)).filter(Boolean);
   const n = day < 3 ? 2 : 3;
   let foils = uniqueBy([...shuffle(preferred, R), ...shuffle(pool, R)], c => c.s).slice(0, n - 1);
-  // the very first missions have too few letters: plain shapes complete the choice (never an untaught letter)
-  if (foils.length < 2) foils = [...foils, ...['○', '△'].map(g => ({ g, s: null }))].slice(0, 2);
+  // the very first missions have too few letters: other letters complete the choice. Finding « a » among « m » and
+  // « t » is a fair first game; circles and triangles were not (« why is there a triangle? »). Never a look-alike.
+  if (foils.length < 2) foils = [...foils, ...shuffle(['m', 't', 'p', 'v', 's'], R).map(g => ({ g, s: null }))].slice(0, 2);
   const options = shuffle([card, ...foils], R).map(c => ({ id: c.g, label: c.g, audio: c.s }));
   return { fmt: 'F1', prompt: 'f1', sound: card.s, options, answer: card.g, skills: [card.skill], ...extra };
 }
@@ -103,26 +104,28 @@ function f6(build, R) {
 function oralSteps(oral, b, R) {
   if (!oral) return [];
   const steps = [];
-  const yn = [{ id: 'oui', label: '👍', audio: 'PI:oui' }, { id: 'non', label: '👎', audio: 'PI:non' }];
+  const yn = [{ id: 'oui', label: '👍', caption: 'oui', audio: 'PI:oui' }, { id: 'non', label: '👎', caption: 'non', audio: 'PI:non' }];
   const base = { fmt: 'F2', kind: oral.kind, skills: ['PA'] };
   if (oral.kind === 'premier son' || oral.kind === 'dernier son') {
     if (!oral.sound) return [];
-    oral.items.forEach((it, i) => steps.push({ ...base, prompt: 'f2_son', sound: oral.sound, item: it, options: yn, answer: i < 2 ? 'oui' : 'non' }));
+    const prompt = oral.kind === 'premier son' ? 'f2_debut' : 'f2_fin';
+    oral.items.forEach((it, i) => steps.push({ ...base, prompt, sound: oral.sound, target: oral.display || oral.target, item: it, options: yn, answer: i < 2 ? 'oui' : 'non' }));
   } else if (oral.kind === 'syllabes') {
-    oral.items.forEach(it => steps.push({ ...base, prompt: 'f2_syll', item: it, options: [1, 2, 3, 4].map(n => ({ id: String(n), label: '👏'.repeat(n), audio: 'PI:num' + n })), answer: String(it.n) }));
+    oral.items.forEach(it => steps.push({ ...base, prompt: 'f2_syll', item: it, options: [1, 2, 3, 4].map(n => ({ id: String(n), label: '👏'.repeat(n), caption: String(n), audio: 'PI:num' + n })), answer: String(it.n) }));
   } else if (oral.kind === 'rime') {
     const [ref, yes, no] = oral.items;
     steps.push({ ...base, prompt: 'f2_rime', ref, item: yes, options: yn, answer: 'oui' });
     steps.push({ ...base, prompt: 'f2_rime', ref, item: no, options: yn, answer: 'non' });
   } else if (oral.kind === 'paires') {
-    const same = [{ id: 'pareil', label: '=', audio: 'PI:pareil' }, { id: 'different', label: '≠', audio: 'PI:different' }];
-    oral.items.forEach(it => steps.push({ ...base, prompt: 'f2_paire', pair: it.pair, item: it, options: same, answer: 'different' }));
-    const c = oral.items[0];
-    if (c) steps.splice(Math.floor(R() * (steps.length + 1)), 0, { ...base, prompt: 'f2_paire', pair: [c.pair[0], c.pair[0]], item: c, options: same, answer: 'pareil' });
+    const same = [{ id: 'pareil', label: '🔵🔵', caption: 'pareil', audio: 'PI:pareil' }, { id: 'different', label: '🔵🔺', caption: 'pas pareil', audio: 'PI:different' }];
+    oral.items.forEach(it => steps.push({ ...base, prompt: 'f2_paire', pair: it.pair, item: it, options: same, answer: it.same ? 'pareil' : 'different' }));
+    // a control pair (the same word twice) when every pair differs, so « pas pareil » is never always right
+    const c = oral.items.find(x => !x.same);
+    if (c && oral.items.every(x => !x.same)) steps.splice(Math.floor(R() * (steps.length + 1)), 0, { ...base, prompt: 'f2_paire', pair: [c.pair[0], c.pair[0]], item: c, options: same, answer: 'pareil' });
   } else if (oral.kind === 'phrase') {
     oral.items.forEach(it => {
       const opts = [...new Set([it.n - 1, it.n, it.n + 1].filter(n => n >= 1 && n <= 6))];
-      steps.push({ ...base, prompt: 'f2_phrase', item: it, options: opts.map(n => ({ id: String(n), label: String(n), audio: 'PI:num' + n })), answer: String(it.n) });
+      steps.push({ ...base, prompt: 'f2_phrase', item: it, options: opts.map(n => ({ id: String(n), label: '●'.repeat(n), caption: String(n), audio: 'PI:num' + n })), answer: String(it.n) });
     });
   } else if (oral.kind === 'fusion') {
     oral.items.forEach(it => {
@@ -136,7 +139,7 @@ function oralSteps(oral, b, R) {
       const many = /^(des|les)\s/.test(it.t);
       const noun = it.t.split(' ').pop().replace(/s$/, '');
       const pic = b.words.find(w => lower(w.t) === noun)?.pic || '🐱';
-      steps.push({ ...base, prompt: 'f2_plus', item: it, options: [{ id: 'un', label: pic, audio: 'PI:un' }, { id: 'plusieurs', label: pic + pic + pic, audio: 'PI:plusieurs' }], answer: many ? 'plusieurs' : 'un' });
+      steps.push({ ...base, prompt: 'f2_plus', item: it, options: [{ id: 'un', label: pic, caption: 'un seul', audio: 'PI:un' }, { id: 'plusieurs', label: pic + pic + pic, caption: 'plusieurs', audio: 'PI:plusieurs' }], answer: many ? 'plusieurs' : 'un' });
     });
   }
   return steps;
@@ -161,6 +164,16 @@ function f8p(sentence, b, R) {
 }
 
 /* ---------- warm-up from the learner's evidence ---------- */
+/** « Tu te souviens du mot du jour ? »: yesterday's word among two earlier ones, by picture. */
+function vocabRecall(content, day, R) {
+  const prev = content.missions[day - 2]?.vocab;
+  if (!prev?.pic || !prev.wa) return null;
+  const others = uniqueBy(shuffle(content.missions.slice(0, day - 2).map(m => m.vocab).filter(v => v?.pic && v.pic !== prev.pic), R), v => v.pic).slice(0, 2);
+  if (others.length < 2) return null;
+  const options = shuffle([{ id: 'ok', pic: prev.pic, audio: prev.wa }, ...others.map(v => ({ id: v.w, pic: v.pic, audio: v.wa }))], R);
+  return { fmt: 'VOCABR', prompt: 'vocab_recall', vocab: prev, options, answer: 'ok', skills: ['VOCAB'] };
+}
+
 export function warmup(content, day, learner, R, n = 8) {
   const b = bank(content, day - 1);
   if (!b.words.length) return [];
@@ -197,8 +210,9 @@ export function warmup(content, day, learner, R, n = 8) {
   }
   const spare = shuffle(cards, R);
   for (let i = 0; steps.length < n && spare.length; i++) steps.push(f1(content, spare[i % spare.length], day - 1, R, { stop: 'warm' }));
-  // mix the kinds so the warm-up does not run in blocks
-  return shuffle(steps, R).slice(0, n);
+  // mix the kinds so the warm-up does not run in blocks; yesterday's word of the day opens the warm-up
+  const recall = vocabRecall(content, day, R);
+  return [...(recall ? [recall] : []), ...shuffle(steps, R).slice(0, recall ? n - 1 : n)];
 }
 
 /* ---------- the mission ---------- */
@@ -215,7 +229,7 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     // a short review of the whole path warms the child up before the adult listens
     warmup(content, day, { ...learner, skills: learner.skills || {} }, R, 10).forEach(s => push('warm', s));
     push('story', { fmt: 'HELDOUT', prompt: 'grown' });
-    push('story', { fmt: 'STORY', prompt: 'story', narr: m.narr, q: m.q, options: shuffle(m.options, R).map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, audio: o.a })), answer: 'ok', skills: ['ORAL'] });
+    push('story', { fmt: 'STORY', prompt: 'story', narr: m.narr, q: m.q, options: shuffle(m.options, R).map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, pic: o.pic || null, audio: o.a })), answer: 'ok', skills: ['ORAL'] });
     return finish(steps, m, seed);
   }
   // 1. warm-up (oral games until there is something to review)
@@ -258,7 +272,7 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     const withPic = day >= 15 ? m.story.slice(0, 3).find(s => s.pic) : null;
     m.story.slice(0, 3).forEach(s => push('story', (s === withPic && f8p(s, b, R)) || f8(s, R) || { fmt: 'READ', prompt: 'f8', sentence: s, skills: [] }));
   }
-  push('story', { fmt: 'STORY', prompt: 'story', narr: m.narr, q: m.q, options: shuffle(m.options, R).map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, audio: o.a })), answer: 'ok', skills: ['ORAL'] });
+  push('story', { fmt: 'STORY', prompt: 'story', narr: m.narr, q: m.q, options: shuffle(m.options, R).map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, pic: o.pic || null, audio: o.a })), answer: 'ok', skills: ['ORAL'] });
   if (m.vocab) push('story', { fmt: 'VOCAB', prompt: 'vocab', vocab: m.vocab, skills: [] });
   return finish(steps, m, seed);
 }
@@ -288,6 +302,58 @@ export function buildRemedial(content, day, learner, skill, seed = 1) {
 }
 
 /** Placement game: 3 sounds per block; the child starts at the first block that is not secure. */
+/* ---------- revision workshops (« ateliers »): ten items on what the adventure has already taught ---------- */
+export const WORKSHOPS = [
+  { id: 'lettres', title: 'Les lettres', icon: 'chapter-letters', after: 1, text: 'Retrouver les lettres et leurs sons' },
+  // listening games need no reading: open from the very first day
+  { id: 'sons', title: 'Les sons', icon: 'chapter-sounds', after: 0, text: 'Écouter : début, fin, rimes, syllabes' },
+  { id: 'mots', title: 'Les mots', icon: 'chapter-words', after: 4, text: 'Lire et construire des mots' },
+  { id: 'phrases', title: 'Les phrases', icon: 'chapter-sentences', after: 6, text: 'Lire des petites phrases' }
+];
+export function workshopOpen(w, learner) { return Object.keys(learner.done || {}).length >= w.after; }
+
+export function buildWorkshop(content, id, learner = {}, { seed = 1 } = {}) {
+  const R = rng(seed), n = 10;
+  const reached = Math.max(1, ...Object.keys(learner.done || {}).map(Number), 0);
+  const b = bank(content, reached);
+  const missions = content.missions.filter(m => m.day <= reached);
+  const weak = Object.entries(learner.skills || {}).map(([k, s]) => ({ k, w: reviewWeight(s, 1) + R() * 0.5 })).sort((x, y) => y.w - x.w).map(x => x.k);
+  const weakFirst = list => [...list.filter(w => w.skills.some(k => weak.slice(0, 4).includes(k))), ...list];
+  const steps = [], used = new Set();
+  const add = s => { if (s && steps.length < n) steps.push(s); };
+  if (id === 'lettres') {
+    const cards = cardsUpTo(content, reached);
+    const order = [...weak.map(k => cards.find(c => c.skill === k)).filter(Boolean), ...shuffle(cards, R)];
+    for (let i = 0; steps.length < n && order.length; i++) add(f1(content, order[i % order.length], reached, R));
+  } else if (id === 'sons') {
+    // listening games are a little ahead of reading: the next few missions' games are fine too
+    const pool = shuffle(content.missions.filter(m => m.day <= Math.max(12, reached + 5)).flatMap(m => oralSteps(m.oral, bank(content, Math.max(12, reached + 5)), R)), R);
+    // a mix of kinds, never the same word twice
+    const kinds = [...new Set(pool.map(s => s.kind))];
+    for (let i = 0; steps.length < n && pool.length; i++) {
+      const k = kinds[i % kinds.length], s = pool.find(x => x.kind === k && !used.has(x.item?.t + k)) || pool.find(x => !used.has(x.item?.t + x.kind));
+      if (!s) break;
+      used.add(s.item?.t + s.kind); add(s);
+    }
+  } else if (id === 'mots') {
+    const words = shuffle(b.words.filter(w => w.tiles.length >= 2 && !w.skills.some(k => k.startsWith('FW:'))), R);
+    const builds = shuffle(missions.flatMap(m => m.build || []), R);
+    for (const w of weakFirst(words)) {
+      if (steps.length >= n) break;
+      if (used.has(lower(w.t))) continue;
+      const kind = steps.length % 3;
+      const s = kind === 0 && w.pic ? f4(w, b, R) : kind === 2 && builds.length ? f6(builds.shift(), R) : f5(w, b, R);
+      if (s) { used.add(lower(w.t)); add(s); }
+    }
+  } else if (id === 'phrases') {
+    const sentences = shuffle(missions.filter(m => m.kind !== 'BOOK').flatMap(m => m.story), R);
+    for (const s of sentences) add((s.pic && f8p(s, b, R)) || f8(s, R));
+    for (const w of shuffle(b.words.filter(x => x.pic), R)) add(f4(w, b, R));
+  }
+  return { day: 0, seed, kind: 'WORKSHOP', workshop: id,
+    steps: intros(steps).map((s, i) => ({ ...s, stop: 'read', id: `A${id}-${i}`, scored: SCORED.has(s.fmt) })) };
+}
+
 export const PLACEMENT_BLOCKS = [{ start: 1, g: ['a', 'i', 'l'] }, { start: 8, g: ['r', 'o', 'm'] }, { start: 15, g: ['u', 'é', 's'] }, { start: 29, g: ['ch', 'ou', 'v'] }];
 export function buildPlacement(content, seed = 1) {
   const R = rng(seed);

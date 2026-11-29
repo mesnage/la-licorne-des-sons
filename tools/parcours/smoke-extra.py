@@ -1,4 +1,4 @@
-"""Browser checks for v3 extras: placement stops early and places correctly, the wheel lands on the drawn prize,
+"""Browser checks of the extras: home straight after setup with the four revision workshops, each workshop played to the end, the wheel lands on the drawn prize,
 the bedroom shows the chests, the welcome plays once. Uses the ?debug hook.
 python3 tools/parcours/smoke-extra.py --url http://localhost:8090/parcours.html --shots /tmp/shots-extra"""
 import argparse, json, os, time
@@ -18,30 +18,26 @@ with sync_playwright() as p:
     page.goto(args.url + '?debug', wait_until='networkidle')
     page.evaluate('() => localStorage.clear()')
     page.reload(wait_until='networkidle')
-    page.evaluate("() => { document.querySelector('#setupPlacement').checked = true; document.querySelector('#setupStart').click(); }")
-    page.wait_for_selector('#screenMission:not([hidden])')
-    time.sleep(1.5)
-    # block 0 right, then a wrong first answer in block 1: placement must stop after block 1 and start at mission 8
-    n = 0
-    while page.evaluate("() => !!(window.__parcours.run && window.__parcours.step())") and n < 30:
-        blk = page.evaluate("() => window.__parcours.step().block")
-        before = page.evaluate("() => window.__parcours.run.index")
-        if blk == 1 and not report.get('missed'):
-            page.evaluate("() => window.__parcours.wrong()"); report['missed'] = True; time.sleep(1.2)
-        page.evaluate("() => window.__parcours.correct()")
-        for _ in range(60):
-            time.sleep(0.15)
-            if page.evaluate("() => !window.__parcours.run || window.__parcours.run.index !== %d" % before):
-                break
-            page.evaluate("() => window.__parcours.correct()")
-        n += 1
-    page.wait_for_selector('#screenEnd:not([hidden])', timeout=15000)
-    report['placement_items_shown'] = n
-    report['placement_start'] = page.evaluate("() => window.__parcours.store.profile.placement.start")
-    page.evaluate("() => document.querySelector('#endNext').click()")
+    page.evaluate("() => document.querySelector('#setupStart').click()")
+    time.sleep(0.6)
+    # no starting game: the home screen comes straight after the setup, with the four workshops visible
+    report['home_after_setup'] = page.evaluate("() => document.body.dataset.pscreen")
+    report['workshops'] = page.evaluate("() => [...document.querySelectorAll('#homeWorkshops .p-workshop')].map(b => b.dataset.workshop + (b.disabled ? ':locked' : ':open'))")
+    page.evaluate("() => { window.__parcours.store.update(p => { for (let d = 1; d <= 20; d++) p.done[d] = { at: Date.now() }; }); document.querySelector('[data-home]').click(); }")
     time.sleep(0.5)
-    report['welcomed_after_placement'] = page.evaluate("() => !!window.__parcours.store.profile.welcomed")
-    page.screenshot(path=f'{args.shots}/x1-placement-end.png')
+    for w in ['lettres', 'sons', 'mots', 'phrases']:
+        page.evaluate(f"() => document.querySelector('[data-workshop={w}]').click()")
+        n = 0
+        for _ in range(200):
+            if page.evaluate("() => document.body.dataset.pscreen") == 'screenEnd':
+                break
+            r = page.evaluate("() => { const r = window.__parcours.run; return !!(r && !r.locked && !document.querySelector('.p-stopcard') && document.querySelector('#pStim').children.length) }")
+            if r:
+                page.evaluate("() => window.__parcours.correct()"); n += 1
+            time.sleep(0.25)
+        report['workshop_' + w] = f"{n} items, end={page.evaluate('() => document.body.dataset.pscreen')}"
+        page.screenshot(path=f'{args.shots}/x0-workshop-{w}.png')
+        page.evaluate("() => document.querySelector('[data-home]').click()"); time.sleep(0.4)
     # wheel
     page.evaluate("() => window.__parcours.end()")
     time.sleep(0.5)

@@ -34,7 +34,7 @@ def page_for(b, vp=(390, 844), query='debug', setup=True, init=None):
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(f'{args.url}?{query}', wait_until='networkidle')
     if setup:
-        pg.evaluate("() => { document.querySelector('#setupPlacement').checked = false; document.querySelector('#setupStart').click(); }")
+        pg.evaluate("() => { document.querySelector('#setupStart').click(); }")
         time.sleep(0.3)
     return ctx, pg, errs
 

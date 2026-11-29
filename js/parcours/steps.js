@@ -30,9 +30,10 @@ export function createRenderer(ctx) {
       const b = el('button', 'p-choice' + (o.pic ? ' p-pic' : '') + (listenFirst ? ' p-voice' : '') + (big ? ' p-big' : ''));
       b.type = 'button'; b.dataset.id = o.id;
       // voices: a speaker and a tick once heard (no numbers: they mean nothing to a pre-reader)
-      if (listenFirst) b.innerHTML = `${SPEAKER}${o.label ? `<span class="p-num">${esc(o.label)}</span>` : ''}`;
-      else b.innerHTML = o.pic ? `<span class="p-emoji">${o.pic}</span>` : `<span>${esc(o.label)}</span>`;
-      b.setAttribute('aria-label', listenFirst ? (o.aria || 'Voix ' + o.label) : (o.label || 'image'));
+      if (listenFirst) b.innerHTML = `${SPEAKER}${o.pic ? `<span class="p-emoji">${o.pic}</span>` : ''}${o.label ? `<span class="p-num">${esc(o.label)}</span>` : ''}`;
+      else b.innerHTML = (o.pic ? `<span class="p-emoji">${o.pic}</span>` : `<span>${esc(o.label)}</span>`) + (o.caption ? `<small class="p-cap">${esc(o.caption)}</small>` : '');
+      if (o.caption) b.classList.add('p-captioned');
+      b.setAttribute('aria-label', listenFirst ? (o.aria || 'Voix ' + o.label) : (o.caption || o.label || 'image'));
       b.addEventListener('click', () => {
         if (b.disabled) return;
         if (listenFirst && !heard.has(o.id)) {
@@ -77,18 +78,23 @@ export function createRenderer(ctx) {
     F2(step) {
       const it = step.item || {};
       const pic = it.pic ? `<span class="p-emoji huge">${it.pic}</span>` : '';
-      stim.append(el('div', 'p-oral', `${pic}<button type="button" class="p-listen big">${SPEAKER}<span>Écoute</span></button>`));
+      // the sound asked about is shown on a card (« a », « ch »): the question is about THIS sound
+      const card = step.target ? `<span class="p-soundcard" aria-label="le son ${esc(step.target)}">${esc(step.target)}</span>` : '';
+      stim.append(el('div', 'p-oral', `${pic}${card}<button type="button" class="p-listen big">${SPEAKER}<span>Écoute</span></button>`));
+      // the word first, then one natural question; thumbs are explained the first time in the mission
+      const yn = step.options?.[0]?.id === 'oui';
+      const help = step.intro && yn ? [400, prompts.yn_help] : [];
       const seq = () => {
-        if (step.prompt === 'f2_son') return [prompts.f2_son, 200, step.sound, 500, it.a];
-        if (step.prompt === 'f2_rime') return [prompts.f2_rime, 300, step.ref.a, 400, it.a];
-        if (step.prompt === 'f2_paire') return [prompts.f2_paire, 300, step.pair[0], 500, step.pair[1]];
+        if (step.prompt === 'f2_debut' || step.prompt === 'f2_fin') return [it.a, 500, prompts[step.prompt], 150, step.sound, ...help];
+        if (step.prompt === 'f2_rime') return [step.ref.a, 400, it.a, 500, prompts.f2_rime, ...help];
+        if (step.prompt === 'f2_paire') return [prompts.f2_paire, 400, step.pair[0], 600, step.pair[1]];
         if (step.prompt === 'f2_fusion') return [prompts.f2_fusion, 400, ...step.parts.flatMap(p => [p, 350])];
         return [prompts[step.prompt], 300, it.a];
       };
-      stim.querySelector('button').addEventListener('click', () => speak(seq().slice(2)));
+      stim.querySelector('button').addEventListener('click', () => speak(seq()));
       makeChoices(step, { big: true });
       speak(seq());
-      return { replay: () => speak(seq().slice(2)) };
+      return { replay: () => speak(seq()) };
     },
     F3(step) {
       stim.append(el('div', 'p-read', wordHTML(step.word, { tiles: true })));
@@ -184,10 +190,18 @@ export function createRenderer(ctx) {
       return { replay: () => speak([step.q.a]) };
     },
     VOCAB(step) {
-      stim.append(el('div', 'p-vocab', `<span class="p-star">⭐</span><span class="p-vocab-word">${esc(step.vocab.w)}</span>`));
+      stim.append(el('div', 'p-vocab', `<span class="p-emoji huge">${step.vocab.pic || '⭐'}</span><span class="p-vocab-text"><b class="p-vocab-word">${esc(step.vocab.w)}</b><small>${esc(step.vocab.def || '')}</small></span>`));
       continueButton();
       speak([step.vocab.a]);
       return { replay: () => speak([step.vocab.a]) };
+    },
+    VOCABR(step) {
+      stim.append(el('div', 'p-oral', `<span class="p-emoji huge">⭐</span><button type="button" class="p-listen big">${SPEAKER}<span>Écoute</span></button>`));
+      const seq = () => [prompts.vocab_recall, 200, step.vocab.wa];
+      stim.querySelector('button').addEventListener('click', () => speak(seq()));
+      makeChoices(step, { big: true });
+      speak(seq());
+      return { replay: () => speak(seq()) };
     },
     READ(step) {
       stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(step.sentence.t)}</span>`));

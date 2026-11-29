@@ -171,6 +171,9 @@ if '--json' in sys.argv:
     data['heldout'] = json.load(open(os.path.join(HERE, 'heldout.json')))
     json.dump(data, open(out, 'w'), ensure_ascii=False, indent=1)
 
+# oral games are heard: their answer keys must follow the sounds, not the spelling (pot / peau, « lune » = 1 syllable)
+from oral_check import check as _oral_check
+errors += ['E ' + e for e in _oral_check(MISSIONS)]
 print(f'{len(MISSIONS)} missions, {sum(len(m["words"]) for m in MISSIONS)} reading words, '
       f'{sum(len(m["story"]) for m in MISSIONS)} child-read sentences, {sum(len(m["pseudo"]) for m in MISSIONS)} invented words')
 print(f'ERRORS {len(errors)}'); [print('  E', e) for e in errors]

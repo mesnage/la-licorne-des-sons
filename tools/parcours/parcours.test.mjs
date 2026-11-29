@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildMission, buildRemedial, buildPlacement, placementStart, check, warmup } from '../../js/parcours/session.js';
+import { buildMission, buildWorkshop, WORKSHOPS, workshopOpen, buildRemedial, buildPlacement, placementStart, check, warmup } from '../../js/parcours/session.js';
 import { record, status, gateOpen, emptySkill } from '../../js/parcours/mastery.js';
 import { createStore } from '../../js/parcours/store.js';
 import { sessionSeconds } from '../../js/parcours/estimate.js';
@@ -145,4 +145,33 @@ test('mission 99 warms up before the adult check', () => {
   const s = buildMission(content, 99, {}, { seed: 1 });
   assert.ok(s.steps.filter(x => x.stop === 'warm').length >= 8);
   assert.ok(s.steps.some(x => x.fmt === 'HELDOUT'));
+});
+
+test('revision workshops: ten items each on what was learned, locked until there is something to revise', () => {
+  const learner = { done: Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i + 1, { at: 1 }])), skills: {} };
+  for (const w of WORKSHOPS) {
+    assert.ok(workshopOpen(w, learner), w.id);
+    const s = buildWorkshop(content, w.id, learner, { seed: 3 });
+    assert.equal(s.steps.length, 10, w.id + ' has ten items');
+    assert.ok(s.steps.every(x => x.scored || x.fmt === 'F3'), w.id);
+    // only what the adventure has taught so far (missions 1-20)
+    const late = s.steps.flatMap(x => x.word?.skills ? [x.word] : []).filter(x => x.skills.some(k => (content.skills[k] ?? 0) > 20));
+    assert.equal(late.length, 0, w.id + ' uses only taught correspondences');
+  }
+  assert.ok(!workshopOpen(WORKSHOPS.find(w => w.id === 'phrases'), { done: { 1: {}, 2: {} } }));
+  // a brand-new child can already choose a workshop (listening games need no reading)
+  assert.ok(workshopOpen(WORKSHOPS.find(w => w.id === 'sons'), { done: {} }));
+  assert.equal(buildWorkshop(content, 'sons', { done: {}, skills: {} }, { seed: 2 }).steps.length, 10);
+});
+
+test('word audio never uses the old word game prompts (« Trouve le mot, orange ! »)', () => {
+  const keys = JSON.stringify(content.missions).match(/"W:[^"]+"/g) || [];
+  assert.equal(keys.length, 0, keys.slice(0, 5).join(' '));
+});
+
+test('oral yes/no games ask about the beginning or the end explicitly, with the sound shown', () => {
+  const steps = content.missions.flatMap(m => buildMission(content, m.day, {}, { seed: 1 }).steps).filter(s => s.fmt === 'F2' && s.options?.[0]?.id === 'oui' && s.target);
+  assert.ok(steps.length > 20);
+  assert.ok(steps.every(s => s.prompt === 'f2_debut' || s.prompt === 'f2_fin'));
+  assert.ok(steps.every(s => s.options.every(o => o.caption)));
 });
