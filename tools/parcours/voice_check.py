@@ -41,7 +41,8 @@ def pcm(path):
     import numpy as np
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', '16000', '-f', 's16le', '-'],
                          capture_output=True).stdout
-    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    pad = np.zeros(8000, dtype=np.float32)   # 0.5 s of silence each side: without it Whisper drops the last words of short clips
+    return np.concatenate([pad, np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768, pad])
 
 
 def main():
