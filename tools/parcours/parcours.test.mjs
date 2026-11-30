@@ -63,12 +63,14 @@ test('warm-up favours weak skills and only uses earlier missions', () => {
   assert.ok(steps.some(s => s.fmt === 'F1' && s.answer === 'l'));
 });
 
-test('mastery: first answers only, box resets on error, gate needs evidence', () => {
+test('mastery: first answers only, one slip moves down one box, gate needs evidence', () => {
   let s = emptySkill();
   for (let i = 0; i < 4; i++) s = record(s, true, 'S' + i);
   assert.equal(s.box, 4);
   assert.equal(status(s), 'acquis');
   s = record(s, false, 'S9');
+  assert.equal(s.box, 3);
+  for (let i = 0; i < 5; i++) s = record(s, false, 'S9');
   assert.equal(s.box, 1);
   assert.ok(gateOpen(null));
   let weak = emptySkill();
@@ -104,12 +106,12 @@ test('estimated mission length stays near ten minutes (beginner pace, from clip 
   assert.ok(sorted[50] >= 4 && sorted[50] <= 10);
 });
 
-test('warm-up is retrieval: at least half letter->sound, at most two voice choices', () => {
+test('warm-up is retrieval: letters first, at most one voice choice', () => {
   for (const d of [3, 12, 30, 60, 95]) {
     const R = (() => { let x = d; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); })();
     const w = warmup(content, d, { skills: {}, sessions: 0 }, R, 8);
-    assert.ok(w.filter(s => s.fmt === 'F1').length >= 4, 'F1 in warm-up ' + d);
-    assert.ok(w.filter(s => s.fmt === 'F5').length <= 2, 'F5 in warm-up ' + d);
+    assert.ok(w.filter(s => s.fmt === 'F1').length >= 3, 'F1 in warm-up ' + d);
+    assert.ok(w.filter(s => s.fmt === 'F5').length <= 1, 'F5 in warm-up ' + d);
   }
 });
 
@@ -117,7 +119,7 @@ test('each instruction is spoken in full only the first time in a mission', () =
   const s = buildMission(content, 45, {}, { seed: 9 });
   const intro = s.steps.filter(x => x.intro).map(x => x.prompt || x.fmt);
   assert.equal(intro.length, new Set(intro).size);
-  assert.ok(s.steps.filter(x => x.fmt === 'F5' && !x.intro).length >= 3);
+  assert.ok(s.steps.filter(x => ['F4', 'F9', 'F1'].includes(x.fmt) && !x.intro).length >= 3);
 });
 
 test('from world 2 most missions check one sentence with pictures', () => {

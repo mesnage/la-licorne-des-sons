@@ -5,7 +5,12 @@ import { adultGate } from './gate.js';
 
 /* What a step says when it opens and when 👂 is touched, kept for the automated crawl (voice matches screen). */
 let heardKeys = null;
-const speak = (parts, opts) => { if (heardKeys) heardKeys.push(...[parts].flat(4).filter(k => typeof k === 'string')); return voice(parts, opts); };
+const speak = (parts, opts) => {
+  const keys = [parts].flat(4).filter(k => typeof k === 'string');
+  if (heardKeys) heardKeys.push(...keys);
+  globalThis.__heard?.push(...keys);   // automated checks only: a test sets window.__heard = [] to log every line
+  return voice(parts, opts);
+};
 
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -15,6 +20,8 @@ const DOOR = '<svg class="p-door-icon" viewBox="0 0 40 52" aria-hidden="true"><p
 /** First child of every answer: holds the right / wrong icon, and keeps the door-sign fit decision on the count. */
 const MARK = '<i class="p-mark" aria-hidden="true"></i>';
 const ARROW = '<b aria-hidden="true">➜</b>';
+/** After the last tile, time for her to say the word before she can hear it (ms). */
+export const BLEND_PAUSE = 2000;
 
 /** Word shown for decoding: plain dark letters, multi-letter graphemes kept together (no colour clue to the answer). */
 function wordHTML(item, { tiles = false } = {}) {
@@ -156,9 +163,9 @@ export function createRenderer(ctx) {
       // the sound asked about is shown on a card (« a », « ch »): the question is about THIS sound
       const card = step.target ? `<span class="p-soundcard" aria-label="le son ${esc(step.target)}">${esc(step.target)}</span>` : '';
       stim.append(el('div', 'p-oral', `${pic}${card}<button type="button" class="p-listen big">${SPEAKER}<span>Écoute</span></button>`));
-      // the word first, then one natural question; thumbs are explained the first time in the mission
+      // the word first, then one natural question; thumbs are explained the first time in missions 1–2 only
       const yn = step.options?.[0]?.id === 'oui';
-      const help = step.intro && yn ? [400, prompts.yn_help] : [];
+      const help = step.intro && yn && step.ynHelp ? [400, prompts.yn_help] : [];
       const seq = () => {
         if (step.prompt === 'f2_debut' || step.prompt === 'f2_fin') return [it.a, 500, prompts[step.prompt], 150, step.sound, ...help];
         if (step.prompt === 'f2_rime') return [step.ref.a, 400, it.a, 500, prompts.f2_rime, ...help];
@@ -186,9 +193,17 @@ export function createRenderer(ctx) {
           t.classList.add('lit'); next++; cue();
           const s = step.word.tiles[i].s;
           await speak(s ? [s] : []);
-          if (next === tiles.length) { stim.querySelector('.p-word').classList.add('joined'); await speak([300, step.word.a]); sfx.sparkle(); go.disabled = false; go.classList.add('p-ready'); }
+          if (next === tiles.length) {
+            // real blending: she says the word herself first; the voice says it only when she taps to check
+            stim.querySelector('.p-word').classList.add('joined');
+            setTimeout(() => { if (check.isConnected) { check.disabled = false; check.classList.add('p-ready'); } }, BLEND_PAUSE);
+          }
         });
       });
+      const check = checkButton([step.word.a], 'Écouter le mot pour vérifier');
+      check.disabled = true;
+      check.addEventListener('click', () => { if (check.disabled) return; sfx.sparkle(); go.disabled = false; go.classList.add('p-ready'); });
+      actions.prepend(check);
       cue();
       speak([intro(step)]);
       return { replay: () => speak([prompts.f3]) };

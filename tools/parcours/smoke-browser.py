@@ -42,14 +42,14 @@ with sync_playwright() as p:
         n = 0
         while page.evaluate("() => !!(window.__parcours.run && window.__parcours.step())") and n < 80:
             fmt = page.evaluate("() => window.__parcours.step().fmt")
-            if page.evaluate("() => !!document.querySelector('.p-stopcard')"):
+            if page.evaluate("() => !!window.__parcours.run?.walking"):
                 if 'stopcard' not in report:
                     report['stopcard'] = True
                     time.sleep(0.4)
                     shot(page, f'd{day:03d}-{n:02d}-stopcard')
                 for _ in range(60):
                     time.sleep(0.15)
-                    if not page.evaluate("() => !!document.querySelector('.p-stopcard')"):
+                    if not page.evaluate("() => !!window.__parcours.run?.walking"):
                         break
             if fmt not in seen:
                 seen[fmt] = True
@@ -80,11 +80,11 @@ with sync_playwright() as p:
         page.wait_for_selector('#screenEnd:not([hidden])', timeout=15000)
         time.sleep(0.8)
         shot(page, f'd{day:03d}-zz-end')
-        end = page.evaluate("""() => ({ title: document.querySelector('#endTitle').textContent, sticker: !document.querySelector('#endSticker').hidden,
-          gems: document.querySelector('#endGems').hidden ? null : Number(document.querySelector('#endGems').textContent.match(/\\d+/)[0]),
-          done: window.__parcours.store.profile.done[%d], current: window.__parcours.store.profile.current, next: window.__parcours.store.nextDay() })""" % day)
+        end = page.evaluate("""() => ({ title: document.querySelector('#endTitle').textContent, sticker: !document.querySelector('#endStrip').hidden,
+          gems: window.__parcours.store.profile.done[%d]?.scored ?? null, text: [...document.querySelectorAll('#screenEnd p, #screenEnd small, #screenEnd details')].filter(x => x.getClientRects().length && x.textContent.trim()).length, buttons: [...document.querySelectorAll('#screenEnd button')].filter(x => x.getClientRects().length).length,
+          done: window.__parcours.store.profile.done[%d], current: window.__parcours.store.profile.current, next: window.__parcours.store.nextDay() })""" % (day, day))
         report[day] = {'steps': n, 'formats': list(seen), 'end': {k: end[k] for k in ('title', 'gems', 'next')}}
-        if not (end['title'] == 'Belle aventure !' and end['sticker'] and end['gems'] is not None and end['gems'] >= 1 and end['done'] and end['done'].get('scored', 0) >= 1
+        if not (end['title'] == 'Belle aventure !' and end['sticker'] and end['gems'] is not None and end['gems'] >= 1 and end['text'] == 0 and end['buttons'] <= 3 and end['done'] and end['done'].get('scored', 0) >= 1
                 and end['current'] is None and end['next'] == day + 1):
             failures.append(f'mission {day}: end screen or saved state wrong {json.dumps(end, ensure_ascii=False)[:200]}')
     page.evaluate("() => document.querySelector('[data-home]').click()")
@@ -97,7 +97,6 @@ with sync_playwright() as p:
     page.wait_for_selector('#screenParent:not([hidden])')
     shot(page, 'p1-week')
     week = page.evaluate("() => document.querySelector('#parentBody').innerText")
-    page.click('[data-ptab=sounds]'); shot(page, 'p2-sounds')
     page.click('[data-ptab=settings]'); shot(page, 'p3-settings')
     # the week shows the missions just played, and one action
     if 'À faire cette semaine' not in week or 'mission' not in week:

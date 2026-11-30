@@ -72,6 +72,7 @@ def needs(day):
             for f in w.get('foils', []):
                 keys_in(f.get('a'), keys)
         keys_in(x.get('vocab'), keys)
+        keys_in(x.get('oral'), keys)  # earlier listening games come back in the wake-up of worlds 1-2
     for g in content['graphemes'].values():
         if g.get('s') and g['day'] <= day:
             keys_in(g['s'], keys)   # one clip, or several for a two-sound grapheme (oin = w + in)

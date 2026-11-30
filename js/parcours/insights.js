@@ -97,12 +97,12 @@ export function weekSummary(content, p, now = Date.now()) {
 /** One concrete thing to do this week, from what the game saw. {text} */
 export function weeklyAction(content, p, now = Date.now()) {
   const done = missionRows(content, p);
-  if (!done.length) return { kind: 'start', text: 'Faites la première mission ensemble : asseyez-vous à côté de votre enfant, laissez-le toucher l’écran, et regardez-le écouter la voix. Une mission dure moins de dix minutes.' };
+  if (!done.length) return { kind: 'start', text: 'Faites la première mission ensemble : asseyez-vous à côté d’elle, laissez-la toucher l’écran et écouter la voix. Une mission dure quelques minutes.' };
   const fragile = (p.flags || []).filter(f => f.skill && now - f.at < 14 * DAY).pop();
   if (fragile) return { kind: 'fragile', text: fragile.text };
   const conf = confusions(p.log).find(c => c.confused >= 2 && c.confused / c.together >= 0.3);
   if (conf) {
-    return { kind: 'confusion', text: `Votre enfant confond encore « ${conf.a} » et « ${conf.b} » (${conf.confused} fois sur ${conf.together}). Cette semaine, deux minutes par jour : écrivez « ${conf.a} » et « ${conf.b} » sur deux papiers, dites un mot qui commence par l’un des deux sons, et laissez-le montrer le bon papier. Félicitez-le quand il écoute bien, même s’il se trompe.` };
+    return { kind: 'confusion', text: `Elle confond encore « ${conf.a} » et « ${conf.b} » (${conf.confused} fois sur ${conf.together}). Cette semaine, deux minutes par jour : écrivez « ${conf.a} » et « ${conf.b} » sur deux papiers, dites un mot qui commence par l’un des deux sons, et laissez-la montrer le bon papier. Félicitez-la quand elle écoute bien, même si elle se trompe.` };
   }
   const weak = Object.entries(p.skills || {}).find(([k, s]) => status(s) === 'à revoir' && content.skills?.[k]);
   if (weak) {
@@ -112,7 +112,7 @@ export function weeklyAction(content, p, now = Date.now()) {
   const week = weekSummary(content, p, now);
   if (week.days <= 2) return { kind: 'rhythm', text: 'Essayez une mission par jour, à la même heure (par exemple après le goûter) : quelques minutes chaque jour aident plus qu’une longue séance de temps en temps.' };
   const lastAdult = (p.adult || []).reduce((t, a) => Math.max(t, a.at || 0), 0);
-  if (now - lastAdult > 14 * DAY) return { kind: 'aloud', text: 'Après la prochaine mission, touchez « Avec un grand » : votre enfant vous lit quelques mots à voix haute. Écoutez sans corriger tout de suite, puis relisez ensemble le mot difficile.' };
+  if (now - lastAdult > 14 * DAY) return { kind: 'aloud', text: 'Après la prochaine mission, touchez « Lire avec elle » ici : elle vous lit quelques mots à voix haute. Écoutez sans corriger tout de suite, puis relisez ensemble le mot difficile.' };
   const next = content.missions[Math.min(99, Math.max(...done.map(r => r.day)))];
   return { kind: 'home', text: `À la maison, pour la prochaine mission : ${next?.home || 'relisez ensemble les mots de la dernière mission.'}` };
 }

@@ -146,7 +146,7 @@ CRAWL_JS = r"""
     return bad;
   }
 
-  const ready = () => { const r = P.run; return !!(r && r.session.steps[r.index] && !r.locked && !document.querySelector('.p-stopcard') && (document.querySelector('#pStim').children.length || document.querySelector('#pActions').children.length)); };
+  const ready = () => { const r = P.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && (document.querySelector('#pStim').children.length || document.querySelector('#pActions').children.length)); };
   window.__crawl = async (kind, arg, label) => {
     if (kind === 'mission') P.start(arg);
     else document.querySelector(`[data-workshop="${arg}"]`).click();

@@ -24,13 +24,9 @@
 <!-- First run, for the parent -->
 <main id="screenSetup" data-screen hidden class="p-screen p-card-screen">
   <h1>Bienvenue !</h1>
-  <p>Paillette va apprendre à lire à votre enfant en 100 petites missions de 10 minutes, une correspondance entre les lettres et les sons à la fois. Tout reste sur cet appareil, sans compte.</p>
+  <p>Paillette va apprendre à lire à votre enfant en 100 petites missions de 5 à 7 minutes, une correspondance entre les lettres et les sons à la fois (au plus 15 minutes de jeu par jour). Tout reste sur cet appareil, sans compte. La roue des cadeaux, le temps de jeu et les sons déjà vus à l’école se règlent dans l’espace des parents.</p>
   <h2>Choisissez l’animal de votre enfant</h2>
   <div id="setupAvatars" class="chips"></div>
-  <label class="p-set"><span>Roue des cadeaux de la famille (bonbons, chocolat, télé ou pièce ; au plus un tour par jour). Facultative : le jeu a déjà ses autocollants et ses coffres.</span><input id="setupWheel" type="checkbox"></label>
-  <label class="p-set"><span>Temps de jeu par jour</span><select id="setupLimit"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label>
-  <h2>Sons déjà vus à l’école <small>(facultatif)</small></h2>
-  <div id="setupSchool" class="chips"></div>
   <button id="setupStart" class="p-next big" type="button">C’est parti !</button>
 </main>
 
@@ -46,13 +42,12 @@
     <p id="homeWorld" class="p-world-name"></p>
     <button id="btnContinue" class="p-continue" type="button"><span>L’aventure</span><small id="homeMission"></small></button>
     <p id="homeTired" class="p-tired" hidden>😴 Paillette dort. On continue demain !</p>
-    <div class="p-progress"><i id="homeProgress"></i><span id="homeProgressLabel"></span></div>
     <p id="homeAudio" class="p-test" hidden></p>
 
     <p id="homeStorage" class="p-test" hidden>⚠️ La progression ne peut pas être enregistrée sur cet appareil (navigation privée ou stockage plein). Les missions de ce soir seront perdues à la fermeture.</p>
   </section>
   <section class="p-ateliers" aria-labelledby="ateliersTitle">
-    <h2 id="ateliersTitle">Les ateliers <small>pour réviser ce que tu as appris</small></h2>
+    <h2 id="ateliersTitle" class="p-sr">Les ateliers</h2>
     <div id="homeWorkshops" class="p-workshops"></div>
   </section>
   <section class="p-strip">
@@ -63,7 +58,6 @@
       <button id="btnRoom" class="p-tile-btn" type="button">🧸 Ma chambre</button>
     </div>
   </section>
-  <details class="p-map-box"><summary>La carte des 100 missions</summary><div id="homeMap" class="map"></div></details>
 </main>
 
 <!-- Mission -->
@@ -92,17 +86,12 @@
 <main id="screenEnd" data-screen hidden class="p-screen p-card-screen p-end">
   <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-hero-art">
   <h1 id="endTitle"></h1>
-  <p id="endSticker" class="p-sticker">⭐ Un autocollant pour ton calendrier !</p>
   <div id="endStrip" class="p-endstrip" hidden></div>
-  <p id="endGems" class="p-end-gems" hidden></p>
-  <p id="endChestBar" class="p-chestbar" hidden></p>
   <div id="endTomorrow" class="p-tomorrow" hidden></div>
   <div id="endChest" class="p-chest" hidden><span class="p-chest-icon">🎁</span><p id="endChestText"></p></div>
   <button id="endSpin" class="p-next" type="button" hidden>🎡 Tourner la roue des cadeaux</button>
   <div id="endWheel" class="p-wheel" hidden></div>
-  <button id="endGrown" class="p-next secondary p-grown-btn" type="button"><span aria-hidden="true">🧑‍🧒</span> Lire avec un grand</button>
-  <details id="endHome" class="p-home-act"><summary>Pour les parents : à la maison</summary><p id="endHomeText"></p></details>
-  <button id="endNext" class="p-next big" type="button" data-home></button>
+  <button id="endNext" class="p-next big p-end-home" type="button" data-home></button>
 </main>
 
 <main id="screenBooks" data-screen hidden class="p-screen p-card-screen">
@@ -123,9 +112,7 @@
 <main id="screenParent" data-screen hidden class="p-screen p-card-screen p-parent-screen">
   <h1>Espace des parents</h1>
   <nav class="p-tabs" role="tablist">
-    <button data-ptab="week" role="tab" type="button">Cette semaine</button>
-    <button data-ptab="sounds" role="tab" type="button">Ses sons</button>
-    <button data-ptab="home" role="tab" type="button">À la maison</button>
+    <button data-ptab="week" role="tab" type="button">Ses progrès</button>
     <button data-ptab="settings" role="tab" type="button">Réglages</button>
   </nav>
   <div id="parentBody" class="p-parent-body"></div>

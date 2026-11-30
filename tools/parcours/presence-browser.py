@@ -30,7 +30,7 @@ def open_mission(ctx, day, extra=''):
     page.wait_for_selector('#screenHome:not([hidden])')
     page.evaluate(f"() => {P}.start({day})")
     page.wait_for_selector('#screenMission:not([hidden])')
-    page.wait_for_function(f"() => {P}.worldReady && !document.querySelector('.p-stopcard')", timeout=15000)
+    page.wait_for_function(f"() => {P}.worldReady && !window.__parcours.run?.walking", timeout=15000)
     time.sleep(0.8)
     return page
 
@@ -53,7 +53,7 @@ def wait_step(page, before):
     for _ in range(80):
         time.sleep(0.15)
         if page.evaluate(f"() => !{P}.run || {P}.run.index !== {before}"): break
-    page.wait_for_function("() => !document.querySelector('.p-stopcard')", timeout=15000)
+    page.wait_for_function("() => !window.__parcours.run?.walking", timeout=15000)
     time.sleep(0.5)
 
 def answer_current(page):
@@ -96,7 +96,7 @@ with sync_playwright() as p:
     time.sleep(1.6)
     L = page.evaluate(f"() => {SCENE}.state().lanterns")
     check(L['fork']['lit'] == lit0 + 1 and L['fork']['shown'] == lit0 + 1 and L['lit'] == lit0 + 1, f'one lantern lit per solved item ({lit0} -> {L["fork"]["lit"]}/{L["total"]})')
-    page.wait_for_function("() => !document.querySelector('.p-stopcard')", timeout=15000)
+    page.wait_for_function("() => !window.__parcours.run?.walking", timeout=15000)
     # walk to the first item without doors (MODEL or an oral game) and tap in the walking view
     seen_quiet = {}
     for _ in range(30):
@@ -151,7 +151,7 @@ with sync_playwright() as p:
 
     # ---------- live nodes during every comic beat (walking view) ----------
     page.evaluate(f"() => {P}.start(3)")
-    page.wait_for_function(f"() => {P}.worldReady && !document.querySelector('.p-stopcard')", timeout=15000)
+    page.wait_for_function(f"() => {P}.worldReady && !window.__parcours.run?.walking", timeout=15000)
     for _ in range(20):
         if page.evaluate(f"() => {P}.step().fmt") == 'MODEL': break
         answer_current(page)

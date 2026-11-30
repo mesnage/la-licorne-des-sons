@@ -1,11 +1,11 @@
-/* Parent area, behind a gate a pre-reader cannot pass by tapping. Plain French, no internal keys, no developer
- * commands: what the child really did (first answers, reading apart from listening), one concrete action for the
- * week, how to play together, and the device side (voices kept offline, backups, import). */
+/* Parent area, behind a gate a pre-reader cannot pass by tapping. Two tabs, plain French, « elle » for the child, no
+ * internal keys: « Ses progrès » (one action for the week, one honest measure per sound, what she confuses, reading
+ * aloud with her) and « Réglages » (how to play together, the settings, offline ready or not, backups). */
 import { dayKey } from './store.js';
 import { clipFiles } from './voice.js';
 import { diagnostics, soundLog } from './diag.js';
 import { keysIn, missionNeeds } from './voicecheck.js';
-import { FAMILIES, missionRows, confusions, wordMistakes, soundRows, weekSummary, weeklyAction } from './insights.js';
+import { confusions, soundRows, weekSummary, weeklyAction } from './insights.js';
 import { adultGate } from './gate.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
 
@@ -15,7 +15,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const STATUS_FR = { nouveau: 'pas encore vu', 'découvert': 'découvert', 'en cours': 'en cours', acquis: 'acquis', 'à revoir': 'à revoir' };
 const STATUS_CLS = { nouveau: 'nouveau', 'découvert': 'découvert', 'en cours': 'en', acquis: 'acquis', 'à revoir': 'revoir' };
 const date = at => new Date(at).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-const score = t => (t.total ? `${t.ok} / ${t.total}` : '—');
 const PROBLEM = {
   corrupt: 'La progression enregistrée sur cet appareil était illisible. Une copie a été gardée : essayez « Restaurer » dans Sauvegarde ci-dessous, ou importez une exportation.',
   newer: 'La progression a été enregistrée par une version plus récente du jeu. Une copie a été gardée : mettez le jeu à jour (rechargez la page avec une connexion), puis restaurez-la.',
@@ -23,7 +22,7 @@ const PROBLEM = {
 };
 const REASON = { corrupt: 'données illisibles', newer: 'version plus récente', migration: 'avant une mise à jour', import: 'avant un import', delete: 'avant un effacement', daily: 'copie du jour' };
 
-export function openParent({ content, store, onClose, show, voiceState = () => ({}) }) {
+export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null }) {
   let current = 'week', cleanup = [];
   const view = { refresh: () => { if (document.body.dataset.pscreen === 'screenParent') tab(current); } };
   gate(() => {
@@ -40,80 +39,37 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     document.querySelectorAll('[data-ptab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.ptab === name)));
     const box = $('#parentBody'); box.replaceChildren();
     if (!store.profile) return;
-    ({ week, sounds, home, settings })[name](box);
+    ({ week, settings })[name === 'settings' ? 'settings' : 'week'](box);
   }
 
+  /** Ses progrès: one screen. */
   function week(box) {
     const p = store.profile, now = Date.now();
     if (store.problem) box.append(el('p', 'p-flags', `⚠️ ${esc(PROBLEM[store.problem] || PROBLEM.corrupt)}`));
     const w = weekSummary(content, p, now);
     const action = weeklyAction(content, p, now);
     box.append(el('div', 'p-action', `<h3>À faire cette semaine</h3><p>${esc(action.text)}</p>`));
-    box.append(el('p', 'p-week-line', `<strong>Cette semaine :</strong> ${w.missions} mission${w.missions > 1 ? 's' : ''} terminée${w.missions > 1 ? 's' : ''}, ${w.days} jour${w.days > 1 ? 's' : ''} de jeu${w.newSounds.length ? `, nouveaux sons : ${w.newSounds.map(esc).join(', ')}` : ''}.`));
-    const rows = FAMILIES.map(f => { const t = w.tally[f.id]; return `<tr><th scope="row">${esc(f.label)}</th><td>${score(t)}</td><td>${t.helped ? t.helped + ' avec aide' : ''}</td></tr>`; }).join('');
-    box.append(el('h3', '', 'Justes du premier coup, cette semaine'),
-      el('table', 'p-table', `<tbody>${rows}</tbody>`),
-      el('p', 'p-small', 'Seule la première réponse de chaque question compte. Une réponse donnée après l’ampoule ou la main qui montre compte « avec aide ». L’écoute ne demande pas de lire : elle est comptée à part.'));
-    const bars = el('div', 'p-wbars');
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(now - i * 864e5), k = dayKey(d), m = p.minutes[k] || 0;
-      bars.append(el('div', 'p-wbar', `<i style="height:${Math.min(100, m / 20 * 100)}%"></i><small>${d.toLocaleDateString('fr-FR', { weekday: 'short' })}</small><b>${Math.round(m)} min</b>`));
-    }
-    box.append(el('h3', '', 'Minutes de jeu (pauses non comptées)'), bars);
+    const minutes = Math.round(Object.entries(p.minutes || {}).filter(([k]) => new Date(k + 'T12:00:00').getTime() >= now - 7 * 864e5).reduce((a, [, m]) => a + m, 0));
     const next = store.nextDay(), lock = voiceState().lockedFrom;
-    box.append(el('p', '', `Prochaine mission : <strong>${next} · ${esc(content.missions[next - 1].title)}</strong>${lock && next >= lock ? ' — ses voix ne sont pas encore enregistrées : elle s’ouvrira avec une prochaine mise à jour du jeu.' : ''}`));
-    const done = missionRows(content, p).slice(0, 8);
-    if (done.length) {
-      box.append(el('h3', '', 'Dernières missions'), el('table', 'p-table', `<thead><tr><th>Mission</th><th>Jour</th><th>Du premier coup</th></tr></thead><tbody>${done.map(r =>
-        `<tr><th scope="row">${r.day} · ${esc(r.title)}</th><td>${date(r.at)}</td><td>${r.scored ? `${r.firstOk} / ${r.scored}` : '—'}${r.replays ? ` (rejouée ${r.replays} fois)` : ''}</td></tr>`).join('')}</tbody>`));
-    }
-    const flags = (p.flags || []).slice(-3);
-    if (flags.length) box.append(el('div', 'p-flags', flags.map(f => `<p>ℹ️ ${esc(f.text)}</p>`).join('')));
-    const adult = (p.adult || []).slice(-5).reverse();
-    if (adult.length) {
-      box.append(el('h3', '', 'Lecture à voix haute avec un adulte'),
-        el('ul', 'p-list', adult.map(a => `<li>${date(a.at)}${a.day ? ` · mission ${a.day}` : ''} : ${a.items.filter(x => x.ok).length} / ${a.items.length} bien lus</li>`).join('')));
-    }
-    box.append(el('p', 'p-small', 'Le jeu ne peut pas savoir si votre enfant lit à voix haute : il voit seulement ses choix. La lecture à voix haute avec vous (« Avec un grand ») reste la meilleure preuve.'));
-  }
-
-  function sounds(box) {
-    const p = store.profile;
-    box.append(el('p', 'p-small', 'Chaque son est coloré selon ce que votre enfant montre dans le jeu : <span class="lg nouveau">pas encore vu</span> <span class="lg découvert">découvert</span> <span class="lg en">en cours</span> <span class="lg acquis">acquis</span> <span class="lg revoir">à revoir</span>. « Acquis » veut dire : presque toujours juste du premier coup, dans au moins trois séances différentes. Le chiffre est le score du premier coup au jeu des lettres (entendre le son, trouver la lettre), le seul jeu qui teste ce son tout seul. Il n’y a jamais de chronomètre.'));
+    box.append(el('p', 'p-week-line', `Cette semaine : ${w.missions} mission${w.missions > 1 ? 's' : ''}, ${w.days} jour${w.days > 1 ? 's' : ''} de jeu, ${minutes} minutes. Prochaine mission : ${next} · ${esc(content.missions[next - 1].title)}${lock && next >= lock ? ' (ses voix ne sont pas encore enregistrées)' : ''}.`));
+    // one measure per sound: her first answers when she hears the sound and looks for its letter (never timed)
+    box.append(el('h3', '', 'Ses sons'), el('p', 'p-small', 'Pour chaque son : ses premières réponses quand elle entend le son et cherche sa lettre. <span class="lg acquis">acquis</span> = presque toujours juste, dans au moins trois séances. <span class="lg revoir">à revoir</span> = à retravailler ensemble.'));
     const grid = el('div', 'p-sound-grid');
-    soundRows(content, p).forEach(r => {
-      const special = r.label !== `« ${r.g} »`;
-      grid.append(el('div', 'p-sound ' + STATUS_CLS[r.status], `<b>${esc(r.g)}</b>${special ? `<small class="p-sound-name">${esc(r.label)}</small>` : ''}<small>${STATUS_FR[r.status]}</small>${r.total ? `<small class="n">${r.ok} / ${r.total}</small>` : ''}`));
+    soundRows(content, p).filter(r => r.status !== 'nouveau').forEach(r => {
+      grid.append(el('div', 'p-sound ' + STATUS_CLS[r.status], `<b>${esc(r.g)}</b><small>${r.total ? `${r.ok} sur ${r.total}` : STATUS_FR[r.status]}</small>`));
     });
-    box.append(grid);
-    const conf = confusions(p.log).slice(0, 5);
-    box.append(el('h3', '', 'Lettres qu’il confond'), el('p', '', conf.length
-      ? conf.map(c => `« ${esc(c.a)} » et « ${esc(c.b)} » : confondus ${c.confused} fois sur ${c.together} où les deux étaient proposés`).join('<br>')
-      : 'Aucune confusion vue pour l’instant (les jeux de lettres le montrent quand deux lettres sont proposées ensemble).'));
-    const mistakes = wordMistakes(p.log);
-    if (mistakes.length) {
-      box.append(el('h3', '', 'Dernières erreurs de lecture'), el('ul', 'p-list', mistakes.map(m =>
-        `<li>« ${esc(m.written)} » : ${m.fmt === 'F4' ? 'a touché l’image de' : 'a choisi la voix qui dit'} « ${esc(m.chose)} »</li>`).join('')),
-      el('p', 'p-small', 'Relisez ensemble le mot en touchant chaque son, puis le mot entier. Une erreur est normale : c’est en se trompant qu’on apprend.'));
+    box.append(grid.children.length ? grid : el('p', 'p-small', 'Pas encore de son travaillé.'));
+    const conf = confusions(p.log).slice(0, 3);
+    if (conf.length) box.append(el('h3', '', 'Ce qu’elle confond'), el('p', '', conf.map(c => `« ${esc(c.a)} » et « ${esc(c.b)} » : ${c.confused} fois sur ${c.together}`).join('<br>')));
+    box.append(el('h3', '', 'Lire avec elle'), el('p', 'p-small', 'Le jeu voit seulement ses choix. Qu’elle vous lise quelques mots à voix haute reste la meilleure preuve.'));
+    const last = Object.entries(p.done).filter(([, v]) => !v.placed).sort((a, b) => b[1].at - a[1].at)[0];
+    if (grown && last) {
+      const b = el('button', 'p-next secondary', `Lire les mots de la mission ${last[0]}`); b.type = 'button';
+      b.onclick = () => grown(Number(last[0]));
+      box.append(b);
     }
-  }
-
-  function home(box) {
-    const p = store.profile, next = store.nextDay();
-    box.append(el('h3', '', 'Jouer ensemble'), el('ul', 'p-list p-coplay', [
-      'Asseyez-vous à côté de votre enfant. C’est lui qui touche l’écran ; vous êtes son équipier, pas son examinateur.',
-      'Laissez la voix poser la question et attendez qu’il réponde, sans souffler. S’il hésite, proposez : « On réécoute ? » (le bouton 👂).',
-      'Après une erreur, dites simplement « Pas grave, on réécoute ». Jamais « non, c’est faux » : le jeu montre la bonne réponse au deuxième essai.',
-      'Félicitez l’effort (« tu as bien écouté chaque son »), pas la vitesse.',
-      'Une mission par jour suffit. S’il est fatigué, arrêtez avec ⏸ puis 🏠 : la mission reprendra exactement où elle s’était arrêtée.',
-      'Si un écran montre un haut-parleur barré, le son ne marche pas : vérifiez le volume et le bouton silencieux, puis touchez la flèche.'
-    ].map(t => `<li>${esc(t)}</li>`).join('')));
-    const recent = Object.entries(p.done).filter(([, v]) => !v.placed).sort((a, b) => b[1].at - a[1].at).slice(0, 3).map(([d]) => Number(d));
-    box.append(el('h3', '', 'Deux minutes à la maison'));
-    [...new Set([next, ...recent])].forEach(d => box.append(el('p', '', `<strong>Mission ${d}</strong> · ${esc(content.missions[d - 1].home)}`)));
-    box.append(el('h3', '', 'Pourquoi des « mots de licorne » ?'),
-      el('p', '', 'Ce sont des mots inventés. Comme votre enfant ne les a jamais vus, il ne peut pas les deviner ni les reconnaître par cœur : il doit vraiment lire les sons. C’est la meilleure façon de vérifier qu’il sait déchiffrer.'));
-    box.append(el('h3', '', 'Les livres'), el('p', '', 'Les livres débloqués s’impriment depuis l’étagère (bouton « Imprimer »). Lisez-les le soir : votre enfant lit les phrases, vous lisez le reste.'));
+    const adult = (p.adult || []).slice(-3).reverse();
+    if (adult.length) box.append(el('ul', 'p-list', adult.map(a => `<li>${date(a.at)}${a.day ? ` · mission ${a.day}` : ''} : ${a.items.filter(x => x.ok).length} mots bien lus sur ${a.items.length}</li>`).join('')));
   }
 
   function settings(box) {
@@ -121,6 +77,13 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const row = (label, input, into = box) => { const r = el('label', 'p-set', `<span>${label}</span>`); r.append(input); into.append(r); return input; };
     const check = (v, fn) => { const i = el('input'); i.type = 'checkbox'; i.checked = v; i.onchange = () => store.update(q => fn(q, i.checked)); return i; };
     if (store.problem) box.append(el('p', 'p-flags', `⚠️ ${esc(PROBLEM[store.problem] || PROBLEM.corrupt)}`));
+    box.append(el('h3', '', 'Jouer ensemble'), el('ul', 'p-list p-coplay', [
+      'Asseyez-vous à côté d’elle : c’est elle qui touche l’écran, vous êtes son équipier.',
+      'Après une erreur, dites « Pas grave, on réécoute » (le bouton 👂). Le jeu montre la bonne réponse au deuxième essai.',
+      'Une mission par jour suffit. Si elle est fatiguée : ⏸ puis 🏠, la mission reprendra au même endroit.'
+    ].map(t => `<li>${esc(t)}</li>`).join('')));
+    const nextHome = content.missions[store.nextDay() - 1]?.home;
+    if (nextHome) box.append(el('p', 'p-small', `<strong>Deux minutes à la maison :</strong> ${esc(nextHome)}`));
     row('Roue des cadeaux de la famille : bonbons, chocolat, 10 minutes de télé ou une pièce, au plus un tour par jour après une mission finie', check(s.wheel === true, (q, v) => { q.settings.wheel = v; }));
     box.append(el('p', 'p-small', 'Désactivée au départ. Les friandises et l’écran promis en récompense peuvent faire lire « pour gagner » plutôt que pour le plaisir : le jeu a déjà ses propres surprises (autocollants, coffres, peluches).'));
     const lim = el('select'); [10, 15, 20, 30].forEach(n => lim.append(new Option(n + ' minutes', n, false, s.limit === n)));
@@ -130,7 +93,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     extra.onclick = () => { store.update(q => { q.extraToday = [dayKey()]; }); extra.textContent = 'D’accord !'; };
     box.append(extra);
     row('Mode test, pour les adultes seulement : sous-titres et missions dont les voix ne sont pas encore enregistrées', check(s.captions === true, (q, v) => { q.settings.captions = v; }));
-    box.append(el('h3', '', 'Sons déjà vus à l’école'), el('p', 'p-small', 'Pour ces sons, la mission commence par un petit test : s’il est réussi, l’explication est sautée.'));
+    box.append(el('h3', '', 'Sons déjà vus à l’école'), el('p', 'p-small', 'Pour ces sons, la mission commence par un petit test : si elle le réussit, l’explication est sautée.'));
     const chips = el('div', 'chips');
     Object.values(content.graphemes).filter(g => g.s && g.day <= 60).sort((a, b) => a.day - b.day).forEach(g => {
       const b = el('button', 'chip' + (s.school.includes(g.g) ? ' on' : ''), esc(g.g)); b.type = 'button';
@@ -146,7 +109,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     kids.append(add); box.append(kids);
 
     const v = voiceState();
-    const playable = v.lockedFrom && v.lockedFrom <= 100 ? `Votre enfant peut jouer les missions 1 à ${v.lockedFrom - 1} ; les suivantes s’ouvriront quand leurs voix seront enregistrées (une mise à jour du jeu).` : 'Les voix des 100 missions sont prêtes.';
+    const playable = v.lockedFrom && v.lockedFrom <= 100 ? `Elle peut jouer les missions 1 à ${v.lockedFrom - 1} ; les suivantes s’ouvriront quand leurs voix seront enregistrées (une mise à jour du jeu).` : 'Les voix des 100 missions sont prêtes.';
     box.append(el('h3', '', 'Voix'), el('p', 'p-small', `${playable}${v.texts === false ? ' Le fichier qui vérifie les voix n’a pas pu être lu : rechargez la page avec une connexion.' : ''}`));
     offline(box);
     backup(box);
@@ -167,10 +130,14 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const sec = el('section', 'p-offline'); box.append(sec);
     sec.append(el('h3', '', 'Jouer sans connexion'));
     const line = el('p', 'p-small'); sec.append(line);
-    const WORKER = { ready: 'Le parcours est gardé sur cet appareil : il s’ouvre et se joue sans connexion.', installing: 'Le parcours se télécharge pour jouer sans connexion…',
-      unsupported: 'Ce navigateur ne peut pas garder le parcours pour jouer sans connexion.', off: 'Jeu sans connexion désactivé (vérification automatique).',
-      error: 'Le téléchargement pour jouer sans connexion a échoué : reconnectez-vous, puis rouvrez cette page.', unknown: 'Vérification…' };
-    const showWorker = st => { line.textContent = WORKER[st.worker] + (st.progress && st.worker === 'installing' ? ` (${Math.round(st.progress.done / st.progress.total * 100)} %)` : ''); };
+    const WORKER = { ready: 'Hors ligne : prêt. Le parcours s’ouvre et se joue sans connexion.', installing: 'Hors ligne : pas prêt, téléchargement en cours…',
+      unsupported: 'Hors ligne : pas prêt (ce navigateur ne peut pas garder le parcours).', off: 'Hors ligne : pas prêt (désactivé pendant une vérification automatique).',
+      error: 'Hors ligne : pas prêt. Le téléchargement a échoué : reconnectez-vous, puis rouvrez cette page.', unknown: 'Hors ligne : vérification…' };
+    const showWorker = st => {
+      line.textContent = WORKER[st.worker] + (st.progress && st.worker === 'installing' ? ` (${Math.round(st.progress.done / st.progress.total * 100)} %)` : '')
+        + (st.worker === 'ready' && st.missing ? ` ${st.missing} fichier(s) n’ont pas pu être gardés ; ils le seront à la prochaine connexion.` : '');
+      line.dataset.offline = st.worker === 'ready' ? 'ready' : 'not-ready';
+    };
     showWorker(offlineState()); cleanup.push(onOfflineChange(showWorker));
     const next = store.nextDay(), upTo = Math.min(100, next + 9);
     const nextFiles = clipFiles(missionNeeds(content, next));

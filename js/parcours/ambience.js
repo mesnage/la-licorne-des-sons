@@ -119,7 +119,7 @@ export const ambience = {
     this.solved(step, run, 160);
   },
   /** A gentle "not yet" (never a buzzer). */
-  wrong() { sound(['sfx', 'wrong']); },
+  wrong() { sound(['sfx', 'wrong']); sound(['babble', 'hmm'], 0.25); },
   /** The answer was shown after two tries: the item is done, so its lantern lights too (effort counts). */
   shown(step, run) { this.solved(step, run, 700); },
   solved(step, run, delay) {

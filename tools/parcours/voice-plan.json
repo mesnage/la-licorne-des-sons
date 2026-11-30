@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2314,
- "characters": 74778,
+ "count": 2307,
+ "characters": 74445,
  "clips": [
   {
    "key": "PI:again",
@@ -839,18 +839,6 @@
    "day": 63
   },
   {
-   "key": "PM:063b",
-   "text": "quand il est suivi de deux consonnes, des lettres comme l, r, s ou t : « belle », « perle », « veste ». Dans « mer », on entend le r à la fin : le e fait",
-   "kind": "model",
-   "day": 63
-  },
-  {
-   "key": "PM:063c",
-   "text": "aussi. Et deux lettres pareilles, comme les deux l de « belle », se lisent comme une seule.",
-   "kind": "model",
-   "day": 63
-  },
-  {
    "key": "PM:065",
    "text": "Voici a et u, collés ensemble : au. Ils font",
    "kind": "model",
@@ -985,18 +973,6 @@
   {
    "key": "PM:088",
    "text": "Voici trois lettres collées : i, l, l. Elles font",
-   "kind": "model",
-   "day": 88
-  },
-  {
-   "key": "PM:088b",
-   "text": "comme dans « fille ». Avec e devant, on entend",
-   "kind": "model",
-   "day": 88
-  },
-  {
-   "key": "PM:088c",
-   "text": "« soleil ». Avec a devant",
    "kind": "model",
    "day": 88
   },
@@ -13211,12 +13187,6 @@
    "day": 89
   },
   {
-   "key": "RX:solel",
-   "text": "solel",
-   "kind": "foil",
-   "day": 88
-  },
-  {
    "key": "RX:somou",
    "text": "somou",
    "kind": "invented",
@@ -13262,7 +13232,7 @@
    "key": "RX:souleil",
    "text": "souleil",
    "kind": "foil",
-   "day": 88
+   "day": 89
   },
   {
    "key": "RX:sounon",
@@ -13481,22 +13451,10 @@
    "day": 31
   },
   {
-   "key": "RX:trafail",
-   "text": "trafail",
-   "kind": "foil",
-   "day": 88
-  },
-  {
    "key": "RX:tranli",
    "text": "tranli",
    "kind": "foil",
    "day": 85
-  },
-  {
-   "key": "RX:traval",
-   "text": "traval",
-   "kind": "foil",
-   "day": 88
   },
   {
    "key": "RX:tricha",

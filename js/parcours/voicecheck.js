@@ -38,6 +38,7 @@ export function missionNeeds(content, day) {
   for (const x of content.missions.slice(0, day - 1)) {
     for (const w of [...(x.words || []), ...(x.pseudo || [])]) { keysIn(w.a, keys); w.tiles?.forEach(t => keysIn(t.s, keys)); w.foils?.forEach(f => keysIn(f.a, keys)); }
     if (x.vocab) keysIn(x.vocab, keys);  // yesterday's word of the day is recalled (the step carries the whole entry)
+    if (x.oral) keysIn(x.oral, keys);    // earlier listening games come back in the wake-up of worlds 1–2
   }
   for (const g of Object.values(content.graphemes || {})) if (g.s && g.day <= day) keysIn(g.s, keys);  // one clip, or several (oin = w + in)
   return required(content, keys);

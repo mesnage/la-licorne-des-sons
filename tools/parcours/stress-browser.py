@@ -47,7 +47,7 @@ def page_for(b, vp=(390, 844), query='debug&voiced', setup=True, init=None):
 def ready(pg, t=10):
     """Waits until a question is on screen (not a stop card, not feedback)."""
     for _ in range(int(t / 0.1)):
-        if pg.evaluate("() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !document.querySelector('.p-stopcard') && document.querySelector('#pStim').children.length) }"):
+        if pg.evaluate("() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && document.querySelector('#pStim').children.length) }"):
             return True
         time.sleep(0.1)
     return False
@@ -273,7 +273,7 @@ with sync_playwright() as p:
         time.sleep(0.5)
         g = pg.evaluate("""() => ({ lock: window.__parcours.voice().lockedFrom, test: window.__parcours.testOn, off: document.querySelector('#btnContinue').disabled,
           note: document.querySelector('#homeAudio').hidden ? '' : document.querySelector('#homeAudio').textContent,
-          node12: [...document.querySelectorAll('#homeMap .node')][11].disabled, node11: [...document.querySelectorAll('#homeMap .node')][10].disabled,
+          node12: !window.__parcours.playable(12), node11: !window.__parcours.playable(11),
           begins: window.__parcours.begins })""")
         pg.evaluate("() => window.__parcours.start(12)")
         time.sleep(0.5)

@@ -38,9 +38,6 @@
 .p-continue:disabled{background:#d8d4cf;box-shadow:none;animation:none;color:#666}
 @keyframes breathe{50%{transform:scale(1.025)}}
 .p-tired{font-size:20px}
-.p-progress{position:relative;height:16px;border-radius:8px;background:#eadfcf;margin:16px 0 4px;overflow:hidden}
-.p-progress i{position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:#e2a7b6}
-.p-progress span{position:absolute;inset:0;font-size:12px;line-height:16px}
 .p-test{font-size:13px;color:#8a5a2b;background:#fff3d9;border-radius:12px;padding:6px 10px}
 .p-strip{background:var(--paper);border-radius:24px;padding:12px 16px}
 .p-strip h2{font-size:18px;margin:4px 0 8px}
@@ -49,13 +46,6 @@
 .cal.on{background:#ffe9a8}.cal.today{outline:2px solid var(--rose-d)}
 .p-strip-buttons{display:flex;gap:10px;margin-top:12px}
 .p-tile-btn{flex:1;min-height:64px;border-radius:20px;border:2px solid var(--edge);background:#fff;font:inherit;font-size:19px}
-.p-map-box{margin-top:14px;background:var(--paper);border-radius:20px;padding:10px 14px}
-.p-map-box summary{font-size:18px;min-height:44px;line-height:44px}
-.map-world h3{font-size:15px;margin:10px 0 6px;color:#647357}
-.map-row{display:flex;flex-wrap:wrap;gap:6px}
-.node{width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:#fff;font:inherit}
-.node.done{background:#cfe8cf;border-color:#8bc38f}.node.current{background:var(--rose);border-color:var(--rose-d);transform:scale(1.15)}
-.node:disabled{opacity:.45}
 /* mission */
 .p-mission{min-height:100dvh}
 .p-mission-head{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;z-index:5}
@@ -72,9 +62,6 @@
 .p-gems{display:flex;align-items:center;gap:4px;font-weight:800;font-size:18px;color:var(--plum);background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 2px 0 var(--edge)}
 .p-gems.bump{animation:gem-bump .5s ease}
 @keyframes gem-bump{40%{transform:scale(1.35)}}
-.p-stopcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;animation:card-in .35s ease}
-.p-stopcard-icon{font-size:64px;line-height:1;animation:float 1.6s ease-in-out infinite}
-.p-stopcard b{font-size:28px;color:var(--plum)}.p-stopcard small{font-size:15px;color:#8a8577}
 @keyframes card-in{from{opacity:0;transform:translateY(12px) scale(.96)}}
 @keyframes float{50%{transform:translateY(-6px)}}
 .p-choice.playing{animation:ripple .9s ease-out infinite}
@@ -152,7 +139,6 @@
 body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6px);max-height:4.2em;overflow:hidden}
 /* end */
 .p-end{text-align:center}
-.p-sticker{font-size:22px}
 .p-chest{background:#fff3d9;border-radius:22px;padding:12px;margin:12px 0}
 .p-chest-icon{font-size:64px;display:block;animation:breathe 1.5s infinite}
 .wheel-wrap{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:8px auto}
@@ -162,7 +148,6 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 .p-wheel .prize{font-size:24px;font-weight:800;color:var(--plum);text-align:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 .prize{font-size:28px}
-.p-home-act{text-align:left;background:#fff;border-radius:16px;padding:8px 14px;margin:14px 0}
 /* books, room */
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .book-card{min-height:110px;border-radius:20px;border:2px solid var(--edge);background:#fff;font:inherit;font-size:17px;display:flex;flex-direction:column;justify-content:center;gap:6px}
@@ -218,12 +203,10 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 .p-endstrip .cal{font-size:14px;border-radius:8px}
 .p-endstrip .cal.land{animation:land .9s cubic-bezier(.2,1.6,.4,1) .3s both}
 @keyframes land{from{transform:translateY(-60px) scale(2.2) rotate(-20deg);opacity:0}}
-.p-end-gems{font-size:22px;font-weight:700;color:var(--plum);margin:4px 0}
-.p-chestbar{font-size:17px;color:#6b6457;margin:2px 0}.p-chestbar .dots{letter-spacing:3px;color:#d39a2c;font-size:20px;margin-right:6px}
 .p-tomorrow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 3px 0 var(--edge);font-size:18px;font-weight:600}
-.p-mystery{width:48px;height:48px;border-radius:14px;background:#f3e6ff;display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--plum)}
+.p-mystery{width:64px;height:64px;border:0;border-radius:14px;background:#f3e6ff;display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--plum)}
 .p-tomorrow .p-listen{min-height:56px;min-width:56px;padding:0 10px;font-size:22px}
-@media (prefers-reduced-motion:reduce){.p-stopcard,.p-stopcard-icon,.p-endstrip .cal.land,.p-choice.playing,.p-demo::before,.p-gems.bump{animation:none}}
+@media (prefers-reduced-motion:reduce){.p-endstrip .cal.land,.p-choice.playing,.p-demo::before,.p-gems.bump{animation:none}}
 
 .p-continue::before{content:'▶';display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;color:#4e9a5b;font-size:28px;margin-bottom:6px;box-shadow:0 3px 0 #6aa874}
 .p-hero-art{cursor:pointer}.p-hero-art.talking{animation:float 1s ease-in-out infinite}
@@ -245,7 +228,6 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
   .p-word{font-size:clamp(34px,10vh,54px)}.p-sentence .p-word{font-size:clamp(20px,6vh,30px)}
   .p-grapheme{font-size:72px;min-width:120px;padding:8px 18px}
   .p-choice{min-height:64px}.p-choice.p-big{min-height:64px;font-size:40px}.p-choice.p-pic .p-emoji{font-size:40px}
-  .p-stopcard-icon{font-size:44px}.p-stopcard b{font-size:22px}
   .p-slot{height:max(44px,calc(var(--w) * .95))}.p-stone{min-width:56px;min-height:56px;font-size:30px}
   .p-stim{margin:4px 0;gap:6px}.p-choices{margin:8px 0}.p-pool{gap:8px}.p-listen.big{min-height:56px}.p-emoji.huge{font-size:60px}.p-undo{min-height:56px}
 }
@@ -257,7 +239,7 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
   .p-grapheme{font-size:76px;min-width:120px;padding:8px 18px}
   .p-choice{min-height:64px}.p-choice.p-big{min-height:64px;font-size:40px}.p-choice.p-pic .p-emoji{font-size:40px}
   .p-slot{height:max(44px,calc(var(--w) * 1.05))}.p-stone{min-width:56px;min-height:56px;font-size:28px}
-  .p-story img{width:72px}.p-stopcard-icon{font-size:48px}.p-stopcard b{font-size:22px}
+  .p-story img{width:72px}
   .p-panel-head{min-height:0}
 }
 
@@ -281,7 +263,7 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 
 /* revision workshops on the home screen (the four chapters of the first versions) */
 .p-ateliers{background:var(--paper);border-radius:24px;padding:12px 14px;margin:0 0 14px}
-.p-ateliers h2{font-size:20px;margin:2px 0 10px;color:var(--plum)}.p-ateliers h2 small{display:block;font-size:13px;font-weight:500;color:#7b7466}
+.p-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .p-workshops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .p-workshop{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:118px;padding:10px 8px;border-radius:22px;border:2px solid var(--edge);background:#fff;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--edge)}
 .p-workshop b{font-size:19px}.p-workshop small{font-size:12.5px;color:#7b7466;text-align:center;line-height:1.25}
@@ -389,7 +371,6 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 }
 .p-adult-save{min-height:56px}
 .grown-mark{width:56px;height:56px}
-.p-grown-btn{font-size:17px;min-height:56px}
 
 /* ---------- home: a sleeping Paillette when she is tired ---------- */
 .p-hero-art.p-asleep{filter:saturate(.6) brightness(.92)}
@@ -412,3 +393,8 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 /* invented words (F7): the unicorn is a badge on the word box, so it never pushes the word below the screen */
 .p-read.p-invented{position:relative}
 .p-read.p-invented::before{content:'🦄';position:absolute;left:-10px;top:-20px;font-size:36px;line-height:1;transform:rotate(-12deg)}
+
+/* round 2 (L2): the end screen is pictures and one round button home (a moon when today's time is used up) */
+.p-end-home{min-width:96px;min-height:96px;border-radius:50%;font-size:48px;padding:0}
+.p-end-home.p-tomorrow-night{background:#3e3a6b}
+.p-tomorrow{justify-content:center;background:none;box-shadow:none}

@@ -7,7 +7,8 @@ export function emptySkill() {
   return { box: 0, hist: [], sessions: [], attempts: 0, correct: 0, last: 0, adult: [0, 0] };
 }
 
-/** Records one FIRST answer (assisted answers are not mastery evidence). Returns a new skill record. */
+/** Records one FIRST answer (assisted answers are not mastery evidence). Returns a new skill record.
+ * A miss moves the skill down one box (one slip never resets it). */
 export function record(skill, ok, sessionId, now = Date.now()) {
   const s = skill ? { ...skill, hist: [...skill.hist], sessions: [...skill.sessions] } : emptySkill();
   s.attempts += 1;
@@ -22,7 +23,7 @@ export function record(skill, ok, sessionId, now = Date.now()) {
       s.box = Math.min(5, s.box + 1);
     }
   } else {
-    s.box = 1;
+    s.box = Math.max(1, s.box - 1);   // one slip moves the sound down one box, never back to the start
   }
   return s;
 }

@@ -6,7 +6,7 @@ asserts an outcome (what is saved, what is on screen), not only the absence of p
              ?debug, no developer command in front of the parent (SE W3/W7, UX W8)
   workshop   a workshop never discards a half-finished mission (SE W4)
   pauseclock a 20-minute pause then quitting adds no play time and does not send her to bed (SE W5)
-  finish     quitting during the final walk: the mission stays finished, its ending shows once, the next is next (SE W10)
+  finish     no final walk: the mission is finished, its ending shows once at once, the next is next (SE W10)
   parent     another tab saving does not close the parents' area (SE W11)
   nosound    every MP3 refused: « pas de son » screen within 3 s, logged, nothing recorded; sound back: the item resumes (SE W2)
   oldbrowser no <dialog> / a module that never loads: a message for the parents instead of waiting forever (SE W12)
@@ -64,7 +64,7 @@ def page_for(b, query='debug&fast&noworld&voiced', vp=(390, 844), init=None, set
     return ctx, pg, errs
 
 
-QUESTION = "() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !document.querySelector('.p-stopcard') && document.querySelector('#pStim').children.length) }"
+QUESTION = "() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && document.querySelector('#pStim').children.length) }"
 
 
 def ready(pg, t=10):
@@ -120,8 +120,8 @@ with sync_playwright() as p:
             pg.evaluate(f"() => {{ window.__parcours.store.update(p => {{ for (let d = 1; d < {L}; d++) p.done[d] = {{ at: Date.now(), placed: true }}; }}); document.querySelector('[data-home]').click(); }}")
             pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'")
             st = pg.evaluate(f"""() => ({{ off: document.querySelector('#btnContinue').disabled, note: document.querySelector('#homeAudio').textContent,
-              shown: !document.querySelector('#homeAudio').hidden, node: [...document.querySelectorAll('#homeMap .node')][{L - 1}].disabled,
-              before: {L} > 1 ? [...document.querySelectorAll('#homeMap .node')][{L - 2}].disabled : false }})""")
+              shown: !document.querySelector('#homeAudio').hidden, node: !window.__parcours.playable({L - 1 + 1}),
+              before: {L} > 1 ? !window.__parcours.playable({L - 2 + 1}) : false }})""")
             check('guard.first_voiceless_mission_locked', st['off'] and st['shown'] and st['node'] and not st['before'], json.dumps(st, ensure_ascii=False)[:200])
             check('guard.no_developer_command', not RAW.search(st['note']), st['note'])
             begins = pg.evaluate("() => window.__parcours.begins")
@@ -144,8 +144,8 @@ with sync_playwright() as p:
         first = pg.evaluate("() => ({ lock: window.__parcours.voice().lockedFrom, open: !document.querySelector('#btnContinue').disabled })")
         pg.evaluate("() => { window.__parcours.store.update(p => { for (let d = 1; d < 12; d++) p.done[d] = { at: Date.now(), placed: true }; }); document.querySelector('[data-home]').click(); }")
         pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'")
-        st = pg.evaluate("""() => ({ off: document.querySelector('#btnContinue').disabled, node12: [...document.querySelectorAll('#homeMap .node')][11].disabled,
-          node11: [...document.querySelectorAll('#homeMap .node')][10].disabled, begins: window.__parcours.begins })""")
+        st = pg.evaluate("""() => ({ off: document.querySelector('#btnContinue').disabled, node12: !window.__parcours.playable(12),
+          node11: !window.__parcours.playable(11), begins: window.__parcours.begins })""")
         pg.evaluate("() => window.__parcours.start(12)")
         time.sleep(0.4)
         refused = pg.evaluate("() => document.body.dataset.pscreen === 'screenHome' && !window.__parcours.store.profile.current")
@@ -260,8 +260,9 @@ with sync_playwright() as p:
                 break
             time.sleep(0.03)
         time.sleep(0.6)
-        after = pg.evaluate("() => { const p = window.__parcours.store.profile; return { screen: document.body.dataset.pscreen, title: document.querySelector('#endTitle').textContent, sticker: !document.querySelector('#endSticker').hidden, current: p.current, pending: p.pendingEnd, sessions: p.sessions, done: !!p.done[2] } }")
-        check('finish.quit_during_walk_reached', hit, 'the final walk was not caught')
+        after = pg.evaluate("() => { const p = window.__parcours.store.profile; return { screen: document.body.dataset.pscreen, title: document.querySelector('#endTitle').textContent, sticker: !document.querySelector('#endStrip').hidden, current: p.current, pending: p.pendingEnd, sessions: p.sessions, done: !!p.done[2] } }")
+        # round 2: no empty final walk, the ending comes at once (a quit can no longer land between « done » and the end)
+        check('finish.no_final_walk', not hit, 'the mission screen stayed after the mission was saved as done')
         check('finish.mission_stays_finished', after['done'] and after['current'] is None and after['sessions'] == s0 + 1, json.dumps(after, ensure_ascii=False)[:240])
         check('finish.ending_shown_once', after['screen'] == 'screenEnd' and after['sticker'] and after['title'] == 'Belle aventure !' and after['pending'] is None, json.dumps(after, ensure_ascii=False)[:240])
         pg.evaluate("() => document.querySelector('#endNext').click()")
@@ -326,11 +327,12 @@ with sync_playwright() as p:
             check('nosound.answers_count_again', (n1 == n0 + 1) if fmt else True, f'{n0} -> {n1}')
         # the house leaves the mission and keeps it
         pg.route('**/*.mp3', lambda r: r.abort())
-        pg.evaluate("() => { window.__parcours.store.update(p => { p.current = null; }); window.__parcours.start(13); }")
+        # a mission far from 12, so that its clips are not already decoded (a decoded clip still plays: that is sound)
+        pg.evaluate("() => { window.__parcours.store.update(p => { p.current = null; }); window.__parcours.start(40); }")
         pg.wait_for_function("() => window.__parcours.noSound", timeout=8000)
         pg.click('#noSoundHome')
         pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'")
-        check('nosound.house_keeps_mission', pg.evaluate("() => window.__parcours.store.profile.current?.session.day") == 13 and not pg.evaluate("() => window.__parcours.paused"))
+        check('nosound.house_keeps_mission', pg.evaluate("() => window.__parcours.store.profile.current?.session.day") == 40 and not pg.evaluate("() => window.__parcours.paused"))
         check('nosound.no_errors', not errs, str(errs[:2]))
         ctx.close()
 
@@ -372,7 +374,7 @@ with sync_playwright() as p:
         quit_mission(pg)
         pass_gate(pg)
         bad, wide = [], []
-        for t in ['week', 'sounds', 'home', 'settings']:
+        for t in ['week', 'settings']:
             pg.click(f'[data-ptab={t}]')
             time.sleep(0.3)
             txt = pg.evaluate("() => document.querySelector('#screenParent').innerText")

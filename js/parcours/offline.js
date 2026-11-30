@@ -1,11 +1,12 @@
-/* Paillette 100 jours without a connection. The parcours uses the game's service worker (sw.js): it keeps the page,
+/* Paillette 100 jours without a connection. The parcours uses the game's service worker as sw.js?app=parcours, which
+ * keeps only the parcours' own list (never the old games' 92 MB) and skips a missing file instead of failing: it keeps the page,
  * the code, the content and the pictures (js/parcours/offline-files.js) at install, and every voice once it has been
  * fetched. This module registers the worker for parcours.html, fetches the voices of the missions to come ahead of
  * time (the worker keeps them), and tells the parents' area where things stand.
  * Automated browsers (navigator.webdriver) stay without a worker unless the address has ?pwa=1, like the main game. */
 
 const listeners = new Set();
-const state = { worker: 'unknown', progress: null };
+const state = { worker: 'unknown', progress: null, missing: 0 };
 export const offlineState = () => ({ ...state });
 export function onOfflineChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function set(patch) {
@@ -14,15 +15,23 @@ function set(patch) {
 }
 
 let registered = null;
+/** The parcours' own worker address: the same sw.js, told to keep only the parcours' list. */
+export const WORKER_URL = 'sw.js?app=parcours';
 export function registerOffline() {
   if (registered) return registered;
   const sw = navigator.serviceWorker;
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   if (!sw || (location.protocol !== 'https:' && !local)) { set({ worker: 'unsupported' }); return (registered = Promise.resolve(null)); }
   if (navigator.webdriver && !/[?&]pwa=1(&|$)/.test(location.search)) { set({ worker: 'off' }); return (registered = Promise.resolve(null)); }
-  sw.addEventListener('message', e => { if (e.data?.type === 'licorne:offline') set({ progress: { done: e.data.done, total: e.data.total } }); });
+  sw.addEventListener('message', e => {
+    if (e.data?.type === 'licorne:offline') set({ progress: { done: e.data.done, total: e.data.total }, missing: e.data.missing || 0 });
+    if (e.data?.type === 'licorne:version') set({ missing: e.data.missing || 0 });
+  });
   sw.addEventListener('controllerchange', () => set({ worker: 'ready', progress: null }));
-  registered = sw.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+  registered = sw.register(WORKER_URL, { updateViaCache: 'none' }).then(reg => {
+    reg.active?.postMessage('licorne:version');
+    // once a day at most the worker revalidates its list and fetches a file it had to skip
+    setTimeout(() => { if (navigator.onLine) sw.controller?.postMessage('licorne:refresh'); }, 15000);
     const watch = w => {
       if (!w) return;
       const changed = () => {

@@ -2,7 +2,9 @@
 # Every check of the 100-mission path before playing with the child: content build, voice gate, node tests, the
 # offline list, lint, the browser suites (smoke, extras, state flows and safety paths, presence, stress, the crawl of
 # child steps at five sizes: target sizes, nothing hidden, voice matches screen) and the offline test.
-# The crawl plays 25 missions spread over the seven worlds and the four workshops by default; CRAWL=full plays all 100.
+# Default (≤ 15 min): content, voices, node tests, lint, play3 (three missions timed with real voices), smoke, extras,
+# flows, presence and offline. FULL=1 adds the overlapping long suites (stress, and the crawl: 25 missions at five
+# sizes, CRAWL=full plays all 100) for a nightly run.
 # Needs Python 3 with Playwright and Chrome (--browser-path on macOS:
 #   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"). Exit code 0 = ready.
 #   PORT=8783 bash tools/parcours/check-all.sh [browser]     (the offline test uses PORT + 10: it stops its own server)
@@ -28,12 +30,16 @@ if command -v eslint >/dev/null 2>&1; then
 else
   echo "== eslint not installed: skipped"
 fi
+run "play3 (missions 1, 30, 70: first item ≤ 6 s, walks ≤ 3 s, retry, end)" python3 tools/parcours/play3-browser.py --url "$URL" --browser-path "$BROWSER" --days 1,30,70
 run "smoke (missions 1, 12, 45)" python3 tools/parcours/smoke-browser.py --url "$URL" --browser-path "$BROWSER" --days 1,12,45 --shots /tmp/parcours-shots
 run "extras (workshops, wheel, bedroom)" python3 tools/parcours/smoke-extra.py --url "$URL" --browser-path "$BROWSER"
 run "flows (voice guard, workshop, pause clock, final walk, no sound, old browsers, parents, backup)" python3 tools/parcours/flows-browser.py --url "$URL" --browser-path "$BROWSER"
 run "presence (taps, lanterns, music buses, beats)" python3 tools/parcours/presence-browser.py --url "$URL" --browser-path "$BROWSER"
+if [ "${FULL:-0}" = 1 ]; then
 run "stress (all scenarios)" python3 tools/parcours/stress-browser.py --url "$URL" --browser-path "$BROWSER"
+run "blend (she reads the word before the voice; thumbs help in missions 1-2 only)" python3 tools/parcours/blend-browser.py --url "$URL" --browser-path "$BROWSER"
 run "crawl (${CRAWL:-sample} missions + workshops, five sizes: targets, nothing hidden, voice matches screen)" python3 tools/parcours/crawl-browser.py --url "$URL" --browser-path "$BROWSER"
+fi
 run "offline (install, no network, deployment)" python3 tools/parcours/offline-browser.py --port $((PORT + 10)) --browser-path "$BROWSER"
 rm -f "$LOG"
 if [ $fail -eq 0 ]; then echo "ALL CHECKS PASSED"; else echo "SOME CHECKS FAILED"; fi

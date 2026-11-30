@@ -32,7 +32,7 @@ with sync_playwright() as p:
         for _ in range(200):
             if page.evaluate("() => document.body.dataset.pscreen") == 'screenEnd':
                 break
-            r = page.evaluate("() => { const r = window.__parcours.run; return !!(r && !r.locked && !document.querySelector('.p-stopcard') && document.querySelector('#pStim').children.length) }")
+            r = page.evaluate("() => { const r = window.__parcours.run; return !!(r && !r.locked && !window.__parcours.run?.walking && document.querySelector('#pStim').children.length) }")
             if r:
                 page.evaluate("() => window.__parcours.correct()"); n += 1
             time.sleep(0.25)

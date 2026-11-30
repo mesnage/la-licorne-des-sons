@@ -53,7 +53,8 @@ W5 = [
    vocab=('une crêpe', 'une galette très fine qu’on fait dans une poêle', '🥞'),
    home="Faites des crêpes et lisez « crêpe » sur la boîte de farine."),
  M(63, 'NEW', "La belle pomme", new='e_closed',
-   model='Le e sans accent fait aussi /è/ quand il est suivi de deux consonnes, des lettres comme l, r, s ou t : « belle », « perle », « veste ». Dans « mer », on entend le r à la fin : le e fait /è/ aussi. Et deux lettres pareilles, comme les deux l de « belle », se lisent comme une seule.',
+   # one rule (round 2): the e before two consonants, shown on three words; -er and doubled letters come with the words
+   model='Le e sans accent fait aussi /è/ : « belle », « perle », « veste ».',
    oral=('rime', None, ['belle', 'pelle', 'pomme']),
    words=['elle', 'belle', 'mer', 'perle', 'terre', 'pomme', 'balle', 'patte', 'carotte', 'lunette', 'veste', 'pelle'],
    story=['Elle a une belle pomme.'],
@@ -262,9 +263,10 @@ W7 = [
    vocab=('une araignée', 'un petit animal à huit pattes qui fait une toile', '🕷️'),
    home="Faites une course de doigts sur la table, comme l'araignée."),
  M(88, 'NEW', "La famille abeille", new='ill',
-   model='Voici trois lettres collées : i, l, l. Elles font /ill/, comme dans « fille ». Avec e devant, on entend /è/… /ill/ : « soleil ». Avec a devant, /a/… /ill/ : « paille ».',
+   # only words written with i, l, l (soleil and travail have one l: eil, ail)
+   model='Voici trois lettres collées : i, l, l. Elles font /ill/ : « fille », « bille », « paille ».',
    oral=('rime', None, ['abeille', 'oreille', 'fille']),
-   words=['fille', 'bille', 'famille', 'soleil', 'abeille', 'paille', 'travail', 'oreille', 'grenouille', 'feuille'],
+   words=['fille', 'bille', 'famille', 'abeille', 'paille', 'oreille', 'grenouille', 'feuille'],
    story=['Une abeille est sur la feuille.'],
    narr="Une famille d'abeilles a construit sa ruche dans le jardin du château. Elles font le miel du roi.",
    q="Que font les abeilles ?", a='le miel du roi', foils=['des confitures', 'des bonbons'],

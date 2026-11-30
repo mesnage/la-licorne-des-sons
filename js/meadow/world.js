@@ -34,10 +34,12 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
        * frame keeps the one before it alive and each world visited stays in memory for the whole session. */
       const release=()=>{candidate.removeEventListener?.('load',arrived);candidate.removeEventListener?.('error',failed);};
       const failed=()=>{release();fail();};
-      const arrived=()=>{
+      const arrived=async()=>{
         release();
         if(disposed||version!==loadVersion){candidate.remove();resolve(false);return;}
-        const loaded=candidate.contentWindow.meadowScene;
+        // the scene builds in slices (preview.js): it may finish after the frame's load event
+        let loaded=null;try{loaded=candidate.contentWindow.meadowScene||await candidate.contentWindow.meadowSceneReady;}catch(e){loaded=null;}
+        if(disposed||version!==loadVersion){candidate.remove();resolve(false);return;}
         if(!loaded){fail();return;}
         scene=loaded;scene.setLayoutListener?.(signs.follow);sceneBiome=next;sceneFrame=candidate;scene.reset(total,count);signs.adopt();scene.lanterns?.(lamp.total,lamp.lit,lamp.at);scene.setPaused(paused);
         oldScene?.destroy();oldFrame?.remove();candidate.style.visibility='visible';if(portal)candidate.classList.add('portal-arrival');

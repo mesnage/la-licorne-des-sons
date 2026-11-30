@@ -12,8 +12,13 @@ import { createScenery } from './scenery.js?v=monde-21';
 import { createCrossroads } from './crossroads.js?v=monde-21';
 import { createBeats, reactionFor } from './gags.js?v=monde-21';
 import { createLanterns } from './lanterns.js?v=monde-21';
+import { createFrameBudget } from './frame-budget.js';
 
-(() => {
+/* The scene is built in slices (round 2, L2): between two slices the page breathes, so the host's taps, voice and
+ * music never wait behind one long task while the world mounts. The host waits for window.meadowSceneReady. */
+let sceneReady;window.meadowSceneReady=new Promise(r=>{sceneReady=r;});
+const breathe=()=>new Promise(r=>setTimeout(r,0));
+(async () => {
 const NS='http://www.w3.org/2000/svg', svg=document.getElementById('svg');
 const el=(tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.append(n);return n;};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -41,14 +46,20 @@ function pnoise(S,cx,cy){const g=[];for(let i=0;i<cx*cy;i++)g.push(Math.random()
     const a=g[(y0%cy)*cx+x0%cx],b=g[(y0%cy)*cx+(x0+1)%cx],c=g[((y0+1)%cy)*cx+x0%cx],d=g[((y0+1)%cy)*cx+(x0+1)%cx];
     return a+(b-a)*tx+(c-a)*ty+(a-b-c+d)*tx*ty;};}
 let wid=0;const PAT={};
-const TS=256,tcv=document.createElement('canvas');tcv.width=tcv.height=TS;const tcx=tcv.getContext('2d');
+const TS=256,GRAIN=new Float32Array(256*256).map(()=>(Math.random()-.5)*2),tcv=document.createElement('canvas');tcv.width=tcv.height=TS;const tcx=tcv.getContext('2d');
 // Fills are clean, nearly flat colour with a fine paper tooth. Form comes from the placed textures below,
 // not from random blotches (which read as grey smudges on sand, snow and paths).
 function wash(hex,o={}){const amp=Math.min(o.amp??.016,.022),streak=o.water?.028:0,grain=Math.min(o.grain??.018,.022),[r,g,b]=hex2(hex);
   const n1=pnoise(TS,3,3),n2=pnoise(TS,8,8),n3=pnoise(TS,2,22),n4=pnoise(TS,3,3),img=tcx.createImageData(TS,TS),d=img.data;
-  for(let y=0,i=0;y<TS;y++)for(let x=0;x<TS;x++,i+=4){
-    const pool=n1(x,y)-.5,v=pool*2*amp+(n2(x,y)-.5)*amp+(n3(x,y)-.5)*2*streak+(Math.random()-.5)*2*grain,k=1+v,warm=(n4(x,y)-.5)*2.4;
-    d[i]=Math.max(0,Math.min(255,r*k+warm));d[i+1]=Math.max(0,Math.min(255,g*k));d[i+2]=Math.max(0,Math.min(255,b*k-warm));d[i+3]=255;}
+  // the smooth fields (pools, streaks, warmth: at most ±2 % here) are sampled every WS px and held over the block;
+  // only the paper grain is per pixel. Same look, about a fifth of the work while the world mounts (round 2, L2).
+  const WS=4,CW=TS/WS,sv=new Float32Array(CW*CW),sw=new Float32Array(CW*CW);
+  for(let cy=0,j=0;cy<CW;cy++)for(let cx=0;cx<CW;cx++,j++){const x=cx*WS+WS/2,y=cy*WS+WS/2;
+    sv[j]=(n1(x,y)-.5)*2*amp+(n2(x,y)-.5)*amp+(streak?(n3(x,y)-.5)*2*streak:0);sw[j]=(n4(x,y)-.5)*2.4;}
+  const N=TS*TS,shift=Math.random()*N|0;
+  for(let y=0,i=0,p=0;y<TS;y++){const row=(y/WS|0)*CW;for(let x=0;x<TS;x++,i+=4,p++){
+    const j=row+(x/WS|0),k=1+sv[j]+GRAIN[(p+shift)%N]*grain,warm=sw[j];
+    d[i]=Math.max(0,Math.min(255,r*k+warm));d[i+1]=Math.max(0,Math.min(255,g*k));d[i+2]=Math.max(0,Math.min(255,b*k-warm));d[i+3]=255;}}
   tcx.putImageData(img,0,0);const id='w'+(wid++),tile=document.createElement('canvas');tile.width=tile.height=TS;tile.getContext('2d').drawImage(tcv,0,0);PAT[id]=tile;return {fill:`url(#${id})`,edge:shadeHex(hex,.66),hex};}
 /* Placed textures: sponge stipple and dry-brush dashes on transparent tiles, used as fills for shading
  * bands, moss patches and cast shadows. Levels 1–4 are separate tiles so stacked bands build a gradient. */
@@ -209,12 +220,14 @@ const meadowOnly=habitat==='meadow',groveSpots=[];
 for(let i=0;i<(indoor?0:26);i++)el('path',{d:blob(R(0,2400),i<16?R(-80,400):R(-700,-80),R(180,460),R(26,80),9,.2),fill:'#ffffff',opacity:f1(R(.08,.18))},Lsky);
 if(habitat!=='moon'&&!indoor){el('rect',{x:0,y:120,width:2400,height:330,fill:speck('#fffaf0',1,1.2),opacity:.7},Lsky);el('rect',{x:0,y:250,width:2400,height:200,fill:speck('#fffaf0',2,1.2),opacity:.7},Lsky);}
 // mountains across the bay
+await breathe();
 const mA=x=>195+72*Math.sin(x*.0031+.6)+26*Math.sin(x*.0083+2)+10*Math.sin(x*.021),mB=x=>280+44*Math.sin(x*.0046+2.2)+16*Math.sin(x*.012+.5);
 el('path',{d:ridge(3200,mA,50,5),...wa(W.mountA,2,.14)},Lmount);
 for(let i=0;i<50;i++){const x=R(0,3200);el('path',{d:`M${f1(x)} ${f1(mA(x)+R(8,30))}q${f1(R(-10,10))} ${f1(R(20,50))} ${f1(R(-22,22))} ${f1(R(60,110))}`,stroke:'#86b0a6','stroke-width':f1(R(2,5)),'stroke-linecap':'round',fill:'none',opacity:.4},Lmount);}
 el('path',{d:ridge(3200,mB,50,4),...wa(W.mountB,2,.14)},Lmount);
 for(let i=0;i<60;i++){const x=R(0,3200);dabs(Lmount,x,mB(x)+R(20,70),44,12,3,'#c3ddd0',.4);}
 for(let x=40;x<3200;x+=R(26,70))el('path',{d:smooth([[x,mB(x)+3],[x-5,mB(x)-R(6,10)],[x,mB(x)-R(14,22)],[x+5,mB(x)-R(6,10)]],true),fill:'#7fa99b',opacity:.75},Lmount);
+await breathe();
 // sea
 el('rect',{x:-100,y:366,width:3400,height:640,...wa(W.sea,0,0)},Lsea);
 el('rect',{x:-100,y:366,width:3400,height:16,fill:'#e9f5ee',opacity:.5},Lsea);el('rect',{x:-100,y:370,width:3400,height:60,fill:dash('#eefaf4',2)},Lsea);el('rect',{x:-100,y:430,width:3400,height:260,fill:dash('#eefaf4',1)},Lsea);
@@ -226,6 +239,7 @@ for(let x=140;x<3200;x+=R(260,520)){const w=R(26,60),y=R(388,420);el('ellipse',{
 if(meadowOnly){for(let x=380;x<3200;x+=R(620,980))scenery.boat(Lsea,x,R(380,396),R(.42,.62),pick(['#fbf3e4','#f6c9c0','#fde9c4']),pick(['#c9806f','#5f8fa8','#d9a45e']));
   for(const [x,k] of [[980,.95],[2620,.8]]){el('path',{d:smooth([[x-46,392],[x-22,378],[x+8,372],[x+34,380],[x+50,392],[x,397]],true),...wa(W.isle,2,.2)},Lsea);scenery.lighthouse(Lsea,x+4,376,k);}}
 // mid hills
+await breathe();
 const midY=x=>415+48*Math.sin(x*.0048+1.2)+14*Math.sin(x*.011+2.4);
 el('path',{d:ridge(MIDW,midY),...wa(W.mid)},Lmid);fringe(Lmid,MIDW,midY,'#86a570',10,6);
 scenery.haze(Lmid,MIDW,midY,'#eef4dc',.2);scenery.shadeRidge(Lmid,MIDW,midY,W.mid.hex);
@@ -241,6 +255,7 @@ for(let x=240;x<MIDW;x+=760){const y=midY(x);
   el('path',{d:`M${x} ${y+6}C${x-100} ${y+42} ${x+150} ${y+64} ${x+50} ${y+100}S${x-70} ${y+160} ${x+100} ${y+210}`,fill:'none',stroke:'#d4c593','stroke-width':9,'stroke-linecap':'round',opacity:.65},Lmid);
 }
 // near hills
+await breathe();
 const nearY=x=>495+38*Math.sin(x*.0052+3.3)+12*Math.sin(x*.012+6.6);
 el('path',{d:ridge(NEARW,nearY),...wa(W.near)},Lnear);fringe(Lnear,NEARW,nearY,'#6c8c50',11,8);
 scenery.haze(Lnear,NEARW,nearY,'#eef4dc',.08);scenery.shadeRidge(Lnear,NEARW,nearY,W.near.hex);
@@ -252,6 +267,7 @@ for(let x=40;x<NEARW;x+=R(120,260)){const y=nearY(x)+9,k=rnd();k<.25?bush(Lnear,
 for(let x=260;x<GW*.8;x+=R(620,980)){const s=R(2.2,2.8);tree(Lgrove,x,meadowEdge(x)+80,s,pick([0,0,3,1]),true);groveSpots.push([x,s]);}
 
 // Broad ground plane: soft clearings, tapering trail, and patches at several depths.
+await breathe();
 {el('path',{d:ridge(GW,meadowEdge,40,2),...wa(W.meadow)},Lground);
  for(let i=0;i<Math.ceil(GW/36);i++){const x=R(-150,GW),y=R(meadowEdge(x)+25,790);
    patch(Lground,x,y,R(35,140),R(9,25),pick([W.near,W.leafB,W.meadowD]),.22);
@@ -281,6 +297,7 @@ for(let x=260;x<GW*.8;x+=R(620,980)){const s=R(2.2,2.8);tree(Lgrove,x,meadowEdge
  for(const [x,s] of groveSpots)scenery.castShadow(Lground,x+26,meadowEdge(x)+86,62*s,9*s);
 }
 
+await breathe();
 // castle
 {const cx=CASTLE+210,cy=groundY(CASTLE+210)-36,g=el('g',{transform:`translate(${cx} ${cy})`},castleS),lg=el('g',{transform:`translate(${cx} ${cy})`},liveBehind);
  el('path',{d:blob(0,8,215,38,14,.06),...wa(W.near)},g);
@@ -294,6 +311,7 @@ for(let x=260;x<GW*.8;x+=R(620,980)){const s=R(2.2,2.8);tree(Lgrove,x,meadowEdge
  el('path',{d:'M0-322l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z',...wa(WL.ochre,2,.3)},lg);
  thrift(g,-150,6,1.1);thrift(g,160,10,1);bush(g,-190,10,.9);}
 
+await breathe();
 /* ---------- stones (answers live in the world) ---------- */
 const LETTERS=['a','e','i','o','u','y'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -325,6 +343,7 @@ const stops=embedded?[]:targets.map((t,i)=>{
   return {x:x0,target:t,stones,done:false};
 });
 
+await breathe();
 /* ---------- characters ---------- */
 const actors=el('g',{},Llive);
 // Paillette's companion: a little yellow duckling (original design) who waddles behind her.
@@ -415,6 +434,7 @@ const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
 paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat});
 const dusk=$('dusk');
 const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
+await breathe();
 /* ---------- baking ---------- */
 function applyT(ctx,tr){for(const m of tr.matchAll(/(translate|scale|rotate)\(([^)]*)\)/g)){const v=m[2].trim().split(/[\s,]+/).map(Number);
   if(m[1]==='translate')ctx.translate(v[0],v[1]||0);else if(m[1]==='scale')ctx.scale(v[0],v[1]??v[0]);
@@ -528,6 +548,7 @@ function windify(L){const out=[];for(const c of [...L.g.querySelectorAll('.sway,
 }return out;}
 
 for(const L of layers){
+  await breathe();
   if(L.mist){const m=document.createElement('div'),[top,h,o]=L.mist;if(!o)continue;m.style.cssText=`top:${top}px;height:${h}px;width:2600px;opacity:${o};background:linear-gradient(rgba(251,243,223,0),rgba(251,243,223,.55) 55%,rgba(251,243,223,0))`;const wrap=document.createElement('div');wrap.append(m);wA.append(wrap);reliefLayers.push({node:wrap,depth:L.depth,lift:L.lift});continue;}
   L.div=document.createElement('div');L.div.className='L';L.host.append(L.div);if(L.depth)reliefLayers.push({node:L.div,depth:L.depth,lift:L.lift||0});if(L.slot)continue;if(L.top)topDiv=L.div;
   const sprites=L.wind?windify(L):[];
@@ -540,6 +561,7 @@ for(const L of layers){
   if(!L.noTiles){L.tiles=new Map();L.tileBox=document.createElement('div');L.tileBox.className='T';L.div.append(L.tileBox);}
   if(L.g===Lground)castleCanvas=tile(L.div,castleS,CASTLE-60,groundY(CASTLE+210)-36-340,540,410,null);
 }
+await breathe();
 for(const c of clouds){const wrap=el('g',{},scratch);wrap.append(c.g);c.n=tile(cloudS.div,wrap,-110*c.sc,-52*c.sc,280*c.sc,100*c.sc,null);c.n.style.left=c.n.style.top='0';c.n.style.willChange='transform';}
 
 /* ---------- animals: a few small images each, moved only with transforms ---------- */
@@ -549,6 +571,7 @@ function sprite(build,ox=0,oy=0){const g=el('g',{},scratch);build(g);let b=null;
   const pad=5,x0=Math.floor(b.x-pad),y0=Math.floor(b.y-pad),[c,ctx]=canvasFor(x0,y0,Math.ceil(b.width+pad*2),Math.ceil(b.height+pad*2),BK*1.3);
   for(const n of g.children)paint(ctx,n,null);g.remove();c.style.transformOrigin=`${f1(ox-x0)}px ${f1(oy-y0)}px`;return c;}
 const box=(host,...parts)=>{const d=document.createElement('div');d.className='A';d.append(...parts);host.append(d);return d;};
+await breathe();
 const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge,reduced});
 const heroInfo={x:0,y:0,scale:1,moving:false};
 const animals=dt=>{heroInfo.x=uni.x;heroInfo.y=surfaceY(uni.x)+6;heroInfo.scale=heroScale*travelScale(uni.x);heroInfo.moving=uni.v>25;fauna.update(dt,cam,VW,heroInfo);};
@@ -639,8 +662,10 @@ function step(a,dt,target,max,snap){const want=Math.max(0,Math.min(max,(target-a
 let lastStepSide=0;
 let fN=0,fT=0,forkWait=0,forkTick=false;
 
+const budget=createFrameBudget();let lite=false;
 function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.min(.05,elapsed);last=now;const workStart=performance.now();
   if(paused){requestAnimationFrame(frame);return;}
+  if(budget.verdict==='watch'&&budget.feed(elapsed*1000,!document.hidden)==='lite'){lite=true;document.body.classList.add('calm','lite');for(const b of flock)b.n.style.display='none';}
   if(fork?.visible&&!journey.state().moving){forkWait+=dt;if(fork.state().decided||(forkTick=!forkTick)){fork.update(Math.min(.05,forkWait));forkWait=0;}layoutListener?.();requestAnimationFrame(frame);return;}
   for(const job of [...scheduled]){job.left-=dt;if(job.left<=0){scheduled.splice(scheduled.indexOf(job),1);job.fn();}}
   T+=reduced?0:dt;
@@ -664,10 +689,10 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   const tc=Math.max(0,focus-VW/2);cam=Math.abs(tc-cam)<.08?tc:cam+(tc-cam)*(1-Math.exp(-dt*4));
   syncTiles(document.body.dataset.moving==='true'||state==='walk'||state==='finale'?0:1);
   for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}
-  animals(reduced?0:dt);
+  animals(reduced||lite?0:dt);
   Llive.setAttribute('transform',`translate(${(-cam).toFixed(2)} ${(-stageLift).toFixed(2)})`);
-  for(const b of flock){b.x+=b.v*dt;b.p+=dt*5.2;if(b.x>cam*.15+VW+80)b.x=cam*.15-80;if(b.x<cam*.15-120)b.x=cam*.15+VW+60;b.n.style.transform=`translate3d(${b.x.toFixed(1)}px,${(b.y+Math.sin(b.p*.31)*7).toFixed(1)}px,0) scale(${b.s.toFixed(2)},${(b.s*(.35+.65*Math.abs(Math.sin(b.p)))).toFixed(3)})`;}
-  for(const c of clouds){c.x+=c.v*(reduced?0:dt);if(c.x>2500)c.x=-240;c.n.style.transform=`translate3d(${(c.x-110*c.sc).toFixed(1)}px,${(c.y-52*c.sc).toFixed(1)}px,0)`;}
+  if(!lite)for(const b of flock){b.x+=b.v*dt;b.p+=dt*5.2;if(b.x>cam*.15+VW+80)b.x=cam*.15-80;if(b.x<cam*.15-120)b.x=cam*.15+VW+60;b.n.style.transform=`translate3d(${b.x.toFixed(1)}px,${(b.y+Math.sin(b.p*.31)*7).toFixed(1)}px,0) scale(${b.s.toFixed(2)},${(b.s*(.35+.65*Math.abs(Math.sin(b.p)))).toFixed(3)})`;}
+  for(const c of clouds){c.x+=c.v*(reduced||lite?0:dt);if(c.x>2500)c.x=-240;c.n.style.transform=`translate3d(${(c.x-110*c.sc).toFixed(1)}px,${(c.y-52*c.sc).toFixed(1)}px,0)`;}
   // unicorn (plus the comic beat or tap reaction of the moment)
   const bm=beats.update(dt),M=bm.uni,Pm=bm.pal;for(const p of posts)p.update(dt);
   {const u=uni,gy=surfaceY(u.x)+6-route.hop(u.x,reduced)*Math.min(1,w*2),A=26*w,s=Math.sin(u.ph),bob=-Math.abs(s)*4*w+Math.sin(T*1.6)*1.2*(1-w);
@@ -764,17 +789,19 @@ if(embedded){
     releaseScenery,
     setPaused(value){setPaused(value);},
     react(emotion){if(emotion==='proud'){uni.hop=reduced?-1:0;pal.hop=reduced?-1:0;cheerAnimals();}else uni.tilt=1;},
-    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
+    state(){return {ready:true,lite,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
       lanterns:{total:post.total,lit:post.lit,shown:post.shown,fork:fork.lanternState()},beats:beats.state(),liveNodes:svg.querySelectorAll('*').length,forkNodes:document.querySelectorAll('#fork svg *').length};},
     destroy(){cancel();releaseScenery();for(const c of document.querySelectorAll('canvas'))releaseCanvas(c);destroyed=true;layoutListener=null;fork.destroy();for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();fauna.destroy();hush();}
   };
 }
 
+await breathe();
 syncTiles(99);
+sceneReady(window.meadowScene||null);
 requestAnimationFrame(t=>{last=t;$('load').classList.add('off');frame(t);});
 
 /* paper grain: fine tooth plus soft blotches */
-{const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),d=x.createImageData(S,S),n=pnoise(S,5,5),m=pnoise(S,2,30);
- for(let yy=0,i=0;yy<S;yy++)for(let xx=0;xx<S;xx++,i+=4){const v=(Math.random()-.5)*1.5+(n(xx,yy)+m(xx,yy)-1)*0,dk=v<0;d.data[i]=dk?96:255;d.data[i+1]=dk?84:252;d.data[i+2]=dk?62:240;d.data[i+3]=Math.min(255,Math.abs(v)*(dk?70:60));}
+{const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),d=x.createImageData(S,S);
+ for(let yy=0,i=0;yy<S;yy++)for(let xx=0;xx<S;xx++,i+=4){const v=(Math.random()-.5)*1.5,dk=v<0;d.data[i]=dk?96:255;d.data[i+1]=dk?84:252;d.data[i+2]=dk?62:240;d.data[i+3]=Math.min(255,Math.abs(v)*(dk?70:60));}
  x.putImageData(d,0,0);document.getElementById('grain').style.backgroundImage=`url(${c.toDataURL()})`;}
-})();
+})().catch(e=>{sceneReady(null);throw e;});
