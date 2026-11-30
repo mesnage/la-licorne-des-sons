@@ -169,6 +169,8 @@ export function createRenderer(ctx) {
       return { replay: () => speak([...(bridge ? [bridge, 300] : []), step.model?.a]) };
     },
     F1(step) {
+      // et / est (review p4): the phrase is shown with its gap, in the reading font, above the little words
+      if (step.gap) stim.append(el('div', 'p-read p-sentence p-gap', `<span class="p-word">${esc(step.gap)}</span>`));
       makeChoices(step, { big: true });
       speak([intro(step), step.intro ? 300 : 0, step.sound]);
       return { replay: () => speak([prompts[step.prompt], 300, step.sound]), help: () => { speak([step.sound]); dim(step); } };

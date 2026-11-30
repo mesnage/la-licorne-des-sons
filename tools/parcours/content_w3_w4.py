@@ -7,11 +7,13 @@ W3 = [
    model="Voici la lettre p. Tes lèvres se collent, puis s'ouvrent d'un coup, comme une bulle qui éclate. On ne peut pas la chanter toute seule : on l'entend toujours avec un autre son. Écoute : {pa} {pi} {po}",
    # review p2: a child compares syllables, so the question is « commence par pa, comme papa ? » (three « oui »)
    oral=('premier son', 'p', ['papillon', 'parapluie', 'patate', 'poule', 'vélo'], 3),
-   # review p3: puma (an animal of the jungle) for « épi »; the second sentence is Papa's, not a sentence of the forest
-   words=['pa', 'pi', 'po', 'papa', 'puma', 'pépé'], story=['Papa est sur le vélo.', 'Papa a ri.']),
- M(30, 'PRACTICE', "Les galets de Papi Ours", words=['papi', 'pou', 'pépé', 'polo', 'papa', 'puma'],
+   # review p3: the second sentence is Papa's, not a sentence of the forest. Review p4: no puma or pépé (no picture,
+   # no story): « loupé » is the story's own word (Papa Ours misses his wave)
+   words=['pa', 'pi', 'po', 'papa', 'loupé'], story=['Papa est sur le vélo.', 'Papa a ri.']),
+ # review p4: words of the story only (pou, loupé), no polo or pépé; « pain » (mission 8) is « loup » in the syllables
+ M(30, 'PRACTICE', "Les galets de Papi Ours", words=['papi', 'pou', 'loupé', 'papa'],
    story=['Papi a ri.', 'Papi a lu.'],
-   oral=('syllabes', None, ['pain', 'pa-pa', 'pa-pi-llon']), pseudo=['nafou', 'pifou', 'navu']),
+   oral=('syllabes', None, ['loup', 'pan-da', 'pa-pi-llon']), pseudo=['nafou', 'pifou', 'navu']),
  M(31, 'NEW', "Le tic-tac du castor", new='t',
    model='Voici la lettre t. Le bout de la langue tape derrière les dents : /t/ ! Comme une horloge : tic, tac. Écoute : /t/… /a/… « ta » !',
    oral=('premier son', 't', ['tortue', 'table', 'domino']),

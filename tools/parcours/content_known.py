@@ -7,7 +7,7 @@ answer depends on decoding, not on vocabulary (pedagogy W3). Never a syllable (�
 """
 
 KNOWN = set('''
-ami lama mur sol fil animal chou four fourmi vélo cheval papa papi moto tutu lune tarte patate tomate vache mouche
+ami lama mur sol fil chou fourmi vélo cheval papa papi moto tutu lune tarte patate tomate vache mouche
 rue tulipe route ruche niche pile mouton melon savon lion chaton salon jupe joli joue plume prune flûte livre frite
 pluie propre trou dodo domino salade malade midi radio maman pantalon danse tante plante cou café canapé école carte
 cochon lapin sapin matin moulin jardin lutin patin chemin bébé banane bol robe cabane bonbon bouche table arbre crabe

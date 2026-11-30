@@ -332,6 +332,22 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   (e/é, u/ou, f/v) stay apart in voice foils and dictation stones until their contrast. `content_blend.BLEND_TEXT`: texts
   written for the voice (« la… pain », « llllôôôô ») and the texts of reused glides. `stretch_sounds.py` measures the
   audible part, cuts the voiced tail of ch, slows at most 3× and repeats the steady middle with crossfades (run on the Mac).
+- **Review p4 rules (missions 1-30, `validate.py` + `review.test.mjs`).** Audio from the approved sounds, not TTS:
+  `stretch_sounds.py` holds each continuous sound on one note by pitch-synchronous overlap-add (`held_audio.py`:
+  `--check` prints pitch jumps ≤ 5 % for vowels and the level ripple, so r does not pulse); every held glide (`{l~a}` in a
+  model, `l~a-m~a` in `BLENDS`) is assembled by `glides.py` from those sounds (one note, 50 ms equal-power crossfades)
+  and played as `P:robin:glide:<spec>`, listed by the build in `glides-plan.json`; never planned for `voice_build.py`
+  (until made, its missions stay locked). Syllable blends stay Robin TTS (`BLEND_TEXT`, `REDO_P4`). Run on the Mac:
+  stretch_sounds.py, glides.py, build_runtime.py, offline_files.mjs. Validator: a glide's sounds are its word's
+  (`GLIDE_PH`; « lait » = l~è, è heard only), a model's glide is not blended within seven missions, no blending foil
+  of a new letter's day starts with that letter, every Lumi (world 1) and lantern (world 2) is counted, a real word of
+  three sounds or more is pictured or said in a story first, a thing a story brings with « un » is never named with
+  « le » or shown in a scene before (cheval, vélo), the same word is never listed twice with the same two voices
+  (`vary_pair`). Session: in 1-30 a word reviewed on a later day gets a pair of voices it never had (`freshPair`, from
+  the build's `first`/`heardWith`; none left: not reviewed), names are not reviewed, a book reads four scored items,
+  a word is shown by picture once (`reviewPlan().early`), authored picture choices (`content_scenes.PIC_FOILS`),
+  et / est shown with the gap (`gap`, prompt `f1_fw`); rhymes from mission 9. Test: no identical reading item
+  (target and choices) in two missions of 1-30 over eight seeds.
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

@@ -21,7 +21,8 @@ const CONF = { a: ['o', 'an'], i: ['é', 'u'], o: ['ou', 'a', 'on'], u: ['ou', '
  * first sound, blending by syllables, syllable claps, story); F3 (blending a written word tile by tile) is the
  * teaching of each new letter itself. Review p3 (missions reordered, at most three new letters in five missions):
  * dictation 4, three voices 5 (F5; invented words, F7, are the same game from 10), sentences 8, last sound 10, word
- * count 13, words by picture 14, same / not the same 17, scenes 20, rhymes 27, « vrai mot ? » 30. Held glides are
+ * count 13, words by picture 14, same / not the same 17, scenes 20, « vrai mot ? » 30; review p4: rhymes 9 (before the
+ * last sound, CSEN: syllable, rhyme, phoneme; a listening game, on the day of m, which brings no other format). Held glides are
  * blending with the same instruction (from 5); a sentence read alone (READ) is the fallback of F8. */
 export const FORMAT_FROM = { F6: 4, F5: 5, F8: 8, READ: 8, F7: 10, F4: 14, F8P: 20, F9: 30 };
 const allowed = (fmt, day) => day >= (FORMAT_FROM[fmt] ?? 1);
@@ -120,7 +121,8 @@ function f1(content, card, day, R, extra = {}) {
   let foils = [];
   for (const c of uniqueBy([...shuffle(preferred, R), ...shuffle(pool, R)], sound)) {
     if (foils.length >= n - 1) break;
-    if (day <= 30 && foils.some(f => lookalike(f.g, c.g))) continue;
+    // review p4: two wrong letters are never e and é (or u and ou, f and v) before their contrast either
+    if (day <= 30 && foils.some(f => lookalike(f.g, c.g) || keptApart(f.g, c.g, day))) continue;
     foils.push(c);
   }
   // the very first missions have too few letters: a letter that looks and sounds nothing like them completes the
@@ -178,14 +180,47 @@ export function weakFoil(word, foil) {
   return f.length <= 2 && a.length >= 4 || a.includes(f) || f.includes(a) || Math.abs(a.length - f.length) >= 3;
 }
 
-function f5(word, b, R, fmt = 'F5') {
+/** Review p4: close sounds are never side by side before the mission that contrasts them (validate.py APART_UNTIL). */
+const APART_SKILLS = [['e_schwa', 'é', 20], ['u', 'ou', 23], ['f', 'v', 26]];
+const skillsOf = w => new Set((w.tiles || []).map(t => t.k));
+export function apartClash(word, foil, day) {
+  const a = skillsOf(word), b = skillsOf(foil);
+  return APART_SKILLS.some(([x, y, until]) => day < until && ((a.has(x) && b.has(y) && !a.has(y)) || (a.has(y) && b.has(x) && !a.has(x))));
+}
+/** Review p4 (missions 1-30): a word read again on a later day never comes back with the same two voices (« momo »:
+ * ami, mimo in M9 and M26). The foil that starts and ends like it is kept (a first-and-last-letter reader still
+ * fails); the other is one of the three closest items by spelling, never weak, never a homophone, never a close
+ * sound before its contrast. */
+function freshPair(word, foils, pool, today) {
+  const fl = f => { const q = phs(f), p = phs(word); return q[0] === p[0] && q.at(-1) === p.at(-1); };
+  const keep = foils.find(fl) || foils[0];
+  // never a voice this word had on a day it was read (every listing of 1-30, written by the build)
+  const had = new Set((word.heardWith || []).map(lower));
+  // the candidates are the words met up to the word's FIRST day: the same list for every later review of it
+  const first = word.first ?? word.day;
+  const len = x => lower(x.t).replace(/[^\p{L}]/gu, '').length;
+  const others = uniqueBy(pool.filter(w => (w.day ?? 0) <= first && !weakFoil(word, w) && Math.abs(len(w) - len(word)) <= 1 && lower(w.t) !== lower(word.t)
+    && !had.has(lower(w.t)) && !foils.some(f => lower(f.t) === lower(w.t)) && sound(w) !== sound(word) && !apartClash(word, w, today)), w => sound(w))
+    .map(w => ({ w, d: tileDistance(word, w) })).sort((x, y) => x.d - y.d || (lower(x.w.t) < lower(y.w.t) ? -1 : 1)).slice(0, 8).map(x => x.w);
+  // the pairs, in a fixed order: the kept foil with each candidate, then two candidates (one starting and ending like
+  // the word when the kept foil did). The n-th day after the first takes the n-th pair, and a word whose pairs are
+  // used up is not read again with voices: two days of 1-30 never show the same word with the same two voices
+  const needFl = fl(keep);
+  const pairs = [...others.filter(c => sound(c) !== sound(keep)).map(c => [keep, c]),
+    ...others.flatMap((a, i) => others.slice(i + 1).filter(b => sound(a) !== sound(b) && (!needFl || fl(a) || fl(b))).map(b => [a, b]))];
+  return pairs[today - first - 1] || null;
+}
+
+function f5(word, b, R, fmt = 'F5', today = null) {
   const pool = fmt === 'F7' ? b.pseudo : [...b.words, ...b.pseudo];
   // the build's foils first: one differs only at the new sound, one starts and ends like the word (foils.py); a weak
   // foil is replaced by the closest item by spelling that is not weak
   const good = (word.foils || []).filter(f => !weakFoil(word, f));
   const near = good.length >= 2 ? [] : nearItems(word, pool.filter(w => !weakFoil(word, w) && !good.some(g => sound(g) === sound(w) || lower(g.t) === lower(w.t))), R, 2 - good.length);
-  const foils = [...good, ...near].slice(0, 2);
+  let foils = [...good, ...near].slice(0, 2);
   if (foils.length < 2) return null;
+  if (fmt === 'F5' && today && today <= 30 && word.day != null && word.day < today) foils = freshPair(word, foils, pool, today);
+  if (!foils) return null;
   const options = shuffle([word, ...foils], R).map((w, i) => ({ id: lower(w.t), audio: w.a, label: '', aria: 'Voix ' + (i + 1) }));
   return { fmt, prompt: fmt === 'F7' ? 'f7' : 'f5', word, options, answer: lower(word.t), skills: contrastSkills(word, foils) };
 }
@@ -199,10 +234,11 @@ function f6(build, R) {
   return { fmt: 'F6', prompt: 'f6', word: { t: build.t, a: build.a }, tiles, answer: build.tiles.map(t => t.g), skills: ['ENCODE'] };
 }
 
-/** A little word chosen in writing (et / est): the phrase is heard, the written words are silent. */
+/** A little word chosen in writing (et / est): the phrase is shown with a gap (« Momo ___ Lulu », review p4) and
+ * heard; the written words are silent. */
 function fwChoice(x, R) {
   const options = shuffle(x.options.map(g => ({ id: g, label: g, audio: null })), R);
-  return { fmt: 'F1', fw: true, prompt: 'f1_fw', sound: x.a, options, answer: x.answer, skills: ['FW:' + x.answer] };
+  return { fmt: 'F1', fw: true, prompt: 'f1_fw', sound: x.a, ...(x.gap ? { gap: x.gap } : {}), options, answer: x.answer, skills: ['FW:' + x.answer] };
 }
 
 function oralSteps(oral, b, R) {
@@ -306,21 +342,24 @@ function vocabRecall(content, day, R) {
 export function reviewPlan(content) {
   const ix = index(content);
   if (ix.review) return ix.review;
-  const f4m = new Map(), recent = new Map(), scenes = new Map(), lastPic = new Map(), lastScene = new Map(), shownEarly = new Set();
+  const f4m = new Map(), recent = new Map(), early = new Map(), scenes = new Map(), lastPic = new Map(), lastScene = new Map(), shownEarly = new Set();
   const R = rng(4242);
   for (const m of content.missions) {
     const d = m.day, b = bank(content, d - 1);
     // review p2: in missions 1-30 (few pictured words) a word is reviewed by picture once, not three times (« mur »)
     const fresh = t => d - (lastPic.get(t) ?? -99) >= 5 && !(d <= 30 && shownEarly.has(t));
     recent.set(d, new Set([...lastPic].filter(([, x]) => d - x < 5).map(([t]) => t)));
+    early.set(d, new Set(d <= 30 ? shownEarly : []));
     const today = new Set(m.words.map(w => lower(w.t)));
     const cands = b.words.filter(w => w.pic && w.tiles.length >= 2 && !w.skills.some(k => k.startsWith('FW:')) && !today.has(lower(w.t)) && fresh(lower(w.t)) && f4(w, b, R))
       .sort((x, y) => y.day - x.day);
-    const pick = uniqueBy(cands, w => lower(w.t)).slice(0, 2).map(w => lower(w.t));
+    // review p4: a book of worlds 1-2 reads its own words (no « mur » by picture in the book of mission 14)
+    const pick = d <= 30 && m.kind === 'BOOK' ? [] : uniqueBy(cands, w => lower(w.t)).slice(0, 2).map(w => lower(w.t));
     f4m.set(d, pick);
     if (allowed('F4', d)) pick.forEach(t => { lastPic.set(t, d); shownEarly.add(t); });
     // the day's own pictured words are read by picture that day
-    m.words.forEach(w => { if (w.pic && allowed('F4', d) && fresh(lower(w.t))) lastPic.set(lower(w.t), d); });
+    // review p4: in missions 1-30 a word shown by picture on its own day is not shown again (chou M22 and M27)
+    m.words.forEach(w => { if (w.pic && allowed('F4', d) && fresh(lower(w.t))) { lastPic.set(lower(w.t), d); if (d <= 30) shownEarly.add(lower(w.t)); } });
     // review p3: in missions 1-30 a sentence comes back only in its own world (no Momo in the jungle)
     const old = content.missions.filter(x => x.day < d && x.day > 14 && (d > 30 || x.world === m.world)).flatMap(x => x.story).filter(x => (x.scene || x.pic) && d - (lastScene.get(x.t) ?? -99) >= 5);
     const again = d > TEMPLATE.earlyUntil && m.kind !== 'BOOK' ? old.slice(-4).reverse() : [];
@@ -328,7 +367,7 @@ export function reviewPlan(content) {
     again.forEach(x => lastScene.set(x.t, d));
     m.story.forEach(x => { if ((x.scene || x.pic) && allowed('F8P', d)) lastScene.set(x.t, d); });
   }
-  ix.review = { f4: f4m, recent, scenes };
+  ix.review = { f4: f4m, recent, early, scenes };
   return ix.review;
 }
 
@@ -364,8 +403,8 @@ export function warmup(content, day, learner, R, n = 8, avoid = []) {
   let voices = 0;
   for (const w of allowed('F5', day) ? weakFirst : []) {
     if (steps.length >= n || voices >= 1) break;
-    if (used.has(lower(w.t)) || (day <= 30 && !endsFoil(w))) continue;
-    const s = f5(w, b, R);
+    if (used.has(lower(w.t)) || (day <= 30 && (!endsFoil(w) || !reviewable(w)))) continue;
+    const s = f5(w, b, R, 'F5', day);
     if (s) { used.add(lower(w.t)); voices++; steps.push({ ...s, stop: 'warm' }); }
   }
   const spare = shuffle(cards, R);
@@ -490,8 +529,9 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   let voices = 0;
   const blendToo = [];   // review p3: words a first-and-last-letter reader could guess are blended, not scored
   const seenPic = reviewPlan(content).recent.get(day) || new Set();
+  const shownBefore = reviewPlan(content).early.get(day) || new Set();   // review p4: by picture once in 1-30
   (reads.length ? reads : allowed('F5', day) ? readable : []).forEach((w, i) => {
-    const pic = w.pic && allowed('F4', day) && !seenPic.has(lower(w.t)) ? f4(w, b, R, need(w)) : null;
+    const pic = w.pic && allowed('F4', day) && !seenPic.has(lower(w.t)) && !shownBefore.has(lower(w.t)) ? f4(w, b, R, need(w)) : null;
     if (pic) return push('read', pic, i < 3 ? 6 : 3);
     if (day <= 30 && !endsFoil(w)) return blendToo.push({ prio: 5, fmt: 'F3', prompt: 'f3', word: w, skills: [], stop: 'read' });
     push('read', f5(w, b, R), [5, 4][voices++] ?? 2);
@@ -557,6 +597,11 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
 /** A word whose voices include one that starts and ends like it (or a word too short to guess from its ends): a
  * child who looks only at the first and last letters cannot choose (content.test.mjs « partial readers »). */
 const phs = w => (w.ph || '').split(' ');
+/** A character's name (« Momo »): read on its day and in sentences, not drawn again as a review word in 1-30. */
+const isName = w => /^\p{Lu}/u.test(w.t || '');
+/** Review p4: names are read on their own day and in the sentences; in missions 1-30 they are not drawn again for
+ * review (« Momo » was the target of five three-voice items). */
+const reviewable = w => !isName(w);
 export const endsFoil = w => phs(w).length < 3 || (w.foils || []).some(f => { const q = phs(f); return !weakFoil(w, f) && q[0] === phs(w)[0] && q.at(-1) === phs(w).at(-1); });
 
 /** Review p3 (missions 1-30): at most three letter questions (sound -> letter) a mission, wake-up included; from
@@ -574,10 +619,14 @@ function early1to30(kept, content, m, b, R) {
   const letters = out.filter(isLetter).sort((x, y) => (y.stop === 'new') - (x.stop === 'new') || y.prio - x.prio);
   const drop = new Set(letters.slice(EARLY.letters));
   out = out.filter(s => !drop.has(s));
-  if (m.kind === 'BOOK' || day < 3) return out;
+  if (day < 3) return out;
+  // review p4: a book of worlds 1-2 reads four scored items too (mission 14 had two), and nothing else is added
+  const book = m.kind === 'BOOK';
   const met = metIn(out);
   const yesterday = new Set((content.missions[day - 2]?.words || []).map(w => lower(w.t)));
-  const readable = b.words.filter(w => w.tiles.length >= 2 && !w.skills.some(k => k.startsWith('FW:')) && !met.has(lower(w.t)));
+  // review p4: names are read on their own day and in the sentences, never drawn again as review words (Momo was the
+  // target of five three-voice items)
+  const readable = b.words.filter(w => w.tiles.length >= 2 && !w.skills.some(k => k.startsWith('FW:')) && !met.has(lower(w.t)) && reviewable(w));
   // words not read yesterday first, and among them those with a foil that starts and ends like them (the whole word
   // must be read: content.test.mjs « first and last letters » reader)
   const fresh = [...shuffle(readable.filter(w => !yesterday.has(lower(w.t))), R), ...shuffle(readable.filter(w => yesterday.has(lower(w.t))), R)];
@@ -587,7 +636,7 @@ function early1to30(kept, content, m, b, R) {
       if (met.has(lower(fresh[i].t))) { fresh.splice(i--, 1); continue; }
       if (strict && !endsFoil(fresh[i])) continue;
       const [w] = fresh.splice(i--, 1);
-      const s = f5(w, b, R);
+      const s = f5(w, b, R, 'F5', day);
       if (s && s.options.every(o => o.id === s.answer || !weakFoil(w, { t: o.id }))) { met.add(lower(w.t)); return { prio: 1.5, ...s, stop: 'read' }; }
     }
     return null;
@@ -600,6 +649,7 @@ function early1to30(kept, content, m, b, R) {
   if (day >= EARLY.readFrom) {
     for (let n = out.filter(isReading).length; n < EARLY.reads; n++) { const s = readStep() || readStep(false); if (!s) break; insertRead(s); }
   }
+  if (book) return out;
   // 3. sixteen scored items: yesterday's listening games (with the other doors of the wake-up), then words to read
   const games = oralSteps(content.missions[day - 2]?.oral, b, R).filter(x => x.kind !== 'fusion' && region(x) === 'top' && !out.some(k => k.item?.t === x.item?.t));
   let at = out.findIndex(x => x.stop !== 'warm' || region(x) === 'bottom');
@@ -645,7 +695,7 @@ function varyLetters(steps, content, day0, R) {
     const ids = new Set(s.options.map(o => o.id));
     const card = cardsUpTo(content, day).find(c => c.g === s.answer);
     const known = shuffle(cardsUpTo(content, day).filter(c => !ids.has(c.g) && !c.stop && sound(c) !== sound(card) && !lookalike(c.g, s.answer)
-      && !keptApart(c.g, s.answer, day) && s.options.every(o => !lookalike(o.id, c.g))), R).map(c => ({ id: c.g, label: c.g, audio: c.s }));
+      && !keptApart(c.g, s.answer, day) && s.options.every(o => !lookalike(o.id, c.g) && !keptApart(o.id, c.g, day))), R).map(c => ({ id: c.g, label: c.g, audio: c.s }));
     const spare = shuffle(['s', 'v', 'f', 'o', 'u'].filter(g => !ids.has(g) && !cardsUpTo(content, day).some(c => c.g === g) && s.options.every(o => !keptApart(o.id, g, day))), R).map(g => ({ id: g, label: g, audio: null }));
     const out = s.options.findIndex(o => o.id !== s.answer);
     const keyWith = o => s.options.map((x, i) => (i === out ? o.id : x.id)).sort().join('|');

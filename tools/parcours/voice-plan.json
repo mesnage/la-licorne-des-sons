@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2604,
- "characters": 97581,
+ "count": 2580,
+ "characters": 97434,
  "clips": [
   {
    "key": "PA:029",
@@ -35,6 +35,12 @@
   },
   {
    "key": "PF:005",
+   "text": "Momo et son ami Ali l'escargot veulent les faire sortir. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 5
+  },
+  {
+   "key": "PF:006",
    "text": "C'est peut-être un Lumi qui ronronne. Tu aides Paillette à trouver son chant ?",
    "kind": "hook",
    "day": 6
@@ -62,12 +68,6 @@
    "text": "Pour ramener ce Lumi, il faut trouver son chant. Tu aides Paillette ?",
    "kind": "hook",
    "day": 11
-  },
-  {
-   "key": "PF:011",
-   "text": "Pour donner du courage aux Lumis, il faut jouer avec eux. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 5
   },
   {
    "key": "PF:012",
@@ -227,7 +227,7 @@
   },
   {
    "key": "PI:f1_fw",
-   "text": "Écoute la phrase. Quel petit mot va dedans ? Touche-le !",
+   "text": "Lis la phrase. Quel petit mot manque ? Écoute, puis touche-le !",
    "kind": "prompt",
    "day": 0
   },
@@ -678,7 +678,7 @@
   },
   {
    "key": "PK:005",
-   "text": "Les trois Lumis sont réveillés, mais ils sont trop timides pour chanter ensemble !",
+   "text": "Les trois Lumis sont réveillés, mais ils sont si timides qu'ils se cachent sous les feuilles !",
    "kind": "hook",
    "day": 5
   },
@@ -828,7 +828,7 @@
   },
   {
    "key": "PK:030",
-   "text": "Papi Ours ramasse des galets : pourquoi sont-ils si doux ?",
+   "text": "Papi Ours, avec ses grosses lunettes, ramasse des galets : pourquoi sont-ils si doux ?",
    "kind": "hook",
    "day": 30
   },
@@ -1986,19 +1986,19 @@
   },
   {
    "key": "PN:005",
-   "text": "Les trois Lumis sont réveillés, mais ils sont trop timides pour chanter ensemble. Momo a une idée. Il fait le clown : il marche sur la tête, glisse sur une feuille et tombe dans le trèfle. Aïe, il a mal ! Mais il rit, et Paillette fait une grimace très drôle. Les Lumis éclatent de rire.",
+   "text": "Les trois Lumis sont si timides qu'ils se cachent sous les feuilles. Momo fait le clown : il pose une fraise sur son bec, comme un gros nez rouge, et marche sur la tête. Aïe, il a mal ! Ali l'escargot et Paillette rient. Les Lumis éclatent de rire… et sortent de leur cachette.",
    "kind": "narration",
    "day": 5
   },
   {
    "key": "PN:006",
-   "text": "Au bord du ruisseau, Paillette entend un drôle de bruit, comme un chat qui ronronne. Elle cherche sous les feuilles, derrière les cailloux… Enfin, elle trempe le bout de son sabot dans l'eau. Un Lumi tout mouillé sort du ruisseau et éclabousse Lili, qui rit. Il ronronne comme un chat :",
+   "text": "Au bord du ruisseau, Paillette entend un drôle de bruit, comme un chat qui ronronne. Elle cherche sous les feuilles, derrière les cailloux… Enfin, elle trempe le bout de son sabot dans l'eau. Un Lumi tout mouillé sort du ruisseau et éclabousse Lili, qui rit. C'est le quatrième Lumi ! Il ronronne :",
    "kind": "narration",
    "day": 6
   },
   {
    "key": "PN:007",
-   "text": "Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier. Lola la vache, très sérieuse, le trouve magnifique. Mais le collier bâille, s'étire… C'est un Lumi roulé en rond ! Paillette rit. Le Lumi brille, ouvre une bouche toute ronde, et chante :",
+   "text": "Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier. Lola la vache, très sérieuse, le trouve magnifique. Mais le collier bâille, s'étire… C'est un Lumi roulé en rond, le cinquième ! Paillette rit. Le Lumi brille, ouvre une bouche toute ronde, et chante :",
    "kind": "narration",
    "day": 7
   },
@@ -2010,7 +2010,7 @@
   },
   {
    "key": "PN:009",
-   "text": "Le vieux moulin ne tourne plus. Momo court voir et se cogne contre la porte. Aïe ! Rémi le lama lui fait un câlin. Paillette lève la tête : sur une aile, un Lumi dort. Elle le réveille d'un bisou. Le moulin se remet à tourner, et le Lumi chante, comme quand c'est très bon :",
+   "text": "Le vieux moulin ne tourne plus. Momo court voir et se cogne contre la porte. Aïe ! Rémi le lama lui fait un câlin. Paillette lève la tête : sur une aile dort le sixième Lumi. Elle le réveille d'un bisou. Le moulin se remet à tourner, et le Lumi chante, comme quand c'est très bon :",
    "kind": "narration",
    "day": 9
   },
@@ -2046,7 +2046,7 @@
   },
   {
    "key": "PN:015",
-   "text": "À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Soudain, une petite voix siffle dans les feuilles : c'est Sami, un serpent tout gentil. Il rit et lui montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle :",
+   "text": "À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Soudain, une petite voix siffle dans les feuilles : c'est Sami, un serpent tout gentil. Il glisse sur le sol et lui montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle :",
    "kind": "narration",
    "day": 15
   },
@@ -2064,7 +2064,7 @@
   },
   {
    "key": "PN:018",
-   "text": "Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid. Elle apporte de la mousse, Fifi des plumes. Mais les plumes restent accrochées à ses piquants ! Il ressemble à un petit oiseau, et il rit. La troisième lanterne s'allume : au fond du nid, un Lumi chante par le nez :",
+   "text": "Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid. Elle apporte de la mousse, Fifi des plumes. Le nid est fini ! Mais les plumes collent à ses piquants ! Il ressemble à un oiseau, et il rit. La troisième lanterne s'allume : au fond du nid, un Lumi chante par le nez :",
    "kind": "narration",
    "day": 18
   },
@@ -2082,7 +2082,7 @@
   },
   {
    "key": "PN:021",
-   "text": "Momo a marché avec Paillette jusqu'au grand arbre. Chut ! Nina la chouette leur chuchote un secret : la chanson de la forêt est cachée près du lac. Paillette répète le secret… si fort que tous les animaux l'entendent ! Tout le monde rit. La cinquième lanterne s'allume, et un Lumi souffle :",
+   "text": "Momo a marché avec Paillette jusqu'au grand arbre. « Chut, mon chéri ! » Nina la chouette leur chuchote un secret : la chanson de la forêt est cachée près du lac. Paillette répète le secret… si fort que tous les animaux l'entendent ! Tout le monde rit. La cinquième lanterne s'allume, et un Lumi souffle :",
    "kind": "narration",
    "day": 21
   },
@@ -2112,7 +2112,7 @@
   },
   {
    "key": "PN:025#2",
-   "text": "Au carrefour des fougères, un message de Nina pend au bout d'une branche. Paillette le regarde… mais elle le tient à l'envers ! Le cheval le retourne et le lit : « Au lac, cherchez les grenouilles ! » Le cheval est ravi, Momo rit, et Paillette saute de joie jusqu'au sentier.",
+   "text": "Au carrefour des fougères, un message de Nina pend au bout d'une branche. Paillette le regarde… mais elle le tient à l'envers ! Lulu l'ourson, qui adore les livres, le retourne et le lit : « Au lac, cherchez les grenouilles ! » Lulu est ravi, Momo rit, et Paillette saute de joie jusqu'au sentier.",
    "kind": "narration",
    "day": 25
   },
@@ -2130,13 +2130,13 @@
   },
   {
    "key": "PN:029",
-   "text": "Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la rive, Papa Ours zigzague sur son vélo. Il lâche son guidon pour faire coucou… et plouf, dans l'eau ! La cascade se remet à chanter, et un Lumi remonte avec lui en faisant des bulles :",
+   "text": "Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la rive, Papa Ours zigzague sur son vélo. Il lâche son guidon pour faire coucou… loupé ! Plouf, dans l'eau ! La cascade se remet à chanter, et un Lumi remonte avec lui en faisant des bulles :",
    "kind": "narration",
    "day": 29
   },
   {
    "key": "PN:030",
-   "text": "Papi Ours ramasse des galets au bord de la rivière. Ils sont lisses et ronds, comme des bonbons. Paillette, gourmande, en lèche un. Beurk ! Il a le goût de la rivière, pas du bonbon ! Papi rit : l'eau les a frottés, frottés, et ils sont devenus tout doux.",
+   "text": "Papi Ours ramasse des galets au bord de la rivière. Ils sont lisses et ronds, comme des bonbons. Paillette, gourmande, en lèche un. Loupé : il a le goût de la rivière ! Papi se gratte la tête : un pou ? Non, du sable ! Il rit : l'eau a frotté les galets, et ils sont devenus tout doux.",
    "kind": "narration",
    "day": 30
   },
@@ -3167,12 +3167,6 @@
    "day": 58
   },
   {
-   "key": "PO:568cb3937a",
-   "text": "le cheval",
-   "kind": "option",
-   "day": 25
-  },
-  {
    "key": "PO:56c4b24057",
    "text": "celui de la menthe",
    "kind": "option",
@@ -3267,6 +3261,12 @@
    "text": "Paillette",
    "kind": "option",
    "day": 3
+  },
+  {
+   "key": "PO:69e3828196",
+   "text": "Lulu l'ourson",
+   "kind": "option",
+   "day": 25
   },
   {
    "key": "PO:6bbc30146d",
@@ -6210,7 +6210,7 @@
   },
   {
    "key": "PVQ:030",
-   "text": "Le mot de la dernière fois veut dire : un caillou tout lisse, arrondi par l'eau. Touche son image !",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est un caillou tout lisse, arrondi par l'eau. Touche son image !",
    "kind": "vocab",
    "day": 30
   },
@@ -7242,7 +7242,7 @@
   },
   {
    "key": "RB:ba-nane",
-   "text": "ba… nane",
+   "text": "ba… nane !",
    "kind": "blend",
    "day": 13
   },
@@ -7259,8 +7259,14 @@
    "day": 24
   },
   {
+   "key": "RB:ca-mion",
+   "text": "ca… mion",
+   "kind": "blend",
+   "day": 10
+  },
+  {
    "key": "RB:ca-nard",
-   "text": "ca… nard",
+   "text": "ca… nar",
    "kind": "blend",
    "day": 2
   },
@@ -7271,28 +7277,22 @@
    "day": 5
   },
   {
+   "key": "RB:cha-peau",
+   "text": "cha… peau",
+   "kind": "blend",
+   "day": 25
+  },
+  {
+   "key": "RB:che-val",
+   "text": "cheu… val",
+   "kind": "blend",
+   "day": 19
+  },
+  {
    "key": "RB:cho-co-lat",
    "text": "cho… co… lat",
    "kind": "blend",
    "day": 21
-  },
-  {
-   "key": "RB:ch~a",
-   "text": "chhhhhhaaaaaa",
-   "kind": "blend",
-   "day": 21
-  },
-  {
-   "key": "RB:ch~a-m~o",
-   "text": "chhhhhhaaaaaa… mmmmmmoooooo",
-   "kind": "blend",
-   "day": 21
-  },
-  {
-   "key": "RB:ch~ou",
-   "text": "chhhhhhouuuuuu",
-   "kind": "blend",
-   "day": 22
   },
   {
    "key": "RB:dra-gon",
@@ -7319,18 +7319,6 @@
    "day": 16
   },
   {
-   "key": "RB:f~i",
-   "text": "ffffffiiiiii",
-   "kind": "blend",
-   "day": 16
-  },
-  {
-   "key": "RB:f~é",
-   "text": "ffffééééé",
-   "kind": "blend",
-   "day": 16
-  },
-  {
    "key": "RB:gâ-teau",
    "text": "gâ… teau",
    "kind": "blend",
@@ -7343,36 +7331,6 @@
    "day": 1
   },
   {
-   "key": "RB:l~a",
-   "text": "llllllaaaaaa",
-   "kind": "blend",
-   "day": 3
-  },
-  {
-   "key": "RB:l~a-m~a",
-   "text": "llllllaaaaaa… mmmmmmaaaaaa",
-   "kind": "blend",
-   "day": 9
-  },
-  {
-   "key": "RB:l~i",
-   "text": "lllllliiiiii",
-   "kind": "blend",
-   "day": 5
-  },
-  {
-   "key": "RB:l~o",
-   "text": "llllôôôôôô",
-   "kind": "blend",
-   "day": 7
-  },
-  {
-   "key": "RB:l~u~n",
-   "text": "lllllluuuuuunnnnnn",
-   "kind": "blend",
-   "day": 12
-  },
-  {
    "key": "RB:mai-son",
    "text": "mai… son",
    "kind": "blend",
@@ -7380,7 +7338,7 @@
   },
   {
    "key": "RB:me-lon",
-   "text": "me… lon",
+   "text": "meu… lon",
    "kind": "blend",
    "day": 19
   },
@@ -7397,38 +7355,8 @@
    "day": 9
   },
   {
-   "key": "RB:m~a",
-   "text": "mmmmmmaaaaaa",
-   "kind": "blend",
-   "day": 9
-  },
-  {
-   "key": "RB:m~u~r",
-   "text": "mmmmuuuurrrr",
-   "kind": "blend",
-   "day": 12
-  },
-  {
-   "key": "RB:m~é-m~é",
-   "text": "mmmméééé… mmmméééé",
-   "kind": "blend",
-   "day": 11
-  },
-  {
    "key": "RB:noi-sette",
    "text": "noi… sette",
-   "kind": "blend",
-   "day": 18
-  },
-  {
-   "key": "RB:n~i",
-   "text": "nnnnnniiiiii",
-   "kind": "blend",
-   "day": 18
-  },
-  {
-   "key": "RB:n~é",
-   "text": "nnnnéééééé",
    "kind": "blend",
    "day": 18
   },
@@ -7451,6 +7379,12 @@
    "day": 2
   },
   {
+   "key": "RB:pou-le",
+   "text": "pou… le",
+   "kind": "blend",
+   "day": 22
+  },
+  {
    "key": "RB:pou-ssin",
    "text": "pou… sin",
    "kind": "blend",
@@ -7463,28 +7397,16 @@
    "day": 20
   },
   {
-   "key": "RB:r~a",
-   "text": "rrrrrraaaaaa",
+   "key": "RB:ro-bot",
+   "text": "ro… bot",
    "kind": "blend",
-   "day": 6
+   "day": 7
   },
   {
-   "key": "RB:r~i",
-   "text": "rrrrrriiiiii",
+   "key": "RB:sa-lade",
+   "text": "sa… lade",
    "kind": "blend",
-   "day": 6
-  },
-  {
-   "key": "RB:r~ou",
-   "text": "rrrrouuuuu",
-   "kind": "blend",
-   "day": 22
-  },
-  {
-   "key": "RB:r~é",
-   "text": "rrrréééééé",
-   "kind": "blend",
-   "day": 11
+   "day": 17
   },
   {
    "key": "RB:sa-pin",
@@ -7497,30 +7419,6 @@
    "text": "so… leil",
    "kind": "blend",
    "day": 3
-  },
-  {
-   "key": "RB:s~a",
-   "text": "ssssssaaaaaa",
-   "kind": "blend",
-   "day": 15
-  },
-  {
-   "key": "RB:s~i",
-   "text": "ssssssiiiiii",
-   "kind": "blend",
-   "day": 17
-  },
-  {
-   "key": "RB:s~o",
-   "text": "ssssssoooooo",
-   "kind": "blend",
-   "day": 15
-  },
-  {
-   "key": "RB:s~ou~r~i",
-   "text": "ssssouuuurrrriiii",
-   "kind": "blend",
-   "day": 24
   },
   {
    "key": "RB:tam-bour",
@@ -7537,18 +7435,6 @@
   {
    "key": "RB:vio-lon",
    "text": "vio… lon",
-   "kind": "blend",
-   "day": 26
-  },
-  {
-   "key": "RB:v~a",
-   "text": "vvvvvvaaaaaa",
-   "kind": "blend",
-   "day": 26
-  },
-  {
-   "key": "RB:v~é-l~o",
-   "text": "vvvvvvéééééé… lllllloooooo",
    "kind": "blend",
    "day": 26
   },
@@ -7755,6 +7641,12 @@
    "text": "Ils marchent très loin.",
    "kind": "sentence",
    "day": 98
+  },
+  {
+   "key": "RS3:131dd629f6",
+   "text": "Lulu a ri.",
+   "kind": "sentence",
+   "day": 12
   },
   {
    "key": "RS3:13799bfc53",
@@ -8683,8 +8575,8 @@
   {
    "key": "RS3:70a1451dbf",
    "text": "Momo est sur le vélo.",
-   "kind": "oral",
-   "day": 25
+   "kind": "sentence",
+   "day": 27
   },
   {
    "key": "RS3:716bf06318",
@@ -8708,7 +8600,7 @@
    "key": "RS3:7332b033d6",
    "text": "Lili a ri.",
    "kind": "variant",
-   "day": 16
+   "day": 12
   },
   {
    "key": "RS3:7366067f4e",
@@ -8925,6 +8817,12 @@
    "text": "Mamie a chanté pour le mouton.",
    "kind": "variant",
    "day": 43
+  },
+  {
+   "key": "RS3:89f3bf0cee",
+   "text": "Nina a un message.",
+   "kind": "oral",
+   "day": 25
   },
   {
    "key": "RS3:8a6288d740",
@@ -9689,12 +9587,6 @@
    "day": 97
   },
   {
-   "key": "RS3:d505293a84",
-   "text": "Lulu a raté.",
-   "kind": "variant",
-   "day": 12
-  },
-  {
    "key": "RS3:d56cd8e81c",
    "text": "Un éléphant téléphone à un dragon.",
    "kind": "variant",
@@ -10073,6 +9965,12 @@
    "day": 71
   },
   {
+   "key": "RW:ali",
+   "text": "Ali",
+   "kind": "word",
+   "day": 5
+  },
+  {
    "key": "RW:ami",
    "text": "ami",
    "kind": "word",
@@ -10091,16 +9989,16 @@
    "day": 43
   },
   {
-   "key": "RW:animal",
-   "text": "animal",
-   "kind": "word",
-   "day": 20
-  },
-  {
    "key": "RW:antilope",
    "text": "antilope",
    "kind": "word",
    "day": 43
+  },
+  {
+   "key": "RW:ar",
+   "text": "ar",
+   "kind": "word",
+   "day": 6
   },
   {
    "key": "RW:armoire",
@@ -10517,12 +10415,6 @@
    "day": 16
   },
   {
-   "key": "RW:fifi#2",
-   "text": "fifi",
-   "kind": "word",
-   "day": 16
-  },
-  {
    "key": "RW:figure",
    "text": "figure",
    "kind": "word",
@@ -10575,12 +10467,6 @@
    "text": "foufu",
    "kind": "word",
    "day": 23
-  },
-  {
-   "key": "RW:four",
-   "text": "four",
-   "kind": "word",
-   "day": 22
   },
   {
    "key": "RW:froid",
@@ -10709,12 +10595,6 @@
    "day": 37
   },
   {
-   "key": "RW:julie#2",
-   "text": "julie",
-   "kind": "word",
-   "day": 37
-  },
-  {
    "key": "RW:jupe",
    "text": "jupe",
    "kind": "word",
@@ -10805,12 +10685,6 @@
    "day": 3
   },
   {
-   "key": "RW:lili#2",
-   "text": "lili",
-   "kind": "word",
-   "day": 7
-  },
-  {
    "key": "RW:loin",
    "text": "loin",
    "kind": "word",
@@ -10829,6 +10703,12 @@
    "day": 23
   },
   {
+   "key": "RW:loupé",
+   "text": "loupé",
+   "kind": "word",
+   "day": 29
+  },
+  {
    "key": "RW:lu",
    "text": "lu",
    "kind": "word",
@@ -10843,12 +10723,6 @@
   {
    "key": "RW:lulu",
    "text": "Lulu",
-   "kind": "word",
-   "day": 12
-  },
-  {
-   "key": "RW:lulu#2",
-   "text": "lulu",
    "kind": "word",
    "day": 12
   },
@@ -10997,12 +10871,6 @@
    "day": 86
   },
   {
-   "key": "RW:mini",
-   "text": "mini",
-   "kind": "word",
-   "day": 18
-  },
-  {
    "key": "RW:moi",
    "text": "moi",
    "kind": "word",
@@ -11019,12 +10887,6 @@
    "text": "Momo",
    "kind": "word",
    "day": 9
-  },
-  {
-   "key": "RW:momo#2",
-   "text": "momo",
-   "kind": "word",
-   "day": 18
   },
   {
    "key": "RW:mon",
@@ -11303,12 +11165,6 @@
    "day": 77
   },
   {
-   "key": "RW:polo",
-   "text": "polo",
-   "kind": "word",
-   "day": 30
-  },
-  {
    "key": "RW:pompier",
    "text": "pompier",
    "kind": "word",
@@ -11357,12 +11213,6 @@
    "day": 38
   },
   {
-   "key": "RW:puma",
-   "text": "puma",
-   "kind": "word",
-   "day": 29
-  },
-  {
    "key": "RW:pâté",
    "text": "pâté",
    "kind": "word",
@@ -11377,12 +11227,6 @@
   {
    "key": "RW:pé",
    "text": "pé",
-   "kind": "word",
-   "day": 29
-  },
-  {
-   "key": "RW:pépé",
-   "text": "pépé",
    "kind": "word",
    "day": 29
   },
@@ -11489,12 +11333,6 @@
    "day": 17
   },
   {
-   "key": "RW:salami",
-   "text": "salami",
-   "kind": "word",
-   "day": 19
-  },
-  {
    "key": "RW:sali",
    "text": "sali",
    "kind": "word",
@@ -11515,12 +11353,6 @@
   {
    "key": "RW:sami",
    "text": "Sami",
-   "kind": "word",
-   "day": 15
-  },
-  {
-   "key": "RW:sami#2",
-   "text": "sami",
    "kind": "word",
    "day": 15
   },
@@ -11801,22 +11633,10 @@
    "day": 82
   },
   {
-   "key": "RX:achis",
-   "text": "achis",
-   "kind": "foil",
-   "day": 53
-  },
-  {
    "key": "RX:adeille",
    "text": "adeille",
    "kind": "foil",
    "day": 88
-  },
-  {
-   "key": "RX:amimal",
-   "text": "amimal",
-   "kind": "foil",
-   "day": 20
   },
   {
    "key": "RX:aneau",
@@ -11833,12 +11653,6 @@
   {
    "key": "RX:arble",
    "text": "arble",
-   "kind": "foil",
-   "day": 51
-  },
-  {
-   "key": "RX:ardre",
-   "text": "ardre",
    "kind": "foil",
    "day": 51
   },
@@ -13010,7 +12824,7 @@
    "key": "RX:féri",
    "text": "féri",
    "kind": "foil",
-   "day": 21
+   "day": 22
   },
   {
    "key": "RX:gali",
@@ -13215,6 +13029,12 @@
    "text": "ifi",
    "kind": "foil",
    "day": 77
+  },
+  {
+   "key": "RX:ilal",
+   "text": "ilal",
+   "kind": "invented",
+   "day": 5
   },
   {
    "key": "RX:jabe",
@@ -13469,12 +13289,6 @@
    "day": 69
   },
   {
-   "key": "RX:lial",
-   "text": "lial",
-   "kind": "invented",
-   "day": 5
-  },
-  {
    "key": "RX:lifre",
    "text": "lifre",
    "kind": "foil",
@@ -13557,6 +13371,12 @@
    "text": "lolé",
    "kind": "invented",
    "day": 11
+  },
+  {
+   "key": "RX:loumé",
+   "text": "loumé",
+   "kind": "foil",
+   "day": 29
   },
   {
    "key": "RX:loune",
@@ -13919,6 +13739,12 @@
    "day": 82
   },
   {
+   "key": "RX:mour",
+   "text": "mour",
+   "kind": "foil",
+   "day": 23
+  },
+  {
    "key": "RX:moustite",
    "text": "moustite",
    "kind": "foil",
@@ -13947,12 +13773,6 @@
    "text": "mul",
    "kind": "foil",
    "day": 13
-  },
-  {
-   "key": "RX:muma",
-   "text": "muma",
-   "kind": "foil",
-   "day": 29
   },
   {
    "key": "RX:mécou",
@@ -14039,6 +13859,12 @@
    "day": 30
   },
   {
+   "key": "RX:nefa",
+   "text": "nefa",
+   "kind": "invented",
+   "day": 20
+  },
+  {
    "key": "RX:neiche",
    "text": "neiche",
    "kind": "foil",
@@ -14061,6 +13887,12 @@
    "text": "niclou",
    "kind": "foil",
    "day": 81
+  },
+  {
+   "key": "RX:nifa",
+   "text": "nifa",
+   "kind": "foil",
+   "day": 20
   },
   {
    "key": "RX:nifi",
@@ -14165,6 +13997,12 @@
    "day": 41
   },
   {
+   "key": "RX:néfa",
+   "text": "néfa",
+   "kind": "foil",
+   "day": 20
+  },
+  {
    "key": "RX:négon",
    "text": "négon",
    "kind": "invented",
@@ -14180,12 +14018,6 @@
    "key": "RX:népa",
    "text": "népa",
    "kind": "invented",
-   "day": 40
-  },
-  {
-   "key": "RX:néta",
-   "text": "néta",
-   "kind": "foil",
    "day": 40
   },
   {
@@ -14315,10 +14147,10 @@
    "day": 30
   },
   {
-   "key": "RX:pipé",
-   "text": "pipé",
+   "key": "RX:pité",
+   "text": "pité",
    "kind": "foil",
-   "day": 29
+   "day": 58
   },
   {
    "key": "RX:pivosé",
@@ -14579,6 +14411,12 @@
    "day": 47
   },
   {
+   "key": "RX:rafi",
+   "text": "rafi",
+   "kind": "foil",
+   "day": 27
+  },
+  {
    "key": "RX:ragnou",
    "text": "ragnou",
    "kind": "invented",
@@ -14621,12 +14459,6 @@
    "day": 86
   },
   {
-   "key": "RX:rané",
-   "text": "rané",
-   "kind": "invented",
-   "day": 20
-  },
-  {
    "key": "RX:rara",
    "text": "rara",
    "kind": "foil",
@@ -14661,6 +14493,12 @@
    "text": "raucré",
    "kind": "invented",
    "day": 68
+  },
+  {
+   "key": "RX:ravu",
+   "text": "ravu",
+   "kind": "foil",
+   "day": 27
   },
   {
    "key": "RX:rijou",
@@ -14717,12 +14555,6 @@
    "day": 12
   },
   {
-   "key": "RX:riré",
-   "text": "riré",
-   "kind": "invented",
-   "day": 20
-  },
-  {
    "key": "RX:ritar",
    "text": "ritar",
    "kind": "foil",
@@ -14733,6 +14565,12 @@
    "text": "riviare",
    "kind": "foil",
    "day": 61
+  },
+  {
+   "key": "RX:rofa",
+   "text": "rofa",
+   "kind": "foil",
+   "day": 22
   },
   {
    "key": "RX:roge",
@@ -14747,6 +14585,12 @@
    "day": 95
   },
   {
+   "key": "RX:rolu",
+   "text": "rolu",
+   "kind": "invented",
+   "day": 14
+  },
+  {
    "key": "RX:rolé",
    "text": "rolé",
    "kind": "foil",
@@ -14757,12 +14601,6 @@
    "text": "rome",
    "kind": "foil",
    "day": 33
-  },
-  {
-   "key": "RX:romu",
-   "text": "romu",
-   "kind": "foil",
-   "day": 18
   },
   {
    "key": "RX:ronsi",
@@ -14825,6 +14663,18 @@
    "day": 17
   },
   {
+   "key": "RX:rulé",
+   "text": "rulé",
+   "kind": "foil",
+   "day": 23
+  },
+  {
+   "key": "RX:rumi",
+   "text": "rumi",
+   "kind": "foil",
+   "day": 14
+  },
+  {
    "key": "RX:ruri",
    "text": "ruri",
    "kind": "invented",
@@ -14855,12 +14705,6 @@
    "day": 83
   },
   {
-   "key": "RX:réfa",
-   "text": "réfa",
-   "kind": "invented",
-   "day": 20
-  },
-  {
    "key": "RX:réfon",
    "text": "réfon",
    "kind": "invented",
@@ -14882,7 +14726,7 @@
    "key": "RX:rémo",
    "text": "rémo",
    "kind": "foil",
-   "day": 15
+   "day": 14
   },
   {
    "key": "RX:rému",
@@ -14913,6 +14757,12 @@
    "text": "saival",
    "kind": "foil",
    "day": 75
+  },
+  {
+   "key": "RX:salate",
+   "text": "salate",
+   "kind": "foil",
+   "day": 39
   },
   {
    "key": "RX:samin",
@@ -14987,6 +14837,12 @@
    "day": 89
   },
   {
+   "key": "RX:solé",
+   "text": "solé",
+   "kind": "foil",
+   "day": 28
+  },
+  {
    "key": "RX:somou",
    "text": "somou",
    "kind": "invented",
@@ -15051,12 +14907,6 @@
    "text": "sounou",
    "kind": "foil",
    "day": 35
-  },
-  {
-   "key": "RX:soute",
-   "text": "soute",
-   "kind": "foil",
-   "day": 65
   },
   {
    "key": "RX:souvu",
@@ -15419,6 +15269,12 @@
    "day": 26
   },
   {
+   "key": "RX:vimou",
+   "text": "vimou",
+   "kind": "foil",
+   "day": 28
+  },
+  {
    "key": "RX:vindon",
    "text": "vindon",
    "kind": "invented",
@@ -15521,12 +15377,6 @@
    "day": 32
   },
   {
-   "key": "RX:vovou",
-   "text": "vovou",
-   "kind": "foil",
-   "day": 34
-  },
-  {
    "key": "RX:vraimè",
    "text": "vraimè",
    "kind": "invented",
@@ -15591,6 +15441,12 @@
    "text": "véfa",
    "kind": "invented",
    "day": 33
+  },
+  {
+   "key": "RX:vémou",
+   "text": "vémou",
+   "kind": "invented",
+   "day": 28
   },
   {
    "key": "RX:véplou",

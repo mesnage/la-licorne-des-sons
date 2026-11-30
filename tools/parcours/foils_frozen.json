@@ -65,12 +65,6 @@
 "18:nulé": [
 "nilé"
 ],
-"18:ronu": [
-"romu"
-],
-"20:animal": [
-"amimal"
-],
 "21:choni": [
 "soni",
 "chomi"
@@ -93,6 +87,9 @@
 "22:momou": [
 "momé",
 "monou"
+],
+"22:roufa": [
+"rofa"
 ],
 "22:roulé": [
 "rolé"
@@ -126,11 +123,11 @@
 "27:somou": [
 "sonou"
 ],
-"29:puma": [
-"muma"
+"28:vémou": [
+"vimou"
 ],
-"29:pépé": [
-"pipé"
+"29:loupé": [
+"loumé"
 ],
 "30:nafou": [
 "navou"
@@ -208,9 +205,6 @@
 ],
 "34:tulipe": [
 "toulipe"
-],
-"34:vofou": [
-"vovou"
 ],
 "35:chaton": [
 "chapon"
@@ -324,10 +318,8 @@
 "ranio"
 ],
 "39:salade": [
+"salate",
 "sarade"
-],
-"40:népa": [
-"néta"
 ],
 "41:divru": [
 "difru"
@@ -455,8 +447,7 @@
 "roube"
 ],
 "51:arbre": [
-"arble",
-"ardre"
+"arble"
 ],
 "51:blonul": [
 "bronul"
@@ -496,9 +487,6 @@
 ],
 "52:vochal": [
 "vojal"
-],
-"53:amis": [
-"achis"
 ],
 "53:bonlou": [
 "banlou"
@@ -552,6 +540,9 @@
 ],
 "58:moustique": [
 "moustite"
+],
+"58:piqué": [
+"pité"
 ],
 "58:quatre": [
 "gatre"
@@ -654,9 +645,6 @@
 ],
 "65:rauchor": [
 "rouchor"
-],
-"65:saute": [
-"soute"
 ],
 "65:épaule": [
 "époule"

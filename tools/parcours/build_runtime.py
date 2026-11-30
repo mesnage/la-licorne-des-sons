@@ -104,24 +104,37 @@ SOUND_RE = re.compile(r"/(ill|ou|on|an|en|in|un|eu|oi|ch|gn|[a-zéè])/|\b(ch)h{
 # « {la} »: Robin says the syllable or word (its own recording); « {l~a} »: Robin glides through the sounds without a
 # break (« llllaaaa », one continuous clip), the blend the child hears before the syllable said normally
 CLIP_RE = re.compile(r"\{([^{}~]+(?:~[^{}~]+)*)\}")
-from content_blend import STRETCH, BLEND_TEXT   # the letter runs of a held glide (review p2: ≈ 0.6 s a sound)
+from content_blend import BLEND_TEXT, GLIDE_SOUND, glide_sounds
 STOPS = {'p', 't', 'b', 'd', 'c', 'k', 'g', 'qu'}
 from oral_check import STOP_ANCHOR
 
-def stretch_text(spec):
-    """Text Robin reads as one continuous glide (« l~a » -> « llllaaaa »): continuous sounds only, never a stop."""
-    parts = spec.split('~')
-    bad = [g for g in parts if g not in STRETCH]
-    if bad:
-        print(f'stretched blend « {spec} »: {bad} cannot be held (continuous sounds only)'); sys.exit(1)
-    return ''.join(STRETCH[g] for g in parts)
+# Review p4 (plan item 1b): a held glide (« {l~a} » in a model, « l~a-m~a » in a blending item) is assembled from the
+# approved isolated sounds by tools/parcours/glides.py, never read by the TTS: its key is « P:robin:glide:<spec> »,
+# listed in tools/parcours/glides-plan.json (with the words and missions that use it) for that tool. Until the tool has
+# made it (the key is then in audio/manifest.json) the missions that need it stay locked for the child, like any clip
+# not yet recorded; nothing is planned for voice_build.py.
+GLIDE_KEY = 'P:robin:glide:'
+GLIDES = {}   # spec -> {'spec', 'sounds', 'words', 'days'}
+GLIDE_CAPTION = {'l': 'llll', 'r': 'rrrr', 'm': 'mmmm', 'n': 'nnnn', 's': 'ssss', 'f': 'ffff', 'v': 'vvvv', 'ch': 'chhhh',
+                 'j': 'jjjj', 'z': 'zzzz', 'a': 'aaaa', 'i': 'iiii', 'o': 'oooo', 'u': 'uuuu', 'ou': 'ouuuu', 'é': 'éééé', 'è': 'èèèè'}
 
-def clip_key(spec):
-    if spec in BLEND_TEXT:   # review p3: a text written for the voice (« la… pain »), or the text of a clip heard right
+def glide_key(spec, word=None):
+    bad = [g for chunk in spec.split('-') for g in chunk.split('~') if g not in GLIDE_SOUND]
+    if bad:
+        print(f'held glide « {spec} »: {bad} cannot be held (continuous sounds only)'); sys.exit(1)
+    g = GLIDES.setdefault(spec, {'spec': spec, 'sounds': glide_sounds(spec), 'words': [], 'days': [],
+                                 'caption': '… '.join(''.join(GLIDE_CAPTION[x] for x in c.split('~')) for c in spec.split('-'))})
+    if word and word not in g['words']:
+        g['words'].append(word)
+    if CUR_DAY not in g['days']:
+        g['days'].append(CUR_DAY)
+    return GLIDE_KEY + spec
+
+def clip_key(spec, word=None):
+    if '~' in spec:          # « l~a », « l~a-m~a », « l~u~n »: assembled from the approved sounds (glides.py)
+        return glide_key(spec, word)
+    if spec in BLEND_TEXT:   # review p3: a text written for the voice (« la… pain »)
         return need('PB:' + spec, BLEND_TEXT[spec], 'blend')
-    if '~' in spec:
-        # « l~a-m~a »: two held syllables, one after the other (« llllaaaa… mmmmaaaa »); « l~i »: one glide
-        return need('PB:' + spec, '… '.join(stretch_text(x) if '~' in x else x for x in spec.split('-')), 'blend')
     if '-' in spec:          # syllables said one after the other: « la-pin » -> « la… pin »
         return need('PB:' + spec, '… '.join(spec.split('-')), 'blend')
     return word_key(spec)
@@ -250,8 +263,14 @@ def pic_foils(w, skill):
     blind = bool(pat) and any(matches(pat, phonemes(c)) for c in chosen)
     return [{'t': c, 'pic': EMOJI[c], 'ph': ' '.join(phonemes(c))} for c in chosen], fl, blind
 
+# a name offered as a voice (« nina » for « Nono ») is said by the name's own recording, never a second take
+NAME_CASE = {w.lower(): w for mm in V.MISSIONS for w in mm['words'] if w[:1].isupper()}
+
 def foil_item(t):
     """A foil voice: a real word (its own recording), an invented word, or an invented foil (frozen, to record)."""
+    if t in NAME_CASE and t not in V.GENERATED and t not in PSEUDO_TEXTS:
+        ph = V.PRON[t].split() if t in V.PRON else V.PRON[NAME_CASE[t]].split()
+        return {'t': t, 'a': word_key(NAME_CASE[t]), 'ph': ' '.join(ph), 'hk': sound_key(ph)}
     if t in V.GENERATED:     # a real word that already has its own recording keeps it
         key = word_key(t) if any(k in MANIFEST for k in ('w:' + t, 'SY:' + t)) else need('PX:' + t, t, 'foil')
     elif t in PSEUDO_TEXTS:
@@ -265,7 +284,7 @@ def say_sentence(text, kind='sentence'):
     return need('PS3:' + h(text), text, kind)
 
 from content_variants import VARIANTS
-from content_scenes import SCENES
+from content_scenes import SCENES, PIC_FOILS
 
 def sentence_key(text):
     """What a sentence sounds like, word by word (two options with the same key would sound the same)."""
@@ -279,7 +298,8 @@ prompts = {
  # a stop is heard in its syllable (« pa »): the question is about a piece of word, not « ce son » (review p2)
  'f1_syl': "Écoute bien. Où est-ce écrit ? Touche-le !",
  # review p3: et / est told apart in writing (mission 24): the phrase is heard, the little word is chosen by its meaning
- 'f1_fw': "Écoute la phrase. Quel petit mot va dedans ? Touche-le !",
+ # review p4: the phrase is shown with a gap (« Momo ___ Lulu »): « dedans » pointed at nothing on the screen
+ 'f1_fw': "Lis la phrase. Quel petit mot manque ? Écoute, puis touche-le !",
  'f2_debut': "Est-ce que ce mot commence par le son…", 'f2_fin': "Est-ce que ce mot finit par le son…",
  'f2_comme': "Est-ce que ce mot commence comme…",
  'yn_help': "Pouce levé, c'est oui. Pouce baissé, c'est non.",
@@ -375,7 +395,11 @@ for m in V.MISSIONS:
     for it in words + pseudo:
         it['foils'] = [foil_item(t) for t in m['voice_foils'].get(it['t'], [])[:2]]
     for w, it in zip(m['words'], words):
-        if it['pic']:
+        if it['pic'] and it['t'].lower() in PIC_FOILS:
+            # review p4: pictures chosen by the reviewers (content_scenes.PIC_FOILS) are used as they are
+            it['picFoils'] = [{'t': c, 'pic': EMOJI[c], 'ph': ' '.join(phonemes(c))} for c in PIC_FOILS[it['t'].lower()]]
+            it['picDiag'] = {'fl': True, 'new': True, 'authored': True}
+        elif it['pic']:
             # diag: 'fl' = a first-and-last-letter reader cannot choose; 'new' = nor can a reader who skips the new sound
             it['picFoils'], fl, blind = pic_foils(w, m['new'] if m['kind'] == 'NEW' else None)
             it['picDiag'] = {'fl': fl, 'new': blind}
@@ -444,7 +468,7 @@ for m in V.MISSIONS:
     if m.get('blend'):
         blend = {'kind': 'fusion', 'target': None, 'display': None, 'sound': None,
                  'items': [{'t': word, 'a': word_key(word), 'pic': EMOJI[word], 'syll': '~' not in spec, 'spec': spec,
-                            'parts': [clip_key(spec)], 'foils': [{'t': f, 'a': word_key(f), 'pic': EMOJI[f]} for f in foils]}
+                            'parts': [clip_key(spec, word)], 'foils': [{'t': f, 'a': word_key(f), 'pic': EMOJI[f]} for f in foils]}
                            for spec, word, foils in m['blend']]}
     narr_t = re.sub(r'\[([^\]]+)\]', r'\1', m['narr'])
     narr = {'t': narr_t, 'a': spoken(narr_t, 'PN:%03d' % d, 'narration')}
@@ -482,13 +506,26 @@ for m in V.MISSIONS:
         'day': d, 'world': next(i + 1 for i, w in enumerate(V.WORLDS) if m in w), 'kind': m['kind'], 'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['title']),
         'titleAudio': spoken(m['title'], 'PT:%03d' % d, 'title'), 'new': m['new'], 'model': model, 'oral': oral, 'oral2': oral2, 'blend': blend,
         'words': words, 'pseudo': pseudo, 'build': build, 'story': story,
-        'fw': [{'t': x['t'], 'a': say_sentence(x['t'], 'oral'), 'answer': x['answer'], 'options': x['options']} for x in m.get('fw') or []], 'narr': narr, 'q': q, 'options': options,
+        'fw': [{'t': x['t'], 'a': say_sentence(x['t'], 'oral'), 'gap': re.sub(r'(?<![\w])' + re.escape(x['answer']) + r'(?![\w])', '___', x['t'], count=1),
+                'answer': x['answer'], 'options': x['options']} for x in m.get('fw') or []], 'narr': narr, 'q': q, 'options': options,
         # hook: today's problem in one sentence (for the opening ritual; text only, no clip yet); qtype: literal,
         # inference or vocabulary (what the story question checks)
         'hook': m['hook'], 'qtype': m['qtype'], 'hookAudio': spoken(m['hook'], 'PK:%03d' % d, 'hook'),
         # review p2: in missions 1-30 the second line of the opening is the mission's own (stories_v2.py `frame`)
         'frame': spoken(m['frame'], 'PF:%03d' % d, 'hook') if m.get('frame') else PROMPTS['frame_new' if m['kind'] == 'NEW' else 'frame'],
         'vocab': vocab, 'home': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['home'])})
+
+# review p4: in missions 1-30 a word read again on a later day gets two voices it never had (session.js freshPair):
+# every listing of a word carries the first day it was read and all the voices it was read with in 1-30
+_lists = {}
+for mo in missions_out[:30]:
+    for it in mo['words']:
+        x = _lists.setdefault(it['t'].lower(), {'first': mo['day'], 'heard': set()})
+        x['heard'] |= {f['t'].lower() for f in it.get('foils', [])}
+for mo in missions_out[:30]:
+    for it in mo['words']:
+        x = _lists[it['t'].lower()]
+        it['first'], it['heardWith'] = x['first'], sorted(x['heard'])
 
 # the recorded clips, played tile by tile (blending, bulb help, dictation), say exactly the confirmed pronunciation
 _tile_errors = []
@@ -526,12 +563,16 @@ out = {'version': '3.1.0', 'status': 'pending_specialist_review', 'skills': SKIL
                   for i, w in enumerate(V.WORLDS)],
        'graphemes': GRAPHEMES, 'prompts': PROMPTS, 'voiceOptional': VOICE_OPTIONAL, 'positive': POSITIVE, 'missions': missions_out,
        'heldout': json.load(open(os.path.join(HERE, 'heldout.json'), encoding='utf-8')),
-       'captions': {k: p['text'] for k, p in plan.items()}}
+       'captions': {**{k: p['text'] for k, p in plan.items()}, **{GLIDE_KEY + g: x['caption'] for g, x in GLIDES.items()}}}
 os.makedirs(os.path.join(ROOT, 'content', 'parcours'), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, 'content', 'parcours', 'parcours-v3.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'note': 'Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.',
            'count': len(plan), 'characters': sum(len(p['text']) for p in plan.values()), 'clips': sorted(plan.values(), key=lambda p: p['key'])},
           open(os.path.join(HERE, 'voice-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'note': 'Held glides to assemble with tools/parcours/glides.py from the approved sounds (written by build_runtime.py).',
+           'count': len(GLIDES), 'missing': sorted(GLIDE_KEY + g for g in GLIDES if GLIDE_KEY + g not in MANIFEST),
+           'glides': sorted(GLIDES.values(), key=lambda x: (x['days'][0], x['spec']))},
+          open(os.path.join(HERE, 'glides-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # a sheet for the parents to check every picture once (emoji can be ambiguous)
 import html as _html
 seen_pic = {}

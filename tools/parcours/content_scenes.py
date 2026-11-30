@@ -6,18 +6,23 @@ Each scene shows who and what happens (two or three pictures side by side); each
 sentence (another character, another action or another place), so only reading the whole sentence finds the scene.
 A sentence without a scene is read with the three voices (F8) in missions 1-30.
 """
+# Review p4: picture choices chosen by the reviewers for « lis le mot, touche l'image » (F4), used wherever the word is
+# shown by picture: « mur » among the sea (only the vowel differs) and a fly, not a mirror (not nameable); « lama »
+# among a rabbit and a lion (both start like it), in the book of mission 14
+PIC_FOILS = {'mur': ['mer', 'mouche'], 'lama': ['lapin', 'lion']}
 RIT, LIT, MAL, RAVI, TRISTE, PAPI = '😂', '📖', '🤕', '😄', '😢', '🐻👓'
 SCENES = {
     'Sami a ri.': ('🐍' + RIT, ['🐍' + LIT, '🐜' + RIT]),
     'Fifi a ri.': ('🐜' + RIT, ['🐜' + LIT, '🦔' + RIT]),
     'Fifi a sali.': ('🐜🟫', ['🐜' + RIT, '🐍🟫']),
     'Nono a ri !': ('🦔' + RIT, ['🦔' + LIT, '🦉' + RIT]),
-    'Le lama a mal.': ('🦙' + MAL, ['🦙' + RIT, '🐴' + MAL]),
+    # review p4: no horse or bike in a scene before mission 26 brings them (a sheep, a stone)
+    'Le lama a mal.': ('🦙' + MAL, ['🦙' + RIT, '🐑' + MAL]),
     'Nono a lu.': ('🦔' + LIT, ['🦔' + RIT, '🦉' + LIT]),
     'Nina a lu.': ('🦉' + LIT, ['🦉' + RIT, '🦔' + LIT]),
     'Momo et Lulu !': ('🐤🧸', ['🐤🐞', '🦔🧸']),
     'Momo a marché.': ('🐤🚶', ['🐤' + RIT, '🦔🚶']),
-    'Le chou a roulé.': ('🥬⤵️', ['🚲⤵️', '🥬' + RIT]),
+    'Le chou a roulé.': ('🥬⤵️', ['🪨⤵️', '🥬' + RIT]),
     'Le chou a roulé sur le sol.': ('🥬⤵️🟫', ['🐺⤵️🟫', '🥬⤵️🪣']),
     'Le cheval a lavé le vélo.': ('🐴🧼🚲', ['🦙🧼🚲', '🐴🧼🥬']),
     'Le chou est mou et Momo a ri.': ('🥬 🐤' + RIT, ['🥬 🐤' + LIT, '🥬 🦔' + RIT]),

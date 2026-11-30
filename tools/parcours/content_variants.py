@@ -26,7 +26,7 @@ VARIANTS = {
     # World 1
     'Momo a mal.': ['Lulu a mal.', 'Momo a ri.'],
     'Lulu a lu.': ['Momo a lu.', 'Lulu a bu.'],
-    'Lulu a ramé.': ['Lulu a raté.', 'Momo a ramé.'],
+    'Lulu a ri.': ['Lili a ri.', 'Lulu a lu.'],   # review p4: Lulu laughs at the sneezing flower (he never rows)
     'Lola a ramé.': ['Lola a raté.', 'Lili a ramé.'],
     'Rémi a mal, il a ri.': ['Rémi a mal, il a lu.', 'Momo a mal, il a ri.'],
     'Momo a ramé.': ['Momo a raté.', 'Lulu a ramé.'],

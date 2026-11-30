@@ -16,6 +16,8 @@ const say = k => {
   if (Array.isArray(k)) return k.flat(3).map(say).join(' ');
   if (typeof k === 'object') return say(k.a ?? k.audio);
   if (typeof k !== 'string') return String(k);
+  // review p4: a held glide is assembled from Robin's approved sounds (tools/parcours/glides.py), not recorded
+  if (k.startsWith('P:robin:glide:')) return 'R:[glissé assemblé « ' + (cap[k] || k.slice(14)) + ' »]';
   if (k in cap) return (/^R/.test(k) ? 'R:' : 'G:') + '« ' + cap[k] + ' »';
   if (k.startsWith('P:robin:')) return 'R:[son ' + k.slice(8) + ']';
   if (k.startsWith('w:') || k.startsWith('SY:')) return 'R:« ' + k.split(':')[1] + ' »';
@@ -47,7 +49,7 @@ for (let d = a; d <= b; d++) {
                   st.ask ? say(st.ask) : say(st.prompt), st.sound && !st.ask ? say(st.sound) : '', st.pair ? 'paire: ' + say(st.pair) : '', st.parts ? 'sons enchaînés: ' + say(st.parts) : '',
                   st.item && !st.pair ? say(st.item.a) : '', st.word ? say(st.word.a ?? st.word) : '',
                   st.sentence ? say(st.sentence.a ?? st.sentence) : ''].filter(Boolean).join(' · ');
-    const shown = [st.fmt === 'MODEL' && st.card ? 'lettre ' + st.card.g.toUpperCase() + ' ' + st.card.g : '', st.item && !st.pair ? show(st.item) : '', st.word?.t ?? '', st.tiles ? 'tuiles: ' + st.tiles.map(t => t.g ?? t.t).join('|') : '',
+    const shown = [st.gap ? 'phrase à trou : ' + st.gap : '', st.fmt === 'MODEL' && st.card ? 'lettre ' + st.card.g.toUpperCase() + ' ' + st.card.g : '', st.item && !st.pair ? show(st.item) : '', st.word?.t ?? '', st.tiles ? 'tuiles: ' + st.tiles.map(t => t.g ?? t.t).join('|') : '',
                    (st.options || []).map(o => show(o) + (o.audio ? ' ' + say(o.audio) : '')).join(' / ')].filter(Boolean).join(' ; ');
     out.push(`| ${i + 1} | ${st.stop ?? ''} | ${st.fmt}${st.kind ? ' ' + st.kind : ''}${st.scored ? '' : ' (non noté)'} | ${said.replace(/\|/g, '/')} | ${shown.replace(/\|/g, '/')} | ${st.answer ?? ''} |`);
   });

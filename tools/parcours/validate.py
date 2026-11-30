@@ -242,6 +242,45 @@ def select_foils(m, w, pseudo):
         take(t)
     return chosen
 
+# review p4: a word read again in missions 1-30 never comes back with the same two voices (« fini »: fifi, mini in
+# M18 and M20): the first pair of its foils not used before, keeping a foil that starts and ends like it if the
+# first pair had one (a first-and-last-letter reader must still fail)
+_pairs_used = {}
+_letters = lambda t: re.sub(r'[^a-zàâçéèêëîïôûùœ]', '', t.lower())
+def weak_foil(w, f):
+    """session.js weakFoil: a foil she could reject without reading it (a fragment of the word, the word inside it, or
+    three letters longer or shorter); the game replaces it, so it must not be counted as one of the two voices."""
+    a, b = _letters(w), _letters(f)
+    return (len(b) <= 2 and len(a) >= 4) or b in a or a in b or abs(len(a) - len(b)) >= 3
+def vary_pair(m, w, chosen, pseudo=False):
+    if m['day'] > 30 or len(chosen) < 2:
+        return chosen
+    d, P, key = m['day'], toks(w), w.rstrip('+').lower()
+    hk = sound_key(P)
+    fl = lambda t: first_last(P, toks(t))
+    # candidates: the selected foils, then the closest items the game already has (no new recording), never weak,
+    # never sounding like the word or like each other, never a close sound before its contrast
+    extra = sorted({t for t, ps in _fbank if (ps or not pseudo) and t.rstrip('+') != key and t not in chosen},
+                   key=lambda t: (_gdist(toks(t), P), t))
+    cands, keys = [], {hk}
+    for t in list(chosen) + extra:
+        k = sound_key(toks(t))
+        if k in keys or weak_foil(w, t) or apart_clash(w, t, d) or (t not in chosen and t in GENERATED and sounds_like(t)):
+            continue
+        cands.append(t); keys.add(k)
+        if len(cands) >= 8:
+            break
+    if len(cands) < 2:
+        return chosen
+    need_fl = any(fl(t) for t in cands)
+    seen = _pairs_used.setdefault(key, set())
+    pairs = [(a, b) for i, a in enumerate(cands) for b in cands[i + 1:] if not need_fl or fl(a) or fl(b)]
+    for a, b in pairs:
+        if frozenset((a, b)) not in seen:
+            seen.add(frozenset((a, b)))
+            return [a, b] + [t for t in chosen if t not in (a, b)]
+    return chosen
+
 for m in MISSIONS:
     for w in m['words']:
         if strip(w.rstrip('+')).lower() not in FUNCTION_WORDS:   # « chantent+ » keeps its mark: silent -ent
@@ -251,9 +290,9 @@ for m in MISSIONS:
     m['voice_foils'] = {}
     for w in m['words']:
         if len(toks(w)) >= 1:
-            m['voice_foils'][w.rstrip('+')] = select_foils(m, w, False)
+            m['voice_foils'][w.rstrip('+')] = vary_pair(m, w, select_foils(m, w, False))
     for p in m['pseudo']:
-        m['voice_foils'][p] = select_foils(m, p, True)
+        m['voice_foils'][p] = vary_pair(m, p, select_foils(m, p, True), True)
 for k, fs in foils_used.items():
     for f in fs:
         if phonotactic_errors(f) or f in RUDE or f in IRREGULAR or available_day(f) > int(k.split(':')[0]):
@@ -507,7 +546,7 @@ def sentence_errors(text, strict=True):
 
 from content_blend import FAMILIAR
 _emoji = json.load(open(os.path.join(HERE, 'emoji.json'), encoding='utf-8'))
-NAMES = {'lili', 'momo', 'lulu', 'lola', 'rémi', 'sami', 'fifi', 'nono', 'nina', 'léon', 'julie', 'papi'}
+NAMES = {'lili', 'momo', 'lulu', 'lola', 'rémi', 'sami', 'fifi', 'nono', 'nina', 'léon', 'julie', 'papi', 'ali'}
 UNFAMILIAR = {'élu', 'ému', 'mari', 'nul', 'fumé', 'filé', 'niché', 'séché', 'lâché', 'fâché', 'élevé', 'semé', 'opéra',
               'pilé', 'pari', 'poli', 'vu', 'lé', 'mé', 'me', 'ne', 'se', 'mu', 'ru', 'ou'}
 GRAMMAR_TITLE = re.compile(r"\b(lettres?|sons?|mots?|phrases?|petits mots)\b", re.I)
@@ -568,7 +607,7 @@ for m in MISSIONS:
 # ---- review p2 (missions 1-30): bridge and own opening line, riddles, blending items, rotating foils, the u/ou and
 # e/é teaching, pictures that match, nothing read before its story or its word of the day
 from content_blend import BLENDS
-import content_blend as _BS   # the sounds a held glide can use (STRETCH)
+import content_blend as _BS   # the sounds a held glide can hold (GLIDE_SOUND)
 _GENERIC_FRAME = "Pour réveiller le Lumi"
 _BAD_PICS = {'🦁', '🎼', '💆', '🔙', '〰️', '🔀', '🍲', '👨'}
 _HOMOPHONE_PSEUDO = {'lachi', 'fouva', 'sounou'}   # « la chie », « fou va », « nounou »: invented words must not sound like words
@@ -587,7 +626,7 @@ for m in MISSIONS:
         errors.append(f'D{d:03d} frame/bridge: {e}')
     if m['kind'] == 'NEW' and not m.get('bridge'):
         errors.append(f'D{d:03d} a new letter needs a bridge line from the story (`bridge`)')
-    if d <= 29 and not m.get('riddle'):
+    if d <= 30 and not m.get('riddle'):   # review p4: day 30's riddle too (it had the generic wording)
         errors.append(f'D{d:03d} the word of the day needs its riddle for tomorrow (stories_v2.RIDDLES)')
     if m['vocab'] and len(m['vocab']) > 2 and m['vocab'][2] in _BAD_PICS:
         errors.append(f"D{d:03d} the picture {m['vocab'][2]} does not show « {m['vocab'][0]} »")
@@ -614,12 +653,12 @@ for m in MISSIONS:
             for chunk in spec.split('-'):
                 parts = chunk.split('~')
                 for g in parts:
-                    if g not in _BS.STRETCH:
+                    if g not in _BS.GLIDE_SOUND:
                         errors.append(f'D{d:03d} glide « {spec} »: « {g} » cannot be held')
-                    elif not taught(g, d):
+                    elif not taught(g, d) and g not in _BS.HEARD_ONLY:
                         errors.append(f'D{d:03d} glide « {spec} »: « {g} » is not taught yet')
-                if parts[-1] not in _VOWELS and word not in ('lune', 'mur'):   # two held glides heard right (« LUNE », « Mure »)
-                    errors.append(f'D{d:03d} glide « {spec} » ends on a consonant (it fades: « vache » heard « va »)')
+                # review p4: glides are assembled from the approved sounds (glides.py): a final held consonant keeps its
+                # own release and no longer fades (the TTS said « vache » « va »), so « m~ou~ch » and « v~a~ch » are fine
         targets.setdefault(word, []).append(d)
         if d <= 9 and any(_first_ph(f) == _first_ph(word) for f in foils):
             errors.append(f'D{d:03d} blending « {word} »: up to mission 9 the foils start with another sound')
@@ -722,6 +761,98 @@ for m in MISSIONS[:30]:
 _sw = sum(1 for d in range(31, 101) for p_ in day_of[d]['pseudo'] if sounds_like(p_))
 if _sw:
     warnings.append(f'{_sw} invented words of missions 31-100 sound like a real word (homophones.py; reviewed with world 3)')
+
+# ---- review p4 (missions 1-30): blends built from the approved sounds say their word, the model's glide is not
+# replayed as a blend for seven missions, a new letter's blending foils never start with it, the Lumis are counted,
+# nothing is read without a picture or a story, nothing is named with « le / la » before the story brings it, the same
+# word is not read twice with the same voices
+from content_scenes import SCENES
+_ART_DEF = re.compile(r"\b(?:le|la|les|l['’]|du|au|aux)\s*([a-zàâçéèêëîïôûùœ]+)", re.I)
+_ART_INDEF = re.compile(r"\b(?:un|une|des)\s+(?:(?:petit|petite|grand|grande|gros|grosse|vieux|vieil|vieille|énorme|tout|toute)\s+)?([a-zàâçéèêëîïôûùœ]+)", re.I)
+ORD_M = {3: 'troisième', 4: 'quatrième', 5: 'cinquième', 6: 'sixième', 7: 'septième', 8: 'huitième'}
+ORD_F = {1: 'première', 2: 'deuxième', 3: 'troisième', 4: 'quatrième', 5: 'cinquième', 6: 'sixième', 7: 'septième'}
+# words of 1-30 read without a picture that a story or an opening gives them (« sol » M15, « pou » M30), names apart
+_said = {}
+model_glides = {}
+for m in MISSIONS[:30]:
+    d = m['day']
+    for spec in re.findall(r'\{([^{}]+)\}', m['model'] or ''):
+        model_glides.setdefault(spec, []).append(d)
+for m in MISSIONS[:30]:
+    d = m['day']
+    # 1. a glide says its word: the phonemes of the assembled sounds are the word's (« l~a » is not « lait »)
+    for spec, word, foils in BLENDS.get(d, []):
+        want = OCP(word)
+        if '~' in spec:
+            got = [_BS.GLIDE_PH.get(g, '?') for c in spec.split('-') for g in c.split('~')]
+            if want and got != want:
+                errors.append(f'D{d:03d} glide « {spec} » says « {" ".join(got)} », « {word} » is « {" ".join(want)} »')
+        else:
+            got = OCP(spec.replace('-', ''))
+            if want and got and got != want:
+                errors.append(f'D{d:03d} syllables « {spec} » say « {" ".join(got)} », « {word} » is « {" ".join(want)} »')
+        # 2. a model's glide is not replayed as a blend within seven missions (it would be yesterday's audio)
+        for md in model_glides.get(spec, []):
+            if 0 < abs(d - md) < 7:
+                errors.append(f'D{d:03d} blending « {spec} » ({word}) replays the model of mission {md} (seven missions apart at least)')
+        # 3. on a new letter's day, no blending foil starts with that letter's sound (the first sound would decide)
+        if m['kind'] == 'NEW' and m['new'] in _TARGET_PH:
+            for f in foils:
+                if (OCP(f) or ['?'])[0] == _TARGET_PH[m['new']]:
+                    errors.append(f"D{d:03d} blending foil « {f} » starts with the day's sound « {m['new']} »")
+    texts = [m['hook'], m.get('frame') or '', m.get('bridge') or '', m['narr'], m['q'], m['a'], *m['foils']]
+    # 5. nothing read without a picture or a story: a real word of three letters or more is pictured, a name, or said
+    #    in a story or an opening of this mission or an earlier one
+    for t in texts[:4] + m['story']:   # a book's pages and the day's sentences are the story too
+        for tok in tokens(t):
+            _said.setdefault(_deacc(tok), d)
+    for w in m['words']:
+        wl = strip(w.rstrip('+')).lower()
+        # syllables and two-sound words (cha, ni, mou, lu) are the building blocks: they need no picture
+        if len(OCP(wl) or []) >= 3 and wl not in NAMES and wl not in FUNCTION_WORDS and wl not in _emoji and _said.get(_deacc(wl), 99) > d:
+            errors.append(f'D{d:03d} « {w} » is read without a picture, and no story or opening has said it')
+_world_of = {m['day']: i + 1 for i, w in enumerate(WORLDS) for m in w}
+for wi in (1, 2):
+    news = [m for m in MISSIONS[:30] if m['kind'] == 'NEW' and _world_of[m['day']] == wi]
+    for n, m in enumerate(news, 1):
+        if wi == 1 and n >= 3 and ORD_M[n] not in m['narr']:
+            errors.append(f"D{m['day']:03d} the story does not count its Lumi (« {ORD_M[n]} »)")
+        if wi == 2 and f'{ORD_F[n]} lanterne' not in m['narr']:
+            errors.append(f"D{m['day']:03d} the story does not count its lantern (« {ORD_F[n]} lanterne »)")
+# 6. introduced before it is named: a thing first brought by a story with « un / une » is never named with « le / la »,
+#    heard in a listening game or shown as a choice picture in an earlier mission (« le cheval » in M25, « un grand
+#    cheval » in M26)
+_first_def, _intro = {}, {}
+_ENTITY_PIC = {'cheval': '🐴', 'vélo': '🚲', 'loup': '🐺', 'castor': '🦫'}
+for m in MISSIONS[:30]:
+    d = m['day']
+    spoken_ = ' '.join([m['hook'], m.get('frame') or '', m.get('bridge') or '', m['narr'], m['q'], m['a'], *m['foils'],
+                        *(x if isinstance(x, str) else '' for g in (m.get('oral'), m.get('oral2')) if g for x in g[2])])
+    read_ = ' '.join(m['words'] + m['story'])
+    for mt in _ART_INDEF.finditer(m['hook'] + ' ' + m['narr']):
+        _intro.setdefault(mt.group(1).lower(), d)
+    for mt in _ART_DEF.finditer(spoken_ + ' ' + read_):
+        _first_def.setdefault(mt.group(1).lower(), d)
+    pics = set()
+    for s_ in m['story']:
+        if s_.replace('+', '') in SCENES:
+            sc = SCENES[s_.replace('+', '')]
+            pics |= set(sc[0]) | {c for f in sc[1] for c in f}
+    for noun, pic in _ENTITY_PIC.items():
+        if pic in ''.join(pics) and _intro.get(noun, 99) > d and _first_def.get(noun, 99) > d:
+            errors.append(f'D{d:03d} the picture {pic} ({noun}) is shown before a story brings it')
+for noun, d in _intro.items():
+    if _first_def.get(noun, 99) < d and noun in _ENTITY_PIC:
+        errors.append(f"D{_first_def[noun]:03d} « {noun} » is named (« le / la », or heard) before mission {d}, whose story brings it")
+# 7. the same word read in two missions of 1-30 never has the same two voices (F5): memory, not reading
+_vf = {}
+for m in MISSIONS[:30]:
+    for w, fs in m['voice_foils'].items():
+        if fs[:2]:
+            key = (w.lower(), tuple(sorted(f.lower() for f in fs[:2])))
+            if key in _vf and _vf[key] != m['day']:
+                errors.append(f"D{m['day']:03d} « {w} » is read with the same voices ({', '.join(fs[:2])}) as in mission {_vf[key]}")
+            _vf.setdefault(key, m['day'])
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

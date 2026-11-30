@@ -13,7 +13,9 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `render.py` | Regenerates the catalogue tables (markdown) |
 | `build_runtime.py` | Validated sources → `content/parcours/parcours-v3.json` (runtime missions), `voice-plan.json`, `pictures.html` |
 | `emoji.json` | Word → picture (emoji) |
-| `stretch_sounds.py` | Long copies of Robin's isolated continuous sounds: ≥ 0.6 s of AUDIBLE sound (silences not counted), the voiced release of ch cut first, the steady middle slowed at most 3× (ffmpeg `atempo`, pitch kept) then repeated with raised-cosine crossfades, into `audio/phonemes-robin/long/` with a provenance note (`--check` renders in a temporary folder and prints the table); adds `P:robin:long:*` to `audio/manifest.json` (run on the Mac, then `build_runtime.py` and `offline_files.mjs`; listen to the « loop » clips first) |
+| `stretch_sounds.py` | Long copies of Robin's isolated continuous sounds (≥ 0.6 s of AUDIBLE sound). Review p4: held on one note by pitch-synchronous overlap-add (`held_audio.py`) instead of a slowed, looped middle (whose pitch jumped back at every repeat: i +30 %, u ≈ 40 %; r pulsed); the voiced release of ch cut first; into `audio/phonemes-robin/long/` with a provenance note; `--check [--out DIR]` prints audible length, note, pitch jump, pitch range and level ripple, exit 1 when a sound misses a target (jump ≤ 5 % vowels, ≤ 8 % voiced consonants; ripple ≤ 15 %, hisses ≤ 25 %); adds `P:robin:long:*` to `audio/manifest.json` |
+| `held_audio.py` | Review p4: numpy + ffmpeg DSP shared by the two audio tools below: pitch tracking (YIN), the flattest loud stretch of a recording and its note, pitch marks, TD-PSOLA holding on one note (the recorded spectrum, no loop seam, every held grain at one level), random constant-power grains for hisses, measures (audible length, largest pitch jump between two 10 ms frames, level ripple) |
+| `glides.py` | Review p4: the held glides of the models and blending items (« l~a », « l~a-m~a », « m~ou~ch ») assembled from the approved isolated sounds (consonant 0.55 s with its onset, vowel 0.6 s with its release, all on the first vowel's note, 50 ms equal-power crossfades, 0.3 s between held syllables) into `audio/phonemes-robin/glides/` with `provenance.json`; adds `P:robin:glide:<spec>` to `audio/manifest.json`. The list comes from `glides-plan.json` (written by `build_runtime.py`); `--check [--out DIR]` renders into a temporary folder and prints notes, joins and pitch jumps |
 | `homophones.py` | Review p3: an invented word or invented voice foil that SOUNDS like a common French word (wordfreq list read with `oral_check.phonemes`, é = è) or an article + word (« lavu » = la vue): refused in missions 1-30 by `validate.py`, counted as a warning after |
 | `voice_build.py` | Generates the missing clips with Robin (ElevenLabs) on the Mac; `--missions 1-10` = starter pack |
 | `parcours.test.mjs` | Node tests of the engine (`node --test tools/parcours/*.test.mjs` runs all of them) |
@@ -46,3 +48,20 @@ The texts of these blends changed (`content_blend.BLEND_TEXT`), so `voice_build.
 `RB:n~é`, `RB:m~é-m~é`, `RB:r~ou` (`content_blend.REDO_P3`). The u and ou models no longer use `RB:l~u` / `RB:l~ou`
 (heard « non » and « l'eau »): they use `RB:l~u~n` (« lune ») and `RB:ch~ou` (« chou »), already heard right; the
 souris glide is `RB:s~ou~r~i` (heard « souris »). Listen to all of them before the pilot.
+
+## Review p4: audio built from the approved sounds (run on the Mac)
+
+```sh
+python3 tools/parcours/stretch_sounds.py --check      # table only (temporary folder); add --out /tmp/long to listen
+python3 tools/parcours/glides.py --check              # the same for the glides of glides-plan.json
+python3 tools/parcours/stretch_sounds.py              # writes audio/phonemes-robin/long/ + provenance, manifest keys
+python3 tools/parcours/glides.py                      # writes audio/phonemes-robin/glides/ + provenance, manifest keys
+python3 tools/parcours/build_runtime.py               # the content now plays P:robin:long:* and P:robin:glide:*
+node tools/parcours/offline_files.mjs
+python3 tools/parcours/voice_build.py --generate --missions 1-30   # the TTS lines that changed (syllables ca-nard,
+                                                                    # ba-nane, me-lon, che-val, ro-bot; new texts)
+```
+
+Held glides are never sent to the TTS any more: until `glides.py` has run, the missions that need one stay locked for
+the child (voice gate). Listen once to `audio/phonemes-robin/long/` (a, i, o, u, r first) and to the glides with é
+(`r~é`, `f~é`, `n~é`, `m~é-m~é`) and `l~o` before the pilot.

@@ -1,0 +1,445 @@
+{
+ "note": "Held glides to assemble with tools/parcours/glides.py from the approved sounds (written by build_runtime.py).",
+ "count": 27,
+ "missing": [],
+ "glides": [
+  {
+   "spec": "l~a",
+   "sounds": [
+    [
+     "l",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    3
+   ],
+   "caption": "llllaaaa"
+  },
+  {
+   "spec": "l~i",
+   "sounds": [
+    [
+     "l",
+     "i"
+    ]
+   ],
+   "words": [
+    "lit"
+   ],
+   "days": [
+    5
+   ],
+   "caption": "lllliiii"
+  },
+  {
+   "spec": "r~a",
+   "sounds": [
+    [
+     "r",
+     "a"
+    ]
+   ],
+   "words": [
+    "rat"
+   ],
+   "days": [
+    6,
+    13
+   ],
+   "caption": "rrrraaaa"
+  },
+  {
+   "spec": "r~i",
+   "sounds": [
+    [
+     "r",
+     "i"
+    ]
+   ],
+   "words": [
+    "riz"
+   ],
+   "days": [
+    6,
+    14
+   ],
+   "caption": "rrrriiii"
+  },
+  {
+   "spec": "l~o",
+   "sounds": [
+    [
+     "l",
+     "o"
+    ]
+   ],
+   "words": [],
+   "days": [
+    7
+   ],
+   "caption": "lllloooo"
+  },
+  {
+   "spec": "l~è",
+   "sounds": [
+    [
+     "l",
+     "e-open"
+    ]
+   ],
+   "words": [
+    "lait"
+   ],
+   "days": [
+    8
+   ],
+   "caption": "llllèèèè"
+  },
+  {
+   "spec": "l~a-m~a",
+   "sounds": [
+    [
+     "l",
+     "a"
+    ],
+    [
+     "m",
+     "a"
+    ]
+   ],
+   "words": [
+    "lama"
+   ],
+   "days": [
+    9
+   ],
+   "caption": "llllaaaa… mmmmaaaa"
+  },
+  {
+   "spec": "m~a",
+   "sounds": [
+    [
+     "m",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    9
+   ],
+   "caption": "mmmmaaaa"
+  },
+  {
+   "spec": "m~é-m~é",
+   "sounds": [
+    [
+     "m",
+     "e"
+    ],
+    [
+     "m",
+     "e"
+    ]
+   ],
+   "words": [
+    "mémé"
+   ],
+   "days": [
+    11
+   ],
+   "caption": "mmmméééé… mmmméééé"
+  },
+  {
+   "spec": "r~é",
+   "sounds": [
+    [
+     "r",
+     "e"
+    ]
+   ],
+   "words": [],
+   "days": [
+    11
+   ],
+   "caption": "rrrréééé"
+  },
+  {
+   "spec": "l~u~n",
+   "sounds": [
+    [
+     "l",
+     "u",
+     "n"
+    ]
+   ],
+   "words": [
+    "lune"
+   ],
+   "days": [
+    12,
+    23
+   ],
+   "caption": "lllluuuunnnn"
+  },
+  {
+   "spec": "m~u~r",
+   "sounds": [
+    [
+     "m",
+     "u",
+     "r"
+    ]
+   ],
+   "words": [
+    "mur"
+   ],
+   "days": [
+    12
+   ],
+   "caption": "mmmmuuuurrrr"
+  },
+  {
+   "spec": "s~a",
+   "sounds": [
+    [
+     "s",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    15
+   ],
+   "caption": "ssssaaaa"
+  },
+  {
+   "spec": "s~o",
+   "sounds": [
+    [
+     "s",
+     "o"
+    ]
+   ],
+   "words": [
+    "seau"
+   ],
+   "days": [
+    15
+   ],
+   "caption": "ssssoooo"
+  },
+  {
+   "spec": "f~i",
+   "sounds": [
+    [
+     "f",
+     "i"
+    ]
+   ],
+   "words": [],
+   "days": [
+    16
+   ],
+   "caption": "ffffiiii"
+  },
+  {
+   "spec": "f~é",
+   "sounds": [
+    [
+     "f",
+     "e"
+    ]
+   ],
+   "words": [
+    "fée"
+   ],
+   "days": [
+    16,
+    27
+   ],
+   "caption": "fffféééé"
+  },
+  {
+   "spec": "n~i",
+   "sounds": [
+    [
+     "n",
+     "i"
+    ]
+   ],
+   "words": [],
+   "days": [
+    18
+   ],
+   "caption": "nnnniiii"
+  },
+  {
+   "spec": "n~é",
+   "sounds": [
+    [
+     "n",
+     "e"
+    ]
+   ],
+   "words": [
+    "nez"
+   ],
+   "days": [
+    18
+   ],
+   "caption": "nnnnéééé"
+  },
+  {
+   "spec": "ch~a",
+   "sounds": [
+    [
+     "ch",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    21
+   ],
+   "caption": "chhhhaaaa"
+  },
+  {
+   "spec": "ch~a-m~o",
+   "sounds": [
+    [
+     "ch",
+     "a"
+    ],
+    [
+     "m",
+     "o"
+    ]
+   ],
+   "words": [
+    "chameau"
+   ],
+   "days": [
+    21
+   ],
+   "caption": "chhhhaaaa… mmmmoooo"
+  },
+  {
+   "spec": "ch~ou",
+   "sounds": [
+    [
+     "ch",
+     "ou"
+    ]
+   ],
+   "words": [],
+   "days": [
+    22
+   ],
+   "caption": "chhhhouuuu"
+  },
+  {
+   "spec": "r~ou",
+   "sounds": [
+    [
+     "r",
+     "ou"
+    ]
+   ],
+   "words": [
+    "roue"
+   ],
+   "days": [
+    22
+   ],
+   "caption": "rrrrouuuu"
+  },
+  {
+   "spec": "m~ou~ch",
+   "sounds": [
+    [
+     "m",
+     "ou",
+     "ch"
+    ]
+   ],
+   "words": [
+    "mouche"
+   ],
+   "days": [
+    23
+   ],
+   "caption": "mmmmouuuuchhhh"
+  },
+  {
+   "spec": "s~ou~r~i",
+   "sounds": [
+    [
+     "s",
+     "ou",
+     "r",
+     "i"
+    ]
+   ],
+   "words": [
+    "souris"
+   ],
+   "days": [
+    24
+   ],
+   "caption": "ssssouuuurrrriiii"
+  },
+  {
+   "spec": "v~a",
+   "sounds": [
+    [
+     "v",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    26
+   ],
+   "caption": "vvvvaaaa"
+  },
+  {
+   "spec": "v~é-l~o",
+   "sounds": [
+    [
+     "v",
+     "e"
+    ],
+    [
+     "l",
+     "o"
+    ]
+   ],
+   "words": [
+    "vélo"
+   ],
+   "days": [
+    26
+   ],
+   "caption": "vvvvéééé… lllloooo"
+  },
+  {
+   "spec": "v~a~ch",
+   "sounds": [
+    [
+     "v",
+     "a",
+     "ch"
+    ]
+   ],
+   "words": [
+    "vache"
+   ],
+   "days": [
+    28
+   ],
+   "caption": "vvvvaaaachhhh"
+  }
+ ]
+}

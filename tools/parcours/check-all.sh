@@ -21,6 +21,13 @@ fail=0
 LOG=$(mktemp /tmp/parcours-check.XXXXXX)
 run() { echo "== $1"; shift; "$@" > "$LOG" 2>&1 || { fail=1; tail -20 "$LOG"; }; }
 run "content build" python3 tools/parcours/build_runtime.py
+if command -v ffmpeg >/dev/null 2>&1 && python3 -c 'import numpy' 2>/dev/null; then
+  # review p4: the held sounds and the glides rebuilt from the approved recordings in a temporary folder (pitch jumps
+  # between 10 ms frames ≤ 5 % for vowels, no pulsing r, joins on one note)
+  run "held sounds and glides (stretch_sounds.py --check, glides.py --check)" bash -c "python3 tools/parcours/stretch_sounds.py --check && python3 tools/parcours/glides.py --check"
+else
+  echo "== ffmpeg or numpy missing: held sounds and glides not measured"
+fi
 run "voice gate (locked missions, recording queue)" python3 tools/parcours/voice_gate.py
 python3 tools/parcours/voice_gate.py 2>/dev/null | sed -n '2,6p'
 run "node tests" node --test tools/parcours/*.test.mjs
