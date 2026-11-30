@@ -44,7 +44,14 @@ OVERRIDES = {
     'loup': [('l', 'l'), ('ou', 'ou'), ('p', 'silent_final')],
     'drap': [('d', 'd'), ('r', 'r'), ('a', 'a'), ('p', 'silent_final'), ('', 'CL2')],
     'sirop': [('s', 's'), ('i', 'i'), ('r', 'r'), ('o', 'o'), ('p', 'silent_final')],
+    'ours': [('ou', 'ou'), ('r', 'r'), ('s', 's')],
+    'temps': [('t', 't'), ('em', 'm_nasal'), ('p', 'silent_final'), ('s', 'silent_final')],
+    'igloo': [('i', 'i'), ('g', 'g'), ('l', 'l'), ('oo', 'ou'), ('', 'CL3')],
     'femme': None, 'monsieur': None, 'ville': None, 'mille': None,
+    # function words read as whole units: one tile per sound, the silent letters inside the tile that sounds
+    # (« et » = /é/, « est » = /è/, « les » = l + /é/); never a letter shown as silent when it is the sound
+    'et': [('et', 'FW:et')], 'est': [('est', 'FW:est')], "c'est": [("c'", 'c_soft'), ('est', 'FW:est')],
+    'les': [('l', 'l'), ('es', 'FW:les')], 'des': [('d', 'd'), ('es', 'FW:des')],
 }
 # verbs whose final -ent is silent (3rd person plural) are marked with a trailing '+' in content: "chantent+"
 
@@ -97,7 +104,11 @@ def segment(word):
             out.append((g, 'ill')); i += len(g); continue
         if rest.startswith('ille') and prev and not is_v(prev):  # fille, bille
             out.append(('i', 'i')); out.append(('ll', 'ill')); i += 3; continue
+        if rest[:2] in ('oû', 'où'):      # goûter, où: the accent sits on the u of « ou »
+            out.append((rest[:2], 'ou')); i += 2; continue
         two = rest[:2]
+        if two == 'um' and i + 2 == n:   # parfum: « um » at the end sounds like « un »
+            out.append(('um', 'un')); i += 2; continue
         if two in ('ch', 'ph', 'gn', 'qu', 'ou', 'oi', 'au', 'ai', 'ei', 'eu', 'ss'):
             out.append((two, two)); i += 2; continue
         if two in ('on', 'an', 'en', 'in', 'un') and nasal(two, two):
@@ -157,9 +168,11 @@ def segment(word):
             i += 1; continue
         if ch == 'c':
             out.append(('c', 'c_soft' if nxt(1) in ('e', 'i', 'é', 'è', 'ê') else 'c')); i += 1; continue
+        if ch == 'g' and i == n - 1 and out and out[-1][1] in ('an', 'en', 'on', 'in', 'oin', 'm_nasal'):   # sang, long, poing
+            out.append((ch, 'silent_final')); i += 1; continue
         if ch == 'g':
             out.append(('g', 'g_soft' if nxt(1) in ('e', 'i', 'é', 'è', 'ê') else 'g')); i += 1; continue
-        if ch in 'tdx' and i == n - 1:
+        if ch in 'tdx' and (i == n - 1 or (i == n - 2 and w[-1] == 's' and n > 3)):   # chat, chats, enfants
             out.append((ch, 'silent_final')); i += 1; continue
         if ch in 'lrmnfvpbtdj':
             out.append((ch, ch)); i += 1; continue
@@ -196,6 +209,57 @@ def available_day(word):
 
 def tiles(word):
     return [g for g, sk in segment(word) if g]
+
+
+# ---- pronunciation of each tile (phoneme tokens), the single source for tile sounds and sound comparisons
+# tokens: a i o y(u) u(ou) e(é) E(è) @(e) 2(eu) O~ A~ E~ j w  b d f g k l m n p R s S(ch) t v z Z(j) J(gn)
+SILENT_SKILLS = {'e_silent', 'silent_final', 'ent_verb'}
+PH = {
+    'a': 'a', 'i': 'i', 'o': 'o', 'au': 'o', 'eau': 'o', 'u': 'y', 'ou': 'u', 'é': 'e', 'er_final': 'e', 'ez_final': 'e',
+    'è': 'E', 'ê': 'E', 'ai': 'E', 'ei': 'E', 'e_closed': 'E', 'e_schwa': '@', 'eu': '2', 'on': 'O~', 'an': 'A~',
+    'en': 'A~', 'in': 'E~', 'un': 'E~', 'ain': 'E~', 'ein': 'E~',
+    'b': 'b', 'c': 'k', 'qu': 'k', 'd': 'd', 'f': 'f', 'ph': 'f', 'g': 'g', 'g_soft': 'Z', 'j': 'Z', 'l': 'l', 'm': 'm',
+    'n': 'n', 'p': 'p', 'r': 'R', 's': 's', 'ss': 's', 'c_soft': 's', 'ç': 's', 's_z': 'z', 't': 't', 'v': 'v',
+    'ch': 'S', 'gn': 'J', 'FW:et': 'e', 'FW:est': 'E', 'FW:les': 'e', 'FW:des': 'e',
+}
+MULTI = {'oi': ['w', 'a'], 'oin': ['w', 'E~'], 'ien': ['j', 'E~']}
+NASAL_M = {'am': 'A~', 'em': 'A~', 'om': 'O~', 'im': 'E~'}
+VOWEL_PH = {'a', 'i', 'o', 'y', 'u', 'e', 'E', '@', '2', 'O~', 'A~', 'E~'}
+
+
+def tile_ph(g, sk):
+    """Phonemes one tile says (list, [] when silent), or None when the tile cannot be read."""
+    if sk in SILENT_SKILLS or sk.startswith('CL') or not g:
+        return []
+    if sk == 'm_nasal':
+        return [NASAL_M[g]]
+    if sk == 'double':
+        return [PH[g[0]]] if g[0] in PH else None
+    if sk == 'ill':          # « fille » i + ll = /j/; « ail(le) » = /a/ + /j/; « eil(le) » = /è/ + /j/
+        return {'a': ['a', 'j'], 'e': ['E', 'j']}.get(g[0], ['j'])
+    if sk in MULTI:
+        return list(MULTI[sk])
+    return [PH[sk]] if sk in PH else None
+
+
+def phonemes(word):
+    """Phonemes of a written word as its tiles say them, or None when a tile cannot be read."""
+    out = []
+    for g, sk in segment(word):
+        p = tile_ph(g, sk)
+        if p is None:
+            return None
+        out += p
+    return out
+
+
+def sound_key(ph):
+    """Comparison key for « does it sound the same? », cautious about accents: é/è, e/eu and un/in count as the
+    same sound (many speakers merge them), so a foil that differs only there is treated as a homophone."""
+    if ph is None:
+        return None
+    m = {'E': 'e', '@': '2'}
+    return ' '.join(m.get(p, p) for p in ph)
 
 
 if __name__ == '__main__':

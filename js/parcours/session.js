@@ -53,11 +53,14 @@ const lower = s => s.toLowerCase();
 function uniqueBy(list, key) { const seen = new Set(); return list.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); }
 
 /* ---------- formats ---------- */
+/** What an item or card says (phoneme key from the build): two things with the same key sound the same. */
+const sound = x => x?.hk ?? x?.ph ?? (Array.isArray(x?.s) ? x.s.join('+') : x?.s);
+
 function f1(content, card, day, R, extra = {}) {
-  const pool = cardsUpTo(content, day).filter(c => c.g !== card.g && c.s !== card.s);
+  const pool = cardsUpTo(content, day).filter(c => c.g !== card.g && sound(c) !== sound(card));
   const preferred = (CONF[card.g] || []).map(g => pool.find(c => c.g === g)).filter(Boolean);
   const n = day < 3 ? 2 : 3;
-  let foils = uniqueBy([...shuffle(preferred, R), ...shuffle(pool, R)], c => c.s).slice(0, n - 1);
+  let foils = uniqueBy([...shuffle(preferred, R), ...shuffle(pool, R)], sound).slice(0, n - 1);
   // the very first missions have too few letters: other letters complete the choice. Finding « a » among « m » and
   // « t » is a fair first game; circles and triangles were not (« why is there a triangle? »). Never a look-alike.
   if (foils.length < 2) foils = [...foils, ...shuffle(['m', 't', 'p', 'v', 's'], R).map(g => ({ g, s: null }))].slice(0, 2);
@@ -74,22 +77,40 @@ function lookalikes(target, candidates, R, n = 2) {
   return uniqueBy(ranked, w => w.pic).slice(0, n);
 }
 
-function f4(word, b, R) {
-  const chosen = lookalikes(word, b.words.filter(w => w.pic && lower(w.t) !== lower(word.t) && w.pic !== word.pic), R);
+/** Word -> picture. The build's picture foils (picFoils) are used only when they make the child read the whole word
+ * (`need`: 'fl' = a first-and-last-letter guess fails; 'new' = skipping the new sound fails too); otherwise null, and
+ * the caller uses another format. */
+function f4(word, b, R, need = ['fl']) {
+  let chosen;
+  if (word.picFoils?.length >= 2) {
+    if (!need.every(k => word.picDiag?.[k])) return null;
+    chosen = word.picFoils.map(f => ({ t: f.t, pic: f.pic, a: null }));
+  } else {
+    chosen = lookalikes(word, b.words.filter(w => w.pic && lower(w.t) !== lower(word.t) && w.pic !== word.pic), R);
+  }
   if (chosen.length < 2) return null;
   const options = shuffle([word, ...chosen], R).map(w => ({ id: lower(w.t), pic: w.pic, audio: w.a }));
   return { fmt: 'F4', prompt: 'f4', word, options, answer: lower(word.t), skills: word.skills };
 }
 
+/** Closest items by spelling, never one that sounds like the target or like another option. */
 function nearItems(target, pool, R, n = 2) {
+  const heard = new Set([sound(target)]);
   const others = uniqueBy(pool.filter(w => lower(w.t) !== lower(target.t)), w => lower(w.t));
   const scored = shuffle(others, R).map(w => ({ w, d: tileDistance(target, w) })).sort((a, b) => a.d - b.d);
-  return scored.slice(0, n).map(x => x.w);
+  const out = [];
+  for (const { w } of scored) {
+    if (out.length >= n) break;
+    if (heard.has(sound(w))) continue;
+    heard.add(sound(w)); out.push(w);
+  }
+  return out;
 }
 
 function f5(word, b, R, fmt = 'F5') {
   const pool = fmt === 'F7' ? b.pseudo : [...b.words, ...b.pseudo];
-  const foils = nearItems(word, pool, R);
+  // the build's foils first: one differs only at the new sound, one starts and ends like the word (foils.py)
+  const foils = word.foils?.length >= 2 ? word.foils.slice(0, 2) : nearItems(word, pool, R);
   if (foils.length < 2) return null;
   const options = shuffle([word, ...foils], R).map((w, i) => ({ id: lower(w.t), audio: w.a, label: '', aria: 'Voix ' + (i + 1) }));
   return { fmt, prompt: fmt === 'F7' ? 'f7' : 'f5', word, options, answer: lower(word.t), skills: word.skills };
@@ -109,13 +130,15 @@ function oralSteps(oral, b, R) {
   if (oral.kind === 'premier son' || oral.kind === 'dernier son') {
     if (!oral.sound) return [];
     const prompt = oral.kind === 'premier son' ? 'f2_debut' : 'f2_fin';
-    oral.items.forEach((it, i) => steps.push({ ...base, prompt, sound: oral.sound, target: oral.display || oral.target, item: it, options: yn, answer: i < 2 ? 'oui' : 'non' }));
+    // two words with the sound and two without, in a new order each time (never « oui, oui, non »)
+    oral.items.forEach((it, i) => steps.push({ ...base, prompt, sound: oral.sound, target: oral.display || oral.target, item: it, options: yn, answer: (it.yes ?? i < 2) ? 'oui' : 'non' }));
   } else if (oral.kind === 'syllabes') {
     oral.items.forEach(it => steps.push({ ...base, prompt: 'f2_syll', item: it, options: [1, 2, 3, 4].map(n => ({ id: String(n), label: '👏'.repeat(n), caption: String(n), audio: 'PI:num' + n })), answer: String(it.n) }));
   } else if (oral.kind === 'rime') {
     const [ref, yes, no] = oral.items;
     steps.push({ ...base, prompt: 'f2_rime', ref, item: yes, options: yn, answer: 'oui' });
     steps.push({ ...base, prompt: 'f2_rime', ref, item: no, options: yn, answer: 'non' });
+    if (R() < 0.5) steps.reverse();
   } else if (oral.kind === 'paires') {
     const same = [{ id: 'pareil', label: '🔵🔵', caption: 'pareil', audio: 'PI:pareil' }, { id: 'different', label: '🔵🔺', caption: 'pas pareil', audio: 'PI:different' }];
     oral.items.forEach(it => steps.push({ ...base, prompt: 'f2_paire', pair: it.pair, item: it, options: same, answer: it.same ? 'pareil' : 'different' }));
@@ -130,24 +153,27 @@ function oralSteps(oral, b, R) {
   } else if (oral.kind === 'fusion') {
     oral.items.forEach(it => {
       if (!it.pic) return;
-      const foils = uniqueBy(shuffle(b.words.filter(w => w.pic && w.pic !== it.pic), R), w => w.pic).slice(0, 2);
+      // foils start with the same sound (build); the picture of the answer is never shown above the choices
+      const foils = it.foils?.length >= 2 ? it.foils : uniqueBy(shuffle(b.words.filter(w => w.pic && w.pic !== it.pic), R), w => w.pic).slice(0, 2);
       const options = shuffle([{ id: 'ok', pic: it.pic, audio: it.a }, ...foils.map(w => ({ id: lower(w.t), pic: w.pic, audio: w.a }))], R);
-      steps.push({ ...base, prompt: 'f2_fusion', parts: it.parts, item: it, options, answer: 'ok' });
+      steps.push({ ...base, prompt: 'f2_fusion', parts: it.parts, item: { ...it, pic: null }, options, answer: 'ok' });
     });
   } else if (oral.kind === 'un ou plusieurs') {
     oral.items.forEach(it => {
       const many = /^(des|les)\s/.test(it.t);
       const noun = it.t.split(' ').pop().replace(/s$/, '');
-      const pic = b.words.find(w => lower(w.t) === noun)?.pic || '🐱';
-      steps.push({ ...base, prompt: 'f2_plus', item: it, options: [{ id: 'un', label: pic, caption: 'un seul', audio: 'PI:un' }, { id: 'plusieurs', label: pic + pic + pic, caption: 'plusieurs', audio: 'PI:plusieurs' }], answer: many ? 'plusieurs' : 'un' });
+      const pic = it.pic || b.words.find(w => lower(w.t) === noun)?.pic;
+      if (!pic) return;            // never a stand-in picture
+      steps.push({ ...base, prompt: 'f2_plus', item: { ...it, pic: null }, options: [{ id: 'un', label: pic, caption: 'un seul', audio: 'PI:un' }, { id: 'plusieurs', label: pic + pic + pic, caption: 'plusieurs', audio: 'PI:plusieurs' }], answer: many ? 'plusieurs' : 'un' });
     });
   }
-  return steps;
+  // yes/no and same/different games: a new order every time, so the answer pattern cannot be learnt
+  return ['premier son', 'dernier son', 'paires', 'un ou plusieurs'].includes(oral.kind) ? shuffle(steps, R) : steps;
 }
 
 function f8(sentence, R) {
   if (!sentence.variants || sentence.variants.length < 2) return null;
-  const options = shuffle([{ id: 'ok', audio: sentence.a }, ...sentence.variants.slice(0, 2).map((v, i) => ({ id: 'v' + i, audio: v.a }))], R)
+  const options = shuffle([{ id: 'ok', audio: sentence.a, hk: sentence.hk }, ...sentence.variants.slice(0, 2).map((v, i) => ({ id: 'v' + i, audio: v.a, hk: v.hk }))], R)
     .map((o, i) => ({ ...o, label: '', aria: 'Voix ' + (i + 1) }));
   return { fmt: 'F8', prompt: 'f8', sentence, options, answer: 'ok', skills: ['SENT'] };
 }
@@ -168,9 +194,15 @@ function f8p(sentence, b, R) {
 function vocabRecall(content, day, R) {
   const prev = content.missions[day - 2]?.vocab;
   if (!prev?.pic || !prev.wa) return null;
-  const others = uniqueBy(shuffle(content.missions.slice(0, day - 2).map(m => m.vocab).filter(v => v?.pic && v.pic !== prev.pic), R), v => v.pic).slice(0, 2);
+  const other = v => v?.pic && v.pic !== prev.pic;
+  let others = uniqueBy(shuffle(content.missions.slice(0, day - 2).map(m => m.vocab).filter(other), R), v => v.pic)
+    .map(v => ({ id: v.w, pic: v.pic, audio: v.wa }));
+  // days 2 and 3 have fewer than two earlier words: pictures of words still to come complete the choice (silent: their
+  // clips are not needed yet, and a picture choice never plays its options)
+  if (others.length < 2) others = [...others, ...content.missions.slice(day).map(m => m.vocab).filter(other).map(v => ({ id: v.w, pic: v.pic, audio: null }))];
+  others = uniqueBy(others, o => o.pic).slice(0, 2);
   if (others.length < 2) return null;
-  const options = shuffle([{ id: 'ok', pic: prev.pic, audio: prev.wa }, ...others.map(v => ({ id: v.w, pic: v.pic, audio: v.wa }))], R);
+  const options = shuffle([{ id: 'ok', pic: prev.pic, audio: prev.wa }, ...others], R);
   return { fmt: 'VOCABR', prompt: 'vocab_recall', vocab: prev, options, answer: 'ok', skills: ['VOCAB'] };
 }
 
@@ -230,39 +262,57 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     warmup(content, day, { ...learner, skills: learner.skills || {} }, R, 10).forEach(s => push('warm', s));
     push('story', { fmt: 'HELDOUT', prompt: 'grown' });
     push('story', { fmt: 'STORY', prompt: 'story', narr: m.narr, q: m.q, options: shuffle(m.options, R).map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, pic: o.pic || null, audio: o.a })), answer: 'ok', skills: ['ORAL'] });
+    if (m.vocab) push('story', { fmt: 'VOCAB', prompt: 'vocab', vocab: m.vocab, skills: [] });   // recalled tomorrow
     return finish(steps, m, seed);
   }
   // 1. warm-up (oral games until there is something to review)
   if (day >= 3) warmup(content, day, learner, R, 8).forEach(s => push('warm', s));
+  else if (day === 2) push('warm', vocabRecall(content, day, R));   // yesterday's word of the day comes back from day 2
 
-  // 2. new sound
+  // 2. new sound: « Un nouveau son ! » only when the mission teaches a new correspondence; otherwise the
+  // explanation and listening games stay in the wake-up stop (PED W4d, GD W9)
+  const lesson = m.kind === 'NEW' ? 'new' : 'warm';
   const card = Object.values(content.graphemes).find(c => c.skill === m.new || c.g === m.new);
+  const explain = [];
   if (card && (m.kind === 'NEW' || m.kind === 'CONTRAST')) {
-    if (testOut) for (let i = 0; i < 5; i++) push('new', f1(content, card, day, R, { testout: true }));
-    push('new', { fmt: 'MODEL', prompt: null, card, model: m.model, skipIfTestOut: testOut, skills: [] });
+    if (testOut) for (let i = 0; i < 5; i++) explain.push(f1(content, card, day, R, { testout: true }));
+    explain.push({ fmt: 'MODEL', prompt: null, card, model: m.model, skipIfTestOut: testOut, skills: [] });
   } else if (m.model) {
-    push('new', { fmt: 'MODEL', prompt: null, card: null, model: m.model, skills: [] });
+    explain.push({ fmt: 'MODEL', prompt: null, card: null, model: m.model, skills: [] });
   }
-  oralSteps(m.oral, b, R).forEach(s => push('new', s));
-  if (card && m.kind === 'NEW') for (let i = 0; i < 3; i++) push('new', f1(content, card, day, R));
-  else if (day >= 3 && m.kind !== 'BOOK') cardsUpTo(content, day).slice(-2).forEach(c => push('new', f1(content, c, day, R)));
+  const listen = oralSteps(m.oral, b, R), blending = oralSteps(m.blend, b, R), letters = [];
+  if (card && m.kind === 'NEW') for (let i = 0; i < 3; i++) letters.push(f1(content, card, day, R));
+  else if (day >= 3 && m.kind !== 'BOOK') cardsUpTo(content, day).slice(-2).forEach(c => letters.push(f1(content, c, day, R)));
+  // a new sound: explanation, listening games, blending, its letter. Otherwise these follow the retrieval warm-up in
+  // the same stop, with the explanation right before its listening game: letter and blending items (doors) first, so
+  // the answers change place at most once in the stop (UX W4 req 4, tools/parcours/layout.test.mjs)
+  (lesson === 'new' ? [...explain, ...listen, ...blending, ...letters] : [...letters, ...blending, ...explain, ...listen]).forEach(s => push(lesson, s));
 
   // 3. blend and read
   const readable = m.words.filter(w => !w.skills.some(s => s.startsWith('FW:')) || m.kind === 'FUNC');
   const blend = readable.filter(w => w.tiles.length >= 2).slice(0, 2);
   blend.forEach(w => push('read', { fmt: 'F3', prompt: 'f3', word: w, skills: [] }));
   const reads = readable.filter(w => !blend.includes(w)).slice(0, 7);
-  (reads.length ? reads : readable).forEach((w, i) => push('read', (w.pic && i % 2 === 0 ? f4(w, b, R) : null) || f5(w, b, R)));
+  // a word with the new sound is checked by picture only if one picture differs from it just at that sound
+  const need = w => (m.kind === 'NEW' && w.gpc ? ['fl', 'new'] : ['fl']);
+  (reads.length ? reads : readable).forEach((w, i) => push('read', (w.pic && i % 2 === 0 ? f4(w, b, R, need(w)) : null) || f5(w, b, R)));
 
   // 4. build (dictation)
   m.build.forEach(x => push('build', f6(x, R)));
 
   // 5. invented words
   m.pseudo.forEach(p => push('mystery', f5(p, b, R, 'F7')));
+  // real or invented? Lexical decision on two fresh words: a real word every five-year-old knows (never a syllable,
+  // a name or a rare word) and an invented word, neither met earlier in this session (PED W3, LS W1)
   if (day >= 29 && m.pseudo.length && m.words.length) {
-    const realW = pick(m.words.filter(w => w.tiles.length >= 2), R) || m.words[0];
-    shuffle([{ w: realW, a: 'vrai' }, { w: m.pseudo[m.pseudo.length - 1], a: 'licorne' }], R)
-      .forEach(x => push('mystery', { fmt: 'F9', prompt: 'f9', word: x.w, options: [{ id: 'vrai', label: '📖', audio: 'PI:vrai' }, { id: 'licorne', label: '🦄', audio: 'PI:licorne' }], answer: x.a, skills: x.w.skills }));
+    const met = new Set(steps.flatMap(s => [s.word?.t, s.item?.t, ...(s.options || []).map(o => o.id)]).filter(Boolean).map(lower));
+    const fresh = list => list.filter(w => !met.has(lower(w.t)) && w.tiles.length >= 2);
+    const realW = pick(fresh(b.words.filter(w => w.known && w.day < day)), R) || pick(fresh(b.words.filter(w => w.known)), R);
+    const fake = pick(fresh(b.pseudo.filter(w => w.day < day)), R);
+    if (realW && fake) {
+      shuffle([{ w: realW, a: 'vrai' }, { w: fake, a: 'licorne' }], R)
+        .forEach(x => push('mystery', { fmt: 'F9', prompt: 'f9', word: x.w, options: [{ id: 'vrai', label: '📖', audio: 'PI:vrai' }, { id: 'licorne', label: '🦄', audio: 'PI:licorne' }], answer: x.a, skills: x.w.skills }));
+    }
   }
 
   // 6. story
@@ -301,7 +351,6 @@ export function buildRemedial(content, day, learner, skill, seed = 1) {
   return { day, seed, kind: 'REMEDIAL', skill, steps: intros(steps).map((s, i) => ({ ...s, id: `R${day}-${i}`, scored: SCORED.has(s.fmt) })) };
 }
 
-/** Placement game: 3 sounds per block; the child starts at the first block that is not secure. */
 /* ---------- revision workshops (« ateliers »): ten items on what the adventure has already taught ---------- */
 export const WORKSHOPS = [
   { id: 'lettres', title: 'Les lettres', icon: 'chapter-letters', after: 1, text: 'Retrouver les lettres et leurs sons' },
@@ -352,39 +401,6 @@ export function buildWorkshop(content, id, learner = {}, { seed = 1 } = {}) {
   }
   return { day: 0, seed, kind: 'WORKSHOP', workshop: id,
     steps: intros(steps).map((s, i) => ({ ...s, stop: 'read', id: `A${id}-${i}`, scored: SCORED.has(s.fmt) })) };
-}
-
-export const PLACEMENT_BLOCKS = [{ start: 1, g: ['a', 'i', 'l'] }, { start: 8, g: ['r', 'o', 'm'] }, { start: 15, g: ['u', 'é', 's'] }, { start: 29, g: ['ch', 'ou', 'v'] }];
-export function buildPlacement(content, seed = 1) {
-  const R = rng(seed);
-  const steps = [];
-  PLACEMENT_BLOCKS.forEach((blk, bi) => {
-    const last = Math.max(...blk.g.map(g => content.graphemes[g].day));
-    blk.g.forEach(g => {
-      const card = content.graphemes[g];
-      steps.push(f1(content, card, Math.max(10, card.day + 4), R, { stop: 'warm', block: bi }));
-    });
-    // knowing the letters is not reading: two words of the block must be read too (only letters taught so far)
-    const b = bank(content, last);
-    // (word->picture when two look-alike pictures exist, otherwise read-then-choose-the-voice)
-    const words = uniqueBy(shuffle(b.words.filter(w => w.tiles.length >= 2 && w.skills.some(k => blk.g.includes(content.graphemes[k]?.g ?? k))), R), w => lower(w.t))
-      .sort((x, y) => (y.pic ? 1 : 0) - (x.pic ? 1 : 0));
-    let added = 0;
-    for (const w of words) {
-      if (added === 2) break;
-      const s = (w.pic && f4(w, b, R)) || f5(w, b, R);
-      if (s) { steps.push({ ...s, stop: 'read', block: bi }); added++; }
-    }
-  });
-  return { day: 0, seed, kind: 'PLACEMENT', steps: intros(steps).map((s, i) => ({ ...s, id: `P-${i}`, scored: true })) };
-}
-export function placementStart(results) {
-  // results: [{block, ok}] first answers; a block is secure only when every letter AND every word is right
-  for (let i = 0; i < PLACEMENT_BLOCKS.length; i++) {
-    const r = results.filter(x => x.block === i);
-    if (r.length < 3 || r.some(x => !x.ok)) return PLACEMENT_BLOCKS[i].start;
-  }
-  return 29;
 }
 
 /** Answer check. `value` is an option id, or for F6 the list of placed tile graphemes. */

@@ -7,10 +7,16 @@
 <title>Paillette · 100 missions pour apprendre à lire</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="parcours.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paillette 100">
 <link rel="stylesheet" href="css/style.css?v=review-16">
 <link rel="stylesheet" href="css/curriculum-play.css?v=roue-dinos-1">
 <link rel="stylesheet" href="css/meadow-game.css?v=perf-19">
-<link rel="stylesheet" href="css/parcours.css?v=p3-1">
+<link rel="preload" href="assets/fonts/Andika-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/parcours.css?v=p3-a3">
+<link rel="stylesheet" href="css/parcours-parent.css?v=e2">
+<script src="js/parcours/support.js?v=e1"></script>
 </head>
 <body class="painted-game parcours">
 <p id="bootStatus" class="boot" role="status">Paillette prépare le voyage…</p>
@@ -21,7 +27,7 @@
   <p>Paillette va apprendre à lire à votre enfant en 100 petites missions de 10 minutes, une correspondance entre les lettres et les sons à la fois. Tout reste sur cet appareil, sans compte.</p>
   <h2>Choisissez l’animal de votre enfant</h2>
   <div id="setupAvatars" class="chips"></div>
-  <label class="p-set"><span>Roue des cadeaux de la famille (un tour par mission finie)</span><input id="setupWheel" type="checkbox"></label>
+  <label class="p-set"><span>Roue des cadeaux de la famille (bonbons, chocolat, télé ou pièce ; au plus un tour par jour). Facultative : le jeu a déjà ses autocollants et ses coffres.</span><input id="setupWheel" type="checkbox"></label>
   <label class="p-set"><span>Temps de jeu par jour</span><select id="setupLimit"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label>
   <h2>Sons déjà vus à l’école <small>(facultatif)</small></h2>
   <div id="setupSchool" class="chips"></div>
@@ -94,7 +100,7 @@
   <div id="endChest" class="p-chest" hidden><span class="p-chest-icon">🎁</span><p id="endChestText"></p></div>
   <button id="endSpin" class="p-next" type="button" hidden>🎡 Tourner la roue des cadeaux</button>
   <div id="endWheel" class="p-wheel" hidden></div>
-  <button id="endGrown" class="p-next secondary" type="button">👩‍👧 Avec un grand (2 minutes)</button>
+  <button id="endGrown" class="p-next secondary p-grown-btn" type="button"><span aria-hidden="true">🧑‍🧒</span> Lire avec un grand</button>
   <details id="endHome" class="p-home-act"><summary>Pour les parents : à la maison</summary><p id="endHomeText"></p></details>
   <button id="endNext" class="p-next big" type="button" data-home></button>
 </main>
@@ -131,10 +137,19 @@
   <button id="pauseResume" class="p-pause-play" type="button" aria-label="Reprendre"><span aria-hidden="true">▶</span></button>
   <button id="pauseQuit" class="p-pause-home" type="button" aria-label="Retour à la maison"><span aria-hidden="true">🏠</span></button>
 </dialog>
-<dialog id="gateDialog" class="p-dialog"><p class="gate-q"></p><div class="gate-a chips"></div><form method="dialog"><button class="p-next secondary">Annuler</button></form></dialog>
-<dialog id="grownDialog" class="p-dialog"><h2>Avec un grand</h2><p>Votre enfant lit à voix haute. Touchez ✓ si c’est bien lu, ✗ sinon. Ne l’aidez pas.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></dialog>
+<!-- The adults' gate (js/parcours/gate.js builds it in .gate-host; the same gate guards « Lire avec un grand ») -->
+<dialog id="gateDialog" class="p-dialog p-gate"><div class="gate-host"></div><form method="dialog"><button class="p-next secondary">Annuler</button></form></dialog>
+<!-- No sound: picture-only for the child (try again, or the house); one line for the adult -->
+<dialog id="noSoundDialog" class="p-dialog p-nosound" aria-label="Pas de son">
+  <div class="p-nosound-art" aria-hidden="true"><img src="assets/storybook/paillette-et-caneton.svg" alt=""><span>🔇</span></div>
+  <button id="noSoundRetry" class="p-nosound-retry" type="button" aria-label="Réessayer le son"><span aria-hidden="true">🔊</span><b aria-hidden="true">↻</b></button>
+  <button id="noSoundHome" class="p-pause-home" type="button" aria-label="Retour à la maison"><span aria-hidden="true">🏠</span></button>
+  <p class="p-nosound-adult">Pour les parents&nbsp;: le son ne marche pas (volume, bouton silencieux, connexion&nbsp;?). La mission attend&nbsp;; les réponses données sans le son ne comptent pas.</p>
+</dialog>
+<!-- Reading aloud with a grown-up: the child hears « Va chercher un grand »; the list opens behind the adults' gate -->
+<dialog id="grownDialog" class="p-dialog"><div class="grown-gate"></div><div class="grown-body" hidden><h2>Avec un grand</h2><p>Votre enfant lit chaque mot à voix haute. Touchez ✓ quand un mot est bien lu. S’il bloque, lisez-le ensemble : ce n’est pas un test.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></div></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=p4-4"></script>
+<script type="module" src="js/parcours/app.js?v=p4-i1"></script>
 </body>
 </html>

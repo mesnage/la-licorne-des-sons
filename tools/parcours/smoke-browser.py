@@ -1,4 +1,5 @@
 """Browser smoke test of parcours.html: first run, one mission end to end, resume after reload, parent area.
+Plays as the child with the debug-only voice fixture (?debug&voiced: planned clips count as recorded and are silent).
 python3 tools/parcours/smoke-browser.py --url http://localhost:8090/parcours.html --shots /tmp/shots [--days 1,12,45]
 """
 import argparse, os, sys, time, json
@@ -12,6 +13,7 @@ ap.add_argument('--browser-path', default=None)
 args = ap.parse_args()
 os.makedirs(args.shots, exist_ok=True)
 errors = []
+failures = []
 
 def shot(page, name):
     page.screenshot(path=os.path.join(args.shots, name + '.png'))
@@ -22,7 +24,7 @@ with sync_playwright() as p:
     page = ctx.new_page()
     page.on('pageerror', lambda e: errors.append('pageerror: ' + str(e) + ' @ ' + (e.stack or '').split('\n')[1].strip() if getattr(e, 'stack', None) else 'pageerror: ' + str(e)))
     page.on('console', lambda m: errors.append('console: ' + m.text) if m.type == 'error' else None)
-    page.goto(args.url + '?debug', wait_until='networkidle')
+    page.goto(args.url + '?debug&voiced', wait_until='networkidle')
     page.wait_for_selector('#screenSetup:not([hidden])', timeout=8000)
     shot(page, '01-setup')
     page.click('#setupStart')
@@ -72,22 +74,37 @@ with sync_playwright() as p:
                 time.sleep(1.5)
                 idx2 = page.evaluate("() => window.__parcours.run.index")
                 report['resume'] = [idx, idx2]
+                if idx != idx2:
+                    failures.append(f'resume after reload: index {idx} -> {idx2}')
             n += 1
         page.wait_for_selector('#screenEnd:not([hidden])', timeout=15000)
         time.sleep(0.8)
         shot(page, f'd{day:03d}-zz-end')
-        report[day] = {'steps': n, 'formats': list(seen)}
+        end = page.evaluate("""() => ({ title: document.querySelector('#endTitle').textContent, sticker: !document.querySelector('#endSticker').hidden,
+          gems: document.querySelector('#endGems').hidden ? null : Number(document.querySelector('#endGems').textContent.match(/\\d+/)[0]),
+          done: window.__parcours.store.profile.done[%d], current: window.__parcours.store.profile.current, next: window.__parcours.store.nextDay() })""" % day)
+        report[day] = {'steps': n, 'formats': list(seen), 'end': {k: end[k] for k in ('title', 'gems', 'next')}}
+        if not (end['title'] == 'Belle aventure !' and end['sticker'] and end['gems'] is not None and end['gems'] >= 1 and end['done'] and end['done'].get('scored', 0) >= 1
+                and end['current'] is None and end['next'] == day + 1):
+            failures.append(f'mission {day}: end screen or saved state wrong {json.dumps(end, ensure_ascii=False)[:200]}')
     page.evaluate("() => document.querySelector('[data-home]').click()")
     page.click('#btnParent')
     page.wait_for_selector('#gateDialog[open]')
-    ans = page.evaluate("() => { const q = document.querySelector('.gate-q').textContent.match(/(\\d+) \\+ (\\d+)/); return Number(q[1]) + Number(q[2]); }")
-    page.click(f".gate-a button:text-is('{ans}')")
+    num = page.evaluate("""async () => { const m = await import('./js/parcours/insights.js'); const t = document.querySelector('.gate-q').textContent;
+      for (let n = 100; n < 1000; n++) if (t.includes('«\\u00a0' + m.frenchNumber(n) + '\\u00a0»')) return String(n); return null; }""")
+    for dgt in num:
+        page.click(f".gate-key:text-is('{dgt}')")
     page.wait_for_selector('#screenParent:not([hidden])')
     shot(page, 'p1-week')
+    week = page.evaluate("() => document.querySelector('#parentBody').innerText")
     page.click('[data-ptab=sounds]'); shot(page, 'p2-sounds')
     page.click('[data-ptab=settings]'); shot(page, 'p3-settings')
+    # the week shows the missions just played, and one action
+    if 'À faire cette semaine' not in week or 'mission' not in week:
+        failures.append('parents\' week view incomplete: ' + week[:120])
     report['errors'] = errors
+    report['failures'] = failures
     print(json.dumps(report, ensure_ascii=False))
     b.close()
-# page errors fail the run (the 404 of a not-yet-generated voice manifest is expected)
-sys.exit(1 if any(e.startswith('pageerror') for e in errors) else 0)
+# page errors and wrong outcomes fail the run
+sys.exit(1 if failures or any(e.startswith('pageerror') for e in errors) else 0)

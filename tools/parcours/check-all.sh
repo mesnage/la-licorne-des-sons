@@ -1,23 +1,40 @@
 #!/usr/bin/env bash
-# Every check of the 100-mission path before playing with the child: node tests, the two browser suites and the
-# stress test (interruptions, taps, reloads, failures, five screen sizes, memory, all 100 missions).
+# Every check of the 100-mission path before playing with the child: content build, voice gate, node tests, the
+# offline list, lint, the browser suites (smoke, extras, state flows and safety paths, presence, stress, the crawl of
+# child steps at five sizes: target sizes, nothing hidden, voice matches screen) and the offline test.
+# The crawl plays 25 missions spread over the seven worlds and the four workshops by default; CRAWL=full plays all 100.
 # Needs Python 3 with Playwright and Chrome (--browser-path on macOS:
 #   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"). Exit code 0 = ready.
+#   PORT=8783 bash tools/parcours/check-all.sh [browser]     (the offline test uses PORT + 10: it stops its own server)
 set -u
 cd "$(dirname "$0")/../.."
 BROWSER="${1:-/usr/bin/google-chrome}"
-PORT=8765
-python3 -m http.server "$PORT" >/dev/null 2>&1 &
+PORT="${PORT:-8765}"
+python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT
 sleep 1
 URL="http://localhost:$PORT/parcours.html"
 fail=0
-run() { echo "== $1"; shift; "$@" > /tmp/parcours-check.log 2>&1 || { fail=1; tail -20 /tmp/parcours-check.log; }; }
+LOG=$(mktemp /tmp/parcours-check.XXXXXX)
+run() { echo "== $1"; shift; "$@" > "$LOG" 2>&1 || { fail=1; tail -20 "$LOG"; }; }
 run "content build" python3 tools/parcours/build_runtime.py
-run "node tests" node --test tools/parcours/parcours.test.mjs
+run "voice gate (locked missions, recording queue)" python3 tools/parcours/voice_gate.py
+python3 tools/parcours/voice_gate.py 2>/dev/null | sed -n '2,6p'
+run "node tests" node --test tools/parcours/*.test.mjs
+run "offline list up to date" node tools/parcours/offline_files.mjs --check
+if command -v eslint >/dev/null 2>&1; then
+  run "eslint (parcours, service worker)" eslint js/parcours tools/parcours/*.mjs sw.js
+else
+  echo "== eslint not installed: skipped"
+fi
 run "smoke (missions 1, 12, 45)" python3 tools/parcours/smoke-browser.py --url "$URL" --browser-path "$BROWSER" --days 1,12,45 --shots /tmp/parcours-shots
 run "extras (workshops, wheel, bedroom)" python3 tools/parcours/smoke-extra.py --url "$URL" --browser-path "$BROWSER"
+run "flows (voice guard, workshop, pause clock, final walk, no sound, old browsers, parents, backup)" python3 tools/parcours/flows-browser.py --url "$URL" --browser-path "$BROWSER"
+run "presence (taps, lanterns, music buses, beats)" python3 tools/parcours/presence-browser.py --url "$URL" --browser-path "$BROWSER"
 run "stress (all scenarios)" python3 tools/parcours/stress-browser.py --url "$URL" --browser-path "$BROWSER"
+run "crawl (${CRAWL:-sample} missions + workshops, five sizes: targets, nothing hidden, voice matches screen)" python3 tools/parcours/crawl-browser.py --url "$URL" --browser-path "$BROWSER"
+run "offline (install, no network, deployment)" python3 tools/parcours/offline-browser.py --port $((PORT + 10)) --browser-path "$BROWSER"
+rm -f "$LOG"
 if [ $fail -eq 0 ]; then echo "ALL CHECKS PASSED"; else echo "SOME CHECKS FAILED"; fi
 exit $fail

@@ -14,7 +14,7 @@ except ImportError:  # frequency checks disabled
     HAVE_WF = False
     def zf(w, lang):
         return 0.0
-from segment import segment, available_day, SKILL_DAY, FUNCTION_WORDS, tiles, strip
+from segment import segment, available_day, SKILL_DAY, FUNCTION_WORDS, tiles, strip, sound_key, tile_ph
 from content_w1_w2 import W1, W2
 from content_w3_w4 import W3, W4
 from content_w5_w7 import W5, W6, W7
@@ -22,6 +22,10 @@ from content_w5_w7 import W5, W6, W7
 WORLDS = [W1, W2, W3, W4, W5, W6, W7]
 TITLES = ['La Prairie', 'La Forêt', 'La Rivière', 'Les Montagnes', 'Le Village', 'La Bibliothèque', 'Le Château']
 MISSIONS = [m for w in WORLDS for m in w]
+# the narrated layer (narration, question, options and their pictures, word of the day, home activity, hook) comes from
+# the reviewed stories; the content files keep the child-read data (words, sentences, models, oral games)
+import stories_v2 as STORIES_V2
+STORIES_V2.apply(MISSIONS)
 # rebus/picture words allowed in child-read text before they are decodable (shown as picture + word)
 REBUS = {'paillette'}
 CONFUSABLE = [('f', 'v'), ('ch', 'j'), ('t', 'd'), ('p', 'b'), ('on', 'an'), ('an', 'en'), ('c', 'g'), ('s', 'z')]
@@ -33,6 +37,9 @@ def tokens(sentence):
     return [t.replace('§', '+') for t in re.findall(r"[A-Za-zÀ-ÿ'§]+", s)]
 
 errors, warnings = [], []
+# oral games: two « non » words for first/last-sound games, a blending game in missions 1-30 (oral_check.complete)
+from oral_check import complete as _complete_oral
+_complete_oral(MISSIONS)
 seen_sentences = {}
 day_of = {}
 for wi, world in enumerate(WORLDS):
@@ -141,26 +148,296 @@ for m in MISSIONS:
         if zf(p, 'fr') >= 1.0: errors.append(f"D{m['day']:03d} pseudo '{p}' is a French word")
         if available_day(p) > m['day']: errors.append(f"D{m['day']:03d} pseudo '{p}' not decodable")
 
+# ---- invented words follow French spelling (no « n » before p/b/m, no ambiguous final « il »)
+from foils import phonotactic_errors, blind_pattern, matches, first_last, substitute, toks, skill_tiles, RUDE, IRREGULAR
+for m in MISSIONS:
+    for p in m['pseudo']:
+        for e in phonotactic_errors(p):
+            errors.append(f"D{m['day']:03d} pseudo '{p}': {e}")
+
+# ---- diagnostic foils for « read, then choose the voice » (F5 real words, F7 invented words): see foils.py
+FOILS_PATH = os.path.join(HERE, 'foils_frozen.json')
+FOILS_FROZEN = json.load(open(FOILS_PATH, encoding='utf-8')) if os.path.exists(FOILS_PATH) else {}
+GENERATED = set()           # invented foils (need a recording)
+_fbank = []                 # (text, pseudo) in mission order
+_taken = {strip(w.rstrip('+')).lower() for m in MISSIONS for w in m['words']} | {p for m in MISSIONS for p in m['pseudo']}
+foils_used = {}           # mission:word -> invented foils it uses (written back to foils_frozen.json)
+
+def _gdist(a, b):
+    d = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, d[0] = d[0], i
+        for j, y in enumerate(b, 1):
+            prev, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, prev + (x != y))
+    return d[-1]
+
+def select_foils(m, w, pseudo):
+    d, P = m['day'], toks(w)
+    G = m['new'] if m['kind'] == 'NEW' and skill_tiles(w, m['new']) else None
+    key = f"{d}:{w.rstrip('+')}"
+    hk = sound_key(P)
+    pool = [t for t, ps in _fbank if (ps or not pseudo) and t.rstrip('+') != w.rstrip('+').lower() and sound_key(toks(t)) != hk]
+    pool = sorted(set(pool), key=lambda t: (_gdist(toks(t), P), t))
+    chosen, keys = [], {hk}
+    def take(t):
+        k = sound_key(toks(t))
+        if t and k not in keys:
+            chosen.append(t); keys.add(k); return True
+        return False
+    frozen = FOILS_FROZEN.get(key, [])
+    seg = [(g, sk) for g, sk in segment(w) if g]
+    sounded = [i for i, (g, sk) in enumerate(seg) if tile_ph(g, sk)]
+    def invent(gi, ok):
+        """An invented foil changing tile `gi`: the frozen one if it still fits, else a new one (frozen afterwards)."""
+        for f in [f for f in frozen if f not in chosen and ok(f)] or [f for f in substitute(w.rstrip('+'), gi, d, zf, _taken) if ok(f)]:
+            if take(f):
+                GENERATED.add(f); _taken.add(f); _fbank.append((f, True)); foils_used.setdefault(key, []).append(f)
+                return True
+        return False
+    # 1. differs only at the new sound (blind reader)
+    if G:
+        pat = blind_pattern(w, G)
+        alts = [t for t in pool if matches(pat, toks(t))]
+        alts.sort(key=lambda t: (not first_last(P, toks(t)), _gdist(toks(t), P)))
+        if not (alts and take(alts[0])):
+            invent(skill_tiles(w, G)[0], lambda f: matches(pat, toks(f)))
+        # a second foil that differs only at the new sound, when the game already has one (no new recording)
+        for t in alts[1:]:
+            if first_last(P, toks(t)) and take(t):
+                break
+    # 2. starts and ends like the target (first-and-last-letter reader)
+    if len(P) >= 3 and not any(first_last(P, toks(t)) for t in chosen):
+        fl = [t for t in pool if first_last(P, toks(t))]
+        if not any(take(t) for t in fl):
+            inner = [i for i in sounded[1:-1] if not (G and i in skill_tiles(w, G))] or sounded[1:-1]
+            for gi in sorted(inner, key=lambda i: -SKILL_DAY.get(seg[i][1], 0)):
+                if invent(gi, lambda f: first_last(P, toks(f))):
+                    break
+    # 3. the closest other words complete the choice (and give some variety from one game to the next)
+    for t in pool:
+        if len(chosen) >= 4:
+            break
+        take(t)
+    return chosen
+
+for m in MISSIONS:
+    for w in m['words']:
+        if strip(w.rstrip('+')).lower() not in FUNCTION_WORDS:   # « chantent+ » keeps its mark: silent -ent
+            _fbank.append((strip(w).lower() + ('+' if w.endswith('+') else ''), False))
+    for p in m['pseudo']:
+        _fbank.append((p, True))
+    m['voice_foils'] = {}
+    for w in m['words']:
+        if len(toks(w)) >= 1:
+            m['voice_foils'][w.rstrip('+')] = select_foils(m, w, False)
+    for p in m['pseudo']:
+        m['voice_foils'][p] = select_foils(m, p, True)
+for k, fs in foils_used.items():
+    for f in fs:
+        if phonotactic_errors(f) or f in RUDE or f in IRREGULAR or available_day(f) > int(k.split(':')[0]):
+            errors.append(f'invented foil {f!r} for {k} breaks the rules')
+if HAVE_WF and foils_used != FOILS_FROZEN:
+    fresh = sum(len([f for f in v if f not in FOILS_FROZEN.get(k, [])]) for k, v in foils_used.items())
+    json.dump(dict(sorted(foils_used.items(), key=lambda kv: (int(kv[0].split(':')[0]), kv[0]))), open(FOILS_PATH, 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=0)
+    warnings.append(f'foils_frozen.json updated: {fresh} new invented foils (to record)')
+
+# ---- sentence variants (F8): real, grammatical, one word changed, never a homophone (learning sciences W1)
+from content_variants import VARIANTS
+from segment import phonemes as _phon
+def _sound(tok):
+    p = _phon(tok.lower())
+    return sound_key(p) if p is not None else tok.lower()
+_used_variants = set()
+for m in MISSIONS:
+    if m['kind'] == 'BOOK':
+        continue
+    for sent in m['story']:
+        clean = sent.replace('+', '')
+        vs = VARIANTS.get(clean)
+        if not vs or len(vs) != 2 or len(set(vs)) != 2:
+            errors.append(f"D{m['day']:03d} sentence « {clean} » needs two variants in content_variants.py"); continue
+        _used_variants.add(clean)
+        a = tokens(clean)
+        for v in vs:
+            b = tokens(v)
+            diff = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+            if len(a) != len(b) or len(diff) != 1:
+                errors.append(f"D{m['day']:03d} variant « {v} » must differ from « {clean} » by exactly one word"); continue
+            x, y = a[diff[0]], b[diff[0]]
+            if re.sub(r"[\w'’]", '', v) != re.sub(r"[\w'’]", '', clean):
+                errors.append(f"D{m['day']:03d} variant « {v} »: punctuation must stay the same")
+            if _sound(x) == _sound(y):
+                errors.append(f"D{m['day']:03d} variant « {v} »: « {y} » sounds like « {x} »")
+            known = y.lower() in all_words or (HAVE_WF and zf(y.lower(), 'fr') >= 2.0) or y in ('Lulu', 'Lili', 'Momo', 'Nina', 'Fifi', 'Nono', 'Sami', 'Julie')
+            if not known:
+                errors.append(f"D{m['day']:03d} variant « {v} »: « {y} » is not a word a child knows")
+            if y.lower() in FUNCTION_WORDS or x.lower() in ('le', 'la', 'les', 'un', 'une', 'des', 'du', "l'"):
+                errors.append(f"D{m['day']:03d} variant « {v} »: an article never changes (agreement)")
+for k in set(VARIANTS) - _used_variants:
+    errors.append(f'content_variants.py: « {k} » is not a child-read sentence any more')
+
+# ---- explanations (pedagogy W6): blend with sounds, never letter names (« l et a, ça fait la » is read « èl et a »);
+# « collées » means two letters / one sound, so clusters are « deux lettres qui se suivent »; definitions are sentences
+for m in MISSIONS:
+    t = m['model'] or ''
+    if re.search(r"\b[a-zéè]{1,2} et [a-zéè]{1,2}\s*(, ça fait|:)\s*«", t) or re.search(r"\b[a-zé]{1,2} et [aeiouéè], « ", t):
+        errors.append(f"D{m['day']:03d} model blends letter names: {t}")
+    if m['new'] in ('CL1', 'CL2', 'CL3') and 'collé' in (t + m['title']).lower():
+        errors.append(f"D{m['day']:03d} « collées » is for two letters that make one sound, not for {m['new']}")
+    if re.search(r'\b(voyelles?|consonnes?)\b', t) and not re.search(r'\b(voyelles?|consonnes?), des lettres comme', t):
+        errors.append(f"D{m['day']:03d} model uses « voyelle/consonne » without saying what it is")
+    if m['vocab'] and not m['vocab'][1].startswith('=') and re.match(r"(qui|elle|il|des|les|quand)\b", m['vocab'][1]):
+        errors.append(f"D{m['day']:03d} definition « {m['vocab'][0]}, c'est {m['vocab'][1]} » is not a French sentence")
+
+# ---- the held-out test words (H1, H7) never appear in writing in the game (learning sciences W6)
+_held = json.load(open(os.path.join(HERE, 'heldout.json'), encoding='utf-8'))
+_held_words = {w.lower() for k in ('H1', 'H7') for w in _held[k]['real'] + _held[k]['invented']}
+for m in MISSIONS:
+    written = m['words'] + m['story'] + [m['a']] + m['foils'] + [m['title']] + (list(m['vocab'][:2]) if m['vocab'] else [])
+    for t in written:
+        for tok in tokens(t):
+            if strip(tok.rstrip('+')).lower() in _held_words:
+                errors.append(f"D{m['day']:03d} « {tok} » is a held-out test word shown in writing ({t})")
+
+# ---- words a five-year-old knows (F9 « vrai mot »): every entry is a child-read word
+from content_known import KNOWN
+for k in sorted(KNOWN - all_words):
+    errors.append(f'content_known.py: « {k} » is not a child-read word')
+
+# ---- tile sounds = pronunciation (pedagogy W2): every tiled word, invented word and foil says what pron.json says
+PRON = json.load(open(os.path.join(HERE, 'pron.json'), encoding='utf-8'))['words']
+def check_pron(w, where):
+    from segment import phonemes as _ph
+    got = _ph(w)
+    key = w.rstrip('+')
+    if got is None:
+        errors.append(f'{where} « {key} »: a tile cannot be read {segment(w)}')
+    elif key not in PRON:
+        errors.append(f'{where} « {key} »: no confirmed pronunciation in pron.json (tiles say « {" ".join(got)} »)')
+    elif ' '.join(got) != PRON[key]:
+        errors.append(f'{where} « {key} »: tiles say « {" ".join(got)} », pron.json says « {PRON[key]} »')
+
 # ---- dictation (build) items with distractor tiles
 CONF_TILE = {'u': 'ou', 'ou': 'u', 'b': 'd', 'd': 'b', 'p': 'b', 't': 'd', 'f': 'v', 'v': 'f', 'ch': 'j', 'j': 'ch',
-             'on': 'an', 'an': 'on', 'in': 'an', 'en': 'an', 'é': 'è', 'è': 'é', 'o': 'au', 'au': 'o', 'eau': 'au',
+             'on': 'an', 'an': 'on', 'in': 'an', 'en': 'on', 'é': 'i', 'è': 'a', 'o': 'ou', 'au': 'ou', 'eau': 'ou',
              'm': 'n', 'n': 'm', 'l': 'r', 'r': 'l', 'i': 'é', 'a': 'o', 's': 'ss', 'ss': 's', 'c': 'g', 'g': 'c',
-             'oi': 'ou', 'ai': 'è', 'eu': 'ou', 'gn': 'n', 'qu': 'c', 'ain': 'in', 'oin': 'oi', 'un': 'in', 'ph': 'f'}
+             'oi': 'ou', 'ai': 'a', 'eu': 'ou', 'gn': 'n', 'qu': 'g', 'ain': 'an', 'oin': 'oi', 'un': 'on', 'ph': 'v'}
+SILENT_CONS = {'silent_final', 'ent_verb'}
+
+def spells_same(tiles_, i, d):
+    """True when tile i replaced by d still reads like the word: a homophone spelling (« dant » for « dent »)."""
+    w2 = ''.join(tiles_[:i] + [d] + tiles_[i + 1:])
+    from segment import phonemes as _p
+    a, b = _p(''.join(tiles_)), _p(w2)
+    return b is not None and sound_key(a) == sound_key(b)
+
 for m in MISSIONS:
     d = m['day']
-    cand = [w for w in m['words'] if len(tiles(w)) >= 2 and strip(w) not in FUNCTION_WORDS][:4]
+    # dictation targets the child can spell from the sounds alone: no silent consonant (« chat », « lapins »,
+    # « chantent ») whose letter only memory gives; a final silent e is taught (D33) and its tile is given
+    cand = [w for w in m['words'] if len(tiles(w)) >= 2 and strip(w) not in FUNCTION_WORDS
+            and not any(sk in SILENT_CONS for _, sk in segment(w))][:4]
     build = []
     for w in cand[:3]:
         t = tiles(w)
         dis = []
         for g in t:
             c = CONF_TILE.get(g)
-            if c and available_day((c + 'a') if c[0] not in 'aeiouéèêy' else ('l' + c)) <= d and c not in t and c not in dis:
+            if c and available_day((c + 'a') if c[0] not in 'aeiouéèêy' else ('l' + c)) <= d and c not in t and c not in dis \
+                    and not any(spells_same(t, i, c) for i in range(len(t))):
                 dis.append(c)
         build.append({'word': w, 'tiles': t, 'distractors': dis[:2]})
     m['build'] = build
     if m['kind'] in ('NEW', 'PRACTICE') and d >= 5 and not any(b['distractors'] for b in build):
         warnings.append(f'D{d:03d} no distractor tile available')
+    for b in build:   # re-check what is offered (pedagogy W7): never a homophone spelling, never a silent letter
+        if any(sk in SILENT_CONS for _, sk in segment(b['word'])):
+            errors.append(f"D{d:03d} dictation « {b['word']} » has a silent consonant")
+        for c in b['distractors']:
+            if any(spells_same(b['tiles'], i, c) for i in range(len(b['tiles']))):
+                errors.append(f"D{d:03d} dictation « {b['word']} »: tile « {c} » spells the same sounds")
+
+# ---- rich stories (stories_v2.py, B2; pedagogy W9, W10): length, inference, Paillette, voice, options, words of the day
+SW = STORIES_V2.STORIES
+_words = lambda s: [t for t in s.split() if re.search(r'\w', t)]
+_unquoted = lambda s: re.sub(r'«[^»]*»', '', s)
+FIRST_PERSON = re.compile(r"\b(je|me|moi|mon|ma|mes|nous|notre|nos)\b|\b[jm]['’]", re.I)
+ARTICLES = {'le', 'la', 'les', 'un', 'une', 'des', 'du', "l'", 'au', 'aux'}
+if sorted(SW) != list(range(1, 101)):
+    errors.append('stories_v2.py: STORIES must have the days 1 to 100')
+for i, w in enumerate(WORLDS):
+    sw = STORIES_V2.WORLDS[i + 1]
+    if sw['missions'] != (w[0]['day'], w[-1]['day']):
+        errors.append(f"stories_v2.py: world {i + 1} covers {sw['missions']}, the content files {w[0]['day']}-{w[-1]['day']}")
+    if not all(sw.get(k) for k in ('name', 'landmark', 'spine', 'habitat')):
+        errors.append(f'stories_v2.py: world {i + 1} needs a name, a landmark, a spine and a habitat')
+for m in MISSIONS:
+    d, s = m['day'], SW[m['day']]
+    n = len(_words(s['narr']))
+    if not 30 <= n <= 55:
+        errors.append(f'D{d:03d} narration has {n} words (30-55)')
+    if s['qtype'] not in ('literal', 'inference', 'vocabulary'):
+        errors.append(f"D{d:03d} question type « {s['qtype']} »")
+    if len(_words(s['hook'])) > 16 or re.search(r'[.!?…](?=\s+\S)', s['hook'].strip()):
+        errors.append(f"D{d:03d} hook must be one short sentence: {s['hook']}")
+    # the narrator tells the story; Paillette never speaks in words (quoted speech of other characters is fine)
+    for field, text in [('narr', s['narr']), ('hook', s['hook']), ('q', s['q']), ('def', s['vocab'][1])] + [('option', o) for o in [s['a'], *s['foils']]]:
+        if FIRST_PERSON.search(_unquoted(text)):
+            errors.append(f'D{d:03d} {field} speaks in the first person: {text}')
+    # one clearly right answer: three different options that never sound alike, not even with another article
+    opts = [s['a'], *s['foils']]
+    if len(s['foils']) != 2 or len({o.lower() for o in opts}) != 3:
+        errors.append(f'D{d:03d} story options must be one answer and two different foils: {opts}')
+    heard = [tuple(_sound(t) for t in tokens(o)) for o in opts]
+    bare = [tuple(_sound(t) for t in tokens(o) if t.lower() not in ARTICLES) for o in opts]
+    if len(set(heard)) != 3 or len(set(bare)) != 3:
+        errors.append(f'D{d:03d} story options sound alike: {opts}')
+    for o in opts:
+        if len(_words(o)) > 6:
+            errors.append(f'D{d:03d} option « {o} » is longer than six words')
+    # the word of the day is in its own story, then in at least two later ones (the last two days: in every later
+    # story, and in the finale lines)
+    rx = re.compile(STORIES_V2.vocab_pattern(s['vocab'][0]), re.I)
+    if not rx.search(s['narr']):
+        errors.append(f"D{d:03d} word of the day « {s['vocab'][0]} » is not in its narration")
+    later = STORIES_V2.reuses(d)
+    finale = [k for k, (tag, t) in STORIES_V2.LINES.items() if tag.startswith('finale') and rx.search(t)]
+    if (len(later) < 2) if d <= 98 else (len(later) + len(finale) < 101 - d):
+        errors.append(f"D{d:03d} word of the day « {s['vocab'][0]} » comes back in {len(later)} later narrations {later}")
+    # worlds 1-2 (pre-readers): a picture on every option, three different pictures
+    if d <= 28:
+        p = s['pics'] or {}
+        pics = [p.get('a'), *p.get('foils', [])]
+        if len(pics) != 3 or not all(pics) or len(set(pics)) != 3:
+            errors.append(f'D{d:03d} story options need three different pictures (worlds 1-2): {p}')
+    elif s['pics'] and len({s['pics']['a'], *s['pics']['foils']}) != 3:
+        errors.append(f'D{d:03d} story pictures must differ')
+inf = sum(SW[d]['qtype'] == 'inference' for d in SW)
+if inf < 30:
+    errors.append(f'only {inf} inference questions in the stories (at least 30 %)')
+with_p = sum('Paillette' in SW[d]['narr'] for d in SW)
+if with_p < 80:
+    errors.append(f'Paillette is in {with_p} narrations (at least 80)')
+# no picture strategy: a picture seen in three or more choices of worlds 1-2 is right in at most two thirds of them
+_seen, _right = {}, {}
+for d in range(1, 29):
+    p = SW[d]['pics']
+    _right[p['a']] = _right.get(p['a'], 0) + 1
+    for x in [p['a'], *p['foils']]:
+        _seen[x] = _seen.get(x, 0) + 1
+for x, k in _seen.items():
+    if k >= 3 and _right.get(x, 0) * 3 > k * 2:
+        errors.append(f'picture {x} is the right answer in {_right[x]} of its {k} story choices (worlds 1-2)')
+# no yes/no strategy: the answer is the only « oui » (or the only « non ») in at most half of the yes/no questions
+_yn = [d for d in SW if all(re.match(r'(oui|non)\b', o) for o in [SW[d]['a'], *SW[d]['foils']])]
+_lone = [d for d in _yn if [o.split(',')[0] for o in SW[d]['foils']].count(SW[d]['a'].split(',')[0]) == 0]
+if len(_lone) * 2 > len(_yn):
+    errors.append(f'the answer is the lone « oui » or « non » in {len(_lone)} of {len(_yn)} yes/no story questions: {_lone}')
+# yesterday's word is recalled by its picture: every word of the day has its own picture
+_vp = [SW[d]['vocab'][2] for d in SW]
+for x in sorted({x for x in _vp if _vp.count(x) > 1}):
+    errors.append(f'picture {x} is used by two words of the day')
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

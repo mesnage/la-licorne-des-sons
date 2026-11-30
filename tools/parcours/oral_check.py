@@ -11,19 +11,10 @@ Oral games are heard, never read, so they must follow the sounds, not the spelli
 - « un ou plusieurs »: the two forms must not sound the same (« il chante » / « ils chantent »).
 Run: python3 tools/parcours/oral_check.py   (exit 1 on any error; imported by validate.py)
 """
-import sys
-from segment import segment
+import sys, os, json, zlib
+from segment import segment, tile_ph, sound_key, SKILL_DAY
 
-PH = {
-    'a': 'a', 'i': 'i', 'o': 'o', 'au': 'o', 'eau': 'o', 'u': 'y', 'ou': 'u', 'é': 'e', 'er_final': 'e', 'ez_final': 'e',
-    'è': 'E', 'ê': 'E', 'ai': 'E', 'ei': 'E', 'e_closed': 'E', 'e_schwa': '@', 'eu': '2', 'on': 'O~', 'an': 'A~',
-    'en': 'A~', 'in': 'E~', 'un': 'E~', 'ain': 'E~', 'ein': 'E~', 'ien': 'jE~', 'oin': 'wE~', 'oi': 'wa', 'ill': 'j',
-    'b': 'b', 'c': 'k', 'qu': 'k', 'd': 'd', 'f': 'f', 'ph': 'f', 'g': 'g', 'g_soft': 'Z', 'j': 'Z', 'l': 'l', 'm': 'm',
-    'n': 'n', 'p': 'p', 'r': 'R', 's': 's', 'ss': 's', 'c_soft': 's', 'ç': 's', 's_z': 'z', 't': 't', 'v': 'v',
-    'ch': 'S', 'gn': 'J',
-}
-VOWELS = {'a', 'i', 'o', 'y', 'u', 'e', 'E', '@', '2', 'O~', 'A~', 'E~', 'wa', 'jE~', 'wE~'}
-NASAL_M = {'am': 'A~', 'em': 'A~', 'om': 'O~', 'im': 'E~', 'um': 'E~'}
+VOWELS = {'a', 'i', 'o', 'y', 'u', 'e', 'E', '@', '2', 'O~', 'A~', 'E~'}
 # target names used in the content -> phoneme
 TARGET = {'a': 'a', 'i': 'i', 'o': 'o', 'u': 'y', 'ou': 'u', 'é': 'e', 'è': 'E', 'on': 'O~', 'an': 'A~', 'in': 'E~',
           'eu': '2', 'oi': 'wa', 'k': 'k', 'c': 'k', 'j': 'Z', 'g': 'g', 's': 's', 'z': 'z', 'f': 'f', 'ch': 'S', 'gn': 'J',
@@ -31,35 +22,26 @@ TARGET = {'a': 'a', 'i': 'i', 'o': 'o', 'u': 'y', 'ou': 'u', 'é': 'e', 'è': 'E
 
 
 def phonemes(word):
-    """Rough phoneme list of a word (silent letters dropped), or None when the segmenter cannot read it."""
+    """Phonemes of a heard word (silent letters dropped, final schwa not said), or None when it cannot be read.
+    Oral words need not be decodable: k, z and a few spellings the reading rules do not teach are accepted."""
     out = []
     for g, skill in segment(word.lower()):
-        if skill in ('e_silent', 'silent_final', 'ent_verb') or not g:
-            continue
-        if skill.startswith('CL'):
-            continue
-        if skill == 'm_nasal':
-            out.append(NASAL_M.get(g, 'A~')); continue
-        if skill == 'ill':
-            # eill / eil -> ɛj, aill -> aj, ill after a consonant -> j (the i is already read), ll after i -> j
-            out += ({'e': ['E', 'j'], 'a': ['a', 'j']}.get(g[0], ['j'])); continue
-        if skill == 'UNKNOWN':
-            if g == 'k':
-                out.append('k'); continue
-            if g in ('z', 'x') and out:      # riz, prix: silent
-                continue
-            if g == 'e':                     # galet: e before final t sounds è
-                out.append('E'); continue
-        if skill == 'double':
-            out.append(PH.get(g[0], g[0])); continue
-        if skill == 'x':
-            out += ['k', 's']; continue
-        p = PH.get(skill)
+        p = tile_ph(g, skill)
         if p is None:
-            return None
-        out.append(p)
-    # a final schwa is not said (« petite » -> petit)
-    while out and out[-1] == '@':
+            if g == 'k':
+                p = ['k']
+            elif g == 'z' and out:            # zèbre, zoo; riz: final z silent
+                p = [] if word.lower().endswith(g) else ['z']
+            elif g == 'z':
+                p = ['z']
+            elif g == 'x' and out:            # prix: silent
+                p = []
+            elif g == 'e':                    # galet: e before final t sounds è
+                p = ['E']
+            else:
+                return None
+        out += p
+    while out and out[-1] == '@':           # a final schwa is not said (« petite » -> petit)
         out.pop()
     return out
 
@@ -76,6 +58,12 @@ def oral_syllables(word):
     for a, b in zip(ph, ph[1:]):
         if a in ('i', 'u', 'y') and b in VOWELS:
             ambiguous = 'i/u/ou before a vowel (one or two syllables)'
+    for i, p in enumerate(ph):
+        # « petit », « cheval », « melon »: a schwa after a single consonant is often dropped (« p'tit »)
+        if p == '@' and 0 < i < len(ph) - 1 and ph[i - 1] not in VOWELS and (i == 1 or ph[i - 2] in VOWELS):
+            ambiguous = 'e after a single consonant (said or dropped: « p\'tit »)'
+    if seg and seg[-1] == 'e_silent' and ph and ph[-1] in ('J', 'j'):
+        ambiguous = 'final -e after gn or ill (often said: « li-gne », « feui-lle »)'
     return n, ambiguous
 
 
@@ -96,6 +84,16 @@ def check_mission(m):
     d = m['day']
     if kind in ('premier son', 'dernier son'):
         t = TARGET.get(target)
+        shown = display_grapheme(m)
+        for i, w in enumerate(items[:2]):
+            # the sound card shows the spelling the mission teaches: the « oui » words must use it (no « f » card
+            # next to « photo », no « o » card next to « auto »)
+            seg = [(g, sk) for g, sk in segment(w.lower()) if g and tile_ph(g, sk)]
+            edge = seg[0][0] if kind == 'premier son' else seg[-1][0]
+            if edge != shown and not (shown in ('é', 'è') and edge in ('é', 'è', 'ê', 'ai', 'ei')):
+                errors.append(f'D{d:03d} {kind}: the card shows « {shown} » but « {w} » spells the sound « {edge} »')
+        if len(items) < 4:
+            errors.append(f'D{d:03d} {kind}: needs two « oui » and two « non » words')
         for i, w in enumerate(items):
             ph = phonemes(w)
             if not ph or not t:
@@ -122,19 +120,114 @@ def check_mission(m):
             errors.append(f'D{d:03d} rime: the intruder « {no} » rhymes with « {ref} »')
     elif kind == 'paires':
         for it in items:
-            a, _, b = it.partition('-')
-            same = phonemes(a) == phonemes(b)
-            if same:
-                errors.append(f'D{d:03d} paires: « {a} » and « {b} » sound the same; the game expects « pas pareil »')
+            same_wanted = '=' in it
+            a, b = it.split('=' if same_wanted else '-')
+            pa, pb = phonemes(a), phonemes(b)
+            if pa is None or pb is None:
+                errors.append(f'D{d:03d} paires: cannot read « {it} »'); continue
+            ka, kb = sound_key(pa).split(), sound_key(pb).split()
+            if same_wanted and ka != kb:
+                errors.append(f'D{d:03d} paires: « {a} » and « {b} » do not sound the same; the game expects « pareil »')
+            if not same_wanted:
+                if ka == kb:
+                    errors.append(f'D{d:03d} paires: « {a} » and « {b} » sound the same; the game expects « pas pareil »')
+                # a real minimal pair: one sound changed, the rest identical (« son / sang », not « fée / fête »)
+                elif len(ka) != len(kb) or sum(x != y for x, y in zip(ka, kb)) != 1:
+                    errors.append(f'D{d:03d} paires: « {a} » / « {b} » is not a minimal pair ({" ".join(pa)} / {" ".join(pb)})')
+            if 'un' in (a, b) and 'in' in (a, b):
+                errors.append(f'D{d:03d} paires: un / in depends on the accent')
     elif kind == 'phrase':
         for s in items:
             if "'" in s or '’' in s:
                 errors.append(f'D{d:03d} phrase: « {s} » has an apostrophe (one word or two?)')
+            ws = s.lower().strip('.!?').split()
+            LIAISON = {'les', 'des', 'mes', 'tes', 'ses', 'ces', 'un', 'mon', 'ton', 'son', 'on', 'ils', 'elles', 'nous',
+                       'vous', 'deux', 'trois', 'petit', 'grand', 'très', 'dans', 'chez', 'sans', 'aux', 'en', 'aucun', 'tout'}
+            for x, y in zip(ws, ws[1:]):
+                if x in LIAISON and y[0] in 'aeiouéèêhy':
+                    errors.append(f'D{d:03d} phrase: « {x} {y} » makes a liaison (the words run together when counted)')
     elif kind == 'un ou plusieurs':
         forms = [phonemes(x.split()[-1]) for x in items]
         if len(items) >= 2 and forms[0] == forms[1] and items[0].split()[0] in ('il', 'elle'):
             errors.append(f'D{d:03d} un ou plusieurs: « {items[0]} » / « {items[1]} » sound the same')
     return errors
+
+
+# the spelling shown on the sound card: the mission's own grapheme when it makes that sound (« qu » in mission 58,
+# « ph » in 94, « c » for /s/ in 77, « er » in 82), otherwise the plain letter of the sound
+SHOWN = {'qu': 'qu', 'c': 'c', 'au': 'au', 'eau': 'eau', 'ph': 'ph', 'c_soft': 'c', 'g_soft': 'g', 'er_final': 'er',
+         'en': 'en', 'ai': 'ai'}
+
+
+def display_grapheme(m):
+    o = m.get('oral')
+    target = o[1] if o else None
+    new = m.get('new')
+    if new in SHOWN and m.get('kind') == 'NEW' and TARGET.get(target) == ''.join(tile_ph(SHOWN[new], new) or []):
+        return SHOWN[new]
+    return {'k': 'c'}.get(target, target)
+
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+
+
+def recorded_pictured():
+    """Pictured words that already have their own recording (the illustrated words of the main game)."""
+    emoji = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emoji.json'), encoding='utf-8'))
+    manifest = json.load(open(os.path.join(ROOT, 'audio', 'manifest.json'), encoding='utf-8'))
+    pics = {}
+    for w, e in emoji.items():
+        pics.setdefault(e, []).append(w)
+    from content_known import KNOWN, ORAL_EXTRA
+    heldout = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'heldout.json'), encoding='utf-8'))
+    held = set(heldout['H7']['real']) | set(heldout['H1']['real'])
+    return sorted(w for w, e in emoji.items() if len(pics[e]) == 1 and 'w:' + w in manifest and ' ' not in w
+                  and phonemes(w) and w in (KNOWN | ORAL_EXTRA) and w not in held)
+
+
+def _pick(cands, salt):
+    return sorted(cands, key=lambda w: zlib.crc32((salt + w).encode()))
+
+
+def complete(missions):
+    """Adds what the authored oral games miss: two « non » words for first/last-sound games (so « oui » and « non »
+    are equally often right), and one blending game (sounds -> picture, foils with the same first sound) in each of
+    missions 1 to 30. Only words that already have a recording and a clear picture are used."""
+    pool = recorded_pictured()
+    used_fusion = set()
+    for m in missions:
+        o = m.get('oral')
+        if o and o[0] in ('premier son', 'dernier son') and len(o[2]) == 3:
+            t = TARGET.get(o[1])
+            first = o[0] == 'premier son'
+            have = set(o[2])
+            def edge(w):
+                p = phonemes(w)
+                return ''.join(p[:2] if first else p[-2:])
+            cands = [w for w in pool if w not in have and t not in edge(w) and len(phonemes(w)) >= 2]
+            m['oral'] = (o[0], o[1], list(o[2]) + _pick(cands, str(m['day']))[:1])
+        if m['day'] <= 30 and not (o and o[0] == 'fusion'):
+            for w in _pick([w for w in pool if 2 <= len(phonemes(w)) <= 4 and w not in used_fusion], 'f' + str(m['day'])):
+                foils = fusion_foils(w, pool)
+                if len(foils) == 2 and phonemes(w)[0] not in ('p', 't', 'k', 'b', 'd', 'g'):   # a sound that can be held
+                    used_fusion.add(w)
+                    m['fusion'] = (w, foils)
+                    break
+    return missions
+
+
+def fusion_foils(w, pool):
+    """Two pictures for a blending game that start with the same sound as the word, the closest first
+    (« plume »: « pluie », « prune »), so the first sound alone never finds the answer (learning sciences W1)."""
+    ph = phonemes(w.replace('-', ''))
+    def common(f):
+        pf = phonemes(f)
+        return next((i for i, (x, y) in enumerate(zip(pf, ph)) if x != y), min(len(pf), len(ph)))
+    foils, keys = [], {sound_key(ph)}
+    for f in sorted(_pick(pool, w), key=lambda f: -common(f)):
+        if f != w.replace('-', '') and phonemes(f)[0] == ph[0] and sound_key(phonemes(f)) not in keys and len(foils) < 2:
+            foils.append(f); keys.add(sound_key(phonemes(f)))
+    return foils
 
 
 def check(missions):

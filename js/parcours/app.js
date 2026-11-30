@@ -1,13 +1,18 @@
 /* Paillette · 100 missions pour apprendre à lire — controller (screens, mission runner, rewards). */
-import { buildMission, buildRemedial, buildPlacement, placementStart, buildWorkshop, workshopOpen, WORKSHOPS, check, STOPS, STOP_LABELS, STOP_ICONS } from './session.js';
+import { buildMission, buildRemedial, buildWorkshop, workshopOpen, WORKSHOPS, check, STOPS, STOP_LABELS, STOP_ICONS } from './session.js';
 import { illustration } from '../illustrations.js';
 import { createStore, dayKey, STORE_KEY } from './store.js';
 import { gateOpen, status } from './mastery.js';
 import { newSeed } from './rng.js';
 import { createRenderer } from './steps.js';
-import { initVoice, speak, stop, sfx, setTestMode, setFast, coverage, has, isTalking } from './voice.js';
+import { doorsFit, onDoors } from './layout.js';
+import { adultGate } from './gate.js';
+import { initVoice, speak, stop, sfx, setTestMode, setFast, coverage, isTalking, clipFiles, voiceInfo, usableFiles, resetFailures, canPlay } from './voice.js';
+import { keysIn, missionNeeds, firstLocked, sessionNeeds } from './voicecheck.js';
 import { openParent } from './parent.js';
-import { logDiag } from './diag.js';
+import { logDiag, logSound } from './diag.js';
+import { registerOffline, keepVoices, persistStorage, onOfflineChange } from './offline.js';
+import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
 
 const $ = s => document.querySelector(s);
@@ -25,6 +30,9 @@ let content, store, renderer, world = null, worldReady = false;
 let run = null; // {session, index, results, sessionId, startedAt, kind, testOk}
 const QS = new URLSearchParams(location.search);
 const FAST = QS.has('debug') && QS.has('fast'), NOWORLD = QS.has('debug') && QS.has('noworld');
+// automated checks only: ?debug&voiced plays the child's flow as if every planned clip were recorded (silent clips,
+// voice.js); &unvoiced=KEY,KEY keeps those clips missing (a mission locked on purpose). Never without ?debug.
+const VOICED = QS.has('debug') && QS.has('voiced') ? (QS.get('unvoiced') || '').split(',').filter(Boolean) : null;
 const rewards = createRewards(safeStorage());
 function safeStorage() { try { return window.localStorage; } catch (e) { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; } }
 
@@ -34,15 +42,13 @@ window.addEventListener('error', e => logDiag(e.message || e.type, where()));
 window.addEventListener('unhandledrejection', e => logDiag(e.reason?.message || e.reason || 'rejection', where()));
 
 /* ---------- flow guard: every delayed action checks the mission is still the same and waits while paused ---------- */
+// adults' test mode (captions, voiceless missions): only with ?test or the parents' switch, which is off by default
 let testOn = false;
-/** Every clip key a mission refers to (words, sentences, options, narration, title…), plus the shared prompts. */
-function missionKeys(m) {
-  const keys = new Set(Object.values(content.prompts));
-  const walk = v => { if (typeof v === 'string') { if (/^(P[A-Z0-9]*|W|w|n|u|SY):/.test(v)) keys.add(v); } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
-  walk(m);
-  return [...keys];
-}
-let paused = false, quitting = false, pausedAt = 0, otherTab = false, begins = 0;
+const testMode = p => QS.has('test') || p?.settings.captions === true;
+/** Every clip key a built session (mission, training, workshop) needs, plus the shared prompts; optional lines
+ * (content.voiceOptional: interface lines, the « pas de son » line) never lock a session. */
+const sessionKeys = session => sessionNeeds(content, session);
+let paused = false, leaving = false, pausedAt = 0, otherTab = false, begins = 0, noSound = false;
 /** Saved half-missions carry the engine version: an older one is restarted instead of resumed. */
 const SESSION_VERSION = 5;
 /** One action per tap: a second tap within 700 ms (double tap, impatient fingers) is ignored. */
@@ -51,34 +57,48 @@ const waiters = [];
 const alive = token => !!token && run === token;
 const whenRunning = () => (paused ? new Promise(r => waiters.push(r)) : Promise.resolve());
 function setPaused(on) { paused = on; if (!on) waiters.splice(0).forEach(r => r()); }
-/** Pause button, Escape, Back and a hidden page all land here. */
+/** A modal dialog; an old browser without showModal gets an open, non-modal one instead of a dead end. */
+function openDialog(d) {
+  if (d.open) return;
+  try { d.showModal(); } catch (e) { d.setAttribute('open', ''); logDiag('showModal: ' + (e.message || e), where()); }
+}
+/** Pause button, Escape, Back and a hidden page all land here. The play clock stops: a pause is never play time. */
 function openPause() {
   if (!run || paused || document.body.dataset.pscreen !== 'screenMission') return;
-  setPaused(true); pausedAt = Date.now(); tick(); stop(); world?.setPaused(true);
-  const d = $('#pauseDialog'); if (!d.open) d.showModal();
+  setPaused(true); leaving = false; pausedAt = Date.now(); tick(); run.tickAt = null; stop(); world?.setPaused(true); ambience.pause();
+  openDialog($('#pauseDialog'));
 }
 function resumeFromPause() {
-  if (!paused) return;
+  if (!paused || noSound) return;
   const d = $('#pauseDialog'); if (d.open) d.close();
   setPaused(false);
   if (!run) return;
   if (otherTab) {
     // progress changed in another window: take it as it is now instead of overwriting it
     otherTab = false;
-    const mine = run.sessionId; store.reload(); run = null;
-    return store.profile?.current?.sessionId === mine ? resume() : home();
+    const mine = run.sessionId, slot = run.slot; store.reload(); run = null;
+    const saved = store.profile?.[slot];
+    return saved?.sessionId === mine ? enterMission(saved, 'ui_resume') : home();
   }
-  run.tickAt = Date.now(); world?.setPaused(false);
+  run.tickAt = Date.now(); world?.setPaused(false); ambience.resume();
   // the answer clock does not count the pause (response times feed the parents' speed per sound)
   if (run.shownAt) run.shownAt += Date.now() - pausedAt;
   if (!run.locked) replay();
 }
 
 /* ---------- the same game in another tab or window ---------- */
+let parentView = null;
 addEventListener('storage', e => {
   if (e.key !== STORE_KEY || !store) return;
-  if (run && document.body.dataset.pscreen === 'screenMission') { otherTab = true; openPause(); note('Paillette joue aussi dans une autre fenêtre.'); return; }
+  if (run && document.body.dataset.pscreen === 'screenMission') {
+    otherTab = true; openPause();
+    // said only when this window is in view (a hidden one would talk over the window she is playing in)
+    const told = tell('ui_othertab'); if (!document.hidden) speak([told]);
+    return;
+  }
   store.reload();
+  // the parents' area stays open and shows the new progress (it never jumps back to the child's home)
+  if (document.body.dataset.pscreen === 'screenParent') { if (store.profile) parentView?.refresh(); else home(); return; }
   if (document.body.dataset.pscreen === 'screenHome') home();
 });
 
@@ -103,21 +123,23 @@ function show(id) {
   document.querySelectorAll('[data-screen]').forEach(s => { s.hidden = s.id !== id; });
   const was = document.body.dataset.pscreen;
   document.body.dataset.pscreen = id;
-  if (id !== 'screenMission') { world?.setPaused(true); $('#caption').hidden = true; }
+  if (id !== 'screenMission') { world?.setPaused(true); $('#caption').hidden = true; ambience.leave(); }
   if (was !== id) syncHistory(id);
 }
 
-/* ---------- sideways phones: question panel on the right, answers as cards (doors would hide behind it) ---------- */
-const sideways = () => innerWidth > innerHeight && innerHeight < 540;
-const narrow = () => innerWidth < 360;  // door signs would be smaller than a finger
+/* ---------- where the answers go: one place per format at a given screen size (UX W4) ----------
+ * Sideways phones put the question panel on the right and narrow phones would get signs smaller than a finger:
+ * there every answer is a card in the panel. Elsewhere the formats whose answers are pictures, letters, thumbs or
+ * voices always use the crossroads doors, whatever the label length (ZWJ emoji included); formats with more than
+ * three answers (claps), story answers and in-panel work (tiles, stones, arrows) always stay in the panel. */
 // the adult's caption floats just above the question panel, whatever its height (never inside it, never over a card)
 if (window.ResizeObserver) new ResizeObserver(() => {
   const r = document.getElementById('pPanel')?.getBoundingClientRect();
   if (r && r.height) document.documentElement.style.setProperty('--panel-h', Math.round(innerHeight - r.top) + 'px');
 }).observe(document.getElementById('pPanel'));
-let layoutSideways = sideways() || narrow();
+let layoutSideways = !doorsFit(innerWidth, innerHeight);
 addEventListener('resize', () => {
-  const now = sideways() || narrow();
+  const now = !doorsFit(innerWidth, innerHeight);
   if (now === layoutSideways) return;
   layoutSideways = now;
   if (run && document.body.dataset.pscreen === 'screenMission') offerDoors([...document.querySelectorAll('#pChoices .p-choice')]);
@@ -127,33 +149,43 @@ const worldOf = d => content.worlds.find(w => w.missions.includes(d));
 
 /* ---------- start ---------- */
 async function boot() {
+  // an old browser was told what it lacks (support.js): nothing more would work there
+  if (window.__parcoursUnsupported) return;
+  registerOffline();
   try {
     content = await (await fetch('content/parcours/parcours-v3.json', { cache: 'no-cache' })).json();
   } catch (e) { $('#bootStatus').textContent = 'Le parcours ne peut pas se charger. Recharge la page.'; return; }
   store = createStore(safeStorage());
   setFast(FAST);
-  await initVoice(content, { showCaption: t => { const c = $('#caption'); c.textContent = t; c.hidden = !t; } });
-  setTestMode(new URLSearchParams(location.search).has('test') || store.profile?.settings.captions !== false);
+  await initVoice(content, { showCaption: t => { const c = $('#caption'); c.textContent = t; c.hidden = !t; }, failure: soundFailed, pretend: VOICED });
+  testOn = testMode(store.profile); setTestMode(testOn);
+  // voices of the missions to come are kept on the device as soon as the offline worker takes over
+  onOfflineChange(s => { if (s.worker === 'ready' && document.body.dataset.pscreen === 'screenHome') keepAhead(); });
   renderer = createRenderer({
     stim: $('#pStim'), choices: $('#pChoices'), actions: $('#pActions'), prompts: content.prompts, heldout: content.heldout.H7,
     answer: (value, button) => answer(value, button), next: () => advance(), doors: buttons => offerDoors(buttons),
     adult: items => store.update(p => p.adult.push({ day: run?.session.day, at: Date.now(), items, heldout: 'H7' }))
   });
+  ambience.attach({ world: () => world, talking: isTalking, paused: () => paused, store: () => store, content: () => content });
   wire();
   if (!store.profile) setupScreen(); else home();
 }
 
 function wire() {
   $('#btnContinue').addEventListener('click', once(() => startNext()));
-  $('#btnParent').addEventListener('click', () => openParent({ content, store, onClose: home, rewards }));
+  $('#btnParent').addEventListener('click', () => { parentView = openParent({ content, store, onClose: home, show, voiceState }); });
   $('#btnBooks').addEventListener('click', () => books());
   $('#btnRoom').addEventListener('click', () => room());
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
   $('#btnPause').addEventListener('click', () => openPause());
   $('#pauseResume').addEventListener('click', () => resumeFromPause());
-  // Escape / the dialog's own close: same as Continuer, unless she chose to stop
-  $('#pauseDialog').addEventListener('close', () => { if (!quitting) resumeFromPause(); });
-  $('#pauseQuit').addEventListener('click', () => { quitting = true; $('#pauseDialog').close(); quitting = false; leaveMission(); setPaused(false); });
+  // Escape / the dialog's own close: same as Continuer, unless she chose to stop (the close event comes later)
+  $('#pauseDialog').addEventListener('close', () => { if (leaving) { leaving = false; return; } resumeFromPause(); });
+  $('#pauseQuit').addEventListener('click', () => { leaving = true; leaveMission(); setPaused(false); $('#pauseDialog').close(); });
+  // no sound: one big « try again » and the house; Escape never closes it
+  $('#noSoundRetry').addEventListener('click', once(() => retrySound()));
+  $('#noSoundHome').addEventListener('click', once(() => { closeNoSound(); leaveMission(); setPaused(false); }));
+  $('#noSoundDialog').addEventListener('cancel', e => e.preventDefault());
   $('#btnReplay').addEventListener('click', () => replay());
   $('#btnHelp').addEventListener('click', () => help());
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', once(() => home())));
@@ -178,35 +210,59 @@ function setupScreen() {
     b.addEventListener('click', () => { picked.has(g.g) ? picked.delete(g.g) : picked.add(g.g); b.classList.toggle('on'); });
     school.append(b);
   });
-  $('#setupWheel').checked = !!localStorage.getItem('licorne.rewards.v1');
+  // the family wheel (food, TV) is a parent's explicit choice: never ticked in advance
+  $('#setupWheel').checked = false;
   $('#setupStart').onclick = () => {
     const p = store.createProfile({ avatar, wheel: $('#setupWheel').checked, limit: Number($('#setupLimit').value), school: [...picked] });
-    testOn = QS.has('test') || p.settings.captions !== false; setTestMode(testOn);
+    testOn = testMode(p); setTestMode(testOn);
+    // a parent is here: ask the browser to keep the progress (never in front of the child)
+    persistStorage();
     home();
     return p;
   };
 }
 
 /* ---------- home ---------- */
+let lockCache = null;
+/** First mission the child cannot start (101: none): one of its clips, or a clip it borrows, is missing or out of date. */
+function lockedFrom() {
+  if (lockCache === null) lockCache = firstLocked(content, usableFiles()) ?? 101;
+  return lockCache;
+}
+const voiceState = () => ({ ...voiceInfo(), lockedFrom: lockedFrom() });
+const voicedDays = new Map();
+/** Can the child play mission d (all its clips usable)? Done missions stay replayable only while this holds. */
+function dayVoiced(d) {
+  if (!voicedDays.has(d)) voicedDays.set(d, !coverage(missionNeeds(content, d)).missing.length);
+  return voicedDays.get(d);
+}
+
 function home() {
-  run = null; stop();
+  run = null; stop(); closeNoSound();
   const p = store.profile;
   if (!p) return setupScreen();
-  testOn = QS.has('test') || p.settings.captions !== false; setTestMode(testOn);
+  testOn = testMode(p); setTestMode(testOn);
+  // a mission finished while she left during the final walk (or a reload): its ending is shown once, now
+  if (p.pendingEnd) return endScreen(p.pendingEnd);
   show('screenHome');
   // Paillette introduces herself the first time the home screen opens (always after a tap on the setup screen)
   if (!p.welcomed) welcome();
   const d = store.nextDay(), m = mission(d), w = worldOf(d);
   const tired = store.minutesToday() >= p.settings.limit && !p.extraToday?.includes(dayKey());
-  $('#homeStorage').hidden = store.persistent;
+  $('#homeStorage').hidden = store.persistent && !store.problem;
+  if (store.problem) $('#homeStorage').textContent = '⚠️ Pour les parents : la progression enregistrée n’a pas pu être lue. Une copie a été gardée : voir Parents › Réglages › Sauvegarde.';
   $('#homeAvatar').textContent = p.avatar;
   $('#homeWorld').textContent = `Monde ${w.n} · ${w.title}`;
   $('#homeMission').textContent = `Mission ${d} · ${m.title}`;
-  // a mission whose voices are missing never starts for the child (captions are for adults, she cannot read them)
-  const cov = coverage(missionKeys(m));
+  // a mission whose voices are missing or out of date never starts for the child (captions are for adults: she
+  // cannot read them); a session also borrows the words of earlier missions, so every one of those is checked too
+  const cov = coverage(missionNeeds(content, d));
   const voiceless = cov.missing.length > 0 && !testOn;
   $('#btnContinue').disabled = tired || voiceless;
   $('#homeTired').hidden = !(tired || voiceless);
+  // a sleeping Paillette says it herself: the child cannot read « Paillette dort » (UX W5)
+  $('#screenHome .p-hero-art').classList.toggle('p-asleep', tired || voiceless);
+  if (tired && p.welcomed) speak([content.prompts.sleep]);
   const doneCount = Object.keys(p.done).length;
   $('#homeProgress').style.setProperty('--p', doneCount + '%');
   $('#homeProgressLabel').textContent = `${doneCount} / 100 missions`;
@@ -218,9 +274,25 @@ function home() {
     b.addEventListener('click', () => { store.select(x.id); home(); }); return b;
   }));
   $('#homeAudio').hidden = !cov.missing.length;
+  const stale = cov.stale.length ? ` dont ${cov.stale.length} à réenregistrer (texte modifié)` : '';
   $('#homeAudio').textContent = voiceless
-    ? `Pour les parents : les voix de la mission ${d} ne sont pas encore prêtes (${cov.missing.length} manquantes). Sur l’ordinateur : python3 tools/parcours/voice_build.py --generate --missions ${d}-${Math.min(100, d + 9)}`
-    : `Mode test : ${cov.missing.length} voix de cette mission restent à générer (sous-titres affichés).`;
+    ? `Pour les parents : les voix de la mission ${d} ne sont pas encore enregistrées (${cov.missing.length} voix${stale}). La mission s’ouvrira dès qu’elles seront ajoutées au jeu.`
+    : `Mode test (adultes) : ${cov.missing.length} voix de cette mission manquent${stale} ; sous-titres affichés.`;
+  keepAhead();
+}
+
+/** Keeps on the device (offline) the clips of the current session first, then of every mission up to a little
+ * ahead of the child: the next one, what the workshops may revise, and the earlier words sessions borrow. */
+let keeping = Promise.resolve(null);
+function keepAhead(first = []) {
+  const p = store.profile; if (!p || FAST) return keeping;
+  const next = store.nextDay(), reached = Math.max(0, ...Object.keys(p.done).map(Number));
+  const upTo = Math.min(100, Math.max(next + 1, reached + 5, 12));
+  const keys = new Set([...first, ...missionNeeds(content, next), ...Object.values(content.prompts)]);
+  content.missions.slice(0, upTo).forEach(x => keysIn(x, keys));
+  Object.values(content.graphemes).forEach(g => { if (g.s && g.day <= upTo) keys.add(g.s); });
+  keeping = keepVoices(clipFiles(keys));
+  return keeping;
 }
 
 /** The four revision workshops, always visible next to the adventure; a workshop opens once it has something to revise. */
@@ -235,17 +307,21 @@ function workshops(p) {
 }
 
 function startWorkshop(w) {
-  const session = buildWorkshop(content, w.id, store.profile, { seed: newSeed() });
-  if (!session.steps.length) return note('Rien à réviser pour l’instant.');
-  // the same rule as missions: no workshop without its voices unless test mode is on
-  const missing = coverage(missionKeys(session)).missing;
-  if (missing.length && !testOn) return note(`Pour les parents : ${missing.length} voix manquantes pour cet atelier.`);
+  // a workshop may revise games a little ahead of the adventure: draw again (a few times) if one has no voice yet
+  let session = null;
+  for (let i = 0; i < 6; i++) {
+    session = buildWorkshop(content, w.id, store.profile, { seed: newSeed() + i });
+    if (testOn || !coverage(sessionKeys(session)).missing.length) break;
+  }
+  // (a workshop opens only once it has something to revise: an empty one is a bug, logged for the parents' diagnostics)
+  if (!session.steps.length) { logDiag('atelier sans exercice : ' + w.id, where()); return; }
   begin(session);
 }
 
 /** Paillette introduces herself once (after a tap, so the audio is unlocked); tapping her plays it again. */
 function welcome() {
   const hero = $('#screenHome .p-hero-art');
+  if (hero.classList.contains('p-asleep')) return speak([content.prompts.sleep]);
   hero.classList.add('talking');
   speak([content.prompts.welcome]).then(() => hero.classList.remove('talking'));
   store.update(p => { p.welcomed = true; });
@@ -274,7 +350,7 @@ function map(box, p) {
       const m = mission(d), done = p.done[d];
       const b = el('button', 'node' + (done ? ' done' : '') + (d === next ? ' current' : '') + (m.kind === 'BOOK' ? ' book' : ''), m.kind === 'BOOK' ? '📕' : String(d));
       b.type = 'button'; b.title = `Mission ${d} · ${m.title}`;
-      b.disabled = !done && d !== next;
+      b.disabled = (!done && d !== next) || (!testOn && !dayVoiced(d));
       b.addEventListener('click', once(() => startMission(d)));
       row.append(b);
     });
@@ -290,8 +366,6 @@ function previousNew(d) {
 
 function startNext() {
   const p = store.profile;
-  // an unfinished workshop is not resumed by the adventure button
-  if (p.current?.session?.kind === 'WORKSHOP') store.update(q => { q.current = null; });
   if (p.current && p.current.v !== SESSION_VERSION) store.update(q => { q.current = null; });
   else if (p.current && !p.current.finished) return resume();
   startMission(store.nextDay());
@@ -303,7 +377,7 @@ function startMission(day) {
   const prev = previousNew(day);
   if (m.kind === 'NEW' && prev && !p.done[day] && !gateOpen(p.skills[prev]) && p.remediations < 2) {
     store.update(q => { q.remediations++; });
-    return begin(buildRemedial(content, day, p, prev, newSeed()), 'Paillette te propose un petit entraînement.');
+    return begin(buildRemedial(content, day, p, prev, newSeed()), 'ui_remedial');
   }
   if (m.kind === 'NEW' && prev && !gateOpen(p.skills[prev]) && p.remediations >= 2)
     store.update(q => { if (!q.flags.some(f => f.skill === prev)) q.flags.push({ at: Date.now(), skill: prev, text: `Le son « ${content.graphemes[prev]?.g || prev} » reste fragile après deux entraînements : prenez 2 minutes avec l’activité « À la maison ».` }); });
@@ -313,26 +387,46 @@ function startMission(day) {
 }
 
 
+/** Workshops have their own slot: opening one never replaces a half-finished mission. */
+const slotOf = session => (session.kind === 'WORKSHOP' ? 'workshop' : 'current');
+
+/** `notice`: the name of a spoken prompt (« ui_resume »…), shown and said when the mission opens. */
 function begin(session, notice) {
+  // last line of the voice guard: the session as built (with the words it borrows) must be fully voiced
+  const cov = coverage(sessionKeys(session));
+  if (cov.missing.length && !testOn) {
+    logDiag(`voix manquantes (${cov.missing.length}) : ${cov.missing.slice(0, 3).join(', ')}`, { step: `${session.day}-start` });
+    home();
+    $('#homeAudio').hidden = false;
+    $('#homeAudio').textContent = `Pour les parents : ${cov.missing.length} voix ne sont pas encore enregistrées pour ${session.kind === 'WORKSHOP' ? 'cet atelier' : 'cette mission'}. Elle s’ouvrira dès qu’elles seront ajoutées au jeu.`;
+    return;
+  }
   const id = 'S' + Date.now().toString(36);
   begins++;
-  store.update(p => { p.current = { session, index: 0, results: {}, sessionId: id, startedAt: Date.now(), v: SESSION_VERSION }; });
-  enterMission(notice);
+  const cur = { session, index: 0, results: {}, sessionId: id, startedAt: Date.now(), v: SESSION_VERSION };
+  const slot = slotOf(session);
+  store.update(p => { p[slot] = cur; });
+  enterMission(cur, notice);
+  keepAhead([...sessionKeys(session)]);
 }
-function resume() { enterMission('On reprend où tu t’étais arrêtée.'); }
+function resume() { enterMission(store.profile.current, 'ui_resume'); }
 
-function enterMission(notice) {
-  const cur = store.profile.current;
+/** Notices are said, not only written: she cannot read them (UX W5). */
+function enterMission(cur, notice) {
   setPaused(false);
-  run = { ...cur, crystals: cur.crystals || 0, tickAt: Date.now(), tries: 0, assisted: false, lastStop: null, locked: false };
+  resetFailures();
+  run = { ...cur, slot: slotOf(cur.session), crystals: cur.crystals || 0, tickAt: Date.now(), tries: 0, assisted: false, lastStop: null, locked: false };
   show('screenMission');
   const d = cur.session.day, m = d ? mission(d) : null;
   const ws = WORKSHOPS.find(w => w.id === cur.session.workshop);
-  $('#mTitle').textContent = m ? `Mission ${d} · ${m.title}` : ws ? `Atelier · ${ws.title}` : 'Petit entraînement';
+  $('#mTitle').textContent = cur.session.kind === 'REMEDIAL' ? 'Petit entraînement' : m ? `Mission ${d} · ${m.title}` : ws ? `Atelier · ${ws.title}` : 'Petit entraînement';
+  renderer.reset();
   hud();
   mountWorld(worldOf(d || Math.min(100, store.nextDay() || 1)).habitat);
-  if (notice) note(notice);
-  opening(run, m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null));
+  ambience.mission(run, worldOf(d || Math.min(100, store.nextDay() || 1)));
+  const title = cur.session.kind === 'REMEDIAL' ? null : m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null);
+  const told = notice ? tell(notice) : null;
+  opening(run, told ? [told, 300, title] : title);
 }
 
 /** Every mission (and every resume) opens on the first stop's card while the painted world loads, with the title
@@ -377,10 +471,12 @@ function mountWorld(habitat) {
 }
 
 function offerDoors(buttons) {
+  document.body.classList.toggle('p-has-cards', buttons.length > 0);
   if (!worldReady || !world) return false;
-  if (sideways() || narrow()) { world.placeChoices([]); return false; }
-  const short = buttons.length && buttons.length <= 3 && buttons.every(b => (b.textContent || '').trim().length <= 4);
-  return world.placeChoices(short ? buttons : []);
+  const doors = doorsFit(innerWidth, innerHeight) && buttons.length > 0 && onDoors(run?.session.steps[run.index]);
+  const placed = world.placeChoices(doors ? buttons : []);
+  document.body.classList.toggle('p-has-cards', buttons.length > 0 && !placed);
+  return placed;
 }
 
 function hud() {
@@ -399,6 +495,14 @@ function hud() {
 }
 
 function note(text) { const n = $('#mNote'); n.textContent = text; n.hidden = false; clearTimeout(note.t); note.t = setTimeout(() => { n.hidden = true; }, 3500); }
+/** A notice for the child (« ui_resume », « ui_remedial », « ui_othertab »): she cannot read it, so it is a spoken
+ * prompt whose own text is shown (UX W5). Returns the clip key, said in order with what follows. */
+function tell(name) {
+  const key = content.prompts[name];
+  if (!key) return null;
+  note(content.captions?.[key] || '');
+  return key;
+}
 
 async function renderStep() {
   if (!run) return;
@@ -415,7 +519,7 @@ async function renderStep() {
       const token = run;
       // the ear button during the walk repeats the stop's cue, not the previous item
       run.handlers = { replay: () => speak([content.prompts['stop_' + step.stop]]) };
-      await Promise.all([worldReady ? world.moveTo(STOPS.indexOf(step.stop)) : wait(FAST ? 20 : 1200), speak([content.prompts['stop_' + step.stop]])]);
+      await Promise.all([worldReady ? world.moveTo(STOPS.indexOf(step.stop)) : wait(FAST ? 20 : 1200), ambience.walk(run, () => speak([content.prompts['stop_' + step.stop]]))]);
       await whenRunning();
       if (!alive(token)) return;
       fresh = true;
@@ -423,12 +527,13 @@ async function renderStep() {
     run.lastStop = step.stop;
   }
   $('#pStopName').textContent = STOP_LABELS[step.stop];
-  run.tries = 0; run.assisted = false; run.shownAt = Date.now();
-  run.handlers = renderer.render(step);
+  // a clip of this item that cannot be played makes it « silent »: her answer is then not evidence
+  run.tries = 0; run.assisted = false; run.silent = false; run.shownAt = Date.now();
+  run.handlers = renderer.render(step); ambience.item(step, run);
   $('#btnHelp').hidden = !run.handlers.help;
   // safety net: if the answers do not fit (very small screens), bring them into view rather than below the fold
   requestAnimationFrame(() => { const last = [...document.querySelectorAll('#pChoices .p-choice:not([data-road-door]), #pActions button, .p-pool')].pop(); if (last && last.getBoundingClientRect().bottom > innerHeight) last.scrollIntoView({ block: 'nearest' }); });
-  if (run.handlers.help && !store.profile.helpHinted && run.session.kind !== 'PLACEMENT') {
+  if (run.handlers.help && !store.profile.helpHinted) {
     // the bulb is explained once, only if she hesitates
     const at = run.index, token = run;
     setTimeout(() => {
@@ -468,35 +573,37 @@ function answer(value, button) {
   const ok = check(step, value);
   run.tries++;
   // first answer only, and never twice for the same item (e.g. after a reload in the middle of its praise)
-  if (run.tries === 1 && step.scored && !run.results[step.id]) {
-    store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt });
+  // a guess made while the item could not be heard is not practice: nothing is recorded (the item comes back with sound)
+  if (run.tries === 1 && step.scored && !run.results[step.id] && !run.silent) {
+    store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined });
     run.results[step.id] = { ok, assisted: run.assisted, ms: Date.now() - run.shownAt };
     if (step.testout && ok) run.testOk = (run.testOk || 0) + 1;
-    if (run.session.kind === 'PLACEMENT') run.results[step.id].block = step.block;
     save();
   }
   if (ok) {
     run.locked = true;
     button?.classList.add('ok');
-    sfx.ding();
+    ambience.right(step, run);
     if (run.tries === 1 && step.scored && !run.assisted) {
       const n = ++run.crystals;
-      setTimeout(() => { if (!alive(token)) return; sfx.gem(); const g = $('#mGems'); g.textContent = n; g.parentElement.classList.remove('bump'); void g.offsetWidth; g.parentElement.classList.add('bump'); }, 250);
+      setTimeout(() => { if (!alive(token)) return; const g = $('#mGems'); g.textContent = n; g.parentElement.classList.remove('bump'); void g.offsetWidth; g.parentElement.classList.add('bump'); }, 250);
     }
     world?.react('proud');
+    // the shared praise fits every format (« Bien lu ! » never follows a listening game: layout.test.mjs)
     const praise = content.positive[(run.index + run.tries) % content.positive.length];
     speak([praise]).then(() => wait(FAST ? 0 : 350)).then(whenRunning).then(() => { if (!alive(token)) return; run.locked = false; advance(); });
     return true;
   }
   button?.classList.add('no');
   setTimeout(() => button?.classList.remove('no'), 600);
-  world?.react('encouraging');
+  world?.react('encouraging'); ambience.wrong(step, run);
   run.coolUntil = Date.now() + (FAST ? 0 : 900);
   if (run.tries === 1) { speak([content.prompts.again]).then(said => { if (said && alive(token)) run.handlers?.replay?.(); }); if (button) button.disabled = true; }
   else {
     // second miss: show the answer, model it, and bring an equivalent item back later in the session
-    run.locked = true;
+    run.locked = true; ambience.shown(step, run);
     document.querySelectorAll('#pChoices .p-choice, [data-road-door]').forEach(b => { if (b.dataset.id === step.answer) b.classList.add('ok', 'shown'); });
+    run.handlers?.reveal?.();  // built words: the right spelling appears in the slots
     // an item that was already brought back is not brought back again
     if (!step.retry) run.session.steps.splice(Math.min(run.session.steps.length, run.index + 4), 0, { ...step, id: step.id + 'r', scored: false, retry: true, intro: false });
     const target = step.word?.a || step.sound || step.sentence?.a;
@@ -507,19 +614,16 @@ function answer(value, button) {
 
 function save() {
   tick();
-  if (otherTab) return;  // never overwrite what another window saved
-  store.update(p => { p.current = { session: run.session, index: run.index, results: run.results, sessionId: run.sessionId, startedAt: run.startedAt, testOk: run.testOk || 0, crystals: run.crystals || 0, v: SESSION_VERSION }; });
+  // never overwrite what another window saved; a finished mission is never saved again (it would come back)
+  if (otherTab || !run || run.finished) return;
+  const slot = run.slot;
+  store.update(p => { p[slot] = { session: run.session, index: run.index, results: run.results, sessionId: run.sessionId, startedAt: run.startedAt, testOk: run.testOk || 0, crystals: run.crystals || 0, v: SESSION_VERSION }; });
 }
+/** Play time: counted from the last tick while the mission runs (the clock stops on pause and on « pas de son »). */
 function tick() { if (!run?.tickAt || otherTab) return; const min = (Date.now() - run.tickAt) / 60000; run.tickAt = Date.now(); if (min > 0 && min < 30) store.addMinutes(min); }
 
 function advance() {
   if (!run) return;
-  // placement stops at the first block that is not secure: no need to show her harder sounds
-  if (run.session.kind === 'PLACEMENT') {
-    const cur = run.session.steps[run.index], nxt = run.session.steps[run.index + 1];
-    const failed = Object.values(run.results).some(r => r.block === cur?.block && !r.ok);
-    if (failed && nxt && nxt.block !== cur.block) run.index = run.session.steps.length - 1;
-  }
   run.index++;
   save();
   renderStep();
@@ -528,25 +632,57 @@ function advance() {
 function leaveMission() {
   tick(); if (run) save(); stop(); world?.setPaused(true);
   if (otherTab) { otherTab = false; run = null; store.reload(); }
-  home();
+  home();  // a mission that was finished during its final walk shows its ending there, once
+}
+
+/* ---------- no sound: never go on silently ---------- */
+function soundFailed({ key, reason, streak }) {
+  if (noSound) return;  // the « pas de son » screen is open: its own line may fail too, that is expected
+  logSound({ key, reason, step: where().step });
+  if (!run || document.body.dataset.pscreen !== 'screenMission') return;
+  run.silent = true;
+  if (streak >= 2 && !paused) openNoSound(reason);
+}
+/** A picture-only screen (Paillette, a crossed speaker, « try again » and the house). It pauses the mission like the
+ * pause screen; a sound that needs no file plays, then the line itself if that one still works. */
+function openNoSound(reason) {
+  noSound = true;
+  setPaused(true); pausedAt = Date.now(); tick(); run.tickAt = null; stop(); world?.setPaused(true);
+  logDiag(`pas de son (${reason}) : la mission attend`, where());
+  openDialog($('#noSoundDialog'));
+  sfx.boing();
+  setTimeout(() => { if (noSound) speak([content.prompts.nosound]); }, 500);
+}
+function closeNoSound() {
+  noSound = false;
+  const d = $('#noSoundDialog'); if (d?.open) d.close();
+}
+async function retrySound() {
+  if (!noSound || !run) return;
+  const step = run.session.steps[run.index];
+  const box = $('#noSoundDialog'); box.classList.add('trying');
+  const ok = await canPlay(keysIn(step || {}, new Set([content.prompts.again])));
+  box.classList.remove('trying');
+  if (!noSound || !run) return;
+  if (!ok) { sfx.boing(); logDiag('pas de son : nouvel essai sans succès', where()); return; }
+  closeNoSound(); resetFailures();
+  setPaused(false); run.tickAt = Date.now(); world?.setPaused(false);
+  if (run.shownAt) run.shownAt += Date.now() - pausedAt;
+  // the item starts again with its sound (a walk or the opening goes on by itself)
+  if (!run.locked && !document.querySelector('#pStim .p-stopcard')) renderStep();
 }
 
 /* ---------- ending ritual ---------- */
 async function finishMission() {
   tick();
   renderer.clear();
-  const token = run, session = run.session, p = store.profile;
+  const token = run, session = run.session;
+  run.finished = true;  // from now on this run is never saved again (a quit during the final walk, a reload)
   const results = Object.values(run.results);
   const firstOk = results.filter(r => r.ok && !r.assisted).length;
-  if (session.kind === 'PLACEMENT') {
-    const start = placementStart(Object.values(run.results).map(r => ({ block: r.block, ok: r.ok })));
-    store.update(q => { q.placement = { start, at: Date.now() }; for (let d = 1; d < start; d++) q.done[d] = { at: Date.now(), placed: true }; q.current = null; });
-    run = null;
-    return endScreen({ title: start > 1 ? `Tu connais déjà plein de sons ! On commence à la mission ${start}.` : 'C’est parti pour la première mission !', sticker: false });
-  }
   if (session.kind === 'WORKSHOP') {
     const crystals = run.crystals;
-    store.update(q => { q.current = null; q.sessions++; q.workshops = (q.workshops || 0) + 1; });
+    store.update(q => { q.workshop = null; q.sessions++; q.workshops = (q.workshops || 0) + 1; });
     run = null;
     return endScreen({ title: 'Atelier terminé ! Bravo !', sticker: false, crystals });
   }
@@ -556,30 +692,33 @@ async function finishMission() {
     return endScreen({ title: 'Bravo ! Le son est plus solide maintenant.', sticker: false });
   }
   const d = session.day;
-  let chest = null, spin = false;
+  let ending = null;
   store.update(q => {
-    const first = !q.done[d];
-    q.done[d] = { at: Date.now(), firstOk, scored: results.length };
+    const first = store.finishDay(q, d, { firstOk, scored: results.length });
     q.current = null; q.sessions++; q.remediations = 0;
+    let chest = null, spin = false;
     if (first) {
       q.stickers.push(d);
       const count = Object.values(q.done).filter(x => !x.placed).length;
       if (count % 5 === 0) { chest = q.chests.length; q.chests.push(chest); }
     }
     if (q.settings.wheel && q.wheelDay !== dayKey()) { q.wheelDay = dayKey(); spin = true; }
+    // kept until it is shown: leaving during the walk or reloading still shows this ending once
+    ending = q.pendingEnd = { title: 'Belle aventure !', sticker: true, chest, spin, day: d, crystals: token.crystals };
   });
-  if (spin) rewards.earn();
-  const crystals = run.crystals;
+  if (!ending) { run = null; return home(); }
+  if (ending.spin) rewards.earn();
   if (worldReady && !FAST) await world.moveTo(STOPS.length);
   await whenRunning();
   if (!alive(token)) return;
   run = null;
-  endScreen({ title: 'Belle aventure !', sticker: true, chest, spin, day: d, crystals });
+  endScreen(ending);
 }
 
 function endScreen({ title, sticker, chest = null, spin = false, day = null, crystals = null }) {
   show('screenEnd');
   const p = store.profile, m = day ? mission(day) : null;
+  if (p.pendingEnd) store.update(q => { q.pendingEnd = null; });
   $('#endTitle').textContent = title;
   $('#endSticker').hidden = !sticker;
   $('#endGems').hidden = crystals === null;
@@ -603,10 +742,10 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   $('#endSpin').onclick = once(() => spinWheel());
   $('#endHome').hidden = !m?.home;
   if (m) $('#endHomeText').textContent = m.home;
-  $('#endGrown').hidden = !m || m.kind === 'CHECK';
+  $('#endGrown').hidden = !m || m.kind === 'CHECK' || !grownItems(m).length;
   $('#endGrown').onclick = () => withGrown(m);
   const tired = store.minutesToday() >= p.settings.limit;
-  $('#endNext').textContent = tired ? '🌙 Paillette va dormir. À demain !' : '🗺️ Retour à la carte';
+  $('#endNext').textContent = tired ? '🌙 Paillette va dormir. À demain !' : '🏠 Retour';
   speak([tired ? content.prompts.sleep : content.prompts.end]);
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
 }
@@ -632,17 +771,26 @@ function spinWheel() {
 }
 
 /* ---------- reading aloud with an adult (F10) ---------- */
+const grownItems = m => [...m.words.filter(w => w.tiles.length >= 2).slice(0, 5).map(w => ({ t: w.t })), ...(m.story[0] ? [{ t: m.story[0].t }] : [])].map(x => ({ ...x, ok: null }));
+/** The child hears « Va chercher un grand », the list opens behind an adult gate; only ✓ marks, no ✗ in front of her. */
 function withGrown(m) {
-  const box = $('#grownDialog');
+  const box = $('#grownDialog'), gate = box.querySelector('.grown-gate'), body = box.querySelector('.grown-body');
   const list = box.querySelector('.grown-list'); list.replaceChildren();
-  const items = [...m.words.filter(w => w.tiles.length >= 2).slice(0, 5).map(w => ({ t: w.t })), ...(m.story[0] ? [{ t: m.story[0].t }] : [])].map(x => ({ ...x, ok: null }));
+  const items = grownItems(m);
+  if (!items.length) return;
   items.forEach(it => {
     const row = el('div', 'grown-row', `<span class="grown-text">${esc(it.t)}</span>`);
-    ['✓', '✗'].forEach((s, i) => { const b = el('button', 'grown-mark', s); b.type = 'button'; b.addEventListener('click', () => { it.ok = i === 0; row.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }); row.append(b); });
-    list.append(row);
+    const b = el('button', 'grown-mark', '✓'); b.type = 'button'; b.setAttribute('aria-label', 'Bien lu');
+    b.addEventListener('click', () => { it.ok = it.ok ? null : true; b.classList.toggle('on', !!it.ok); });
+    row.append(b); list.append(row);
   });
   box.querySelector('.grown-save').onclick = () => { store.update(p => p.adult.push({ day: m.day, at: Date.now(), items })); box.close(); };
-  box.showModal();
+  body.hidden = true; gate.hidden = false; gate.replaceChildren();
+  gate.append(el('p', 'p-handover', '<span class="p-handover-art" aria-hidden="true">🦄<b>🧑‍🧒</b></span>'));
+  // the same gate as the parents' area: a number written in words that she cannot read
+  adultGate(gate, () => { gate.hidden = true; body.hidden = false; speak([content.prompts.grown]); }, { cancel: () => box.close() });
+  openDialog(box);
+  speak([content.prompts.ui_grown_call]);
 }
 
 /* ---------- books and bedroom ---------- */
@@ -688,7 +836,12 @@ if (new URLSearchParams(location.search).has('debug')) {
   window.__parcours = {
     get run() { return run; }, get store() { return store; }, get content() { return content; }, get paused() { return paused; },
     get world() { return world; }, get worldReady() { return worldReady; }, get begins() { return begins; }, get talking() { return isTalking(); },
+    get noSound() { return noSound; }, get keeping() { return keeping; }, get testOn() { return testOn; }, voice() { return voiceState(); },
+    usable(key) { return usableFiles().has(key); }, grown(day) { withGrown(mission(day)); },
+    get ambience() { return ambience; },
     step() { return run?.session.steps[run.index]; },
+    said() { return renderer.said; },
+    replaySaid() { return renderer.capture(() => run?.handlers?.replay?.()); },
     end(opts) { rewards.earn(); store.update(p => { p.chests = [0, 1, 2]; }); endScreen({ title: 'Belle aventure !', sticker: true, spin: true, day: 12, crystals: 20, ...opts }); },
     room() { room(); },
     start(day) { store.update(p => { for (let d = 1; d < day; d++) if (!p.done[d]) p.done[d] = { at: Date.now(), placed: true }; p.current = null; p.settings.limit = 999; }); startMission(day); },

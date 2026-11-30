@@ -6,6 +6,7 @@ import { createDoorSigns } from './door-signs.js?v=review-16';
 export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}}={}){
   let frame=null,sceneFrame=null,pendingResolve=null,scene=null,disposed=false;
   let sceneBiome=paintedWorld(0),biome=paintedWorld(0),total=20,count=0,paused=false,first=true,loading=null,loadVersion=0,moveVersion=0,travelling=0,queuedTheme=null;
+  let lamp={total:0,lit:0}; // the stop's lantern post, re-applied when a new scene arrives
   const signs=createDoorSigns(parent.ownerDocument??document,()=>scene);
   function loadTheme(next,portal=false){
     if(disposed)return Promise.resolve(false);
@@ -38,7 +39,7 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
         if(disposed||version!==loadVersion){candidate.remove();resolve(false);return;}
         const loaded=candidate.contentWindow.meadowScene;
         if(!loaded){fail();return;}
-        scene=loaded;scene.setLayoutListener?.(signs.follow);sceneBiome=next;sceneFrame=candidate;scene.reset(total,count);signs.adopt();scene.setPaused(paused);
+        scene=loaded;scene.setLayoutListener?.(signs.follow);sceneBiome=next;sceneFrame=candidate;scene.reset(total,count);signs.adopt();scene.lanterns?.(lamp.total,lamp.lit,lamp.at);scene.setPaused(paused);
         oldScene?.destroy();oldFrame?.remove();candidate.style.visibility='visible';if(portal)candidate.classList.add('portal-arrival');
         document.body.dataset.paintedHabitat=next.habitat;
         loading=null;pendingResolve=null;onBiome({...next,number:next.id+1});
@@ -56,7 +57,7 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
   void loadTheme(biome);
   return {
     reset(length,startWorld=0,at=0){
-      ++moveVersion;travelling=0;queuedTheme=null;signs.clear();total=length;count=at;scene?.reset(total,count);
+      ++moveVersion;travelling=0;queuedTheme=null;signs.clear();total=length;count=at;lamp={total:0,lit:0};scene?.reset(total,count);
       void loadTheme(paintedWorld(startWorld));
     },
     /** Answers become signs on the crossroads doors when they are few and short enough to read there. */
@@ -76,6 +77,13 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
     cancel(){++moveVersion;travelling=0;queuedTheme=null;scene?.cancel();},
     quiet(){/* Ambient life remains active while the child reads. */},
     setPaused(value){paused=!!value;scene?.setPaused(value);},
+    /** A tap at host client coordinates: Paillette, Momo or an animal reacts (never an answer). Returns who, or null. */
+    poke(clientX,clientY){const r=sceneFrame?.getBoundingClientRect();if(!scene?.poke||!r||paused)return null;return scene.poke(clientX-r.left,clientY-r.top);},
+    /** The current stop's lantern post: `total` lanterns, `lit` already lit; light(n) lights up to n, one by one. */
+    lanterns(total,lit=0,at){lamp={total,lit,at};scene?.lanterns?.(total,lit,at);},
+    light(n){lamp.lit=n;scene?.light?.(n);},
+    /** Plays a comic beat (gags.js); false when it cannot be shown (reduced motion, no scene yet). */
+    gag(id){return !!(scene&&!paused&&scene.gag?.(id));},
     react(emotion){
       if(signs.picked>=0&&(emotion==='proud'||emotion==='encouraging'))scene?.chooseDoor?.(signs.picked,emotion==='proud');
       scene?.react(emotion);

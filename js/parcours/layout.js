@@ -1,0 +1,21 @@
+/* Where a step shows its answers (UX W4): one place per format at a given screen size, never by label length.
+ * Pure, so the rule is tested over all 100 missions in Node (tools/parcours/layout.test.mjs). */
+
+/** Formats whose answers are pictures, letters, thumbs or voices: the crossroads doors when the screen has room. */
+export const DOOR_FORMATS = new Set(['F1', 'F2', 'F4', 'F5', 'F7', 'F8', 'F8P', 'F9', 'VOCABR']);
+
+/** Sideways phones keep the panel on the right, and phones under 360 px would get signs smaller than a finger. */
+export const doorsFit = (w, h) => !(w > h && h < 540) && w >= 360;
+
+/** True when this step's answers belong on the doors (two or three options of a door format). */
+export const onDoors = step => !!step && DOOR_FORMATS.has(step.fmt) && (step.options?.length || 0) >= 2 && step.options.length <= 3;
+
+/** Steps with nothing to answer (an explanation, the word of the day, a page read alone, the adult's check): they
+ * show the compact panel of a door question with the arrow in its usual place, so they have no answer area. */
+export const NO_ANSWER = new Set(['MODEL', 'VOCAB', 'READ', 'BOOK', 'HELDOUT']);
+
+/** 'top' (doors), 'bottom' (answer cards, tiles and stones in the panel) or 'none' (nothing to answer). */
+export function region(step, w = 390, h = 844) {
+  if (step.options?.length) return doorsFit(w, h) && onDoors(step) ? 'top' : 'bottom';
+  return NO_ANSWER.has(step.fmt) ? 'none' : 'bottom';
+}

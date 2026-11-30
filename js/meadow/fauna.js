@@ -477,6 +477,8 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
           if(actor.greet>0){actor.greet=Math.max(0,actor.greet-dt/.55);cheer=Math.sin((1-actor.greet)*Math.PI);}
         }
         actor.wx=x;
+        // tapped: turn round for a moment (an instant flip, like every turn here)
+        if(actor.turn>0){actor.turn=Math.max(0,actor.turn-dt);if(!reduced)p.facing*=-1;}
         const party=celebration>0?Math.sin(Math.min(1,Math.max(0,(1-celebration)-index*.035)/.6)*Math.PI):0;cheer=Math.max(cheer,party);
         const k=s.size*depth*actor.boost*actor.size;root.style.transform=`translate3d(${x.toFixed(2)}px,${foot.toFixed(2)}px,0) scale(${(p.facing*k).toFixed(3)},${k.toFixed(3)})`;
         lift+=cheer*(p.flying?10:15);
@@ -490,7 +492,7 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
     guests(target,count=2){
       return actors.slice(0,5).filter(a=>!a.tall).slice(0,count).map(src=>{
         const a=rig(src.s,src.index,target);a.root.style.display='none';
-        return {tall:a.tall,small:a.small,hide(){a.root.style.display='none';},remove(){a.root.remove();},
+        return {tall:a.tall,small:a.small,root:a.root,hide(){a.root.style.display='none';},remove(){a.root.remove();},
           place(x,y,scale,facing,t,cheer=0){
             a.root.style.display='';const p=faunaPose(a.s,t,a.index,reduced);
             p.walk=0;p.stride=0;p.air=0;p.graze=0;p.squash=p.flying?p.squash:Math.sin(t*1.6)*.02;if(!p.flying){p.roll=0;p.head=p.head*.6-5;}
@@ -502,6 +504,27 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
       });
     },
     cheer(){if(!reduced)celebration=1;},
+    /** A tap at (x, y) in screen pixels: the animal under the finger hops hello and turns round. */
+    poke(x,y,pad=12){
+      for(const a of actors){
+        if(a.hidden||a.root.style.display==='none')continue;
+        let hit=false;
+        for(const c of a.root.querySelectorAll('canvas')){const r=c.getBoundingClientRect();if(r.width&&x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad){hit=true;break;}}
+        if(!hit)continue;
+        a.greet=1;a.rest=7;a.turn=.9;return a.s.id;
+      }
+      return null;
+    },
+    /** Screen rectangles of the animals in view (automated checks tap them). */
+    targets(){
+      const out=[];
+      for(const a of actors){if(a.hidden||a.root.style.display==='none')continue;let L=Infinity,T=Infinity,Rr=-Infinity,B=-Infinity;
+        for(const c of a.root.querySelectorAll('canvas')){const r=c.getBoundingClientRect();if(!r.width)continue;L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);B=Math.max(B,r.bottom);}
+        if(Rr>L&&L>0&&Rr<window.innerWidth&&T>0&&B<window.innerHeight)out.push({species:a.s.id,x:L,y:T,width:Rr-L,height:B-T});}
+      return out;
+    },
+    /** The nearest ground animal waves at Paillette (a comic beat). */
+    wave(x){const a=actors.filter(q=>!q.hidden&&!q.flyer).sort((p,q)=>Math.abs(p.wx-x)-Math.abs(q.wx-x))[0];if(a&&Math.abs(a.wx-x)<900){a.greet=1;a.rest=7;return a.s.id;}return null;},
     destroy(){for(const a of actors)a.root.remove();}
   };
 }

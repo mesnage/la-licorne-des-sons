@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildMission, buildWorkshop, WORKSHOPS, workshopOpen, buildRemedial, buildPlacement, placementStart, check, warmup } from '../../js/parcours/session.js';
+import { buildMission, buildWorkshop, WORKSHOPS, workshopOpen, buildRemedial, check, warmup } from '../../js/parcours/session.js';
 import { record, status, gateOpen, emptySkill } from '../../js/parcours/mastery.js';
 import { createStore } from '../../js/parcours/store.js';
 import { sessionSeconds } from '../../js/parcours/estimate.js';
@@ -76,19 +76,7 @@ test('mastery: first answers only, box resets on error, gate needs evidence', ()
   assert.equal(gateOpen(weak), false);
 });
 
-test('placement and remedial sessions', () => {
-  const p = buildPlacement(content, 5);
-  // 3 letters + 2 words per block
-  for (let i = 0; i < 4; i++) {
-    assert.equal(p.steps.filter(s => s.block === i && s.fmt === 'F1').length, 3, 'letters ' + i);
-    assert.equal(p.steps.filter(s => s.block === i && (s.fmt === 'F4' || s.fmt === 'F5')).length, 2, 'words ' + i);
-  }
-  const all = p.steps.map(s => ({ block: s.block, ok: true }));
-  assert.equal(placementStart(all), 29);
-  assert.equal(placementStart(all.map(r => ({ ...r, ok: r.block !== 1 }))), 8);
-  // knows her letters but cannot read the words of block 2: starts at block 2, not later
-  const lettersOnly = p.steps.map(s => ({ block: s.block, ok: s.block < 2 || s.fmt === 'F1' }));
-  assert.equal(placementStart(lettersOnly), 15);
+test('remedial sessions and look-alike picture foils', () => {
   // picture foils resemble the word read (same first letter) in most word->picture items
   const f4s = content.missions.filter(m => m.day >= 30 && m.day <= 70).flatMap(m => buildMission(content, m.day, {}, { seed: 4 }).steps.filter(s => s.fmt === 'F4'));
   const alike = f4s.filter(s => s.options.filter(o => o.id !== s.answer).some(o => o.id[0] === s.answer[0])).length;

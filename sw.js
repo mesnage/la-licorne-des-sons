@@ -1,7 +1,11 @@
 /* La Licorne des Sons — service worker de l'application installable.
    Code et pages : réseau d'abord (toujours la dernière version en ligne), copie locale hors ligne.
-   Voix : gardées sur l'appareil à la première écoute. Aucune synthèse vocale, aucun contenu modifié. */
+   Voix : gardées sur l'appareil à la première écoute. Aucune synthèse vocale, aucun contenu modifié.
+   Paillette 100 jours (parcours.html) : sa propre liste (js/parcours/offline-files.js, générée par
+   tools/parcours/offline_files.mjs) est gardée dans son propre cache, versionné ; un fichier inchangé (même empreinte)
+   est recopié de l'ancien cache au lieu d'être retéléchargé. */
 importScripts('js/pwa-files.js');
+try { importScripts('js/parcours/offline-files.js'); } catch (error) { /* liste absente : le parcours reste en ligne */ }
 
 const SHELL = 'licorne-shell-v2-' + self.LICORNE_PWA.version;
 const MEDIA = 'licorne-media-v1';
@@ -9,6 +13,9 @@ const NETWORK_WAIT = 4000;
 const scope = self.registration.scope;
 const { version = 'dev', files = [] } = self.LICORNE_PWA || {};
 const STAMP = scope + '__licorne-refreshed';
+const PARCOURS_LIST = self.PARCOURS_OFFLINE || { version: 'none', files: [] };
+const PARCOURS = 'licorne-parcours-v1-' + PARCOURS_LIST.version;
+const HASH = 'x-licorne-sha256';
 
 /* Une seule entrée par fichier : les suffixes ?v=… et les adresses sans .html pointent vers la même copie. */
 function keyFor(url) {
@@ -47,15 +54,43 @@ async function precache(reuse = false) {
     for (const client of await self.clients.matchAll({includeUncontrolled:true})) client.postMessage({type:'licorne:offline',done:Math.min(i+8,pending.length),total:pending.length});
   }
 }
+/* Le parcours : chaque fichier porte l'empreinte de son contenu ; une copie de même empreinte est reprise telle quelle. */
+async function digest(buffer) {
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
+}
+async function precacheParcours() {
+  const cache = await caches.open(PARCOURS);
+  const older = [];
+  for (const name of await caches.keys()) if (name.startsWith('licorne-parcours-') && name !== PARCOURS) older.push(await caches.open(name));
+  const list = PARCOURS_LIST.files;
+  for (let i = 0; i < list.length; i += 6) {
+    await Promise.all(list.slice(i, i + 6).map(async ([file, hash]) => {
+      const url = new URL(file, scope).href, key = keyFor(url);
+      if (await cache.match(key)) return;
+      for (const old of older) {
+        const copy = await old.match(key);
+        if (copy && copy.headers.get(HASH) === hash) { await cache.put(key, copy); return; }
+      }
+      const response = await fetch(url, { cache: 'no-cache' });
+      if (response.status !== 200) throw new Error('Téléchargement incomplet');
+      const body = await response.arrayBuffer();
+      const headers = new Headers(response.headers);
+      headers.set(HASH, await digest(body));
+      await cache.put(key, new Response(body, { status: 200, statusText: response.statusText, headers }));
+    }));
+    for (const client of await self.clients.matchAll({includeUncontrolled:true})) client.postMessage({type:'licorne:offline',done:Math.min(i+6,list.length),total:list.length,part:'parcours'});
+  }
+}
 async function prune() {
   const wanted = new Set(files.map(file => keyFor(new URL(file, scope).href)));
   const cache = await caches.open(SHELL);
   for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request);
-  for (const name of await caches.keys()) if (name.startsWith('licorne-') && name !== SHELL && name !== MEDIA) await caches.delete(name);
+  for (const name of await caches.keys()) if (name.startsWith('licorne-') && name !== SHELL && name !== MEDIA && name !== PARCOURS) await caches.delete(name);
 }
 
 self.addEventListener('install', event => {
-  event.waitUntil(precache(true).then(async () => {
+  event.waitUntil(precache(true).then(precacheParcours).then(async () => {
     await (await caches.open(MEDIA)).put(STAMP, new Response(String(Date.now())));
     return self.skipWaiting();
   }));
@@ -116,5 +151,5 @@ async function refresh() {
 
 self.addEventListener('message', event => {
   if (event.data === 'licorne:refresh') event.waitUntil(refresh().catch(() => {}));
-  if (event.data === 'licorne:version') event.source?.postMessage({ type: 'licorne:version', version, files: files.length });
+  if (event.data === 'licorne:version') event.source?.postMessage({ type: 'licorne:version', version, files: files.length, parcours: PARCOURS_LIST.version });
 });

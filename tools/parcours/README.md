@@ -5,6 +5,7 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | File | Role |
 | --- | --- |
 | `content_w1_w2.py`, `content_w3_w4.py`, `content_w5_w7.py` | Authored missions (child-read words and sentences, models, oral games, narrated scenes, questions, word of the day, home activity) |
+| `stories_v2.py` | The narrated layer of every mission (reviewed by a teacher): hook, narration, story question and its type, options and their pictures (worlds 1–2), word of the day, home activity; `WORLDS` (name, landmark, story spine) and `LINES`. `apply()` replaces `narr`, `q`, `a`, `foils`, `vocab` and `home` of the content files; `python3 tools/parcours/stories_v2.py` prints the author's report |
 | `segment.py` | French grapheme segmenter; `SKILL_DAY` = the mission where each correspondence is taught |
 | `validate.py` | Checks every child-read word against `SKILL_DAY`, function words, repeated sentences, -ent verbs, invented words (wordfreq), builds the dictation distractor tiles, writes the JSON |
 | `pseudo_frozen.json` | Invented words, frozen (pending specialist listening pass) |
@@ -13,9 +14,15 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `build_runtime.py` | Validated sources → `content/parcours/parcours-v3.json` (runtime missions), `voice-plan.json`, `pictures.html` |
 | `emoji.json` | Word → picture (emoji) |
 | `voice_build.py` | Generates the missing clips with Robin (ElevenLabs) on the Mac; `--missions 1-10` = starter pack |
-| `parcours.test.mjs` | Node tests of the engine (`node --test tools/parcours/parcours.test.mjs`) |
+| `parcours.test.mjs` | Node tests of the engine (`node --test tools/parcours/*.test.mjs` runs all of them) |
 | `smoke-browser.py`, `smoke-extra.py` | Browser checks at 390×844 with Playwright and Chrome |
 | `stress-browser.py` | Interruptions, taps, reloads, failures, five screen sizes, memory, all 100 missions |
+| `flows-browser.py` | State machine and safety paths: voice guard, workshop vs mission, pause clock, final walk, no sound, old browsers, parents' gate and area, reading with a grown-up behind the same gate, backup import |
+| `crawl-browser.py` | Child steps at five sizes: target sizes, nothing off-screen or covered, words fit, voice matches the screen, one answer place per format. By default 25 missions spread over the seven worlds and the four workshops (about a quarter of the time); `CRAWL=full` (or `--days 1-100`) crawls all 100 missions |
+| `offline-browser.py` | Offline: install, no network (missions 1 and 58), a deployment; starts and stops its own server |
+| `voice_gate.py` | Locked missions and the recording queue (characters); optional lines (`content.voiceOptional`) never lock a mission; exit 1 only when the game's voice guard is unsafe |
+| `offline_files.mjs` | Generates `js/parcours/offline-files.js` (what the page needs offline); `--check` |
+| `*.test.mjs` | Node tests: engine (`parcours`), saved progress (`store`), voice guard and optional lines (`voicecheck`), parents' area (`insights`), offline list (`offline`), stories and words of the day (`stories`), where answers go and the interface lines (`layout`) |
 | `check-all.sh` | Every check above in one command (own local server); exit code 0 = ready |
 
 ```sh

@@ -3,10 +3,15 @@ taps, reloads, missing audio, blocked storage, five screen sizes with a check th
 tapped, a rotation in the middle of a question, and a fast run of all 100 missions.
 
 python3 tools/parcours/stress-browser.py --url http://localhost:8080/parcours.html [--only pause,layout] [--days 1-100]
-Exit code 1 when any check fails. Uses the ?debug hook (window.__parcours); ?fast skips speech and waits.
+Exit code 1 when any check fails. Uses the ?debug hook (window.__parcours); ?fast skips speech and waits; the debug-only
+voice fixture ?voiced plays as the child while recordings wait (planned clips count as recorded and are silent;
+&unvoiced=KEY keeps a clip missing, so a mission is locked on purpose).
 """
 import argparse, json, random, sys, time
+from pathlib import Path
 from playwright.sync_api import sync_playwright
+
+CONTENT = json.loads((Path(__file__).resolve().parents[2] / 'content/parcours/parcours-v3.json').read_text(encoding='utf-8'))
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--url', default='http://localhost:8080/parcours.html')
@@ -25,7 +30,7 @@ def check(name, ok, detail=''):
         failures.append(f'{name}: {detail}')
 
 
-def page_for(b, vp=(390, 844), query='debug', setup=True, init=None):
+def page_for(b, vp=(390, 844), query='debug&voiced', setup=True, init=None):
     ctx = b.new_context(viewport={'width': vp[0], 'height': vp[1]}, has_touch=True, is_mobile=vp[0] < 900)
     if init:
         ctx.add_init_script(init)
@@ -157,17 +162,31 @@ with sync_playwright() as p:
         ctx.close()
 
     if want('failures'):
-        # no audio at all (network refuses every mp3): the mission still ends
-        ctx, pg, errs = page_for(b)
+        # no audio at all (network refuses every mp3): the mission waits on the « pas de son » screen, records nothing,
+        # and goes on to its end once the sound is back
+        ctx, pg, errs = page_for(b, query='debug&noworld&voiced')
         pg.route('**/*.mp3', lambda r: r.abort())
         pg.evaluate("() => window.__parcours.start(12)")
-        for _ in range(120):
+        try:
+            pg.wait_for_function("() => window.__parcours.noSound && document.querySelector('#noSoundDialog').open", timeout=6000)
+            waiting = True
+        except Exception:
+            waiting = False
+        logged = pg.evaluate("() => window.__parcours.store.profile.log.length")
+        check('failures.no_audio_waits', waiting and logged == 0, f'screen {waiting}, {logged} answers recorded')
+        pg.unroute('**/*.mp3')
+        pg.click('#noSoundRetry')
+        for _ in range(160):
             if pg.evaluate("() => document.body.dataset.pscreen") == 'screenEnd':
                 break
+            # still waiting (a retry may be in progress): tap « try again » only while the screen is really open
+            if pg.evaluate("() => window.__parcours.noSound"):
+                pg.evaluate("() => { const d = document.querySelector('#noSoundDialog'); if (d.open && !d.classList.contains('trying')) document.querySelector('#noSoundRetry').click(); }")
+                time.sleep(0.8); continue
             if ready(pg, 6):
                 pg.evaluate("() => window.__parcours.correct()")
             time.sleep(0.3)
-        check('failures.no_audio_mission_ends', pg.evaluate("() => document.body.dataset.pscreen") == 'screenEnd' and not errs, str(errs[:2]))
+        check('failures.sound_back_mission_ends', pg.evaluate("() => document.body.dataset.pscreen") == 'screenEnd' and not errs, str(errs[:2]))
         ctx.close()
         # storage that refuses every write: playable, and the adult is told
         block = "Storage.prototype.setItem = function () { throw new DOMException('quota', 'QuotaExceededError'); };"
@@ -235,19 +254,38 @@ with sync_playwright() as p:
         time.sleep(1)
         check('nav.double_tap_one_mission', pg.evaluate("() => window.__parcours.begins") == 1, str(pg.evaluate("() => window.__parcours.begins")))
         # the same game open in a second tab: the first one notices instead of overwriting progress
-        pg2 = ctx.new_page(); pg2.goto(f'{args.url}?debug', wait_until='networkidle'); time.sleep(0.5)
+        pg2 = ctx.new_page(); pg2.goto(f'{args.url}?debug&voiced', wait_until='networkidle'); time.sleep(0.5)
         ready(pg)
         pg2.evaluate("() => window.__parcours.store.update(p => { p.stickers.push(99); })")
         time.sleep(0.8)
         check('nav.second_tab_pauses_first', pg.evaluate("() => window.__parcours.paused && document.querySelector('#pauseDialog').open"))
         pg.click('#pauseQuit'); time.sleep(0.5)
         check('nav.second_tab_state_reloaded', pg.evaluate("() => window.__parcours.store.profile.stickers.includes(99)"))
-        # captions off (no test mode) and the next mission has no voices yet: she cannot start it, the adult is told how
-        pg.evaluate("() => { window.__parcours.store.update(p => { p.settings.captions = false; }); document.querySelector('[data-home]').click(); }")
-        time.sleep(0.8)
-        guard = pg.evaluate("() => ({ off: document.querySelector('#btnContinue').disabled, note: document.querySelector('#homeAudio').textContent })")
-        check('nav.missing_voices_block_start', guard['off'] and 'voice_build.py' in guard['note'], json.dumps(guard, ensure_ascii=False)[:160])
         check('nav.no_errors', not errs, str(errs[:2]))
+        ctx.close()
+        # the real guard, deterministic whatever is recorded today: every planned clip counts as recorded except one
+        # clip first needed by mission 12 (its title). The child's profile (no test mode) can play mission 11 but not
+        # mission 12, by the home button, the map or a direct start (begin() checks the built session again).
+        t12 = CONTENT['missions'][11]['titleAudio']
+        title12 = next(k for k in (t12 if isinstance(t12, list) else [t12]) if isinstance(k, str) and k.startswith('PT:'))
+        ctx, pg, errs = page_for(b, query=f'debug&fast&noworld&voiced&unvoiced={title12}')
+        pg.evaluate("() => { window.__parcours.store.update(p => { p.current = null; for (let d = 1; d < 12; d++) p.done[d] = { at: Date.now(), placed: true }; }); document.querySelector('[data-home]').click(); }")
+        time.sleep(0.5)
+        g = pg.evaluate("""() => ({ lock: window.__parcours.voice().lockedFrom, test: window.__parcours.testOn, off: document.querySelector('#btnContinue').disabled,
+          note: document.querySelector('#homeAudio').hidden ? '' : document.querySelector('#homeAudio').textContent,
+          node12: [...document.querySelectorAll('#homeMap .node')][11].disabled, node11: [...document.querySelectorAll('#homeMap .node')][10].disabled,
+          begins: window.__parcours.begins })""")
+        pg.evaluate("() => window.__parcours.start(12)")
+        time.sleep(0.5)
+        refused = pg.evaluate("""() => ({ screen: document.body.dataset.pscreen, begins: window.__parcours.begins, current: window.__parcours.store.profile.current,
+          diag: JSON.parse(localStorage.getItem('licorne.parcours.diag') || '[]').some(d => /voix manquantes/.test(d.msg || d.text || JSON.stringify(d))) })""")
+        pg.evaluate("() => window.__parcours.start(11)")
+        time.sleep(0.5)
+        opened = pg.evaluate("() => ({ screen: document.body.dataset.pscreen, day: window.__parcours.run?.session.day })")
+        check('nav.missing_voices_block_start', g['lock'] == 12 and not g['test'] and g['off'] and g['node12'] and not g['node11']
+              and 'pas encore enregistrées' in g['note'] and 'python3' not in g['note']
+              and refused['screen'] == 'screenHome' and refused['begins'] == g['begins'] and refused['current'] is None and refused['diag']
+              and opened == {'screen': 'screenMission', 'day': 11}, json.dumps([g, refused, opened], ensure_ascii=False)[:400])
         ctx.close()
 
     if want('memory'):
@@ -273,7 +311,8 @@ with sync_playwright() as p:
         # every mission once, fast (no speech, no world): one deliberate miss per mission
         lo, _, hi = args.days.partition('-')
         days = range(int(lo), int(hi or lo) + 1)
-        ctx, pg, errs = page_for(b, query='debug&fast&noworld')
+        # as the child (voice fixture: every planned clip counts as recorded), so the child's own guard and flow run
+        ctx, pg, errs = page_for(b, query='debug&fast&noworld&voiced')
         broken = []
         t0 = time.time()
         for d in days:

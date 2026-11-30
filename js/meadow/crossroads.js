@@ -1,4 +1,6 @@
 import { TONES, GREEN, STYLE, CROWN, SPREAD } from './crossroads-theme.js?v=monde-21';
+import { createLanterns } from './lanterns.js?v=monde-21';
+import { reactionFor } from './gags.js?v=monde-21';
 /* The question view: Paillette is seen from behind at a crossroads, wondering which door to take.
  * One door per answer. The host keeps the real answer buttons and lays them over the door signs
  * (see layout()); this module only paints and animates. All motion follows the scene clock, so
@@ -16,6 +18,8 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
   const life=document.createElement('div');life.className='fork-life';root.append(life);let guests=[],guest=null,shows=0;
   let count=0,visible=false,doors=[],hero=null,duck=null,bubble=null,sparks=[],insets={top:0,hud:0,bottom:0,low:0};
   let clock=0,chosen=null,geom=null,shown=0;
+  // the stop's lantern post (lit one per solved item), a light that flies from an opened door to it, tap reactions
+  let lamp={total:0,lit:0},post=null,mote=null,pokes=0,guestCheer=0;
   const P=(g,d,w,o={})=>el('path',{d,...(typeof w==='string'?{fill:w}:wa(w,2,.22)),...o},g);
   const S=(g,d,color,width,o={})=>el('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',...o},g);
   const E=(g,cx,cy,rx,ry,fill,o={})=>el('ellipse',{cx:r1(cx),cy:r1(cy),rx:r1(rx),ry:r1(ry),fill:typeof fill==='string'?fill:fill.fill,...o},g);
@@ -280,7 +284,10 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     // the two friends
     const live=el('g',{},svg);
     duck=makeDuck(live);duck.x=hx+(tall?hs*104:-hs*96);duck.y=hy-hs*4;duck.s=hs*.92;
-    hero=makeHero(live);hero.x=hx;hero.y=hy;hero.s=hs;hero.walk=0;hero.cheer=0;hero.no=0;
+    hero=makeHero(live);hero.x=hx;hero.y=hy;hero.s=hs;hero.walk=0;hero.cheer=0;hero.no=0;hero.react=null;duck.sit=0;
+    // lantern post at the side of the clearing, clear of the doors, the friends and the question panel
+    {const py=m.bottom-12,ps=clamp(Math.min(dh/180,(py-base-14)/205),.42,1.1),px=w-24*ps-Math.max(6,w*.025);
+     post=createLanterns({el,parent:live,pole:W.trunk?.hex??'#8a6a52',reduced,burst:(x,y,k)=>burst(x,y,k)});post.setup(lamp.total,lamp.lit);post.place(px,py,ps);}
     // her question
     bubble=el('g',{},live);
     for(const [dx,dy,r] of [[0,0,5],[9,-13,8]])E(bubble,dx,dy,r,r,'#fffaf0',{stroke:'#d9c9b0','stroke-width':1.5});
@@ -307,24 +314,30 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
       d.glow.setAttribute('opacity',(d.open*.9).toFixed(2));d.rays.setAttribute('opacity',d.open.toFixed(2));
     }
     const step=Math.sin(T*13),hop=walk?Math.abs(step)*9:0,jump=h.cheer>0?Math.sin(clamp(1-h.cheer)*Math.PI)*34:0;
+    // a tap on her: a little gesture seen from behind (giggle hops, a look back, a sneeze, a stretch)
+    let rj=0,rh=0,rlook=null,rear=0;
+    if(h.react){const q=h.react;q.t+=dt;const t=q.t,b=(a,z)=>t<=a||t>=z?0:Math.sin((t-a)/(z-a)*Math.PI);
+      if(q.kind==='giggle')rj=(b(0,.3)+b(.32,.6))*12;else if(q.kind==='hmm'){rlook=.95;rh=b(0,1.1)*9;}
+      else if(q.kind==='sneeze')rh=-b(0,.45)*8+b(.45,.75)*14;else if(q.kind==='yawn'){rh=-b(.05,1.3)*9;rear=b(.05,1.3)*16;}
+      if(t>=q.d)h.react=null;}
     h.cheer=Math.max(0,h.cheer-dt/.5);h.no=Math.max(0,h.no-dt/.7);
     h.g.setAttribute('transform',`translate(${r1(x)} ${r1(y)}) scale(${s.toFixed(3)})`);
-    h.b.setAttribute('transform',`translate(0 ${r1(-hop-jump+(reduced?0:Math.sin(T*1.6)*1.4))})`);
+    h.b.setAttribute('transform',`translate(0 ${r1(-hop-jump-rj+(reduced?0:Math.sin(T*1.6)*1.4))})`);
     h.sh.setAttribute('opacity',(.28*(1-jump/80)).toFixed(2));
     h.legs.forEach((L,i)=>L.l.setAttribute('transform',`translate(0 ${r1(walk?(i%2?1:-1)*step*-7:0)})`));
     h.tail.setAttribute('transform',`rotate(${r1(reduced?0:Math.sin(T*2.1)*9+(walk?step*10:0))} 0 -110)`);
     // she looks from door to door, then tilts her head: a real question
     const target=chosen?(chosen.ok?(doors[chosen.i].x-h.x)/Math.max(60,m.w*.3):0):reduced?0:clamp((m.tall?0:.55)+1.5*Math.sin(T*.85),-1,1);
-    h.look+=(clamp(target,-1,1)-h.look)*Math.min(1,dt*6+(dt?0:1));
+    h.look+=(clamp(rlook??target,-1,1)-h.look)*Math.min(1,dt*6+(dt?0:1));
     const shakeNo=h.no>0?Math.sin(h.no*Math.PI*4)*.8:0,look=clamp(h.look+shakeNo,-1,1);
-    h.head.setAttribute('transform',`translate(${r1(look*5)} ${r1(walk?-Math.abs(step)*2:0)}) rotate(${r1(look*7)} 0 -150)`);
+    h.head.setAttribute('transform',`translate(${r1(look*5)} ${r1(walk?-Math.abs(step)*2:0)}) rotate(${r1(look*7+rh)} 0 -150)`);
     h.snout.setAttribute('transform',`translate(${r1(look*33)} 0)`);
     h.horn.setAttribute('transform',`translate(${r1(look*9)} 0) rotate(${r1(look*8)} 0 -196)`);
     h.mane.setAttribute('transform',`translate(${r1(-look*9)} 0)`);
     h.face.setAttribute('transform',`translate(${r1(look*27)} 0)`);h.face.setAttribute('opacity',clamp((Math.abs(look)-.45)*3).toFixed(2));
     h.blink-=dt;const bl=h.blink<0&&h.blink>-.13;if(h.blink<-.13)h.blink=R(2.2,4.6);h.eye.setAttribute('ry',bl?1.1:7.4);
     h.flick-=dt;const fl=h.flick<0?Math.sin(Math.min(1,-h.flick/.35)*Math.PI)*14:0;if(h.flick<-.35)h.flick=R(2.5,6);
-    h.ears.forEach((e,i)=>e.setAttribute('transform',`rotate(${r1((i?1:-1)*(fl*(i?1:.4)+look*6*(i?-1:1))+(h.no>0?(i?1:-1)*16:0))} ${i?24:-24} -196)`));
+    h.ears.forEach((e,i)=>e.setAttribute('transform',`rotate(${r1((i?1:-1)*(fl*(i?1:.4)+look*6*(i?-1:1))+(h.no>0?(i?1:-1)*16:0)+(i?1:-1)*rear)} ${i?24:-24} -196)`));
     // thought bubble pops in, bobs, and goes once she has decided
     const bs=chosen?Math.max(0,1-chosen.t*5):ease(clamp(shown*1.4-.3));
     bubble.setAttribute('transform',`translate(${r1(x+34*s)} ${r1(y-228*s+(reduced?0:Math.sin(T*2.2)*3))}) scale(${(bs*Math.max(.8,s)).toFixed(3)})`);
@@ -332,9 +345,16 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     const dk=duck,dj=dk.hop>=0?Math.sin(Math.PI*dk.hop)*26:0;if(dk.hop>=0){dk.hop+=dt/.45;if(dk.hop>=1)dk.hop=-1;}
     const side=dk.x<h.x?1:-1;
     dk.g.setAttribute('transform',`translate(${r1(dk.x+(x-h.x)*.8)} ${r1(dk.y+(y-h.y)*.8)}) scale(${(side*dk.s*(s/h.s)).toFixed(3)} ${(dk.s*(s/h.s)).toFixed(3)})`);
-    dk.b.setAttribute('transform',`translate(0 ${r1(-dj-(walk?Math.abs(Math.cos(T*13))*6:0))})`);
+    if(dk.sit>0)dk.sit=Math.max(0,dk.sit-dt/1.3);const sit=dk.sit>0?Math.sin(Math.min(1,(1-dk.sit)*1.6)*Math.PI/2)*(dk.sit>.25?1:dk.sit/.25):0;
+    dk.b.setAttribute('transform',`translate(0 ${r1(-dj-(walk?Math.abs(Math.cos(T*13))*6:0)+sit*6)}) scale(${(1+sit*.08).toFixed(3)} ${(1-sit*.12).toFixed(3)})`);
     dk.head.setAttribute('transform',`rotate(${r1(-8+(reduced?0:Math.sin(T*1.3)*5))} 0 -46)`);
-    if(guest)guest.place(guest.gx,guest.gy,guest.gs,guest.gx<x?1:-1,T,chosen?.ok&&!reduced?Math.sin(clamp(chosen.t/.6)*Math.PI):0);
+    if(guestCheer>0)guestCheer=Math.max(0,guestCheer-dt/.6);
+    if(guest)guest.place(guest.gx,guest.gy,guest.gs,guest.gx<x?1:-1,T,Math.max(chosen?.ok&&!reduced?Math.sin(clamp(chosen.t/.6)*Math.PI):0,reduced?0:Math.sin((1-guestCheer)*Math.PI)*(guestCheer>0?1:0)));
+    // the light released by an opened door flies to the post and lights the next lantern
+    if(mote){mote.t+=dt;const k=ease(clamp(mote.t/.55)),b0=post?.bulb(post.shown)??{x:mote.x1,y:mote.y1},x1=b0.x,y1=b0.y,mx=mote.x0+(x1-mote.x0)*k,my=mote.y0+(y1-mote.y0)*k-Math.sin(k*Math.PI)*40*m.hs;
+      mote.n.setAttribute('cx',r1(mx));mote.n.setAttribute('cy',r1(my));
+      if(k>=1){mote.n.remove();const n=mote.lit;mote=null;post?.light(n);}}
+    post?.update(dt);
     for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.t+=dt;p.vy+=240*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=1-p.t/p.life;
       if(k<=0){p.n.remove();sparks.splice(i,1);continue;}p.n.setAttribute('cx',r1(p.x));p.n.setAttribute('cy',r1(p.y));p.n.setAttribute('opacity',k.toFixed(2));}
   }
@@ -342,6 +362,32 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     get visible(){return visible;},life,
     setInsets(next){const same=next.top===insets.top&&next.hud===insets.hud&&next.bottom===insets.bottom&&next.low===insets.low;insets={...next};if(!same&&visible&&!chosen)build(true);},
     setGuests(list){guests=list;},
+    /** The stop's lantern post: `total` lanterns, `lit` already lit (no animation). */
+    lanterns(total,lit=0){lamp={total,lit};post?.setup(total,lit);},
+    /** Lights lanterns up to n; after a right door the light flies from that door first. */
+    light(n,animate=true){
+      const was=lamp.lit;lamp.lit=Math.max(0,Math.min(n,lamp.total));
+      if(!post||!visible||!animate){post?.setup(lamp.total,lamp.lit);return;}
+      if(chosen?.ok&&!reduced&&lamp.lit>was&&!mote){const d=doors[chosen.i];mote={x0:d.x,y0:d.y-geom.dh*.5,x1:d.x,y1:d.y,t:0,lit:lamp.lit,n:E(root.sparks,d.x,d.y-geom.dh*.5,7*geom.hs+3,7*geom.hs+3,'#fff3b8',{opacity:.95})};}
+      else if(mote)mote.lit=lamp.lit;else post.light(lamp.lit);
+    },
+    /** A tap at (x, y): Paillette, the duckling or the visiting animal reacts; returns who, or null. */
+    poke(x,y){
+      if(!visible||!hero)return null;
+      const inside=(n,pad)=>{const r=n.getBoundingClientRect();return r.width>0&&x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad;};
+      if(inside(hero.b,6)){const kind=reactionFor(pokes++);if(!reduced){if(kind==='cheer')hero.cheer=1;else hero.react={kind,t:0,d:kind==='yawn'?1.4:1.1};}return {who:'paillette',kind};}
+      if(inside(duck.b,14)){if(!reduced){duck.hop=0;duck.sit=1;}return {who:'momo',kind:'momo'};}
+      const gr=guest&&[...guest.root.querySelectorAll('canvas')].some(c=>{const r=c.getBoundingClientRect();return r.width>0&&x>=r.left-10&&x<=r.right+10&&y>=r.top-10&&y<=r.bottom+10;});
+      if(gr){guestCheer=1;return {who:'animal',kind:'animal'};}
+      return null;
+    },
+    lanternState(){return {total:lamp.total,lit:lamp.lit,shown:post?.shown??0};},
+    /** Screen rectangles of who can be tapped (automated checks). */
+    targets(){
+      if(!visible||!hero)return null;const R=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};
+      const gc=guest?[...guest.root.querySelectorAll('canvas')].map(c=>c.getBoundingClientRect()).filter(r=>r.width):[];
+      return {paillette:R(hero.b),momo:R(duck.b),animal:gc.length?{x:Math.min(...gc.map(r=>r.left)),y:Math.min(...gc.map(r=>r.top)),width:Math.max(...gc.map(r=>r.right))-Math.min(...gc.map(r=>r.left)),height:Math.max(...gc.map(r=>r.bottom))-Math.min(...gc.map(r=>r.top))}:null};
+    },
     /** `instant` skips the fade, for a scene that opens straight onto a question (world change). */
     show(n,instant=false){
       if(visible&&n===count&&!chosen)return;
