@@ -43,9 +43,19 @@ def phonemes(word):
             else:
                 return None
         out += p
-    while out and out[-1] == '@':           # a final schwa is not said (« petite » -> petit)
-        out.pop()
+    while out and out[-1] == '@' and sum(p in VOWELS for p in out) > 1:   # a final schwa is not said (« petite »),
+        out.pop()                                                          # except in « le », « me » (its only vowel)
     return out
+
+
+# the word a stop is heard in (« commence comme papa ? »): a stop is never heard alone
+STOP_ANCHOR = {'p': 'papa', 't': 'tapis', 'd': 'dodo', 'b': 'bébé', 'c': 'café', 'k': 'café', 'g': 'gâteau', 'qu': 'café'}
+STOP_SYLLABLE = {'papa': 'pa', 'tapis': 'ta', 'dodo': 'do', 'bébé': 'bé', 'café': 'ca', 'gâteau': 'gâ'}
+
+
+def first_syllable(anchor):
+    """The first syllable of a stop's anchor word, said in « commence par pa, comme papa ? »."""
+    return STOP_SYLLABLE.get(anchor, anchor[:2])
 
 
 def oral_syllables(word):
@@ -78,30 +88,40 @@ def rime(word):
 
 
 def check_mission(m):
+    return check_game(m, m.get('oral')) + check_game(m, m.get('oral2'))
+
+
+def check_game(m, o):
     errors = []
-    o = m.get('oral')
     if not o or o[0] in ('raconter',):
         return errors
     kind, target, items = o[0], o[1], o[2]
+    nyes = o[3] if len(o) > 3 else 2
     d = m['day']
+    STOPS = {'p', 't', 'd', 'b', 'k', 'c', 'g'}
     if kind in ('premier son', 'dernier son'):
         t = TARGET.get(target)
         shown = display_grapheme(m)
-        for i, w in enumerate(items[:2]):
+        like = target in STOPS and kind == 'premier son'
+        for i, w in enumerate(items[:nyes]):
             # the sound card shows the spelling the mission teaches: the « oui » words must use it (no « f » card
             # next to « photo », no « o » card next to « auto »)
             seg = [(g, sk) for g, sk in segment(w.lower()) if g and tile_ph(g, sk)]
             edge = seg[0][0] if kind == 'premier son' else seg[-1][0]
-            if edge != shown and not (shown in ('é', 'è') and edge in ('é', 'è', 'ê', 'ai', 'ei')) and (shown, edge) != ('i', 'î'):
+            # review p2: closed [o] is heard in « eau », « auto » (orange, oreille have an open o): an o card is fine there
+            closed_o = shown == 'o' and edge in ('au', 'eau') and d <= 30
+            if edge != shown and not closed_o and not (shown in ('é', 'è') and edge in ('é', 'è', 'ê', 'ai', 'ei')) and (shown, edge) != ('i', 'î'):
                 errors.append(f'D{d:03d} {kind}: the card shows « {shown} » but « {w} » spells the sound « {edge} »')
-        if len(items) < 4:
-            errors.append(f'D{d:03d} {kind}: needs two « oui » and two « non » words')
+        if len(items) < 4 or len(items) - nyes < 2:
+            errors.append(f'D{d:03d} {kind}: needs at least two « oui » and two « non » words')
+        # a stop is compared by its syllable in missions 1-30 (« commence par pa, comme papa ? »)
+        syl = ''.join(phonemes(first_syllable(STOP_ANCHOR[target]))) if like and d <= 30 and target in STOP_ANCHOR else None
         for i, w in enumerate(items):
             ph = phonemes(w)
             if not ph or not t:
                 errors.append(f'D{d:03d} {kind}: cannot read « {w} »'); continue
-            hit = ''.join(ph).startswith(t) if kind == 'premier son' else ''.join(ph).endswith(t)
-            want = i < 2
+            hit = ''.join(ph).startswith(syl or t) if kind == 'premier son' else ''.join(ph).endswith(t)
+            want = i < nyes
             if hit != want:
                 errors.append(f'D{d:03d} {kind} « {target} »: « {w} » {"does not" if want else "does"} '
                               f'{"start" if kind == "premier son" else "end"} with it ({"".join(ph)})')
@@ -110,16 +130,20 @@ def check_mission(m):
             word = w.replace('-', '')
             written = len(w.split('-'))
             n, amb = oral_syllables(word)
-            if amb:
+            seg = [sk for _, sk in segment(word.lower())]
+            if seg and seg[-1] == 'e_silent' and d <= 30:
+                errors.append(f'D{d:03d} syllabes: « {word} » ends with a silent e (said with or without a last syllable)')
+            elif amb:
                 errors.append(f'D{d:03d} syllabes: « {word} » is ambiguous ({amb})')
             elif n != written:
                 errors.append(f'D{d:03d} syllabes: « {w} » is {n} said syllables, not {written}')
     elif kind == 'rime':
-        ref, yes, no = items
-        if rime(ref) != rime(yes):
-            errors.append(f'D{d:03d} rime: « {ref} » and « {yes} » do not rhyme')
-        if rime(ref) == rime(no):
-            errors.append(f'D{d:03d} rime: the intruder « {no} » rhymes with « {ref} »')
+        ref, rest = items[0], items[1:]
+        for i, w in enumerate(rest):   # rhyme, intruder, rhyme, intruder
+            if i % 2 == 0 and rime(ref) != rime(w):
+                errors.append(f'D{d:03d} rime: « {ref} » and « {w} » do not rhyme')
+            if i % 2 == 1 and rime(ref) == rime(w):
+                errors.append(f'D{d:03d} rime: the intruder « {w} » rhymes with « {ref} »')
     elif kind == 'paires':
         for it in items:
             same_wanted = '=' in it

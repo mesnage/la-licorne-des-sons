@@ -13,6 +13,7 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `render.py` | Regenerates the catalogue tables (markdown) |
 | `build_runtime.py` | Validated sources → `content/parcours/parcours-v3.json` (runtime missions), `voice-plan.json`, `pictures.html` |
 | `emoji.json` | Word → picture (emoji) |
+| `stretch_sounds.py` | Long copies (≥ 0.6 s) of Robin's isolated continuous sounds by time-stretching their steady part (ffmpeg `atempo`, pitch kept) into `audio/phonemes-robin/long/` with a provenance note; adds `P:robin:long:*` to `audio/manifest.json` (run on the Mac, then `build_runtime.py` and `offline_files.mjs`) |
 | `voice_build.py` | Generates the missing clips with Robin (ElevenLabs) on the Mac; `--missions 1-10` = starter pack |
 | `parcours.test.mjs` | Node tests of the engine (`node --test tools/parcours/*.test.mjs` runs all of them) |
 | `smoke-browser.py`, `smoke-extra.py` | Browser checks at 390×844 with Playwright and Chrome |

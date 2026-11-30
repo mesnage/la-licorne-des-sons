@@ -1,26 +1,17 @@
 {
-"5:lira": [
-"lila"
-],
-"5:lirar": [
-"lilar"
+"5:rala": [
+"lala",
+"rara"
 ],
 "5:rili": [
 "riri"
 ],
 "6:ralo": [
-"rala",
 "raro"
-],
-"6:rora": [
-"rara"
 ],
 "8:Momo": [
 "lomo",
 "mamo"
-],
-"8:lama": [
-"lala"
 ],
 "8:mal": [
 "ral"
@@ -73,10 +64,6 @@
 "sil",
 "fél"
 ],
-"16:film": [
-"silm",
-"fism"
-],
 "16:sufu": [
 "suru"
 ],
@@ -126,14 +113,11 @@
 "23:chémo": [
 "chimo"
 ],
-"23:sounou": [
-"sonou"
+"23:lurou": [
+"lourou"
 ],
 "24:cheval": [
 "chefal"
-],
-"24:fouva": [
-"foufa"
 ],
 "24:lavu": [
 "lafu"
@@ -141,13 +125,15 @@
 "24:lavé": [
 "lafé"
 ],
+"24:luvé": [
+"lufé"
+],
 "24:vafi": [
 "fafi",
 "vavi"
 ],
 "24:vélo": [
-"félo",
-"vilo"
+"félo"
 ],
 "25:chalé": [
 "charé"
@@ -164,11 +150,11 @@
 "26:vémé": [
 "vimé"
 ],
+"27:somou": [
+"sonou"
+],
 "29:fépi": [
 "fémi"
-],
-"29:puma": [
-"muma"
 ],
 "29:pépé": [
 "pipé"
@@ -176,14 +162,14 @@
 "29:épi": [
 "émi"
 ],
+"30:nafou": [
+"navou"
+],
 "30:navu": [
 "nafu"
 ],
 "30:pifou": [
 "pivou"
-],
-"30:polo": [
-"poulo"
 ],
 "31:chatu": [
 "chapu"
@@ -216,9 +202,6 @@
 ],
 "33:mouche": [
 "muche"
-],
-"33:nulou": [
-"noulou"
 ],
 "33:patate": [
 "papate"
@@ -272,6 +255,7 @@
 "savou"
 ],
 "35:sounon": [
+"sounou",
 "sonon"
 ],
 "35:vamon": [
@@ -321,7 +305,8 @@
 "flite"
 ],
 "38:livre": [
-"livle"
+"livle",
+"lifre"
 ],
 "38:pluie": [
 "pruie"
@@ -399,9 +384,6 @@
 "43:vanjé": [
 "vonjé"
 ],
-"44:lulou": [
-"loulou"
-],
 "44:réfon": [
 "révon"
 ],
@@ -433,6 +415,9 @@
 ],
 "46:cochon": [
 "cojon"
+],
+"46:puvo": [
+"pufo"
 ],
 "47:chemin": [
 "cheman",
@@ -489,6 +474,9 @@
 ],
 "49:robe": [
 "roube"
+],
+"50:vrinlo": [
+"vranlo"
 ],
 "51:arbre": [
 "arble",
@@ -596,7 +584,6 @@
 "quouché"
 ],
 "58:quourou": [
-"gourou",
 "quorou"
 ],
 "59:armoire": [
@@ -768,6 +755,9 @@
 "73:tableau": [
 "tablou"
 ],
+"74:fincra": [
+"fancra"
+],
 "75:brosse": [
 "brousse"
 ],
@@ -900,11 +890,17 @@
 "82:joumer": [
 "jouma"
 ],
+"82:lirer": [
+"liri"
+],
 "82:manger": [
 "mangi"
 ],
 "82:panier": [
 "panii"
+],
+"83:gaunou": [
+"gounou"
 ],
 "85:aucun": [
 "aucan",

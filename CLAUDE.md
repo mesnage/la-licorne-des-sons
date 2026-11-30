@@ -306,6 +306,18 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   syllable (`graphemes[g].syl`, F1 « pa / la / ma », first-sound game « commence comme papa ? »). `FORMAT_FROM` in
   session.js: no new format on a new-letter day. `reviewPlan()`: a word by picture (F4) or a sentence by scene (F8P)
   at most once in five missions; scenes in `content_scenes.py`. Each mission opens with a HOOK step (hook `PK:` + frame).
+- **Review p2 rules (missions 1-30, `validate.py` + `review.test.mjs`).** One new format a mission (`FORMAT_FROM`;
+  syllable claps M2, held glides M5, last sound M9, word count M12, pairs M17, F8P M20, rhymes M27); a new-letter day
+  may only bring a listening game. Each opening has its own second line (`stories_v2.FRAMES`, key `PF:`), each new
+  letter a bridge line said before the card appears (`bridge`, `PMB:`; the card shows « A a »). Yesterday's word is a
+  riddle (`RIDDLES`, `PVQ:`, generic from the definition after day 29): silent pictures, the word said after the
+  answer. Blending: 2-3 curated items (`content_blend.BLENDS`), glides of taught continuous sounds ending on a vowel
+  (« l~a-m~a » = two held syllables), never the model's clip, a word twice at most and never two missions in a row;
+  foils and « non » words rotate (two missions without them). Never « bisou » for u; e/é, u/ou, f/v never side by
+  side before their contrast mission; never three F1 on the same trio. Stops: « commence par pa, comme papa ? »
+  (`ask`, `PA:`), F1 « Où est-ce écrit ? » (`f1_syl`), words read by pieces (`sylTiles`, `f3_syl`), silent stop stones.
+  Isolated continuous sounds use `P:robin:long:*` once `tools/parcours/stretch_sounds.py` has made them (then rebuild
+  and rerun `offline_files.mjs`). Pictures an emoji showed wrongly are inline SVG (`stories_v2.DRAWN`).
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

@@ -67,7 +67,7 @@ def needs(day):
     for x in content['missions'][:day - 1]:
         for w in x.get('words', []) + x.get('pseudo', []):
             keys_in(w.get('a'), keys)
-            for t in w.get('tiles', []):
+            for t in w.get('tiles', []) + w.get('sylTiles', []):
                 keys_in(t.get('s'), keys)
             for f in w.get('foils', []):
                 keys_in(f.get('a'), keys)

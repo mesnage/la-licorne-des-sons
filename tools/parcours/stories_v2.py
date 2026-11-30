@@ -190,6 +190,100 @@ WORLDS = {
                 ('le pompier en peluche', 'M', "le joueur de tambour")]),
 }
 
+# Review p2: words of the day an emoji showed wrongly (🔙 « BACK », 🔀 « shuffle », 〰️, 🍲 a pot) get a small drawing,
+# inline SVG shown like an emoji (css/parcours.css `svg.p-drawn`): no file to fetch, nothing to add to the offline list.
+_SVG = '<svg class="p-drawn" viewBox="0 0 64 64" aria-hidden="true">{}</svg>'
+DRAWN = {
+    # Momo on his back, legs in the air, a little star of surprise
+    'renverse': _SVG.format('<ellipse cx="32" cy="42" rx="17" ry="12" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/>'
+                            '<circle cx="15" cy="36" r="8" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/>'
+                            '<path d="M8 38l-5 2 5 2" fill="#ff8c1a"/><circle cx="14" cy="34" r="1.6" fill="#222"/>'
+                            '<path d="M28 31l-3-14M38 31l3-14" stroke="#ff8c1a" stroke-width="3" stroke-linecap="round"/>'
+                            '<path d="M21 17h8M37 17h8" stroke="#ff8c1a" stroke-width="3" stroke-linecap="round"/>'
+                            '<path d="M50 10l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#f6b73c"/>'),
+    # three paths meeting, with a signpost in the middle
+    'carrefour': _SVG.format('<rect x="2" y="2" width="60" height="60" rx="10" fill="#bfe3a5"/>'
+                             '<path d="M32 62V36M32 36L6 10M32 36L58 10" stroke="#e9cf9b" stroke-width="12" stroke-linecap="round"/>'
+                             '<path d="M32 50V22" stroke="#8a5a2b" stroke-width="3"/>'
+                             '<path d="M20 20h11v7H20l-4-3.5zM44 24H33v7h11l4-3.5z" fill="#c98b4e" stroke="#8a5a2b" stroke-width="1.5"/>'),
+    # a path that goes right, left, right, with an arrow
+    'zigzag': _SVG.format('<path d="M14 56L44 44 18 32 46 20 30 8" fill="none" stroke="#ef476f" stroke-width="5" '
+                          'stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4l10 2-4 9z" fill="#ef476f"/>'),
+    # a ladle: long handle, round bowl full of soup
+    'louche': _SVG.format('<path d="M50 6c5 1 6 6 3 9L36 38" fill="none" stroke="#8d939c" stroke-width="5" stroke-linecap="round"/>'
+                          '<path d="M10 36h32c0 10-7 17-16 17S10 46 10 36z" fill="#b9c0c9" stroke="#6f757e" stroke-width="2.5"/>'
+                          '<path d="M13 38h26c-1 5-6 9-13 9s-12-4-13-9z" fill="#f4a259"/>'),
+}
+
+# Review p2: the second line of each opening (worlds 1-2), said right after the hook. It ties the day's problem to the
+# Lumi or to today's games, never the generic « Pour réveiller le Lumi… » after a hook about something else.
+FRAMES = {
+    1: "Un Lumi réveillé chante un son. Tu aides Paillette à le trouver ?",
+    2: "Ce qui chatouille Momo, c'est peut-être un Lumi ! Tu aides Paillette à trouver son chant ?",
+    3: "Au bout du fil, un Lumi dort. Pour le réveiller, il faut trouver son chant. Tu aides Paillette ?",
+    4: "Pour marcher sur le fil, il faut s'entraîner. Chaque bonne réponse aide Paillette à avancer !",
+    5: "C'est peut-être un Lumi qui ronronne. Tu aides Paillette à trouver son chant ?",
+    6: "Et si ce collier cachait un Lumi ? Tu aides Paillette à trouver son chant ?",
+    7: "Chaque bonne réponse fait briller une étoile. Tu aides Paillette à compter ?",
+    8: "Un Lumi dort peut-être sur le moulin. Tu aides Paillette à trouver son chant ?",
+    9: "Et si un Lumi chatouillait cette fleur ? Tu aides Paillette à trouver son chant ?",
+    10: "Pour ramener ce Lumi, il faut trouver son chant. Tu aides Paillette ?",
+    11: "Pour donner du courage aux Lumis, il faut jouer avec eux. Tu aides Paillette ?",
+    12: "Pour lire la phrase, il faut regarder chaque mot, l'un après l'autre. Tu aides Paillette ?",
+    13: "Les mots de licorne se lisent comme les autres mots. Tu aides Paillette à les apprendre aux Lumis ?",
+    14: "Pour la fête, il faut lire le livre des Lumis. Tu aides Paillette ?",
+    15: "Une lanterne s'allume quand un Lumi chante. Tu aides Paillette à le trouver ?",
+    16: "Dans le vent, un Lumi souffle peut-être. Tu aides Paillette à trouver son chant ?",
+    17: "Pour savoir qui est passé, il faut bien observer. Tu aides Paillette ?",
+    18: "Un Lumi pourrait rendre ce nid tout chaud. Tu aides Paillette à trouver son chant ?",
+    19: "Un tout petit Lumi se cache peut-être dans la laine de Rémi. Tu aides Paillette à trouver son chant ?",
+    20: "Pour choisir le bon sentier, il faut bien écouter. Tu aides Paillette ?",
+    21: "Ce secret cache peut-être un Lumi. Tu aides Paillette à trouver son chant ?",
+    22: "Un Lumi dort peut-être dans ce chou. Tu aides Paillette à trouver son chant ?",
+    23: "Pour bien jouer, il faut entendre la différence entre deux sons. Tu aides Paillette ?",
+    24: "Sous la boue, un Lumi attend peut-être. Tu aides Paillette à trouver son chant ?",
+    25: "Aujourd'hui, il y a deux petits mots à découvrir. Tu aides Paillette ?",
+    26: "Pour comprendre le message, il faut lire chaque mot. Tu aides Paillette ?",
+    27: "Pour parler avec les grenouilles, il faut lire leurs mots. Tu aides Paillette ?",
+    28: "Pour que la forêt retrouve sa chanson, il faut lire son livre. Tu aides Paillette ?",
+    29: "Un Lumi dort peut-être sous la cascade. Tu aides Paillette à trouver son chant ?",
+    30: "Pour comprendre le secret des galets, il faut bien écouter. Tu aides Paillette ?",
+}
+
+# Review p2: tomorrow's recall of the word of the day is a riddle on its meaning, said after « Tu te souviens du mot de
+# la dernière fois ? ». The pictures are silent and the word is said only once she has answered (build_runtime.py).
+RIDDLES = {
+    1: "C'est faire de la lumière, comme une étoile. Touche son image !",
+    2: "C'est un bébé canard, comme Momo. Touche son image !",
+    3: "C'est une artiste qui marche sur un fil sans tomber. Touche son image !",
+    4: "C'est taper dans ses mains pour dire bravo. Touche son image !",
+    5: "C'est envoyer des gouttes d'eau partout. Touche son image !",
+    6: "C'est un rond avec un trou au milieu, comme le collier de Momo. Touche son image !",
+    7: "C'est une étoile qui traverse le ciel très vite. Touche son image !",
+    8: "C'est se faire mal en touchant très fort quelque chose, sans le faire exprès. Touche son image !",
+    9: "C'est la poudre jaune des fleurs, qui fait éternuer Paillette. Touche son image !",
+    10: "C'est un petit bateau qu'on fait avancer avec des rames. Touche son image !",
+    11: "C'est quand on n'ose pas parler, et qu'on se cache un peu. Touche son image !",
+    12: "C'est tomber en arrière, sur le dos, les pattes en l'air. Touche son image !",
+    13: "C'est pousser le cri du cheval. Touche son image !",
+    14: "C'est bouger tout son corps en suivant la musique. Touche son image !",
+    15: "C'est une petite lampe qu'on accroche, avec une lumière dedans. Touche son image !",
+    16: "Ce sont les longs poils sur le cou du cheval ou de la licorne. Touche son image !",
+    17: "C'est la marque que laisse une patte sur le sol. Touche son image !",
+    18: "C'est une petite pointe dure qui pique, comme sur le dos du hérisson. Touche son image !",
+    19: "C'est frotter doucement le corps de quelqu'un, pour lui faire du bien. Touche son image !",
+    20: "C'est l'endroit où plusieurs chemins se croisent. Touche son image !",
+    21: "C'est parler tout bas, à l'oreille. Touche son image !",
+    22: "C'est avoir la tête qui tourne, après avoir beaucoup tourné. Touche son image !",
+    23: "C'est un endroit où l'on se cache, pour ne pas être vu. Touche son image !",
+    24: "C'est avancer à droite, puis à gauche, puis à droite. Touche son image !",
+    25: "C'est être très, très content. Touche son image !",
+    26: "C'est la tête en bas, ou dans le mauvais sens. Touche son image !",
+    27: "C'est pousser le cri de la grenouille. Touche son image !",
+    28: "C'est une très grande cuillère, pour servir la soupe. Touche son image !",
+    29: "C'est un bateau long et étroit, creusé dans un tronc d'arbre. Touche son image !",
+}
+
 STORIES = {
  # Review p1 (30 Nov): every NEW story names the Lumi's sound and ends on it (« … et il chante : /a/ ! », a recorded
  # clip, validate.py); titles name what the story shows; each child-read sentence tells something of the story.
@@ -198,10 +292,10 @@ STORIES = {
     hook="Dans l'herbe de la prairie, un petit Lumi dort : comment le réveiller ?",
     narr=("Dans la prairie, l'arbre aux étoiles est tout éteint. Ses Lumis, les petites étoiles qui portent les "
           "sons, dorment dans l'herbe. Paillette en trouve un, roulé en boule sous une fleur. Elle souffle "
-          'doucement dessus. Le Lumi ouvre un œil, il scintille, et il se met à chanter : /a/ !'),
+          'doucement dessus. Le Lumi ouvre un œil, il brille, et il se met à chanter : /a/ !'),
     q='Comment Paillette réveille-t-elle le Lumi ?', a='elle souffle dessus', foils=['elle le chatouille', 'elle chante'],
     qtype='literal', pics={'a': '🌬️', 'foils': ['🤭', '🎤']},
-    vocab=('scintiller', 'briller par petits éclats, comme une étoile dans la nuit', '✨'),  # repris aux jours 2, 3, 6, 7, 12, 14
+    vocab=('briller', "faire de la lumière, comme une étoile dans la nuit", '✨'),  # review p2 (« scintiller » was hard); repris aux jours 14, 24, 28
     home="Jouez aux Lumis : l'enfant se roule en boule, vous soufflez doucement sur sa main, et elle se réveille en chantant « a », la bouche grande ouverte. Puis on échange les rôles. Tracez ensuite un grand « a » dans la farine ou sur une ardoise, en chantant son son."),
  2: dict(
     hook="Momo le caneton n'arrête pas de rire : qui le chatouille sous l'aile ?",
@@ -269,14 +363,14 @@ STORIES = {
     vocab=('se cogner', 'se faire mal en touchant très fort quelque chose, sans le faire exprès', '🤕'),  # repris aux jours 11, 22
     home="Fermez la bouche et faites « m », comme quand c'est bon. Puis dites « ma », « mi » : l'enfant fait tourner ses bras comme les ailes du moulin à chaque syllabe. Tracez un « m » avec ses deux petites bosses."),
  9: dict(
-    hook="Lulu lit une histoire aux fleurs, mais une fleur fait des bisous au lieu d'écouter !",
-    narr=("Lulu l'ourson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle fait des "
-          'bisous à tout le monde ! Paillette renifle la fleur, toute couverte de pollen jaune. Atchoum ! Un '
-          'petit Lumi en sort. Il avance les lèvres, comme pour un bisou, et il chante : /u/ !'),
+    hook="Lulu lit une histoire aux fleurs, mais une fleur éternue sans arrêt !",
+    narr=("Lulu l'ourson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle éternue "
+          "sans arrêt ! Paillette la renifle : elle est toute couverte de pollen jaune. Atchoum ! Paillette éternue "
+          "aussi, et un petit Lumi sort de la fleur. Il avance les lèvres, la langue tout devant, et il chante : /u/ !"),
     q='Pourquoi Paillette fait-elle atchoum ?', a='à cause du pollen', foils=['à cause du froid', "à cause d'une mouche"],
     qtype='inference', pics={'a': '🌸', 'foils': ['❄️', '🪰']},
     vocab=('le pollen', 'la poudre jaune au cœur des fleurs, que les abeilles adorent', '🌼'),  # repris aux jours 61, 88
-    home="Faites un bisou en disant « u », les lèvres en avant. Puis dites « lu », puis « la » : l'enfant montre avec ses doigts si la bouche est en avant ou grande ouverte. Tracez un « u » comme une petite vague."),
+    home="Dites « i », puis avancez les lèvres en petit rond sans bouger la langue : c'est « u », comme dans « lune » et « tutu ». Puis dites « lu », puis « la » : l'enfant montre avec ses doigts si la bouche est en avant ou grande ouverte. Tracez un « u » comme une petite vague."),
  10: dict(
     hook="Un Lumi flotte au milieu de l'étang : comment Paillette va-t-elle l'attraper ?",
     narr=("Un Lumi flotte au milieu de l'étang. Paillette ne sait pas nager ! Momo le caneton détache une petite "
@@ -302,7 +396,7 @@ STORIES = {
           "qu'il tombe à la renverse, les pattes en l'air. Les Lumis, un peu moins timides, répètent la phrase."),
     q='Que fait Momo pendant que Lili lit ?', a='il tombe à la renverse', foils=["il dort dans l'herbe", 'il mange une fleur'],
     qtype='literal', pics={'a': '😵', 'foils': ['😴', '🌼']},
-    vocab=('tomber à la renverse', 'tomber en arrière, sur le dos', '🔙'),  # repris aux jours 17, 24
+    vocab=('tomber à la renverse', 'tomber en arrière, sur le dos', DRAWN['renverse']),  # repris aux jours 17, 24
     home="Dites une phrase de trois mots (« Momo a ri. ») en posant un doigt par mot sur la table. L'enfant compte les mots, puis c'est elle qui invente une phrase."),
  13: dict(
     hook='Les Lumis demandent à Paillette de leur apprendre la langue secrète des licornes !',
@@ -315,12 +409,12 @@ STORIES = {
     home="Inventez ensemble un mot de licorne avec les sons connus (« lomira », « rimalo »), lisez-le à voix haute, puis décidez ensemble ce qu'il veut dire."),
  14: dict(
     hook="Ce soir, c'est la fête de la prairie : les Lumis vont-ils enfin chanter ensemble ?",
-    narr=("Ce soir, c'est la fête au bord de l'étang. Lili est la cheffe d'orchestre, Lola danse, Momo rame dans "
+    narr=("Ce soir, c'est la fête au bord de l'étang. Lili chante, Lola danse, Momo rame dans "
           "sa barque. Les huit Lumis s'envolent comme des étoiles filantes et chantent ensemble dans l'arbre, qui "
-          'scintille. Paillette hennit de joie et applaudit. Au loin, la page dorée montre la forêt.'),
+          'brille. Paillette hennit de joie, applaudit et danse avec Lola. Au loin, la page dorée montre la forêt.'),
     q='Où Paillette va-t-elle aller ensuite ?', a='dans la forêt', foils=['sur la lune', 'à la plage'],
     qtype='inference', pics={'a': '🌲', 'foils': ['🌙', '🏖️']},
-    vocab=("une cheffe d'orchestre", 'la personne qui guide les musiciens avec une petite baguette', '🎼'),  # repris aux jours 70, 96
+    vocab=('danser', 'bouger tout son corps en suivant la musique', '🕺'),  # review p2 (« une cheffe d'orchestre » was rare); repris aux jours 28, 81
     home="Imprimez le livre 1 et lisez-le au lit : l'enfant lit les phrases, vous lisez le reste. Puis rejouez la fête : chaque musicien chante un son qu'elle connaît."),
  # ─────────────────────────────── Monde 2 : La Forêt ───────────────────────────────
  15: dict(
@@ -335,11 +429,11 @@ STORIES = {
  16: dict(
     hook="Un petit vent se lève dans la forêt, et Fifi la fourmi s'envole !",
     narr=("Un petit vent se lève dans la forêt. Fifi la fourmi a peur : elle s'accroche à une feuille… qui "
-          "s'envole ! La feuille tourne, tourne, et Fifi tombe dans la crinière de Paillette. Elle n'a plus peur "
-          "du tout, elle rit. Là, bien au chaud, un Lumi souffle comme le vent : /f/ !"),
+          "s'envole ! La feuille tourne, et Fifi tombe dans la crinière de Paillette. Elle n'a plus peur, elle "
+          "rit. La deuxième lanterne s'allume, et là, bien au chaud, un Lumi souffle comme le vent : /f/ !"),
     q='Où Fifi tombe-t-elle ?', a='dans la crinière de Paillette', foils=['sur une fleur', 'dans la rivière'],
     qtype='literal', pics={'a': '🦄', 'foils': ['🌸', '🏞️']},
-    vocab=('une crinière', 'la touffe de longs poils sur le cou du cheval, du lion ou de la licorne', '🦁'),  # repris aux jours 26, 36, 45, 68, 78, 92
+    vocab=('une crinière', 'la touffe de longs poils sur le cou du cheval, du lion ou de la licorne', '🦄'),  # repris aux jours 26, 36, 45, 68, 78, 92
     home="Soufflez sur la main de l'enfant : « f », comme le vent qui emporte Fifi. Puis comparez avec « s » : avec « f », les dents touchent la lèvre. Tracez un « f » comme une canne."),
  17: dict(
     hook='Il y a de drôles de traces sur le sentier : qui est passé par là ?',
@@ -352,36 +446,32 @@ STORIES = {
     home="Jeu des traces : l'enfant ferme les yeux, vous tapez sur la table un pas léger, puis un pas lourd. Elle devine qui est passé, Fifi ou Paillette. Puis cherchez des mots qui riment : lit, riz, souris."),
  18: dict(
     hook='Nono le hérisson a froid la nuit : il lui faut un nid bien doux !',
-    narr=("Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid au pied d'un arbre. Elle apporte de "
-          'la mousse, Fifi apporte des plumes. Mais toutes les plumes restent accrochées à ses piquants ! Il '
-          'ressemble à un petit oiseau, et il rit. Au fond du nid, un Lumi chante par le nez : /n/ !'),
+    narr=("Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid. Elle apporte de la mousse, Fifi des plumes. Mais les plumes restent accrochées à ses piquants ! Il ressemble à un petit oiseau, et il rit. La troisième lanterne s'allume : au fond du nid, un Lumi chante par le nez : /n/ !"),
     q='Pourquoi Nono ressemble-t-il à un oiseau ?', a='il est couvert de plumes', foils=['il sait voler', 'il chante très fort'],
     qtype='inference', pics={'a': '🪶', 'foils': ['🦅', '📢']},
     vocab=('un piquant', 'une petite pointe dure qui pique, comme sur le dos du hérisson', '🦔'),  # repris aux jours 20, 28
     home="Bouchez-vous le nez en disant « n » : le son s'arrête ! Puis dites « ni », « na » le nez bouché, et riez de la drôle de voix. Tracez un « n » avec une seule bosse."),
  19: dict(
     hook='Rémi le lama est venu de la prairie, mais il a mal aux pattes !',
-    narr=("Rémi le lama a suivi Paillette jusque dans la forêt. Il a tant marché sur le sentier qu'il a mal aux "
-          'pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un '
-          "tout petit Lumi se réveille. Il chante si bas qu'on l'entend à peine : /e/ !"),
+    narr=("Rémi le lama a suivi Paillette dans la forêt. Il a tant marché qu'il a mal aux pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit Lumi se réveille, et la quatrième lanterne s'allume. Il chante si bas qu'on l'entend à peine : /e/ !"),
     q='Que fait Paillette pour aider Rémi ?', a='elle lui masse les pattes', foils=['elle lui chante une chanson', 'elle lui donne du lait'],
     qtype='literal', pics={'a': '🦶', 'foils': ['🎶', '🥛']},
-    vocab=('masser', "appuyer et frotter doucement sur le corps de quelqu'un, pour lui faire du bien", '💆'),  # repris aux jours 55, 93
+    vocab=('masser', "appuyer et frotter doucement sur le corps de quelqu'un, pour lui faire du bien", '👐'),  # repris aux jours 55, 93
     home="Jeu du tout petit son : dites « le chat, le loup, le lit » en chuchotant le petit mot « le ». L'enfant répète avec un son tout petit, puis invente sa propre liste. Tracez un « e » en boucle."),
  20: dict(
     hook='Au carrefour de la forêt, trois sentiers partent : lequel mène au lac ?',
     narr=('Au carrefour, trois sentiers partent dans la forêt. Nina la chouette hulule du haut d\'un arbre : '
           "« Suivez l'odeur des fraises ! » Paillette renifle : le premier sentier sent la menthe, le deuxième "
-          "les cailloux mouillés, le troisième la fraise. C'est le chemin du lac ! Nono pique une fraise avec ses piquants et file."),
+          "les cailloux mouillés, le troisième la fraise. C'est le chemin du lac ! Nono pique une fraise avec ses piquants : il a fini le premier !"),
     q='Quel sentier Paillette va-t-elle prendre ?', a='celui qui sent la fraise', foils=['celui de la menthe', 'celui des cailloux'],
     qtype='inference', pics={'a': '🍓', 'foils': ['🌿', '🪨']},
-    vocab=('un carrefour', "l'endroit où plusieurs chemins se croisent", '🔀'),  # repris aux jours 26, 60
+    vocab=('un carrefour', "l'endroit où plusieurs chemins se croisent", DRAWN['carrefour']),  # repris aux jours 26, 60
     home="Jeu du carrefour : à chaque porte de la maison, l'enfant choisit son chemin en disant un mot qui rime avec « souris » (lit, riz, nid)."),
  21: dict(
     hook='Chut, Nina la chouette a un grand secret à dire à Paillette.',
     narr=("Momo a marché avec Paillette jusqu'au grand arbre. Chut ! Nina la chouette leur chuchote un secret : "
-          'la chanson de la forêt est cachée près du lac. Paillette glousse si fort que tous les animaux se '
-          "retournent, et tout le monde rit. Un Lumi sort d'une pomme de pin et souffle : /ch/ !"),
+          'la chanson de la forêt est cachée près du lac. Paillette répète le secret… si fort que tous les animaux '
+          "l'entendent ! Tout le monde rit. La cinquième lanterne s'allume, et un Lumi souffle : /ch/ !"),
     q='Où est cachée la chanson de la forêt ?', a='près du lac', foils=['dans un arbre', 'sous une pierre'],
     qtype='literal', pics={'a': '🏞️', 'foils': ['🌳', '🪨']},
     vocab=('chuchoter', "parler tout bas, tout doucement, à l'oreille", '🤫'),  # repris aux jours 53, 69
@@ -390,7 +480,7 @@ STORIES = {
     hook='Un énorme chou roule tout seul dans la forêt : où va-t-il ?',
     narr=('Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant : « Ouh là là ! » '
           "Paillette veut l'arrêter, mais le chou la renverse comme une quille. Il roule, roule, et se cogne "
-          'contre un arbre. Dedans, un Lumi tout étourdi hurle comme un petit loup : /ou/ !'),
+          "contre un arbre. La sixième lanterne s'allume : dedans, un Lumi tout étourdi hurle comme un petit loup : /ou/ !"),
     q='Pourquoi la tête du Lumi tourne-t-elle ?', a='il a beaucoup roulé', foils=['il a trop mangé', 'il a très sommeil'],
     qtype='inference', pics={'a': '🥬', 'foils': ['🍰', '😴']},
     vocab=('être étourdi', "avoir la tête qui tourne, après avoir beaucoup tourné", '😵‍💫'),  # repris aux jours 24, 27
@@ -398,20 +488,20 @@ STORIES = {
  23: dict(
     hook='Léon le loup veut jouer à cache-cache avec Lulu et Paillette : qui va gagner ?',
     narr=("Léon, un loup très gentil, joue à cache-cache avec Lulu et Paillette. Lulu est venu de la prairie avec "
-          "Rémi. Léon compte. Lulu se cache derrière un mur, près du gros chou qui a roulé. Paillette "
+          "Rémi. Léon compte. Lulu se cache derrière le gros chou, qui a roulé sur le sol. Paillette "
           'choisit une cachette derrière un tout petit arbre… mais sa corne dépasse ! Léon la trouve tout de suite.'),
     q='Pourquoi Léon trouve-t-il Paillette tout de suite ?', a='sa corne dépasse', foils=['elle chante', 'elle éternue'],
     qtype='inference', pics={'a': '🦄', 'foils': ['🎤', '🤧']},
     vocab=('une cachette', "un endroit où l'on se cache, pour ne pas être vu", '🙈'),  # repris aux jours 36, 64, 95
-    home="Jeu des bouches : vous dites « lu » ou « lou », l'enfant montre une bouche de bisou pour « u » ou une bouche toute ronde pour « ou ». Puis inversez les rôles."),
+    home="Jeu des bouches : vous dites « lu » ou « lou ». Pour « u », la langue reste tout devant (on dit « i » et on avance les lèvres) ; pour « ou », le son vient du fond de la bouche, comme le loup. L'enfant montre devant ou derrière avec son doigt. Puis inversez les rôles."),
  24: dict(
     hook='Un vieux vélo est caché sous la boue : qui va le nettoyer ?',
     narr=('Sous les fougères, Paillette trouve un vieux vélo couvert de boue. Un grand cheval le lave avec sa '
           "langue. Beurk ! Le vélo brille. Paillette l'essaie : ça zigzague, ça vacille… Elle tombe à la renverse "
-          "dans un buisson, toute étourdie. Un Lumi en sort et vibre de rire : /v/ !"),
+          "dans un buisson, toute étourdie. La septième lanterne s'allume, et un Lumi vibre de rire : /v/ !"),
     q='Avec quoi le cheval lave-t-il le vélo ?', a='avec sa langue', foils=['avec un seau', 'avec une éponge'],
     qtype='literal', pics={'a': '👅', 'foils': ['🪣', '🧽']},
-    vocab=('zigzaguer', 'avancer en allant à droite, puis à gauche, puis à droite', '〰️'),  # repris aux jours 26, 29
+    vocab=('zigzaguer', 'avancer en allant à droite, puis à gauche, puis à droite', DRAWN['zigzag']),  # repris aux jours 26, 29
     home='La main sur la gorge, dites « f », puis « v » : avec « v », la gorge vibre comme le vélo sur les cailloux. Puis zigzaguez dans la pièce en disant « vélo ». Tracez un « v » pointu.'),
  25: dict(
     hook="Le gros chou s'est enfin arrêté : que vont en faire les amis ?",
@@ -448,13 +538,13 @@ STORIES = {
           'la rivière.'),
     q='Pourquoi Paillette reprend-elle trois fois de la soupe ?', a='elle la trouve délicieuse', foils=["elle n'aime pas la soupe", 'elle veut faire rire'],
     qtype='inference', pics={'a': '🥣', 'foils': ['🤢', '🤡']},
-    vocab=('une louche', 'une très grande cuillère, pour servir la soupe', '🍲'),  # repris aux jours 42, 62
+    vocab=('une louche', 'une très grande cuillère, pour servir la soupe', DRAWN['louche']),  # repris aux jours 42, 62
     home="Imprimez le livre 2. L'enfant lit les phrases, vous lisez le texte du narrateur. Puis rejouez l'histoire du chou avec vos mains."),
  # ─────────────────────── Monde 3 : La Rivière de la jungle ───────────────────────
  29: dict(
     hook='Dans la jungle, la grande cascade ne fait plus aucun bruit : que se passe-t-il ?',
     narr=('Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la '
-          "rive, Papa Ours zigzague sur un vieux vélo. Il lâche son guidon pour faire coucou… et plouf ! Il tombe "
+          "rive, Papa Ours zigzague sur son vélo. Il lâche son guidon pour faire coucou… et plouf ! Il tombe "
           "dans l'eau. Un Lumi remonte avec lui, en faisant des bulles : {pa} {pa} {pa} !"),
     q="Pourquoi Papa Ours tombe-t-il dans l'eau ?", a='il lâche son guidon', foils=['il veut nager', 'Julie le pousse'],
     qtype='inference', pics={'a': '🙌', 'foils': ['🏊', '🦦']},
@@ -462,9 +552,7 @@ STORIES = {
     home='Mettez la main devant la bouche et dites « pa », « pi », « po » : on sent un petit souffle. Le « p » ne se dit jamais tout seul. Tracez un « p » avec sa longue jambe.'),
  30: dict(
     hook='Papi Ours ramasse des galets : pourquoi sont-ils si doux ?',
-    narr=('Papi Ours ramasse des galets au bord de la rivière. Ils sont tout lisses et tout ronds, comme des '
-          "bonbons. Paillette, gourmande, en lèche un. Beurk ! Il n'a pas du tout le goût du bonbon : il a le "
-          "goût de la rivière ! Papi rit. Pendant des années, l'eau a poli ces galets."),
+    narr=("Papi Ours ramasse des galets au bord de la rivière. Ils sont lisses et ronds, comme des bonbons. Paillette, gourmande, en lèche un. Beurk ! Il a le goût de la rivière, pas du bonbon ! Papi rit : l'eau les a frottés, frottés, et ils sont devenus tout doux."),
     q='Pourquoi Paillette lèche-t-elle le galet ?', a='il ressemble à un bonbon', foils=['elle a très soif', 'elle aime les cailloux'],
     qtype='inference', pics={'a': '🍬', 'foils': ['💧', '🪨']},
     vocab=('un galet', "un caillou tout lisse, arrondi par l'eau", '🪨'),  # repris aux jours 37, 40
@@ -1241,7 +1329,7 @@ VOCAB_FORMS = {
     'une voile': r'\b(la|une|sa|à) voiles?\b', 'un bal': r'\bbal\b', 'un conte': r'\bcontes?\b', 'hennir': r'\bhenni',
     'arroser': r'\barros', 'remuer': r'\bremu', 'un klaxon': r'klaxon', 'renverser': r'renvers(e|ent|er|é|ée)\b',
     'une trace': r'\btraces?\b', 'une louche': r'\b(la|une|sa) louche\b', 'le sommet': r'\bsommets?\b',
-    'creuser': r'\bcreus(e|ent|er|é|ée|és)\b', 'remercier': r'\bremerci', 'jongler': r'\bjongl(e|ent|er|é)\b'}
+    'creuser': r'\bcreus(e|ent|er|é|ée|és)\b', 'danser': r'\bdans(e|es|ent|er|é|ée|era|ait)\b', 'briller': r'\bbrill(e|es|ent|er|ait|ant)\b', 'remercier': r'\bremerci', 'jongler': r'\bjongl(e|ent|er|é)\b'}
 _ART = r"^(un |une |le |la |l'|les |être |se |s'|faire |marcher sur )"
 
 
@@ -1267,7 +1355,7 @@ def apply(missions):
     for m in missions:
         s = STORIES[m['day']]
         m.update(narr=s['narr'], q=s['q'], a=s['a'], foils=list(s['foils']), vocab=tuple(s['vocab']), home=s['home'],
-                 hook=s['hook'], qtype=s['qtype'], pics=s['pics'])
+                 hook=s['hook'], qtype=s['qtype'], pics=s['pics'], frame=FRAMES.get(m['day']), riddle=RIDDLES.get(m['day']))
     return missions
 
 

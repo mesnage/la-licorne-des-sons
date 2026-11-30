@@ -3,12 +3,14 @@ from model import M
 
 W3 = [
  M(29, 'NEW', "Le plouf de Papa Ours", new='p',
+   bridge="Sous la cascade, le Lumi fait des bulles. Son chant commence par une lettre.",
    model="Voici la lettre p. Tes lèvres se collent, puis s'ouvrent d'un coup, comme une bulle qui éclate. On ne peut pas la chanter toute seule : on l'entend toujours avec un autre son. Écoute : {pa} {pi} {po}",
-   oral=('premier son', 'p', ['poule', 'pomme', 'lune', 'vélo']),
-   words=['pa', 'pi', 'papa', 'papi', 'pépé', 'épi', 'puma'], story=['Papa est sur le vélo.']),
- M(30, 'PRACTICE', "Les galets de Papi Ours", words=['pou', 'papi', 'épi', 'puma', 'pépé', 'polo'],
+   # review p2: a child compares syllables, so the question is « commence par pa, comme papa ? » (three « oui »)
+   oral=('premier son', 'p', ['papillon', 'parapluie', 'patate', 'poule', 'vélo'], 3),
+   words=['pa', 'pi', 'po', 'papa', 'pépé', 'épi'], story=['Papa est sur le vélo.']),
+ M(30, 'PRACTICE', "Les galets de Papi Ours", words=['pou', 'papi', 'épi', 'pépé', 'polo', 'papa'],
    story=['Papi a ri.'],
-   oral=('syllabes', None, ['pomme', 'pi-rate', 'pou-ssin']), pseudo=['lachi', 'pifou', 'navu']),
+   oral=('syllabes', None, ['pain', 'pa-pa', 'pa-pi-llon']), pseudo=['nafou', 'pifou', 'navu']),
  M(31, 'NEW', "Le tic-tac du castor", new='t',
    model='Voici la lettre t. Le bout de la langue tape derrière les dents : /t/ ! Comme une horloge : tic, tac. Écoute : /t/… /a/… « ta » !',
    oral=('premier son', 't', ['tortue', 'table', 'domino']),

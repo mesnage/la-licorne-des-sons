@@ -22,7 +22,8 @@ const say = k => {
   if (content.prompts[k]) return say(content.prompts[k]);
   return '?' + k;
 };
-const show = o => [o.label ?? o.t ?? o.id, o.pic].filter(Boolean).join(' ');
+const pic = p => (p && /<svg/.test(p) ? '[dessin]' : p);
+const show = o => [o.label ?? o.t ?? o.id, pic(o.pic)].filter(Boolean).join(' ');
 
 const out = [];
 for (let d = a; d <= b; d++) {
@@ -33,16 +34,20 @@ for (let d = a; d <= b; d++) {
   if (m.story?.length) out.push(`- Phrases : ${m.story.map(s => s.t ?? s).join(' / ')}`);
   out.push(`- Titre : ${say(m.titleAudio)}`);
   if (m.hook) out.push(`- Accroche (dite au début) : ${say(m.hookAudio ?? m.hook)} ${m.frame ? say(m.frame) : ''}`);
+  if (m.model?.bridge) out.push(`- Pont vers la lettre (avant qu'elle apparaisse) : ${say(m.model.bridge.a)}`);
   if (m.model) out.push(`- Modèle : ${say(m.model.a)}`);
   if (m.narr) out.push(`- Histoire : ${say(m.narr.a)}`);
-  if (m.vocab) out.push(`- Mot du jour : ${m.vocab.w} — ${m.vocab.def}`);
+  if (m.vocab) out.push(`- Mot du jour : ${m.vocab.w} — ${m.vocab.def} (image ${/<svg/.test(m.vocab.pic) ? 'dessinée' : m.vocab.pic}) ; devinette du lendemain : ${say(m.vocab.ra)}`);
+  if (m.blend) out.push(`- Fusion : ${m.blend.items.map(it => `${say(it.parts)} → ${it.t} (leurres ${it.foils.map(f => f.t).join(', ')})`).join(' ; ')}`);
   const s = buildMission(content, d, { seed });
   out.push(`\n| # | étape | format | ce qui est dit | ce qui est montré | réponse |`);
   out.push('|---|---|---|---|---|---|');
   s.steps.forEach((st, i) => {
-    const said = [st.hook ? say(st.hook.a) + ' ' + say(st.frame) : '', say(st.prompt), st.sound ? say(st.sound) : '', st.parts ? 'sons enchaînés: ' + say(st.parts) : '', st.item ? say(st.item.a) : '', st.word ? say(st.word.a ?? st.word) : '',
+    const said = [st.hook ? say(st.hook.a) + ' ' + say(st.frame) : '', st.fmt === 'VOCABR' ? say(st.vocab.ra) + ' (le mot après la réponse : ' + say(st.vocab.wa) + ')' : '',
+                  st.ask ? say(st.ask) : say(st.prompt), st.sound && !st.ask ? say(st.sound) : '', st.pair ? 'paire: ' + say(st.pair) : '', st.parts ? 'sons enchaînés: ' + say(st.parts) : '',
+                  st.item && !st.pair ? say(st.item.a) : '', st.word ? say(st.word.a ?? st.word) : '',
                   st.sentence ? say(st.sentence.a ?? st.sentence) : ''].filter(Boolean).join(' · ');
-    const shown = [st.item ? show(st.item) : '', st.word?.t ?? '', st.tiles ? 'tuiles: ' + st.tiles.map(t => t.g ?? t.t).join('|') : '',
+    const shown = [st.fmt === 'MODEL' && st.card ? 'lettre ' + st.card.g.toUpperCase() + ' ' + st.card.g : '', st.item && !st.pair ? show(st.item) : '', st.word?.t ?? '', st.tiles ? 'tuiles: ' + st.tiles.map(t => t.g ?? t.t).join('|') : '',
                    (st.options || []).map(o => show(o) + (o.audio ? ' ' + say(o.audio) : '')).join(' / ')].filter(Boolean).join(' ; ');
     out.push(`| ${i + 1} | ${st.stop ?? ''} | ${st.fmt}${st.kind ? ' ' + st.kind : ''}${st.scored ? '' : ' (non noté)'} | ${said.replace(/\|/g, '/')} | ${shown.replace(/\|/g, '/')} | ${st.answer ?? ''} |`);
   });

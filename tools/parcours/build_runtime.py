@@ -26,7 +26,13 @@ RECORDED = set(json.load(open(_rec, encoding='utf-8'))) if os.path.exists(_rec) 
 PH_CLIP = {'a': 'a', 'i': 'i', 'o': 'o', 'y': 'u', 'u': 'ou', 'e': 'e', 'E': 'e-open', '@': 'schwa', '2': 'eu', 'O~': 'on',
            'A~': 'an', 'E~': 'in', 'j': 'yod', 'w': 'w', 'b': 'b', 'd': 'd', 'f': 'f', 'g': 'g', 'k': 'k', 'l': 'l', 'm': 'm',
            'n': 'n', 'p': 'p', 'R': 'r', 's': 's', 'S': 'ch', 't': 't', 'v': 'v', 'z': 'z', 'Z': 'j', 'J': 'gn'}
-WHOLE_CLIP = {'oi': 'RP:oi', 'un': 'P:robin:un'}   # one recorded clip for the whole tile (« oua », the /un/ vowel)
+WHOLE_CLIP = {'oi': 'RP:oi', 'un': 'P:robin:un'}
+# review p2: isolated continuous sounds are played from their long copies (≥ 0.6 s, tools/parcours/stretch_sounds.py)
+# once audio/manifest.json has them; stops are never stretched (p, t, k, b, d, g keep their clip)
+STOP_CLIPS = {'p', 't', 'k', 'b', 'd', 'g'}
+def iso(cid):
+    long = 'P:robin:long:' + cid
+    return long if cid not in STOP_CLIPS and long in MANIFEST else 'P:robin:' + cid   # one recorded clip for the whole tile (« oua », the /un/ vowel)
 SILENT = SILENT_SKILLS
 TARGET_SOUND = {'a': 'a', 'i': 'i', 'r': 'r', 'o': 'o', 'm': 'm', 'u': 'u', 'é': 'e', 's': 's', 'f': 'f', 'n': 'n',
                 'ch': 'ch', 'ou': 'ou', 'v': 'v', 'p': 'p', 't': 't', 'on': 'on', 'j': 'j', 'd': 'd', 'an': 'an',
@@ -51,10 +57,16 @@ def need(key, text, kind, optional=False):
 def h(text):
     return hashlib.sha1(text.encode()).hexdigest()[:10]
 
+OWN_TAKE = {'seau', 'fée', 'lu'}
+
 def word_key(w):
     """Existing clip of the word ALONE if any, else a new parcours word clip.
     Never `W:` keys: those are the old word game's whole prompts (« Trouve le mot, orange ! »)."""
     # words are read by Robin: reuse the main game's Robin clips of the word alone, else a new Robin clip (RW:)
+    # review p2: a few main-game clips were heard wrongly and an answer depends on them (seau heard « sou », fée « fi »,
+    # lu « oui »): the parcours records its own take (RW:) instead
+    if w.lower() in OWN_TAKE:
+        return need('PW:' + w.lower(), w, 'word')
     for k in ('w:' + w, 'w:' + w.lower(), 'SY:' + w.lower()):
         if k in MANIFEST:
             return k
@@ -70,10 +82,9 @@ SOUND_RE = re.compile(r"/(ill|ou|on|an|en|in|un|eu|oi|ch|gn|[a-zéè])/|\b(ch)h{
 # « {la} »: Robin says the syllable or word (its own recording); « {l~a} »: Robin glides through the sounds without a
 # break (« llllaaaa », one continuous clip), the blend the child hears before the syllable said normally
 CLIP_RE = re.compile(r"\{([^{}~]+(?:~[^{}~]+)*)\}")
-STRETCH = {'l': 'llll', 'r': 'rrrr', 'm': 'mmmm', 'n': 'nnnn', 's': 'ssss', 'f': 'ffff', 'v': 'vvvv', 'ch': 'chhhh',
-           'j': 'jjjj', 'a': 'aaaa', 'i': 'iiii', 'o': 'oooo', 'u': 'uuuu', 'ou': 'ouuuu', 'é': 'éééé', 'e': 'euuu'}
+from content_blend import STRETCH   # the letter runs of a held glide (review p2: ≈ 0.6 s a sound)
 STOPS = {'p', 't', 'b', 'd', 'c', 'k', 'g', 'qu'}
-STOP_ANCHOR = {'p': 'papa', 't': 'tapis', 'd': 'dodo', 'b': 'bébé', 'c': 'café', 'k': 'café', 'g': 'gâteau', 'qu': 'café'}
+from oral_check import STOP_ANCHOR
 
 def stretch_text(spec):
     """Text Robin reads as one continuous glide (« l~a » -> « llllaaaa »): continuous sounds only, never a stop."""
@@ -85,7 +96,8 @@ def stretch_text(spec):
 
 def clip_key(spec):
     if '~' in spec:
-        return need('PB:' + spec, stretch_text(spec), 'blend')
+        # « l~a-m~a »: two held syllables, one after the other (« llllaaaa… mmmmaaaa »); « l~i »: one glide
+        return need('PB:' + spec, '… '.join(stretch_text(x) if '~' in x else x for x in spec.split('-')), 'blend')
     if '-' in spec:          # syllables said one after the other: « la-pin » -> « la… pin »
         return need('PB:' + spec, '… '.join(spec.split('-')), 'blend')
     return word_key(spec)
@@ -108,7 +120,7 @@ def spoken(text, key, kind):
         else:
             snd = mt.group(1) or (mt.group(2) and 'ch') or (mt.group(3) and 'ou') or mt.group(4)
             clip = SOUND_CLIP.get(snd)
-            full = clip if clip and clip.startswith('RP:') else 'P:robin:' + clip if clip else None
+            full = clip if clip and clip.startswith('RP:') else iso(clip) if clip else None
             if full and full.startswith('RP:'):
                 need(full, 'oua', 'phoneme')   # Robin's « oua », planned for recording like any other clip
             elif not full or (full not in MANIFEST and full not in RECORDED):
@@ -133,16 +145,42 @@ def tile_sound(g, sk):
     if sk in WHOLE_CLIP:
         k = WHOLE_CLIP[sk]
         return need(k, 'oua', 'phoneme') if k.startswith('RP:') else k
-    clips = ['P:robin:' + PH_CLIP[p] for p in ph]
+    clips = [iso(PH_CLIP[p]) for p in ph]
     return clips[0] if len(clips) == 1 else clips
 
 def clip_ph(clips):
     """Phonemes heard when the clips are played (inverse of tile_sound), to check tiles against pronunciations."""
     inv = {'P:robin:' + c: p for p, c in PH_CLIP.items()}
+    inv.update({'P:robin:long:' + c: p for p, c in PH_CLIP.items()})
     inv.update({'RP:oi': 'w a', 'P:robin:un': 'E~'})
     out = []
     for c in ([clips] if isinstance(clips, str) else clips or []):
         out += inv[c].split()
+    return out
+
+STOP_SKILLS = {'p', 't', 'b', 'd', 'c', 'k', 'g', 'qu'}
+VOWEL_PH = {'a', 'i', 'o', 'y', 'u', 'e', 'E', '@', '2', 'O~', 'A~', 'E~'}
+
+def syllable_tiles(tiles):
+    """Tiles read by pieces when the word has a stop (review p2): the stop and the vowel after it make one tile that
+    says its syllable (« pa », « pi »), never the stop alone. Missions 1-30 may plan a new Robin clip for a syllable;
+    later missions only use syllables already recorded (nothing new locks them). None when nothing changes."""
+    if not any(t['k'] in STOP_SKILLS for t in tiles):
+        return None
+    out, i = [], 0
+    while i < len(tiles):
+        t, nx = tiles[i], tiles[i + 1] if i + 1 < len(tiles) else None
+        if t['k'] in STOP_SKILLS and nx and nx['p'] in VOWEL_PH:
+            txt = (t['g'] + nx['g']).lower()
+            have = next((k for k in ('SY:' + txt, 'w:' + txt) if k in MANIFEST), None)
+            key = have or (need('PW:' + txt, txt, 'word') if CUR_DAY <= 30 else None)
+            if not key:
+                return None
+            out.append({'g': t['g'] + nx['g'], 'k': t['k'], 's': key, 'p': t['p'] + ' ' + nx['p']})
+            i += 2
+        else:
+            out.append(t)
+            i += 1
     return out
 
 def item(w, pseudo=False):
@@ -154,7 +192,7 @@ def item(w, pseudo=False):
     return {'t': raw, 'tiles': tiles, 'ph': ' '.join(ph), 'hk': sound_key(ph),
             'a': need('PX:' + raw.lower(), raw, 'invented') if pseudo else word_key(raw),
             'pic': e, 'skills': sorted({sk for _, sk in seg} | ({'FW:' + raw.lower()} if raw.lower() in FUNCTION_WORDS else set())),
-            'pseudo': pseudo, 'known': not pseudo and raw.lower() in V.KNOWN}
+            'pseudo': pseudo, 'known': not pseudo and raw.lower() in V.KNOWN, **({'sylTiles': st} if (st := syllable_tiles(tiles)) else {})}
 
 PSEUDO_TEXTS = {p for mm in V.MISSIONS for p in mm['pseudo']}
 import oral_check as OC
@@ -214,6 +252,8 @@ def sentence_key(text):
 prompts = {
  # one clear sentence per exercise, said in full the first time it appears in a mission (the ear button repeats it)
  'f1': "Écoute bien ce son. Où est-il écrit ? Touche-le !",
+ # a stop is heard in its syllable (« pa »): the question is about a piece of word, not « ce son » (review p2)
+ 'f1_syl': "Écoute bien. Où est-ce écrit ? Touche-le !",
  'f2_debut': "Est-ce que ce mot commence par le son…", 'f2_fin': "Est-ce que ce mot finit par le son…",
  'f2_comme': "Est-ce que ce mot commence comme…",
  'yn_help': "Pouce levé, c'est oui. Pouce baissé, c'est non.",
@@ -221,10 +261,13 @@ prompts = {
  'f2_rime': "Est-ce que ces deux mots finissent pareil, comme dans une chanson ?",
  'f2_paire': "Écoute bien. Est-ce que ça sonne pareil, ou pas pareil ?",
  'f2_phrase': "Écoute la phrase. Combien de mots entends-tu ?",
- 'f2_fusion': "Écoute ce mot, dit tout doucement, son après son. Quel est ce mot ? Touche son image.",
+ # review p2: « dit tout doucement » was heard « dis tout doucement » (an order to speak)
+ 'f2_fusion': "Écoute ce mot qui chante tout doucement. Quel est ce mot ? Touche son image.",
  'f2_fusion_syll': "Écoute les morceaux du mot, colle-les ensemble, et touche son image.",
  'f2_plus': "Écoute bien. Il y en a un seul, ou plusieurs ?",
  'f3': "Touche chaque son et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
+ # a word with a stop is read by pieces (« pa | pi »): a stop is never said alone (review p2)
+ 'f3_syl': "Touche chaque morceau et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
  'f4': "Lis le mot. Puis touche l'image qui va avec.",
  'f5': "Lis le mot. Puis écoute les trois boutons, et touche celui qui dit ce mot.",
  'f6': "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
@@ -247,7 +290,6 @@ prompts = {
  'stop_mystery': "Des mots de licorne !", 'stop_story': "L'histoire !",
  'help_hint': "Si c'est difficile, touche l'ampoule.", 'num1': "Un", 'num2': "Deux", 'num3': "Trois", 'num4': "Quatre", 'num5': "Cinq", 'num6': "Six",
  'workshop': "Un atelier pour réviser. Quelques petits jeux, et c'est fini !",
- 'vocab_recall': "Tu te souviens du mot de la dernière fois ? Touche son image :",
  # the opening of every mission: title, the story's hook (PK:), then what today's games are for (stories frame the drills)
  'frame_new': "Pour réveiller le Lumi, il faut trouver son chant. Tu aides Paillette ?",
  'frame': "Tu aides Paillette ? Chaque bonne réponse la fait avancer.",
@@ -327,14 +369,17 @@ for m in V.MISSIONS:
                       'scene': ({'ok': SCENES[clean][0], 'foils': list(SCENES[clean][1])} if clean in SCENES else None),
                       'variants': [{'t': v, 'a': say_sentence(v, 'variant'), 'hk': sentence_key(v)} for v in vs]})
     def oral_game(o):
-        kind, target, items = o
+        kind, target, items = o[:3]
+        nyes = o[3] if len(o) > 3 else 2      # « premier son »: how many words have the sound (listed first)
         its = []
         for i, xx in enumerate(items):
             x = xx.split('|')[0]            # « word|foil,foil » for a generated blending game
             plain = x.replace('-', '')
             entry = {'t': x, 'a': word_key(plain) if ' ' not in plain and '.' not in plain else say_sentence(plain, 'oral'), 'pic': EMOJI.get(plain.lower())}
             if kind in ('premier son', 'dernier son'):
-                entry['yes'] = i < 2          # authored: two words with the sound, then words without it
+                entry['yes'] = i < nyes       # authored: the words with the sound first, then words without it
+            if kind == 'rime' and i:
+                entry['yes'] = i % 2 == 1     # authored: the word heard first, then rhyme, intruder, rhyme, intruder
             if kind == 'syllabes':
                 entry['n'] = x.count('-') + 1
             if kind == 'un ou plusieurs':  # one picture of the thing, never a stand-in (no 🐱 for « un ami »)
@@ -354,21 +399,28 @@ for m in V.MISSIONS:
             its.append(entry)
         # the card shown for the sound: the mission's own spelling when it makes that sound (« qu » in 58, « ph » in 94)
         display = OC.display_grapheme(m)
-        snd = ('P:robin:' + TARGET_SOUND[target]) if target in TARGET_SOUND else None
+        snd = iso(TARGET_SOUND[target]) if target in TARGET_SOUND else None
         if target in STOP_ANCHOR and kind == 'premier son':
-            # a stop is never heard alone: « Est-ce que ce mot commence comme papa ? »
-            return {'kind': kind, 'target': target, 'display': display, 'sound': word_key(STOP_ANCHOR[target]), 'like': True, 'items': its}
+            # a stop is never heard alone: « Est-ce que ce mot commence comme papa ? ». Review p2: a child compares
+            # syllables (« po » is not « pa »), so missions 1-30 ask « commence par pa, comme papa ? » in one sentence
+            # and their « oui » words start with that syllable (oral_check.py)
+            anchor = STOP_ANCHOR[target]
+            ask = need('PA:%03d' % d, f"Est-ce que ce mot commence par {OC.first_syllable(anchor)}, comme {anchor} ?", 'prompt') if d <= 30 else None
+            return {'kind': kind, 'target': target, 'display': display, 'sound': word_key(anchor), 'like': True, 'ask': ask, 'items': its}
         return {'kind': kind, 'target': target, 'display': display, 'sound': snd, 'items': its}
     o = m['oral']
     oral = oral_game(o) if o and o[0] != 'raconter' else None
+    # a second listening game on the same day (review p2: syllables from mission 2, e/é and f/v pairs)
+    oral2 = oral_game(m['oral2']) if m.get('oral2') else None
     # the blending game (content_blend.py): a curated item per mission, syllables first, then one continuous glide
     # of taught continuous sounds (« llllaaammmaaa »), never isolated stops, never a word drawn from the whole stock
+    # review p2: two or three items a mission (content_blend.py), short ones first
     blend = None
     if m.get('blend'):
-        spec, word, foils = m['blend']
         blend = {'kind': 'fusion', 'target': None, 'display': None, 'sound': None,
                  'items': [{'t': word, 'a': word_key(word), 'pic': EMOJI[word], 'syll': '~' not in spec, 'spec': spec,
-                            'parts': [clip_key(spec)], 'foils': [{'t': f, 'a': word_key(f), 'pic': EMOJI[f]} for f in foils]}]}
+                            'parts': [clip_key(spec)], 'foils': [{'t': f, 'a': word_key(f), 'pic': EMOJI[f]} for f in foils]}
+                           for spec, word, foils in m['blend']]}
     narr_t = re.sub(r'\[([^\]]+)\]', r'\1', m['narr'])
     narr = {'t': narr_t, 'a': spoken(narr_t, 'PN:%03d' % d, 'narration')}
     q = {'t': m['q'], 'a': need('PQ:%03d' % d, m['q'], 'question')}
@@ -382,13 +434,20 @@ for m in V.MISSIONS:
         for o, pc in zip(options, pics):
             o['pic'] = pc
     vocab = None
+    # the recall of yesterday's word is a riddle on its meaning (review p2): the narrator gives the definition, the
+    # pictures are silent, the word is said only after the answer. Authored riddles (stories_v2.py) for days 1-29.
     if m['vocab']:
         # a definition starting with « = » is a whole sentence (« Être timide, c'est… », « Le linge, ce sont… »)
         full = m['vocab'][1][1:] if m['vocab'][1].startswith('=') else None
         vt = f"Le mot du jour : {m['vocab'][0]}. " + (full or f"{m['vocab'][0][0].upper() + m['vocab'][0][1:]}, c'est {m['vocab'][1]}.")
+        riddle = m.get('riddle') or f"Le mot de la dernière fois veut dire : {full or m['vocab'][1]}. Touche son image !"
         vocab = {'w': m['vocab'][0], 'def': full or m['vocab'][1], 'pic': m['vocab'][2] if len(m['vocab']) > 2 else None, 'a': need('PV:%03d' % d, vt, 'vocab'),
+                 'ra': need('PVQ:%03d' % d, 'Tu te souviens du mot de la dernière fois ? ' + riddle if m.get('riddle') else riddle, 'vocab'),
                  'wa': need('PVW:%03d' % d, m['vocab'][0], 'vocab')}  # the word alone, for tomorrow's recall
     model = {'t': m['model'], 'a': spoken(m['model'], 'PM:%03d' % d, 'model')} if m['model'] else None
+    if model and m.get('bridge'):
+        # review p2: a short line from the story to the letter, said before the letter appears
+        model['bridge'] = {'t': m['bridge'], 'a': spoken(m['bridge'], 'PMB:%03d' % d, 'model')}
     build = []
     for b in m['build']:
         it = item(b['word'])
@@ -396,12 +455,13 @@ for m in V.MISSIONS:
                       'dsounds': {g: tile_sound(g, {'e': 'e_schwa', 'er': 'er_final', 'ez': 'ez_final'}.get(g, g)) for g in b['distractors']}})
     missions_out.append({
         'day': d, 'world': next(i + 1 for i, w in enumerate(V.WORLDS) if m in w), 'kind': m['kind'], 'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['title']),
-        'titleAudio': spoken(m['title'], 'PT:%03d' % d, 'title'), 'new': m['new'], 'model': model, 'oral': oral, 'blend': blend,
+        'titleAudio': spoken(m['title'], 'PT:%03d' % d, 'title'), 'new': m['new'], 'model': model, 'oral': oral, 'oral2': oral2, 'blend': blend,
         'words': words, 'pseudo': pseudo, 'build': build, 'story': story, 'narr': narr, 'q': q, 'options': options,
         # hook: today's problem in one sentence (for the opening ritual; text only, no clip yet); qtype: literal,
         # inference or vocabulary (what the story question checks)
         'hook': m['hook'], 'qtype': m['qtype'], 'hookAudio': spoken(m['hook'], 'PK:%03d' % d, 'hook'),
-        'frame': PROMPTS['frame_new' if m['kind'] == 'NEW' else 'frame'],
+        # review p2: in missions 1-30 the second line of the opening is the mission's own (stories_v2.py `frame`)
+        'frame': spoken(m['frame'], 'PF:%03d' % d, 'hook') if m.get('frame') else PROMPTS['frame_new' if m['kind'] == 'NEW' else 'frame'],
         'vocab': vocab, 'home': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['home'])})
 
 # the recorded clips, played tile by tile (blending, bulb help, dictation), say exactly the confirmed pronunciation

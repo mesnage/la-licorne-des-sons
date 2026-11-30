@@ -572,7 +572,8 @@ function answer(value, button) {
     world?.react('proud');
     // the shared praise fits every format (« Bien lu ! » never follows a listening game: layout.test.mjs)
     const praise = content.positive[(run.index + run.tries) % content.positive.length];
-    speak([praise]).then(() => wait(FAST ? 0 : 350)).then(whenRunning).then(() => { if (!alive(token)) return; run.locked = false; advance(); });
+    // the riddle on yesterday's word: the word itself is said only now that she has found it (review p2)
+    speak([...(step.fmt === 'VOCABR' && step.vocab?.wa ? [step.vocab.wa, 300] : []), praise]).then(() => wait(FAST ? 0 : 350)).then(whenRunning).then(() => { if (!alive(token)) return; run.locked = false; advance(); });
     return true;
   }
   button?.classList.add('no');
@@ -592,7 +593,7 @@ function answer(value, button) {
     run.handlers?.reveal?.();  // built words: the right spelling appears in the slots
     // an item that was already brought back is not brought back again
     if (!step.retry) run.session.steps.splice(Math.min(run.session.steps.length, run.index + 4), 0, { ...step, id: step.id + 'r', scored: false, retry: true, intro: false });
-    const target = step.word?.a || step.sound || step.sentence?.a;
+    const target = step.word?.a || step.sound || step.sentence?.a || (step.fmt === 'VOCABR' ? step.vocab?.wa : null);
     speak([content.prompts.show, 300, target]).then(() => wait(FAST ? 0 : 600)).then(whenRunning).then(() => { if (!alive(token)) return; run.locked = false; advance(); });
   }
   return false;
@@ -610,7 +611,7 @@ function retryTarget(step) {
     return it.a ? [it.a] : null;
   }
   if (step.fmt === 'STORY') return step.q?.a ? [step.q.a] : null;
-  if (step.fmt === 'VOCABR') return step.vocab?.a ? [step.vocab.a] : null;
+  if (step.fmt === 'VOCABR') return step.vocab?.ra ? [step.vocab.ra] : null;   // the riddle again, never the word
   return null;  // reading games: the written word stays on screen; saying it would give the answer away
 }
 

@@ -27936,16 +27936,14 @@
   ]
  },
  "RS3:9522404dcb": {
-  "file": "parcours/d47bedf6b47f71b06473.mp3",
+  "file": "parcours/e84928ab93def0c1f561.mp3",
   "text": "Momo a ri.",
   "kind": "variant",
   "day": 8,
   "seconds": 1.41,
-  "heard": "J'ai un mot à rire.",
-  "similarity": 0.44,
-  "problems": [
-   "heard « J'ai un mot à rire. »"
-  ]
+  "heard": "Momo a l'air.",
+  "similarity": 0.76,
+  "problems": []
  },
  "RS3:9e231aa2d4": {
   "file": "parcours/3bc885abc9c6a461d023.mp3",
@@ -32140,25 +32138,25 @@
   "problems": []
  },
  "RB:l~a": {
-  "file": "parcours/17cb2900198a39ba1fbe.mp3",
-  "text": "llllaaaa",
+  "file": "parcours/5557a615d3dbf1fc113b.mp3",
+  "text": "llllllaaaaaa",
   "kind": "blend",
   "day": 3,
-  "seconds": 1.49,
+  "seconds": 1.72,
   "heard": "La",
-  "similarity": 0.4,
+  "similarity": 0.29,
   "problems": [
    "heard « La »"
   ]
  },
  "RB:l~i": {
-  "file": "parcours/a5519851a3fbed855427.mp3",
-  "text": "lllliiii",
+  "file": "parcours/84ee99b39a4ae9716490.mp3",
+  "text": "lllllliiiiii",
   "kind": "blend",
-  "day": 3,
+  "day": 7,
   "seconds": 1.65,
   "heard": "Li",
-  "similarity": 0.4,
+  "similarity": 0.29,
   "problems": [
    "heard « Li »"
   ]
@@ -32196,13 +32194,13 @@
   "problems": []
  },
  "RB:r~i": {
-  "file": "parcours/feb1ed7b62abdcd8e0de.mp3",
-  "text": "rrrriiii",
+  "file": "parcours/93d2e192058acec23b31.mp3",
+  "text": "rrrrrriiiiii",
   "kind": "blend",
   "day": 5,
-  "seconds": 1.49,
-  "heard": "Riiiii",
-  "similarity": 0.71,
+  "seconds": 1.72,
+  "heard": "Rrrrrry",
+  "similarity": 0.63,
   "problems": []
  },
  "PK:006": {
@@ -32216,28 +32214,26 @@
   "problems": []
  },
  "RB:l~o": {
-  "file": "parcours/9e7037aa218c213122ff.mp3",
-  "text": "lllloooo",
+  "file": "parcours/870133cabd6fa4b1c14f.mp3",
+  "text": "lllllloooooo",
   "kind": "blend",
   "day": 6,
-  "seconds": 1.49,
+  "seconds": 1.8,
   "heard": "L'or",
-  "similarity": 0.33,
+  "similarity": 0.25,
   "problems": [
    "heard « L'or »"
   ]
  },
  "RB:r~a": {
-  "file": "parcours/dbeb97ddb5d8f0e79fb5.mp3",
-  "text": "rrrraaaa",
+  "file": "parcours/f3db8b350212457015fb.mp3",
+  "text": "rrrrrraaaaaa",
   "kind": "blend",
-  "day": 6,
-  "seconds": 1.31,
-  "heard": "Rah",
-  "similarity": 0.36,
-  "problems": [
-   "heard « Rah »"
-  ]
+  "day": 5,
+  "seconds": 1.72,
+  "heard": "RRRAAAAAN !",
+  "similarity": 0.76,
+  "problems": []
  },
  "PK:007": {
   "file": "parcours/6c013fff0a90dec3f930.mp3",
@@ -32272,15 +32268,15 @@
   ]
  },
  "RB:m~a": {
-  "file": "parcours/88b8b79e3ed520ee8dd2.mp3",
-  "text": "mmmmaaaa",
+  "file": "parcours/70dc58a716f9a0c9c8d7.mp3",
+  "text": "mmmmmmaaaaaa",
   "kind": "blend",
   "day": 8,
-  "seconds": 1.57,
-  "heard": "Ma...",
-  "similarity": 0.4,
+  "seconds": 1.96,
+  "heard": "Maaah",
+  "similarity": 0.47,
   "problems": [
-   "heard « Ma... »"
+   "heard « Maaah »"
   ]
  },
  "PK:009": {
@@ -32294,15 +32290,15 @@
   "problems": []
  },
  "RB:l~u": {
-  "file": "parcours/5543965ae868cacdf539.mp3",
-  "text": "lllluuuu",
+  "file": "parcours/f4d0aa50474e20789649.mp3",
+  "text": "lllllluuuuuu",
   "kind": "blend",
   "day": 9,
-  "seconds": 1.57,
-  "heard": "You.",
-  "similarity": 0.18,
+  "seconds": 1.88,
+  "heard": "Non.",
+  "similarity": 0.0,
   "problems": [
-   "heard « You. »"
+   "heard « Non. »"
   ]
  },
  "RB:m~u~r": {
@@ -32338,15 +32334,15 @@
   "problems": []
  },
  "RB:r~é": {
-  "file": "parcours/19149edba674017c7392.mp3",
-  "text": "rrrréééé",
+  "file": "parcours/6cfae9e9cb0484bd813c.mp3",
+  "text": "rrrrrréééééé",
   "kind": "blend",
   "day": 10,
-  "seconds": 1.41,
-  "heard": "Reign",
-  "similarity": 0.15,
+  "seconds": 1.72,
+  "heard": "Rrrrrrreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "similarity": 0.18,
   "problems": [
-   "heard « Reign »"
+   "heard « Rrrrrrreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee »"
   ]
  },
  "RB:é-toile": {
@@ -32410,25 +32406,25 @@
   "problems": []
  },
  "RB:s~a": {
-  "file": "parcours/3f768c705fb879b2bdb5.mp3",
-  "text": "ssssaaaa",
+  "file": "parcours/7e4892c123980b6a11b3.mp3",
+  "text": "ssssssaaaaaa",
   "kind": "blend",
   "day": 15,
-  "seconds": 1.65,
+  "seconds": 2.04,
   "heard": "Ça...",
-  "similarity": 0.2,
+  "similarity": 0.14,
   "problems": [
    "heard « Ça... »"
   ]
  },
  "RB:s~o": {
-  "file": "parcours/813a6ff0e1f1966aa209.mp3",
-  "text": "ssssoooo",
+  "file": "parcours/1b1d09edd1f34271b94b.mp3",
+  "text": "ssssssoooooo",
   "kind": "blend",
   "day": 15,
-  "seconds": 1.8,
+  "seconds": 1.88,
   "heard": "So...",
-  "similarity": 0.4,
+  "similarity": 0.29,
   "problems": [
    "heard « So... »"
   ]
@@ -32444,27 +32440,27 @@
   "problems": []
  },
  "RB:f~i": {
-  "file": "parcours/eceb4d8c120240fd7e56.mp3",
-  "text": "ffffiiii",
+  "file": "parcours/2479792bb5433faa7dee.mp3",
+  "text": "ffffffiiiiii",
   "kind": "blend",
   "day": 16,
-  "seconds": 1.49,
-  "heard": "Sssshhh",
-  "similarity": 0.0,
+  "seconds": 1.8,
+  "heard": "FIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+  "similarity": 0.33,
   "problems": [
-   "heard « Sssshhh »"
+   "heard « FIIIIIIIIIIIIIIIIIIIIIIIIIIIIII »"
   ]
  },
  "RB:f~é": {
-  "file": "parcours/a56aa84fe70cb2c724b5.mp3",
-  "text": "fffféééé",
+  "file": "parcours/d4c7e86c1008e0529972.mp3",
+  "text": "fffffféééééé",
   "kind": "blend",
   "day": 16,
   "seconds": 1.65,
-  "heard": "Fait.",
-  "similarity": 0.17,
+  "heard": "*Bruit de s'occuper*",
+  "similarity": 0.0,
   "problems": [
-   "heard « Fait. »"
+   "heard « *Bruit de s'occuper* »"
   ]
  },
  "PK:017": {
@@ -32500,13 +32496,13 @@
   "problems": []
  },
  "RB:n~i": {
-  "file": "parcours/105d72d02f22a028a092.mp3",
-  "text": "nnnniiii",
+  "file": "parcours/28927931e85ee01a0043.mp3",
+  "text": "nnnnnniiiiii",
   "kind": "blend",
   "day": 18,
-  "seconds": 1.57,
+  "seconds": 1.96,
   "heard": "Ni",
-  "similarity": 0.4,
+  "similarity": 0.29,
   "problems": [
    "heard « Ni »"
   ]
@@ -32544,15 +32540,15 @@
   "problems": []
  },
  "RB:l~u~n": {
-  "file": "parcours/95d1ecd6ba64a03fa560.mp3",
-  "text": "lllluuuunnnn",
+  "file": "parcours/a013ff430e6e8187f149.mp3",
+  "text": "lllllluuuuuunnnnnn",
   "kind": "blend",
-  "day": 20,
-  "seconds": 1.65,
-  "heard": "L'homme",
-  "similarity": 0.11,
+  "day": 19,
+  "seconds": 1.96,
+  "heard": "LUNE",
+  "similarity": 0.27,
   "problems": [
-   "heard « L'homme »"
+   "heard « LUNE »"
   ]
  },
  "PK:021": {
@@ -32566,14 +32562,16 @@
   "problems": []
  },
  "RB:ch~a": {
-  "file": "parcours/33da6f9f0ba428c1c389.mp3",
-  "text": "chhhhaaaa",
+  "file": "parcours/e0d9bec1d77c0b408a05.mp3",
+  "text": "chhhhhhaaaaaa",
   "kind": "blend",
   "day": 21,
-  "seconds": 1.72,
+  "seconds": 2.12,
   "heard": "Chaa",
-  "similarity": 0.62,
-  "problems": []
+  "similarity": 0.47,
+  "problems": [
+   "heard « Chaa »"
+  ]
  },
  "PK:022": {
   "file": "parcours/86a38a76f4df1b48d800.mp3",
@@ -32586,15 +32584,15 @@
   "problems": []
  },
  "RB:l~ou": {
-  "file": "parcours/8c95993f550360d23c3b.mp3",
-  "text": "llllouuuu",
+  "file": "parcours/9f251955112087101047.mp3",
+  "text": "llllllouuuuuu",
   "kind": "blend",
   "day": 22,
-  "seconds": 1.65,
-  "heard": "Lourde",
-  "similarity": 0.4,
+  "seconds": 1.88,
+  "heard": "L'eau",
+  "similarity": 0.22,
   "problems": [
-   "heard « Lourde »"
+   "heard « L'eau »"
   ]
  },
  "PK:023": {
@@ -32640,15 +32638,15 @@
   "problems": []
  },
  "RB:v~a": {
-  "file": "parcours/799b7d8c7d63c05069c7.mp3",
-  "text": "vvvvaaaa",
+  "file": "parcours/0765dc47343e67213a3b.mp3",
+  "text": "vvvvvvaaaaaa",
   "kind": "blend",
   "day": 24,
-  "seconds": 1.49,
-  "heard": "VAH !",
-  "similarity": 0.36,
+  "seconds": 1.88,
+  "heard": "Va",
+  "similarity": 0.29,
   "problems": [
-   "heard « VAH ! »"
+   "heard « Va »"
   ]
  },
  "RB:v~a~ch": {
@@ -32674,15 +32672,15 @@
   "problems": []
  },
  "RB:r~ou": {
-  "file": "parcours/84d390e950c85f2c8196.mp3",
-  "text": "rrrrouuuu",
+  "file": "parcours/aa36caaa1bc51a7499d7.mp3",
+  "text": "rrrrrrouuuuuu",
   "kind": "blend",
-  "day": 25,
-  "seconds": 1.49,
-  "heard": "Rrrrrrrrrrrrrrrrrrrrrrrrrrr",
-  "similarity": 0.22,
+  "day": 22,
+  "seconds": 1.8,
+  "heard": "Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "similarity": 0.27,
   "problems": [
-   "heard « Rrrrrrrrrrrrrrrrrrrrrrrrrrr »"
+   "heard « Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr »"
   ]
  },
  "PK:026": {
@@ -32730,14 +32728,16 @@
   ]
  },
  "RB:ch~ou": {
-  "file": "parcours/8ee58b041c4c85baa214.mp3",
-  "text": "chhhhouuuu",
+  "file": "parcours/0d584bf408fe21a56623.mp3",
+  "text": "chhhhhhouuuuuu",
   "kind": "blend",
-  "day": 28,
-  "seconds": 1.72,
+  "day": 22,
+  "seconds": 2.12,
   "heard": "Chou",
-  "similarity": 0.57,
-  "problems": []
+  "similarity": 0.44,
+  "problems": [
+   "heard « Chou »"
+  ]
  },
  "PK:028": {
   "file": "parcours/6a564580126443e99d31.mp3",
@@ -33087,6 +33087,692 @@
   "seconds": 4.44,
   "heard": "La fête de la lumière approche, mais le phare est toujours éteint. Que faire ?",
   "similarity": 1.0,
+  "problems": []
+ },
+ "RW:lulu": {
+  "file": "parcours/f149b502ce27e772eefa.mp3",
+  "text": "Lulu",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.76,
+  "heard": "L'idée",
+  "similarity": 0.2,
+  "problems": [
+   "heard « L'idée »"
+  ]
+ },
+ "RW:marché": {
+  "file": "parcours/dadec8de95836d93505e.mp3",
+  "text": "marché",
+  "kind": "word",
+  "day": 21,
+  "seconds": 0.91,
+  "heard": "Marcher",
+  "similarity": 0.77,
+  "problems": []
+ },
+ "RW:pou": {
+  "file": "parcours/ba49ccfb3f3e81ec7d17.mp3",
+  "text": "pou",
+  "kind": "word",
+  "day": 30,
+  "seconds": 0.76,
+  "heard": "Pou",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:ba-teau": {
+  "file": "parcours/55fc34aa8cd83966b3fa.mp3",
+  "text": "ba… teau",
+  "kind": "blend",
+  "day": 1,
+  "seconds": 1.72,
+  "heard": "Bah... tu...",
+  "similarity": 0.77,
+  "problems": []
+ },
+ "RB:ca-nard": {
+  "file": "parcours/3eb64b4e3030b55d0464.mp3",
+  "text": "ca… nard",
+  "kind": "blend",
+  "day": 2,
+  "seconds": 1.65,
+  "heard": "Car, n'a-t-il pas de la même chose que",
+  "similarity": 0.27,
+  "problems": [
+   "heard « Car, n'a-t-il pas de la même chose que »"
+  ]
+ },
+ "RB:mai-son": {
+  "file": "parcours/033e03ca28f70b9b09ad.mp3",
+  "text": "mai… son",
+  "kind": "blend",
+  "day": 3,
+  "seconds": 1.88,
+  "heard": "Mais sont.",
+  "similarity": 0.88,
+  "problems": []
+ },
+ "RB:so-leil": {
+  "file": "parcours/f9953c610ba90f4d3766.mp3",
+  "text": "so… leil",
+  "kind": "blend",
+  "day": 3,
+  "seconds": 1.72,
+  "heard": "So, \"l'ail\".",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RB:gâ-teau": {
+  "file": "parcours/e131b5503754bdf7999c.mp3",
+  "text": "gâ… teau",
+  "kind": "blend",
+  "day": 4,
+  "seconds": 1.8,
+  "heard": "gâteau",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "RB:pou-ssin": {
+  "file": "parcours/7c51c677a347a3cbfd28.mp3",
+  "text": "pou… ssin",
+  "kind": "blend",
+  "day": 5,
+  "seconds": 1.8,
+  "heard": "P...S...E...",
+  "similarity": 0.46,
+  "problems": [
+   "heard « P...S...E... »"
+  ]
+ },
+ "RB:mou-ton": {
+  "file": "parcours/06109dd4ef332bf50f2b.mp3",
+  "text": "mou… ton",
+  "kind": "blend",
+  "day": 6,
+  "seconds": 1.72,
+  "heard": "mouton",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "RB:to-mate": {
+  "file": "parcours/07402896d21c6149ae01.mp3",
+  "text": "to… mate",
+  "kind": "blend",
+  "day": 7,
+  "seconds": 1.8,
+  "heard": "To mate.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:ca-mion": {
+  "file": "parcours/16f949a3e9e1b4d12885.mp3",
+  "text": "ca… mion",
+  "kind": "blend",
+  "day": 8,
+  "seconds": 1.88,
+  "heard": "Camille",
+  "similarity": 0.57,
+  "problems": [
+   "heard « Camille »"
+  ]
+ },
+ "RB:l~a-m~a": {
+  "file": "parcours/f9f2e07b69415cf3d427.mp3",
+  "text": "llllllaaaaaa… mmmmmmaaaaaa",
+  "kind": "blend",
+  "day": 8,
+  "seconds": 3.47,
+  "heard": "Lama",
+  "similarity": 0.28,
+  "problems": [
+   "heard « Lama »"
+  ]
+ },
+ "RB:tam-bour": {
+  "file": "parcours/cbd9f917f83bf8a49643.mp3",
+  "text": "tam… bour",
+  "kind": "blend",
+  "day": 9,
+  "seconds": 1.96,
+  "heard": "Tam Bu",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "RW:lu": {
+  "file": "parcours/912ac295366aac462a06.mp3",
+  "text": "lu",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.76,
+  "heard": "Indiff.",
+  "similarity": 0.0,
+  "problems": [
+   "heard « Indiff. »"
+  ]
+ },
+ "RB:ba-lon": {
+  "file": "parcours/2d8d563fb67215af2f7b.mp3",
+  "text": "ba… lon",
+  "kind": "blend",
+  "day": 10,
+  "seconds": 1.65,
+  "heard": "Bah long",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "RB:m~é-m~é": {
+  "file": "parcours/e40d23c21e78a81414ed.mp3",
+  "text": "mmmmmméééééé… mmmmmméééééé",
+  "kind": "blend",
+  "day": 10,
+  "seconds": 3.0,
+  "heard": "Mme... Mme...",
+  "similarity": 0.31,
+  "problems": [
+   "heard « Mme... Mme... »"
+  ]
+ },
+ "RB:ca-rotte": {
+  "file": "parcours/89a266e1eff645cd3f20.mp3",
+  "text": "ca… rotte",
+  "kind": "blend",
+  "day": 11,
+  "seconds": 1.8,
+  "heard": "\"Ka rot\".",
+  "similarity": 0.71,
+  "problems": [
+   "heard « \"Ka rot\". »"
+  ]
+ },
+ "RB:pi-zza": {
+  "file": "parcours/b33ab49a72e1891516de.mp3",
+  "text": "pi… zza",
+  "kind": "blend",
+  "day": 12,
+  "seconds": 1.8,
+  "heard": "Pi za",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "RB:dra-gon": {
+  "file": "parcours/32ea59218c5a8ab19eb8.mp3",
+  "text": "dra… gon",
+  "kind": "blend",
+  "day": 13,
+  "seconds": 1.57,
+  "heard": "Dra-Gon",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5d2a4748c2": {
+  "file": "parcours/94046207b5dcbb9bdafd.mp3",
+  "text": "Momo a ramé, ramé, ramé !",
+  "kind": "sentence",
+  "day": 14,
+  "seconds": 2.93,
+  "heard": "Moumou arramez, ramez, ramez.",
+  "similarity": 0.6,
+  "problems": [
+   "heard « Moumou arramez, ramez, ramez. »"
+  ]
+ },
+ "RB:sa-pin": {
+  "file": "parcours/72e3dc3d9edd330f9cc4.mp3",
+  "text": "sa… pin",
+  "kind": "blend",
+  "day": 15,
+  "seconds": 1.88,
+  "heard": "Ça... T'en...",
+  "similarity": 0.46,
+  "problems": [
+   "heard « Ça... T'en... »"
+  ]
+ },
+ "RW:seau": {
+  "file": "parcours/1402a6f4a7ef608c8d64.mp3",
+  "text": "seau",
+  "kind": "word",
+  "day": 15,
+  "seconds": 0.84,
+  "heard": "Sous",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "RB:fu-sée": {
+  "file": "parcours/71b2b34ff2c4f1f4e146.mp3",
+  "text": "fu… sée",
+  "kind": "blend",
+  "day": 16,
+  "seconds": 1.72,
+  "heard": "FU C",
+  "similarity": 0.6,
+  "problems": [
+   "heard « FU C »"
+  ]
+ },
+ "RW:fée": {
+  "file": "parcours/9706715f9f544e90f0dc.mp3",
+  "text": "fée",
+  "kind": "word",
+  "day": 16,
+  "seconds": 0.76,
+  "heard": "Phi",
+  "similarity": 0.0,
+  "problems": [
+   "heard « Phi »"
+  ]
+ },
+ "RB:four-mi": {
+  "file": "parcours/3a18c50982bd7e04338a.mp3",
+  "text": "four… mi",
+  "kind": "blend",
+  "day": 17,
+  "seconds": 1.96,
+  "heard": "fourni",
+  "similarity": 0.77,
+  "problems": []
+ },
+ "RW:fisi": {
+  "file": "parcours/8cd40064c5918532801e.mp3",
+  "text": "fisi",
+  "kind": "word",
+  "day": 17,
+  "seconds": 0.99,
+  "heard": "physique",
+  "similarity": 0.33,
+  "problems": [
+   "heard « physique »"
+  ]
+ },
+ "RB:s~i": {
+  "file": "parcours/15ef845255ec005d9557.mp3",
+  "text": "ssssssiiiiii",
+  "kind": "blend",
+  "day": 17,
+  "seconds": 1.8,
+  "heard": "Si",
+  "similarity": 0.29,
+  "problems": [
+   "heard « Si »"
+  ]
+ },
+ "RW:safa": {
+  "file": "parcours/cb031085c904e447720a.mp3",
+  "text": "safa",
+  "kind": "word",
+  "day": 17,
+  "seconds": 0.91,
+  "heard": "Safar",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "RW:soufou": {
+  "file": "parcours/6bd8972857880fd32246.mp3",
+  "text": "soufou",
+  "kind": "word",
+  "day": 17,
+  "seconds": 0.99,
+  "heard": "Souffaut",
+  "similarity": 0.71,
+  "problems": []
+ },
+ "RB:noi-sette": {
+  "file": "parcours/7c2e2d65714961b1f8a5.mp3",
+  "text": "noi… sette",
+  "kind": "blend",
+  "day": 18,
+  "seconds": 1.88,
+  "heard": "Noi, 7.",
+  "similarity": 0.82,
+  "problems": []
+ },
+ "RB:n~é": {
+  "file": "parcours/5be62419c6cfe60a247d.mp3",
+  "text": "nnnnnnéééééé",
+  "kind": "blend",
+  "day": 18,
+  "seconds": 1.88,
+  "heard": "Neeeeeeh",
+  "similarity": 0.1,
+  "problems": [
+   "heard « Neeeeeeh »"
+  ]
+ },
+ "RS3:a3d59ca48f": {
+  "file": "parcours/a829b62657d9176fedf4.mp3",
+  "text": "Momo a ri !",
+  "kind": "variant",
+  "day": 18,
+  "seconds": 1.57,
+  "heard": "Momo a ri.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:lu-nettes": {
+  "file": "parcours/a6f5218defa488b46db3.mp3",
+  "text": "lu… nettes",
+  "kind": "blend",
+  "day": 19,
+  "seconds": 1.8,
+  "heard": "Lui net",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "RB:ra-dio": {
+  "file": "parcours/8340f0e85e5ae1ee3e52.mp3",
+  "text": "ra… dio",
+  "kind": "blend",
+  "day": 20,
+  "seconds": 1.88,
+  "heard": "Radio",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "RW:lelé": {
+  "file": "parcours/40cfc4858b17886d1c35.mp3",
+  "text": "lelé",
+  "kind": "word",
+  "day": 20,
+  "seconds": 0.84,
+  "heard": "Lily",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "RW:memé": {
+  "file": "parcours/bc42f3f91dd9d53165bb.mp3",
+  "text": "memé",
+  "kind": "word",
+  "day": 20,
+  "seconds": 0.91,
+  "heard": "Mimee",
+  "similarity": 0.44,
+  "problems": [
+   "heard « Mimee »"
+  ]
+ },
+ "RW:nené": {
+  "file": "parcours/ebf673c44e47aed0a32d.mp3",
+  "text": "nené",
+  "kind": "word",
+  "day": 20,
+  "seconds": 0.84,
+  "heard": "Nini.",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "RW:né": {
+  "file": "parcours/1480afd438c1d0e167f5.mp3",
+  "text": "né",
+  "kind": "word",
+  "day": 20,
+  "seconds": 0.68,
+  "heard": "Ni.",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "RB:cho-co-lat": {
+  "file": "parcours/dc1304361d14cbae3383.mp3",
+  "text": "cho… co… lat",
+  "kind": "blend",
+  "day": 21,
+  "seconds": 2.59,
+  "heard": "Chocolates",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RB:ch~a-m~o": {
+  "file": "parcours/c70e29f24d17e0dd7ff8.mp3",
+  "text": "chhhhhhaaaaaa… mmmmmmoooooo",
+  "kind": "blend",
+  "day": 21,
+  "seconds": 3.55,
+  "heard": "Charmaux",
+  "similarity": 0.24,
+  "problems": [
+   "heard « Charmaux »"
+  ]
+ },
+ "RB:s~ou-r~i": {
+  "file": "parcours/6fba70de7ffe104299ea.mp3",
+  "text": "ssssssouuuuuu… rrrrrriiiiii",
+  "kind": "blend",
+  "day": 23,
+  "seconds": 3.4,
+  "heard": "Surri",
+  "similarity": 0.32,
+  "problems": [
+   "heard « Surri »"
+  ]
+ },
+ "RS3:94db6efd19": {
+  "file": "parcours/83e583be8114e97ffd17.mp3",
+  "text": "Le chou a roulé sur le seau.",
+  "kind": "variant",
+  "day": 23,
+  "seconds": 1.96,
+  "heard": "Le chou a roulé sur le saut",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:a3c734a359": {
+  "file": "parcours/ad18f058c9e786d5127c.mp3",
+  "text": "Le loup a roulé sur le sol.",
+  "kind": "variant",
+  "day": 23,
+  "seconds": 1.96,
+  "heard": "Le loup a roulé sur le sol.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RW:foufu": {
+  "file": "parcours/66cbdfc5c038801ea525.mp3",
+  "text": "foufu",
+  "kind": "word",
+  "day": 23,
+  "seconds": 0.99,
+  "heard": "Fuffou",
+  "similarity": 0.55,
+  "problems": []
+ },
+ "RX:lourou": {
+  "file": "parcours/40a26927ad1e415b695f.mp3",
+  "text": "lourou",
+  "kind": "foil",
+  "day": 23,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RX:lurou": {
+  "file": "parcours/decdce67be472248dcd3.mp3",
+  "text": "lurou",
+  "kind": "invented",
+  "day": 23,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RX:sour": {
+  "file": "parcours/63b1254decfe5069806f.mp3",
+  "text": "sour",
+  "kind": "foil",
+  "day": 23,
+  "seconds": 0.99,
+  "problems": []
+ },
+ "RB:vio-lon": {
+  "file": "parcours/6e60c43bbb1d2ed40568.mp3",
+  "text": "vio… lon",
+  "kind": "blend",
+  "day": 24,
+  "seconds": 1.65,
+  "heard": "Vio Long",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RW:fava": {
+  "file": "parcours/0df9e332471b46594acf.mp3",
+  "text": "fava",
+  "kind": "word",
+  "day": 24,
+  "seconds": 0.84,
+  "heard": "Favre",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "RW:fivi": {
+  "file": "parcours/fb8dde7b0ca0a0fd2b1f.mp3",
+  "text": "fivi",
+  "kind": "word",
+  "day": 24,
+  "seconds": 0.91,
+  "heard": "FIVI",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RX:lufé": {
+  "file": "parcours/cf6cbdd326c229888689.mp3",
+  "text": "lufé",
+  "kind": "foil",
+  "day": 24,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RX:luvé": {
+  "file": "parcours/52a0db3b0bc2e74c0d20.mp3",
+  "text": "luvé",
+  "kind": "invented",
+  "day": 24,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RB:ca-deau": {
+  "file": "parcours/0dcdea28b3d77ff0f061.mp3",
+  "text": "ca… deau",
+  "kind": "blend",
+  "day": 25,
+  "seconds": 1.65,
+  "heard": "K-2",
+  "similarity": 0.62,
+  "problems": [
+   "heard « K-2 »"
+  ]
+ },
+ "RB:v~é-l~o": {
+  "file": "parcours/2a8004aa008933f719eb.mp3",
+  "text": "vvvvvvéééééé… lllllloooooo",
+  "kind": "blend",
+  "day": 26,
+  "seconds": 3.16,
+  "heard": "Vélo",
+  "similarity": 0.28,
+  "problems": [
+   "heard « Vélo »"
+  ]
+ },
+ "RB:fro-mage": {
+  "file": "parcours/7f516f76a524ec4ff807.mp3",
+  "text": "fro… mage",
+  "kind": "blend",
+  "day": 28,
+  "seconds": 2.12,
+  "heard": "fromage",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:3b09af1956": {
+  "file": "parcours/ca3544acbf3b68ad552a.mp3",
+  "text": "Le chou a roulé, roulé !",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 2.27,
+  "heard": "Le sous a roulé, roulé.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RX:Nina": {
+  "file": "parcours/d963e7dc6a2c66aa5e16.mp3",
+  "text": "Nina",
+  "kind": "foil",
+  "day": 28,
+  "seconds": 0.76,
+  "problems": []
+ },
+ "RS3:867909e0ac": {
+  "file": "parcours/edbef1e68973a9d1c1e5.mp3",
+  "text": "Fifi a roulé sur le chou.",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 2.04,
+  "heard": "Fifi a roulé sur le chou",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RX:nano": {
+  "file": "parcours/32fd0a8c0384fa2d704c.mp3",
+  "text": "nano",
+  "kind": "foil",
+  "day": 28,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RW:pé": {
+  "file": "parcours/155a0b77d8c31f05da00.mp3",
+  "text": "pé",
+  "kind": "word",
+  "day": 29,
+  "seconds": 0.68,
+  "heard": "P",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "RB:pi-rate": {
+  "file": "parcours/5d45e1dcc5a159695e01.mp3",
+  "text": "pi… rate",
+  "kind": "blend",
+  "day": 30,
+  "seconds": 1.88,
+  "heard": "Pi rat",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "RX:nafou": {
+  "file": "parcours/59211f89bf3241a8bd7a.mp3",
+  "text": "nafou",
+  "kind": "invented",
+  "day": 30,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RX:navou": {
+  "file": "parcours/c8db5fec56ba6120252a.mp3",
+  "text": "navou",
+  "kind": "foil",
+  "day": 30,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RX:vranlo": {
+  "file": "parcours/ea5ba6f9b0d8ceb61e52.mp3",
+  "text": "vranlo",
+  "kind": "foil",
+  "day": 50,
+  "seconds": 0.99,
+  "problems": []
+ },
+ "RX:fancra": {
+  "file": "parcours/d79c389d614d3db2ede7.mp3",
+  "text": "fancra",
+  "kind": "foil",
+  "day": 74,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RX:gounou": {
+  "file": "parcours/334bd57d69e31adab67e.mp3",
+  "text": "gounou",
+  "kind": "foil",
+  "day": 83,
+  "seconds": 0.91,
   "problems": []
  }
 }

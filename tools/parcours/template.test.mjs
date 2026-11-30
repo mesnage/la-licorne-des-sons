@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildMission } from '../../js/parcours/session.js';
+import { buildMission, listenCap } from '../../js/parcours/session.js';
 import { stepSeconds, sessionSeconds, durationsFrom, TAP } from '../../js/parcours/estimate.js';
 
 const content = JSON.parse(readFileSync(new URL('../../content/parcours/parcours-v3.json', import.meta.url)));
@@ -60,8 +60,9 @@ test('template over 100 missions × 20 seeds: ≤ 22 scored (16–20 in worlds 1
   for (const { m, s } of PLAY) {
     const t = templateStats(s), early = m.day <= TEMPLATE.earlyUntil;
     assert.ok(t.scored <= (early ? 20 : 22), `D${m.day} scored ${t.scored}`);
-    if (early && m.day >= 3 && m.kind !== 'BOOK') assert.ok(t.scored >= (m.day <= 4 ? 15 : 16), `D${m.day} scored ${t.scored}`);
-    assert.ok(t.listen <= 3, `D${m.day} listen-to-three ${t.listen}`);
+    // review p2: missions 3-4 keep a short wake-up before the new letter (12 scored items at least)
+    if (early && m.day >= 3 && m.kind !== 'BOOK') assert.ok(t.scored >= (m.day <= 4 ? 12 : 16), `D${m.day} scored ${t.scored}`);
+    assert.ok(t.listen <= listenCap(m), `D${m.day} listen-to-three ${t.listen}`);   // 4 in the invented-word missions 13 and 27
     assert.ok(t.maxRun <= 3, `D${m.day} run ${t.maxRun}`);
     assert.ok(s.steps.filter(x => x.stop === 'warm' && x.fmt !== 'MODEL' && x.fmt !== 'HOOK' && !x.kind && !x.testout).length <= TEMPLATE.warm + 2, `D${m.day} warm-up`);
   }
@@ -108,7 +109,8 @@ test('models: day 63 teaches one rule, day 88 shows only words written with i, l
   assert.doesNotMatch(m88.model.t, /soleil/);
   for (const w of m88.words) assert.match(w.t, /ill/, w.t);
   // no new spoken line: every model clip is an existing one
-  assert.deepEqual(m63.a, ['PM:063', 'P:robin:e-open', 'RW:belle', 'RW:perle', 'w:veste']);
+  // the sound is the approved clip, or its long copy once tools/parcours/stretch_sounds.py has run (review p2)
+  assert.deepEqual(m63.a.map(k => k.replace('P:robin:long:', 'P:robin:')), ['PM:063', 'P:robin:e-open', 'RW:belle', 'RW:perle', 'w:veste']);
 });
 
 test('« vrai mot ? » ≤ 10 % of scored items (days 29–98), random answers in every stop, ≤ 3 equal answers in a row', async () => {

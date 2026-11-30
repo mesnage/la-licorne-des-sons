@@ -1,8 +1,194 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2416,
- "characters": 82562,
+ "count": 2609,
+ "characters": 97781,
  "clips": [
+  {
+   "key": "PA:029",
+   "text": "Est-ce que ce mot commence par pa, comme papa ?",
+   "kind": "prompt",
+   "day": 29
+  },
+  {
+   "key": "PF:001",
+   "text": "Un Lumi réveillé chante un son. Tu aides Paillette à le trouver ?",
+   "kind": "hook",
+   "day": 1
+  },
+  {
+   "key": "PF:002",
+   "text": "Ce qui chatouille Momo, c'est peut-être un Lumi ! Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 2
+  },
+  {
+   "key": "PF:003",
+   "text": "Au bout du fil, un Lumi dort. Pour le réveiller, il faut trouver son chant. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 3
+  },
+  {
+   "key": "PF:004",
+   "text": "Pour marcher sur le fil, il faut s'entraîner. Chaque bonne réponse aide Paillette à avancer !",
+   "kind": "hook",
+   "day": 4
+  },
+  {
+   "key": "PF:005",
+   "text": "C'est peut-être un Lumi qui ronronne. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 5
+  },
+  {
+   "key": "PF:006",
+   "text": "Et si ce collier cachait un Lumi ? Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 6
+  },
+  {
+   "key": "PF:007",
+   "text": "Chaque bonne réponse fait briller une étoile. Tu aides Paillette à compter ?",
+   "kind": "hook",
+   "day": 7
+  },
+  {
+   "key": "PF:008",
+   "text": "Un Lumi dort peut-être sur le moulin. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 8
+  },
+  {
+   "key": "PF:009",
+   "text": "Et si un Lumi chatouillait cette fleur ? Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 9
+  },
+  {
+   "key": "PF:010",
+   "text": "Pour ramener ce Lumi, il faut trouver son chant. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 10
+  },
+  {
+   "key": "PF:011",
+   "text": "Pour donner du courage aux Lumis, il faut jouer avec eux. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 11
+  },
+  {
+   "key": "PF:012",
+   "text": "Pour lire la phrase, il faut regarder chaque mot, l'un après l'autre. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 12
+  },
+  {
+   "key": "PF:013",
+   "text": "Les mots de licorne se lisent comme les autres mots. Tu aides Paillette à les apprendre aux Lumis ?",
+   "kind": "hook",
+   "day": 13
+  },
+  {
+   "key": "PF:014",
+   "text": "Pour la fête, il faut lire le livre des Lumis. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 14
+  },
+  {
+   "key": "PF:015",
+   "text": "Une lanterne s'allume quand un Lumi chante. Tu aides Paillette à le trouver ?",
+   "kind": "hook",
+   "day": 15
+  },
+  {
+   "key": "PF:016",
+   "text": "Dans le vent, un Lumi souffle peut-être. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 16
+  },
+  {
+   "key": "PF:017",
+   "text": "Pour savoir qui est passé, il faut bien observer. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 17
+  },
+  {
+   "key": "PF:018",
+   "text": "Un Lumi pourrait rendre ce nid tout chaud. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 18
+  },
+  {
+   "key": "PF:019",
+   "text": "Un tout petit Lumi se cache peut-être dans la laine de Rémi. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 19
+  },
+  {
+   "key": "PF:020",
+   "text": "Pour choisir le bon sentier, il faut bien écouter. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 20
+  },
+  {
+   "key": "PF:021",
+   "text": "Ce secret cache peut-être un Lumi. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 21
+  },
+  {
+   "key": "PF:022",
+   "text": "Un Lumi dort peut-être dans ce chou. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 22
+  },
+  {
+   "key": "PF:023",
+   "text": "Pour bien jouer, il faut entendre la différence entre deux sons. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 23
+  },
+  {
+   "key": "PF:024",
+   "text": "Sous la boue, un Lumi attend peut-être. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 24
+  },
+  {
+   "key": "PF:025",
+   "text": "Aujourd'hui, il y a deux petits mots à découvrir. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 25
+  },
+  {
+   "key": "PF:026",
+   "text": "Pour comprendre le message, il faut lire chaque mot. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 26
+  },
+  {
+   "key": "PF:027",
+   "text": "Pour parler avec les grenouilles, il faut lire leurs mots. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 27
+  },
+  {
+   "key": "PF:028",
+   "text": "Pour que la forêt retrouve sa chanson, il faut lire son livre. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 28
+  },
+  {
+   "key": "PF:029",
+   "text": "Un Lumi dort peut-être sous la cascade. Tu aides Paillette à trouver son chant ?",
+   "kind": "hook",
+   "day": 29
+  },
+  {
+   "key": "PF:030",
+   "text": "Pour comprendre le secret des galets, il faut bien écouter. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 30
+  },
   {
    "key": "PI:again",
    "text": "Essaie encore. Écoute bien.",
@@ -40,6 +226,12 @@
    "day": 0
   },
   {
+   "key": "PI:f1_syl",
+   "text": "Écoute bien. Où est-ce écrit ? Touche-le !",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
    "key": "PI:f2_comme",
    "text": "Est-ce que ce mot commence comme…",
    "kind": "prompt",
@@ -59,7 +251,7 @@
   },
   {
    "key": "PI:f2_fusion",
-   "text": "Écoute ce mot, dit tout doucement, son après son. Quel est ce mot ? Touche son image.",
+   "text": "Écoute ce mot qui chante tout doucement. Quel est ce mot ? Touche son image.",
    "kind": "prompt",
    "day": 0
   },
@@ -102,6 +294,12 @@
   {
    "key": "PI:f3",
    "text": "Touche chaque son et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:f3_syl",
+   "text": "Touche chaque morceau et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
    "kind": "prompt",
    "day": 0
   },
@@ -425,12 +623,6 @@
    "day": 0
   },
   {
-   "key": "PI:vocab_recall",
-   "text": "Tu te souviens du mot de la dernière fois ? Touche son image :",
-   "kind": "prompt",
-   "day": 0
-  },
-  {
    "key": "PI:vrai",
    "text": "Un vrai mot",
    "kind": "prompt",
@@ -510,7 +702,7 @@
   },
   {
    "key": "PK:009",
-   "text": "Lulu lit une histoire aux fleurs, mais une fleur fait des bisous au lieu d'écouter !",
+   "text": "Lulu lit une histoire aux fleurs, mais une fleur éternue sans arrêt !",
    "kind": "hook",
    "day": 9
   },
@@ -1062,7 +1254,7 @@
   },
   {
    "key": "PM:001",
-   "text": "Regarde cette lettre : a. Elle chante comme au début du mot ananas. Écoute-la :",
+   "text": "Regarde cette lettre : a. Elle chante au début du mot ananas. Écoute-la :",
    "kind": "model",
    "day": 1
   },
@@ -1074,7 +1266,7 @@
   },
   {
    "key": "PM:002",
-   "text": "Voici la lettre i, avec son petit point. Elle chante comme dans le mot lit. Écoute-la :",
+   "text": "Voici la lettre i, avec son petit point. Elle chante au début du mot île. Écoute-la :",
    "kind": "model",
    "day": 2
   },
@@ -1086,13 +1278,19 @@
   },
   {
    "key": "PM:003",
-   "text": "Voici la lettre l. Son nom, c'est « èl », mais quand on lit, elle chante sans s'arrêter, la langue derrière les dents. Écoute :",
+   "text": "Voici la lettre l. Quand on lit, elle chante sans s'arrêter : la pointe de ta langue touche le haut, derrière tes dents. Écoute :",
    "kind": "model",
    "day": 3
   },
   {
    "key": "PM:003b",
    "text": "Maintenant, elle glisse jusqu'au son a. Écoute :",
+   "kind": "model",
+   "day": 3
+  },
+  {
+   "key": "PM:003c",
+   "text": "Son nom, c'est « èl », mais dans les mots, elle chante.",
    "kind": "model",
    "day": 3
   },
@@ -1134,13 +1332,13 @@
   },
   {
    "key": "PM:009",
-   "text": "Voici la lettre u. Avance les lèvres en petit rond, comme pour faire un bisou, et garde la langue en bas. Écoute :",
+   "text": "Voici la lettre u. Pour la chanter, dis i, puis avance les lèvres en petit rond, la langue tout devant. Écoute :",
    "kind": "model",
    "day": 9
   },
   {
    "key": "PM:009b",
-   "text": "Maintenant, écoute le son l qui glisse jusqu'au u :",
+   "text": "On l'entend dans lune et dans tutu. Maintenant, écoute le son l qui glisse jusqu'au u :",
    "kind": "model",
    "day": 9
   },
@@ -1206,9 +1404,27 @@
   },
   {
    "key": "PM:019b",
-   "text": "On l'entend dans le lama, et dans le menu. Écoute :",
+   "text": "On l'entend dans le petit mot le : le lama, le lit. Écoute :",
    "kind": "model",
    "day": 19
+  },
+  {
+   "key": "PM:020",
+   "text": "Regarde bien ces deux lettres, é et e. Avec é, la bouche sourit :",
+   "kind": "model",
+   "day": 20
+  },
+  {
+   "key": "PM:020b",
+   "text": "Avec e, la bouche est toute petite et toute molle :",
+   "kind": "model",
+   "day": 20
+  },
+  {
+   "key": "PM:020c",
+   "text": "Écoute la différence :",
+   "kind": "model",
+   "day": 20
   },
   {
    "key": "PM:021",
@@ -1242,13 +1458,25 @@
   },
   {
    "key": "PM:023b",
-   "text": "Avec u, les lèvres sont en avant, comme pour un petit bisou. Avec ou, la bouche fait un grand rond, comme le loup qui hurle.",
+   "text": "Avec u, tu dis i et tu avances les lèvres en petit rond, la langue tout devant :",
+   "kind": "model",
+   "day": 23
+  },
+  {
+   "key": "PM:023c",
+   "text": "Avec ou, tes lèvres font le même petit rond, mais le son vient du fond de la bouche, comme le loup :",
+   "kind": "model",
+   "day": 23
+  },
+  {
+   "key": "PM:023d",
+   "text": "Écoute encore :",
    "kind": "model",
    "day": 23
   },
   {
    "key": "PM:024",
-   "text": "Voici la lettre v. Elle ressemble au son de f, mais ta gorge vibre. Pose ta main sur ta gorge ! Écoute :",
+   "text": "Voici la lettre v. Son chant ressemble à celui de f, mais ta gorge vibre. Pose ta main sur ta gorge ! Écoute :",
    "kind": "model",
    "day": 24
   },
@@ -1260,7 +1488,7 @@
   },
   {
    "key": "PM:025",
-   "text": "Voici deux petits mots très utiles. Le premier, et, relie deux choses, comme dans Momo et Lulu : son t ne se dit pas, il dort. Le deuxième, est, comme dans le chou est mou : son s et son t dorment tous les deux.",
+   "text": "Voici un petit mot : et. On le dit comme é. Il sert à mettre deux amis ensemble : Momo et Lulu. Son t dort, on ne le dit pas. Voici un autre petit mot : est. On dit : le chou est mou. Son s et son t dorment tous les deux.",
    "kind": "model",
    "day": 25
   },
@@ -1649,8 +1877,104 @@
    "day": 96
   },
   {
+   "key": "PMB:001",
+   "text": "Le Lumi chante un son. Ce son s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 1
+  },
+  {
+   "key": "PMB:002",
+   "text": "Le Lumi caché dans les plumes de Momo chante un son. Il s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 2
+  },
+  {
+   "key": "PMB:003",
+   "text": "Au bout du fil de lumière, le Lumi chante un son. Il s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 3
+  },
+  {
+   "key": "PMB:005",
+   "text": "Au fond du ruisseau, le Lumi ronronne. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 5
+  },
+  {
+   "key": "PMB:006",
+   "text": "Le collier de Momo était un Lumi ! Son chant s'écrit avec une lettre toute ronde.",
+   "kind": "model",
+   "day": 6
+  },
+  {
+   "key": "PMB:008",
+   "text": "Sur l'aile du moulin, le Lumi chante un son. Il s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 8
+  },
+  {
+   "key": "PMB:009",
+   "text": "Dans la fleur, le Lumi chante un son. Il s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 9
+  },
+  {
+   "key": "PMB:010",
+   "text": "Au milieu de l'étang, le Lumi chante en souriant. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 10
+  },
+  {
+   "key": "PMB:015",
+   "text": "Sur la tête de Sami, le Lumi siffle. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 15
+  },
+  {
+   "key": "PMB:016",
+   "text": "Dans la crinière de Paillette, le Lumi souffle. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 16
+  },
+  {
+   "key": "PMB:018",
+   "text": "Au fond du nid, le Lumi chante un son. Il s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 18
+  },
+  {
+   "key": "PMB:019",
+   "text": "Dans la laine de Rémi, un tout petit Lumi chante. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 19
+  },
+  {
+   "key": "PMB:021",
+   "text": "Près du grand arbre, le Lumi souffle tout doucement, comme pour un secret. Son chant s'écrit avec deux lettres.",
+   "kind": "model",
+   "day": 21
+  },
+  {
+   "key": "PMB:022",
+   "text": "Dans le gros chou, le Lumi hurle comme un petit loup. Son chant s'écrit avec deux lettres.",
+   "kind": "model",
+   "day": 22
+  },
+  {
+   "key": "PMB:024",
+   "text": "Dans le buisson, le Lumi vibre de rire. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 24
+  },
+  {
+   "key": "PMB:029",
+   "text": "Sous la cascade, le Lumi fait des bulles. Son chant commence par une lettre.",
+   "kind": "model",
+   "day": 29
+  },
+  {
    "key": "PN:001",
-   "text": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ses Lumis, les petites étoiles qui portent les sons, dorment dans l'herbe. Paillette en trouve un, roulé en boule sous une fleur. Elle souffle doucement dessus. Le Lumi ouvre un œil, il scintille, et il se met à chanter :",
+   "text": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ses Lumis, les petites étoiles qui portent les sons, dorment dans l'herbe. Paillette en trouve un, roulé en boule sous une fleur. Elle souffle doucement dessus. Le Lumi ouvre un œil, il brille, et il se met à chanter :",
    "kind": "narration",
    "day": 1
   },
@@ -1698,7 +2022,7 @@
   },
   {
    "key": "PN:009",
-   "text": "Lulu l'ourson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle fait des bisous à tout le monde ! Paillette renifle la fleur, toute couverte de pollen jaune. Atchoum ! Un petit Lumi en sort. Il avance les lèvres, comme pour un bisou, et il chante :",
+   "text": "Lulu l'ourson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle éternue sans arrêt ! Paillette la renifle : elle est toute couverte de pollen jaune. Atchoum ! Paillette éternue aussi, et un petit Lumi sort de la fleur. Il avance les lèvres, la langue tout devant, et il chante :",
    "kind": "narration",
    "day": 9
   },
@@ -1728,7 +2052,7 @@
   },
   {
    "key": "PN:014",
-   "text": "Ce soir, c'est la fête au bord de l'étang. Lili est la cheffe d'orchestre, Lola danse, Momo rame dans sa barque. Les huit Lumis s'envolent comme des étoiles filantes et chantent ensemble dans l'arbre, qui scintille. Paillette hennit de joie et applaudit. Au loin, la page dorée montre la forêt.",
+   "text": "Ce soir, c'est la fête au bord de l'étang. Lili chante, Lola danse, Momo rame dans sa barque. Les huit Lumis s'envolent comme des étoiles filantes et chantent ensemble dans l'arbre, qui brille. Paillette hennit de joie, applaudit et danse avec Lola. Au loin, la page dorée montre la forêt.",
    "kind": "narration",
    "day": 14
   },
@@ -1740,7 +2064,7 @@
   },
   {
    "key": "PN:016",
-   "text": "Un petit vent se lève dans la forêt. Fifi la fourmi a peur : elle s'accroche à une feuille… qui s'envole ! La feuille tourne, tourne, et Fifi tombe dans la crinière de Paillette. Elle n'a plus peur du tout, elle rit. Là, bien au chaud, un Lumi souffle comme le vent :",
+   "text": "Un petit vent se lève dans la forêt. Fifi la fourmi a peur : elle s'accroche à une feuille… qui s'envole ! La feuille tourne, et Fifi tombe dans la crinière de Paillette. Elle n'a plus peur, elle rit. La deuxième lanterne s'allume, et là, bien au chaud, un Lumi souffle comme le vent :",
    "kind": "narration",
    "day": 16
   },
@@ -1752,43 +2076,43 @@
   },
   {
    "key": "PN:018",
-   "text": "Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid au pied d'un arbre. Elle apporte de la mousse, Fifi apporte des plumes. Mais toutes les plumes restent accrochées à ses piquants ! Il ressemble à un petit oiseau, et il rit. Au fond du nid, un Lumi chante par le nez :",
+   "text": "Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid. Elle apporte de la mousse, Fifi des plumes. Mais les plumes restent accrochées à ses piquants ! Il ressemble à un petit oiseau, et il rit. La troisième lanterne s'allume : au fond du nid, un Lumi chante par le nez :",
    "kind": "narration",
    "day": 18
   },
   {
    "key": "PN:019",
-   "text": "Rémi le lama a suivi Paillette jusque dans la forêt. Il a tant marché sur le sentier qu'il a mal aux pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit Lumi se réveille. Il chante si bas qu'on l'entend à peine :",
+   "text": "Rémi le lama a suivi Paillette dans la forêt. Il a tant marché qu'il a mal aux pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit Lumi se réveille, et la quatrième lanterne s'allume. Il chante si bas qu'on l'entend à peine :",
    "kind": "narration",
    "day": 19
   },
   {
    "key": "PN:020",
-   "text": "Au carrefour, trois sentiers partent dans la forêt. Nina la chouette hulule du haut d'un arbre : « Suivez l'odeur des fraises ! » Paillette renifle : le premier sentier sent la menthe, le deuxième les cailloux mouillés, le troisième la fraise. C'est le chemin du lac ! Nono pique une fraise avec ses piquants et file.",
+   "text": "Au carrefour, trois sentiers partent dans la forêt. Nina la chouette hulule du haut d'un arbre : « Suivez l'odeur des fraises ! » Paillette renifle : le premier sentier sent la menthe, le deuxième les cailloux mouillés, le troisième la fraise. C'est le chemin du lac ! Nono pique une fraise avec ses piquants : il a fini le premier !",
    "kind": "narration",
    "day": 20
   },
   {
    "key": "PN:021",
-   "text": "Momo a marché avec Paillette jusqu'au grand arbre. Chut ! Nina la chouette leur chuchote un secret : la chanson de la forêt est cachée près du lac. Paillette glousse si fort que tous les animaux se retournent, et tout le monde rit. Un Lumi sort d'une pomme de pin et souffle :",
+   "text": "Momo a marché avec Paillette jusqu'au grand arbre. Chut ! Nina la chouette leur chuchote un secret : la chanson de la forêt est cachée près du lac. Paillette répète le secret… si fort que tous les animaux l'entendent ! Tout le monde rit. La cinquième lanterne s'allume, et un Lumi souffle :",
    "kind": "narration",
    "day": 21
   },
   {
    "key": "PN:022",
-   "text": "Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant : « Ouh là là ! » Paillette veut l'arrêter, mais le chou la renverse comme une quille. Il roule, roule, et se cogne contre un arbre. Dedans, un Lumi tout étourdi hurle comme un petit loup :",
+   "text": "Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant : « Ouh là là ! » Paillette veut l'arrêter, mais le chou la renverse comme une quille. Il roule, roule, et se cogne contre un arbre. La sixième lanterne s'allume : dedans, un Lumi tout étourdi hurle comme un petit loup :",
    "kind": "narration",
    "day": 22
   },
   {
    "key": "PN:023",
-   "text": "Léon, un loup très gentil, joue à cache-cache avec Lulu et Paillette. Lulu est venu de la prairie avec Rémi. Léon compte. Lulu se cache derrière un mur, près du gros chou qui a roulé. Paillette choisit une cachette derrière un tout petit arbre… mais sa corne dépasse ! Léon la trouve tout de suite.",
+   "text": "Léon, un loup très gentil, joue à cache-cache avec Lulu et Paillette. Lulu est venu de la prairie avec Rémi. Léon compte. Lulu se cache derrière le gros chou, qui a roulé sur le sol. Paillette choisit une cachette derrière un tout petit arbre… mais sa corne dépasse ! Léon la trouve tout de suite.",
    "kind": "narration",
    "day": 23
   },
   {
    "key": "PN:024",
-   "text": "Sous les fougères, Paillette trouve un vieux vélo couvert de boue. Un grand cheval le lave avec sa langue. Beurk ! Le vélo brille. Paillette l'essaie : ça zigzague, ça vacille… Elle tombe à la renverse dans un buisson, toute étourdie. Un Lumi en sort et vibre de rire :",
+   "text": "Sous les fougères, Paillette trouve un vieux vélo couvert de boue. Un grand cheval le lave avec sa langue. Beurk ! Le vélo brille. Paillette l'essaie : ça zigzague, ça vacille… Elle tombe à la renverse dans un buisson, toute étourdie. La septième lanterne s'allume, et un Lumi vibre de rire :",
    "kind": "narration",
    "day": 24
   },
@@ -1818,13 +2142,13 @@
   },
   {
    "key": "PN:029",
-   "text": "Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la rive, Papa Ours zigzague sur un vieux vélo. Il lâche son guidon pour faire coucou… et plouf ! Il tombe dans l'eau. Un Lumi remonte avec lui, en faisant des bulles :",
+   "text": "Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la rive, Papa Ours zigzague sur son vélo. Il lâche son guidon pour faire coucou… et plouf ! Il tombe dans l'eau. Un Lumi remonte avec lui, en faisant des bulles :",
    "kind": "narration",
    "day": 29
   },
   {
    "key": "PN:030",
-   "text": "Papi Ours ramasse des galets au bord de la rivière. Ils sont tout lisses et tout ronds, comme des bonbons. Paillette, gourmande, en lèche un. Beurk ! Il n'a pas du tout le goût du bonbon : il a le goût de la rivière ! Papi rit. Pendant des années, l'eau a poli ces galets.",
+   "text": "Papi Ours ramasse des galets au bord de la rivière. Ils sont lisses et ronds, comme des bonbons. Paillette, gourmande, en lèche un. Beurk ! Il a le goût de la rivière, pas du bonbon ! Papi rit : l'eau les a frottés, frottés, et ils sont devenus tout doux.",
    "kind": "narration",
    "day": 30
   },
@@ -4572,7 +4896,7 @@
   },
   {
    "key": "PT:009",
-   "text": "La fleur qui fait des bisous",
+   "text": "Lulu et la fleur qui éternue",
    "kind": "title",
    "day": 9
   },
@@ -4590,7 +4914,7 @@
   },
   {
    "key": "PT:012",
-   "text": "Momo tombe à la renverse",
+   "text": "Lili lit, Momo rit",
    "kind": "title",
    "day": 12
   },
@@ -5124,7 +5448,7 @@
   },
   {
    "key": "PV:001",
-   "text": "Le mot du jour : scintiller. Scintiller, c'est briller par petits éclats, comme une étoile dans la nuit.",
+   "text": "Le mot du jour : briller. Briller, c'est faire de la lumière, comme une étoile dans la nuit.",
    "kind": "vocab",
    "day": 1
   },
@@ -5202,7 +5526,7 @@
   },
   {
    "key": "PV:014",
-   "text": "Le mot du jour : une cheffe d'orchestre. Une cheffe d'orchestre, c'est la personne qui guide les musiciens avec une petite baguette.",
+   "text": "Le mot du jour : danser. Danser, c'est bouger tout son corps en suivant la musique.",
    "kind": "vocab",
    "day": 14
   },
@@ -5723,8 +6047,608 @@
    "day": 100
   },
   {
+   "key": "PVQ:001",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est faire de la lumière, comme une étoile. Touche son image !",
+   "kind": "vocab",
+   "day": 1
+  },
+  {
+   "key": "PVQ:002",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est un bébé canard, comme Momo. Touche son image !",
+   "kind": "vocab",
+   "day": 2
+  },
+  {
+   "key": "PVQ:003",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est une artiste qui marche sur un fil sans tomber. Touche son image !",
+   "kind": "vocab",
+   "day": 3
+  },
+  {
+   "key": "PVQ:004",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est taper dans ses mains pour dire bravo. Touche son image !",
+   "kind": "vocab",
+   "day": 4
+  },
+  {
+   "key": "PVQ:005",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est envoyer des gouttes d'eau partout. Touche son image !",
+   "kind": "vocab",
+   "day": 5
+  },
+  {
+   "key": "PVQ:006",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est un rond avec un trou au milieu, comme le collier de Momo. Touche son image !",
+   "kind": "vocab",
+   "day": 6
+  },
+  {
+   "key": "PVQ:007",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est une étoile qui traverse le ciel très vite. Touche son image !",
+   "kind": "vocab",
+   "day": 7
+  },
+  {
+   "key": "PVQ:008",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est se faire mal en touchant très fort quelque chose, sans le faire exprès. Touche son image !",
+   "kind": "vocab",
+   "day": 8
+  },
+  {
+   "key": "PVQ:009",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est la poudre jaune des fleurs, qui fait éternuer Paillette. Touche son image !",
+   "kind": "vocab",
+   "day": 9
+  },
+  {
+   "key": "PVQ:010",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est un petit bateau qu'on fait avancer avec des rames. Touche son image !",
+   "kind": "vocab",
+   "day": 10
+  },
+  {
+   "key": "PVQ:011",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est quand on n'ose pas parler, et qu'on se cache un peu. Touche son image !",
+   "kind": "vocab",
+   "day": 11
+  },
+  {
+   "key": "PVQ:012",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est tomber en arrière, sur le dos, les pattes en l'air. Touche son image !",
+   "kind": "vocab",
+   "day": 12
+  },
+  {
+   "key": "PVQ:013",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est pousser le cri du cheval. Touche son image !",
+   "kind": "vocab",
+   "day": 13
+  },
+  {
+   "key": "PVQ:014",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est bouger tout son corps en suivant la musique. Touche son image !",
+   "kind": "vocab",
+   "day": 14
+  },
+  {
+   "key": "PVQ:015",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est une petite lampe qu'on accroche, avec une lumière dedans. Touche son image !",
+   "kind": "vocab",
+   "day": 15
+  },
+  {
+   "key": "PVQ:016",
+   "text": "Tu te souviens du mot de la dernière fois ? Ce sont les longs poils sur le cou du cheval ou de la licorne. Touche son image !",
+   "kind": "vocab",
+   "day": 16
+  },
+  {
+   "key": "PVQ:017",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est la marque que laisse une patte sur le sol. Touche son image !",
+   "kind": "vocab",
+   "day": 17
+  },
+  {
+   "key": "PVQ:018",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est une petite pointe dure qui pique, comme sur le dos du hérisson. Touche son image !",
+   "kind": "vocab",
+   "day": 18
+  },
+  {
+   "key": "PVQ:019",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est frotter doucement le corps de quelqu'un, pour lui faire du bien. Touche son image !",
+   "kind": "vocab",
+   "day": 19
+  },
+  {
+   "key": "PVQ:020",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est l'endroit où plusieurs chemins se croisent. Touche son image !",
+   "kind": "vocab",
+   "day": 20
+  },
+  {
+   "key": "PVQ:021",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est parler tout bas, à l'oreille. Touche son image !",
+   "kind": "vocab",
+   "day": 21
+  },
+  {
+   "key": "PVQ:022",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est avoir la tête qui tourne, après avoir beaucoup tourné. Touche son image !",
+   "kind": "vocab",
+   "day": 22
+  },
+  {
+   "key": "PVQ:023",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est un endroit où l'on se cache, pour ne pas être vu. Touche son image !",
+   "kind": "vocab",
+   "day": 23
+  },
+  {
+   "key": "PVQ:024",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est avancer à droite, puis à gauche, puis à droite. Touche son image !",
+   "kind": "vocab",
+   "day": 24
+  },
+  {
+   "key": "PVQ:025",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est être très, très content. Touche son image !",
+   "kind": "vocab",
+   "day": 25
+  },
+  {
+   "key": "PVQ:026",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est la tête en bas, ou dans le mauvais sens. Touche son image !",
+   "kind": "vocab",
+   "day": 26
+  },
+  {
+   "key": "PVQ:027",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est pousser le cri de la grenouille. Touche son image !",
+   "kind": "vocab",
+   "day": 27
+  },
+  {
+   "key": "PVQ:028",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est une très grande cuillère, pour servir la soupe. Touche son image !",
+   "kind": "vocab",
+   "day": 28
+  },
+  {
+   "key": "PVQ:029",
+   "text": "Tu te souviens du mot de la dernière fois ? C'est un bateau long et étroit, creusé dans un tronc d'arbre. Touche son image !",
+   "kind": "vocab",
+   "day": 29
+  },
+  {
+   "key": "PVQ:030",
+   "text": "Le mot de la dernière fois veut dire : un caillou tout lisse, arrondi par l'eau. Touche son image !",
+   "kind": "vocab",
+   "day": 30
+  },
+  {
+   "key": "PVQ:031",
+   "text": "Le mot de la dernière fois veut dire : un grand mur de bois ou de pierres, qui retient l'eau de la rivière. Touche son image !",
+   "kind": "vocab",
+   "day": 31
+  },
+  {
+   "key": "PVQ:032",
+   "text": "Le mot de la dernière fois veut dire : un petit papier où l'on écrit à qui est une chose, ou ce qu'il y a dedans. Touche son image !",
+   "kind": "vocab",
+   "day": 32
+  },
+  {
+   "key": "PVQ:033",
+   "text": "Le mot de la dernière fois veut dire : l'image que l'on voit dans l'eau ou dans un miroir. Touche son image !",
+   "kind": "vocab",
+   "day": 33
+  },
+  {
+   "key": "PVQ:034",
+   "text": "Le mot de la dernière fois veut dire : adorer manger de bonnes choses. Touche son image !",
+   "kind": "vocab",
+   "day": 34
+  },
+  {
+   "key": "PVQ:035",
+   "text": "Le mot de la dernière fois veut dire : un jardin où l'on fait pousser des légumes. Touche son image !",
+   "kind": "vocab",
+   "day": 35
+  },
+  {
+   "key": "PVQ:036",
+   "text": "Le mot de la dernière fois veut dire : devenir tout rouge, quand on est un peu gêné ou timide. Touche son image !",
+   "kind": "vocab",
+   "day": 36
+  },
+  {
+   "key": "PVQ:037",
+   "text": "Le mot de la dernière fois veut dire : lancer et rattraper plusieurs objets, sans les faire tomber. Touche son image !",
+   "kind": "vocab",
+   "day": 37
+  },
+  {
+   "key": "PVQ:038",
+   "text": "Le mot de la dernière fois veut dire : une pluie forte qui tombe d'un coup, puis qui s'arrête. Touche son image !",
+   "kind": "vocab",
+   "day": 38
+  },
+  {
+   "key": "PVQ:039",
+   "text": "Le mot de la dernière fois veut dire : un gros fruit sucré, orange à l'intérieur, qui pousse dans les pays chauds. Touche son image !",
+   "kind": "vocab",
+   "day": 39
+  },
+  {
+   "key": "PVQ:040",
+   "text": "Le mot de la dernière fois veut dire : dire merci à quelqu'un. Touche son image !",
+   "kind": "vocab",
+   "day": 40
+  },
+  {
+   "key": "PVQ:041",
+   "text": "Le mot de la dernière fois veut dire : une petite chose qui aide à trouver la réponse. Touche son image !",
+   "kind": "vocab",
+   "day": 41
+  },
+  {
+   "key": "PVQ:042",
+   "text": "Le mot de la dernière fois veut dire : une chanson douce, pour s'endormir. Touche son image !",
+   "kind": "vocab",
+   "day": 42
+  },
+  {
+   "key": "PVQ:043",
+   "text": "Le mot de la dernière fois veut dire : le son qui revient quand on crie fort dans la montagne. Touche son image !",
+   "kind": "vocab",
+   "day": 43
+  },
+  {
+   "key": "PVQ:044",
+   "text": "Le mot de la dernière fois veut dire : être très bien habillé. Touche son image !",
+   "kind": "vocab",
+   "day": 44
+  },
+  {
+   "key": "PVQ:045",
+   "text": "Le mot de la dernière fois veut dire : faire un petit bond, d'un coup, quand on est surpris. Touche son image !",
+   "kind": "vocab",
+   "day": 45
+  },
+  {
+   "key": "PVQ:046",
+   "text": "Le mot de la dernière fois veut dire : vouloir tout voir et tout savoir. Touche son image !",
+   "kind": "vocab",
+   "day": 46
+  },
+  {
+   "key": "PVQ:047",
+   "text": "Le mot de la dernière fois veut dire : faire un trou dans la terre, dans le sable ou dans la neige. Touche son image !",
+   "kind": "vocab",
+   "day": 47
+  },
+  {
+   "key": "PVQ:048",
+   "text": "Le mot de la dernière fois veut dire : un œil qui se ferme très vite, pour faire un petit signe. Touche son image !",
+   "kind": "vocab",
+   "day": 48
+  },
+  {
+   "key": "PVQ:049",
+   "text": "Le mot de la dernière fois veut dire : le point le plus haut de la montagne. Touche son image !",
+   "kind": "vocab",
+   "day": 49
+  },
+  {
+   "key": "PVQ:050",
+   "text": "Le mot de la dernière fois veut dire : un jeu, du début jusqu'à la fin. Touche son image !",
+   "kind": "vocab",
+   "day": 50
+  },
+  {
+   "key": "PVQ:051",
+   "text": "Le mot de la dernière fois veut dire : grimper tout en haut, en s'accrochant avec les mains et les pieds. Touche son image !",
+   "kind": "vocab",
+   "day": 51
+  },
+  {
+   "key": "PVQ:052",
+   "text": "Le mot de la dernière fois veut dire : une carte ou un message qui demande à quelqu'un de venir à une fête. Touche son image !",
+   "kind": "vocab",
+   "day": 52
+  },
+  {
+   "key": "PVQ:053",
+   "text": "Le mot de la dernière fois veut dire : marcher tout doucement, sur le bout des pieds. Touche son image !",
+   "kind": "vocab",
+   "day": 53
+  },
+  {
+   "key": "PVQ:054",
+   "text": "Le mot de la dernière fois veut dire : prendre une chose pour un moment, puis la rendre. Touche son image !",
+   "kind": "vocab",
+   "day": 54
+  },
+  {
+   "key": "PVQ:055",
+   "text": "Le mot de la dernière fois veut dire : se poser sur le sol, après avoir volé ou sauté. Touche son image !",
+   "kind": "vocab",
+   "day": 55
+  },
+  {
+   "key": "PVQ:056",
+   "text": "Le mot de la dernière fois veut dire : un très bon et très grand repas, pour faire la fête. Touche son image !",
+   "kind": "vocab",
+   "day": 56
+  },
+  {
+   "key": "PVQ:057",
+   "text": "Le mot de la dernière fois veut dire : l'endroit au bord de la mer où les bateaux s'arrêtent. Touche son image !",
+   "kind": "vocab",
+   "day": 57
+  },
+  {
+   "key": "PVQ:058",
+   "text": "Le mot de la dernière fois veut dire : une recherche d'indices, pour trouver qui a fait quelque chose. Touche son image !",
+   "kind": "vocab",
+   "day": 58
+  },
+  {
+   "key": "PVQ:059",
+   "text": "Le mot de la dernière fois veut dire : ce qui fait tut tut dans une voiture, pour prévenir. Touche son image !",
+   "kind": "vocab",
+   "day": 59
+  },
+  {
+   "key": "PVQ:060",
+   "text": "Le mot de la dernière fois veut dire : avoir peur que quelque chose se passe mal. Touche son image !",
+   "kind": "vocab",
+   "day": 60
+  },
+  {
+   "key": "PVQ:061",
+   "text": "Le mot de la dernière fois veut dire : pousser le cri de la chèvre et du mouton. Touche son image !",
+   "kind": "vocab",
+   "day": 61
+  },
+  {
+   "key": "PVQ:062",
+   "text": "Le mot de la dernière fois veut dire : un grand manteau sans manches, qui vole dans le dos. Touche son image !",
+   "kind": "vocab",
+   "day": 62
+  },
+  {
+   "key": "PVQ:063",
+   "text": "Le mot de la dernière fois veut dire : mordre dans une chose dure, qui fait crac. Touche son image !",
+   "kind": "vocab",
+   "day": 63
+  },
+  {
+   "key": "PVQ:064",
+   "text": "Le mot de la dernière fois veut dire : le jour d'après. Touche son image !",
+   "kind": "vocab",
+   "day": 64
+  },
+  {
+   "key": "PVQ:065",
+   "text": "Le mot de la dernière fois veut dire : courir très vite, comme un cheval. Touche son image !",
+   "kind": "vocab",
+   "day": 65
+  },
+  {
+   "key": "PVQ:066",
+   "text": "Le mot de la dernière fois veut dire : se mettre au frais, quand on a trop chaud. Touche son image !",
+   "kind": "vocab",
+   "day": 66
+  },
+  {
+   "key": "PVQ:067",
+   "text": "Le mot de la dernière fois veut dire : dormir dehors, sous une tente. Touche son image !",
+   "kind": "vocab",
+   "day": 67
+  },
+  {
+   "key": "PVQ:068",
+   "text": "Le mot de la dernière fois veut dire : se serrer tout contre quelqu'un, pour avoir chaud. Touche son image !",
+   "kind": "vocab",
+   "day": 68
+  },
+  {
+   "key": "PVQ:069",
+   "text": "Le mot de la dernière fois veut dire : faire comme si c'était vrai, pour jouer. Touche son image !",
+   "kind": "vocab",
+   "day": 69
+  },
+  {
+   "key": "PVQ:070",
+   "text": "Le mot de la dernière fois veut dire : un grand tissu accroché au bateau, que le vent pousse pour le faire avancer. Touche son image !",
+   "kind": "vocab",
+   "day": 70
+  },
+  {
+   "key": "PVQ:071",
+   "text": "Le mot de la dernière fois veut dire : recevoir quelqu'un chez soi, avec gentillesse. Touche son image !",
+   "kind": "vocab",
+   "day": 71
+  },
+  {
+   "key": "PVQ:072",
+   "text": "Le mot de la dernière fois veut dire : de l'eau qui monte très haut, d'un seul coup. Touche son image !",
+   "kind": "vocab",
+   "day": 72
+  },
+  {
+   "key": "PVQ:073",
+   "text": "Le mot de la dernière fois veut dire : une histoire avec des rois, des fées, des loups ou de la magie. Touche son image !",
+   "kind": "vocab",
+   "day": 73
+  },
+  {
+   "key": "PVQ:074",
+   "text": "Le mot de la dernière fois veut dire : voyager en bateau, sur l'eau. Touche son image !",
+   "kind": "vocab",
+   "day": 74
+  },
+  {
+   "key": "PVQ:075",
+   "text": "Le mot de la dernière fois veut dire : faire le bruit de l'abeille qui vole. Touche son image !",
+   "kind": "vocab",
+   "day": 75
+  },
+  {
+   "key": "PVQ:076",
+   "text": "Le mot de la dernière fois veut dire : une partie d'un livre, avec son titre. Touche son image !",
+   "kind": "vocab",
+   "day": 76
+  },
+  {
+   "key": "PVQ:077",
+   "text": "Le mot de la dernière fois veut dire : devenir tout mou et couler avec la chaleur, comme une glace au soleil. Touche son image !",
+   "kind": "vocab",
+   "day": 77
+  },
+  {
+   "key": "PVQ:078",
+   "text": "Le mot de la dernière fois veut dire : un goût qui pique la langue, comme le citron. Touche son image !",
+   "kind": "vocab",
+   "day": 78
+  },
+  {
+   "key": "PVQ:079",
+   "text": "Le mot de la dernière fois veut dire : une planche fixée au mur, pour ranger les livres et les jouets. Touche son image !",
+   "kind": "vocab",
+   "day": 79
+  },
+  {
+   "key": "PVQ:080",
+   "text": "Le mot de la dernière fois veut dire : trembler un peu, parce qu'on a froid ou peur. Touche son image !",
+   "kind": "vocab",
+   "day": 80
+  },
+  {
+   "key": "PVQ:081",
+   "text": "Le mot de la dernière fois veut dire : un tout petit morceau de feu, qui saute et qui brille. Touche son image !",
+   "kind": "vocab",
+   "day": 81
+  },
+  {
+   "key": "PVQ:082",
+   "text": "Le mot de la dernière fois veut dire : l'explication pour préparer un plat, étape par étape. Touche son image !",
+   "kind": "vocab",
+   "day": 82
+  },
+  {
+   "key": "PVQ:083",
+   "text": "Le mot de la dernière fois veut dire : ne rien avoir d'amusant à faire, et trouver le temps long. Touche son image !",
+   "kind": "vocab",
+   "day": 83
+  },
+  {
+   "key": "PVQ:084",
+   "text": "Le mot de la dernière fois veut dire : une personne qui surveille et qui protège quelque chose. Touche son image !",
+   "kind": "vocab",
+   "day": 84
+  },
+  {
+   "key": "PVQ:085",
+   "text": "Le mot de la dernière fois veut dire : une grande fête où l'on danse. Touche son image !",
+   "kind": "vocab",
+   "day": 85
+  },
+  {
+   "key": "PVQ:086",
+   "text": "Le mot de la dernière fois veut dire : très, très beau. Touche son image !",
+   "kind": "vocab",
+   "day": 86
+  },
+  {
+   "key": "PVQ:087",
+   "text": "Le mot de la dernière fois veut dire : un petit rond de métal qu'on reçoit quand on a gagné. Touche son image !",
+   "kind": "vocab",
+   "day": 87
+  },
+  {
+   "key": "PVQ:088",
+   "text": "Le mot de la dernière fois veut dire : la maison des abeilles, où elles fabriquent le miel. Touche son image !",
+   "kind": "vocab",
+   "day": 88
+  },
+  {
+   "key": "PVQ:089",
+   "text": "Le mot de la dernière fois veut dire : verser de l'eau sur quelque chose, comme sur les fleurs. Touche son image !",
+   "kind": "vocab",
+   "day": 89
+  },
+  {
+   "key": "PVQ:090",
+   "text": "Le mot de la dernière fois veut dire : une femme qui s'occupe des plantes et des fleurs du jardin. Touche son image !",
+   "kind": "vocab",
+   "day": 90
+  },
+  {
+   "key": "PVQ:091",
+   "text": "Le mot de la dernière fois veut dire : une femme qui prépare les repas. Touche son image !",
+   "kind": "vocab",
+   "day": 91
+  },
+  {
+   "key": "PVQ:092",
+   "text": "Le mot de la dernière fois veut dire : faire tomber une chose, sans le faire exprès. Touche son image !",
+   "kind": "vocab",
+   "day": 92
+  },
+  {
+   "key": "PVQ:093",
+   "text": "Le mot de la dernière fois veut dire : une bande de tissu qu'on enroule autour d'une blessure. Touche son image !",
+   "kind": "vocab",
+   "day": 93
+  },
+  {
+   "key": "PVQ:094",
+   "text": "Le mot de la dernière fois veut dire : ne pas bouger du tout, comme une statue. Touche son image !",
+   "kind": "vocab",
+   "day": 94
+  },
+  {
+   "key": "PVQ:095",
+   "text": "Le mot de la dernière fois veut dire : bouger un peu, dans tous les sens. Touche son image !",
+   "kind": "vocab",
+   "day": 95
+  },
+  {
+   "key": "PVQ:096",
+   "text": "Le mot de la dernière fois veut dire : tourner sur soi-même, très vite, comme une toupie. Touche son image !",
+   "kind": "vocab",
+   "day": 96
+  },
+  {
+   "key": "PVQ:097",
+   "text": "Le mot de la dernière fois veut dire : la pochette de papier dans laquelle on met une lettre. Touche son image !",
+   "kind": "vocab",
+   "day": 97
+  },
+  {
+   "key": "PVQ:098",
+   "text": "Le mot de la dernière fois veut dire : ramener une chose à l'endroit où elle doit être. Touche son image !",
+   "kind": "vocab",
+   "day": 98
+  },
+  {
+   "key": "PVQ:099",
+   "text": "Le mot de la dernière fois veut dire : une chose difficile qu'on essaie de réussir. Touche son image !",
+   "kind": "vocab",
+   "day": 99
+  },
+  {
+   "key": "PVQ:100",
+   "text": "Le mot de la dernière fois veut dire : sortir d'un coup, très fort, comme de l'eau ou de la lumière. Touche son image !",
+   "kind": "vocab",
+   "day": 100
+  },
+  {
    "key": "PVW:001",
-   "text": "scintiller",
+   "text": "briller",
    "kind": "vocab",
    "day": 1
   },
@@ -5802,7 +6726,7 @@
   },
   {
    "key": "PVW:014",
-   "text": "une cheffe d'orchestre",
+   "text": "danser",
    "kind": "vocab",
    "day": 14
   },
@@ -6323,40 +7247,112 @@
    "day": 100
   },
   {
+   "key": "RB:ba-lon",
+   "text": "ba… lon",
+   "kind": "blend",
+   "day": 10
+  },
+  {
+   "key": "RB:ba-teau",
+   "text": "ba… teau",
+   "kind": "blend",
+   "day": 1
+  },
+  {
+   "key": "RB:ca-deau",
+   "text": "ca… deau",
+   "kind": "blend",
+   "day": 25
+  },
+  {
+   "key": "RB:ca-mion",
+   "text": "ca… mion",
+   "kind": "blend",
+   "day": 8
+  },
+  {
+   "key": "RB:ca-nard",
+   "text": "ca… nard",
+   "kind": "blend",
+   "day": 2
+  },
+  {
+   "key": "RB:ca-rotte",
+   "text": "ca… rotte",
+   "kind": "blend",
+   "day": 11
+  },
+  {
    "key": "RB:cha-peau",
    "text": "cha… peau",
    "kind": "blend",
    "day": 2
   },
   {
+   "key": "RB:cho-co-lat",
+   "text": "cho… co… lat",
+   "kind": "blend",
+   "day": 21
+  },
+  {
    "key": "RB:ch~a",
-   "text": "chhhhaaaa",
+   "text": "chhhhhhaaaaaa",
+   "kind": "blend",
+   "day": 21
+  },
+  {
+   "key": "RB:ch~a-m~o",
+   "text": "chhhhhhaaaaaa… mmmmmmoooooo",
    "kind": "blend",
    "day": 21
   },
   {
    "key": "RB:ch~ou",
-   "text": "chhhhouuuu",
+   "text": "chhhhhhouuuuuu",
    "kind": "blend",
-   "day": 28
+   "day": 22
   },
   {
-   "key": "RB:f~i",
-   "text": "ffffiiii",
+   "key": "RB:dra-gon",
+   "text": "dra… gon",
    "kind": "blend",
-   "day": 16
+   "day": 13
   },
   {
-   "key": "RB:f~i~l",
-   "text": "ffffiiiillll",
+   "key": "RB:four-mi",
+   "text": "four… mi",
    "kind": "blend",
    "day": 17
   },
   {
-   "key": "RB:f~é",
-   "text": "fffféééé",
+   "key": "RB:fro-mage",
+   "text": "fro… mage",
+   "kind": "blend",
+   "day": 28
+  },
+  {
+   "key": "RB:fu-sée",
+   "text": "fu… sée",
    "kind": "blend",
    "day": 16
+  },
+  {
+   "key": "RB:f~i",
+   "text": "ffffffiiiiii",
+   "kind": "blend",
+   "day": 16
+  },
+  {
+   "key": "RB:f~é",
+   "text": "fffffféééééé",
+   "kind": "blend",
+   "day": 16
+  },
+  {
+   "key": "RB:gâ-teau",
+   "text": "gâ… teau",
+   "kind": "blend",
+   "day": 4
   },
   {
    "key": "RB:la-pin",
@@ -6365,76 +7361,94 @@
    "day": 1
   },
   {
+   "key": "RB:lu-nettes",
+   "text": "lu… nettes",
+   "kind": "blend",
+   "day": 19
+  },
+  {
    "key": "RB:l~a",
-   "text": "llllaaaa",
+   "text": "llllllaaaaaa",
    "kind": "blend",
    "day": 3
   },
   {
-   "key": "RB:l~a~m~a",
-   "text": "llllaaaammmmaaaa",
+   "key": "RB:l~a-m~a",
+   "text": "llllllaaaaaa… mmmmmmaaaaaa",
    "kind": "blend",
    "day": 8
   },
   {
    "key": "RB:l~i",
-   "text": "lllliiii",
+   "text": "lllllliiiiii",
    "kind": "blend",
-   "day": 3
+   "day": 7
   },
   {
    "key": "RB:l~o",
-   "text": "lllloooo",
+   "text": "lllllloooooo",
    "kind": "blend",
    "day": 6
   },
   {
    "key": "RB:l~ou",
-   "text": "llllouuuu",
+   "text": "llllllouuuuuu",
    "kind": "blend",
    "day": 22
   },
   {
    "key": "RB:l~u",
-   "text": "lllluuuu",
+   "text": "lllllluuuuuu",
    "kind": "blend",
    "day": 9
   },
   {
    "key": "RB:l~u~n",
-   "text": "lllluuuunnnn",
+   "text": "lllllluuuuuunnnnnn",
    "kind": "blend",
-   "day": 20
+   "day": 19
+  },
+  {
+   "key": "RB:mai-son",
+   "text": "mai… son",
+   "kind": "blend",
+   "day": 3
+  },
+  {
+   "key": "RB:mou-ton",
+   "text": "mou… ton",
+   "kind": "blend",
+   "day": 6
   },
   {
    "key": "RB:m~a",
-   "text": "mmmmaaaa",
+   "text": "mmmmmmaaaaaa",
    "kind": "blend",
    "day": 8
   },
   {
-   "key": "RB:m~ou~ch",
-   "text": "mmmmouuuuchhhh",
+   "key": "RB:m~é-m~é",
+   "text": "mmmmmméééééé… mmmmmméééééé",
    "kind": "blend",
-   "day": 23
+   "day": 10
   },
   {
-   "key": "RB:m~u~r",
-   "text": "mmmmuuuurrrr",
-   "kind": "blend",
-   "day": 9
-  },
-  {
-   "key": "RB:n~i",
-   "text": "nnnniiii",
+   "key": "RB:noi-sette",
+   "text": "noi… sette",
    "kind": "blend",
    "day": 18
   },
   {
-   "key": "RB:pa-pi-llon",
-   "text": "pa… pi… llon",
+   "key": "RB:n~i",
+   "text": "nnnnnniiiiii",
    "kind": "blend",
-   "day": 29
+   "day": 18
+  },
+  {
+   "key": "RB:n~é",
+   "text": "nnnnnnéééééé",
+   "kind": "blend",
+   "day": 18
   },
   {
    "key": "RB:pa-ra-pluie",
@@ -6443,68 +7457,116 @@
    "day": 30
   },
   {
-   "key": "RB:r~a",
-   "text": "rrrraaaa",
+   "key": "RB:pi-rate",
+   "text": "pi… rate",
    "kind": "blend",
-   "day": 6
+   "day": 30
   },
   {
-   "key": "RB:r~e~n~a~r",
-   "text": "rrrreuuunnnnaaaarrrr",
+   "key": "RB:pi-zza",
+   "text": "pi… zza",
    "kind": "blend",
-   "day": 19
+   "day": 12
+  },
+  {
+   "key": "RB:pou-ssin",
+   "text": "pou… ssin",
+   "kind": "blend",
+   "day": 5
+  },
+  {
+   "key": "RB:ra-dio",
+   "text": "ra… dio",
+   "kind": "blend",
+   "day": 20
+  },
+  {
+   "key": "RB:r~a",
+   "text": "rrrrrraaaaaa",
+   "kind": "blend",
+   "day": 5
   },
   {
    "key": "RB:r~i",
-   "text": "rrrriiii",
+   "text": "rrrrrriiiiii",
    "kind": "blend",
    "day": 5
   },
   {
    "key": "RB:r~ou",
-   "text": "rrrrouuuu",
+   "text": "rrrrrrouuuuuu",
    "kind": "blend",
-   "day": 25
+   "day": 22
   },
   {
    "key": "RB:r~é",
-   "text": "rrrréééé",
+   "text": "rrrrrréééééé",
    "kind": "blend",
    "day": 10
   },
   {
-   "key": "RB:s~a",
-   "text": "ssssaaaa",
+   "key": "RB:sa-pin",
+   "text": "sa… pin",
    "kind": "blend",
    "day": 15
+  },
+  {
+   "key": "RB:so-leil",
+   "text": "so… leil",
+   "kind": "blend",
+   "day": 3
+  },
+  {
+   "key": "RB:s~a",
+   "text": "ssssssaaaaaa",
+   "kind": "blend",
+   "day": 15
+  },
+  {
+   "key": "RB:s~i",
+   "text": "ssssssiiiiii",
+   "kind": "blend",
+   "day": 17
   },
   {
    "key": "RB:s~o",
-   "text": "ssssoooo",
+   "text": "ssssssoooooo",
    "kind": "blend",
    "day": 15
   },
   {
-   "key": "RB:s~ou~r~i",
-   "text": "ssssouuuurrrriiii",
+   "key": "RB:s~ou-r~i",
+   "text": "ssssssouuuuuu… rrrrrriiiiii",
    "kind": "blend",
-   "day": 27
+   "day": 23
+  },
+  {
+   "key": "RB:tam-bour",
+   "text": "tam… bour",
+   "kind": "blend",
+   "day": 9
+  },
+  {
+   "key": "RB:to-mate",
+   "text": "to… mate",
+   "kind": "blend",
+   "day": 7
+  },
+  {
+   "key": "RB:vio-lon",
+   "text": "vio… lon",
+   "kind": "blend",
+   "day": 24
   },
   {
    "key": "RB:v~a",
-   "text": "vvvvaaaa",
+   "text": "vvvvvvaaaaaa",
    "kind": "blend",
    "day": 24
   },
   {
-   "key": "RB:v~a~ch",
-   "text": "vvvvaaaachhhh",
-   "kind": "blend",
-   "day": 24
-  },
-  {
-   "key": "RB:v~é~l~o",
-   "text": "vvvvéééélllloooo",
+   "key": "RB:v~é-l~o",
+   "text": "vvvvvvéééééé… lllllloooooo",
    "kind": "blend",
    "day": 26
   },
@@ -6513,12 +7575,6 @@
    "text": "é… lé… phant",
    "kind": "blend",
    "day": 4
-  },
-  {
-   "key": "RB:é-toile",
-   "text": "é… toile",
-   "kind": "blend",
-   "day": 10
   },
   {
    "key": "RP:oi",
@@ -6881,22 +7937,10 @@
    "day": 7
   },
   {
-   "key": "RS3:2af9aa8639",
-   "text": "Nina a filé.",
-   "kind": "variant",
-   "day": 20
-  },
-  {
    "key": "RS3:2b15cb1d8e",
    "text": "Le mouton a dormi.",
    "kind": "sentence",
    "day": 42
-  },
-  {
-   "key": "RS3:2b539b1c64",
-   "text": "Le chou a roulé sous le mur.",
-   "kind": "variant",
-   "day": 23
   },
   {
    "key": "RS3:2bbbb588ce",
@@ -7091,6 +8135,12 @@
    "day": 98
   },
   {
+   "key": "RS3:3b09af1956",
+   "text": "Le chou a roulé, roulé !",
+   "kind": "sentence",
+   "day": 28
+  },
+  {
    "key": "RS3:3bcf96416c",
    "text": "Un agneau mignon est sur la fontaine.",
    "kind": "variant",
@@ -7107,12 +8157,6 @@
    "text": "Papi a ri.",
    "kind": "sentence",
    "day": 30
-  },
-  {
-   "key": "RS3:3e734ef67b",
-   "text": "Le chou est mou et Momo est ravi.",
-   "kind": "sentence",
-   "day": 25
   },
   {
    "key": "RS3:3f9062aba3",
@@ -7139,6 +8183,12 @@
    "day": 63
   },
   {
+   "key": "RS3:40dfe666ea",
+   "text": "Nina a fini.",
+   "kind": "variant",
+   "day": 20
+  },
+  {
    "key": "RS3:4232cea331",
    "text": "Lulu a mal.",
    "kind": "variant",
@@ -7163,12 +8213,6 @@
    "day": 21
   },
   {
-   "key": "RS3:441d83b459",
-   "text": "Le loup a roulé sur le mur.",
-   "kind": "variant",
-   "day": 23
-  },
-  {
    "key": "RS3:4562b84477",
    "text": "Le Grand Livre est sur la table.",
    "kind": "sentence",
@@ -7179,12 +8223,6 @@
    "text": "Il la cherche dans le château.",
    "kind": "sentence",
    "day": 97
-  },
-  {
-   "key": "RS3:46516d84ff",
-   "text": "Nina a ri !",
-   "kind": "variant",
-   "day": 18
   },
   {
    "key": "RS3:4672a04de8",
@@ -7427,6 +8465,12 @@
    "day": 84
   },
   {
+   "key": "RS3:5d2a4748c2",
+   "text": "Momo a ramé, ramé, ramé !",
+   "kind": "sentence",
+   "day": 14
+  },
+  {
    "key": "RS3:5dee70df4a",
    "text": "Le tutu est sur Fifi.",
    "kind": "variant",
@@ -7497,12 +8541,6 @@
    "text": "La reine aime le lait.",
    "kind": "sentence",
    "day": 71
-  },
-  {
-   "key": "RS3:659102c9fd",
-   "text": "Le chou est mou et Lulu est ravi.",
-   "kind": "variant",
-   "day": 25
   },
   {
    "key": "RS3:66595867ea",
@@ -7733,6 +8771,12 @@
    "day": 33
   },
   {
+   "key": "RS3:7da3faab36",
+   "text": "Momo est ravi.",
+   "kind": "sentence",
+   "day": 25
+  },
+  {
    "key": "RS3:7de37c923c",
    "text": "Le pompier joue du piano dans la chambre.",
    "kind": "variant",
@@ -7781,12 +8825,6 @@
    "day": 59
   },
   {
-   "key": "RS3:8289a8c79a",
-   "text": "Le chou a roulé sur le mur.",
-   "kind": "sentence",
-   "day": 23
-  },
-  {
    "key": "RS3:8290e89ec4",
    "text": "Un lion a vu un mouton.",
    "kind": "sentence",
@@ -7829,6 +8867,12 @@
    "day": 88
   },
   {
+   "key": "RS3:867909e0ac",
+   "text": "Fifi a roulé sur le chou.",
+   "kind": "sentence",
+   "day": 28
+  },
+  {
    "key": "RS3:87668ef6d4",
    "text": "Le petit rat dort sur le tapis.",
    "kind": "variant",
@@ -7863,12 +8907,6 @@
    "text": "Mardi, un ours brun a mis du parfum.",
    "kind": "variant",
    "day": 85
-  },
-  {
-   "key": "RS3:8b1a3ef89a",
-   "text": "Le chou est fou et Momo est ravi.",
-   "kind": "variant",
-   "day": 25
   },
   {
    "key": "RS3:8b74e66e6b",
@@ -7995,6 +9033,12 @@
    "text": "Non, elle est sous le tapis !",
    "kind": "sentence",
    "day": 97
+  },
+  {
+   "key": "RS3:94db6efd19",
+   "text": "Le chou a roulé sur le seau.",
+   "kind": "variant",
+   "day": 23
   },
   {
    "key": "RS3:9522404dcb",
@@ -8141,6 +9185,18 @@
    "day": 96
   },
   {
+   "key": "RS3:a3c734a359",
+   "text": "Le loup a roulé sur le sol.",
+   "kind": "variant",
+   "day": 23
+  },
+  {
+   "key": "RS3:a3d59ca48f",
+   "text": "Momo a ri !",
+   "kind": "variant",
+   "day": 18
+  },
+  {
    "key": "RS3:a45e614e6c",
    "text": "Le bateau est sous l'eau.",
    "kind": "variant",
@@ -8197,7 +9253,7 @@
   {
    "key": "RS3:ad45ce5162",
    "text": "Nono a fini.",
-   "kind": "variant",
+   "kind": "sentence",
    "day": 20
   },
   {
@@ -8209,7 +9265,7 @@
   {
    "key": "RS3:ada971715e",
    "text": "Nono a filé.",
-   "kind": "sentence",
+   "kind": "variant",
    "day": 20
   },
   {
@@ -8252,7 +9308,7 @@
    "key": "RS3:b5054c3147",
    "text": "Le chou a roulé sur le sol.",
    "kind": "sentence",
-   "day": 28
+   "day": 23
   },
   {
    "key": "RS3:b51bc2358a",
@@ -8277,6 +9333,12 @@
    "text": "Le chou est fini !",
    "kind": "sentence",
    "day": 28
+  },
+  {
+   "key": "RS3:b7fb00c165",
+   "text": "Lulu est ravi.",
+   "kind": "variant",
+   "day": 25
   },
   {
    "key": "RS3:b825500d7d",
@@ -8369,12 +9431,6 @@
    "day": 95
   },
   {
-   "key": "RS3:c1b0ed809c",
-   "text": "Fifi a filé sur le chou.",
-   "kind": "sentence",
-   "day": 28
-  },
-  {
    "key": "RS3:c2f122465c",
    "text": "Momo a mal ? Il a ri !",
    "kind": "sentence",
@@ -8397,6 +9453,12 @@
    "text": "Lola a lu !",
    "kind": "variant",
    "day": 13
+  },
+  {
+   "key": "RS3:c3910bb207",
+   "text": "Momo est parti.",
+   "kind": "variant",
+   "day": 25
   },
   {
    "key": "RS3:c3b477e778",
@@ -8877,12 +9939,6 @@
    "text": "Elle a une pelle et une balle.",
    "kind": "sentence",
    "day": 64
-  },
-  {
-   "key": "RS3:f4a9a79e12",
-   "text": "Il a ramé, ramé, ramé !",
-   "kind": "sentence",
-   "day": 14
   },
   {
    "key": "RS3:f4aecdb4a8",
@@ -9380,7 +10436,7 @@
    "key": "RW:eau",
    "text": "eau",
    "kind": "word",
-   "day": 73
+   "day": 6
   },
   {
    "key": "RW:eauou",
@@ -9437,6 +10493,12 @@
    "day": 65
   },
   {
+   "key": "RW:fava",
+   "text": "fava",
+   "kind": "word",
+   "day": 24
+  },
+  {
    "key": "RW:fier",
    "text": "fier",
    "kind": "word",
@@ -9461,12 +10523,6 @@
    "day": 16
   },
   {
-   "key": "RW:film",
-   "text": "film",
-   "kind": "word",
-   "day": 16
-  },
-  {
    "key": "RW:filé",
    "text": "filé",
    "kind": "word",
@@ -9479,6 +10535,18 @@
    "day": 18
   },
   {
+   "key": "RW:fisi",
+   "text": "fisi",
+   "kind": "word",
+   "day": 17
+  },
+  {
+   "key": "RW:fivi",
+   "text": "fivi",
+   "kind": "word",
+   "day": 24
+  },
+  {
    "key": "RW:flûte",
    "text": "flûte",
    "kind": "word",
@@ -9488,7 +10556,13 @@
    "key": "RW:fou",
    "text": "fou",
    "kind": "word",
-   "day": 22
+   "day": 17
+  },
+  {
+   "key": "RW:foufu",
+   "text": "foufu",
+   "kind": "word",
+   "day": 23
   },
   {
    "key": "RW:four",
@@ -9507,6 +10581,12 @@
    "text": "frère",
    "kind": "word",
    "day": 61
+  },
+  {
+   "key": "RW:fée",
+   "text": "fée",
+   "kind": "word",
+   "day": 16
   },
   {
    "key": "RW:fête",
@@ -9677,6 +10757,12 @@
    "day": 19
   },
   {
+   "key": "RW:lelé",
+   "text": "lelé",
+   "kind": "word",
+   "day": 20
+  },
+  {
    "key": "RW:lentement",
    "text": "lentement",
    "kind": "word",
@@ -9701,12 +10787,6 @@
    "day": 3
   },
   {
-   "key": "RW:lira",
-   "text": "lira",
-   "kind": "word",
-   "day": 5
-  },
-  {
    "key": "RW:loin",
    "text": "loin",
    "kind": "word",
@@ -9723,6 +10803,12 @@
    "text": "lou",
    "kind": "word",
    "day": 23
+  },
+  {
+   "key": "RW:lu",
+   "text": "lu",
+   "kind": "word",
+   "day": 9
   },
   {
    "key": "RW:lulou",
@@ -9747,6 +10833,12 @@
    "text": "lèvre",
    "kind": "word",
    "day": 61
+  },
+  {
+   "key": "RW:lé",
+   "text": "lé",
+   "kind": "word",
+   "day": 20
   },
   {
    "key": "RW:madame",
@@ -9825,6 +10917,18 @@
    "text": "matin",
    "kind": "word",
    "day": 47
+  },
+  {
+   "key": "RW:me",
+   "text": "me",
+   "kind": "word",
+   "day": 20
+  },
+  {
+   "key": "RW:memé",
+   "text": "memé",
+   "kind": "word",
+   "day": 20
   },
   {
    "key": "RW:menton",
@@ -9947,6 +11051,12 @@
    "day": 71
   },
   {
+   "key": "RW:mé",
+   "text": "mé",
+   "kind": "word",
+   "day": 20
+  },
+  {
    "key": "RW:mémé",
    "text": "mémé",
    "kind": "word",
@@ -9957,6 +11067,18 @@
    "text": "métal",
    "kind": "word",
    "day": 31
+  },
+  {
+   "key": "RW:ne",
+   "text": "ne",
+   "kind": "word",
+   "day": 20
+  },
+  {
+   "key": "RW:nené",
+   "text": "nené",
+   "kind": "word",
+   "day": 20
   },
   {
    "key": "RW:nina",
@@ -9975,6 +11097,12 @@
    "text": "numéro",
    "kind": "word",
    "day": 18
+  },
+  {
+   "key": "RW:né",
+   "text": "né",
+   "kind": "word",
+   "day": 20
   },
   {
    "key": "RW:ombre",
@@ -10046,7 +11174,7 @@
    "key": "RW:papi",
    "text": "papi",
    "kind": "word",
-   "day": 29
+   "day": 30
   },
   {
    "key": "RW:parfum",
@@ -10058,7 +11186,7 @@
    "key": "RW:patate",
    "text": "patate",
    "kind": "word",
-   "day": 33
+   "day": 29
   },
   {
    "key": "RW:patte",
@@ -10205,12 +11333,6 @@
    "day": 38
   },
   {
-   "key": "RW:puma",
-   "text": "puma",
-   "kind": "word",
-   "day": 29
-  },
-  {
    "key": "RW:pâté",
    "text": "pâté",
    "kind": "word",
@@ -10221,6 +11343,12 @@
    "text": "père",
    "kind": "word",
    "day": 61
+  },
+  {
+   "key": "RW:pé",
+   "text": "pé",
+   "kind": "word",
+   "day": 29
   },
   {
    "key": "RW:pépé",
@@ -10262,7 +11390,7 @@
    "key": "RW:ravi",
    "text": "ravi",
    "kind": "word",
-   "day": 24
+   "day": 25
   },
   {
    "key": "RW:reine=renne",
@@ -10275,12 +11403,6 @@
    "text": "renne",
    "kind": "word",
    "day": 71
-  },
-  {
-   "key": "RW:rira",
-   "text": "rira",
-   "kind": "word",
-   "day": 5
   },
   {
    "key": "RW:robe",
@@ -10313,6 +11435,12 @@
    "day": 73
   },
   {
+   "key": "RW:ré",
+   "text": "ré",
+   "kind": "word",
+   "day": 10
+  },
+  {
    "key": "RW:rémi",
    "text": "Rémi",
    "kind": "word",
@@ -10323,6 +11451,12 @@
    "text": "sable",
    "kind": "word",
    "day": 51
+  },
+  {
+   "key": "RW:safa",
+   "text": "safa",
+   "kind": "word",
+   "day": 17
   },
   {
    "key": "RW:salami",
@@ -10341,6 +11475,12 @@
    "text": "salon",
    "kind": "word",
    "day": 35
+  },
+  {
+   "key": "RW:salé",
+   "text": "salé",
+   "kind": "word",
+   "day": 28
   },
   {
    "key": "RW:sami",
@@ -10365,6 +11505,12 @@
    "text": "sautent",
    "kind": "word",
    "day": 96
+  },
+  {
+   "key": "RW:seau",
+   "text": "seau",
+   "kind": "word",
+   "day": 15
   },
   {
    "key": "RW:seausou",
@@ -10406,13 +11552,19 @@
    "key": "RW:sou",
    "text": "sou",
    "kind": "word",
-   "day": 23
+   "day": 17
   },
   {
    "key": "RW:souffle",
    "text": "souffle",
    "kind": "word",
    "day": 68
+  },
+  {
+   "key": "RW:soufou",
+   "text": "soufou",
+   "kind": "word",
+   "day": 17
   },
   {
    "key": "RW:sur",
@@ -10605,6 +11757,12 @@
    "text": "île",
    "kind": "word",
    "day": 2
+  },
+  {
+   "key": "RX:Nina",
+   "text": "Nina",
+   "kind": "foil",
+   "day": 28
   },
   {
    "key": "RX:abelle",
@@ -11561,6 +12719,12 @@
    "day": 59
   },
   {
+   "key": "RX:fancra",
+   "text": "fancra",
+   "kind": "foil",
+   "day": 74
+  },
+  {
    "key": "RX:fanvin",
    "text": "fanvin",
    "kind": "foil",
@@ -11613,12 +12777,6 @@
    "text": "fincra",
    "kind": "invented",
    "day": 74
-  },
-  {
-   "key": "RX:fism",
-   "text": "fism",
-   "kind": "foil",
-   "day": 16
   },
   {
    "key": "RX:flafo",
@@ -11735,12 +12893,6 @@
    "day": 22
   },
   {
-   "key": "RX:foufa",
-   "text": "foufa",
-   "kind": "foil",
-   "day": 24
-  },
-  {
    "key": "RX:foulu",
    "text": "foulu",
    "kind": "foil",
@@ -11757,12 +12909,6 @@
    "text": "fourêt",
    "kind": "foil",
    "day": 61
-  },
-  {
-   "key": "RX:fouva",
-   "text": "fouva",
-   "kind": "invented",
-   "day": 24
   },
   {
    "key": "RX:frafo",
@@ -11951,10 +13097,10 @@
    "day": 57
   },
   {
-   "key": "RX:gourou",
-   "text": "gourou",
+   "key": "RX:gounou",
+   "text": "gounou",
    "kind": "foil",
-   "day": 58
+   "day": 83
   },
   {
    "key": "RX:govi",
@@ -12221,12 +13367,6 @@
    "day": 37
   },
   {
-   "key": "RX:lachi",
-   "text": "lachi",
-   "kind": "invented",
-   "day": 30
-  },
-  {
    "key": "RX:lafu",
    "text": "lafu",
    "kind": "foil",
@@ -12248,7 +13388,7 @@
    "key": "RX:lala",
    "text": "lala",
    "kind": "foil",
-   "day": 8
+   "day": 5
   },
   {
    "key": "RX:lalami",
@@ -12317,22 +13457,16 @@
    "day": 69
   },
   {
+   "key": "RX:lifre",
+   "text": "lifre",
+   "kind": "foil",
+   "day": 38
+  },
+  {
    "key": "RX:lifu",
    "text": "lifu",
    "kind": "invented",
    "day": 16
-  },
-  {
-   "key": "RX:lila",
-   "text": "lila",
-   "kind": "foil",
-   "day": 5
-  },
-  {
-   "key": "RX:lilar",
-   "text": "lilar",
-   "kind": "foil",
-   "day": 5
   },
   {
    "key": "RX:lilu",
@@ -12365,15 +13499,15 @@
    "day": 47
   },
   {
-   "key": "RX:lirar",
-   "text": "lirar",
-   "kind": "invented",
-   "day": 5
-  },
-  {
    "key": "RX:lirer",
    "text": "lirer",
    "kind": "invented",
+   "day": 82
+  },
+  {
+   "key": "RX:liri",
+   "text": "liri",
+   "kind": "foil",
    "day": 82
   },
   {
@@ -12395,22 +13529,28 @@
    "day": 8
   },
   {
-   "key": "RX:loulou",
-   "text": "loulou",
-   "kind": "foil",
-   "day": 44
-  },
-  {
    "key": "RX:loune",
    "text": "loune",
    "kind": "foil",
    "day": 33
   },
   {
+   "key": "RX:lourou",
+   "text": "lourou",
+   "kind": "foil",
+   "day": 23
+  },
+  {
    "key": "RX:lufo",
    "text": "lufo",
    "kind": "invented",
    "day": 18
+  },
+  {
+   "key": "RX:lufé",
+   "text": "lufé",
+   "kind": "foil",
+   "day": 24
   },
   {
    "key": "RX:lugne",
@@ -12443,6 +13583,12 @@
    "day": 35
   },
   {
+   "key": "RX:lurou",
+   "text": "lurou",
+   "kind": "invented",
+   "day": 23
+  },
+  {
    "key": "RX:luru",
    "text": "luru",
    "kind": "invented",
@@ -12465,6 +13611,12 @@
    "text": "luve",
    "kind": "foil",
    "day": 34
+  },
+  {
+   "key": "RX:luvé",
+   "text": "luvé",
+   "kind": "invented",
+   "day": 24
   },
   {
    "key": "RX:lédume",
@@ -12755,12 +13907,6 @@
    "day": 32
   },
   {
-   "key": "RX:muma",
-   "text": "muma",
-   "kind": "foil",
-   "day": 29
-  },
-  {
    "key": "RX:muméro",
    "text": "muméro",
    "kind": "foil",
@@ -12833,6 +13979,12 @@
    "day": 90
   },
   {
+   "key": "RX:nafou",
+   "text": "nafou",
+   "kind": "invented",
+   "day": 30
+  },
+  {
    "key": "RX:nafu",
    "text": "nafu",
    "kind": "foil",
@@ -12849,6 +14001,18 @@
    "text": "nanjon",
    "kind": "foil",
    "day": 62
+  },
+  {
+   "key": "RX:nano",
+   "text": "nano",
+   "kind": "foil",
+   "day": 28
+  },
+  {
+   "key": "RX:navou",
+   "text": "navou",
+   "kind": "foil",
+   "day": 30
   },
   {
    "key": "RX:navu",
@@ -12945,12 +14109,6 @@
    "text": "nouf",
    "kind": "foil",
    "day": 81
-  },
-  {
-   "key": "RX:noulou",
-   "text": "noulou",
-   "kind": "foil",
-   "day": 33
   },
   {
    "key": "RX:nour",
@@ -13265,12 +14423,6 @@
    "day": 32
   },
   {
-   "key": "RX:poulo",
-   "text": "poulo",
-   "kind": "foil",
-   "day": 30
-  },
-  {
    "key": "RX:poupier",
    "text": "poupier",
    "kind": "foil",
@@ -13317,6 +14469,12 @@
    "text": "préchal",
    "kind": "invented",
    "day": 68
+  },
+  {
+   "key": "RX:pufo",
+   "text": "pufo",
+   "kind": "foil",
+   "day": 46
   },
   {
    "key": "RX:pule",
@@ -13417,8 +14575,8 @@
   {
    "key": "RX:rala",
    "text": "rala",
-   "kind": "foil",
-   "day": 6
+   "kind": "invented",
+   "day": 5
   },
   {
    "key": "RX:ralo",
@@ -13466,7 +14624,7 @@
    "key": "RX:rara",
    "text": "rara",
    "kind": "foil",
-   "day": 6
+   "day": 5
   },
   {
    "key": "RX:raro",
@@ -13817,12 +14975,6 @@
    "day": 16
   },
   {
-   "key": "RX:silm",
-   "text": "silm",
-   "kind": "foil",
-   "day": 16
-  },
-  {
    "key": "RX:simo",
    "text": "simo",
    "kind": "foil",
@@ -13880,7 +15032,7 @@
    "key": "RX:sonou",
    "text": "sonou",
    "kind": "foil",
-   "day": 23
+   "day": 27
   },
   {
    "key": "RX:sonté",
@@ -13909,7 +15061,13 @@
   {
    "key": "RX:sounou",
    "text": "sounou",
-   "kind": "invented",
+   "kind": "foil",
+   "day": 35
+  },
+  {
+   "key": "RX:sour",
+   "text": "sour",
+   "kind": "foil",
    "day": 23
   },
   {
@@ -14279,12 +15437,6 @@
    "day": 26
   },
   {
-   "key": "RX:vilo",
-   "text": "vilo",
-   "kind": "foil",
-   "day": 24
-  },
-  {
    "key": "RX:vimé",
    "text": "vimé",
    "kind": "foil",
@@ -14391,6 +15543,12 @@
    "text": "vraimè",
    "kind": "invented",
    "day": 72
+  },
+  {
+   "key": "RX:vranlo",
+   "text": "vranlo",
+   "kind": "foil",
+   "day": 50
   },
   {
    "key": "RX:vraupon",

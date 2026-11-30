@@ -34,9 +34,9 @@ export function stepSeconds(content, step) {
   if (step.fmt === 'F6') own = step.answer.length * (TAP + 1.5) + c(step.word.a);
   if (step.fmt === 'F8' || step.fmt === 'F8P' || step.fmt === 'READ') own += words(step.sentence) * 2;
   if (step.fmt === 'STORY') own += c(step.narr.a) + c(step.q.a);
-  if (step.fmt === 'MODEL') own += c(step.model?.a) + 1.4;
+  if (step.fmt === 'MODEL') own += c(step.model?.a) + c(step.model?.bridge?.a) + 1.4;
   if (step.fmt === 'VOCAB') own += c(step.vocab.a);
-  if (step.fmt === 'VOCABR') own += c(step.vocab.wa);
+  if (step.fmt === 'VOCABR') own += c(step.vocab.ra) + c(step.vocab.wa);
   if (step.fmt === 'BOOK') own = step.pages.reduce((t, p) => t + words(p) * 1.5 + 3 + TAP, 0);
   if (ARROW.has(step.fmt)) own += TAP;
   const feedback = step.scored ? 2 : 0;

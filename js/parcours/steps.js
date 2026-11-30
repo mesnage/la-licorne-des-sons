@@ -145,19 +145,28 @@ export function createRenderer(ctx) {
       // a stop (p, t…) is only heard inside its syllable (« pa »)
       const snd = card?.stop && card.syl ? card.syl : card?.s;
       let modelDone = false;
+      let big = null;
       if (card) {
-        const big = el('button', 'p-grapheme', `<span class="p-fit">${esc(card.g)}</span>`); big.type = 'button';
+        // the capital is shown with the small letter (« A a »): names in the stories start with one (review p2)
+        const cap = card.g.charAt(0).toUpperCase() + card.g.slice(1);
+        big = el('button', 'p-grapheme', `<span class="p-fit">${esc(cap === card.g ? card.g : cap + ' ' + card.g)}</span>`); big.type = 'button';
         big.setAttribute('aria-label', 'Écouter le son');
         // tapping the letter repeats its sound, but never cuts the teacher's explanation
         big.addEventListener('click', () => { if (!modelDone) return; big.classList.add('pulse'); speak([snd]).then(() => big.classList.remove('pulse')); });
         stim.append(big);
       }
+      // a short line from the story leads to the letter (review p2): the letter appears when the line is said
+      const bridge = step.model?.bridge?.a;
+      if (big && bridge) big.classList.add('p-later');
       // an explanation without a letter card is heard again with the 👂 of the header (one listen control)
       // the model is heard, not read: no adult caption and no sound notation in the child's view (UX W6)
       // the arrow is there at once: she may go on whenever she wants (the 👂 repeats the explanation)
       const go = continueButton('J’ai compris');
-      speak([step.model?.a, 400, snd, 600, snd]).then(() => { modelDone = true; go.classList.add('p-ready'); });
-      return { replay: () => speak([step.model?.a]) };
+      const show = () => { big?.classList.remove('p-later'); refit(); };
+      (bridge ? speak([bridge]).then(show) : Promise.resolve(show()))
+        .then(() => (stim.isConnected && current === step ? speak([step.model?.a, 400, snd, 600, snd]) : null))
+        .then(() => { modelDone = true; go.classList.add('p-ready'); });
+      return { replay: () => speak([...(bridge ? [bridge, 300] : []), step.model?.a]) };
     },
     F1(step) {
       makeChoices(step, { big: true });
@@ -177,6 +186,7 @@ export function createRenderer(ctx) {
       const yn = step.options?.[0]?.id === 'oui';
       const help = step.intro && yn && step.ynHelp ? [400, prompts.yn_help] : [];
       const seq = () => {
+        if (step.ask) return [it.a, 500, step.ask, ...help];   // « commence par pa, comme papa ? » in one sentence
         if (step.prompt === 'f2_debut' || step.prompt === 'f2_fin' || step.prompt === 'f2_comme') return [it.a, 500, prompts[step.prompt], 150, step.sound, ...help];
         if (step.prompt === 'f2_rime') return [step.ref.a, 400, it.a, 500, prompts.f2_rime, ...help];
         if (step.prompt === 'f2_paire') return [prompts.f2_paire, 400, step.pair[0], 600, step.pair[1]];
@@ -307,8 +317,10 @@ export function createRenderer(ctx) {
       speak([step.vocab.a]).then(() => go.classList.add('p-ready'));
       return { replay: () => speak([step.vocab.a]) };
     },
+    /** A riddle on yesterday's word (review p2): the definition is said, the pictures are silent; the word is said
+     * once she has answered (app.js). */
     VOCABR(step) {
-      const seq = () => [prompts.vocab_recall, 200, step.vocab.wa];
+      const seq = () => [step.vocab.ra];
       makeChoices(step, { big: true });
       speak(seq());
       return { replay: () => speak(seq()) };
