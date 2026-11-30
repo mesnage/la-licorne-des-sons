@@ -39,9 +39,9 @@ export function missionNeeds(content, day) {
     for (const w of [...(x.words || []), ...(x.pseudo || [])]) { keysIn(w.a, keys); w.tiles?.forEach(t => keysIn(t.s, keys)); w.foils?.forEach(f => keysIn(f.a, keys)); }
     if (x.vocab) keysIn(x.vocab, keys);  // yesterday's word of the day is recalled (the step carries the whole entry)
     if (x.oral) keysIn(x.oral, keys);    // earlier listening games come back in the wake-up of worlds 1–2
-    if (x.day > 14) keysIn((x.story || []).filter(s => s.pic), keys);   // from world 3 an earlier pictured sentence is read again
+    if (x.day > 14) keysIn((x.story || []).filter(s => s.pic || s.scene), keys);   // from world 3 an earlier pictured sentence is read again
   }
-  for (const g of Object.values(content.graphemes || {})) if (g.s && g.day <= day) keysIn(g.s, keys);  // one clip, or several (oin = w + in)
+  for (const g of Object.values(content.graphemes || {})) if (g.s && g.day <= day) keysIn([g.s, g.syl], keys);  // one clip, or several (oin = w + in)
   return required(content, keys);
 }
 

@@ -103,7 +103,8 @@ test('oral games: oui/non order shuffled, no answer position above 60 %, blendin
       }
     }
   }
-  pos.forEach((a, i) => { const yes = a.filter(Boolean).length / a.length; assert.ok(yes <= 0.6 && yes >= 0.4, `position ${i + 1}: ${(yes * 100).toFixed(0)} % oui`); });
+  pos.forEach((a, i) => { if (a.length < 60) return;   // the 6th or 7th yes/no item of a mission is rare (too few to measure)
+    const yes = a.filter(Boolean).length / a.length; assert.ok(yes <= 0.6 && yes >= 0.4, `position ${i + 1}: ${(yes * 100).toFixed(0)} % oui`); });
   const fixed = [...patterns.values()].filter(p => p.size === 1).length;
   assert.ok(fixed <= 2, `missions whose oui/non order never changes: ${fixed}`);
 });

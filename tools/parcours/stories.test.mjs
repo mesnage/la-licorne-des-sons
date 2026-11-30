@@ -14,7 +14,7 @@ test('every mission carries its hook, its question type and a narration of 30-55
     assert.ok(['literal', 'inference', 'vocabulary'].includes(m.qtype), 'qtype ' + m.day);
     const n = words(m.narr.t).length;
     assert.ok(n >= 30 && n <= 55, `D${m.day} narration has ${n} words`);
-    assert.ok(!/\/[^/\s]{1,5}\//.test(m.narr.t) || m.day <= 2, 'sound notation only where the voice is split ' + m.day);
+    assert.ok(!/\/[^/\s]{1,5}\//.test(m.narr.t) || m.day <= 30, 'sound notation only where the voice is split ' + m.day);   // missions 1-30: every NEW story ends on its sound
   }
   assert.ok(content.missions.filter(m => m.qtype === 'inference').length >= 30, 'at least 30 % inference questions');
   assert.ok(content.missions.filter(m => m.narr.t.includes('Paillette')).length >= 80, 'Paillette in at least 80 stories');

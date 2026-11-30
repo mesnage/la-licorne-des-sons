@@ -38,7 +38,7 @@ CUR_DAY = 0
 # Two voices, each with one job: Robin reads what the child reads or decodes (words, invented words, sentences and their
 # variants, oral items, sounds); Guillaume says everything else (instructions, stories, questions, options, titles).
 # Robin's clips have R keys (RW:, RX:, RS3:, RP:) so the build and voice_build.py know which voice records them.
-ROBIN_KINDS = {'word', 'invented', 'foil', 'sentence', 'variant', 'oral', 'phoneme'}
+ROBIN_KINDS = {'word', 'invented', 'foil', 'sentence', 'variant', 'oral', 'phoneme', 'blend'}
 
 def need(key, text, kind, optional=False):
     if kind in ROBIN_KINDS and key.startswith('P'):
@@ -67,6 +67,28 @@ SOUND_CLIP = {'a': 'a', 'i': 'i', 'o': 'o', 'u': 'u', 'ou': 'ou', 'é': 'e', 'è
               'f': 'f', 'v': 'v', 'ch': 'ch', 'j': 'j', 'p': 'p', 't': 't', 'k': 'k', 'b': 'b', 'd': 'd', 'g': 'g', 'gn': 'gn'}
 SOUND_CLIP.update({'oi': 'RP:oi', 'ill': 'yod'})
 SOUND_RE = re.compile(r"/(ill|ou|on|an|en|in|un|eu|oi|ch|gn|[a-zéè])/|\b(ch)h{2,}\b|\b(o)u{2,}\b|\b([a-zéè])\4{2,}\b")
+# « {la} »: Robin says the syllable or word (its own recording); « {l~a} »: Robin glides through the sounds without a
+# break (« llllaaaa », one continuous clip), the blend the child hears before the syllable said normally
+CLIP_RE = re.compile(r"\{([^{}~]+(?:~[^{}~]+)*)\}")
+STRETCH = {'l': 'llll', 'r': 'rrrr', 'm': 'mmmm', 'n': 'nnnn', 's': 'ssss', 'f': 'ffff', 'v': 'vvvv', 'ch': 'chhhh',
+           'j': 'jjjj', 'a': 'aaaa', 'i': 'iiii', 'o': 'oooo', 'u': 'uuuu', 'ou': 'ouuuu', 'é': 'éééé', 'e': 'euuu'}
+STOPS = {'p', 't', 'b', 'd', 'c', 'k', 'g', 'qu'}
+STOP_ANCHOR = {'p': 'papa', 't': 'tapis', 'd': 'dodo', 'b': 'bébé', 'c': 'café', 'k': 'café', 'g': 'gâteau', 'qu': 'café'}
+
+def stretch_text(spec):
+    """Text Robin reads as one continuous glide (« l~a » -> « llllaaaa »): continuous sounds only, never a stop."""
+    parts = spec.split('~')
+    bad = [g for g in parts if g not in STRETCH]
+    if bad:
+        print(f'stretched blend « {spec} »: {bad} cannot be held (continuous sounds only)'); sys.exit(1)
+    return ''.join(STRETCH[g] for g in parts)
+
+def clip_key(spec):
+    if '~' in spec:
+        return need('PB:' + spec, stretch_text(spec), 'blend')
+    if '-' in spec:          # syllables said one after the other: « la-pin » -> « la… pin »
+        return need('PB:' + spec, '… '.join(spec.split('-')), 'blend')
+    return word_key(spec)
 QUOTED = re.compile(r"^(?:«\s*([\wâàéèêëîïôûùç'’-]+)\s*»[\s,.!?;:…]*)+$")
 
 def spoken(text, key, kind):
@@ -79,14 +101,18 @@ def spoken(text, key, kind):
             parts.extend(word_key(w) for w in re.findall(r"«\s*([^»]+?)\s*»", chunk))
         elif re.search(r'\w', chunk):
             parts.append(need(key + ('' if n == 0 else chr(97 + n)), chunk, kind)); n += 1
-    for mt in SOUND_RE.finditer(text):
-        snd = mt.group(1) or (mt.group(2) and 'ch') or (mt.group(3) and 'ou') or mt.group(4)
-        clip = SOUND_CLIP.get(snd)
-        full = clip if clip and clip.startswith('RP:') else 'P:robin:' + clip if clip else None
-        if full and full.startswith('RP:'):
-            need(full, 'oua', 'phoneme')   # Robin's « oua », planned for recording like any other clip
-        elif not full or (full not in MANIFEST and full not in RECORDED):
-            continue
+    marks = sorted([*SOUND_RE.finditer(text), *CLIP_RE.finditer(text)], key=lambda x: x.start())
+    for mt in marks:
+        if mt.re is CLIP_RE:
+            full = clip_key(mt.group(1))
+        else:
+            snd = mt.group(1) or (mt.group(2) and 'ch') or (mt.group(3) and 'ou') or mt.group(4)
+            clip = SOUND_CLIP.get(snd)
+            full = clip if clip and clip.startswith('RP:') else 'P:robin:' + clip if clip else None
+            if full and full.startswith('RP:'):
+                need(full, 'oua', 'phoneme')   # Robin's « oua », planned for recording like any other clip
+            elif not full or (full not in MANIFEST and full not in RECORDED):
+                continue
         chunk = text[last:mt.start()].strip(' ,')
         if last:  # a part that starts right after a sound must not start with « . » (read « point »)
             chunk = chunk.lstrip('.;:!?… ')
@@ -138,7 +164,9 @@ from foils import blind_pattern, matches, first_last, skill_tiles
 from collections import Counter
 _pic_count = Counter(EMOJI.values())
 # pictures that name one thing only (🐮 is « vache » and « veau »: never a foil)
-PIC_POOL = sorted(w for w in EMOJI if _pic_count[EMOJI[w]] == 1 and phonemes(w) and ' ' not in w and '-' not in w)
+# never a foil picture: words a five-year-old does not name that way (🫏 is « un âne », 👾 an alien) or rare (review p1)
+NOT_FOILS = {'mule', 'monstre', 'tablier', 'peigne', 'araignée', 'radis', 'opération', 'mouchoir', 'marin'}
+PIC_POOL = sorted(w for w in EMOJI if _pic_count[EMOJI[w]] == 1 and phonemes(w) and ' ' not in w and '-' not in w and w not in NOT_FOILS)
 
 def pic_foils(w, skill):
     """Two pictures for « read the word, touch its picture » that make the child read the whole word: one whose name
@@ -175,6 +203,7 @@ def say_sentence(text, kind='sentence'):
     return need('PS3:' + h(text), text, kind)
 
 from content_variants import VARIANTS
+from content_scenes import SCENES
 
 def sentence_key(text):
     """What a sentence sounds like, word by word (two options with the same key would sound the same)."""
@@ -186,12 +215,14 @@ prompts = {
  # one clear sentence per exercise, said in full the first time it appears in a mission (the ear button repeats it)
  'f1': "Écoute bien ce son. Où est-il écrit ? Touche-le !",
  'f2_debut': "Est-ce que ce mot commence par le son…", 'f2_fin': "Est-ce que ce mot finit par le son…",
+ 'f2_comme': "Est-ce que ce mot commence comme…",
  'yn_help': "Pouce levé, c'est oui. Pouce baissé, c'est non.",
  'f2_syll': "Écoute le mot, et tape chaque morceau dans tes mains. Combien de fois as-tu tapé ?",
  'f2_rime': "Est-ce que ces deux mots finissent pareil, comme dans une chanson ?",
  'f2_paire': "Écoute bien. Est-ce que ça sonne pareil, ou pas pareil ?",
  'f2_phrase': "Écoute la phrase. Combien de mots entends-tu ?",
- 'f2_fusion': "Écoute ces sons, colle-les ensemble, et trouve l'image.",
+ 'f2_fusion': "Écoute ce mot, dit tout doucement, son après son. Quel est ce mot ? Touche son image.",
+ 'f2_fusion_syll': "Écoute les morceaux du mot, colle-les ensemble, et touche son image.",
  'f2_plus': "Écoute bien. Il y en a un seul, ou plusieurs ?",
  'f3': "Touche chaque son et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
  'f4': "Lis le mot. Puis touche l'image qui va avec.",
@@ -216,7 +247,10 @@ prompts = {
  'stop_mystery': "Des mots de licorne !", 'stop_story': "L'histoire !",
  'help_hint': "Si c'est difficile, touche l'ampoule.", 'num1': "Un", 'num2': "Deux", 'num3': "Trois", 'num4': "Quatre", 'num5': "Cinq", 'num6': "Six",
  'workshop': "Un atelier pour réviser. Quelques petits jeux, et c'est fini !",
- 'vocab_recall': "Tu te souviens du mot d'hier ? Touche son image :",
+ 'vocab_recall': "Tu te souviens du mot de la dernière fois ? Touche son image :",
+ # the opening of every mission: title, the story's hook (PK:), then what today's games are for (stories frame the drills)
+ 'frame_new': "Pour réveiller le Lumi, il faut trouver son chant. Tu aides Paillette ?",
+ 'frame': "Tu aides Paillette ? Chaque bonne réponse la fait avancer.",
  # played only when the sound fails (« pas de son » screen); a mission never waits for it (OPTIONAL below)
  'nosound': "Oh oh, le son ne marche plus. Va chercher un grand, s'il te plaît.",
  # praise in the same voice as the instructions
@@ -289,6 +323,8 @@ for m in V.MISSIONS:
         vs = [] if m['kind'] == 'BOOK' else VARIANTS[clean]
         story.append({'t': clean, 'a': say_sentence(clean), 'tokens': toks, 'hk': sentence_key(clean),
                       'pic': EMOJI.get(strip(key).lower()) if key else None, 'picWord': strip(key).lower() if key else None,
+                      # « read the sentence, touch the scene »: authored pictures where the foils change one word
+                      'scene': ({'ok': SCENES[clean][0], 'foils': list(SCENES[clean][1])} if clean in SCENES else None),
                       'variants': [{'t': v, 'a': say_sentence(v, 'variant'), 'hk': sentence_key(v)} for v in vs]})
     def oral_game(o):
         kind, target, items = o
@@ -318,11 +354,21 @@ for m in V.MISSIONS:
             its.append(entry)
         # the card shown for the sound: the mission's own spelling when it makes that sound (« qu » in 58, « ph » in 94)
         display = OC.display_grapheme(m)
-        return {'kind': kind, 'target': target, 'display': display, 'sound': ('P:robin:' + TARGET_SOUND[target]) if target in TARGET_SOUND else None, 'items': its}
+        snd = ('P:robin:' + TARGET_SOUND[target]) if target in TARGET_SOUND else None
+        if target in STOP_ANCHOR and kind == 'premier son':
+            # a stop is never heard alone: « Est-ce que ce mot commence comme papa ? »
+            return {'kind': kind, 'target': target, 'display': display, 'sound': word_key(STOP_ANCHOR[target]), 'like': True, 'items': its}
+        return {'kind': kind, 'target': target, 'display': display, 'sound': snd, 'items': its}
     o = m['oral']
     oral = oral_game(o) if o and o[0] != 'raconter' else None
-    # a blending game in every mission up to 30 (oral_check.complete): sounds -> picture
-    blend = oral_game(('fusion', None, [m['fusion'][0] + '|' + ','.join(m['fusion'][1])])) if m.get('fusion') else None
+    # the blending game (content_blend.py): a curated item per mission, syllables first, then one continuous glide
+    # of taught continuous sounds (« llllaaammmaaa »), never isolated stops, never a word drawn from the whole stock
+    blend = None
+    if m.get('blend'):
+        spec, word, foils = m['blend']
+        blend = {'kind': 'fusion', 'target': None, 'display': None, 'sound': None,
+                 'items': [{'t': word, 'a': word_key(word), 'pic': EMOJI[word], 'syll': '~' not in spec, 'spec': spec,
+                            'parts': [clip_key(spec)], 'foils': [{'t': f, 'a': word_key(f), 'pic': EMOJI[f]} for f in foils]}]}
     narr_t = re.sub(r'\[([^\]]+)\]', r'\1', m['narr'])
     narr = {'t': narr_t, 'a': spoken(narr_t, 'PN:%03d' % d, 'narration')}
     q = {'t': m['q'], 'a': need('PQ:%03d' % d, m['q'], 'question')}
@@ -354,7 +400,8 @@ for m in V.MISSIONS:
         'words': words, 'pseudo': pseudo, 'build': build, 'story': story, 'narr': narr, 'q': q, 'options': options,
         # hook: today's problem in one sentence (for the opening ritual; text only, no clip yet); qtype: literal,
         # inference or vocabulary (what the story question checks)
-        'hook': m['hook'], 'qtype': m['qtype'],
+        'hook': m['hook'], 'qtype': m['qtype'], 'hookAudio': spoken(m['hook'], 'PK:%03d' % d, 'hook'),
+        'frame': PROMPTS['frame_new' if m['kind'] == 'NEW' else 'frame'],
         'vocab': vocab, 'home': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['home'])})
 
 # the recorded clips, played tile by tile (blending, bulb help, dictation), say exactly the confirmed pronunciation
@@ -377,6 +424,11 @@ for sk, day in SKILL_DAY.items():
     if shown:
         # 'ph' = what the card says: graphemes that sound the same are never offered together in F1 (session.js)
         GRAPHEMES[shown] = {'g': shown, 'skill': sk, 'day': day, 's': tile_sound(shown, sk), 'ph': sound_key(tile_ph(shown, sk))}
+        ph = tile_ph(shown, sk) or []
+        if len(ph) == 1 and ph[0] in PH_CLIP and ph[0] not in 'aiyueE@2o' and '~' not in ph[0] and 'SY:' + shown + 'a' in MANIFEST:
+            # the consonant inside a syllable (« pa »): a stop is never heard alone (F1, the model, the letter's button)
+            GRAPHEMES[shown]['syl'] = 'SY:' + shown + 'a'
+            GRAPHEMES[shown]['stop'] = shown in STOPS
 
 SWORLDS = V.STORIES_V2.WORLDS
 if [SWORLDS[i + 1]['habitat'] for i in range(len(V.WORLDS))] != ['meadow', 'forest', 'jungle', 'ice', 'beach', 'peluches', 'fairy']:
@@ -410,7 +462,7 @@ open(os.path.join(HERE, 'pictures.html'), 'w', encoding='utf-8').write(
     '<table><tr><th>Mission</th><th>Image</th><th>Mot</th><th>À changer</th></tr>' + rows + '</table>')
 print('pictures to check', len(seen_pic), '-> tools/parcours/pictures.html')
 # nothing the voice will read may contain sound notation (« slash a slash ») or stretched letters (letter names)
-bad = [(p['key'], p['text']) for p in plan.values() if re.search(r'/[^/\s]{1,5}/|\b(\w)\1{2,}', p['text'])]
+bad = [(p['key'], p['text']) for p in plan.values() if p['kind'] != 'blend' and re.search(r'/[^/\s]{1,5}/|\b(\w)\1{2,}|[{}~]', p['text'])]
 if bad:
     print('SPOKEN TEXT WITH SOUND NOTATION:', *bad[:10], sep='\n  ')
     sys.exit(1)

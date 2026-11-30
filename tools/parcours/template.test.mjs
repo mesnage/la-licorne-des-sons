@@ -63,7 +63,7 @@ test('template over 100 missions × 20 seeds: ≤ 22 scored (16–20 in worlds 1
     if (early && m.day >= 3 && m.kind !== 'BOOK') assert.ok(t.scored >= (m.day <= 4 ? 15 : 16), `D${m.day} scored ${t.scored}`);
     assert.ok(t.listen <= 3, `D${m.day} listen-to-three ${t.listen}`);
     assert.ok(t.maxRun <= 3, `D${m.day} run ${t.maxRun}`);
-    assert.ok(s.steps.filter(x => x.stop === 'warm' && x.fmt !== 'MODEL' && !x.kind && !x.testout).length <= TEMPLATE.warm + 2, `D${m.day} warm-up`);
+    assert.ok(s.steps.filter(x => x.stop === 'warm' && x.fmt !== 'MODEL' && x.fmt !== 'HOOK' && !x.kind && !x.testout).length <= TEMPLATE.warm + 2, `D${m.day} warm-up`);
   }
 });
 
@@ -76,7 +76,8 @@ test('p90 ≤ 7 min at a child\'s pace', () => {
 
 test('read more, listen less: listening-only games only in worlds 1–2 and contrast missions; new sound has two letter items', () => {
   for (const { m, s } of PLAY) {
-    if (m.day > TEMPLATE.earlyUntil && m.kind !== 'CONTRAST') assert.ok(!s.steps.some(x => x.fmt === 'F2'), `F2 in D${m.day}`);
+    if (m.day > 30 && m.kind !== 'CONTRAST')   // missions 29-30: p is heard in a first-sound game and blended in syllables (review p1)
+      assert.ok(!s.steps.some(x => x.fmt === 'F2'), `F2 in D${m.day}`);
     if (m.kind === 'NEW') {
       const card = Object.values(content.graphemes).find(c => c.skill === m.new || c.g === m.new);
       if (card) assert.ok(s.steps.filter(x => x.fmt === 'F1' && x.stop === 'new' && x.answer === card.g).length <= 2, `D${m.day} letters`);

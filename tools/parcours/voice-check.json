@@ -646,23 +646,23 @@
   "problems": []
  },
  "PM:001": {
-  "file": "parcours/cc278dc9a74543618e37.mp3",
-  "text": "Regarde cette lettre : a. Elle chante",
+  "file": "parcours/ea8b4ea02e43e3ba02d8.mp3",
+  "text": "Regarde cette lettre : a. Elle chante comme au début du mot ananas. Écoute-la :",
   "kind": "model",
   "day": 1,
-  "seconds": 3.16,
-  "heard": "Regarde cette lettre. Ah, elle chante.",
-  "similarity": 0.99,
+  "seconds": 5.33,
+  "heard": "Regarde cette lettre. Ah, elle chante comme au début du mot ananas. Ecoute là.",
+  "similarity": 0.97,
   "problems": []
  },
  "PM:001b": {
-  "file": "parcours/55a49b7f604343ba6b1a.mp3",
-  "text": "comme au début d'« ananas ». Ouvre grand la bouche :",
+  "file": "parcours/94cd7177c0024bbf3ee4.mp3",
+  "text": "Ouvre grand la bouche et chante avec elle :",
   "kind": "model",
   "day": 1,
-  "seconds": 3.47,
-  "heard": "comme au début d'ananas. Ouvre grand la bouche.",
-  "similarity": 0.99,
+  "seconds": 2.59,
+  "heard": "Ouvre grand la bouche et chante avec elle.",
+  "similarity": 1.0,
   "problems": []
  },
  "PO:102e5cc2ed": {
@@ -696,13 +696,13 @@
   "problems": []
  },
  "PN:001": {
-  "file": "parcours/3f47d0fba53bf1e1a680.mp3",
-  "text": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ses Lumis, les petites étoiles qui portent les sons, dorment dans l'herbe. Paillette en trouve un, roulé en boule sous une fleur. Elle souffle doucement dessus. Le Lumi ouvre un œil, il scintille, et il se met à chanter",
+  "file": "parcours/6f6b814e266cfb3bccdc.mp3",
+  "text": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ses Lumis, les petites étoiles qui portent les sons, dorment dans l'herbe. Paillette en trouve un, roulé en boule sous une fleur. Elle souffle doucement dessus. Le Lumi ouvre un œil, il scintille, et il se met à chanter :",
   "kind": "narration",
   "day": 1,
-  "seconds": 16.93,
-  "heard": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ces lumi, les petites étoiles qui portent les sons, dorment dans l'herbe. Payette en trouve un, roulé en boule sous une fleur. Elle souffle doucement dessus. Le lumi ouvre un œil, il s'intille et il se met à chanter.",
-  "similarity": 0.96,
+  "seconds": 16.77,
+  "heard": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ces lumi, les petites étoiles qui portent les sons, dorment dans l'herbe. Paillettes en trouvain, roulées en boules sous une fleur. Elles soufflent doucement dessus. Le lumi ouvre un œil, il s'intille et il se met à chanter.",
+  "similarity": 0.92,
   "problems": []
  },
  "PQ:001": {
@@ -716,12 +716,12 @@
   "problems": []
  },
  "PT:001": {
-  "file": "parcours/20e20effd3488a1c4272.mp3",
-  "text": "L'étoile qui chante",
+  "file": "parcours/46cc8223c01153d890a8.mp3",
+  "text": "Le Lumi qui chante",
   "kind": "title",
   "day": 1,
-  "seconds": 1.57,
-  "heard": "L'étoile qui chante",
+  "seconds": 1.65,
+  "heard": "Le Lumi qui chante",
   "similarity": 1.0,
   "problems": []
  },
@@ -756,23 +756,23 @@
   "problems": []
  },
  "PM:002": {
-  "file": "parcours/7e8d0c9ba0e4bc20f494.mp3",
-  "text": "Voici la lettre i, avec son petit point. Elle chante",
+  "file": "parcours/ec8be7071ff1a69bbcca.mp3",
+  "text": "Voici la lettre i, avec son petit point. Elle chante comme dans le mot lit. Écoute-la :",
   "kind": "model",
   "day": 2,
-  "seconds": 3.87,
-  "heard": "Voici la lettre I avec son petit point. Elle chante.",
-  "similarity": 1.0,
+  "seconds": 5.8,
+  "heard": "Voici la lettre \"i\" avec son petit point. Elle chante comme dans le mot \"li\". Écoute là.",
+  "similarity": 0.98,
   "problems": []
  },
  "PM:002b": {
-  "file": "parcours/a0b431d7d2d485ed0e0d.mp3",
-  "text": "comme dans « lit ». Fais un grand sourire :",
+  "file": "parcours/98ea222cfa35a9c6f075.mp3",
+  "text": "Fais un grand sourire et chante avec elle :",
   "kind": "model",
   "day": 2,
-  "seconds": 3.08,
-  "heard": "comme dans « Li » fait un grand sourire.",
-  "similarity": 0.96,
+  "seconds": 2.51,
+  "heard": "Fais un grand sourire et chante avec elle.",
+  "similarity": 1.0,
   "problems": []
  },
  "PO:7e69a97c73": {
@@ -796,13 +796,13 @@
   "problems": []
  },
  "PN:002": {
-  "file": "parcours/ebfc6df84b63e2ca926d.mp3",
-  "text": "Momo le caneton rit sans pouvoir s'arrêter. Paillette regarde sous l'aile de Momo : un petit Lumi est caché dans ses plumes, et il le chatouille ! Le Lumi s'étire, il scintille, et il chante",
+  "file": "parcours/c7affdbc1a67705f9368.mp3",
+  "text": "Momo le caneton rit sans pouvoir s'arrêter. Paillette regarde sous l'aile de Momo : un petit Lumi est caché dans ses plumes, et il le chatouille ! Momo rit si fort qu'il tombe sur les fesses. Le Lumi s'étire, il scintille, et il chante :",
   "kind": "narration",
   "day": 2,
-  "seconds": 12.04,
-  "heard": "Momo le canton rissant pour voir s'arrêter. Payet regarde sous l'aile de Momo. Un petit lumi est caché dans ses plumes et il le châteouille. Le lumi s'étire, il s'intille et il chante.",
-  "similarity": 0.95,
+  "seconds": 14.29,
+  "heard": "Momo le canton rit sans pouvoir s'arrêter. Payet regarde sous l'aile de Momo. Un petit lumi est caché dans ses plumes et il le châteouille. Momo rit si fort qu'il tombe sur les fesses. Le lumi s'étire, il s'intille et il chante.",
+  "similarity": 0.96,
   "problems": []
  },
  "PO:8d4f4c7caa": {
@@ -846,14 +846,16 @@
   "problems": []
  },
  "PT:002": {
-  "file": "parcours/19433e7c2134ace6b951.mp3",
-  "text": "La deuxième étoile",
+  "file": "parcours/563ffa81af4c25ec968e.mp3",
+  "text": "Momo rit : hi hi hi !",
   "kind": "title",
   "day": 2,
-  "seconds": 1.31,
-  "heard": "La deuxième étoile",
-  "similarity": 1.0,
-  "problems": []
+  "seconds": 2.12,
+  "heard": "Mon mori.",
+  "similarity": 0.48,
+  "problems": [
+   "heard « Mon mori. »"
+  ]
  },
  "PW:i": {
   "file": "parcours/dc9cf5b741728922852c.mp3",
@@ -898,12 +900,12 @@
   "problems": []
  },
  "PM:003": {
-  "file": "parcours/07f2087e6bedde176df2.mp3",
-  "text": "Voici la lettre l. Elle chante",
+  "file": "parcours/9c5a17cb550a858c99fc.mp3",
+  "text": "Voici la lettre l. Son nom, c'est « èl », mais quand on lit, elle chante sans s'arrêter, la langue derrière les dents. Écoute :",
   "kind": "model",
   "day": 3,
-  "seconds": 2.93,
-  "heard": "Voici la lettre L. Elle chante.",
+  "seconds": 8.2,
+  "heard": "Voici la lettre L. Son nom, c'est L. Mais quand on lit, elle chante sans s'arrêter, la langue derrière les dents. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -918,13 +920,13 @@
   "problems": []
  },
  "PN:003": {
-  "file": "parcours/86f4227bb1265a402108.mp3",
-  "text": "Les Lumis veulent rejoindre l'arbre aux étoiles, mais il est très haut. Lili la coccinelle tend un fil de lumière jusqu'aux branches, et elle marche dessus comme une acrobate. Paillette essaie aussi. Patatras ! Elle tombe dans l'herbe, les quatre sabots en l'air. Au bout du fil, un troisième Lumi se réveille et scintille en riant.",
+  "file": "parcours/98ebdcbc51d51b74c44e.mp3",
+  "text": "Les Lumis veulent rejoindre l'arbre aux étoiles, mais il est très haut. Lili la coccinelle tend un fil de lumière jusqu'aux branches, et elle marche dessus comme une acrobate. Paillette essaie aussi. Patatras ! Elle tombe dans l'herbe. Au bout du fil, un troisième Lumi se réveille, et il chante comme un fil qui vibre :",
   "kind": "narration",
   "day": 3,
-  "seconds": 18.83,
-  "heard": "Les Lumi veulent rejoindre l'arbre aux étoiles, mais il est très haut. Lili, la coxinelle, tend un fil de lumière jusqu'au branche, et elle marche dessus comme une acrobatte. Payet essaie aussi. BATATRA ! Elle tombe dans l'herbe, les 4 sabots en l'air. Au bout du fil, un troisième Lumi se réveille et s'intille en villant.",
-  "similarity": 0.85,
+  "seconds": 18.44,
+  "heard": "Les lumi veulent rejoindre l'arbre aux étoiles, mais il est très haut. L'île ilacoccynel tend un fil de lumière jusqu'au branche, et elle marche dessus comme une acrobate. Payette essaie aussi, \"Patata !\" elle tombe dans l'herbe. Au bout du fil, un troisième lumi se réveille, et il chante comme un fil qui vibre.",
+  "similarity": 0.9,
   "problems": []
  },
  "PO:563ab6901e": {
@@ -938,12 +940,12 @@
   "problems": []
  },
  "PM:003b": {
-  "file": "parcours/9e0e9064b4d4a9c62088.mp3",
-  "text": "la langue monte derrière les dents. Écoute :",
+  "file": "parcours/ed969e861873432c6a16.mp3",
+  "text": "Maintenant, elle glisse jusqu'au son a. Écoute :",
   "kind": "model",
   "day": 3,
-  "seconds": 2.93,
-  "heard": "La langue monte derrière les dents. Écoute.",
+  "seconds": 3.24,
+  "heard": "Maintenant, elle glisse jusqu'au son \"A\". Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -1108,23 +1110,23 @@
   "problems": []
  },
  "PM:005b": {
-  "file": "parcours/2b560e25dd3e07c3fc42.mp3",
-  "text": "Écoute :",
+  "file": "parcours/8d7eb609dca3b04065fa.mp3",
+  "text": "Maintenant, elle glisse jusqu'au son i. Écoute :",
   "kind": "model",
   "day": 5,
-  "seconds": 0.84,
-  "heard": "Écoute.",
+  "seconds": 3.24,
+  "heard": "Maintenant, elle glisse jusqu'au son \"i\". Écoute.",
   "similarity": 1.0,
   "problems": []
  },
  "PM:005": {
-  "file": "parcours/45557dec66ccb53c7f68.mp3",
-  "text": "Voici la lettre r. Elle ronronne au fond de la gorge, comme un chat :",
+  "file": "parcours/115d125e005801503ef3.mp3",
+  "text": "Voici la lettre r. Elle ronronne au fond de la gorge, comme un chat. Écoute :",
   "kind": "model",
   "day": 5,
-  "seconds": 4.44,
-  "heard": "Voici la lettre R. Elle rond-ronne au fond de la gorge, comme un chat.",
-  "similarity": 0.98,
+  "seconds": 5.07,
+  "heard": "Voici la lettre R, elle rondronne au fond de la gorge, comme un chat. Écoute.",
+  "similarity": 0.99,
   "problems": []
  },
  "PO:279025ac70": {
@@ -1148,13 +1150,13 @@
   "problems": []
  },
  "PN:005": {
-  "file": "parcours/dd416ad0e6b5e03cabd6.mp3",
-  "text": "Au bord du ruisseau, Paillette entend un drôle de bruit, comme un chat qui ronronne. Elle cherche sous les feuilles, derrière les cailloux… Enfin, elle trempe le bout de son sabot dans l'eau. Un Lumi tout mouillé sort du ruisseau, ronronne encore, et éclabousse Lili la coccinelle !",
+  "file": "parcours/32337074140c1d9263c7.mp3",
+  "text": "Au bord du ruisseau, Paillette entend un drôle de bruit, comme un chat qui ronronne. Elle cherche sous les feuilles, derrière les cailloux… Enfin, elle trempe le bout de son sabot dans l'eau. Un Lumi tout mouillé sort du ruisseau et éclabousse Lili, qui rit. Il ronronne comme un chat :",
   "kind": "narration",
   "day": 5,
-  "seconds": 16.51,
-  "heard": "Au bord du ruisseau, Payette entend un drôle de bruit, comme un chat qui ronronne. Elle cherche sous les feuilles, derrière les cailloux, enfin, elle trempe le bout de son sabot dans l'eau. Un lumi tout mouillé sort du ruisseau, ronronne encore, et éclabousse Lily la coxinelle.",
-  "similarity": 0.94,
+  "seconds": 16.43,
+  "heard": "Au bord du ruisseau, Payette entend un drôle de bruit, comme un chat qui ronronne. Elle cherche sous les feuilles, derrière les cailloux, enfin elle trempe le bout de son sabot dans l'eau. Un lumi tout mouillé sort du ruisseau et éclabousse Lily qui rit. Ils ronronnent comme un chat.",
+  "similarity": 0.9,
   "problems": []
  },
  "PS3:2f249199f1": {
@@ -1274,23 +1276,23 @@
   "problems": []
  },
  "PM:006": {
-  "file": "parcours/c94af06436ee46420b62.mp3",
-  "text": "Voici la lettre o. Elle est toute ronde, comme ta bouche quand tu dis",
+  "file": "parcours/5e16177479d4df70ba15.mp3",
+  "text": "Voici la lettre o. Elle est toute ronde, comme ta bouche quand tu la chantes. Écoute :",
   "kind": "model",
   "day": 6,
-  "seconds": 4.13,
-  "heard": "Voici la lettre « O ». Elle est toute ronde, comme ta bouche quand tu dis.",
+  "seconds": 5.07,
+  "heard": "Voici la lettre O. Elle est toute ronde, comme ta bouche quand tu la chantes. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
  "PM:006b": {
-  "file": "parcours/1d31d9dc56d70d9437a6.mp3",
-  "text": "Écoute :",
+  "file": "parcours/ca9d89626d5768951c5d.mp3",
+  "text": "Maintenant, écoute le son l qui glisse jusqu'au o :",
   "kind": "model",
   "day": 6,
-  "seconds": 0.84,
-  "heard": "Écoute.",
-  "similarity": 1.0,
+  "seconds": 3.47,
+  "heard": "Maintenant, écoute le son L qui glisse jusqu'au haut.",
+  "similarity": 0.95,
   "problems": []
  },
  "PO:7e6e6a6eac": {
@@ -1314,16 +1316,14 @@
   "problems": []
  },
  "PN:006": {
-  "file": "parcours/edd1e05ce4a0bb7d667c.mp3",
-  "text": "Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier, et se promène, très fier. Mais le collier bâille, s'étire… C'est un Lumi roulé en rond ! Paillette rit si fort qu'elle en a le hoquet. Le Lumi scintille et saute dans l'arbre aux étoiles.",
+  "file": "parcours/b623f10d0090e7f0c2ab.mp3",
+  "text": "Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier. Lola la vache, très sérieuse, le trouve magnifique. Mais le collier bâille, s'étire… C'est un Lumi roulé en rond ! Paillette rit. Le Lumi scintille, ouvre une bouche toute ronde, et chante :",
   "kind": "narration",
   "day": 6,
-  "seconds": 17.24,
-  "heard": "Momo trouve un anneau tour rond dans l'herbe. Il le met autour de son cou, comme un collier, et se promène, très fier. Mais le collier baille, ses tirs... C'est un lumis roulé en rond ! Payet rit si fort qu'elle en a le hoquet. Le lumis s'intille et saute dans l'arbre aux étoiles.",
-  "similarity": 0.49,
-  "problems": [
-   "heard « Momo trouve un anneau tour rond dans l'herbe. Il le met autour de son cou, comme un collier, et se promène, très fier. Mais le collier baille, ses tirs... C'est un lumis roulé en rond ! Payet rit si fort qu'elle en a le hoquet. Le lumis s'intille et saute dans l'arbre aux étoiles. »"
-  ]
+  "seconds": 17.79,
+  "heard": "Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier. L'olala vache, très sérieuse, le trouve magnifique. Mais le collier baille, s'étire, c'est un lumi roulé en rond ! Paillette rie, le lumi scintille ouvre une bouche toute ronde et chante.",
+  "similarity": 0.98,
+  "problems": []
  },
  "PO:e8af8d0ef7": {
   "file": "parcours/0952d404597aaa89d98f.mp3",
@@ -1356,13 +1356,13 @@
   "problems": []
  },
  "PT:006": {
-  "file": "parcours/2f1f8e4d6109608918c7.mp3",
-  "text": "Le rond magique",
+  "file": "parcours/0558685c869403f215db.mp3",
+  "text": "L'anneau de Momo",
   "kind": "title",
   "day": 6,
-  "seconds": 1.49,
-  "heard": "Le ron magique",
-  "similarity": 0.97,
+  "seconds": 1.41,
+  "heard": "L'anneau de Momo",
+  "similarity": 1.0,
   "problems": []
  },
  "PS3:dfa6bbe623": {
@@ -1476,15 +1476,15 @@
   ]
  },
  "PN:007": {
-  "file": "parcours/796b1eee6424a28df435.mp3",
-  "text": "Ce soir, Paillette compte les Lumis de l'arbre aux étoiles : un, deux, trois, quatre, cinq ! Ils scintillent dans la nuit. Soudain, une page dorée traverse le ciel, comme une étoile filante. Lulu l'ourson en peluche lève le nez : c'est une page du Grand Livre des licornes, le livre de toutes les histoires !",
+  "file": "parcours/556137509aeac76ee3ee.mp3",
+  "text": "Ce soir, Paillette compte les Lumis de l'arbre aux étoiles : un, deux, trois, quatre, cinq ! Ils scintillent, et Lili la coccinelle rit de joie. Soudain, une page dorée traverse le ciel, comme une étoile filante. Lulu, l'ourson en peluche qui adore les livres, lève le nez : c'est une page du Grand Livre des licornes !",
   "kind": "narration",
   "day": 7,
-  "seconds": 19.64,
-  "heard": "Ce soir, Payette compte les lumi de l'arbre aux étoiles. « Un, deux, trois, quatre, cinq ! » Il s'intille dans la nuit. Soudain, une page dorée traverse le ciel, comme une étoile filante. Lulule Urson en peluche lève le nez. C'est une page du grand livre des licornes, le livre de toutes les histoires.",
-  "similarity": 0.51,
+  "seconds": 20.69,
+  "heard": "Ce soir, Payette compte les lumi de l'arbre aux étoiles. Un, deux, trois, quatre, cinq ! Il s'intille et Lili la coxinelle rit de joie. Soudain, une page dorée traverse le ciel, comme une étoile filante. Lulu, lourçon en peluche qui adore les livres, lève le nez. C'est une page du grand livre des licornes !",
+  "similarity": 0.65,
   "problems": [
-   "heard « Ce soir, Payette compte les lumi de l'arbre aux étoiles. « Un, deux, trois, quatre, cinq ! » Il s'intille dans la nuit. Soudain, une page dorée traverse le ciel, comme une étoile filante. Lulule Urson en peluche lève le nez. C'est une page du grand livre des licornes, le livre de toutes les histoires. »"
+   "heard « Ce soir, Payette compte les lumi de l'arbre aux étoiles. Un, deux, trois, quatre, cinq ! Il s'intille et Lili la coxinelle rit de joie. Soudain, une page dorée traverse le ciel, comme une étoile filante. Lulu, lourçon en peluche qui adore les livres, lève le nez. C'est une page du grand livre des licornes ! »"
   ]
  },
  "PO:e3bae98dee": {
@@ -1576,22 +1576,22 @@
   "problems": []
  },
  "PM:008": {
-  "file": "parcours/a91b1c43a4a382b652f0.mp3",
-  "text": "Voici la lettre m. Ferme la bouche, comme quand c'est bon :",
+  "file": "parcours/83e8c3cf58a76035f3b1.mp3",
+  "text": "Voici la lettre m. Ferme la bouche, comme quand c'est très bon. Écoute :",
   "kind": "model",
   "day": 8,
-  "seconds": 3.63,
-  "heard": "Voici la lettre M. Ferme la bouche, comme quand c'est bon.",
+  "seconds": 4.68,
+  "heard": "Voici la lettre M. Ferme la bouche, comme quand c'est très bon. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
  "PM:008b": {
-  "file": "parcours/ff6e5ee8851d40d4f0a4.mp3",
-  "text": "Écoute :",
+  "file": "parcours/e0840dfe4655adc82ce6.mp3",
+  "text": "Maintenant, elle glisse jusqu'au son a. Écoute :",
   "kind": "model",
   "day": 8,
-  "seconds": 0.84,
-  "heard": "Écoute.",
+  "seconds": 3.24,
+  "heard": "Maintenant, elle glisse jusqu'au son \"A\". Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -1616,13 +1616,13 @@
   "problems": []
  },
  "PN:008": {
-  "file": "parcours/367c499f354a0ec0bc29.mp3",
-  "text": "Le vieux moulin de la prairie ne tourne plus. Momo court voir et se cogne contre la porte. Aïe ! Rémi le lama lui fait un gros câlin. Paillette lève la tête : sur une aile du moulin, un Lumi dort profondément. Elle le réveille d'un bisou, et le moulin repart en chantant.",
+  "file": "parcours/f8349a147eb6829fc678.mp3",
+  "text": "Le vieux moulin de la prairie ne tourne plus. Momo court voir et se cogne contre la porte. Aïe ! Rémi le lama lui fait un gros câlin. Paillette lève la tête : sur une aile du moulin, un Lumi dort. Elle le réveille d'un bisou. Le Lumi s'étire, comme après un très bon gâteau :",
   "kind": "narration",
   "day": 8,
-  "seconds": 16.59,
-  "heard": "Le vieux moulin de la prairie ne tourne plus. Momo courvoire et se cogne contre la porte. \"Aïe !\" Rémi le lama lui fait un gros câlin. Payet lève la tête. Sur une aile du moulin, un lumis dort profondément. Elle le réveille d'un bisou et le moulin repart en chantant.",
-  "similarity": 0.96,
+  "seconds": 16.67,
+  "heard": "Le vieux moulin de la prairie ne tourne plus. Momo courvoire et se cogne contre la porte. \"Aïe !\" Rémi le lama lui fait un gros câlin. Payette lève la tête. Sur une aile du moulin, un lumi dort. Elle le réveille d'un bisou. Le lumi s'étire, comme après un très bon gâteau.",
+  "similarity": 0.97,
   "problems": []
  },
  "PO:bc326222fa": {
@@ -1676,13 +1676,13 @@
   "problems": []
  },
  "PT:008": {
-  "file": "parcours/734e7436fa00a5ef67fc.mp3",
-  "text": "Le murmure du moulin",
+  "file": "parcours/39d179d1fb5c84a8dcb0.mp3",
+  "text": "Le moulin de Momo",
   "kind": "title",
   "day": 8,
-  "seconds": 1.72,
-  "heard": "Le murmur du moulin",
-  "similarity": 0.97,
+  "seconds": 1.49,
+  "heard": "Le moulin de Momo",
+  "similarity": 1.0,
   "problems": []
  },
  "PVW:008": {
@@ -1746,23 +1746,23 @@
   "problems": []
  },
  "PM:009": {
-  "file": "parcours/d757540bbe29c27fae38.mp3",
-  "text": "Voici la lettre u. Avance les lèvres, toutes petites, comme pour siffler :",
+  "file": "parcours/5941bf3a9e0caec55028.mp3",
+  "text": "Voici la lettre u. Avance les lèvres en petit rond, comme pour faire un bisou, et garde la langue en bas. Écoute :",
   "kind": "model",
   "day": 9,
-  "seconds": 4.6,
-  "heard": "Voici la lettre U. Avance les lèvres toutes petites comme pour siffler.",
+  "seconds": 6.92,
+  "heard": "Voici la lettre U. Avance les lèvres en petit rond, comme pour faire un bisou, et garde la langue en bas. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
  "PM:009b": {
-  "file": "parcours/234adee28b88e6a4b7b4.mp3",
-  "text": "Écoute :",
+  "file": "parcours/7be5fb6b352ed990d5a0.mp3",
+  "text": "Maintenant, écoute le son l qui glisse jusqu'au u :",
   "kind": "model",
   "day": 9,
-  "seconds": 0.84,
-  "heard": "Écoute.",
-  "similarity": 1.0,
+  "seconds": 3.55,
+  "heard": "Maintenant, écoute le son \"le\" qui glisse jusqu'au \"u\".",
+  "similarity": 0.99,
   "problems": []
  },
  "PO:35bd7c6eb9": {
@@ -1786,15 +1786,15 @@
   "problems": []
  },
  "PN:009": {
-  "file": "parcours/13a7952db849489f3b84.mp3",
-  "text": "Lulu l'ourson en peluche lit une histoire aux fleurs de la prairie. Mais une fleur siffle et l'empêche de lire ! Paillette se penche et renifle la fleur, toute couverte de pollen jaune. Atchoum ! Un petit Lumi sort de la fleur en sifflant. Lulu chuchote : il vient peut-être du Grand Livre !",
+  "file": "parcours/4edabbdd3b5e4c462810.mp3",
+  "text": "Lulu l'ourson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle fait des bisous à tout le monde ! Paillette renifle la fleur, toute couverte de pollen jaune. Atchoum ! Un petit Lumi en sort. Il avance les lèvres, comme pour un bisou, et il chante :",
   "kind": "narration",
   "day": 9,
-  "seconds": 16.85,
-  "heard": "Lulule Urson en peluche lit une histoire aux fleurs de la prairie. Mais une fleur sifle et l'empêche de lire ! Payet se penche et renifle la fleur, toute couverte de pollen jaune. \"A-Tchoum !\" Un petit lumi sort de la fleur en sifflant. Lulule fuchotte. \"Il vient peut-être du grand livre.\"",
-  "similarity": 0.45,
+  "seconds": 16.35,
+  "heard": "Lulule Urson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire ! Elle fait des bisous à tout le monde ! Payet renifle la fleur, toute couverte de pollen jaune. \"A tchoum !\" Un petit lumi en sort. Il avance les lèvres, comme pour un bisou, et il chante.",
+  "similarity": 0.74,
   "problems": [
-   "heard « Lulule Urson en peluche lit une histoire aux fleurs de la prairie. Mais une fleur sifle et l'empêche de lire ! Payet se penche et renifle la fleur, toute couverte de pollen jaune. \"A-Tchoum !\" Un petit lumi sort de la fleur en sifflant. Lulule fuchotte. \"Il vient peut-être du grand livre.\" »"
+   "heard « Lulule Urson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire ! Elle fait des bisous à tout le monde ! Payet renifle la fleur, toute couverte de pollen jaune. \"A tchoum !\" Un petit lumi en sort. Il avance les lèvres, comme pour un bisou, et il chante. »"
   ]
  },
  "PO:a809393ccd": {
@@ -1830,12 +1830,12 @@
   "problems": []
  },
  "PT:009": {
-  "file": "parcours/4424e42164f5aa856438.mp3",
-  "text": "La lune qui siffle",
+  "file": "parcours/e631c42c637008e494a5.mp3",
+  "text": "La fleur qui fait des bisous",
   "kind": "title",
   "day": 9,
-  "seconds": 1.72,
-  "heard": "La Lune qui siffle.",
+  "seconds": 1.88,
+  "heard": "La fleur qui fait des bisous.",
   "similarity": 1.0,
   "problems": []
  },
@@ -1930,23 +1930,23 @@
   "problems": []
  },
  "PM:010": {
-  "file": "parcours/393ac7a0367caf15daba.mp3",
-  "text": "Voici la lettre é, avec son petit accent. Elle chante",
+  "file": "parcours/121a1a88b6589f8a125f.mp3",
+  "text": "Voici la lettre é, avec son petit accent. Elle chante en souriant un peu. Écoute :",
   "kind": "model",
   "day": 10,
-  "seconds": 4.05,
-  "heard": "Voici la lettre \"é\" avec son petit accent. Elle chante.",
-  "similarity": 1.0,
+  "seconds": 4.99,
+  "heard": "Voici la lettre \"est\" avec son petit accent. Elle chante en souriant un peu. Écoute.",
+  "similarity": 0.97,
   "problems": []
  },
  "PM:010b": {
-  "file": "parcours/8b624096af04ef8daab8.mp3",
-  "text": "en souriant un peu. Écoute :",
+  "file": "parcours/53c8a9a78a15cb0c46da.mp3",
+  "text": "Maintenant, écoute le son r qui glisse jusqu'au é :",
   "kind": "model",
   "day": 10,
-  "seconds": 2.12,
-  "heard": "en souriant un peu. Écoute.",
-  "similarity": 1.0,
+  "seconds": 3.47,
+  "heard": "Maintenant, écoute le son R qui glisse jusqu'au E.",
+  "similarity": 0.98,
   "problems": []
  },
  "PO:35f31da7ee": {
@@ -1960,13 +1960,13 @@
   "problems": []
  },
  "PN:010": {
-  "file": "parcours/fb65d3657d674e8963e2.mp3",
-  "text": "Un Lumi flotte au milieu de l'étang, sur une feuille. Paillette ne sait pas nager ! Momo le caneton détache une petite barque, attachée à un anneau, et rame, rame, rame. Sur la rive, Paillette l'encourage avec de petits cris de licorne. Momo ramène le Lumi, qui éclabousse tout le monde. C'est le huitième Lumi !",
+  "file": "parcours/b99aef12389ab5deb93f.mp3",
+  "text": "Un Lumi flotte au milieu de l'étang. Paillette ne sait pas nager ! Momo le caneton détache une petite barque, attachée à un anneau, et rame, rame, rame. Sur la rive, Paillette crie : « Hé ! Hé ! » Momo ramène le Lumi, qui éclabousse tout le monde. C'est le huitième Lumi ! Il chante en souriant :",
   "kind": "narration",
   "day": 10,
-  "seconds": 18.76,
-  "heard": "Un lumis flotte au milieu de l'étang sur une feuille. Payette ne s'est pas nager ! Momo le canton détache une petite barque attachée à un anneau et ram ram ram. Sur l'arrive, Payette l'encourage avec de petits cris de licorne. Momo ramène le lumis qui éclabousse tout le monde. C'est le huitième lumis !",
-  "similarity": 0.88,
+  "seconds": 19.15,
+  "heard": "Un lumis flotte au milieu de l'étang. Payette ne s'est pas nager ! Momo le canton détache une petite barque, attachée à un anneau et rame, rame, rame. Sur la rive, Payette crie. \"Eh ! Eh !\" Momo ramène le lumis qui éclabousse tout le monde. \"C'est le huitième lumis !\" il chante en souriant.",
+  "similarity": 0.8,
   "problems": []
  },
  "PO:6574dc8244": {
@@ -2032,13 +2032,13 @@
   "problems": []
  },
  "PT:010": {
-  "file": "parcours/55ffa587b3e00cab1e8c.mp3",
-  "text": "La clé de la lettre é",
+  "file": "parcours/ffba1405dc57da50f8e8.mp3",
+  "text": "Le Lumi de l'étang",
   "kind": "title",
   "day": 10,
-  "seconds": 1.8,
-  "heard": "La clé de la lettre E.",
-  "similarity": 0.95,
+  "seconds": 1.49,
+  "heard": "Le Lumi de l'État",
+  "similarity": 0.91,
   "problems": []
  },
  "PVW:010": {
@@ -2196,13 +2196,13 @@
   "problems": []
  },
  "PN:011": {
-  "file": "parcours/fd3742d1744e68f4b1de.mp3",
-  "text": "Les huit Lumis sont réveillés, mais ils sont trop timides pour chanter ensemble. Momo a une idée. Il fait le clown : il marche sur la tête, se cogne contre un caillou et éclabousse Paillette. Paillette, toute mouillée, fait une grimace très drôle. Les Lumis éclatent de rire, comme des clochettes.",
+  "file": "parcours/ad646c2dd0a3e2a27aa2.mp3",
+  "text": "Les huit Lumis sont réveillés, mais ils sont trop timides pour chanter ensemble. Momo a une idée. Il fait le clown : il marche sur la tête, se cogne contre un caillou et éclabousse Paillette. Aïe, il a mal ! Mais il rit, et Paillette fait une grimace très drôle. Les Lumis éclatent de rire.",
   "kind": "narration",
   "day": 11,
-  "seconds": 17.08,
-  "heard": "Les huit lumi sont réveillées, mais ils sont trop timides pour chanter ensemble. Momon a une idée. Il fait le clown. Il marche sur la tête, se cogne contre un caillou et éclabousse paillette. Paillette, toute mouillée, fait une grimace très drôle. Les lumi éclatent de rire, comme des clochettes.",
-  "similarity": 0.86,
+  "seconds": 18.29,
+  "heard": "Les huit lumi sont réveillées, mais ils sont trop timides pour chanter ensemble. Momo a une idée. Il fait le clown. Il marche sur la tête, se cogne contre un caillou et éclabousse Payette. \"Aïe, il a mal !\" Mais il rit, et Payette fait une grimace très drôle. Les lumi éclatent de rire.",
+  "similarity": 0.92,
   "problems": []
  },
  "PQ:011": {
@@ -2236,12 +2236,12 @@
   "problems": []
  },
  "PT:011": {
-  "file": "parcours/cceaa0d172615ad966b1.mp3",
-  "text": "Les mots de la prairie",
+  "file": "parcours/d5688acde7d39eaa2853.mp3",
+  "text": "Momo fait le clown",
   "kind": "title",
   "day": 11,
-  "seconds": 1.65,
-  "heard": "Les mots de la prairie",
+  "seconds": 1.57,
+  "heard": "Momo fait le clown.",
   "similarity": 1.0,
   "problems": []
  },
@@ -2340,13 +2340,13 @@
   "problems": []
  },
  "PN:012": {
-  "file": "parcours/562848a9bfb87c8e8474.mp3",
-  "text": "Pour chanter ensemble, les Lumis ont besoin d'une phrase. Lili la coccinelle la lit tout haut, de gauche à droite, mot après mot. Paillette suit chaque mot du bout de sa corne. Momo, lui, rit si fort qu'il tombe à la renverse. Les Lumis, un peu moins timides, répètent la phrase et scintillent de plaisir.",
+  "file": "parcours/a65ae104cf17e98ef3b8.mp3",
+  "text": "Pour chanter ensemble, les Lumis ont besoin d'une phrase. Lili la coccinelle la lit tout haut, de gauche à droite, mot après mot. Paillette suit chaque mot du bout de sa corne. Momo, lui, rit si fort qu'il tombe à la renverse, les pattes en l'air. Les Lumis, un peu moins timides, répètent la phrase.",
   "kind": "narration",
   "day": 12,
-  "seconds": 18.68,
-  "heard": "Pour chanter ensemble, les Lumi ont besoin d'une phrase. Lili, la coxinelle, la lit tout haut, de gauche à droite, mot après mot. Payet suit chaque mot du bout de sa corne. Momo, lui, rit si fort qu'il tombe à la renverse. Les Lumi, un peu moins timide, répètent la phrase et scintillent de plaisir.",
-  "similarity": 0.9,
+  "seconds": 18.36,
+  "heard": "Pour chanter ensemble, les lumi ont besoin d'une phrase. Lili la coxinelle la lit tout haut, de gauche à droite, mot après mot. Payette suit chaque mot du bout de sa corne. Momo, lui, rit si fort qu'il tombe à la renverse, les pattes en l'air. Les lumi, un peu moins timide, répètent la phrase.",
+  "similarity": 0.91,
   "problems": []
  },
  "PS3:018f834ab3": {
@@ -2422,12 +2422,12 @@
   "problems": []
  },
  "PT:012": {
-  "file": "parcours/8d7c7efbb6660b671ede.mp3",
-  "text": "La phrase de l'étoile",
+  "file": "parcours/bce0f1c1fd46bccea9d1.mp3",
+  "text": "Momo tombe à la renverse",
   "kind": "title",
   "day": 12,
-  "seconds": 1.49,
-  "heard": "La phrase de l'étoile",
+  "seconds": 1.88,
+  "heard": "Momo tombe à la renverse.",
   "similarity": 1.0,
   "problems": []
  },
@@ -2506,15 +2506,15 @@
   "problems": []
  },
  "PN:013": {
-  "file": "parcours/747a0a106c57df19de8e.mp3",
-  "text": "Les Lumis veulent apprendre la langue secrète des licornes. Paillette leur montre : elle hennit, elle glousse, elle dit de drôles de mots. Ce sont des mots inventés, qui ne veulent rien dire ! Les Lumis, moins timides, essaient à leur tour. Lola la vache croit que c'est une nouvelle chanson, et elle se met à danser.",
+  "file": "parcours/173b9e6da845088fd03c.mp3",
+  "text": "Les Lumis veulent apprendre la langue secrète des licornes. Paillette leur montre : elle hennit, elle souffle par les naseaux, elle dit de drôles de mots. Ce sont des mots inventés, qui ne veulent rien dire ! Les Lumis essaient à leur tour. Lola la vache croit que c'est une chanson : elle rit et danse.",
   "kind": "narration",
   "day": 13,
-  "seconds": 17.01,
-  "heard": "Les Lumi veulent apprendre la langue secrète des licornes. Payet leur montre. Elle aignit, elle glousse, elle dit de drôles de mots. Ce sont des mots inventés, qui ne veulent rien dire. Les Lumi, moins timides, essaient à leur tour. Lola Lavage croit que c'est une nouvelle chanson, et elle se met à danser.",
-  "similarity": 0.22,
+  "seconds": 16.93,
+  "heard": "Les Lumi veulent apprendre la langue secrète des licornes. Payette leur montre. Elle aignit, elle souffle par les naso, elle dit de drôles de mots. Ce sont des mots inventés, qui ne veulent rien dire. Les Lumi essaient à leur tour. Lola Lavage croit que c'est une chanson. Elle rit et danse.",
+  "similarity": 0.72,
   "problems": [
-   "heard « Les Lumi veulent apprendre la langue secrète des licornes. Payet leur montre. Elle aignit, elle glousse, elle dit de drôles de mots. Ce sont des mots inventés, qui ne veulent rien dire. Les Lumi, moins timides, essaient à leur tour. Lola Lavage croit que c'est une nouvelle chanson, et elle se met à danser. »"
+   "heard « Les Lumi veulent apprendre la langue secrète des licornes. Payette leur montre. Elle aignit, elle souffle par les naso, elle dit de drôles de mots. Ce sont des mots inventés, qui ne veulent rien dire. Les Lumi essaient à leur tour. Lola Lavage croit que c'est une chanson. Elle rit et danse. »"
   ]
  },
  "PQ:013": {
@@ -2558,13 +2558,13 @@
   "problems": []
  },
  "PT:013": {
-  "file": "parcours/bf00f6eb6f93bfb0dc2a.mp3",
-  "text": "Les mots de licorne",
+  "file": "parcours/8ca6e765b2549f58fbd7.mp3",
+  "text": "La langue secrète des licornes",
   "kind": "title",
   "day": 13,
-  "seconds": 1.49,
-  "heard": "Les mots de l'icorne",
-  "similarity": 0.97,
+  "seconds": 2.12,
+  "heard": "La langue secrète des licorne",
+  "similarity": 0.98,
   "problems": []
  },
  "PVW:013": {
@@ -2872,22 +2872,22 @@
   "problems": []
  },
  "PM:015": {
-  "file": "parcours/1f6031b5e16b5e138545.mp3",
-  "text": "Voici la lettre s. Elle siffle comme un serpent :",
+  "file": "parcours/eec5b0a9c780b994bae8.mp3",
+  "text": "Voici la lettre s. Elle siffle comme un serpent. Écoute :",
   "kind": "model",
   "day": 15,
-  "seconds": 3.55,
-  "heard": "Voici la lettre S. Elle siffle comme un serpent.",
+  "seconds": 4.21,
+  "heard": "Voici la lettre S, elle siffle comme un serpent. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
  "PM:015b": {
-  "file": "parcours/18ff5ebac7b26ab5d83b.mp3",
-  "text": "Écoute :",
+  "file": "parcours/cc271535be4e72288357.mp3",
+  "text": "Maintenant, elle glisse jusqu'au son a. Écoute :",
   "kind": "model",
   "day": 15,
-  "seconds": 0.84,
-  "heard": "Écoute.",
+  "seconds": 3.24,
+  "heard": "Maintenant, elle glisse jusqu'au son \"A\". Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -2902,13 +2902,13 @@
   "problems": []
  },
  "PN:015": {
-  "file": "parcours/ffdf70e8c18946e86e8d.mp3",
-  "text": "À l'entrée de la forêt, les lanternes accrochées aux arbres sont toutes éteintes. Paillette hésite. Soudain, une petite voix siffle dans les feuilles : c'est Sami, un serpent tout gentil. Il veut lui montrer le sentier. Sur sa tête, un Lumi siffle avec lui. Paillette le caresse du bout du museau, et la première lanterne s'allume.",
+  "file": "parcours/2f9d5014071477e752ba.mp3",
+  "text": "À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Soudain, une petite voix siffle dans les feuilles : c'est Sami, un serpent tout gentil. Il rit et lui montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle :",
   "kind": "narration",
   "day": 15,
-  "seconds": 19.33,
-  "heard": "A l'entrée de la forêt, les lanternes accrochées aux arbres sont toutes éteintes. Payet hésite. Soudain, une petite voix siffle dans les feuilles. \"C'est Samy, un serpent tout gentil. Il veut lui montrer le sentier. Sur sa tête, un lumi siffle avec lui. Payet le caresse du bout du museau et la première lanterne s'allume.\"",
-  "similarity": 0.96,
+  "seconds": 17.01,
+  "heard": "A l'entrée de la forêt, les lanternes sont toutes éteintes. Payet nous se pas entrer. Soudain, une petite voix siffle dans les feuilles. C'est Samy, un serpent tout gentil. Il rit et lui montre le sentier. La première lanterne s'allume et sur la tête de Samy, un lumis siffle.",
+  "similarity": 0.89,
   "problems": []
  },
  "PO:fc5ed9f5c6": {
@@ -2972,13 +2972,13 @@
   "problems": []
  },
  "PT:015": {
-  "file": "parcours/625308f4390a9367d088.mp3",
-  "text": "Le serpent de la forêt",
+  "file": "parcours/a4fbf4059e696f0ddf28.mp3",
+  "text": "Sami le serpent",
   "kind": "title",
   "day": 15,
-  "seconds": 1.72,
-  "heard": "le serpent de la forêt.",
-  "similarity": 1.0,
+  "seconds": 1.65,
+  "heard": "Samy le serpent",
+  "similarity": 0.93,
   "problems": []
  },
  "PVW:015": {
@@ -3076,22 +3076,22 @@
   "problems": []
  },
  "PM:016": {
-  "file": "parcours/3be127e2e17e36e27451.mp3",
-  "text": "Voici la lettre f. Pose tes dents sur ta lèvre et souffle :",
+  "file": "parcours/bea7d4638978f3223483.mp3",
+  "text": "Voici la lettre f. Pose tes dents sur ta lèvre et souffle. Écoute :",
   "kind": "model",
   "day": 16,
-  "seconds": 4.13,
-  "heard": "Voici la lettre F. Pose tes dents sur ta lèvre et souffle.",
+  "seconds": 4.91,
+  "heard": "Voici la lettre F. Pose tes dents sur ta lèvre et souffle. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
  "PM:016b": {
-  "file": "parcours/e8041d584d5176d1c7f2.mp3",
-  "text": "Écoute :",
+  "file": "parcours/9c4639b9fa85e2370a9d.mp3",
+  "text": "Maintenant, elle glisse jusqu'au son i. Écoute :",
   "kind": "model",
   "day": 16,
-  "seconds": 0.84,
-  "heard": "Écoute.",
+  "seconds": 3.24,
+  "heard": "Maintenant, elle glisse jusqu'au son \"i\". Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -3116,13 +3116,13 @@
   "problems": []
  },
  "PN:016": {
-  "file": "parcours/9f503d9c84e787caa545.mp3",
-  "text": "Un petit vent se lève dans la forêt. Fifi la fourmi a peur : elle s'accroche à une feuille… qui s'envole ! La feuille tourne, tourne, et Fifi atterrit dans la crinière de Paillette. Là, bien au chaud, elle trouve un Lumi qui souffle comme le vent. Fifi n'a plus peur du tout. Elle rit.",
+  "file": "parcours/ee66cd0163944bc7d355.mp3",
+  "text": "Un petit vent se lève dans la forêt. Fifi la fourmi a peur : elle s'accroche à une feuille… qui s'envole ! La feuille tourne, tourne, et Fifi tombe dans la crinière de Paillette. Elle n'a plus peur du tout, elle rit. Là, bien au chaud, un Lumi souffle comme le vent :",
   "kind": "narration",
   "day": 16,
-  "seconds": 18.13,
-  "heard": "un petit vent se lève dans la forêt. Fifi l'a fourmi à peur, elle s'accroche à une feuille qui s'envole. La feuille tourne, tourne, et Fifi atterrit dans la crinière de paillettes. Là, bien au chaud, elle trouve un lumi qui souffle comme le vent. Fifi n'a plus peur du tout, elle rit.",
-  "similarity": 0.96,
+  "seconds": 17.01,
+  "heard": "Un petit vent se lève dans la forêt. Fifi l'a fourmi à peur. Elle s'accroche à une feuille. \"Qui s'en vole ?\" La feuille tourne, tourne, et Fifi tombe dans la crinière de paillettes. \"Elle n'a plus peur du tout, elle rit !\" Là, bien au chaud, un lumi souffle comme le vent.",
+  "similarity": 0.95,
   "problems": []
  },
  "PO:b22c6742dd": {
@@ -3178,13 +3178,13 @@
   "problems": []
  },
  "PT:016": {
-  "file": "parcours/60125c7d7fb1558af005.mp3",
-  "text": "Le souffle du vent",
+  "file": "parcours/aece3cd9bcb6dbda8a57.mp3",
+  "text": "Fifi et le vent",
   "kind": "title",
   "day": 16,
-  "seconds": 1.49,
-  "heard": "Le souffle du vent",
-  "similarity": 1.0,
+  "seconds": 1.57,
+  "heard": "Fifi est le vent.",
+  "similarity": 0.97,
   "problems": []
  },
  "PVW:016": {
@@ -3304,13 +3304,13 @@
   "problems": []
  },
  "PN:017": {
-  "file": "parcours/706a794c91f999906138.mp3",
-  "text": "Sur le sentier, Paillette découvre de drôles de traces : de toutes petites, et de grosses traces de sabots. Elle les suit, le nez au sol, sous les lanternes. Les petites traces mènent à Fifi, couverte de boue. Les grosses traces… mènent à Paillette elle-même ! Elle a tourné en rond autour d'un arbre.",
+  "file": "parcours/2a48cc55462ec15bd873.mp3",
+  "text": "Sur le sentier, Paillette découvre de drôles de traces : de toutes petites, et de grosses traces de sabots. Elle les suit, le nez au sol, sous les lanternes. Les petites traces mènent à Fifi, couverte de boue. Les grosses traces… mènent à Paillette elle-même ! Elle tombe à la renverse de surprise.",
   "kind": "narration",
   "day": 17,
-  "seconds": 18.44,
-  "heard": "Sur le sentier, Payette découvre de drôles de traces, de toutes petites et de grosses traces de sabots. Elle les suit, le nez au sol, sous les lanternes. Les petites traces mènent à Fifi, couverte debout. Les grosses traces mènent à Payette elle-même. Elle a tourné en rond autour d'un arbre.",
-  "similarity": 0.98,
+  "seconds": 18.21,
+  "heard": "Sur le sentier, Payette découvre de drôles de traces, de toutes petites et de grosses traces de sabots. Elle les suit, le néo sol, sous les lanternes. Les petites traces mènent à Fifi, couverte debout. Les grosses traces mènent à Payette elle-même. Elles tombent à la renverse de surprise.",
+  "similarity": 0.96,
   "problems": []
  },
  "PQ:017": {
@@ -3354,12 +3354,12 @@
   "problems": []
  },
  "PT:017": {
-  "file": "parcours/0fdd25235416a2c9a3be.mp3",
-  "text": "Sur le sol",
+  "file": "parcours/7d782a10960509fd4663.mp3",
+  "text": "Les traces sur le sol",
   "kind": "title",
   "day": 17,
-  "seconds": 1.15,
-  "heard": "sur le sol.",
+  "seconds": 1.65,
+  "heard": "Les traces sur le sol.",
   "similarity": 1.0,
   "problems": []
  },
@@ -3408,22 +3408,22 @@
   "problems": []
  },
  "PM:018": {
-  "file": "parcours/c29ca76a5887395cdf87.mp3",
-  "text": "Voici la lettre n. Le son passe par le nez :",
+  "file": "parcours/05ddf0cb933ef2e689be.mp3",
+  "text": "Voici la lettre n. Le son passe par le nez. Écoute :",
   "kind": "model",
   "day": 18,
-  "seconds": 3.4,
-  "heard": "Voici la lettre N. Le son passe par le nez.",
+  "seconds": 4.05,
+  "heard": "Voici la lettre N. Le son passe par le nez. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
  "PM:018b": {
-  "file": "parcours/dfe1a175e73526f585af.mp3",
-  "text": "Écoute :",
+  "file": "parcours/e2391107188a4571cc1c.mp3",
+  "text": "Maintenant, elle glisse jusqu'au son i. Écoute :",
   "kind": "model",
   "day": 18,
-  "seconds": 0.84,
-  "heard": "Écoute.",
+  "seconds": 3.24,
+  "heard": "Maintenant, elle glisse jusqu'au son \"i\". Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -3438,12 +3438,12 @@
   "problems": []
  },
  "PN:018": {
-  "file": "parcours/e60c192c27dc460b84ca.mp3",
-  "text": "Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid au pied d'un arbre. Elle apporte de la mousse, Fifi apporte des plumes. Mais quand Nono se couche, toutes les plumes restent accrochées à ses piquants ! Il ressemble à un petit oiseau. Au fond du nid, un Lumi chante par le nez.",
+  "file": "parcours/1e171c8f37e0ff38c161.mp3",
+  "text": "Nono le hérisson a froid la nuit. Paillette l'aide à faire un nid au pied d'un arbre. Elle apporte de la mousse, Fifi apporte des plumes. Mais toutes les plumes restent accrochées à ses piquants ! Il ressemble à un petit oiseau, et il rit. Au fond du nid, un Lumi chante par le nez :",
   "kind": "narration",
   "day": 18,
-  "seconds": 16.77,
-  "heard": "Nono le hérisson à froid la nuit. Payette l'aide à faire un nid au pied d'un arbre. Elle apporte de la mousse, Fifi apporte des plumes. Mais quand Nono se couche, toutes les plumes restent accrochées à ses picants. Il ressemble à un petit oiseau. Au fond du nid, un lumis chante par le nez.",
+  "seconds": 16.43,
+  "heard": "Nono le hérisson à froid la nuit. Payette l'aide à faire un nid au pied d'un arbre. Elle apporte de la mousse, Fifi apporte des plumes. Mais toutes les plumes restent accrochées à ses picants. Il ressemble à un petit oiseau. Et il rit. Au fond du nid, un lumi chante par le nez.",
   "similarity": 0.92,
   "problems": []
  },
@@ -3612,16 +3612,14 @@
   "problems": []
  },
  "PM:019b": {
-  "file": "parcours/9861de5905fd756879dc.mp3",
-  "text": "Le, me, ne.",
+  "file": "parcours/78943526a039dd58c5d7.mp3",
+  "text": "On l'entend dans le lama, et dans le menu. Écoute :",
   "kind": "model",
   "day": 19,
-  "seconds": 2.04,
-  "heard": "le, no, no",
-  "similarity": 0.62,
-  "problems": [
-   "heard « le, no, no »"
-  ]
+  "seconds": 3.24,
+  "heard": "On l'entend dans le lama et dans le menu. Écoute.",
+  "similarity": 1.0,
+  "problems": []
  },
  "PO:14f345b58e": {
   "file": "parcours/3b1b1145c4c52ee13859.mp3",
@@ -3634,12 +3632,12 @@
   "problems": []
  },
  "PM:019": {
-  "file": "parcours/0f814ca44bd81cd050fc.mp3",
-  "text": "Voici e, sans accent. Dans « le », « me » et « ne », il fait un tout petit son :",
+  "file": "parcours/7dc6a525b4dcfe55aa1f.mp3",
+  "text": "Voici la lettre e, sans accent. Dans le petit mot le, elle fait un tout petit son, très doux. Écoute :",
   "kind": "model",
   "day": 19,
-  "seconds": 6.03,
-  "heard": "Voici E sans accent. Dans le, me et ne, il fait un tout petit son.",
+  "seconds": 7.08,
+  "heard": "Voici la lettre E sans accent. Dans le petit mot le, elle fait un tout petit son très doux. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -3654,13 +3652,13 @@
   "problems": []
  },
  "PN:019": {
-  "file": "parcours/b02307a91ebe0fc353f4.mp3",
-  "text": "Rémi le lama a suivi Paillette jusque dans la forêt. Il a tant marché sur le sentier qu'il a mal aux pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit Lumi se réveille. Il chante si bas qu'on l'entend à peine.",
+  "file": "parcours/cd4b314609cf3830052e.mp3",
+  "text": "Rémi le lama a suivi Paillette jusque dans la forêt. Il a tant marché sur le sentier qu'il a mal aux pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit Lumi se réveille. Il chante si bas qu'on l'entend à peine :",
   "kind": "narration",
   "day": 19,
-  "seconds": 16.43,
-  "heard": "Rémi le lama a suivi Paillette jusque dans la forêt. Il a tant marché sur le sentier qu'il a mal aux pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit lumi se réveille. Il chante si bas qu'on l'entend à peine.",
-  "similarity": 1.0,
+  "seconds": 16.51,
+  "heard": "Rémi Le Lama a suivi Payet jusque dans la forêt. Il a tant marché sur le sentier qu'il a mal aux pattes. Payet lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit lumi se réveille. Il chante si bas qu'on l'entend à peine.",
+  "similarity": 0.96,
   "problems": []
  },
  "PO:d47e96bfc0": {
@@ -3714,12 +3712,12 @@
   "problems": []
  },
  "PT:019": {
-  "file": "parcours/bfceb7ca822154474155.mp3",
-  "text": "La petite lettre e",
+  "file": "parcours/311e6b02987ced96cb9b.mp3",
+  "text": "Le tout petit Lumi",
   "kind": "title",
   "day": 19,
   "seconds": 1.72,
-  "heard": "la petite lettre E.",
+  "heard": "Le tout petit lumi.",
   "similarity": 1.0,
   "problems": []
  },
@@ -3824,13 +3822,13 @@
   "problems": []
  },
  "PN:020": {
-  "file": "parcours/1cec0df354ec756c63d6.mp3",
-  "text": "Au carrefour, trois sentiers partent dans la forêt. Sur un arbre, Nina la chouette a laissé un message : « Suivez l'odeur des fraises ! » Paillette renifle le premier sentier : ça sent la menthe. Le deuxième sent les cailloux mouillés. Le troisième sent la fraise ! Nono pique une fraise avec ses piquants, pour la route.",
+  "file": "parcours/96b07ac3fee1ab0d1f34.mp3",
+  "text": "Au carrefour, trois sentiers partent dans la forêt. Nina la chouette hulule du haut d'un arbre : « Suivez l'odeur des fraises ! » Paillette renifle : le premier sentier sent la menthe, le deuxième les cailloux mouillés, le troisième la fraise. C'est le chemin du lac ! Nono pique une fraise avec ses piquants et file.",
   "kind": "narration",
   "day": 20,
-  "seconds": 19.15,
-  "heard": "Au carrefour, trois centiers partent dans la forêt. Sur un arbre, Nina la chouette a laissé un message. Suivez l'odeur des fraises. Payette renifle le premier sentier. Ça sent la menthe. Le deuxième sent les cailloux mouillés. Le troisième sent la fraise. Nono pique une fraise avec ses picants. Pour la route.",
-  "similarity": 0.93,
+  "seconds": 18.68,
+  "heard": "Au carrefour, trois centiers partent dans la forêt. Nina la chouette ulule du haut d'un arbre. Suivez l'odeur des fraises ! Paillettes renifle. Le premier sentier sent la menthe. Le deuxième les cailloux mouillés. Le troisième la fraise. C'est le chemin du lac ! Nono pique une fraise avec ses picants et file.",
+  "similarity": 0.95,
   "problems": []
  },
  "PO:c92dbca085": {
@@ -3938,22 +3936,22 @@
   "problems": []
  },
  "PM:021b": {
-  "file": "parcours/71bfc4702f357c3461d3.mp3",
-  "text": "comme pour dire « chut ». Écoute :",
+  "file": "parcours/14b3a40a4f9b084f6648.mp3",
+  "text": "Maintenant, ce son glisse jusqu'au a. Écoute :",
   "kind": "model",
   "day": 21,
-  "seconds": 2.69,
-  "heard": "Comme pour dire chute. Écoute.",
-  "similarity": 0.98,
+  "seconds": 3.4,
+  "heard": "Maintenant, ce son glisse jusqu'au A. Écoute.",
+  "similarity": 1.0,
   "problems": []
  },
  "PM:021": {
-  "file": "parcours/6e7bf227dee14a827086.mp3",
-  "text": "Voici c et h, collés ensemble : ch. Deux lettres, un seul son :",
+  "file": "parcours/726b471433cfc6058b06.mp3",
+  "text": "Voici c et h, collés ensemble : ch. Deux lettres, un seul son, comme quand on dit chut. Écoute :",
   "kind": "model",
   "day": 21,
-  "seconds": 5.49,
-  "heard": "Voici C et H, collés ensemble. Cha. Deux lettres, un seul son.",
+  "seconds": 8.05,
+  "heard": "Voici C et H, collés ensemble. Ch. Deux lettres, un seul son, comme quand on dit chute. Écoute.",
   "similarity": 0.99,
   "problems": []
  },
@@ -3968,13 +3966,13 @@
   "problems": []
  },
  "PN:021": {
-  "file": "parcours/926b615a0cc63aa5d86f.mp3",
-  "text": "Chut ! Nina la chouette chuchote un secret à l'oreille de Paillette : la chanson de la forêt est cachée près du lac. Paillette veut garder le secret, mais elle glousse si fort que tous les animaux se retournent ! Un Lumi sort d'une pomme de pin et souffle : chut ! Tout le monde rit, même Nina.",
+  "file": "parcours/d45d0e8cdfe18e79dd84.mp3",
+  "text": "Momo a marché avec Paillette jusqu'au grand arbre. Chut ! Nina la chouette leur chuchote un secret : la chanson de la forêt est cachée près du lac. Paillette glousse si fort que tous les animaux se retournent, et tout le monde rit. Un Lumi sort d'une pomme de pin et souffle :",
   "kind": "narration",
   "day": 21,
-  "seconds": 17.79,
-  "heard": "Chut ! Nina la chouette chuchotte un secret à l'oreille de Payette. La chanson de la forêt est cachée près du lac. Payette veut garder le secret, mais elle glousse si fort que tous les animaux se retournent. Un lumi sort d'une pomme de pain et souffle. Chut ! Tout le monde rit, même Nina.",
-  "similarity": 0.98,
+  "seconds": 16.04,
+  "heard": "Momo a marché avec Payette jusqu'au Grand-Arbre. Chut ! Nina la chouette leur chuchote un secret. La chanson de la forêt est cachée près du lac. Payette gloue si fort que tous les animaux se retournent et tout le monde rit. Un lumis sort d'une pomme de pain et souffle.",
+  "similarity": 0.93,
   "problems": []
  },
  "PO:5d52a84098": {
@@ -4070,13 +4068,13 @@
   ]
  },
  "PT:021": {
-  "file": "parcours/5afc57295eef93f6f4cd.mp3",
-  "text": "Le chat chuchote",
+  "file": "parcours/fbecf1380629c18ed33e.mp3",
+  "text": "La chouette chuchote",
   "kind": "title",
   "day": 21,
-  "seconds": 1.72,
-  "heard": "Le chat chuchotte.",
-  "similarity": 0.97,
+  "seconds": 1.65,
+  "heard": "La chouette chuchotte",
+  "similarity": 0.98,
   "problems": []
  },
  "PVW:021": {
@@ -4182,22 +4180,22 @@
   "problems": []
  },
  "PM:022b": {
-  "file": "parcours/67abffd347787b163f8f.mp3",
-  "text": "comme le loup qui hurle. Écoute :",
+  "file": "parcours/3da6ae1ccde0d8e9d7f8.mp3",
+  "text": "Maintenant, écoute le mot loup, son après son :",
   "kind": "model",
   "day": 22,
-  "seconds": 2.43,
-  "heard": "comme le \"lou qui hurle\". Écoute.",
-  "similarity": 0.98,
+  "seconds": 3.47,
+  "heard": "Maintenant, écoute le mot \"loup\", son après son.",
+  "similarity": 1.0,
   "problems": []
  },
  "PM:022": {
-  "file": "parcours/ced2773d2b4673d44836.mp3",
-  "text": "Voici o et u, collés ensemble : ou. Deux lettres, un seul son :",
+  "file": "parcours/4236087cbeb353ff4630.mp3",
+  "text": "Voici o et u, collés ensemble : ou. Deux lettres, un seul son, comme le loup qui hurle. Écoute :",
   "kind": "model",
   "day": 22,
-  "seconds": 5.41,
-  "heard": "Voici « O » et « U » collés ensemble. Où ? Deux lettres, un seul son.",
+  "seconds": 7.55,
+  "heard": "Voici \"o\" et \"u\" collés ensemble. \"U\" deux lettres, un seul son, comme le \"lu\" qui hurle. Écoute.",
   "similarity": 0.98,
   "problems": []
  },
@@ -4222,15 +4220,15 @@
   "problems": []
  },
  "PN:022": {
-  "file": "parcours/b106f33ae24a04f46f17.mp3",
-  "text": "Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant : « Ouh là là ! » Paillette veut l'arrêter, mais le chou la renverse comme une quille. Il roule, roule, et se cogne contre un arbre. Dedans, un Lumi tout étourdi hurle comme un petit loup.",
+  "file": "parcours/1192921a5713513a8689.mp3",
+  "text": "Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant : « Ouh là là ! » Paillette veut l'arrêter, mais le chou la renverse comme une quille. Il roule, roule, et se cogne contre un arbre. Dedans, un Lumi tout étourdi hurle comme un petit loup :",
   "kind": "narration",
   "day": 22,
-  "seconds": 16.51,
-  "heard": "Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant \"oula la !\" Payette veut l'arrêter mais le chou la renverse comme une quille. Il roule, roule et se cogne contre un arbre. Dedans, un lumi tout étourdit hurle comme un petit loup.",
+  "seconds": 16.85,
+  "heard": "Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant \"Oulala !\" Payet veut l'arrêter, mais le chou la renverse comme une quille. Il roule, roule et se cogne contre un arbre. Dedans, un lumi tout étourdit hurle comme un petit loup.",
   "similarity": 0.34,
   "problems": [
-   "heard « Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant \"oula la !\" Payette veut l'arrêter mais le chou la renverse comme une quille. Il roule, roule et se cogne contre un arbre. Dedans, un lumi tout étourdit hurle comme un petit loup. »"
+   "heard « Un énorme chou descend la colline à toute vitesse. Momo court derrière en criant \"Oulala !\" Payet veut l'arrêter, mais le chou la renverse comme une quille. Il roule, roule et se cogne contre un arbre. Dedans, un lumi tout étourdit hurle comme un petit loup. »"
   ]
  },
  "PQ:022": {
@@ -4274,13 +4272,13 @@
   "problems": []
  },
  "PT:022": {
-  "file": "parcours/2f00f9602fef02bf124a.mp3",
-  "text": "Deux lettres, un son : ou",
+  "file": "parcours/cf1f7de34c2f6f5fcafe.mp3",
+  "text": "Le chou qui roule",
   "kind": "title",
   "day": 22,
-  "seconds": 2.35,
-  "heard": "de l'être un son ou",
-  "similarity": 0.83,
+  "seconds": 1.49,
+  "heard": "Le chou qui roule.",
+  "similarity": 1.0,
   "problems": []
  },
  "PVW:022": {
@@ -4404,22 +4402,22 @@
   ]
  },
  "PN:023": {
-  "file": "parcours/a02151dcf392db543f10.mp3",
-  "text": "Léon, un loup très gentil, joue à cache-cache avec Lulu et Paillette. C'est Léon qui compte. Lulu se cache derrière un mur, près du gros chou. Paillette, elle, choisit une cachette derrière un tout petit arbre… mais sa corne et sa queue dépassent ! Léon la trouve tout de suite, et ils rient aux éclats.",
+  "file": "parcours/5002efcfe588876d9e91.mp3",
+  "text": "Léon, un loup très gentil, joue à cache-cache avec Lulu et Paillette. Lulu est venu de la prairie avec Rémi. Léon compte. Lulu se cache derrière un mur, près du gros chou qui a roulé. Paillette choisit une cachette derrière un tout petit arbre… mais sa corne dépasse ! Léon la trouve tout de suite.",
   "kind": "narration",
   "day": 23,
-  "seconds": 17.79,
-  "heard": "Léon, un loup très gentil, joue à cache-cache avec Lulu et Payette. C'est Léon qui compte. Lulu se cache derrière un mur, près du gros chou. Payette, elle, choisit une cachette derrière un tout petit arbre. Mais sa corne et sa queue dépassent ! Léon la trouve tout de suite et il rie aux éclats.",
-  "similarity": 0.97,
+  "seconds": 18.29,
+  "heard": "Léon, un loup très gentil, joue à cache-cache avec Lulut et Payette. Lulut est venu de la prairie avec Rémi. Léon compte. Lulut se cache derrière un mur, près du gros chou qui a roulé. Payette choisit une cachette derrière un tout petit arbre. Mais sa corne dépasse ! Léon la trouve tout de suite.",
+  "similarity": 0.75,
   "problems": []
  },
  "PM:023": {
-  "file": "parcours/a74a3e076e75640cacda.mp3",
-  "text": "Écoute bien : « lu »… « lou ». « mu »… « mou ». Avec u, les lèvres sont en avant, toutes petites, comme pour siffler. Avec ou, la bouche fait un grand rond, comme le loup qui hurle.",
+  "file": "parcours/d5c6034f6571eecaed1b.mp3",
+  "text": "Écoute bien :",
   "kind": "model",
   "day": 23,
-  "seconds": 12.67,
-  "heard": "Écoute bien, \"lu\" \"lou\", \"mu\" \"mou\". Avec \"u\", les lèvres sont en avant, toutes petites, comme pour siffler. Avec \"u\", la bouche fait un grand rond, comme le loup qui hurle.",
+  "seconds": 0.91,
+  "heard": "Écoute bien.",
   "similarity": 1.0,
   "problems": []
  },
@@ -4474,13 +4472,13 @@
   "problems": []
  },
  "PT:023": {
-  "file": "parcours/073c6b40e2074f5bbb72.mp3",
-  "text": "Le loup ou la tortue ?",
+  "file": "parcours/eeee569e0129405b2ca1.mp3",
+  "text": "Lulu ou le loup ?",
   "kind": "title",
   "day": 23,
-  "seconds": 1.88,
-  "heard": "le loup ou la tortue.",
-  "similarity": 1.0,
+  "seconds": 1.65,
+  "heard": "L'Evrulu ou le Loup ?",
+  "similarity": 0.88,
   "problems": []
  },
  "PVW:023": {
@@ -4582,22 +4580,22 @@
   "problems": []
  },
  "PM:024": {
-  "file": "parcours/e8d7d33643fed00b5382.mp3",
-  "text": "Voici la lettre v. Comme f, mais ta gorge vibre :",
+  "file": "parcours/b9276346624a44df48d9.mp3",
+  "text": "Voici la lettre v. Elle ressemble au son de f, mais ta gorge vibre. Pose ta main sur ta gorge ! Écoute :",
   "kind": "model",
   "day": 24,
-  "seconds": 4.21,
-  "heard": "Voici la lettre V comme F mais est à gorge vibre.",
-  "similarity": 0.95,
+  "seconds": 6.92,
+  "heard": "Voici la lettre V. Elle ressemble au son de F, mais ta gorge vibre. Pose ta main sur ta gorge. Écoute.",
+  "similarity": 1.0,
   "problems": []
  },
  "PM:024b": {
-  "file": "parcours/468bea6bdfe2bcb39cf0.mp3",
-  "text": "Pose ta main sur ta gorge ! Écoute :",
+  "file": "parcours/bb5c81bf10400fe3dbf4.mp3",
+  "text": "Maintenant, elle glisse jusqu'au son a. Écoute :",
   "kind": "model",
   "day": 24,
-  "seconds": 2.35,
-  "heard": "Pose ta main sur ta gorge. Écoute.",
+  "seconds": 3.24,
+  "heard": "Maintenant, elle glisse jusqu'au son \"A\". Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -4612,13 +4610,13 @@
   "problems": []
  },
  "PN:024": {
-  "file": "parcours/5546f18b89ba6b51d724.mp3",
-  "text": "Sous les fougères, Paillette trouve un vieux vélo couvert de boue. Un grand cheval arrive et le lave avec sa langue. Beurk ! Le vélo brille comme neuf. Paillette veut l'essayer. Mais une licorne sur un vélo, ça zigzague, ça vacille… Elle finit dans un buisson, d'où s'envole un Lumi qui vibre de rire.",
+  "file": "parcours/9aa7c001f27628960578.mp3",
+  "text": "Sous les fougères, Paillette trouve un vieux vélo couvert de boue. Un grand cheval le lave avec sa langue. Beurk ! Le vélo brille. Paillette l'essaie : ça zigzague, ça vacille… Elle tombe à la renverse dans un buisson, toute étourdie. Un Lumi en sort et vibre de rire :",
   "kind": "narration",
   "day": 24,
-  "seconds": 18.99,
-  "heard": "Sous les fougères, Payette trouve un vieux vélo couvert debout. Un grand cheval arrive et le lave avec sa langue. Burk ! Le vélo brille comme neuf. Payette veut l'essayer. Mais une licorne sur un vélo, sa zigzag, sa vacille, elle finit dans un buisson, douce en vol un lumis qui vibre de rire.",
-  "similarity": 0.88,
+  "seconds": 17.63,
+  "heard": "Sous les fougères, Payette trouve un vieux vélo couvert debout. Un grand cheval le lave avec sa langue. Berc ! Le vélo brille. Payette l'essaie. Sa zigzag, sa vacille. Elle tombe à la renverse dans un buisson tout étourdi. Un lit en sort et vibre de rire.",
+  "similarity": 0.81,
   "problems": []
  },
  "PO:58773ad2c0": {
@@ -4778,12 +4776,12 @@
   "problems": []
  },
  "PM:025": {
-  "file": "parcours/f80d29c590fd980f150e.mp3",
-  "text": "Voici deux petits mots très utiles. Le premier relie deux choses, comme dans « Momo et Lulu » : il se lit",
+  "file": "parcours/c784f2867f6644ef05fe.mp3",
+  "text": "Voici deux petits mots très utiles. Le premier, et, relie deux choses, comme dans Momo et Lulu : son t ne se dit pas, il dort. Le deuxième, est, comme dans le chou est mou : son s et son t dorment tous les deux.",
   "kind": "model",
   "day": 25,
-  "seconds": 6.92,
-  "heard": "Voici deux petits mots très utiles. Le premier relit deux choses, comme dans \"Momo et Lulu\", \"il se lit\".",
+  "seconds": 14.92,
+  "heard": "Voici deux petits mots très utiles. Le premier est \"relis deux choses\", comme dans \"momo\" et \"lulu\". \"Son T ne se dit pas, il dort\". Le deuxième est \"comme dans le chou et mou\". \"Son S et son T dorment tous les deux\".",
   "similarity": 0.99,
   "problems": []
  },
@@ -4818,13 +4816,13 @@
   "problems": []
  },
  "PN:025": {
-  "file": "parcours/3a476c11f5e74b59827a.mp3",
-  "text": "Le gros chou est tout mou. Momo et Lulu en font un oreiller pour la sieste. Momo est ravi. Paillette s'allonge à côté, bâille très fort… et avale une mouche ! Hic ! Elle a le hoquet. Tout le monde s'endort, sauf Paillette, qui fait hic, hic, pendant toute la sieste, et ça fait rire les oiseaux.",
+  "file": "parcours/573df87213cb1dea600b.mp3",
+  "text": "Le gros chou est tout mou. Momo et Lulu en font un oreiller pour la sieste. Momo est ravi. Paillette s'allonge à côté et s'endort la première. Elle ronfle si fort que le chou tremble ! Momo et Lulu ouvrent un œil, se regardent… et éclatent de rire.",
   "kind": "narration",
   "day": 25,
-  "seconds": 18.6,
-  "heard": "Le gros chou est tout mou. Momo et Lulu en font un oreiller pour la sieste. Momo est ravi. Payette s'allonge à côté, batille très fort et avale une mouche ! Elle allait au quai. Tout le monde s'endort, sauf Payette qui fait \"Hic, Hic\" pendant toute la sieste et ça fait rire les oiseaux.",
-  "similarity": 0.92,
+  "seconds": 16.51,
+  "heard": "Le gros chou est tout mou. Momo et Lulu en font un orier pour la sieste. Momo est ravi. Payette s'allonge à côté et s'endort la première. Elle ronfle si fort que le chou tremble ! Momo et Lulu ouvrent un œil, se regardent et éclatent de rire.",
+  "similarity": 0.98,
   "problems": []
  },
  "PO:c16333bbf2": {
@@ -4938,13 +4936,13 @@
   "problems": []
  },
  "PT:025": {
-  "file": "parcours/32aead288fc42529afef.mp3",
-  "text": "Les petits mots et, est",
+  "file": "parcours/5e72718f10bf6ad33e6b.mp3",
+  "text": "Le chou est mou",
   "kind": "title",
   "day": 25,
-  "seconds": 2.35,
-  "heard": "Les petits mots est est",
-  "similarity": 0.98,
+  "seconds": 1.57,
+  "heard": "Le sous est mou.",
+  "similarity": 0.87,
   "problems": []
  },
  "PW:est": {
@@ -5034,13 +5032,13 @@
   "problems": []
  },
  "PN:026": {
-  "file": "parcours/e6ad15e1f8275f9f02a5.mp3",
-  "text": "Au carrefour des fougères, un message de Nina pend au bout d'une branche. Paillette le regarde… mais elle le tient à l'envers ! Le cheval le retourne, et il le lit tout haut : « La chanson de la forêt dort près du lac. » Le cheval est ravi, Momo rit, et Paillette rougit sous sa crinière.",
+  "file": "parcours/d232710d5e8a7be3380a.mp3",
+  "text": "Au carrefour des fougères, un message de Nina pend au bout d'une branche. Paillette le regarde… mais elle le tient à l'envers ! Le cheval le retourne et le lit : « Au lac, cherchez les grenouilles ! » Le cheval est ravi, Momo rit, et Paillette zigzague de joie jusqu'au sentier.",
   "kind": "narration",
   "day": 26,
-  "seconds": 17.79,
-  "heard": "Au carrefour des fougères, un message de Nina penne au bout d'une branche. Payette le regarde, mais elle le tient à l'envers. Le cheval le retourne et il le lit tout haut. La chanson de la forêt dort près du lac. Le cheval est ravi, momori, et Payette rougit sous sa crinière.",
-  "similarity": 0.95,
+  "seconds": 16.77,
+  "heard": "Au carrefour des fougères, un message de Nina penne au bout d'une branche. Payette le regarde, mais elle le tient à l'envers. Le cheval le retourne et le lit. Au lac, cherchez les grenouilles. Le cheval est ravi, momori, et Payette zigzag de joie jusqu'au sentier.",
+  "similarity": 0.96,
   "problems": []
  },
  "PQ:026": {
@@ -5104,12 +5102,12 @@
   "problems": []
  },
  "PT:026": {
-  "file": "parcours/51999977d9f49158a370.mp3",
-  "text": "Le message dans l'arbre",
+  "file": "parcours/d57ee7dfa95056fea841.mp3",
+  "text": "Le message à l'envers",
   "kind": "title",
   "day": 26,
-  "seconds": 1.65,
-  "heard": "Le message dans l'arbre.",
+  "seconds": 1.57,
+  "heard": "Le message à l'envers",
   "similarity": 1.0,
   "problems": []
  },
@@ -5198,13 +5196,13 @@
   "problems": []
  },
  "PN:027": {
-  "file": "parcours/94a3c9e774b8ecf283d6.mp3",
-  "text": "Au bord du lac, Paillette entend des mots bizarres : des mots de licorne ! Ce sont les grenouilles, assises sur de grandes feuilles. Elles coassent dans la langue secrète et se répondent en chantant. Paillette hennit pour leur répondre. Une grenouille saute de surprise et éclabousse Momo, qui fait une drôle de tête.",
+  "file": "parcours/ea26f2fff532b70d40c7.mp3",
+  "text": "Momo arrive au lac sur le vieux vélo. Au bord de l'eau, Paillette entend des mots de licorne ! Ce sont les grenouilles, qui coassent dans la langue secrète. Paillette hennit pour leur répondre. Une grenouille saute de surprise et éclabousse Momo, qui tombe du vélo, tout étourdi.",
   "kind": "narration",
   "day": 27,
-  "seconds": 17.32,
-  "heard": "Au bord du lac, Payette entend des mots bizarres. Des mots de licorne. Ce sont les grenouilles, assises sur de grandes feuilles. Elles coasent dans la langue secrète et se répondent en chantant. Payette aignit pour leur répondre. Une grenouille saute de surprise et éclabousse Momo qui fait une drôle de tête.",
-  "similarity": 0.96,
+  "seconds": 15.49,
+  "heard": "Momo arrive au lac sur le vieux vélo. Au bord de l'eau, Payette entend des mots de licorne. Ce sont les grenouilles qui coasent dans la langue secrète. Payette aignit pour leur répondre. Une grenouille saute de surprise et éclabousse Momo qui tombe du vélo tout étourdi.",
+  "similarity": 0.95,
   "problems": []
  },
  "PQ:027": {
@@ -5260,12 +5258,12 @@
   ]
  },
  "PT:027": {
-  "file": "parcours/7208eb28abab0f69ba90.mp3",
-  "text": "Les mots inventés du lac",
+  "file": "parcours/6dca69cd8dfea4e18f74.mp3",
+  "text": "Les grenouilles du lac",
   "kind": "title",
   "day": 27,
-  "seconds": 1.88,
-  "heard": "Les mots inventés du lac",
+  "seconds": 1.57,
+  "heard": "Les grenouilles du lac",
   "similarity": 1.0,
   "problems": []
  },
@@ -5594,13 +5592,13 @@
   "problems": []
  },
  "PM:029": {
-  "file": "parcours/bceaac0a47229693cc58.mp3",
-  "text": "Voici la lettre p. Les lèvres se collent, puis s'ouvrent d'un coup :",
+  "file": "parcours/29acde0af4c2e78fa495.mp3",
+  "text": "Voici la lettre p. Tes lèvres se collent, puis s'ouvrent d'un coup, comme une bulle qui éclate. On ne peut pas la chanter toute seule : on l'entend toujours avec un autre son. Écoute :",
   "kind": "model",
   "day": 29,
-  "seconds": 4.21,
-  "heard": "Voici la lettre P. Les lèvres se collent puis s'ouvrent d'un coup",
-  "similarity": 1.0,
+  "seconds": 10.45,
+  "heard": "Voici la lettre P. \"T'élèvres se collent puis s'ouvrent d'un coup, comme une bulle qui éclate. On ne peut pas la chanter toute seule, on l'entend toujours avec un autre son. Écoute.",
+  "similarity": 0.99,
   "problems": []
  },
  "PM:029b": {
@@ -5634,13 +5632,13 @@
   "problems": []
  },
  "PN:029": {
-  "file": "parcours/15ce9de6e1979c59e3f1.mp3",
-  "text": "Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue, entre les fougères géantes. Sur la rive, Papa Ours pédale sur un vieux vélo. Il fait coucou avec ses deux pattes… et plouf ! Il tombe dans l'eau. Un Lumi remonte avec lui, en faisant des bulles : pop, pop !",
+  "file": "parcours/76c21382f1c19af1fcf0.mp3",
+  "text": "Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la rive, Papa Ours zigzague sur un vieux vélo. Il lâche son guidon pour faire coucou… et plouf ! Il tombe dans l'eau. Un Lumi remonte avec lui, en faisant des bulles :",
   "kind": "narration",
   "day": 29,
-  "seconds": 18.52,
-  "heard": "Dans la jungle, la grande cascade ne chante plus. Julie, la loutre, emmène paillettes en pirogues, entre les fougères géantes. Sur l'arrive, Papa ours pédale sur un vieux vélo. Il fait coucou avec ses deux pattes. Et plouf, il tombe dans l'eau. Un lumi remonte avec lui, en faisant des bulles.",
-  "similarity": 0.93,
+  "seconds": 16.27,
+  "heard": "Dans la jungle, la grande cascade ne chante plus. Julie, l'autre, emmène Payette en pirogue. Sur l'arrive, Papa ours zigzag sur un vieux vélo. Il lâche son guidon pour faire coucou. Et plouf, il tombe dans l'eau. Un lumine remonte avec lui, en faisant des bulles.",
+  "similarity": 0.88,
   "problems": []
  },
  "PQ:029": {
@@ -5674,12 +5672,12 @@
   "problems": []
  },
  "PT:029": {
-  "file": "parcours/e48fda5bb35dde4d897f.mp3",
-  "text": "Le plouf de la rivière",
+  "file": "parcours/047c14c047227cffab1d.mp3",
+  "text": "Le plouf de Papa Ours",
   "kind": "title",
   "day": 29,
-  "seconds": 1.72,
-  "heard": "Le plouf de la rivière",
+  "seconds": 1.88,
+  "heard": "Le plouf de papa Ours",
   "similarity": 1.0,
   "problems": []
  },
@@ -5902,13 +5900,13 @@
   "problems": []
  },
  "PT:030": {
-  "file": "parcours/69115264d24f759defbe.mp3",
-  "text": "Les galets polis",
+  "file": "parcours/278bde334ff32351d3c1.mp3",
+  "text": "Les galets de Papi Ours",
   "kind": "title",
   "day": 30,
-  "seconds": 1.41,
-  "heard": "Les Galépollis",
-  "similarity": 0.8,
+  "seconds": 1.88,
+  "heard": "Les galets de Papy-Horse",
+  "similarity": 0.89,
   "problems": []
  },
  "PW:galet": {
@@ -32086,6 +32084,1008 @@
   "day": 100,
   "seconds": 1.96,
   "heard": "Les enfants jouent dans le jardin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:001": {
+  "file": "parcours/8333adbb0c015319e529.mp3",
+  "text": "Dans l'herbe de la prairie, un petit Lumi dort : comment le réveiller ?",
+  "kind": "hook",
+  "day": 1,
+  "seconds": 4.28,
+  "heard": "Dans l'herbe de la prairie, un petit lit d'or. Comment le réveiller ?",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RB:la-pin": {
+  "file": "parcours/38a69a58dc6eda3f56b8.mp3",
+  "text": "la… pin",
+  "kind": "blend",
+  "day": 1,
+  "seconds": 1.8,
+  "heard": "La...Tang",
+  "similarity": 0.62,
+  "problems": [
+   "heard « La...Tang »"
+  ]
+ },
+ "PK:002": {
+  "file": "parcours/fb02988998bd0edca8bb.mp3",
+  "text": "Momo le caneton n'arrête pas de rire : qui le chatouille sous l'aile ?",
+  "kind": "hook",
+  "day": 2,
+  "seconds": 3.79,
+  "heard": "Momo, le canton, n'arrête pas de rire. Qui le châteauille sous l'aile ?",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RB:cha-peau": {
+  "file": "parcours/98abdcaf556c29314277.mp3",
+  "text": "cha… peau",
+  "kind": "blend",
+  "day": 2,
+  "seconds": 1.88,
+  "heard": "Ch...pe...",
+  "similarity": 0.77,
+  "problems": []
+ },
+ "PK:003": {
+  "file": "parcours/d220de7fb17bcbe62066.mp3",
+  "text": "Les Lumis veulent monter dans l'arbre aux étoiles, mais il est bien trop haut !",
+  "kind": "hook",
+  "day": 3,
+  "seconds": 3.87,
+  "heard": "Les Lumi veulent monter dans l'arbre aux étoiles, mais il est bien trop haut.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "RB:l~a": {
+  "file": "parcours/17cb2900198a39ba1fbe.mp3",
+  "text": "llllaaaa",
+  "kind": "blend",
+  "day": 3,
+  "seconds": 1.49,
+  "heard": "La",
+  "similarity": 0.4,
+  "problems": [
+   "heard « La »"
+  ]
+ },
+ "RB:l~i": {
+  "file": "parcours/a5519851a3fbed855427.mp3",
+  "text": "lllliiii",
+  "kind": "blend",
+  "day": 3,
+  "seconds": 1.65,
+  "heard": "Li",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Li »"
+  ]
+ },
+ "RB:é-lé-phant": {
+  "file": "parcours/859d9599e8c56bb20e8a.mp3",
+  "text": "é… lé… phant",
+  "kind": "blend",
+  "day": 4,
+  "seconds": 2.77,
+  "heard": "et les fentes.",
+  "similarity": 0.43,
+  "problems": [
+   "heard « et les fentes. »"
+  ]
+ },
+ "PK:004": {
+  "file": "parcours/a07e5af3b1578a2708b9.mp3",
+  "text": "Paillette va-t-elle réussir à marcher sur le fil, comme Lili la coccinelle ?",
+  "kind": "hook",
+  "day": 4,
+  "seconds": 3.87,
+  "heard": "Payette va-t-elle réussir à marcher sur le fil, comme Lily Lacoxinelle ?",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PK:005": {
+  "file": "parcours/679027debd093f499ed1.mp3",
+  "text": "Qui ronronne comme un chat, tout au fond du ruisseau ?",
+  "kind": "hook",
+  "day": 5,
+  "seconds": 2.77,
+  "heard": "Qui ronronne comme un chat tout au fond du ruisseau ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:r~i": {
+  "file": "parcours/feb1ed7b62abdcd8e0de.mp3",
+  "text": "rrrriiii",
+  "kind": "blend",
+  "day": 5,
+  "seconds": 1.49,
+  "heard": "Riiiii",
+  "similarity": 0.71,
+  "problems": []
+ },
+ "PK:006": {
+  "file": "parcours/48429c26e12201a815e9.mp3",
+  "text": "Momo porte un nouveau collier tout rond, mais pourquoi ce collier bâille-t-il ?",
+  "kind": "hook",
+  "day": 6,
+  "seconds": 4.68,
+  "heard": "Momo porte un nouveau collier touron, mais pourquoi ce collier bat-il ?",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RB:l~o": {
+  "file": "parcours/9e7037aa218c213122ff.mp3",
+  "text": "lllloooo",
+  "kind": "blend",
+  "day": 6,
+  "seconds": 1.49,
+  "heard": "L'or",
+  "similarity": 0.33,
+  "problems": [
+   "heard « L'or »"
+  ]
+ },
+ "RB:r~a": {
+  "file": "parcours/dbeb97ddb5d8f0e79fb5.mp3",
+  "text": "rrrraaaa",
+  "kind": "blend",
+  "day": 6,
+  "seconds": 1.31,
+  "heard": "Rah",
+  "similarity": 0.36,
+  "problems": [
+   "heard « Rah »"
+  ]
+ },
+ "PK:007": {
+  "file": "parcours/6c013fff0a90dec3f930.mp3",
+  "text": "Ce soir, Paillette veut compter les Lumis qui brillent dans l'arbre aux étoiles.",
+  "kind": "hook",
+  "day": 7,
+  "seconds": 4.05,
+  "heard": "Ce soir, Payet veut compter les lumines qui brillent dans l'arbre aux étoiles.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PK:008": {
+  "file": "parcours/016da966adf582bd23a4.mp3",
+  "text": "Pourquoi le vieux moulin de la prairie s'est-il arrêté de tourner ?",
+  "kind": "hook",
+  "day": 8,
+  "seconds": 3.08,
+  "heard": "Pourquoi le vieux moulin de la prairie s'est-il arrêté de tourner ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:l~a~m~a": {
+  "file": "parcours/2d44e2b98925fc59d7dd.mp3",
+  "text": "llllaaaammmmaaaa",
+  "kind": "blend",
+  "day": 8,
+  "seconds": 1.88,
+  "heard": "L'homme",
+  "similarity": 0.26,
+  "problems": [
+   "heard « L'homme »"
+  ]
+ },
+ "RB:m~a": {
+  "file": "parcours/88b8b79e3ed520ee8dd2.mp3",
+  "text": "mmmmaaaa",
+  "kind": "blend",
+  "day": 8,
+  "seconds": 1.57,
+  "heard": "Ma...",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Ma... »"
+  ]
+ },
+ "PK:009": {
+  "file": "parcours/84ff59ea1362ffc591f6.mp3",
+  "text": "Lulu lit une histoire aux fleurs, mais une fleur fait des bisous au lieu d'écouter !",
+  "kind": "hook",
+  "day": 9,
+  "seconds": 4.52,
+  "heard": "Lulu lit une histoire aux fleurs, mais une fleur fait des bisous au lieu d'écouter.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:l~u": {
+  "file": "parcours/5543965ae868cacdf539.mp3",
+  "text": "lllluuuu",
+  "kind": "blend",
+  "day": 9,
+  "seconds": 1.57,
+  "heard": "You.",
+  "similarity": 0.18,
+  "problems": [
+   "heard « You. »"
+  ]
+ },
+ "RB:m~u~r": {
+  "file": "parcours/59c5ae1ee8ecc17d4c69.mp3",
+  "text": "mmmmuuuurrrr",
+  "kind": "blend",
+  "day": 9,
+  "seconds": 1.8,
+  "heard": "Mure",
+  "similarity": 0.38,
+  "problems": [
+   "heard « Mure »"
+  ]
+ },
+ "PK:010": {
+  "file": "parcours/47c92934c2ff705d42fc.mp3",
+  "text": "Un Lumi flotte au milieu de l'étang : comment Paillette va-t-elle l'attraper ?",
+  "kind": "hook",
+  "day": 10,
+  "seconds": 3.87,
+  "heard": "Un lumi flotte au milieu de l'étang. Comment Paillette va-t-elle l'attraper ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PM:010c": {
+  "file": "parcours/11f9719323f51e71cbdd.mp3",
+  "text": "C'est comme au début du prénom de Rémi, le lama.",
+  "kind": "model",
+  "day": 10,
+  "seconds": 2.77,
+  "heard": "C'est comme au début du prénom de Rémi, le Lama.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:r~é": {
+  "file": "parcours/19149edba674017c7392.mp3",
+  "text": "rrrréééé",
+  "kind": "blend",
+  "day": 10,
+  "seconds": 1.41,
+  "heard": "Reign",
+  "similarity": 0.15,
+  "problems": [
+   "heard « Reign »"
+  ]
+ },
+ "RB:é-toile": {
+  "file": "parcours/2f960af4335a40888f05.mp3",
+  "text": "é… toile",
+  "kind": "blend",
+  "day": 10,
+  "seconds": 1.88,
+  "heard": "Et... Toile.",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PK:011": {
+  "file": "parcours/716784efbc09d199ed22.mp3",
+  "text": "Les huit Lumis sont réveillés, mais ils sont trop timides pour chanter ensemble !",
+  "kind": "hook",
+  "day": 11,
+  "seconds": 4.05,
+  "heard": "Les huit lumi sont réveillés, mais ils sont trop timides pour chanter ensemble.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:012": {
+  "file": "parcours/b24c4e44f5d7d702f7dd.mp3",
+  "text": "Pour chanter ensemble, les Lumis ont besoin d'une phrase : qui va la lire ?",
+  "kind": "hook",
+  "day": 12,
+  "seconds": 4.05,
+  "heard": "Pour chanter ensemble, les lumi ont besoin d'une phrase. Qui va la lire ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:013": {
+  "file": "parcours/4337869a12dc91522f76.mp3",
+  "text": "Les Lumis demandent à Paillette de leur apprendre la langue secrète des licornes !",
+  "kind": "hook",
+  "day": 13,
+  "seconds": 4.05,
+  "heard": "Les Lumi demandent à Paillette de leur apprendre la langue secrète des licorne.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:014": {
+  "file": "parcours/9fceac5794cc8fd6a9cf.mp3",
+  "text": "Ce soir, c'est la fête de la prairie : les Lumis vont-ils enfin chanter ensemble ?",
+  "kind": "hook",
+  "day": 14,
+  "seconds": 4.6,
+  "heard": "Ce soir, c'est la fête de la prairie. Les lumi vont-ils enfin chanter ensemble ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:015": {
+  "file": "parcours/5f53e6ac6c400000b869.mp3",
+  "text": "À l'entrée de la forêt, toutes les lanternes sont éteintes : par où passer ?",
+  "kind": "hook",
+  "day": 15,
+  "seconds": 3.97,
+  "heard": "A l'entrée de la forêt, toutes les lanternes sont éteintes. Par où passer ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "RB:s~a": {
+  "file": "parcours/3f768c705fb879b2bdb5.mp3",
+  "text": "ssssaaaa",
+  "kind": "blend",
+  "day": 15,
+  "seconds": 1.65,
+  "heard": "Ça...",
+  "similarity": 0.2,
+  "problems": [
+   "heard « Ça... »"
+  ]
+ },
+ "RB:s~o": {
+  "file": "parcours/813a6ff0e1f1966aa209.mp3",
+  "text": "ssssoooo",
+  "kind": "blend",
+  "day": 15,
+  "seconds": 1.8,
+  "heard": "So...",
+  "similarity": 0.4,
+  "problems": [
+   "heard « So... »"
+  ]
+ },
+ "PK:016": {
+  "file": "parcours/54b992d891301d3df40e.mp3",
+  "text": "Un petit vent se lève dans la forêt, et Fifi la fourmi s'envole !",
+  "kind": "hook",
+  "day": 16,
+  "seconds": 4.05,
+  "heard": "Un petit vent se lève dans la forêt et Fifi la fourmille s'envole.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RB:f~i": {
+  "file": "parcours/eceb4d8c120240fd7e56.mp3",
+  "text": "ffffiiii",
+  "kind": "blend",
+  "day": 16,
+  "seconds": 1.49,
+  "heard": "Sssshhh",
+  "similarity": 0.0,
+  "problems": [
+   "heard « Sssshhh »"
+  ]
+ },
+ "RB:f~é": {
+  "file": "parcours/a56aa84fe70cb2c724b5.mp3",
+  "text": "fffféééé",
+  "kind": "blend",
+  "day": 16,
+  "seconds": 1.65,
+  "heard": "Fait.",
+  "similarity": 0.17,
+  "problems": [
+   "heard « Fait. »"
+  ]
+ },
+ "PK:017": {
+  "file": "parcours/b17ac61305aae3656c1b.mp3",
+  "text": "Il y a de drôles de traces sur le sentier : qui est passé par là ?",
+  "kind": "hook",
+  "day": 17,
+  "seconds": 3.55,
+  "heard": "Il y a de drôles de traces sur le sentier, qui est passé par là ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:f~i~l": {
+  "file": "parcours/9841189a8392375d2d5e.mp3",
+  "text": "ffffiiiillll",
+  "kind": "blend",
+  "day": 17,
+  "seconds": 1.8,
+  "heard": "Fille.",
+  "similarity": 0.47,
+  "problems": [
+   "heard « Fille. »"
+  ]
+ },
+ "PK:018": {
+  "file": "parcours/0f6043ead5307654586a.mp3",
+  "text": "Nono le hérisson a froid la nuit : il lui faut un nid bien doux !",
+  "kind": "hook",
+  "day": 18,
+  "seconds": 4.13,
+  "heard": "Nono le hérisson à froid la nuit, il lui faut un nid bien doux.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RB:n~i": {
+  "file": "parcours/105d72d02f22a028a092.mp3",
+  "text": "nnnniiii",
+  "kind": "blend",
+  "day": 18,
+  "seconds": 1.57,
+  "heard": "Ni",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Ni »"
+  ]
+ },
+ "PK:019": {
+  "file": "parcours/1ddd1a4b97c4c271eedc.mp3",
+  "text": "Rémi le lama est venu de la prairie, mais il a mal aux pattes !",
+  "kind": "hook",
+  "day": 19,
+  "seconds": 3.63,
+  "heard": "Rémi le lama est venu de la prairie, mais il a mal aux pattes.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:r~e~n~a~r": {
+  "file": "parcours/e6043a6a6e1c7fabe021.mp3",
+  "text": "rrrreuuunnnnaaaarrrr",
+  "kind": "blend",
+  "day": 19,
+  "seconds": 1.96,
+  "heard": "Rona",
+  "similarity": 0.25,
+  "problems": [
+   "heard « Rona »"
+  ]
+ },
+ "PK:020": {
+  "file": "parcours/70766f33caad85b0f1d0.mp3",
+  "text": "Au carrefour de la forêt, trois sentiers partent : lequel mène au lac ?",
+  "kind": "hook",
+  "day": 20,
+  "seconds": 4.21,
+  "heard": "Au carrefour de la forêt, trois sentiers partent, lequel mènent au lac ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "RB:l~u~n": {
+  "file": "parcours/95d1ecd6ba64a03fa560.mp3",
+  "text": "lllluuuunnnn",
+  "kind": "blend",
+  "day": 20,
+  "seconds": 1.65,
+  "heard": "L'homme",
+  "similarity": 0.11,
+  "problems": [
+   "heard « L'homme »"
+  ]
+ },
+ "PK:021": {
+  "file": "parcours/e251f291add767da3f15.mp3",
+  "text": "Chut, Nina la chouette a un grand secret à dire à Paillette.",
+  "kind": "hook",
+  "day": 21,
+  "seconds": 3.71,
+  "heard": "\"Chut, Nina la chouette, un grand secret à dire à Payette.\"",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RB:ch~a": {
+  "file": "parcours/33da6f9f0ba428c1c389.mp3",
+  "text": "chhhhaaaa",
+  "kind": "blend",
+  "day": 21,
+  "seconds": 1.72,
+  "heard": "Chaa",
+  "similarity": 0.62,
+  "problems": []
+ },
+ "PK:022": {
+  "file": "parcours/86a38a76f4df1b48d800.mp3",
+  "text": "Un énorme chou roule tout seul dans la forêt : où va-t-il ?",
+  "kind": "hook",
+  "day": 22,
+  "seconds": 3.79,
+  "heard": "Un énorme chou roule tout seul dans la forêt. Où va-t-il ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:l~ou": {
+  "file": "parcours/8c95993f550360d23c3b.mp3",
+  "text": "llllouuuu",
+  "kind": "blend",
+  "day": 22,
+  "seconds": 1.65,
+  "heard": "Lourde",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Lourde »"
+  ]
+ },
+ "PK:023": {
+  "file": "parcours/591146cd165cb354a2e5.mp3",
+  "text": "Léon le loup veut jouer à cache-cache avec Lulu et Paillette : qui va gagner ?",
+  "kind": "hook",
+  "day": 23,
+  "seconds": 4.13,
+  "heard": "Léon Le Lou veut jouer à Cache Cache avec Lulu et Payette. Qui va gagner ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PM:023b": {
+  "file": "parcours/f57e1f511f3b84982cad.mp3",
+  "text": "Avec u, les lèvres sont en avant, comme pour un petit bisou. Avec ou, la bouche fait un grand rond, comme le loup qui hurle.",
+  "kind": "model",
+  "day": 23,
+  "seconds": 7.89,
+  "heard": "Avec U, les lèvres sont en avant, comme pour un petit bisou. Avec U, la bouche fait un grand rond, comme le loup qui hurle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:m~ou~ch": {
+  "file": "parcours/3670aa71d922b7e3d2dc.mp3",
+  "text": "mmmmouuuuchhhh",
+  "kind": "blend",
+  "day": 23,
+  "seconds": 1.8,
+  "heard": "Mouh",
+  "similarity": 0.44,
+  "problems": [
+   "heard « Mouh »"
+  ]
+ },
+ "PK:024": {
+  "file": "parcours/4d993abf855a0f151876.mp3",
+  "text": "Un vieux vélo est caché sous la boue : qui va le nettoyer ?",
+  "kind": "hook",
+  "day": 24,
+  "seconds": 3.4,
+  "heard": "Un vieux vélo est caché sous la boue. Qui va le nettoyer ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:v~a": {
+  "file": "parcours/799b7d8c7d63c05069c7.mp3",
+  "text": "vvvvaaaa",
+  "kind": "blend",
+  "day": 24,
+  "seconds": 1.49,
+  "heard": "VAH !",
+  "similarity": 0.36,
+  "problems": [
+   "heard « VAH ! »"
+  ]
+ },
+ "RB:v~a~ch": {
+  "file": "parcours/7b6c8219b1628734603a.mp3",
+  "text": "vvvvaaaachhhh",
+  "kind": "blend",
+  "day": 24,
+  "seconds": 1.8,
+  "heard": "Va",
+  "similarity": 0.27,
+  "problems": [
+   "heard « Va »"
+  ]
+ },
+ "PK:025": {
+  "file": "parcours/655d5338db8a867f451a.mp3",
+  "text": "Le gros chou s'est enfin arrêté : que vont en faire les amis ?",
+  "kind": "hook",
+  "day": 25,
+  "seconds": 3.55,
+  "heard": "Le gros chou s'est enfin arrêté. Que vont en faire les amis ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:r~ou": {
+  "file": "parcours/84d390e950c85f2c8196.mp3",
+  "text": "rrrrouuuu",
+  "kind": "blend",
+  "day": 25,
+  "seconds": 1.49,
+  "heard": "Rrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "similarity": 0.22,
+  "problems": [
+   "heard « Rrrrrrrrrrrrrrrrrrrrrrrrrrr »"
+  ]
+ },
+ "PK:026": {
+  "file": "parcours/cd0405e4ea25c016e681.mp3",
+  "text": "Un message de Nina pend au bout d'une branche : qui saura le lire ?",
+  "kind": "hook",
+  "day": 26,
+  "seconds": 3.87,
+  "heard": "Un message de Nina pan au bout d'une branche. Qui saura le lire ?",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RB:v~é~l~o": {
+  "file": "parcours/f7391102fbffa8409f82.mp3",
+  "text": "vvvvéééélllloooo",
+  "kind": "blend",
+  "day": 26,
+  "seconds": 1.96,
+  "heard": "VELEZ-LO",
+  "similarity": 0.33,
+  "problems": [
+   "heard « VELEZ-LO »"
+  ]
+ },
+ "PK:027": {
+  "file": "parcours/2939fe847b9d8a6e2189.mp3",
+  "text": "Au bord du lac, on entend des mots de licorne : qui parle ainsi ?",
+  "kind": "hook",
+  "day": 27,
+  "seconds": 3.79,
+  "heard": "Au bord du lac, on entend des mots de licorne, qui parlent ainsi.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RB:s~ou~r~i": {
+  "file": "parcours/108a74edb62a078523ff.mp3",
+  "text": "ssssouuuurrrriiii",
+  "kind": "blend",
+  "day": 27,
+  "seconds": 2.19,
+  "heard": "souris",
+  "similarity": 0.43,
+  "problems": [
+   "heard « souris »"
+  ]
+ },
+ "RB:ch~ou": {
+  "file": "parcours/8ee58b041c4c85baa214.mp3",
+  "text": "chhhhouuuu",
+  "kind": "blend",
+  "day": 28,
+  "seconds": 1.72,
+  "heard": "Chou",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PK:028": {
+  "file": "parcours/6a564580126443e99d31.mp3",
+  "text": "Ce soir, toutes les lanternes de la forêt vont-elles enfin s'allumer ?",
+  "kind": "hook",
+  "day": 28,
+  "seconds": 3.79,
+  "heard": "Ce soir, toutes les lanternes de la forêt vont-elles enfin s'allumer ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:029": {
+  "file": "parcours/66c4e1a136469280c3d2.mp3",
+  "text": "Dans la jungle, la grande cascade ne fait plus aucun bruit : que se passe-t-il ?",
+  "kind": "hook",
+  "day": 29,
+  "seconds": 4.52,
+  "heard": "Dans la jungle, la grande cascade ne fait plus aucun bruit. Que se passe-t-il ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RB:pa-pi-llon": {
+  "file": "parcours/1a8ec144450ffae6eaef.mp3",
+  "text": "pa… pi… llon",
+  "kind": "blend",
+  "day": 29,
+  "seconds": 2.35,
+  "heard": "Papillon",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PK:030": {
+  "file": "parcours/10e84cea747a45ec4431.mp3",
+  "text": "Papi Ours ramasse des galets : pourquoi sont-ils si doux ?",
+  "kind": "hook",
+  "day": 30,
+  "seconds": 3.47,
+  "heard": "Papillours ramasse des galets. Pourquoi sont-ils si doux ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RB:pa-ra-pluie": {
+  "file": "parcours/efbd985ff9a14dafca74.mp3",
+  "text": "pa… ra… pluie",
+  "kind": "blend",
+  "day": 30,
+  "seconds": 2.12,
+  "heard": "T'arras pluie.",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PK:031": {
+  "file": "parcours/17d806d2102fd110f29b.mp3",
+  "text": "Tic, tac, tic : qui tape sur les troncs, au bord de la rivière ?",
+  "kind": "hook",
+  "day": 31,
+  "seconds": 4.36,
+  "heard": "Tic, tac, tic. Qui tape sur l'étron au bord de la rivière ?",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "PK:032": {
+  "file": "parcours/403570c212331418e70e.mp3",
+  "text": "Madame Castor a préparé des cadeaux, mais les étiquettes se sont mélangées !",
+  "kind": "hook",
+  "day": 32,
+  "seconds": 3.97,
+  "heard": "Madame Castor a préparé des cadeaux, mais les étiquettes se sont mélangées.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:033": {
+  "file": "parcours/203aa0edd3494d8edf43.mp3",
+  "text": "La lune est-elle vraiment tombée dans la rivière ?",
+  "kind": "hook",
+  "day": 33,
+  "seconds": 2.69,
+  "heard": "La Lune est-elle vraiment tombée dans la rivière ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:035": {
+  "file": "parcours/75cdbf57850be65b18d1.mp3",
+  "text": "Dans le potager de Papi, un melon se met à rouler tout seul !",
+  "kind": "hook",
+  "day": 35,
+  "seconds": 3.63,
+  "heard": "Dans le potager de papy, un melon se met à rouler tout seul.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PK:034": {
+  "file": "parcours/921f93fe5b753f9bb85c.mp3",
+  "text": "Une mouche gourmande tourne autour de la tarte de Papi Ours : comment la chasser ?",
+  "kind": "hook",
+  "day": 34,
+  "seconds": 4.52,
+  "heard": "Une mouche gourmand tourne autour de la tarte de Papy Horse. Comment la chasser ?",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "PK:036": {
+  "file": "parcours/976ff0e9b4018a9d0cc9.mp3",
+  "text": "Un lion se cache derrière un rocher : de qui a-t-il peur ?",
+  "kind": "hook",
+  "day": 36,
+  "seconds": 3.4,
+  "heard": "Un lion se cache derrière enrochée. De qui a-t-il peur ?",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PK:037": {
+  "file": "parcours/12eb009cedd3c31e5887.mp3",
+  "text": "Julie la loutre veut apprendre à jongler à Paillette : bonne idée ?",
+  "kind": "hook",
+  "day": 37,
+  "seconds": 3.79,
+  "heard": "Julie, l'autre veut apprendre à jongler à paillettes. Bonne idée ?",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "PK:038": {
+  "file": "parcours/f200c099051c8c3301c5.mp3",
+  "text": "Une grosse averse tombe sur la rivière, et Lulu a emporté son livre préféré !",
+  "kind": "hook",
+  "day": 38,
+  "seconds": 5.07,
+  "heard": "Une grosse averse tombe sur la rivière et Lulu a emporté son livre préféré.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:039": {
+  "file": "parcours/cf15aaaffe9b1eafc8f2.mp3",
+  "text": "Rubis la petite dragonne a le hoquet : comment l'arrêter ?",
+  "kind": "hook",
+  "day": 39,
+  "seconds": 3.4,
+  "heard": "Rubi, la petite dragon, a le hoquet. Comment l'arrêter ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PK:041": {
+  "file": "parcours/1ac4cbb0d84aab632359.mp3",
+  "text": "Une bouteille flotte sur la rivière, avec un papier dedans : qui l'a envoyée ?",
+  "kind": "hook",
+  "day": 41,
+  "seconds": 4.44,
+  "heard": "Une bouteille flotte sur la rivière avec un papier dedans. Qui l'a envoyé ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:040": {
+  "file": "parcours/610c48feb4cf61bd1c3d.mp3",
+  "text": "Pour rejoindre la cascade, il faut traverser la rivière : mais comment ?",
+  "kind": "hook",
+  "day": 40,
+  "seconds": 4.21,
+  "heard": "Pour rejoindre la cascade, il faut traverser la rivière. Mais comment ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:042": {
+  "file": "parcours/159d506761c1e090a753.mp3",
+  "text": "Pompon le mouton est malade : pourra-t-il venir à la fête de la cascade ?",
+  "kind": "hook",
+  "day": 42,
+  "seconds": 4.05,
+  "heard": "Pompons le mouton est malade. Pourras-t-il venir à la fête de la cascade?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:044": {
+  "file": "parcours/9406215e95a101d9c1c5.mp3",
+  "text": "Le vent a emporté le linge de Maman Marmotte : où est passé le pantalon ?",
+  "kind": "hook",
+  "day": 44,
+  "seconds": 3.97,
+  "heard": "Le vent a emporté le linge de Maman Marmot. Où est passé le pantalon ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:045": {
+  "file": "parcours/dcff84ecfdb7126e8925.mp3",
+  "text": "Clac, clac : quel est ce bruit qui fait sursauter Biquette la chèvre ?",
+  "kind": "hook",
+  "day": 45,
+  "seconds": 4.36,
+  "heard": "Clac, clac, quel est ce bruit qui fait sursauter Bikat la chèvre ?",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "PK:043": {
+  "file": "parcours/4e18de78392f2a341afe.mp3",
+  "text": "Dans les montagnes de glace, les cloches sont gelées : plus un seul ding dong !",
+  "kind": "hook",
+  "day": 43,
+  "seconds": 5.25,
+  "heard": "Dans les montagnes de glace, les cloches sont gelées. Plus un seul ding-dong !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:047": {
+  "file": "parcours/236059b6f256a1614669.mp3",
+  "text": "Un petit lapin a perdu sa carotte dans la neige : où peut-elle être ?",
+  "kind": "hook",
+  "day": 47,
+  "seconds": 3.97,
+  "heard": "Un petit lapin a perdu sa carotte dans la neige. Où peut-elle être ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:046": {
+  "file": "parcours/d94e2b5207b79a097c77.mp3",
+  "text": "Le cochon de la cabane cache un trésor sous son lit : qu'est-ce que c'est ?",
+  "kind": "hook",
+  "day": 46,
+  "seconds": 3.97,
+  "heard": "Le cochon de la cabane cache un trésor sous son lit. Qu'est-ce que c'est ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:048": {
+  "file": "parcours/8192a33ffc61113b73d6.mp3",
+  "text": "Le petit lapin cherche toujours sa carotte : quelqu'un l'a vue ?",
+  "kind": "hook",
+  "day": 48,
+  "seconds": 3.24,
+  "heard": "Le petit lapin cherche toujours sa carotte. Quelqu'un l'a vu ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:050": {
+  "file": "parcours/e0f4058959821ceccaa1.mp3",
+  "text": "Qui va gagner la partie de dés, Rubis ou le bébé chamois ?",
+  "kind": "hook",
+  "day": 50,
+  "seconds": 3.4,
+  "heard": "Qui va gagner la partie de D ? Ruby ou le bébé Chamois ?",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PK:049": {
+  "file": "parcours/3b0d1be3bfffc365f760.mp3",
+  "text": "Le bébé chamois veut voir le sommet, mais ses pattes sont trop petites !",
+  "kind": "hook",
+  "day": 49,
+  "seconds": 3.97,
+  "heard": "Le bébé chameois veut voir le sommet, mais ses pattes sont trop petites.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:051": {
+  "file": "parcours/753c13e490b9cdde29c2.mp3",
+  "text": "Un petit crabe est arrivé tout en haut de la montagne : comment a-t-il fait ?",
+  "kind": "hook",
+  "day": 51,
+  "seconds": 3.97,
+  "heard": "Un petit crabe est arrivé tout en haut de la montagne. Comment a-t-il fait ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:052": {
+  "file": "parcours/b7f3af6367e513db024e.mp3",
+  "text": "Un crocodile en cravate arrive dans la montagne : qui l'a invité ?",
+  "kind": "hook",
+  "day": 52,
+  "seconds": 3.71,
+  "heard": "Un crocodile en cravate arrive dans la montagne. Qui l'a invité ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:053": {
+  "file": "parcours/e03c02b63b655fba2f29.mp3",
+  "text": "Chut, trois souris veulent traverser la cabane sans réveiller le chat.",
+  "kind": "hook",
+  "day": 53,
+  "seconds": 4.21,
+  "heard": "Chut ! Trois souris veulent traverser la cabane sans réveiller le chat.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:054": {
+  "file": "parcours/6f93f2a17e51893ed206.mp3",
+  "text": "Toc, toc, toc : quelqu'un frappe à la porte de la cabane des lapins !",
+  "kind": "hook",
+  "day": 54,
+  "seconds": 3.71,
+  "heard": "Tock, tock, tock, quelqu'un frappe à la porte de la cabane des lapins.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PK:055": {
+  "file": "parcours/474f0770bf279527be3f.mp3",
+  "text": "Les trois souris ont inventé un nouveau jeu dans le grenier : lequel ?",
+  "kind": "hook",
+  "day": 55,
+  "seconds": 3.79,
+  "heard": "Les trois souris ont inventé un nouveau jeu dans le grenier, lequel ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:056": {
+  "file": "parcours/68f4a45343136965d1e4.mp3",
+  "text": "Ce soir, Léon le loup prépare une surprise pour les amis de la montagne.",
+  "kind": "hook",
+  "day": 56,
+  "seconds": 4.21,
+  "heard": "Ce soir, Léon Leloup prépare une surprise pour les amis de la montagne.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PK:057": {
+  "file": "parcours/d71a0b90fd8173e5d1fe.mp3",
+  "text": "Au village de la plage, le phare est éteint, et la nuit va bientôt tomber !",
+  "kind": "hook",
+  "day": 57,
+  "seconds": 4.28,
+  "heard": "Au village de la plage, le phare est éteint et la nuit va bientôt tomber.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:058": {
+  "file": "parcours/66f0652da81b47499369.mp3",
+  "text": "Au marché du village, le masque de Margot a disparu : qui l'a pris ?",
+  "kind": "hook",
+  "day": 58,
+  "seconds": 4.05,
+  "heard": "Au marché du village, le masque de Margot a disparu. Qui l'a pris ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PK:059": {
+  "file": "parcours/efb2a2558f8824c9e4b3.mp3",
+  "text": "Le vieux roi Hibou veut aider Paillette, mais il voit mal en plein jour !",
+  "kind": "hook",
+  "day": 59,
+  "seconds": 3.87,
+  "heard": "Le vieux roi Ibou votait des paillettes, mais il voit mal en plein jour.",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "PK:060": {
+  "file": "parcours/328ec47f41eef82dfad4.mp3",
+  "text": "La fête de la lumière approche, mais le phare est toujours éteint : que faire ?",
+  "kind": "hook",
+  "day": 60,
+  "seconds": 4.44,
+  "heard": "La fête de la lumière approche, mais le phare est toujours éteint. Que faire ?",
   "similarity": 1.0,
   "problems": []
  }

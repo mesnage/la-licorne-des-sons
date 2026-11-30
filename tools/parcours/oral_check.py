@@ -34,6 +34,8 @@ def phonemes(word):
                 p = [] if word.lower().endswith(g) else ['z']
             elif g == 'z':
                 p = ['z']
+            elif g == 'h':                    # hibou: a silent h, heard only
+                p = []
             elif g == 'x' and out:            # prix: silent
                 p = []
             elif g == 'e':                    # galet: e before final t sounds è
@@ -90,7 +92,7 @@ def check_mission(m):
             # next to « photo », no « o » card next to « auto »)
             seg = [(g, sk) for g, sk in segment(w.lower()) if g and tile_ph(g, sk)]
             edge = seg[0][0] if kind == 'premier son' else seg[-1][0]
-            if edge != shown and not (shown in ('é', 'è') and edge in ('é', 'è', 'ê', 'ai', 'ei')):
+            if edge != shown and not (shown in ('é', 'è') and edge in ('é', 'è', 'ê', 'ai', 'ei')) and (shown, edge) != ('i', 'î'):
                 errors.append(f'D{d:03d} {kind}: the card shows « {shown} » but « {w} » spells the sound « {edge} »')
         if len(items) < 4:
             errors.append(f'D{d:03d} {kind}: needs two « oui » and two « non » words')
@@ -191,10 +193,11 @@ def _pick(cands, salt):
 
 def complete(missions):
     """Adds what the authored oral games miss: two « non » words for first/last-sound games (so « oui » and « non »
-    are equally often right), and one blending game (sounds -> picture, foils with the same first sound) in each of
-    missions 1 to 30. Only words that already have a recording and a clear picture are used."""
-    pool = recorded_pictured()
-    used_fusion = set()
+    are equally often right), taken from the closed list of familiar pictured words (content_blend.FAMILIAR), and the
+    curated blending item of missions 1-30 (content_blend.BLENDS). Nothing is drawn from the whole recording stock."""
+    from content_blend import BLENDS, FAMILIAR
+    emoji = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emoji.json'), encoding='utf-8'))
+    pool = sorted(w for w in FAMILIAR if w in emoji and phonemes(w))
     for m in missions:
         o = m.get('oral')
         if o and o[0] in ('premier son', 'dernier son') and len(o[2]) == 3:
@@ -206,13 +209,7 @@ def complete(missions):
                 return ''.join(p[:2] if first else p[-2:])
             cands = [w for w in pool if w not in have and t not in edge(w) and len(phonemes(w)) >= 2]
             m['oral'] = (o[0], o[1], list(o[2]) + _pick(cands, str(m['day']))[:1])
-        if m['day'] <= 30 and not (o and o[0] == 'fusion'):
-            for w in _pick([w for w in pool if 2 <= len(phonemes(w)) <= 4 and w not in used_fusion], 'f' + str(m['day'])):
-                foils = fusion_foils(w, pool)
-                if len(foils) == 2 and phonemes(w)[0] not in ('p', 't', 'k', 'b', 'd', 'g'):   # a sound that can be held
-                    used_fusion.add(w)
-                    m['fusion'] = (w, foils)
-                    break
+        m['blend'] = BLENDS.get(m['day'])
     return missions
 
 

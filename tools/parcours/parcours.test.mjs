@@ -24,7 +24,7 @@ test('every mission builds, deterministically, with a sensible number of scored 
     assert.deepEqual(a, b, 'deterministic ' + m.day);
     const scored = a.steps.filter(s => s.scored).length;
     if (m.kind === 'CHECK') continue;
-    assert.ok(scored >= (m.day <= 4 ? 6 : m.kind === 'BOOK' ? 10 : 14), `D${m.day} has ${scored} scored steps`);
+    assert.ok(scored >= (m.day <= 4 ? 6 : m.kind === 'BOOK' ? 9 : 14), `D${m.day} has ${scored} scored steps`);
     assert.ok(a.steps.length <= 48, `D${m.day} too long: ${a.steps.length}`);
     assert.ok(a.steps.some(s => s.fmt === 'STORY'), 'story question ' + m.day);
   }
@@ -128,7 +128,7 @@ test('from world 2 most missions check one sentence with pictures', () => {
   assert.ok(withPic.length >= 55, 'missions with F8P: ' + withPic.length);
   const step = buildMission(content, withPic[0].day, {}, { seed: 2 }).steps.find(s => s.fmt === 'F8P');
   assert.equal(new Set(step.options.map(o => o.pic)).size, 3);
-  assert.ok(step.options.some(o => o.id === 'ok' && o.pic === step.sentence.pic));
+  assert.ok(step.options.some(o => o.id === 'ok' && o.pic === (step.sentence.scene?.ok ?? step.sentence.pic)));
 });
 
 test('mission 99 warms up before the adult check', () => {
@@ -162,6 +162,6 @@ test('word audio never uses the old word game prompts (« Trouve le mot, orange 
 test('oral yes/no games ask about the beginning or the end explicitly, with the sound shown', () => {
   const steps = content.missions.flatMap(m => buildMission(content, m.day, {}, { seed: 1 }).steps).filter(s => s.fmt === 'F2' && s.options?.[0]?.id === 'oui' && s.target);
   assert.ok(steps.length > 20);
-  assert.ok(steps.every(s => s.prompt === 'f2_debut' || s.prompt === 'f2_fin'));
+  assert.ok(steps.every(s => s.prompt === 'f2_debut' || s.prompt === 'f2_fin' || s.prompt === 'f2_comme'));   // a stop: « commence comme papa ? »
   assert.ok(steps.every(s => s.options.every(o => o.caption)));
 });

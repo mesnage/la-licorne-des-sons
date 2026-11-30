@@ -133,21 +133,30 @@ export function createRenderer(ctx) {
   const intro = step => (step.intro ? prompts[step.prompt] : null);
 
   const R = {
+    /** The story's hook opens the mission, then what today's games are for; the arrow is there at once. */
+    HOOK(step) {
+      const go = continueButton('On y va !');
+      go.classList.add('p-ready');
+      speak([step.hook.a, 400, step.frame]);
+      return { replay: () => speak([step.hook.a, 400, step.frame]) };
+    },
     MODEL(step) {
       const card = step.card;
+      // a stop (p, t…) is only heard inside its syllable (« pa »)
+      const snd = card?.stop && card.syl ? card.syl : card?.s;
       let modelDone = false;
       if (card) {
         const big = el('button', 'p-grapheme', `<span class="p-fit">${esc(card.g)}</span>`); big.type = 'button';
         big.setAttribute('aria-label', 'Écouter le son');
         // tapping the letter repeats its sound, but never cuts the teacher's explanation
-        big.addEventListener('click', () => { if (!modelDone) return; big.classList.add('pulse'); speak([card.s]).then(() => big.classList.remove('pulse')); });
+        big.addEventListener('click', () => { if (!modelDone) return; big.classList.add('pulse'); speak([snd]).then(() => big.classList.remove('pulse')); });
         stim.append(big);
       }
       // an explanation without a letter card is heard again with the 👂 of the header (one listen control)
       // the model is heard, not read: no adult caption and no sound notation in the child's view (UX W6)
       // the arrow is there at once: she may go on whenever she wants (the 👂 repeats the explanation)
       const go = continueButton('J’ai compris');
-      speak([step.model?.a, 400, card?.s, 600, card?.s]).then(() => { modelDone = true; go.classList.add('p-ready'); });
+      speak([step.model?.a, 400, snd, 600, snd]).then(() => { modelDone = true; go.classList.add('p-ready'); });
       return { replay: () => speak([step.model?.a]) };
     },
     F1(step) {
@@ -158,7 +167,9 @@ export function createRenderer(ctx) {
     F2(step) {
       const it = step.item || {};
       // the picture is a button too: touching it says the word again
-      const pic = it.pic ? `<button type="button" class="p-emoji huge p-picbtn" aria-label="Écouter le mot">${it.pic}</button>` : '';
+      // a rhyme shows both words: the word heard first, then the one to compare (not a memory game)
+      const ref = step.prompt === 'f2_rime' && step.ref?.pic ? `<span class="p-emoji huge" aria-hidden="true">${step.ref.pic}</span>` : '';
+      const pic = it.pic ? `${ref}<button type="button" class="p-emoji huge p-picbtn" aria-label="Écouter le mot">${it.pic}</button>` : '';
       // the sound asked about is shown on a card (« a », « ch »): the question is about THIS sound
       const card = step.target ? `<span class="p-soundcard" aria-label="le son ${esc(step.target)}">${esc(step.target)}</span>` : '';
       if (pic || card) stim.append(el('div', 'p-oral', `${pic}${card}`));
@@ -166,10 +177,10 @@ export function createRenderer(ctx) {
       const yn = step.options?.[0]?.id === 'oui';
       const help = step.intro && yn && step.ynHelp ? [400, prompts.yn_help] : [];
       const seq = () => {
-        if (step.prompt === 'f2_debut' || step.prompt === 'f2_fin') return [it.a, 500, prompts[step.prompt], 150, step.sound, ...help];
+        if (step.prompt === 'f2_debut' || step.prompt === 'f2_fin' || step.prompt === 'f2_comme') return [it.a, 500, prompts[step.prompt], 150, step.sound, ...help];
         if (step.prompt === 'f2_rime') return [step.ref.a, 400, it.a, 500, prompts.f2_rime, ...help];
         if (step.prompt === 'f2_paire') return [prompts.f2_paire, 400, step.pair[0], 600, step.pair[1]];
-        if (step.prompt === 'f2_fusion') return [prompts.f2_fusion, 400, ...step.parts.flatMap(p => [p, 350])];
+        if (step.prompt?.startsWith('f2_fusion')) return [prompts[step.prompt], 400, ...step.parts.flatMap(p => [p, 350])];
         return [prompts[step.prompt], 300, it.a];
       };
       stim.querySelector('.p-picbtn')?.addEventListener('click', () => speak([it.a]));

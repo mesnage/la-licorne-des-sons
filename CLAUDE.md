@@ -298,6 +298,14 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   really loads: rerun it whenever such a file is added, removed or changed (`offline.test.mjs` fails when stale).
   `sw.js` keeps it in its own versioned cache and reuses unchanged files by hash; voices are kept on first need
   (`js/parcours/offline.js`), never at install. Never add parcours files to `js/pwa-files.js` by hand.
+- **Review p1 rules (missions 1-30, `validate.py` + `review.test.mjs`).** Spoken texts: a sound (`/a/`) or a Robin clip
+  (`{la}` syllable/word, `{l~a}` one continuous glide « llllaaaa », kind `blend`, key `RB:`) always comes after a full
+  sentence ending in « : », and no narrator part starts mid-sentence. Every NEW story ends on the Lumi's sound; titles
+  name what the story shows. Blending items are curated in `content_blend.py` (`BLENDS`, syllables then continuous
+  glides, never a stop held alone); listening games use only `FAMILIAR` pictured words. Stops are heard only in a
+  syllable (`graphemes[g].syl`, F1 « pa / la / ma », first-sound game « commence comme papa ? »). `FORMAT_FROM` in
+  session.js: no new format on a new-letter day. `reviewPlan()`: a word by picture (F4) or a sentence by scene (F8P)
+  at most once in five missions; scenes in `content_scenes.py`. Each mission opens with a HOOK step (hook `PK:` + frame).
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

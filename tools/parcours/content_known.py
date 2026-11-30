@@ -19,7 +19,7 @@ beau bateau gâteau chapeau manteau cadeau château maison rose oiseau cousin va
 casserole cerise citron glace garçon pouce police girafe orange page neige rouge manège nuage plage fromage genou feu
 jeu bleu deux peur fleur jeudi neuf nez panier boulanger goûter lundi parfum montagne agneau peigne araignée course
 fille bille famille soleil abeille paille oreille grenouille feuille pain main train bain copain lampe jambe tambour
-pompier chambre trompette photo phoque éléphant dauphin téléphone chien lettre
+pompier chambre trompette photo éléphant dauphin téléphone chien lettre
 '''.split())
 
 # heard only (oral games, blending): everyday things a five-year-old names at once, with a clear picture

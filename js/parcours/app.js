@@ -605,7 +605,7 @@ function retryTarget(step) {
   if (step.fmt === 'F6') return step.word?.a ? [step.word.a] : null;
   if (step.fmt === 'F2') {
     if (step.prompt === 'f2_paire' && step.pair) return [step.pair[0], 500, step.pair[1]];
-    if (step.prompt === 'f2_fusion' && step.parts) return step.parts.flatMap(p => [p, 300]);
+    if (step.prompt?.startsWith('f2_fusion') && step.parts) return step.parts.flatMap(p => [p, 300]);
     if (step.prompt === 'f2_rime' && step.ref) return [step.ref.a, 400, it.a];
     return it.a ? [it.a] : null;
   }

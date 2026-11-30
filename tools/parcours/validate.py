@@ -344,6 +344,8 @@ for m in MISSIONS:
         dis = []
         for g in t:
             c = CONF_TILE.get(g)
+            if d <= 30 and {g, c} in ({'m', 'n'}, {'u', 'n'}):   # look-alikes never side by side before their contrast
+                continue
             if c and available_day((c + 'a') if c[0] not in 'aeiouéèêy' else ('l' + c)) <= d and c not in t and c not in dis \
                     and not any(spells_same(t, i, c) for i in range(len(t))):
                 dis.append(c)
@@ -438,6 +440,90 @@ if len(_lone) * 2 > len(_yn):
 _vp = [SW[d]['vocab'][2] for d in SW]
 for x in sorted({x for x in _vp if _vp.count(x) > 1}):
     errors.append(f'picture {x} is used by two words of the day')
+
+# ---- review p1 (missions 1-30): full sentences around every sound, the Lumi's sound in its story, titles that
+# match the story, closed lists of familiar pictured words for the listening games, familiar reading words, and
+# characters read only once a story has introduced them
+SOUND_MARK = re.compile(r"/(?:ill|ou|on|an|en|in|un|eu|oi|ch|gn|[a-zéè])/|\{[^{}]+\}")
+CONTINUATION = re.compile(r"^[a-zàâçéèêëîïôûù]")
+
+def spoken_chunks(text):
+    """Narrator chunks of a spoken text, as build_runtime.spoken() cuts it around sound and Robin clips."""
+    out, last = [], 0
+    for mt in SOUND_MARK.finditer(text):
+        out.append((text[last:mt.start()], True)); last = mt.end()
+    out.append((text[last:], False))
+    return out
+
+def sentence_errors(text, strict=True):
+    errs = []
+    parts = spoken_chunks(text)
+    for i, (chunk, before_sound) in enumerate(parts):
+        c = chunk.strip()
+        bare = c.strip(' .,;:!?…')
+        if i > 0 and bare and not re.fullmatch(r"(«[^»]+»[\s,.!?…]*)+", c):
+            if CONTINUATION.match(c.lstrip('.;:!?… ')):
+                errs.append(f'a narrator part starts in the middle of a sentence after a sound: « {c[:40]} »')
+        if strict and before_sound and bare and not c.endswith(':'):
+            errs.append(f'a sound is not announced at the end of a full sentence (« … Écoute : »): « …{c[-40:]} »')
+    return errs
+
+from content_blend import FAMILIAR
+_emoji = json.load(open(os.path.join(HERE, 'emoji.json'), encoding='utf-8'))
+NAMES = {'lili', 'momo', 'lulu', 'lola', 'rémi', 'sami', 'fifi', 'nono', 'nina', 'léon', 'julie'}
+UNFAMILIAR = {'élu', 'ému', 'mari', 'nul', 'fumé', 'filé', 'niché', 'séché', 'lâché', 'fâché', 'élevé', 'semé', 'opéra',
+              'pilé', 'pari', 'poli', 'vu', 'lé', 'mé', 'me', 'ne', 'se', 'mu', 'ru', 'ou'}
+GRAMMAR_TITLE = re.compile(r"\b(lettres?|sons?|mots?|phrases?|petits mots)\b", re.I)
+NEW_SOUND = {'a': '/a/', 'i': '/i/', 'l': '/l/', 'r': '/r/', 'o': '/o/', 'm': '/m/', 'u': '/u/', 'é': '/é/', 's': '/s/',
+             'f': '/f/', 'n': '/n/', 'e_schwa': '/e/', 'ch': '/ch/', 'ou': '/ou/', 'v': '/v/', 'p': '{pa}'}
+_deacc = lambda w: ''.join(c for c in __import__('unicodedata').normalize('NFD', w.lower()) if c.isalpha())
+introduced = set()
+for m in MISSIONS:
+    d = m['day']
+    for field in ('model', 'narr', 'hook', 'title'):
+        for e in sentence_errors(m.get(field) or '', strict=d <= 30):
+            errors.append(f'D{d:03d} {field}: {e}')
+    if re.search(SOUND_MARK, m['hook']) or d <= 30 and re.search(SOUND_MARK, m['title']):
+        errors.append(f'D{d:03d} the title and the hook are said by the narrator alone (no sound inside)')
+    introduced |= {t.lower() for t in tokens(m['narr'])}
+    if d > 30:
+        continue
+    narr = m['narr']
+    if m['kind'] == 'NEW':
+        snd = NEW_SOUND.get(m['new'])
+        if not snd or snd not in narr:
+            errors.append(f"D{d:03d} the story never lets the Lumi's sound be heard ({snd})")
+        elif not narr.rstrip(' !.…').endswith(snd):
+            errors.append(f"D{d:03d} the story must end on the Lumi's sound ({snd})")
+    if GRAMMAR_TITLE.search(m['title']):
+        errors.append(f"D{d:03d} title « {m['title']} » sounds like a lesson, not a story")
+    title = re.sub(r'^Livre \d+ :', '', m['title'])
+    words_of = lambda x: [w for t in tokens(x) for w in re.split(r"['’]", t) if w]
+    stems = {_deacc(t)[:4] for t in words_of(narr)}
+    for t in words_of(title):
+        if len(_deacc(t)) >= 4 and t.lower() not in ('dans', 'avec', 'pour', 'tout', 'fait') and _deacc(t)[:4] not in stems:
+            errors.append(f"D{d:03d} title word « {t} » is not in the story")
+    o = m.get('oral')
+    heard = []
+    if o and o[0] in ('premier son', 'dernier son', 'syllabes', 'rime'):
+        heard = [x.replace('-', '') for x in o[2]]
+    if m.get('blend'):
+        heard += [m['blend'][1], *m['blend'][2]]
+    for w in heard:
+        if w not in FAMILIAR or w not in _emoji:
+            errors.append(f'D{d:03d} listening game word « {w} » is not in the closed list of familiar pictured words')
+    for w in m['words']:
+        wl = strip(w.rstrip('+')).lower()
+        if wl in UNFAMILIAR:
+            errors.append(f"D{d:03d} reading word « {w} » is not a word a five-year-old knows (or its clip is doubtful)")
+        if wl in NAMES and wl not in introduced:
+            errors.append(f"D{d:03d} « {w} » is read before a story has introduced this character")
+    for t in m['story']:
+        for tok in tokens(t):
+            if tok.lower() in NAMES and tok.lower() not in introduced:
+                errors.append(f"D{d:03d} « {tok} » is read before a story has introduced this character")
+    if any(c in ''.join(m['words'] + m['story']) for c in 'àâ'):
+        errors.append(f'D{d:03d} child-read text with « à » or « â » (never taught in missions 1-30)')
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

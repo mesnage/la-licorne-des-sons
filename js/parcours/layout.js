@@ -12,7 +12,7 @@ export const onDoors = step => !!step && DOOR_FORMATS.has(step.fmt) && (step.opt
 
 /** Steps with nothing to answer (an explanation, the word of the day, a page read alone, the adult's check): they
  * show the compact panel of a door question with the arrow in its usual place, so they have no answer area. */
-export const NO_ANSWER = new Set(['MODEL', 'VOCAB', 'READ', 'BOOK', 'HELDOUT']);
+export const NO_ANSWER = new Set(['HOOK', 'MODEL', 'VOCAB', 'READ', 'BOOK', 'HELDOUT']);
 
 /** 'top' (doors), 'bottom' (answer cards, tiles and stones in the panel) or 'none' (nothing to answer). */
 export function region(step, w = 390, h = 844) {
