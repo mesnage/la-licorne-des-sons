@@ -44,7 +44,9 @@ window.addEventListener('unhandledrejection', e => logDiag(e.reason?.message || 
 /* ---------- flow guard: every delayed action checks the mission is still the same and waits while paused ---------- */
 // adults' test mode (captions, voiceless missions): only with ?test or the parents' switch, which is off by default
 let testOn = false;
-const testMode = p => QS.has('test') || p?.settings.captions === true;
+// ?tout (adults, testing only): every mission and workshop open, no daily limit, captions for missing voices
+const ALL = QS.has('tout');
+const testMode = p => ALL || QS.has('test') || p?.settings.captions === true;
 /** Every clip key a built session (mission, training, workshop) needs, plus the shared prompts; optional lines
  * (content.voiceOptional: interface lines, the « pas de son » line) never lock a session. */
 const sessionKeys = session => sessionNeeds(content, session);
@@ -248,7 +250,7 @@ function home() {
   // Paillette introduces herself the first time the home screen opens (always after a tap on the setup screen)
   if (!p.welcomed) welcome();
   const d = store.nextDay(), m = mission(d), w = worldOf(d);
-  const tired = store.minutesToday() >= p.settings.limit && !p.extraToday?.includes(dayKey());
+  const tired = !ALL && store.minutesToday() >= p.settings.limit && !p.extraToday?.includes(dayKey());
   $('#homeStorage').hidden = store.persistent && !store.problem;
   if (store.problem) $('#homeStorage').textContent = '⚠️ Pour les parents : la progression enregistrée n’a pas pu être lue. Une copie a été gardée : voir Parents › Réglages › Sauvegarde.';
   $('#homeAvatar').textContent = p.avatar;
@@ -298,7 +300,7 @@ function keepAhead(first = []) {
 /** The four revision workshops, always visible next to the adventure; a workshop opens once it has something to revise. */
 function workshops(p) {
   $('#homeWorkshops').replaceChildren(...WORKSHOPS.map(w => {
-    const open = workshopOpen(w, p);
+    const open = ALL || workshopOpen(w, p);
     const b = el('button', 'p-workshop' + (open ? '' : ' locked'), `${illustration(w.icon, 'p-workshop-icon')}<b>${w.title}</b><small>${open ? w.text : `🔒 après la mission ${w.after}`}</small>`);
     b.type = 'button'; b.disabled = !open; b.dataset.workshop = w.id;
     b.addEventListener('click', once(() => startWorkshop(w)));
@@ -350,7 +352,7 @@ function map(box, p) {
       const m = mission(d), done = p.done[d];
       const b = el('button', 'node' + (done ? ' done' : '') + (d === next ? ' current' : '') + (m.kind === 'BOOK' ? ' book' : ''), m.kind === 'BOOK' ? '📕' : String(d));
       b.type = 'button'; b.title = `Mission ${d} · ${m.title}`;
-      b.disabled = (!done && d !== next) || (!testOn && !dayVoiced(d));
+      b.disabled = !ALL && ((!done && d !== next) || (!testOn && !dayVoiced(d)));
       b.addEventListener('click', once(() => startMission(d)));
       row.append(b);
     });
@@ -375,7 +377,7 @@ function startMission(day) {
   const p = store.profile, m = mission(day);
   // gate: a new correspondence waits until the previous one is secure (at most two short trainings in a row)
   const prev = previousNew(day);
-  if (m.kind === 'NEW' && prev && !p.done[day] && !gateOpen(p.skills[prev]) && p.remediations < 2) {
+  if (!ALL && m.kind === 'NEW' && prev && !p.done[day] && !gateOpen(p.skills[prev]) && p.remediations < 2) {
     store.update(q => { q.remediations++; });
     return begin(buildRemedial(content, day, p, prev, newSeed()), 'ui_remedial');
   }
@@ -744,7 +746,7 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   if (m) $('#endHomeText').textContent = m.home;
   $('#endGrown').hidden = !m || m.kind === 'CHECK' || !grownItems(m).length;
   $('#endGrown').onclick = () => withGrown(m);
-  const tired = store.minutesToday() >= p.settings.limit;
+  const tired = !ALL && store.minutesToday() >= p.settings.limit;
   $('#endNext').textContent = tired ? '🌙 Paillette va dormir. À demain !' : '🏠 Retour';
   speak([tired ? content.prompts.sleep : content.prompts.end]);
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
