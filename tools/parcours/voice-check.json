@@ -25166,5 +25166,2669 @@
   "heard": "Le mot du jour, j'aillir, c'est sortir d'un coup très fort, comme de l'eau ou de la lumière.",
   "similarity": 0.95,
   "problems": []
+ },
+ "PW:avion": {
+  "file": "parcours/96b453dc20c2cb7ae0e3.mp3",
+  "text": "avion",
+  "kind": "word",
+  "day": 1,
+  "seconds": 0.84,
+  "heard": "avion",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:chameau": {
+  "file": "parcours/a0fdd05ae5252fc881f1.mp3",
+  "text": "chameau",
+  "kind": "word",
+  "day": 1,
+  "seconds": 0.91,
+  "heard": "Chameau",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ananas": {
+  "file": "parcours/dc1da3152bf13705cbc1.mp3",
+  "text": "ananas",
+  "kind": "word",
+  "day": 1,
+  "seconds": 1.07,
+  "heard": "Ananas",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:chapeau": {
+  "file": "parcours/0b7c00a1a38bac5fb1a1.mp3",
+  "text": "chapeau",
+  "kind": "word",
+  "day": 1,
+  "seconds": 0.91,
+  "heard": "Chapeau",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:château": {
+  "file": "parcours/e396f108c897ff90f098.mp3",
+  "text": "château",
+  "kind": "word",
+  "day": 1,
+  "seconds": 0.91,
+  "heard": "Château",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:lune": {
+  "file": "parcours/8d2c4a805c1a7be9bedb.mp3",
+  "text": "lune",
+  "kind": "word",
+  "day": 1,
+  "seconds": 0.91,
+  "heard": "LUNE",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:chèvre": {
+  "file": "parcours/2cca7c89091bb5c20036.mp3",
+  "text": "chèvre",
+  "kind": "word",
+  "day": 2,
+  "seconds": 0.84,
+  "heard": "chèvre",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:peigne": {
+  "file": "parcours/2e3df8c8479e2c272af1.mp3",
+  "text": "peigne",
+  "kind": "word",
+  "day": 1,
+  "seconds": 0.91,
+  "heard": "T'aini",
+  "similarity": 0.33,
+  "problems": [
+   "heard « T'aini »"
+  ]
+ },
+ "PW:chemise": {
+  "file": "parcours/158666a01665c5f8cce2.mp3",
+  "text": "chemise",
+  "kind": "word",
+  "day": 2,
+  "seconds": 1.07,
+  "heard": "Chymise",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "PW:la": {
+  "file": "parcours/68da78fe4fbc0d1009d1.mp3",
+  "text": "la",
+  "kind": "word",
+  "day": 3,
+  "seconds": 0.68,
+  "heard": "là",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:orange": {
+  "file": "parcours/e7e81af4d06877db690e.mp3",
+  "text": "orange",
+  "kind": "word",
+  "day": 2,
+  "seconds": 0.99,
+  "heard": "Orange",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:moto": {
+  "file": "parcours/75d9c44ba357136b8bf7.mp3",
+  "text": "moto",
+  "kind": "word",
+  "day": 2,
+  "seconds": 0.84,
+  "heard": "Motu",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PW:lapin": {
+  "file": "parcours/4c5b025e1a2c35b884b7.mp3",
+  "text": "lapin",
+  "kind": "word",
+  "day": 3,
+  "seconds": 0.84,
+  "heard": "L'attent",
+  "similarity": 0.46,
+  "problems": [
+   "heard « L'attent »"
+  ]
+ },
+ "PW:li": {
+  "file": "parcours/dbc3f2e0580f9ba7ca48.mp3",
+  "text": "li",
+  "kind": "word",
+  "day": 3,
+  "seconds": 0.76,
+  "heard": "Li",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:lit": {
+  "file": "parcours/c170395a15b42871de5d.mp3",
+  "text": "lit",
+  "kind": "word",
+  "day": 3,
+  "seconds": 0.99,
+  "heard": "littéralement",
+  "similarity": 0.38,
+  "problems": [
+   "heard « littéralement »"
+  ]
+ },
+ "PW:mouche": {
+  "file": "parcours/560e418d21c1b6f6f698.mp3",
+  "text": "mouche",
+  "kind": "word",
+  "day": 3,
+  "seconds": 0.91,
+  "heard": "Mouche",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:mouchoir": {
+  "file": "parcours/f7f8b4ca35a93303929e.mp3",
+  "text": "mouchoir",
+  "kind": "word",
+  "day": 3,
+  "seconds": 1.07,
+  "heard": "mouchoir",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:mouton": {
+  "file": "parcours/d5129132cf1f7e5f9261.mp3",
+  "text": "mouton",
+  "kind": "word",
+  "day": 3,
+  "seconds": 0.91,
+  "heard": "Mouton",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:éléphant": {
+  "file": "parcours/80bf7b2e6eff312298d2.mp3",
+  "text": "éléphant",
+  "kind": "word",
+  "day": 3,
+  "seconds": 0.91,
+  "heard": "et les fonds.",
+  "similarity": 0.2,
+  "problems": [
+   "heard « et les fonds. »"
+  ]
+ },
+ "PW:papillon": {
+  "file": "parcours/95f9ba513c9a318408cc.mp3",
+  "text": "papillon",
+  "kind": "word",
+  "day": 4,
+  "seconds": 0.91,
+  "heard": "T'appuyons.",
+  "similarity": 0.44,
+  "problems": [
+   "heard « T'appuyons. »"
+  ]
+ },
+ "PW:coccinelle": {
+  "file": "parcours/1a022b4312f23ca41325.mp3",
+  "text": "coccinelle",
+  "kind": "word",
+  "day": 4,
+  "seconds": 1.15,
+  "heard": "Coxinelle",
+  "similarity": 0.84,
+  "problems": []
+ },
+ "PW:ra": {
+  "file": "parcours/12a6d1c0a7d31e9324c2.mp3",
+  "text": "ra",
+  "kind": "word",
+  "day": 5,
+  "seconds": 0.76,
+  "heard": "Ahah",
+  "similarity": 0.33,
+  "problems": [
+   "heard « Ahah »"
+  ]
+ },
+ "PW:renard": {
+  "file": "parcours/31eab563f18d51017224.mp3",
+  "text": "renard",
+  "kind": "word",
+  "day": 5,
+  "seconds": 0.91,
+  "heard": "Renard",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:requin": {
+  "file": "parcours/9d12956c1e3b37478359.mp3",
+  "text": "requin",
+  "kind": "word",
+  "day": 5,
+  "seconds": 0.91,
+  "heard": "requin",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ri": {
+  "file": "parcours/0d204f718f84f500c68c.mp3",
+  "text": "ri",
+  "kind": "word",
+  "day": 5,
+  "seconds": 0.84,
+  "heard": "Rie",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:tablier": {
+  "file": "parcours/50c58ff15f20141d83a9.mp3",
+  "text": "tablier",
+  "kind": "word",
+  "day": 5,
+  "seconds": 0.99,
+  "heard": "Tablier",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:rose": {
+  "file": "parcours/ad6f87d4ddc2e7f394c0.mp3",
+  "text": "rose",
+  "kind": "word",
+  "day": 5,
+  "seconds": 0.99,
+  "heard": "Rose",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:araignée": {
+  "file": "parcours/6dd298ed8a4872b3cfd6.mp3",
+  "text": "araignée",
+  "kind": "word",
+  "day": 6,
+  "seconds": 0.91,
+  "heard": "Arrénie",
+  "similarity": 0.53,
+  "problems": []
+ },
+ "PW:lo": {
+  "file": "parcours/94ea54aa65d97c2a4d1a.mp3",
+  "text": "lo",
+  "kind": "word",
+  "day": 6,
+  "seconds": 0.84,
+  "heard": "LÔ",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:chat": {
+  "file": "parcours/1f4feb27e1b33064e383.mp3",
+  "text": "chat",
+  "kind": "word",
+  "day": 6,
+  "seconds": 0.76,
+  "heard": "Chat",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ro": {
+  "file": "parcours/0a8283325addfcff0619.mp3",
+  "text": "ro",
+  "kind": "word",
+  "day": 6,
+  "seconds": 0.76,
+  "heard": "Pro",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:nid": {
+  "file": "parcours/fb694ea4f595a7b38e56.mp3",
+  "text": "nid",
+  "kind": "word",
+  "day": 7,
+  "seconds": 0.76,
+  "heard": "Nice",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:noisette": {
+  "file": "parcours/52ca247d905b64324472.mp3",
+  "text": "noisette",
+  "kind": "word",
+  "day": 7,
+  "seconds": 0.99,
+  "heard": "Noisette",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:nuage": {
+  "file": "parcours/54891a3600020c8f109f.mp3",
+  "text": "nuage",
+  "kind": "word",
+  "day": 7,
+  "seconds": 0.91,
+  "heard": "nuage",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:riz": {
+  "file": "parcours/e33a491a27381cf36d05.mp3",
+  "text": "riz",
+  "kind": "word",
+  "day": 7,
+  "seconds": 0.84,
+  "heard": "Rie",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:dent": {
+  "file": "parcours/1695cb7a074103c7e6ab.mp3",
+  "text": "dent",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.84,
+  "heard": "Don't",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:lama": {
+  "file": "parcours/ebf48c8d882816ac6b99.mp3",
+  "text": "lama",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.84,
+  "heard": "Lama",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:maison": {
+  "file": "parcours/287a5399291c726a8016.mp3",
+  "text": "maison",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.91,
+  "heard": "Maisons",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PW:ma": {
+  "file": "parcours/7f1b1d4c060962306af3.mp3",
+  "text": "ma",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.76,
+  "heard": "MA",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:mi": {
+  "file": "parcours/c00d2b50cc1cd1fd9ab6.mp3",
+  "text": "mi",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.76,
+  "heard": "Mi",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:radis": {
+  "file": "parcours/342ca6546ccd2ee92461.mp3",
+  "text": "radis",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.91,
+  "heard": "Radis",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:salade": {
+  "file": "parcours/91e5dd6bae68698001ce.mp3",
+  "text": "salade",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.91,
+  "heard": "Salade",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:singe": {
+  "file": "parcours/85db7cc7372fe031ddd6.mp3",
+  "text": "singe",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.91,
+  "heard": "Saint-Je",
+  "similarity": 0.62,
+  "problems": []
+ },
+ "PW:fromage": {
+  "file": "parcours/f9837797928fbf83c82e.mp3",
+  "text": "fromage",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.91,
+  "heard": "fromage",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:souris": {
+  "file": "parcours/b9b3733c68f0752920d0.mp3",
+  "text": "souris",
+  "kind": "word",
+  "day": 8,
+  "seconds": 0.91,
+  "heard": "Souvi",
+  "similarity": 0.73,
+  "problems": []
+ },
+ "PW:fusée": {
+  "file": "parcours/5eae92773e295d4fe729.mp3",
+  "text": "fusée",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.91,
+  "heard": "Fusée",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:garçon": {
+  "file": "parcours/5802de325d9191986a79.mp3",
+  "text": "garçon",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.91,
+  "heard": "garçon",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:lu": {
+  "file": "parcours/d25b106f16e023ca25c2.mp3",
+  "text": "lu",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.76,
+  "heard": "Oui.",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Oui. »"
+  ]
+ },
+ "PW:mu": {
+  "file": "parcours/033b8fceeb76cb1cdd56.mp3",
+  "text": "mu",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.76,
+  "heard": "Nuit.",
+  "similarity": 0.33,
+  "problems": [
+   "heard « Nuit. »"
+  ]
+ },
+ "PW:mur": {
+  "file": "parcours/3085d01619587d64aeb8.mp3",
+  "text": "mur",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.91,
+  "heard": "Mur",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:phoque": {
+  "file": "parcours/4dcbf3fb673188d41866.mp3",
+  "text": "phoque",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.91,
+  "heard": "Fuck.",
+  "similarity": 0.2,
+  "problems": [
+   "heard « Fuck. »"
+  ]
+ },
+ "PW:ru": {
+  "file": "parcours/fc5808f18126c8a5762a.mp3",
+  "text": "ru",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.84,
+  "heard": "Rue.",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:tortue": {
+  "file": "parcours/cad8c7aa68bef331a299.mp3",
+  "text": "tortue",
+  "kind": "word",
+  "day": 9,
+  "seconds": 0.91,
+  "heard": "Tortue",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:miel": {
+  "file": "parcours/fb6aae9894d0d30ad0d4.mp3",
+  "text": "miel",
+  "kind": "word",
+  "day": 10,
+  "seconds": 0.99,
+  "heard": "Miel",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:oreille": {
+  "file": "parcours/b46a310593606c917740.mp3",
+  "text": "oreille",
+  "kind": "word",
+  "day": 10,
+  "seconds": 0.91,
+  "heard": "OREIL",
+  "similarity": 0.83,
+  "problems": []
+ },
+ "PW:tulipe": {
+  "file": "parcours/416f1cd88a30afa910f6.mp3",
+  "text": "tulipe",
+  "kind": "word",
+  "day": 10,
+  "seconds": 0.91,
+  "heard": "Tulipe",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:luge": {
+  "file": "parcours/512104bf48bbc9d506bf.mp3",
+  "text": "luge",
+  "kind": "word",
+  "day": 11,
+  "seconds": 0.91,
+  "heard": "Luge",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:nez": {
+  "file": "parcours/8cf3df5ee02b420b5860.mp3",
+  "text": "nez",
+  "kind": "word",
+  "day": 12,
+  "seconds": 0.68,
+  "heard": "Ni",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Ni »"
+  ]
+ },
+ "PW:lutin": {
+  "file": "parcours/1d376840b716c2a0c9de.mp3",
+  "text": "lutin",
+  "kind": "word",
+  "day": 11,
+  "seconds": 0.91,
+  "heard": "8.1",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:fourmi": {
+  "file": "parcours/5a28305d2654e52e18ca.mp3",
+  "text": "fourmi",
+  "kind": "word",
+  "day": 13,
+  "seconds": 0.91,
+  "heard": "4. 4mis",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:arbre": {
+  "file": "parcours/3454e198dc67ec224b70.mp3",
+  "text": "arbre",
+  "kind": "word",
+  "day": 14,
+  "seconds": 0.91,
+  "heard": "Arbra",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:frite": {
+  "file": "parcours/512dd401cf3a301945df.mp3",
+  "text": "frite",
+  "kind": "word",
+  "day": 13,
+  "seconds": 0.91,
+  "heard": "Frite",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:miroir": {
+  "file": "parcours/246e068b82af61608947.mp3",
+  "text": "miroir",
+  "kind": "word",
+  "day": 15,
+  "seconds": 0.99,
+  "heard": "Miroir",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:montagne": {
+  "file": "parcours/c99e3c8621b9ae789c71.mp3",
+  "text": "montagne",
+  "kind": "word",
+  "day": 15,
+  "seconds": 1.07,
+  "heard": "Montagne",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:sa": {
+  "file": "parcours/70dae9b230c4f168b451.mp3",
+  "text": "sa",
+  "kind": "word",
+  "day": 15,
+  "seconds": 0.76,
+  "heard": "Sa",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:sac": {
+  "file": "parcours/9c239bc1b995b474f41c.mp3",
+  "text": "sac",
+  "kind": "word",
+  "day": 15,
+  "seconds": 0.91,
+  "heard": "SAC",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:si": {
+  "file": "parcours/e61ff317e4c10b4fab68.mp3",
+  "text": "si",
+  "kind": "word",
+  "day": 15,
+  "seconds": 0.84,
+  "heard": "Si",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:soleil": {
+  "file": "parcours/18c7c83fa99b92af19d4.mp3",
+  "text": "soleil",
+  "kind": "word",
+  "day": 15,
+  "seconds": 0.84,
+  "heard": "Soleil",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:fa": {
+  "file": "parcours/5d68f434fedb39521dee.mp3",
+  "text": "fa",
+  "kind": "word",
+  "day": 16,
+  "seconds": 0.68,
+  "heard": "Fa",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:feu": {
+  "file": "parcours/a85c755744d1239786cc.mp3",
+  "text": "feu",
+  "kind": "word",
+  "day": 16,
+  "seconds": 0.6,
+  "heard": "F",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:fleur": {
+  "file": "parcours/8df8a1d0c01ef6086181.mp3",
+  "text": "fleur",
+  "kind": "word",
+  "day": 16,
+  "seconds": 0.99,
+  "heard": "Fleurs",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "PW:fi": {
+  "file": "parcours/0e91d534861cc448582d.mp3",
+  "text": "fi",
+  "kind": "word",
+  "day": 16,
+  "seconds": 0.84,
+  "heard": "Phi",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Phi »"
+  ]
+ },
+ "PW:zèbre": {
+  "file": "parcours/366e931b4aac0eab0379.mp3",
+  "text": "zèbre",
+  "kind": "word",
+  "day": 16,
+  "seconds": 0.84,
+  "heard": "Zebra",
+  "similarity": 0.6,
+  "problems": []
+ },
+ "PW:melon": {
+  "file": "parcours/b3f35294dd4c4b6a47e4.mp3",
+  "text": "melon",
+  "kind": "word",
+  "day": 17,
+  "seconds": 0.76,
+  "heard": "Moulon",
+  "similarity": 0.73,
+  "problems": []
+ },
+ "PW:sucette": {
+  "file": "parcours/eb788c66c80945fb9789.mp3",
+  "text": "sucette",
+  "kind": "word",
+  "day": 16,
+  "seconds": 1.07,
+  "heard": "Su 7",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:na": {
+  "file": "parcours/0213ab901fd4ed2ab277.mp3",
+  "text": "na",
+  "kind": "word",
+  "day": 18,
+  "seconds": 0.76,
+  "heard": "Na.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ni": {
+  "file": "parcours/6a3e7500b4c907f7636c.mp3",
+  "text": "ni",
+  "kind": "word",
+  "day": 18,
+  "seconds": 0.76,
+  "heard": "Ni",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:banane": {
+  "file": "parcours/7ee58894abba8ef7c2c1.mp3",
+  "text": "banane",
+  "kind": "word",
+  "day": 18,
+  "seconds": 1.07,
+  "heard": "banane",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:cha": {
+  "file": "parcours/8b1cdf3168b506b09e29.mp3",
+  "text": "cha",
+  "kind": "word",
+  "day": 21,
+  "seconds": 0.84,
+  "heard": "Ch'a",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "PW:noir": {
+  "file": "parcours/580dfc2db60ebd5af29e.mp3",
+  "text": "noir",
+  "kind": "word",
+  "day": 20,
+  "seconds": 0.84,
+  "heard": "Noir",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:chi": {
+  "file": "parcours/2cfa991134620e390cab.mp3",
+  "text": "chi",
+  "kind": "word",
+  "day": 21,
+  "seconds": 0.84,
+  "heard": "chie",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "PW:fille": {
+  "file": "parcours/591ccd252d04b50bf0d9.mp3",
+  "text": "fille",
+  "kind": "word",
+  "day": 21,
+  "seconds": 0.91,
+  "heard": "FI",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:feuille": {
+  "file": "parcours/2708882aff41dd112c4e.mp3",
+  "text": "feuille",
+  "kind": "word",
+  "day": 21,
+  "seconds": 0.91,
+  "heard": "Feuille",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:chou": {
+  "file": "parcours/6dd1eacb732f8dbe7686.mp3",
+  "text": "chou",
+  "kind": "word",
+  "day": 22,
+  "seconds": 0.91,
+  "heard": "Choux",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:vélo": {
+  "file": "parcours/97ea77d558f49858657a.mp3",
+  "text": "vélo",
+  "kind": "word",
+  "day": 22,
+  "seconds": 0.84,
+  "heard": "Vélo",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:forêt": {
+  "file": "parcours/7be0fe2a6e202478e020.mp3",
+  "text": "forêt",
+  "kind": "word",
+  "day": 23,
+  "seconds": 0.91,
+  "heard": "forêt",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:loup": {
+  "file": "parcours/6fdd2f924294482c4e2d.mp3",
+  "text": "loup",
+  "kind": "word",
+  "day": 22,
+  "seconds": 0.76,
+  "heard": "L'ou",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PW:su": {
+  "file": "parcours/c945875bfb0cd70bac08.mp3",
+  "text": "su",
+  "kind": "word",
+  "day": 23,
+  "seconds": 0.84,
+  "heard": "Su",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:cheval": {
+  "file": "parcours/c6f0f8722325e3e67eac.mp3",
+  "text": "cheval",
+  "kind": "word",
+  "day": 24,
+  "seconds": 0.91,
+  "heard": "Cheval",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:chien": {
+  "file": "parcours/3adb2f115434d781ec6d.mp3",
+  "text": "chien",
+  "kind": "word",
+  "day": 24,
+  "seconds": 0.84,
+  "heard": "Chien",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:vu": {
+  "file": "parcours/e3a7dff236c080f23222.mp3",
+  "text": "vu",
+  "kind": "word",
+  "day": 24,
+  "seconds": 0.76,
+  "heard": "C'est juste...",
+  "similarity": 0.15,
+  "problems": [
+   "heard « C'est juste... »"
+  ]
+ },
+ "PW:poule": {
+  "file": "parcours/c34962a016bc14ef6b36.mp3",
+  "text": "poule",
+  "kind": "word",
+  "day": 24,
+  "seconds": 0.76,
+  "heard": "Poul",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:vache": {
+  "file": "parcours/da092a904936305a3a8c.mp3",
+  "text": "vache",
+  "kind": "word",
+  "day": 24,
+  "seconds": 0.99,
+  "heard": "Vache",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:jardin": {
+  "file": "parcours/56eb8c709bdde2c5a642.mp3",
+  "text": "jardin",
+  "kind": "word",
+  "day": 26,
+  "seconds": 0.91,
+  "heard": "Jardin",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:robot": {
+  "file": "parcours/8d204f18349a8ef04d1e.mp3",
+  "text": "robot",
+  "kind": "word",
+  "day": 25,
+  "seconds": 0.91,
+  "heard": "Robo",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:jambon": {
+  "file": "parcours/c260697dd6915cf7939f.mp3",
+  "text": "jambon",
+  "kind": "word",
+  "day": 26,
+  "seconds": 0.91,
+  "heard": "Jambon",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:jaune": {
+  "file": "parcours/4405b3a1f26b6333fc0f.mp3",
+  "text": "jaune",
+  "kind": "word",
+  "day": 26,
+  "seconds": 0.76,
+  "heard": "John",
+  "similarity": 0.44,
+  "problems": [
+   "heard « John »"
+  ]
+ },
+ "PW:lampe": {
+  "file": "parcours/eb6f3f1dd3db550a3abe.mp3",
+  "text": "lampe",
+  "kind": "word",
+  "day": 27,
+  "seconds": 0.99,
+  "heard": "l'Einte",
+  "similarity": 0.33,
+  "problems": [
+   "heard « l'Einte »"
+  ]
+ },
+ "PW:roi": {
+  "file": "parcours/27a796227ca337249811.mp3",
+  "text": "roi",
+  "kind": "word",
+  "day": 28,
+  "seconds": 0.84,
+  "heard": "Roi",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:bateau": {
+  "file": "parcours/be7e2d2682c526b72371.mp3",
+  "text": "bateau",
+  "kind": "word",
+  "day": 29,
+  "seconds": 0.84,
+  "heard": "bateau",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:pa": {
+  "file": "parcours/dc26ab902e54c15ec8ce.mp3",
+  "text": "pa",
+  "kind": "word",
+  "day": 29,
+  "seconds": 0.68,
+  "heard": "-Pas.",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:livre": {
+  "file": "parcours/70b372a47422c8884744.mp3",
+  "text": "livre",
+  "kind": "word",
+  "day": 29,
+  "seconds": 0.91,
+  "heard": "Livre",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:pi": {
+  "file": "parcours/42120d953364f06b5357.mp3",
+  "text": "pi",
+  "kind": "word",
+  "day": 29,
+  "seconds": 0.76,
+  "heard": "p",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:poisson": {
+  "file": "parcours/7a358758441c4a9efe70.mp3",
+  "text": "poisson",
+  "kind": "word",
+  "day": 29,
+  "seconds": 0.91,
+  "heard": "Poisson",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:pomme": {
+  "file": "parcours/41aecdc6d9abff4e35e6.mp3",
+  "text": "pomme",
+  "kind": "word",
+  "day": 29,
+  "seconds": 0.91,
+  "heard": "Pomme",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:pont": {
+  "file": "parcours/f2b20dcfbc38b08c22fc.mp3",
+  "text": "pont",
+  "kind": "word",
+  "day": 30,
+  "seconds": 0.68,
+  "heard": "Tom",
+  "similarity": 0.29,
+  "problems": [
+   "heard « Tom »"
+  ]
+ },
+ "PW:canapé": {
+  "file": "parcours/3d92165b0fd2419792c5.mp3",
+  "text": "canapé",
+  "kind": "word",
+  "day": 30,
+  "seconds": 0.91,
+  "heard": "Canapé",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:cerise": {
+  "file": "parcours/d243beb3a2f336da09c6.mp3",
+  "text": "cerise",
+  "kind": "word",
+  "day": 31,
+  "seconds": 0.91,
+  "heard": "cerise",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ta": {
+  "file": "parcours/2f7f3f75220c81ab3c92.mp3",
+  "text": "ta",
+  "kind": "word",
+  "day": 31,
+  "seconds": 0.68,
+  "heard": "\"ta\"",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:domino": {
+  "file": "parcours/5b298c2649b896dfa7a0.mp3",
+  "text": "domino",
+  "kind": "word",
+  "day": 31,
+  "seconds": 0.99,
+  "heard": "domino",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:prune": {
+  "file": "parcours/cfc028aff9e00c3ee450.mp3",
+  "text": "prune",
+  "kind": "word",
+  "day": 33,
+  "seconds": 0.99,
+  "heard": "prune",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:rame": {
+  "file": "parcours/5771e602a54beb0b7fa5.mp3",
+  "text": "rame",
+  "kind": "word",
+  "day": 33,
+  "seconds": 0.91,
+  "heard": "Ram",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "PW:tomate": {
+  "file": "parcours/37e9f6c75972f097b480.mp3",
+  "text": "tomate",
+  "kind": "word",
+  "day": 33,
+  "seconds": 0.76,
+  "heard": "tomates",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PW:cabane": {
+  "file": "parcours/6d3dce3d32ccf170afa7.mp3",
+  "text": "cabane",
+  "kind": "word",
+  "day": 34,
+  "seconds": 1.07,
+  "heard": "Cabin",
+  "similarity": 0.73,
+  "problems": []
+ },
+ "PW:ruche": {
+  "file": "parcours/7ef467138f85e65f9f10.mp3",
+  "text": "ruche",
+  "kind": "word",
+  "day": 34,
+  "seconds": 0.91,
+  "heard": "Ruche",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:niche": {
+  "file": "parcours/dee59b9e8d87b8b68483.mp3",
+  "text": "niche",
+  "kind": "word",
+  "day": 34,
+  "seconds": 0.91,
+  "heard": "Niche",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:lion": {
+  "file": "parcours/6255cf0fe95a2062739e.mp3",
+  "text": "lion",
+  "kind": "word",
+  "day": 35,
+  "seconds": 0.76,
+  "heard": "Lyon",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PW:un": {
+  "file": "parcours/d89d7fd15039142ae94a.mp3",
+  "text": "un",
+  "kind": "word",
+  "day": 36,
+  "seconds": 0.68,
+  "heard": "Ah.",
+  "similarity": 0.0,
+  "problems": [
+   "heard « Ah. »"
+  ]
+ },
+ "PW:pantalon": {
+  "file": "parcours/d1f50751949ac7fd2987.mp3",
+  "text": "pantalon",
+  "kind": "word",
+  "day": 36,
+  "seconds": 0.91,
+  "heard": "Tantalon",
+  "similarity": 0.88,
+  "problems": []
+ },
+ "PW:savon": {
+  "file": "parcours/556b15c37145c29f691b.mp3",
+  "text": "savon",
+  "kind": "word",
+  "day": 35,
+  "seconds": 0.91,
+  "heard": "Savon",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:jeton": {
+  "file": "parcours/ccb9d172fce6c9e40e6c.mp3",
+  "text": "jeton",
+  "kind": "word",
+  "day": 37,
+  "seconds": 0.91,
+  "heard": "Je tombe.",
+  "similarity": 0.62,
+  "problems": []
+ },
+ "PW:joue": {
+  "file": "parcours/9d6c2e8c1fd57d28b218.mp3",
+  "text": "joue",
+  "kind": "word",
+  "day": 37,
+  "seconds": 0.76,
+  "heard": "Jou",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "PW:jo": {
+  "file": "parcours/82b3154381664de05656.mp3",
+  "text": "jo",
+  "kind": "word",
+  "day": 37,
+  "seconds": 0.84,
+  "heard": "Joe",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:pluie": {
+  "file": "parcours/6973821ef10e5ed10556.mp3",
+  "text": "pluie",
+  "kind": "word",
+  "day": 38,
+  "seconds": 0.84,
+  "heard": "pluie",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:plage": {
+  "file": "parcours/49963e3f968560f23f45.mp3",
+  "text": "plage",
+  "kind": "word",
+  "day": 38,
+  "seconds": 0.91,
+  "heard": "plage",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ju": {
+  "file": "parcours/9833c7cb9dabcb30253c.mp3",
+  "text": "ju",
+  "kind": "word",
+  "day": 37,
+  "seconds": 0.84,
+  "heard": "Jus",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:do": {
+  "file": "parcours/da36400571c77e54ae0f.mp3",
+  "text": "do",
+  "kind": "word",
+  "day": 39,
+  "seconds": 0.84,
+  "heard": "DO",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:di": {
+  "file": "parcours/1fc82cf301b9a08892cb.mp3",
+  "text": "di",
+  "kind": "word",
+  "day": 39,
+  "seconds": 0.76,
+  "heard": "D",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:plume": {
+  "file": "parcours/9d1a9282de4ba9d689bb.mp3",
+  "text": "plume",
+  "kind": "word",
+  "day": 38,
+  "seconds": 0.91,
+  "heard": "plune",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:dragon": {
+  "file": "parcours/288e37663537e4bf98c7.mp3",
+  "text": "dragon",
+  "kind": "word",
+  "day": 39,
+  "seconds": 0.76,
+  "heard": "Dragon",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:dé": {
+  "file": "parcours/959b1e3cf0d3ac68e186.mp3",
+  "text": "dé",
+  "kind": "word",
+  "day": 39,
+  "seconds": 0.76,
+  "heard": "D",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:radio": {
+  "file": "parcours/eac2ac759d6caee7e90a.mp3",
+  "text": "radio",
+  "kind": "word",
+  "day": 39,
+  "seconds": 0.84,
+  "heard": "Radio",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:tapis": {
+  "file": "parcours/10b747e99ce5e078cdc0.mp3",
+  "text": "tapis",
+  "kind": "word",
+  "day": 39,
+  "seconds": 0.91,
+  "heard": "TAPI",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:tigre": {
+  "file": "parcours/82c988e706121687d6a4.mp3",
+  "text": "tigre",
+  "kind": "word",
+  "day": 39,
+  "seconds": 0.91,
+  "heard": "Tigre",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:bouton": {
+  "file": "parcours/aab0de35676553809426.mp3",
+  "text": "bouton",
+  "kind": "word",
+  "day": 41,
+  "seconds": 0.84,
+  "heard": "bouton",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ange": {
+  "file": "parcours/2242a473ef29fec0c71a.mp3",
+  "text": "ange",
+  "kind": "word",
+  "day": 43,
+  "seconds": 0.91,
+  "heard": "Onge",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PW:sang": {
+  "file": "parcours/7da8a693379676d16e42.mp3",
+  "text": "sang",
+  "kind": "word",
+  "day": 44,
+  "seconds": 0.76,
+  "heard": "son",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:danse": {
+  "file": "parcours/976f7c13b4c80c3fbf97.mp3",
+  "text": "danse",
+  "kind": "word",
+  "day": 43,
+  "seconds": 0.91,
+  "heard": "Danse",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ca": {
+  "file": "parcours/98ab7a2575ce55b5c835.mp3",
+  "text": "ca",
+  "kind": "word",
+  "day": 45,
+  "seconds": 0.91,
+  "heard": "Circa",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:canard": {
+  "file": "parcours/2dc560ca2dc0a9116f2a.mp3",
+  "text": "canard",
+  "kind": "word",
+  "day": 45,
+  "seconds": 0.99,
+  "heard": "Canard",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:café": {
+  "file": "parcours/ae351e4758772dea07fa.mp3",
+  "text": "café",
+  "kind": "word",
+  "day": 45,
+  "seconds": 0.84,
+  "heard": "Kéfi.",
+  "similarity": 0.25,
+  "problems": [
+   "heard « Kéfi. »"
+  ]
+ },
+ "PW:co": {
+  "file": "parcours/1299b275055a231a61d0.mp3",
+  "text": "co",
+  "kind": "word",
+  "day": 45,
+  "seconds": 0.76,
+  "heard": "Co",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:cochon": {
+  "file": "parcours/73a1dbd83921355c93c1.mp3",
+  "text": "cochon",
+  "kind": "word",
+  "day": 45,
+  "seconds": 0.91,
+  "heard": "Couchon",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PW:gâteau": {
+  "file": "parcours/c356961404ae96643f4e.mp3",
+  "text": "gâteau",
+  "kind": "word",
+  "day": 45,
+  "seconds": 0.91,
+  "heard": "Ghetto",
+  "similarity": 0.33,
+  "problems": [
+   "heard « Ghetto »"
+  ]
+ },
+ "PW:chemin": {
+  "file": "parcours/769b3c19bca0d65f3440.mp3",
+  "text": "chemin",
+  "kind": "word",
+  "day": 47,
+  "seconds": 0.84,
+  "heard": "C'est-à-dire ?",
+  "similarity": 0.33,
+  "problems": [
+   "heard « C'est-à-dire ? »"
+  ]
+ },
+ "PW:moulin": {
+  "file": "parcours/fc2cd269c39231d150ce.mp3",
+  "text": "moulin",
+  "kind": "word",
+  "day": 47,
+  "seconds": 0.91,
+  "heard": "moulin",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:patin": {
+  "file": "parcours/3621448f358c98a309d2.mp3",
+  "text": "patin",
+  "kind": "word",
+  "day": 47,
+  "seconds": 0.84,
+  "heard": "Patan",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:sapin": {
+  "file": "parcours/81fbb7bfdde87e17ea4c.mp3",
+  "text": "sapin",
+  "kind": "word",
+  "day": 47,
+  "seconds": 0.91,
+  "heard": "sapin",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:ba": {
+  "file": "parcours/fd970aecf1f9319c3d37.mp3",
+  "text": "ba",
+  "kind": "word",
+  "day": 49,
+  "seconds": 0.76,
+  "heard": "Bah.",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:étoile": {
+  "file": "parcours/8f55bdf7e5162c587de7.mp3",
+  "text": "étoile",
+  "kind": "word",
+  "day": 47,
+  "seconds": 0.99,
+  "heard": "Étoile",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:bol": {
+  "file": "parcours/d71c19501fb841a6d369.mp3",
+  "text": "bol",
+  "kind": "word",
+  "day": 49,
+  "seconds": 0.76,
+  "heard": "Bolle",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PW:bébé": {
+  "file": "parcours/49f7693ce1034d7bf534.mp3",
+  "text": "bébé",
+  "kind": "word",
+  "day": 49,
+  "seconds": 0.84,
+  "heard": "Dibi",
+  "similarity": 0.25,
+  "problems": [
+   "heard « Dibi »"
+  ]
+ },
+ "PW:bonbon": {
+  "file": "parcours/967d3453ee4bb6d06931.mp3",
+  "text": "bonbon",
+  "kind": "word",
+  "day": 49,
+  "seconds": 0.76,
+  "heard": "Bonbon",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:da": {
+  "file": "parcours/fdcd6491503fdc8b2b5d.mp3",
+  "text": "da",
+  "kind": "word",
+  "day": 50,
+  "seconds": 0.76,
+  "heard": "- Oui.",
+  "similarity": 0.0,
+  "problems": [
+   "heard « - Oui. »"
+  ]
+ },
+ "PW:bleu": {
+  "file": "parcours/21ac468b1b23e6ad2928.mp3",
+  "text": "bleu",
+  "kind": "word",
+  "day": 51,
+  "seconds": 0.84,
+  "heard": "Bleu.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:dauphin": {
+  "file": "parcours/be8ac41315d2286b34ed.mp3",
+  "text": "dauphin",
+  "kind": "word",
+  "day": 49,
+  "seconds": 0.91,
+  "heard": "Duffa",
+  "similarity": 0.33,
+  "problems": [
+   "heard « Duffa »"
+  ]
+ },
+ "PW:clé": {
+  "file": "parcours/556c58d1bdf21d57419d.mp3",
+  "text": "clé",
+  "kind": "word",
+  "day": 51,
+  "seconds": 0.76,
+  "heard": "Clé",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:trompette": {
+  "file": "parcours/5d9c90212d778bc4f46c.mp3",
+  "text": "trompette",
+  "kind": "word",
+  "day": 51,
+  "seconds": 0.84,
+  "heard": "trompette",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:crabe": {
+  "file": "parcours/74356315113082aae05e.mp3",
+  "text": "crabe",
+  "kind": "word",
+  "day": 51,
+  "seconds": 0.91,
+  "heard": "\"crab\"",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:petit": {
+  "file": "parcours/ce8a554d47e801c2a2a0.mp3",
+  "text": "petit",
+  "kind": "word",
+  "day": 53,
+  "seconds": 0.91,
+  "heard": "petit",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:pot": {
+  "file": "parcours/f22ab472e64db5b91c0a.mp3",
+  "text": "pot",
+  "kind": "word",
+  "day": 53,
+  "seconds": 0.76,
+  "heard": "Pau",
+  "similarity": 0.33,
+  "problems": [
+   "heard « Pau »"
+  ]
+ },
+ "PW:cadeau": {
+  "file": "parcours/452e3dc8a8d1d3c11ecd.mp3",
+  "text": "cadeau",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.84,
+  "heard": "Qu'est-ce que c'est?",
+  "similarity": 0.24,
+  "problems": [
+   "heard « Qu'est-ce que c'est? »"
+  ]
+ },
+ "PW:gant": {
+  "file": "parcours/53a87bdee31603e706c5.mp3",
+  "text": "gant",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.6,
+  "heard": "gon",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:ga": {
+  "file": "parcours/a4f6b04c965791f0484d.mp3",
+  "text": "ga",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.76,
+  "heard": "Gah",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:go": {
+  "file": "parcours/4c3e7db6dbb43bcf05e6.mp3",
+  "text": "go",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.84,
+  "heard": "Go.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:gorille": {
+  "file": "parcours/67ef0c2dddcb5bf88d97.mp3",
+  "text": "gorille",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.91,
+  "heard": "Gory",
+  "similarity": 0.55,
+  "problems": []
+ },
+ "PW:grand": {
+  "file": "parcours/fd35ec71fa2201c4ee60.mp3",
+  "text": "grand",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.84,
+  "heard": "Grand",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:gros": {
+  "file": "parcours/5167316f84a38d43d576.mp3",
+  "text": "gros",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.84,
+  "heard": "Gros.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:grue": {
+  "file": "parcours/506b17f771754f035fe7.mp3",
+  "text": "grue",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.91,
+  "heard": "Gruffe",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:légume": {
+  "file": "parcours/af787b9e5b842bc2c22a.mp3",
+  "text": "légume",
+  "kind": "word",
+  "day": 57,
+  "seconds": 0.84,
+  "heard": "légumes",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PW:chaussette": {
+  "file": "parcours/2f99583d5690eb683b18.mp3",
+  "text": "chaussette",
+  "kind": "word",
+  "day": 58,
+  "seconds": 1.07,
+  "heard": "Chousette",
+  "similarity": 0.84,
+  "problems": []
+ },
+ "PW:quatre": {
+  "file": "parcours/0e773089bd6e7e41f431.mp3",
+  "text": "quatre",
+  "kind": "word",
+  "day": 58,
+  "seconds": 0.6,
+  "heard": "4",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:coquin": {
+  "file": "parcours/a8baa15c3ef479312066.mp3",
+  "text": "coquin",
+  "kind": "word",
+  "day": 58,
+  "seconds": 0.91,
+  "heard": "Coquian",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PW:masque": {
+  "file": "parcours/c901ca8c276ea40d986f.mp3",
+  "text": "masque",
+  "kind": "word",
+  "day": 58,
+  "seconds": 1.07,
+  "heard": "masque",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:quille": {
+  "file": "parcours/f2636f043c036789c8af.mp3",
+  "text": "quille",
+  "kind": "word",
+  "day": 58,
+  "seconds": 0.91,
+  "heard": "Kia",
+  "similarity": 0.22,
+  "problems": [
+   "heard « Kia »"
+  ]
+ },
+ "PW:quiche": {
+  "file": "parcours/e6a96d51939cf8fab59c.mp3",
+  "text": "quiche",
+  "kind": "word",
+  "day": 58,
+  "seconds": 0.91,
+  "heard": "Quiche",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:poire": {
+  "file": "parcours/0c5512041dbe3470d873.mp3",
+  "text": "poire",
+  "kind": "word",
+  "day": 59,
+  "seconds": 0.84,
+  "heard": "Poir",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:chocolat": {
+  "file": "parcours/d4541d4d2954e671653f.mp3",
+  "text": "chocolat",
+  "kind": "word",
+  "day": 60,
+  "seconds": 0.91,
+  "heard": "Chocolat",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:voiture": {
+  "file": "parcours/df07a3156436a3b799c7.mp3",
+  "text": "voiture",
+  "kind": "word",
+  "day": 59,
+  "seconds": 1.07,
+  "heard": "voiture",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:fenêtre": {
+  "file": "parcours/a146ae56d4c9f923e9d9.mp3",
+  "text": "fenêtre",
+  "kind": "word",
+  "day": 61,
+  "seconds": 1.07,
+  "heard": "fenêtre",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:fée": {
+  "file": "parcours/0671a18049abe7961c73.mp3",
+  "text": "fée",
+  "kind": "word",
+  "day": 61,
+  "seconds": 0.76,
+  "heard": "FI",
+  "similarity": 0.4,
+  "problems": [
+   "heard « FI »"
+  ]
+ },
+ "PW:rivière": {
+  "file": "parcours/2d4513ccc7c0a08e9bbe.mp3",
+  "text": "rivière",
+  "kind": "word",
+  "day": 61,
+  "seconds": 0.99,
+  "heard": "Rivière",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:aigle": {
+  "file": "parcours/9564f31f564815aaf02d.mp3",
+  "text": "aigle",
+  "kind": "word",
+  "day": 62,
+  "seconds": 0.91,
+  "heard": "Eglah",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Eglah »"
+  ]
+ },
+ "PW:carotte": {
+  "file": "parcours/c11ec73443cc79b24714.mp3",
+  "text": "carotte",
+  "kind": "word",
+  "day": 63,
+  "seconds": 0.91,
+  "heard": "carotte",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:veste": {
+  "file": "parcours/0a57c87e038d6fbafce6.mp3",
+  "text": "veste",
+  "kind": "word",
+  "day": 63,
+  "seconds": 0.99,
+  "heard": "Vest",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:auto": {
+  "file": "parcours/7050f19dd33c90ccb119.mp3",
+  "text": "auto",
+  "kind": "word",
+  "day": 65,
+  "seconds": 0.68,
+  "heard": "Autour",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:chaud": {
+  "file": "parcours/69e7b99fb2c3bccbd515.mp3",
+  "text": "chaud",
+  "kind": "word",
+  "day": 65,
+  "seconds": 0.91,
+  "heard": "Choux",
+  "similarity": 0.6,
+  "problems": []
+ },
+ "PW:autruche": {
+  "file": "parcours/83429b292630a0d04ae6.mp3",
+  "text": "autruche",
+  "kind": "word",
+  "day": 65,
+  "seconds": 0.99,
+  "heard": "Autruche",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:taupe": {
+  "file": "parcours/51154bc9b7dc9512abf0.mp3",
+  "text": "taupe",
+  "kind": "word",
+  "day": 65,
+  "seconds": 0.76,
+  "heard": "Toup",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:bout": {
+  "file": "parcours/886f677e635a284cd65e.mp3",
+  "text": "bout",
+  "kind": "word",
+  "day": 66,
+  "seconds": 0.76,
+  "heard": "Buh",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:mot": {
+  "file": "parcours/a20702d91db8f2a12f67.mp3",
+  "text": "mot",
+  "kind": "word",
+  "day": 66,
+  "seconds": 0.76,
+  "heard": "Mou",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:enfant": {
+  "file": "parcours/30d0b8fbdd36417ad6ee.mp3",
+  "text": "enfant",
+  "kind": "word",
+  "day": 67,
+  "seconds": 0.91,
+  "heard": "enfant",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:tente": {
+  "file": "parcours/d306e592cf33031e25e8.mp3",
+  "text": "tente",
+  "kind": "word",
+  "day": 67,
+  "seconds": 0.76,
+  "heard": "Tante",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:serpent": {
+  "file": "parcours/672cde2cf71df7933929.mp3",
+  "text": "serpent",
+  "kind": "word",
+  "day": 67,
+  "seconds": 0.99,
+  "heard": "Serpent",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:vent": {
+  "file": "parcours/64db696962c12ba6c97f.mp3",
+  "text": "vent",
+  "kind": "word",
+  "day": 67,
+  "seconds": 0.84,
+  "heard": "Vente.",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "PW:balai": {
+  "file": "parcours/7a6bff1556d04cc5192c.mp3",
+  "text": "balai",
+  "kind": "word",
+  "day": 71,
+  "seconds": 0.91,
+  "heard": "Ballet",
+  "similarity": 0.55,
+  "problems": []
+ },
+ "PW:ventre": {
+  "file": "parcours/0534afc0a4d714b68928.mp3",
+  "text": "ventre",
+  "kind": "word",
+  "day": 67,
+  "seconds": 0.99,
+  "heard": "Ventre",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:baleine": {
+  "file": "parcours/35727a8f45688fa77cfa.mp3",
+  "text": "baleine",
+  "kind": "word",
+  "day": 71,
+  "seconds": 0.91,
+  "heard": "Balaine",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "PW:lait": {
+  "file": "parcours/ed605ab298a2bcfa3fc8.mp3",
+  "text": "lait",
+  "kind": "word",
+  "day": 71,
+  "seconds": 0.6,
+  "heard": "le",
+  "similarity": 0.33,
+  "problems": [
+   "heard « le »"
+  ]
+ },
+ "PW:reine": {
+  "file": "parcours/65e4c3cde509415df2ae.mp3",
+  "text": "reine",
+  "kind": "word",
+  "day": 71,
+  "seconds": 0.76,
+  "heard": "Rennes",
+  "similarity": 0.73,
+  "problems": []
+ },
+ "PW:fontaine": {
+  "file": "parcours/891ce3dec30a3b67aacb.mp3",
+  "text": "fontaine",
+  "kind": "word",
+  "day": 71,
+  "seconds": 1.07,
+  "heard": "Fontaine",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:seau": {
+  "file": "parcours/f3dc447d5bfeb3317545.mp3",
+  "text": "seau",
+  "kind": "word",
+  "day": 74,
+  "seconds": 0.91,
+  "heard": "sou",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:brosse": {
+  "file": "parcours/3f7b659ddd700a22216f.mp3",
+  "text": "brosse",
+  "kind": "word",
+  "day": 75,
+  "seconds": 1.07,
+  "heard": "Brosse",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:dessin": {
+  "file": "parcours/7a1472a57933df0886e0.mp3",
+  "text": "dessin",
+  "kind": "word",
+  "day": 75,
+  "seconds": 0.91,
+  "heard": "Dissac",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:oiseau": {
+  "file": "parcours/699a9fbbd55ee1da9e22.mp3",
+  "text": "oiseau",
+  "kind": "word",
+  "day": 75,
+  "seconds": 0.91,
+  "heard": "Oiseaux",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PW:tasse": {
+  "file": "parcours/c306c7987ece177eca75.mp3",
+  "text": "tasse",
+  "kind": "word",
+  "day": 75,
+  "seconds": 0.76,
+  "heard": "\"Tas\"",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PW:valise": {
+  "file": "parcours/b686733993f5a55cd439.mp3",
+  "text": "valise",
+  "kind": "word",
+  "day": 75,
+  "seconds": 1.07,
+  "heard": "Valise",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:casserole": {
+  "file": "parcours/9b828d1a4d70185ea75d.mp3",
+  "text": "casserole",
+  "kind": "word",
+  "day": 76,
+  "seconds": 0.99,
+  "heard": "Cascol",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:coussin": {
+  "file": "parcours/f0804a12753dceda2cbf.mp3",
+  "text": "coussin",
+  "kind": "word",
+  "day": 76,
+  "seconds": 0.91,
+  "heard": "Coussin",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:dessert": {
+  "file": "parcours/9003dbf65fac9429ae93.mp3",
+  "text": "dessert",
+  "kind": "word",
+  "day": 76,
+  "seconds": 1.07,
+  "heard": "Desserre",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:citron": {
+  "file": "parcours/da1cb9128d2792d42950.mp3",
+  "text": "citron",
+  "kind": "word",
+  "day": 77,
+  "seconds": 0.91,
+  "heard": "Citron",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:glace": {
+  "file": "parcours/ec8bb34cffb7f804c969.mp3",
+  "text": "glace",
+  "kind": "word",
+  "day": 77,
+  "seconds": 1.07,
+  "heard": "glace",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:leçon": {
+  "file": "parcours/386ed5629ae3231015e3.mp3",
+  "text": "leçon",
+  "kind": "word",
+  "day": 77,
+  "seconds": 0.91,
+  "heard": "le son",
+  "similarity": 0.73,
+  "problems": []
+ },
+ "PW:genou": {
+  "file": "parcours/cb2f2f4e6b4318b895af.mp3",
+  "text": "genou",
+  "kind": "word",
+  "day": 79,
+  "seconds": 0.91,
+  "heard": "J'en ai eu.",
+  "similarity": 0.4,
+  "problems": [
+   "heard « J'en ai eu. »"
+  ]
+ },
+ "PW:girafe": {
+  "file": "parcours/1968b30e5126e1a8bf5b.mp3",
+  "text": "girafe",
+  "kind": "word",
+  "day": 79,
+  "seconds": 0.91,
+  "heard": "Giraffe",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PW:manège": {
+  "file": "parcours/1f9225545f2513a7c7d9.mp3",
+  "text": "manège",
+  "kind": "word",
+  "day": 79,
+  "seconds": 0.91,
+  "heard": "Manège",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:neige": {
+  "file": "parcours/dada3f6d627231c100e3.mp3",
+  "text": "neige",
+  "kind": "word",
+  "day": 79,
+  "seconds": 0.91,
+  "heard": "Nez",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:rouge": {
+  "file": "parcours/c4a96a99a96375a94134.mp3",
+  "text": "rouge",
+  "kind": "word",
+  "day": 79,
+  "seconds": 0.84,
+  "heard": "rouge",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:bougie": {
+  "file": "parcours/3a0e7c25e27194fb32a0.mp3",
+  "text": "bougie",
+  "kind": "word",
+  "day": 80,
+  "seconds": 0.91,
+  "heard": "bougie",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:deux": {
+  "file": "parcours/177f2e72b731010f4bc1.mp3",
+  "text": "deux",
+  "kind": "word",
+  "day": 81,
+  "seconds": 0.6,
+  "heard": "2",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:jeu": {
+  "file": "parcours/e33a5833b2587321b01b.mp3",
+  "text": "jeu",
+  "kind": "word",
+  "day": 81,
+  "seconds": 0.6,
+  "heard": "Je",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "PW:neuf": {
+  "file": "parcours/3b9a0d3d6be1db1c6016.mp3",
+  "text": "neuf",
+  "kind": "word",
+  "day": 81,
+  "seconds": 0.68,
+  "heard": "9",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:peur": {
+  "file": "parcours/9997ea3a540cffdb166b.mp3",
+  "text": "peur",
+  "kind": "word",
+  "day": 81,
+  "seconds": 0.91,
+  "heard": "Peur",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:assez": {
+  "file": "parcours/b01cacae96cbff71db29.mp3",
+  "text": "assez",
+  "kind": "word",
+  "day": 82,
+  "seconds": 0.84,
+  "heard": "Assez.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:boulanger": {
+  "file": "parcours/c8eaf6371dda5c85879a.mp3",
+  "text": "boulanger",
+  "kind": "word",
+  "day": 82,
+  "seconds": 0.84,
+  "heard": "Boulanger",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:chez": {
+  "file": "parcours/4440c28428b53781b701.mp3",
+  "text": "chez",
+  "kind": "word",
+  "day": 82,
+  "seconds": 0.68,
+  "heard": "\"She\"",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:goûter": {
+  "file": "parcours/6689b214095ee198c683.mp3",
+  "text": "goûter",
+  "kind": "word",
+  "day": 82,
+  "seconds": 0.91,
+  "heard": "Goutti",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:jouer": {
+  "file": "parcours/b894c1447a08499340df.mp3",
+  "text": "jouer",
+  "kind": "word",
+  "day": 82,
+  "seconds": 0.76,
+  "heard": "jouer",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:panier": {
+  "file": "parcours/b1293972f2f0b5823b63.mp3",
+  "text": "panier",
+  "kind": "word",
+  "day": 82,
+  "seconds": 0.84,
+  "heard": "T'as-tu?",
+  "similarity": 0.15,
+  "problems": [
+   "heard « T'as-tu? »"
+  ]
+ },
+ "PW:rocher": {
+  "file": "parcours/f6f26ea62e3a46ba5602.mp3",
+  "text": "rocher",
+  "kind": "word",
+  "day": 82,
+  "seconds": 0.99,
+  "heard": "Rouché",
+  "similarity": 0.67,
+  "problems": []
+ },
+ "PW:pain": {
+  "file": "parcours/4075b4f3ad33140b3148.mp3",
+  "text": "pain",
+  "kind": "word",
+  "day": 83,
+  "seconds": 0.91,
+  "heard": "Pain",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:brun": {
+  "file": "parcours/b27936ff81b96bba32d7.mp3",
+  "text": "brun",
+  "kind": "word",
+  "day": 85,
+  "seconds": 0.76,
+  "heard": "Begain",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Begain »"
+  ]
+ },
+ "PW:chacun": {
+  "file": "parcours/4352189498bf7ae0054d.mp3",
+  "text": "chacun",
+  "kind": "word",
+  "day": 85,
+  "seconds": 0.91,
+  "heard": "Chacun.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:aucun": {
+  "file": "parcours/b4ee3364eb78168746c7.mp3",
+  "text": "aucun",
+  "kind": "word",
+  "day": 85,
+  "seconds": 0.84,
+  "heard": "Ok.",
+  "similarity": 0.0,
+  "problems": [
+   "heard « Ok. »"
+  ]
+ },
+ "PW:lundi": {
+  "file": "parcours/00719a53f0407a60a0e8.mp3",
+  "text": "lundi",
+  "kind": "word",
+  "day": 85,
+  "seconds": 0.84,
+  "heard": "lundi",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:agneau": {
+  "file": "parcours/49a34d0f77e2ef39ede8.mp3",
+  "text": "agneau",
+  "kind": "word",
+  "day": 86,
+  "seconds": 0.84,
+  "heard": "A new.",
+  "similarity": 0.55,
+  "problems": []
+ },
+ "PW:ligne": {
+  "file": "parcours/c831d37fa69b93002ee0.mp3",
+  "text": "ligne",
+  "kind": "word",
+  "day": 86,
+  "seconds": 0.91,
+  "heard": "Limia",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Limia »"
+  ]
+ },
+ "PW:train": {
+  "file": "parcours/7a2a2dd29c66ffc53d77.mp3",
+  "text": "train",
+  "kind": "word",
+  "day": 87,
+  "seconds": 0.68,
+  "heard": "train",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:abeille": {
+  "file": "parcours/0e88cafe1c6b244df85f.mp3",
+  "text": "abeille",
+  "kind": "word",
+  "day": 88,
+  "seconds": 0.76,
+  "heard": "abeille",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:champignon": {
+  "file": "parcours/e0f45ae0b042da7d7096.mp3",
+  "text": "champignon",
+  "kind": "word",
+  "day": 87,
+  "seconds": 1.07,
+  "heard": "Champignon",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:bille": {
+  "file": "parcours/52f9618a32703f9f279a.mp3",
+  "text": "bille",
+  "kind": "word",
+  "day": 88,
+  "seconds": 0.91,
+  "heard": "B",
+  "similarity": 0.33,
+  "problems": [
+   "heard « B »"
+  ]
+ },
+ "PW:famille": {
+  "file": "parcours/507365aa435617e8c276.mp3",
+  "text": "famille",
+  "kind": "word",
+  "day": 88,
+  "seconds": 0.84,
+  "heard": "famille",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:grenouille": {
+  "file": "parcours/6085ceb568c71e523869.mp3",
+  "text": "grenouille",
+  "kind": "word",
+  "day": 88,
+  "seconds": 0.99,
+  "heard": "Grenouille",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:travail": {
+  "file": "parcours/7fd1d6c2dd26ee2b08e8.mp3",
+  "text": "travail",
+  "kind": "word",
+  "day": 88,
+  "seconds": 0.84,
+  "heard": "Travaille",
+  "similarity": 0.88,
+  "problems": []
+ },
+ "PW:réveil": {
+  "file": "parcours/f882068d05f14c81d2df.mp3",
+  "text": "réveil",
+  "kind": "word",
+  "day": 89,
+  "seconds": 0.99,
+  "heard": "Réveil.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:bain": {
+  "file": "parcours/a132115bafe03618d958.mp3",
+  "text": "bain",
+  "kind": "word",
+  "day": 91,
+  "seconds": 0.76,
+  "heard": "Ben",
+  "similarity": 0.57,
+  "problems": []
+ },
+ "PW:copain": {
+  "file": "parcours/0c1b8f4b07be185bdb78.mp3",
+  "text": "copain",
+  "kind": "word",
+  "day": 91,
+  "seconds": 0.76,
+  "heard": "Coupant",
+  "similarity": 0.77,
+  "problems": []
+ },
+ "PW:demain": {
+  "file": "parcours/d49522e94640f83caf65.mp3",
+  "text": "demain",
+  "kind": "word",
+  "day": 91,
+  "seconds": 0.84,
+  "heard": "Demain",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:main": {
+  "file": "parcours/a55f530402d2c7a7f717.mp3",
+  "text": "main",
+  "kind": "word",
+  "day": 91,
+  "seconds": 0.76,
+  "heard": "non",
+  "similarity": 0.29,
+  "problems": [
+   "heard « non »"
+  ]
+ },
+ "PW:tambour": {
+  "file": "parcours/84c0dab8afa94898d071.mp3",
+  "text": "tambour",
+  "kind": "word",
+  "day": 92,
+  "seconds": 0.99,
+  "heard": "Tambour",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:plein": {
+  "file": "parcours/084959938010dba8463d.mp3",
+  "text": "plein",
+  "kind": "word",
+  "day": 91,
+  "seconds": 0.76,
+  "heard": "Plans",
+  "similarity": 0.6,
+  "problems": []
+ },
+ "PW:peinture": {
+  "file": "parcours/f0a3b260fda3ccf9d2d9.mp3",
+  "text": "peinture",
+  "kind": "word",
+  "day": 91,
+  "seconds": 1.07,
+  "heard": "Pinture",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PW:photo": {
+  "file": "parcours/a8726afd0acc40f0dc21.mp3",
+  "text": "photo",
+  "kind": "word",
+  "day": 94,
+  "seconds": 0.91,
+  "heard": "photo",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:téléphone": {
+  "file": "parcours/2c15e7bde81eb8938fe2.mp3",
+  "text": "téléphone",
+  "kind": "word",
+  "day": 94,
+  "seconds": 0.84,
+  "heard": "téléphone",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:bien": {
+  "file": "parcours/ac5f2087188948e65288.mp3",
+  "text": "bien",
+  "kind": "word",
+  "day": 95,
+  "seconds": 0.76,
+  "heard": "Bien.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:point": {
+  "file": "parcours/a2337de0de04b730791b.mp3",
+  "text": "point",
+  "kind": "word",
+  "day": 95,
+  "seconds": 0.6,
+  "heard": "Trois",
+  "similarity": 0.4,
+  "problems": [
+   "heard « Trois »"
+  ]
+ },
+ "PW:foin": {
+  "file": "parcours/b795af92c48bdf079a74.mp3",
+  "text": "foin",
+  "kind": "word",
+  "day": 95,
+  "seconds": 0.84,
+  "heard": "\"Fuan\"",
+  "similarity": 0.5,
+  "problems": []
+ },
+ "PW:coin": {
+  "file": "parcours/529d30875c4a35ffa765.mp3",
+  "text": "coin",
+  "kind": "word",
+  "day": 95,
+  "seconds": 0.84,
+  "heard": "coin",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PW:rien": {
+  "file": "parcours/68e862b80e629a335fe6.mp3",
+  "text": "rien",
+  "kind": "word",
+  "day": 95,
+  "seconds": 0.84,
+  "heard": "Régnant.",
+  "similarity": 0.36,
+  "problems": [
+   "heard « Régnant. »"
+  ]
  }
 }

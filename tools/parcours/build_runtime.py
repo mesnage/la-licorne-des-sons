@@ -47,9 +47,8 @@ def h(text):
 def word_key(w):
     """Existing clip of the word ALONE if any, else a new parcours word clip.
     Never `W:` keys: those are the old word game's whole prompts (« Trouve le mot, orange ! »)."""
-    for k in ('w:' + w, 'w:' + w.lower(), 'SY:' + w.lower()):
-        if k in MANIFEST:
-            return k
+    # one voice for everything the path says (Guillaume): the main game's word and syllable clips are in another
+    # voice, so they are no longer borrowed; only the approved isolated sounds (P:robin:*) still are
     return need('PW:' + w.lower(), w, 'word')
 
 # sound notation in spoken texts -> recorded phoneme clip. TTS reads « /a/ » as « slash a slash » and « llll » as
@@ -153,7 +152,7 @@ def pic_foils(w, skill):
 def foil_item(t):
     """A foil voice: a real word (its own recording), an invented word, or an invented foil (frozen, to record)."""
     if t in V.GENERATED:     # a real word that already has its own recording keeps it
-        key = next((k for k in ('w:' + t, 'SY:' + t) if k in MANIFEST), None) or need('PX:' + t, t, 'foil')
+        key = word_key(t) if any(k in MANIFEST for k in ('w:' + t, 'SY:' + t)) else need('PX:' + t, t, 'foil')
     elif t in PSEUDO_TEXTS:
         key = need('PX:' + t, t, 'invented')
     else:

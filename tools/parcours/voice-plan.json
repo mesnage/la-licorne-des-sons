@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2314,
- "characters": 74778,
+ "count": 2573,
+ "characters": 76077,
  "clips": [
   {
    "key": "PI:again",
@@ -8255,6 +8255,24 @@
    "day": 1
   },
   {
+   "key": "PW:abeille",
+   "text": "abeille",
+   "kind": "word",
+   "day": 88
+  },
+  {
+   "key": "PW:agneau",
+   "text": "agneau",
+   "kind": "word",
+   "day": 86
+  },
+  {
+   "key": "PW:aigle",
+   "text": "aigle",
+   "kind": "word",
+   "day": 62
+  },
+  {
    "key": "PW:aime",
    "text": "aime",
    "kind": "word",
@@ -8279,6 +8297,18 @@
    "day": 43
   },
   {
+   "key": "PW:ananas",
+   "text": "ananas",
+   "kind": "word",
+   "day": 1
+  },
+  {
+   "key": "PW:ange",
+   "text": "ange",
+   "kind": "word",
+   "day": 43
+  },
+  {
    "key": "PW:animal",
    "text": "animal",
    "kind": "word",
@@ -8291,10 +8321,46 @@
    "day": 43
   },
   {
+   "key": "PW:araignée",
+   "text": "araignée",
+   "kind": "word",
+   "day": 6
+  },
+  {
+   "key": "PW:arbre",
+   "text": "arbre",
+   "kind": "word",
+   "day": 14
+  },
+  {
    "key": "PW:armoire",
    "text": "armoire",
    "kind": "word",
    "day": 59
+  },
+  {
+   "key": "PW:assez",
+   "text": "assez",
+   "kind": "word",
+   "day": 82
+  },
+  {
+   "key": "PW:aucun",
+   "text": "aucun",
+   "kind": "word",
+   "day": 85
+  },
+  {
+   "key": "PW:auto",
+   "text": "auto",
+   "kind": "word",
+   "day": 65
+  },
+  {
+   "key": "PW:autruche",
+   "text": "autruche",
+   "kind": "word",
+   "day": 65
   },
   {
    "key": "PW:avalé",
@@ -8309,16 +8375,58 @@
    "day": 45
   },
   {
+   "key": "PW:avion",
+   "text": "avion",
+   "kind": "word",
+   "day": 1
+  },
+  {
+   "key": "PW:ba",
+   "text": "ba",
+   "kind": "word",
+   "day": 49
+  },
+  {
    "key": "PW:bada",
    "text": "bada",
    "kind": "word",
    "day": 50
   },
   {
+   "key": "PW:bain",
+   "text": "bain",
+   "kind": "word",
+   "day": 91
+  },
+  {
+   "key": "PW:balai",
+   "text": "balai",
+   "kind": "word",
+   "day": 71
+  },
+  {
+   "key": "PW:baleine",
+   "text": "baleine",
+   "kind": "word",
+   "day": 71
+  },
+  {
    "key": "PW:balle",
    "text": "balle",
    "kind": "word",
    "day": 63
+  },
+  {
+   "key": "PW:banane",
+   "text": "banane",
+   "kind": "word",
+   "day": 18
+  },
+  {
+   "key": "PW:bateau",
+   "text": "bateau",
+   "kind": "word",
+   "day": 29
   },
   {
    "key": "PW:beau",
@@ -8339,6 +8447,24 @@
    "day": 63
   },
   {
+   "key": "PW:bien",
+   "text": "bien",
+   "kind": "word",
+   "day": 95
+  },
+  {
+   "key": "PW:bille",
+   "text": "bille",
+   "kind": "word",
+   "day": 88
+  },
+  {
+   "key": "PW:bleu",
+   "text": "bleu",
+   "kind": "word",
+   "day": 51
+  },
+  {
    "key": "PW:blé",
    "text": "blé",
    "kind": "word",
@@ -8357,10 +8483,22 @@
    "day": 59
   },
   {
+   "key": "PW:bol",
+   "text": "bol",
+   "kind": "word",
+   "day": 49
+  },
+  {
    "key": "PW:boldol",
    "text": "boldol",
    "kind": "word",
    "day": 50
+  },
+  {
+   "key": "PW:bonbon",
+   "text": "bonbon",
+   "kind": "word",
+   "day": 49
   },
   {
    "key": "PW:bouche",
@@ -8369,8 +8507,50 @@
    "day": 49
   },
   {
+   "key": "PW:bougie",
+   "text": "bougie",
+   "kind": "word",
+   "day": 80
+  },
+  {
+   "key": "PW:boulanger",
+   "text": "boulanger",
+   "kind": "word",
+   "day": 82
+  },
+  {
+   "key": "PW:bout",
+   "text": "bout",
+   "kind": "word",
+   "day": 66
+  },
+  {
+   "key": "PW:bouton",
+   "text": "bouton",
+   "kind": "word",
+   "day": 41
+  },
+  {
+   "key": "PW:brosse",
+   "text": "brosse",
+   "kind": "word",
+   "day": 75
+  },
+  {
+   "key": "PW:brun",
+   "text": "brun",
+   "kind": "word",
+   "day": 85
+  },
+  {
    "key": "PW:bé",
    "text": "bé",
+   "kind": "word",
+   "day": 49
+  },
+  {
+   "key": "PW:bébé",
+   "text": "bébé",
    "kind": "word",
    "day": 49
   },
@@ -8387,6 +8567,18 @@
    "day": 54
   },
   {
+   "key": "PW:ca",
+   "text": "ca",
+   "kind": "word",
+   "day": 45
+  },
+  {
+   "key": "PW:cabane",
+   "text": "cabane",
+   "kind": "word",
+   "day": 34
+  },
+  {
    "key": "PW:cabine",
    "text": "cabine",
    "kind": "word",
@@ -8399,16 +8591,46 @@
    "day": 46
   },
   {
+   "key": "PW:cadeau",
+   "text": "cadeau",
+   "kind": "word",
+   "day": 57
+  },
+  {
    "key": "PW:cadre",
    "text": "cadre",
    "kind": "word",
    "day": 52
   },
   {
+   "key": "PW:café",
+   "text": "café",
+   "kind": "word",
+   "day": 45
+  },
+  {
    "key": "PW:calme",
    "text": "calme",
    "kind": "word",
    "day": 45
+  },
+  {
+   "key": "PW:canapé",
+   "text": "canapé",
+   "kind": "word",
+   "day": 30
+  },
+  {
+   "key": "PW:canard",
+   "text": "canard",
+   "kind": "word",
+   "day": 45
+  },
+  {
+   "key": "PW:carotte",
+   "text": "carotte",
+   "kind": "word",
+   "day": 63
   },
   {
    "key": "PW:carte",
@@ -8435,16 +8657,52 @@
    "day": 75
   },
   {
+   "key": "PW:casserole",
+   "text": "casserole",
+   "kind": "word",
+   "day": 76
+  },
+  {
    "key": "PW:caça",
    "text": "caça",
    "kind": "word",
    "day": 78
   },
   {
+   "key": "PW:cerise",
+   "text": "cerise",
+   "kind": "word",
+   "day": 31
+  },
+  {
+   "key": "PW:cha",
+   "text": "cha",
+   "kind": "word",
+   "day": 21
+  },
+  {
+   "key": "PW:chacun",
+   "text": "chacun",
+   "kind": "word",
+   "day": 85
+  },
+  {
    "key": "PW:chambre",
    "text": "chambre",
    "kind": "word",
    "day": 92
+  },
+  {
+   "key": "PW:chameau",
+   "text": "chameau",
+   "kind": "word",
+   "day": 1
+  },
+  {
+   "key": "PW:champignon",
+   "text": "champignon",
+   "kind": "word",
+   "day": 87
   },
   {
    "key": "PW:chante",
@@ -8465,6 +8723,18 @@
    "day": 43
   },
   {
+   "key": "PW:chapeau",
+   "text": "chapeau",
+   "kind": "word",
+   "day": 1
+  },
+  {
+   "key": "PW:chat",
+   "text": "chat",
+   "kind": "word",
+   "day": 6
+  },
+  {
    "key": "PW:chaton",
    "text": "chaton",
    "kind": "word",
@@ -8477,10 +8747,64 @@
    "day": 53
   },
   {
+   "key": "PW:chaud",
+   "text": "chaud",
+   "kind": "word",
+   "day": 65
+  },
+  {
+   "key": "PW:chaussette",
+   "text": "chaussette",
+   "kind": "word",
+   "day": 58
+  },
+  {
+   "key": "PW:chemin",
+   "text": "chemin",
+   "kind": "word",
+   "day": 47
+  },
+  {
+   "key": "PW:chemise",
+   "text": "chemise",
+   "kind": "word",
+   "day": 2
+  },
+  {
+   "key": "PW:cheval",
+   "text": "cheval",
+   "kind": "word",
+   "day": 24
+  },
+  {
    "key": "PW:cheveu",
    "text": "cheveu",
    "kind": "word",
    "day": 81
+  },
+  {
+   "key": "PW:chez",
+   "text": "chez",
+   "kind": "word",
+   "day": 82
+  },
+  {
+   "key": "PW:chi",
+   "text": "chi",
+   "kind": "word",
+   "day": 21
+  },
+  {
+   "key": "PW:chien",
+   "text": "chien",
+   "kind": "word",
+   "day": 24
+  },
+  {
+   "key": "PW:chocolat",
+   "text": "chocolat",
+   "kind": "word",
+   "day": 60
   },
   {
    "key": "PW:chose",
@@ -8489,8 +8813,32 @@
    "day": 75
   },
   {
+   "key": "PW:chou",
+   "text": "chou",
+   "kind": "word",
+   "day": 22
+  },
+  {
+   "key": "PW:château",
+   "text": "château",
+   "kind": "word",
+   "day": 1
+  },
+  {
+   "key": "PW:chèvre",
+   "text": "chèvre",
+   "kind": "word",
+   "day": 2
+  },
+  {
    "key": "PW:cinéma",
    "text": "cinéma",
+   "kind": "word",
+   "day": 77
+  },
+  {
+   "key": "PW:citron",
+   "text": "citron",
    "kind": "word",
    "day": 77
   },
@@ -8501,16 +8849,58 @@
    "day": 51
   },
   {
+   "key": "PW:clé",
+   "text": "clé",
+   "kind": "word",
+   "day": 51
+  },
+  {
+   "key": "PW:co",
+   "text": "co",
+   "kind": "word",
+   "day": 45
+  },
+  {
+   "key": "PW:coccinelle",
+   "text": "coccinelle",
+   "kind": "word",
+   "day": 4
+  },
+  {
+   "key": "PW:cochon",
+   "text": "cochon",
+   "kind": "word",
+   "day": 45
+  },
+  {
    "key": "PW:coco",
    "text": "coco",
    "kind": "word",
    "day": 45
   },
   {
+   "key": "PW:coin",
+   "text": "coin",
+   "kind": "word",
+   "day": 95
+  },
+  {
    "key": "PW:col",
    "text": "col",
    "kind": "word",
    "day": 46
+  },
+  {
+   "key": "PW:copain",
+   "text": "copain",
+   "kind": "word",
+   "day": 91
+  },
+  {
+   "key": "PW:coquin",
+   "text": "coquin",
+   "kind": "word",
+   "day": 58
   },
   {
    "key": "PW:cou",
@@ -8543,6 +8933,18 @@
    "day": 78
   },
   {
+   "key": "PW:coussin",
+   "text": "coussin",
+   "kind": "word",
+   "day": 76
+  },
+  {
+   "key": "PW:crabe",
+   "text": "crabe",
+   "kind": "word",
+   "day": 51
+  },
+  {
    "key": "PW:craie",
    "text": "craie",
    "kind": "word",
@@ -8567,16 +8969,46 @@
    "day": 61
   },
   {
+   "key": "PW:da",
+   "text": "da",
+   "kind": "word",
+   "day": 50
+  },
+  {
    "key": "PW:dans",
    "text": "dans",
    "kind": "word",
    "day": 54
   },
   {
+   "key": "PW:danse",
+   "text": "danse",
+   "kind": "word",
+   "day": 43
+  },
+  {
    "key": "PW:dansent",
    "text": "dansent",
    "kind": "word",
    "day": 96
+  },
+  {
+   "key": "PW:dauphin",
+   "text": "dauphin",
+   "kind": "word",
+   "day": 49
+  },
+  {
+   "key": "PW:demain",
+   "text": "demain",
+   "kind": "word",
+   "day": 91
+  },
+  {
+   "key": "PW:dent",
+   "text": "dent",
+   "kind": "word",
+   "day": 8
   },
   {
    "key": "PW:dent=dans",
@@ -8591,6 +9023,36 @@
    "day": 54
   },
   {
+   "key": "PW:dessert",
+   "text": "dessert",
+   "kind": "word",
+   "day": 76
+  },
+  {
+   "key": "PW:dessin",
+   "text": "dessin",
+   "kind": "word",
+   "day": 75
+  },
+  {
+   "key": "PW:deux",
+   "text": "deux",
+   "kind": "word",
+   "day": 81
+  },
+  {
+   "key": "PW:di",
+   "text": "di",
+   "kind": "word",
+   "day": 39
+  },
+  {
+   "key": "PW:do",
+   "text": "do",
+   "kind": "word",
+   "day": 39
+  },
+  {
    "key": "PW:dodo",
    "text": "dodo",
    "kind": "word",
@@ -8603,6 +9065,18 @@
    "day": 50
   },
   {
+   "key": "PW:domino",
+   "text": "domino",
+   "kind": "word",
+   "day": 31
+  },
+  {
+   "key": "PW:dragon",
+   "text": "dragon",
+   "kind": "word",
+   "day": 39
+  },
+  {
    "key": "PW:drôle",
    "text": "drôle",
    "kind": "word",
@@ -8611,6 +9085,12 @@
   {
    "key": "PW:dune",
    "text": "dune",
+   "kind": "word",
+   "day": 39
+  },
+  {
+   "key": "PW:dé",
+   "text": "dé",
    "kind": "word",
    "day": 39
   },
@@ -8651,6 +9131,12 @@
    "day": 67
   },
   {
+   "key": "PW:enfant",
+   "text": "enfant",
+   "kind": "word",
+   "day": 67
+  },
+  {
    "key": "PW:enfants",
    "text": "enfants",
    "kind": "word",
@@ -8681,10 +9167,46 @@
    "day": 25
   },
   {
+   "key": "PW:fa",
+   "text": "fa",
+   "kind": "word",
+   "day": 16
+  },
+  {
+   "key": "PW:famille",
+   "text": "famille",
+   "kind": "word",
+   "day": 88
+  },
+  {
    "key": "PW:faute",
    "text": "faute",
    "kind": "word",
    "day": 65
+  },
+  {
+   "key": "PW:fenêtre",
+   "text": "fenêtre",
+   "kind": "word",
+   "day": 61
+  },
+  {
+   "key": "PW:feu",
+   "text": "feu",
+   "kind": "word",
+   "day": 16
+  },
+  {
+   "key": "PW:feuille",
+   "text": "feuille",
+   "kind": "word",
+   "day": 21
+  },
+  {
+   "key": "PW:fi",
+   "text": "fi",
+   "kind": "word",
+   "day": 16
   },
   {
    "key": "PW:fier",
@@ -8711,6 +9233,12 @@
    "day": 4
   },
   {
+   "key": "PW:fille",
+   "text": "fille",
+   "kind": "word",
+   "day": 21
+  },
+  {
    "key": "PW:filé",
    "text": "filé",
    "kind": "word",
@@ -8723,10 +9251,34 @@
    "day": 18
   },
   {
+   "key": "PW:fleur",
+   "text": "fleur",
+   "kind": "word",
+   "day": 16
+  },
+  {
    "key": "PW:flûte",
    "text": "flûte",
    "kind": "word",
    "day": 38
+  },
+  {
+   "key": "PW:foin",
+   "text": "foin",
+   "kind": "word",
+   "day": 95
+  },
+  {
+   "key": "PW:fontaine",
+   "text": "fontaine",
+   "kind": "word",
+   "day": 71
+  },
+  {
+   "key": "PW:forêt",
+   "text": "forêt",
+   "kind": "word",
+   "day": 23
   },
   {
    "key": "PW:fou",
@@ -8741,10 +9293,28 @@
    "day": 22
   },
   {
+   "key": "PW:fourmi",
+   "text": "fourmi",
+   "kind": "word",
+   "day": 13
+  },
+  {
+   "key": "PW:frite",
+   "text": "frite",
+   "kind": "word",
+   "day": 13
+  },
+  {
    "key": "PW:froid",
    "text": "froid",
    "kind": "word",
    "day": 68
+  },
+  {
+   "key": "PW:fromage",
+   "text": "fromage",
+   "kind": "word",
+   "day": 9
   },
   {
    "key": "PW:frère",
@@ -8759,16 +9329,34 @@
    "day": 16
   },
   {
+   "key": "PW:fusée",
+   "text": "fusée",
+   "kind": "word",
+   "day": 9
+  },
+  {
    "key": "PW:fâché",
    "text": "fâché",
    "kind": "word",
    "day": 21
   },
   {
+   "key": "PW:fée",
+   "text": "fée",
+   "kind": "word",
+   "day": 61
+  },
+  {
    "key": "PW:fête",
    "text": "fête",
    "kind": "word",
    "day": 61
+  },
+  {
+   "key": "PW:ga",
+   "text": "ga",
+   "kind": "word",
+   "day": 57
   },
   {
    "key": "PW:gagné",
@@ -8783,10 +9371,22 @@
    "day": 30
   },
   {
+   "key": "PW:gant",
+   "text": "gant",
+   "kind": "word",
+   "day": 57
+  },
+  {
    "key": "PW:gare",
    "text": "gare",
    "kind": "word",
    "day": 57
+  },
+  {
+   "key": "PW:garçon",
+   "text": "garçon",
+   "kind": "word",
+   "day": 9
   },
   {
    "key": "PW:gauche",
@@ -8801,10 +9401,28 @@
    "day": 80
   },
   {
+   "key": "PW:genou",
+   "text": "genou",
+   "kind": "word",
+   "day": 79
+  },
+  {
    "key": "PW:gilet",
    "text": "gilet",
    "kind": "word",
    "day": 80
+  },
+  {
+   "key": "PW:girafe",
+   "text": "girafe",
+   "kind": "word",
+   "day": 79
+  },
+  {
+   "key": "PW:glace",
+   "text": "glace",
+   "kind": "word",
+   "day": 77
   },
   {
    "key": "PW:globe",
@@ -8813,10 +9431,58 @@
    "day": 57
   },
   {
+   "key": "PW:go",
+   "text": "go",
+   "kind": "word",
+   "day": 57
+  },
+  {
+   "key": "PW:gorille",
+   "text": "gorille",
+   "kind": "word",
+   "day": 57
+  },
+  {
+   "key": "PW:goûter",
+   "text": "goûter",
+   "kind": "word",
+   "day": 82
+  },
+  {
+   "key": "PW:grand",
+   "text": "grand",
+   "kind": "word",
+   "day": 57
+  },
+  {
    "key": "PW:grande",
    "text": "grande",
    "kind": "word",
    "day": 72
+  },
+  {
+   "key": "PW:grenouille",
+   "text": "grenouille",
+   "kind": "word",
+   "day": 88
+  },
+  {
+   "key": "PW:gros",
+   "text": "gros",
+   "kind": "word",
+   "day": 57
+  },
+  {
+   "key": "PW:grue",
+   "text": "grue",
+   "kind": "word",
+   "day": 57
+  },
+  {
+   "key": "PW:gâteau",
+   "text": "gâteau",
+   "kind": "word",
+   "day": 45
   },
   {
    "key": "PW:i",
@@ -8861,10 +9527,40 @@
    "day": 92
   },
   {
+   "key": "PW:jambon",
+   "text": "jambon",
+   "kind": "word",
+   "day": 26
+  },
+  {
+   "key": "PW:jardin",
+   "text": "jardin",
+   "kind": "word",
+   "day": 26
+  },
+  {
+   "key": "PW:jaune",
+   "text": "jaune",
+   "kind": "word",
+   "day": 26
+  },
+  {
+   "key": "PW:jeton",
+   "text": "jeton",
+   "kind": "word",
+   "day": 37
+  },
+  {
    "key": "PW:jeté",
    "text": "jeté",
    "kind": "word",
    "day": 37
+  },
+  {
+   "key": "PW:jeu",
+   "text": "jeu",
+   "kind": "word",
+   "day": 81
   },
   {
    "key": "PW:jeudi",
@@ -8873,8 +9569,20 @@
    "day": 81
   },
   {
+   "key": "PW:jo",
+   "text": "jo",
+   "kind": "word",
+   "day": 37
+  },
+  {
    "key": "PW:joli",
    "text": "joli",
+   "kind": "word",
+   "day": 37
+  },
+  {
+   "key": "PW:joue",
+   "text": "joue",
    "kind": "word",
    "day": 37
   },
@@ -8883,6 +9591,18 @@
    "text": "jouent",
    "kind": "word",
    "day": 96
+  },
+  {
+   "key": "PW:jouer",
+   "text": "jouer",
+   "kind": "word",
+   "day": 82
+  },
+  {
+   "key": "PW:ju",
+   "text": "ju",
+   "kind": "word",
+   "day": 37
   },
   {
    "key": "PW:julie",
@@ -8903,8 +9623,20 @@
    "day": 37
   },
   {
+   "key": "PW:la",
+   "text": "la",
+   "kind": "word",
+   "day": 3
+  },
+  {
    "key": "PW:laine",
    "text": "laine",
+   "kind": "word",
+   "day": 71
+  },
+  {
+   "key": "PW:lait",
+   "text": "lait",
    "kind": "word",
    "day": 71
   },
@@ -8913,6 +9645,24 @@
    "text": "laitlit",
    "kind": "word",
    "day": 71
+  },
+  {
+   "key": "PW:lama",
+   "text": "lama",
+   "kind": "word",
+   "day": 8
+  },
+  {
+   "key": "PW:lampe",
+   "text": "lampe",
+   "kind": "word",
+   "day": 27
+  },
+  {
+   "key": "PW:lapin",
+   "text": "lapin",
+   "kind": "word",
+   "day": 3
   },
   {
    "key": "PW:lapins",
@@ -8963,16 +9713,58 @@
    "day": 97
   },
   {
+   "key": "PW:leçon",
+   "text": "leçon",
+   "kind": "word",
+   "day": 77
+  },
+  {
+   "key": "PW:li",
+   "text": "li",
+   "kind": "word",
+   "day": 3
+  },
+  {
+   "key": "PW:ligne",
+   "text": "ligne",
+   "kind": "word",
+   "day": 86
+  },
+  {
    "key": "PW:lili",
    "text": "Lili",
    "kind": "word",
    "day": 3
   },
   {
+   "key": "PW:lion",
+   "text": "lion",
+   "kind": "word",
+   "day": 35
+  },
+  {
    "key": "PW:lira",
    "text": "lira",
    "kind": "word",
    "day": 5
+  },
+  {
+   "key": "PW:lit",
+   "text": "lit",
+   "kind": "word",
+   "day": 3
+  },
+  {
+   "key": "PW:livre",
+   "text": "livre",
+   "kind": "word",
+   "day": 29
+  },
+  {
+   "key": "PW:lo",
+   "text": "lo",
+   "kind": "word",
+   "day": 6
   },
   {
    "key": "PW:loin",
@@ -8993,6 +9785,24 @@
    "day": 23
   },
   {
+   "key": "PW:loup",
+   "text": "loup",
+   "kind": "word",
+   "day": 22
+  },
+  {
+   "key": "PW:lu",
+   "text": "lu",
+   "kind": "word",
+   "day": 9
+  },
+  {
+   "key": "PW:luge",
+   "text": "luge",
+   "kind": "word",
+   "day": 11
+  },
+  {
    "key": "PW:lulou",
    "text": "lulou",
    "kind": "word",
@@ -9005,10 +9815,28 @@
    "day": 9
   },
   {
+   "key": "PW:lundi",
+   "text": "lundi",
+   "kind": "word",
+   "day": 85
+  },
+  {
+   "key": "PW:lune",
+   "text": "lune",
+   "kind": "word",
+   "day": 1
+  },
+  {
    "key": "PW:lunette",
    "text": "lunette",
    "kind": "word",
    "day": 63
+  },
+  {
+   "key": "PW:lutin",
+   "text": "lutin",
+   "kind": "word",
+   "day": 11
   },
   {
    "key": "PW:lâché",
@@ -9029,6 +9857,18 @@
    "day": 10
   },
   {
+   "key": "PW:légume",
+   "text": "légume",
+   "kind": "word",
+   "day": 57
+  },
+  {
+   "key": "PW:ma",
+   "text": "ma",
+   "kind": "word",
+   "day": 8
+  },
+  {
    "key": "PW:madame",
    "text": "madame",
    "kind": "word",
@@ -9045,6 +9885,18 @@
    "text": "magnifique",
    "kind": "word",
    "day": 86
+  },
+  {
+   "key": "PW:main",
+   "text": "main",
+   "kind": "word",
+   "day": 91
+  },
+  {
+   "key": "PW:maison",
+   "text": "maison",
+   "kind": "word",
+   "day": 8
   },
   {
    "key": "PW:mal",
@@ -9095,6 +9947,12 @@
    "day": 73
   },
   {
+   "key": "PW:manège",
+   "text": "manège",
+   "kind": "word",
+   "day": 79
+  },
+  {
    "key": "PW:marché",
    "text": "marché",
    "kind": "word",
@@ -9107,6 +9965,12 @@
    "day": 8
   },
   {
+   "key": "PW:masque",
+   "text": "masque",
+   "kind": "word",
+   "day": 58
+  },
+  {
    "key": "PW:matin",
    "text": "matin",
    "kind": "word",
@@ -9117,6 +9981,12 @@
    "text": "me",
    "kind": "word",
    "day": 19
+  },
+  {
+   "key": "PW:melon",
+   "text": "melon",
+   "kind": "word",
+   "day": 17
   },
   {
    "key": "PW:menton",
@@ -9149,16 +10019,34 @@
    "day": 41
   },
   {
+   "key": "PW:mi",
+   "text": "mi",
+   "kind": "word",
+   "day": 8
+  },
+  {
    "key": "PW:midi",
    "text": "midi",
    "kind": "word",
    "day": 39
   },
   {
+   "key": "PW:miel",
+   "text": "miel",
+   "kind": "word",
+   "day": 10
+  },
+  {
    "key": "PW:mignon",
    "text": "mignon",
    "kind": "word",
    "day": 86
+  },
+  {
+   "key": "PW:miroir",
+   "text": "miroir",
+   "kind": "word",
+   "day": 15
   },
   {
    "key": "PW:moi",
@@ -9185,10 +10073,28 @@
    "day": 35
   },
   {
+   "key": "PW:montagne",
+   "text": "montagne",
+   "kind": "word",
+   "day": 15
+  },
+  {
+   "key": "PW:mot",
+   "text": "mot",
+   "kind": "word",
+   "day": 66
+  },
+  {
    "key": "PW:motmou",
    "text": "motmou",
    "kind": "word",
    "day": 66
+  },
+  {
+   "key": "PW:moto",
+   "text": "moto",
+   "kind": "word",
+   "day": 2
   },
   {
    "key": "PW:mou",
@@ -9197,16 +10103,46 @@
    "day": 22
   },
   {
+   "key": "PW:mouche",
+   "text": "mouche",
+   "kind": "word",
+   "day": 3
+  },
+  {
+   "key": "PW:mouchoir",
+   "text": "mouchoir",
+   "kind": "word",
+   "day": 3
+  },
+  {
    "key": "PW:moule",
    "text": "moule",
    "kind": "word",
    "day": 34
   },
   {
+   "key": "PW:moulin",
+   "text": "moulin",
+   "kind": "word",
+   "day": 47
+  },
+  {
    "key": "PW:moustique",
    "text": "moustique",
    "kind": "word",
    "day": 58
+  },
+  {
+   "key": "PW:mouton",
+   "text": "mouton",
+   "kind": "word",
+   "day": 3
+  },
+  {
+   "key": "PW:mu",
+   "text": "mu",
+   "kind": "word",
+   "day": 9
   },
   {
    "key": "PW:mule",
@@ -9219,6 +10155,12 @@
    "text": "mumou",
    "kind": "word",
    "day": 23
+  },
+  {
+   "key": "PW:mur",
+   "text": "mur",
+   "kind": "word",
+   "day": 9
   },
   {
    "key": "PW:mère",
@@ -9245,10 +10187,46 @@
    "day": 31
   },
   {
+   "key": "PW:na",
+   "text": "na",
+   "kind": "word",
+   "day": 18
+  },
+  {
    "key": "PW:ne",
    "text": "ne",
    "kind": "word",
    "day": 19
+  },
+  {
+   "key": "PW:neige",
+   "text": "neige",
+   "kind": "word",
+   "day": 79
+  },
+  {
+   "key": "PW:neuf",
+   "text": "neuf",
+   "kind": "word",
+   "day": 81
+  },
+  {
+   "key": "PW:nez",
+   "text": "nez",
+   "kind": "word",
+   "day": 12
+  },
+  {
+   "key": "PW:ni",
+   "text": "ni",
+   "kind": "word",
+   "day": 18
+  },
+  {
+   "key": "PW:niche",
+   "text": "niche",
+   "kind": "word",
+   "day": 34
   },
   {
    "key": "PW:niché",
@@ -9257,10 +10235,28 @@
    "day": 21
   },
   {
+   "key": "PW:nid",
+   "text": "nid",
+   "kind": "word",
+   "day": 7
+  },
+  {
    "key": "PW:nina",
    "text": "Nina",
    "kind": "word",
    "day": 18
+  },
+  {
+   "key": "PW:noir",
+   "text": "noir",
+   "kind": "word",
+   "day": 20
+  },
+  {
+   "key": "PW:noisette",
+   "text": "noisette",
+   "kind": "word",
+   "day": 7
   },
   {
    "key": "PW:nono",
@@ -9269,10 +10265,22 @@
    "day": 18
   },
   {
+   "key": "PW:nuage",
+   "text": "nuage",
+   "kind": "word",
+   "day": 7
+  },
+  {
    "key": "PW:nul",
    "text": "nul",
    "kind": "word",
    "day": 18
+  },
+  {
+   "key": "PW:oiseau",
+   "text": "oiseau",
+   "kind": "word",
+   "day": 75
   },
   {
    "key": "PW:ombre",
@@ -9311,6 +10319,18 @@
    "day": 29
   },
   {
+   "key": "PW:orange",
+   "text": "orange",
+   "kind": "word",
+   "day": 2
+  },
+  {
+   "key": "PW:oreille",
+   "text": "oreille",
+   "kind": "word",
+   "day": 10
+  },
+  {
    "key": "PW:os",
    "text": "os",
    "kind": "word",
@@ -9321,6 +10341,12 @@
    "text": "ou",
    "kind": "word",
    "day": 22
+  },
+  {
+   "key": "PW:pa",
+   "text": "pa",
+   "kind": "word",
+   "day": 29
   },
   {
    "key": "PW:page",
@@ -9341,10 +10367,28 @@
    "day": 88
   },
   {
+   "key": "PW:pain",
+   "text": "pain",
+   "kind": "word",
+   "day": 83
+  },
+  {
    "key": "PW:palais",
    "text": "palais",
    "kind": "word",
    "day": 71
+  },
+  {
+   "key": "PW:panier",
+   "text": "panier",
+   "kind": "word",
+   "day": 82
+  },
+  {
+   "key": "PW:pantalon",
+   "text": "pantalon",
+   "kind": "word",
+   "day": 36
   },
   {
    "key": "PW:papa",
@@ -9357,6 +10401,12 @@
    "text": "papi",
    "kind": "word",
    "day": 29
+  },
+  {
+   "key": "PW:papillon",
+   "text": "papillon",
+   "kind": "word",
+   "day": 4
   },
   {
    "key": "PW:parfum",
@@ -9377,6 +10427,12 @@
    "day": 33
   },
   {
+   "key": "PW:patin",
+   "text": "patin",
+   "kind": "word",
+   "day": 47
+  },
+  {
    "key": "PW:patte",
    "text": "patte",
    "kind": "word",
@@ -9387,6 +10443,18 @@
    "text": "peau",
    "kind": "word",
    "day": 66
+  },
+  {
+   "key": "PW:peigne",
+   "text": "peigne",
+   "kind": "word",
+   "day": 1
+  },
+  {
+   "key": "PW:peinture",
+   "text": "peinture",
+   "kind": "word",
+   "day": 91
   },
   {
    "key": "PW:pelle",
@@ -9413,10 +10481,40 @@
    "day": 63
   },
   {
+   "key": "PW:petit",
+   "text": "petit",
+   "kind": "word",
+   "day": 53
+  },
+  {
+   "key": "PW:peur",
+   "text": "peur",
+   "kind": "word",
+   "day": 81
+  },
+  {
    "key": "PW:pharmacie",
    "text": "pharmacie",
    "kind": "word",
    "day": 94
+  },
+  {
+   "key": "PW:phoque",
+   "text": "phoque",
+   "kind": "word",
+   "day": 9
+  },
+  {
+   "key": "PW:photo",
+   "text": "photo",
+   "kind": "word",
+   "day": 94
+  },
+  {
+   "key": "PW:pi",
+   "text": "pi",
+   "kind": "word",
+   "day": 29
   },
   {
    "key": "PW:pile",
@@ -9443,16 +10541,52 @@
    "day": 58
   },
   {
+   "key": "PW:plage",
+   "text": "plage",
+   "kind": "word",
+   "day": 38
+  },
+  {
    "key": "PW:plante",
    "text": "plante",
    "kind": "word",
    "day": 43
   },
   {
+   "key": "PW:plein",
+   "text": "plein",
+   "kind": "word",
+   "day": 91
+  },
+  {
+   "key": "PW:pluie",
+   "text": "pluie",
+   "kind": "word",
+   "day": 38
+  },
+  {
+   "key": "PW:plume",
+   "text": "plume",
+   "kind": "word",
+   "day": 38
+  },
+  {
+   "key": "PW:point",
+   "text": "point",
+   "kind": "word",
+   "day": 95
+  },
+  {
    "key": "PW:pointu",
    "text": "pointu",
    "kind": "word",
    "day": 95
+  },
+  {
+   "key": "PW:poire",
+   "text": "poire",
+   "kind": "word",
+   "day": 59
   },
   {
    "key": "PW:poison",
@@ -9467,6 +10601,12 @@
    "day": 75
   },
   {
+   "key": "PW:poisson",
+   "text": "poisson",
+   "kind": "word",
+   "day": 29
+  },
+  {
    "key": "PW:poli",
    "text": "poli",
    "kind": "word",
@@ -9479,6 +10619,12 @@
    "day": 77
   },
   {
+   "key": "PW:pomme",
+   "text": "pomme",
+   "kind": "word",
+   "day": 29
+  },
+  {
    "key": "PW:pompier",
    "text": "pompier",
    "kind": "word",
@@ -9489,6 +10635,18 @@
    "text": "pompon",
    "kind": "word",
    "day": 93
+  },
+  {
+   "key": "PW:pont",
+   "text": "pont",
+   "kind": "word",
+   "day": 30
+  },
+  {
+   "key": "PW:pot",
+   "text": "pot",
+   "kind": "word",
+   "day": 53
   },
   {
    "key": "PW:pot=peau",
@@ -9509,6 +10667,12 @@
    "day": 77
   },
   {
+   "key": "PW:poule",
+   "text": "poule",
+   "kind": "word",
+   "day": 24
+  },
+  {
    "key": "PW:pour",
    "text": "pour",
    "kind": "word",
@@ -9525,6 +10689,12 @@
    "text": "propre",
    "kind": "word",
    "day": 38
+  },
+  {
+   "key": "PW:prune",
+   "text": "prune",
+   "kind": "word",
+   "day": 33
   },
   {
    "key": "PW:puma",
@@ -9551,6 +10721,12 @@
    "day": 58
   },
   {
+   "key": "PW:quatre",
+   "text": "quatre",
+   "kind": "word",
+   "day": 58
+  },
+  {
    "key": "PW:que",
    "text": "que",
    "kind": "word",
@@ -9561,6 +10737,42 @@
    "text": "qui",
    "kind": "word",
    "day": 58
+  },
+  {
+   "key": "PW:quiche",
+   "text": "quiche",
+   "kind": "word",
+   "day": 58
+  },
+  {
+   "key": "PW:quille",
+   "text": "quille",
+   "kind": "word",
+   "day": 58
+  },
+  {
+   "key": "PW:ra",
+   "text": "ra",
+   "kind": "word",
+   "day": 5
+  },
+  {
+   "key": "PW:radio",
+   "text": "radio",
+   "kind": "word",
+   "day": 39
+  },
+  {
+   "key": "PW:radis",
+   "text": "radis",
+   "kind": "word",
+   "day": 8
+  },
+  {
+   "key": "PW:rame",
+   "text": "rame",
+   "kind": "word",
+   "day": 33
   },
   {
    "key": "PW:ramé",
@@ -9581,10 +10793,22 @@
    "day": 24
   },
   {
+   "key": "PW:reine",
+   "text": "reine",
+   "kind": "word",
+   "day": 71
+  },
+  {
    "key": "PW:reine=renne",
    "text": "reine=renne",
    "kind": "word",
    "day": 71
+  },
+  {
+   "key": "PW:renard",
+   "text": "renard",
+   "kind": "word",
+   "day": 5
   },
   {
    "key": "PW:renne",
@@ -9593,16 +10817,82 @@
    "day": 71
   },
   {
+   "key": "PW:requin",
+   "text": "requin",
+   "kind": "word",
+   "day": 5
+  },
+  {
+   "key": "PW:ri",
+   "text": "ri",
+   "kind": "word",
+   "day": 5
+  },
+  {
+   "key": "PW:rien",
+   "text": "rien",
+   "kind": "word",
+   "day": 95
+  },
+  {
    "key": "PW:rira",
    "text": "rira",
    "kind": "word",
    "day": 5
   },
   {
+   "key": "PW:rivière",
+   "text": "rivière",
+   "kind": "word",
+   "day": 61
+  },
+  {
+   "key": "PW:riz",
+   "text": "riz",
+   "kind": "word",
+   "day": 7
+  },
+  {
+   "key": "PW:ro",
+   "text": "ro",
+   "kind": "word",
+   "day": 6
+  },
+  {
    "key": "PW:robe",
    "text": "robe",
    "kind": "word",
    "day": 5
+  },
+  {
+   "key": "PW:robot",
+   "text": "robot",
+   "kind": "word",
+   "day": 25
+  },
+  {
+   "key": "PW:rocher",
+   "text": "rocher",
+   "kind": "word",
+   "day": 82
+  },
+  {
+   "key": "PW:roi",
+   "text": "roi",
+   "kind": "word",
+   "day": 28
+  },
+  {
+   "key": "PW:rose",
+   "text": "rose",
+   "kind": "word",
+   "day": 5
+  },
+  {
+   "key": "PW:rouge",
+   "text": "rouge",
+   "kind": "word",
+   "day": 79
   },
   {
    "key": "PW:roulé",
@@ -9613,6 +10903,18 @@
   {
    "key": "PW:route",
    "text": "route",
+   "kind": "word",
+   "day": 34
+  },
+  {
+   "key": "PW:ru",
+   "text": "ru",
+   "kind": "word",
+   "day": 9
+  },
+  {
+   "key": "PW:ruche",
+   "text": "ruche",
    "kind": "word",
    "day": 34
   },
@@ -9641,10 +10943,34 @@
    "day": 10
   },
   {
+   "key": "PW:réveil",
+   "text": "réveil",
+   "kind": "word",
+   "day": 89
+  },
+  {
+   "key": "PW:sa",
+   "text": "sa",
+   "kind": "word",
+   "day": 15
+  },
+  {
    "key": "PW:sable",
    "text": "sable",
    "kind": "word",
    "day": 51
+  },
+  {
+   "key": "PW:sac",
+   "text": "sac",
+   "kind": "word",
+   "day": 15
+  },
+  {
+   "key": "PW:salade",
+   "text": "salade",
+   "kind": "word",
+   "day": 8
   },
   {
    "key": "PW:sali",
@@ -9671,10 +10997,22 @@
    "day": 15
   },
   {
+   "key": "PW:sang",
+   "text": "sang",
+   "kind": "word",
+   "day": 44
+  },
+  {
    "key": "PW:santé",
    "text": "santé",
    "kind": "word",
    "day": 43
+  },
+  {
+   "key": "PW:sapin",
+   "text": "sapin",
+   "kind": "word",
+   "day": 47
   },
   {
    "key": "PW:saute",
@@ -9689,10 +11027,22 @@
    "day": 96
   },
   {
+   "key": "PW:savon",
+   "text": "savon",
+   "kind": "word",
+   "day": 35
+  },
+  {
    "key": "PW:se",
    "text": "se",
    "kind": "word",
    "day": 19
+  },
+  {
+   "key": "PW:seau",
+   "text": "seau",
+   "kind": "word",
+   "day": 74
   },
   {
    "key": "PW:seausou",
@@ -9713,6 +11063,24 @@
    "day": 19
   },
   {
+   "key": "PW:serpent",
+   "text": "serpent",
+   "kind": "word",
+   "day": 67
+  },
+  {
+   "key": "PW:si",
+   "text": "si",
+   "kind": "word",
+   "day": 15
+  },
+  {
+   "key": "PW:singe",
+   "text": "singe",
+   "kind": "word",
+   "day": 8
+  },
+  {
    "key": "PW:sofa",
    "text": "sofa",
    "kind": "word",
@@ -9721,6 +11089,12 @@
   {
    "key": "PW:sol",
    "text": "sol",
+   "kind": "word",
+   "day": 15
+  },
+  {
+   "key": "PW:soleil",
+   "text": "soleil",
    "kind": "word",
    "day": 15
   },
@@ -9749,6 +11123,24 @@
    "day": 68
   },
   {
+   "key": "PW:souris",
+   "text": "souris",
+   "kind": "word",
+   "day": 8
+  },
+  {
+   "key": "PW:su",
+   "text": "su",
+   "kind": "word",
+   "day": 23
+  },
+  {
+   "key": "PW:sucette",
+   "text": "sucette",
+   "kind": "word",
+   "day": 16
+  },
+  {
    "key": "PW:sur",
    "text": "sur",
    "kind": "word",
@@ -9767,6 +11159,12 @@
    "day": 21
   },
   {
+   "key": "PW:ta",
+   "text": "ta",
+   "kind": "word",
+   "day": 31
+  },
+  {
    "key": "PW:table",
    "text": "table",
    "kind": "word",
@@ -9777,6 +11175,18 @@
    "text": "tableau",
    "kind": "word",
    "day": 73
+  },
+  {
+   "key": "PW:tablier",
+   "text": "tablier",
+   "kind": "word",
+   "day": 5
+  },
+  {
+   "key": "PW:tambour",
+   "text": "tambour",
+   "kind": "word",
+   "day": 92
   },
   {
    "key": "PW:tant",
@@ -9791,10 +11201,28 @@
    "day": 43
   },
   {
+   "key": "PW:tapis",
+   "text": "tapis",
+   "kind": "word",
+   "day": 39
+  },
+  {
    "key": "PW:tarte",
    "text": "tarte",
    "kind": "word",
    "day": 33
+  },
+  {
+   "key": "PW:tasse",
+   "text": "tasse",
+   "kind": "word",
+   "day": 75
+  },
+  {
+   "key": "PW:taupe",
+   "text": "taupe",
+   "kind": "word",
+   "day": 65
   },
   {
    "key": "PW:temps",
@@ -9809,10 +11237,22 @@
    "day": 67
   },
   {
+   "key": "PW:tente",
+   "text": "tente",
+   "kind": "word",
+   "day": 67
+  },
+  {
    "key": "PW:terre",
    "text": "terre",
    "kind": "word",
    "day": 63
+  },
+  {
+   "key": "PW:tigre",
+   "text": "tigre",
+   "kind": "word",
+   "day": 39
   },
   {
    "key": "PW:tiré",
@@ -9827,16 +11267,46 @@
    "day": 59
   },
   {
+   "key": "PW:tomate",
+   "text": "tomate",
+   "kind": "word",
+   "day": 33
+  },
+  {
    "key": "PW:ton",
    "text": "ton",
    "kind": "word",
    "day": 35
   },
   {
+   "key": "PW:tortue",
+   "text": "tortue",
+   "kind": "word",
+   "day": 9
+  },
+  {
+   "key": "PW:train",
+   "text": "train",
+   "kind": "word",
+   "day": 87
+  },
+  {
+   "key": "PW:travail",
+   "text": "travail",
+   "kind": "word",
+   "day": 88
+  },
+  {
    "key": "PW:trois",
    "text": "trois",
    "kind": "word",
    "day": 59
+  },
+  {
+   "key": "PW:trompette",
+   "text": "trompette",
+   "kind": "word",
+   "day": 51
   },
   {
    "key": "PW:trou",
@@ -9857,6 +11327,12 @@
    "day": 61
   },
   {
+   "key": "PW:tulipe",
+   "text": "tulipe",
+   "kind": "word",
+   "day": 10
+  },
+  {
    "key": "PW:tutu",
    "text": "tutu",
    "kind": "word",
@@ -9869,10 +11345,22 @@
    "day": 31
   },
   {
+   "key": "PW:téléphone",
+   "text": "téléphone",
+   "kind": "word",
+   "day": 94
+  },
+  {
    "key": "PW:tête",
    "text": "tête",
    "kind": "word",
    "day": 61
+  },
+  {
+   "key": "PW:un",
+   "text": "un",
+   "kind": "word",
+   "day": 36
   },
   {
    "key": "PW:une",
@@ -9881,10 +11369,40 @@
    "day": 33
   },
   {
+   "key": "PW:vache",
+   "text": "vache",
+   "kind": "word",
+   "day": 24
+  },
+  {
+   "key": "PW:valise",
+   "text": "valise",
+   "kind": "word",
+   "day": 75
+  },
+  {
+   "key": "PW:vent",
+   "text": "vent",
+   "kind": "word",
+   "day": 67
+  },
+  {
+   "key": "PW:ventre",
+   "text": "ventre",
+   "kind": "word",
+   "day": 67
+  },
+  {
    "key": "PW:ventvin",
    "text": "ventvin",
    "kind": "word",
    "day": 67
+  },
+  {
+   "key": "PW:veste",
+   "text": "veste",
+   "kind": "word",
+   "day": 63
   },
   {
    "key": "PW:veut",
@@ -9905,16 +11423,40 @@
    "day": 59
   },
   {
+   "key": "PW:voiture",
+   "text": "voiture",
+   "kind": "word",
+   "day": 59
+  },
+  {
    "key": "PW:vrai",
    "text": "vrai",
    "kind": "word",
    "day": 71
   },
   {
+   "key": "PW:vu",
+   "text": "vu",
+   "kind": "word",
+   "day": 24
+  },
+  {
    "key": "PW:vé",
    "text": "vé",
    "kind": "word",
    "day": 24
+  },
+  {
+   "key": "PW:vélo",
+   "text": "vélo",
+   "kind": "word",
+   "day": 22
+  },
+  {
+   "key": "PW:zèbre",
+   "text": "zèbre",
+   "kind": "word",
+   "day": 16
   },
   {
    "key": "PW:ça",
@@ -9941,6 +11483,12 @@
    "day": 10
   },
   {
+   "key": "PW:éléphant",
+   "text": "éléphant",
+   "kind": "word",
+   "day": 3
+  },
+  {
    "key": "PW:ému",
    "text": "ému",
    "kind": "word",
@@ -9957,6 +11505,12 @@
    "text": "épi",
    "kind": "word",
    "day": 29
+  },
+  {
+   "key": "PW:étoile",
+   "text": "étoile",
+   "kind": "word",
+   "day": 47
   },
   {
    "key": "PW:été",
