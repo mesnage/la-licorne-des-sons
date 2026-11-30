@@ -40,3 +40,28 @@
 
 **Genuine limitations named in round 1.** No real child, real iPad/Safari listening or memory recording can be done by
 the committee; new or corrected recordings wait for the ElevenLabs reset on 4 Dec (or a plan upgrade).
+
+## Rounds 2–3 — lean and smooth (30 Nov 2026)
+
+The owner asked for a shorter process and a game that is "lean and smooth". Four reviewers (two domains each), any
+addition had to name what it removes; two developers, then one fix pass.
+
+| Domain | Round 1 | Round 2 | Round 3 |
+| --- | --- | --- | --- |
+| Developmental psychology | 5.5 | 6.5 | 7.5 |
+| Child engagement | 5.5 | 6 | 7 |
+| Learning sciences | 5.5 | 6.5 | 7 |
+| Pedagogy | 5.5 | 7 | 7.5 |
+| Game design | 5.5 | 6.5 | 7.5 |
+| UX/UI | 5.0 | 6.5 | 7 |
+| Software engineering | 5.5 | 6 | 7 |
+| Performance and smoothness | — | 5 | 6 |
+
+Changes: missions ≤ 22 scored items (p90 ≈ 6.7 min at a child's pace), more reading and fewer listen-to-three items,
+blending she does herself, evidence per sound; first tap ≤ 6 s, no stop cards, ≈ 2 s retry, one-button end, two-tap
+setup, one-screen parents' area, one mission a day unless a parent grants more; parcours-only offline worker (≈ 5 MB +
+voices); the world stands still under panels (frame p95 at 4× CPU 117 → 17 ms); one stylesheet. Voices: Robin reads what
+the child reads, Guillaume the rest; unused clips removed. The fix pass after round 3 was not re-graded.
+Rejected under the lean principle: the Lumis, picture map, chests and opening/ending rituals (branch wsD1).
+Open items: Paillette's own praise, connected text in late missions, a build-time voice map (fewer requests), hashed
+module URLs, publishing only the parcours, and a real iPad/Safari check with the child.
