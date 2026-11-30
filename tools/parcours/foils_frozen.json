@@ -1,67 +1,53 @@
 {
-"5:rala": [
-"lala",
+"6:rala": [
 "rara"
 ],
-"5:rili": [
-"riri"
+"7:rori": [
+"rari"
 ],
-"6:ralo": [
-"raro"
+"9:Momo": [
+"mimo"
 ],
-"8:Momo": [
-"lomo",
-"mamo"
+"11:Rémi": [
+"rimi"
 ],
-"8:mal": [
-"ral"
+"11:lolé": [
+"lilé"
 ],
-"9:limu": [
+"11:milé": [
+"mili",
+"miré"
+],
+"11:ramé": [
+"raré"
+],
+"12:limu": [
 "limi",
 "lilu"
 ],
-"10:mémi": [
-"mimi"
+"13:lumo": [
+"lulo"
 ],
-"10:mémé": [
-"mélé"
-],
-"10:ramé": [
-"rami"
-],
-"10:ruré": [
-"rura",
-"roré"
-],
-"11:mur": [
-"mér"
-],
-"15:salami": [
-"lalami"
-],
-"15:sali": [
-"lali"
+"13:mal": [
+"mul"
 ],
 "15:sol": [
-"rol",
 "sul"
 ],
-"15:sur": [
-"sor"
-],
 "15:suré": [
-"siré"
+"luré",
+"sulé"
 ],
 "15:sémo": [
-"lémo",
+"rémo",
 "simo"
 ],
 "15:sému": [
-"lému",
+"rému",
 "simu"
 ],
 "16:fil": [
-"sil",
+"ril",
 "fél"
 ],
 "16:sufu": [
@@ -73,17 +59,14 @@
 "17:séfa": [
 "séla"
 ],
+"18:Nono": [
+"nuno"
+],
 "18:nulé": [
 "nilé"
 ],
-"18:numéro": [
-"muméro"
-],
 "18:ronu": [
 "romu"
-],
-"19:menu": [
-"manu"
 ],
 "20:animal": [
 "amimal"
@@ -93,7 +76,10 @@
 "chomi"
 ],
 "21:chéri": [
-"séri"
+"féri"
+],
+"21:locho": [
+"lofo"
 ],
 "21:marché": [
 "marsé"
@@ -101,14 +87,15 @@
 "22:choufi": [
 "chofi"
 ],
-"22:choulu": [
-"cholu"
-],
-"22:four": [
-"fur"
-],
 "22:fourmi": [
 "formi"
+],
+"22:momou": [
+"momé",
+"monou"
+],
+"22:roulé": [
+"rolé"
 ],
 "23:chémo": [
 "chimo"
@@ -116,51 +103,34 @@
 "23:lurou": [
 "lourou"
 ],
-"24:cheval": [
+"24:chalu": [
+"chanu"
+],
+"25:méma": [
+"mima"
+],
+"26:cheval": [
 "chefal"
 ],
-"24:lavu": [
-"lafu"
-],
-"24:lavé": [
-"lafé"
-],
-"24:luvé": [
-"lufé"
-],
-"24:vafi": [
+"26:vafi": [
 "fafi",
 "vavi"
 ],
-"24:vélo": [
-"félo"
+"26:vamu": [
+"famu",
+"vanu"
 ],
-"25:chalé": [
-"charé"
-],
-"25:momou": [
-"monou"
-],
-"26:méma": [
-"mima"
-],
-"26:vafou": [
-"vavou"
-],
-"26:vémé": [
-"vimé"
+"26:vélo": [
+"vilo"
 ],
 "27:somou": [
 "sonou"
 ],
-"29:fépi": [
-"fémi"
+"29:puma": [
+"muma"
 ],
 "29:pépé": [
 "pipé"
-],
-"29:épi": [
-"émi"
 ],
 "30:nafou": [
 "navou"
@@ -170,9 +140,6 @@
 ],
 "30:pifou": [
 "pivou"
-],
-"31:chatu": [
-"chapu"
 ],
 "31:métal": [
 "mépal"
@@ -196,6 +163,12 @@
 ],
 "32:pour": [
 "por"
+],
+"32:sur": [
+"sor"
+],
+"32:voumé": [
+"vomé"
 ],
 "33:lune": [
 "loune"
@@ -236,6 +209,9 @@
 "34:tulipe": [
 "toulipe"
 ],
+"34:vofou": [
+"vovou"
+],
 "35:chaton": [
 "chapon"
 ],
@@ -259,11 +235,10 @@
 "sonon"
 ],
 "35:vamon": [
-"vamou",
 "vanon"
 ],
-"36:nélo": [
-"nilo"
+"36:foumo": [
+"fumo"
 ],
 "37:Julie": [
 "chulie"
@@ -367,6 +342,7 @@
 "flonflo"
 ],
 "43:maman": [
+"mamon",
 "manan"
 ],
 "43:pantalon": [
@@ -389,6 +365,9 @@
 ],
 "45:avec": [
 "avac"
+],
+"45:café": [
+"tafé"
 ],
 "45:calme": [
 "talme",
@@ -475,9 +454,6 @@
 "49:robe": [
 "roube"
 ],
-"50:vrinlo": [
-"vranlo"
-],
 "51:arbre": [
 "arble",
 "ardre"
@@ -559,6 +535,7 @@
 "gvue"
 ],
 "57:gumé": [
+"dumé",
 "goumé"
 ],
 "57:légume": [
@@ -843,6 +820,9 @@
 "79:manège": [
 "manèche"
 ],
+"79:mapaur": [
+"mapour"
+],
 "79:neige": [
 "neiche"
 ],
@@ -890,6 +870,9 @@
 "82:joumer": [
 "jouma"
 ],
+"82:laver": [
+"lavi"
+],
 "82:lirer": [
 "liri"
 ],
@@ -897,7 +880,7 @@
 "mangi"
 ],
 "82:panier": [
-"panii"
+"pania"
 ],
 "83:gaunou": [
 "gounou"
@@ -932,6 +915,9 @@
 ],
 "86:gagné": [
 "gané"
+],
+"86:lagnu": [
+"lanu"
 ],
 "86:ligne": [
 "lugne"
@@ -991,9 +977,6 @@
 ],
 "90:nadun": [
 "nabun"
-],
-"90:vonlu": [
-"vanlu"
 ],
 "91:copain": [
 "copan"

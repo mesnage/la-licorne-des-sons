@@ -15,7 +15,9 @@ const RITUAL = new Set(['HOOK', 'MODEL', 'F3', 'STORY', 'VOCAB', 'VOCABR', 'BOOK
 
 // review p2: one new thing a mission (M4, M7, M11 had two); each listening game and the held glide count as their own
 // format; on the day of a new letter only a listening game (no reading) may be new
-const novelty = s => (s.fmt === 'READ' ? 'F8' : s.fmt === 'F2' ? 'F2:' + (s.kind === 'fusion' ? (s.prompt === 'f2_fusion' ? 'glide' : 'fusion') : s.kind) : s.fmt);
+// review p3: held glides and syllables are one blending game (one instruction); invented words (F7) are the
+// three-voice game (F5) on words that do not exist; et / est chosen in writing is a letter-card question (F1)
+const novelty = s => (s.fmt === 'READ' ? 'F8' : s.fmt === 'F7' ? 'F5' : s.fmt === 'F2' ? 'F2:' + s.kind : s.fmt);
 test('one new exercise format a mission at most; on a new letter day only a listening game may be new', () => {
   const first = new Map();
   for (let d = 1; d <= 30; d++) for (const seed of SEEDS)
@@ -27,8 +29,9 @@ test('one new exercise format a mission at most; on a new letter day only a list
     assert.ok(fs.length <= 1, `mission ${d} brings ${fs}`);
     if (m.kind === 'NEW') assert.ok(fs.every(f => f.startsWith('F2:')), `mission ${d} teaches ${m.new} and brings ${fs}`);
   }
-  assert.equal(first.get('F2:syllabes'), 2, 'syllable clapping from mission 2');
-  assert.equal(first.get('F2:glide'), 5, 'held glides from mission 5');
+  assert.equal(first.get('F2:syllabes'), 1, 'syllable clapping on day 1 (review p3)');
+  assert.equal(first.get('F5'), 5, 'three voices from mission 5');
+  assert.equal(first.get('F2:dernier son'), 10, 'last sound in mission 10, not on the day of u');
   for (const [f, d] of Object.entries(FORMAT_FROM)) if (first.has(f)) assert.ok(first.get(f) >= d, f);
 });
 
@@ -65,7 +68,7 @@ test('missions 1-30: scenes change one word of the sentence; two or three curate
       assert.deepEqual(b.parts, it.parts);
       assert.equal(it.parts.length, 1);
       assert.ok(/^RB:/.test(it.parts[0]), it.parts[0]);
-      assert.equal(b.prompt, it.syll ? 'f2_fusion_syll' : 'f2_fusion');
+      assert.equal(b.prompt, 'f2_fusion');   // one instruction for syllables and glides (review p3)
       assert.ok(!models.has(it.parts[0]), `D${d} blending replays the model's clip ${it.parts[0]}`);
       // a held glide: continuous sounds only (never p, t, k, b, d, g), never a schwa
       if (!it.syll) assert.ok(!/[ptkbdgq]|(^|~)e(~|-|$)/.test(it.spec), it.spec);
@@ -174,6 +177,69 @@ test('review p2: p is read and heard by pieces (« pa | pi »), never alone; « 
 });
 
 test('review p2: u is never taught with « bisou » (it has the sound ou)', () => {
-  for (const d of [9, 23]) assert.ok(!/bisou/.test(content.missions[d - 1].model.t), `D${d} bisou`);
-  assert.ok(!/bisou/.test(content.missions[8].narr.t));
+  for (const d of [12, 23]) assert.ok(!/bisou/.test(content.missions[d - 1].model.t), `D${d} bisou`);
+  assert.ok(!/bisou/.test(content.missions[11].narr.t));
+});
+
+// ---------- review p3 (missions 1-30) ----------
+const isReading = s => ['F4', 'F5', 'F7', 'F8', 'F8P', 'F9'].includes(s.fmt) || !!s.fw;
+test('review p3: at most three new correspondences in any five missions of 1-30 (CSEN: two or three a week)', () => {
+  const news = content.missions.slice(0, 30).filter(m => m.kind === 'NEW' || m.kind === 'FUNC').map(m => m.day);
+  for (let a = 1; a <= 26; a += 5) assert.ok(news.filter(d => d >= a && d < a + 5).length <= 3, `missions ${a}-${a + 4}: ${news.filter(d => d >= a && d < a + 5)}`);
+  assert.deepEqual(news, [1, 2, 3, 6, 7, 9, 11, 12, 15, 16, 18, 19, 21, 22, 24, 26, 29]);
+});
+
+test('review p3: at most three letter questions a mission; from mission 8, four scored reading items or more', () => {
+  for (let d = 1; d <= 30; d++) for (const seed of SEEDS) {
+    const st = buildMission(content, d, {}, { seed }).steps;
+    const letters = st.filter(s => s.fmt === 'F1' && !s.fw && !s.testout).length;
+    assert.ok(letters <= 3, `D${d} seed ${seed}: ${letters} letter questions`);
+    if (d >= 8 && content.missions[d - 1].kind !== 'BOOK') {
+      const reads = st.filter(s => s.scored && isReading(s)).length;
+      assert.ok(reads >= 4, `D${d} seed ${seed}: ${reads} reading items`);
+    }
+  }
+});
+
+test('review p3: every new letter of 1-30 is blended on its day; the u and ou models are the words heard right', () => {
+  const PH = { a: 'a', i: 'i', l: 'l', r: 'r', o: 'o', m: 'm', 'é': 'é', u: 'u', s: 's', f: 'f', n: 'n', ch: 'ch', ou: 'ou', v: 'v', p: 'p' };
+  for (const m of content.missions.slice(0, 30).filter(x => x.kind === 'NEW' && PH[x.new])) {
+    const ok = m.blend.items.some(it => it.spec.replace(/[~-]/g, ' ').split(' ').some(p => p.includes(PH[m.new])) || it.t.includes(PH[m.new]));
+    assert.ok(ok, `D${m.day} blends nothing with ${m.new}`);
+  }
+  assert.ok(content.missions[11].model.a.flat().includes('RB:l~u~n'), 'u: the glide « lune »');
+  assert.ok(content.missions[21].model.a.flat().includes('RB:ch~ou'), 'ou: the glide « chou »');
+});
+
+test('review p3: et and est are told apart in writing in mission 24, by the meaning of the phrase', () => {
+  const m = content.missions[23];
+  assert.equal(m.kind, 'FUNC');
+  for (const seed of SEEDS) {
+    const fw = buildMission(content, 24, {}, { seed }).steps.filter(s => s.fw);
+    assert.ok(fw.length >= 2, 'two written choices');
+    assert.deepEqual(new Set(fw.map(s => s.answer)), new Set(['et', 'est']));
+    for (const s of fw) {
+      assert.ok(s.options.some(o => o.id === 'et') && s.options.some(o => o.id === 'est'), 'et and est side by side');
+      assert.ok(s.options.every(o => o.audio === null), 'the written words are silent');
+      assert.ok(content.captions[s.sound], 'the phrase is recorded');
+    }
+  }
+});
+
+test('review p3: review sentences of 29-30 belong to the jungle (no Momo, no lama); mission 29 has 22 steps at most', () => {
+  for (const d of [29, 30]) for (const seed of SEEDS) {
+    const st = buildMission(content, d, {}, { seed }).steps;
+    for (const s of st.filter(x => x.sentence)) assert.ok(!/Momo|lama|Lulu|Lili/.test(s.sentence.t), `D${d} reads « ${s.sentence.t} »`);
+    if (d === 29) assert.ok(st.length <= 22, `D29 seed ${seed}: ${st.length} steps`);
+  }
+});
+
+test('review p3: a wake-up letter question never shows a letter taught later in the mission', () => {
+  for (let d = 2; d <= 30; d++) for (const seed of SEEDS) {
+    const m = content.missions[d - 1];
+    const later = Object.values(content.graphemes).filter(g => g.day === d).map(g => g.g);
+    for (const s of buildMission(content, d, {}, { seed }).steps.filter(x => x.stop === 'warm' && x.fmt === 'F1' && !x.fw))
+      assert.ok(!s.options.some(o => later.includes(o.id)), `D${d} wake-up shows ${later}`);
+    void m;
+  }
 });

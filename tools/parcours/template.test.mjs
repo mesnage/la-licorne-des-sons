@@ -119,7 +119,8 @@ test('« vrai mot ? » ≤ 10 % of scored items (days 29–98), random answers i
   const f9 = mid.flatMap(x => x.s.steps.filter(y => y.fmt === 'F9'));
   const scored = mid.reduce((t, x) => t + x.s.steps.filter(y => y.scored).length, 0);
   assert.ok(f9.length / scored <= 0.1, `F9 share ${(f9.length / scored * 100).toFixed(1)} %`);
-  for (const x of mid) assert.ok(x.s.steps.filter(y => y.fmt === 'F9').length <= 2, `D${x.m.day}`);
+  // three on the day the game is met (review p3: mission 30), then one or two
+  for (const x of mid) assert.ok(x.s.steps.filter(y => y.fmt === 'F9').length <= (x.m.day === 30 ? 3 : 2), `D${x.m.day}`);
   for (const stop of new Set(f9.map(y => y.stop))) {
     const real = f9.filter(y => y.stop === stop && y.answer === 'vrai').length / f9.filter(y => y.stop === stop).length;
     assert.ok(real > 0.3 && real < 0.7, `${stop}: real ${real}`);

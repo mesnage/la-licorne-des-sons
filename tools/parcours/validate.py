@@ -171,13 +171,24 @@ def _gdist(a, b):
             prev, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, prev + (x != y))
     return d[-1]
 
+from homophones import sounds_like
+# review p3: close sounds stay apart until the mission that contrasts them (session.js APART_UNTIL): no « rulé » voice
+# for « roulé » before the u/ou contrast, no tile u in the dictation of « mou »
+APART_UNTIL = [('e_schwa', 'é', 20), ('u', 'ou', 23), ('f', 'v', 26)]
+def _skills(w):
+    return {sk for _, sk in segment(w)}
+def apart_clash(w, f, d):
+    """True when the foil f brings the close sound of one the word w has, before their contrast mission."""
+    a, b = _skills(w), _skills(f)
+    return any(d < until and ((x in a and y in b and y not in a) or (y in a and x in b and x not in a)) for x, y, until in APART_UNTIL)
 AUTHORED_FOILS = []
 def select_foils(m, w, pseudo):
     d, P = m['day'], toks(w)
     G = m['new'] if m['kind'] == 'NEW' and skill_tiles(w, m['new']) else None
     key = f"{d}:{w.rstrip('+')}"
     hk = sound_key(P)
-    pool = [t for t, ps in _fbank if (ps or not pseudo) and t.rstrip('+') != w.rstrip('+').lower() and sound_key(toks(t)) != hk]
+    pool = [t for t, ps in _fbank if (ps or not pseudo) and t.rstrip('+') != w.rstrip('+').lower() and sound_key(toks(t)) != hk
+            and not apart_clash(w, t, d) and not (d <= 30 and ps and sounds_like(t))]
     pool = sorted(set(pool), key=lambda t: (_gdist(toks(t), P), t))
     chosen, keys = [], {hk}
     def take(t):
@@ -197,7 +208,10 @@ def select_foils(m, w, pseudo):
     sounded = [i for i, (g, sk) in enumerate(seg) if tile_ph(g, sk)]
     def invent(gi, ok):
         """An invented foil changing tile `gi`: the frozen one if it still fits, else a new one (frozen afterwards)."""
-        for f in [f for f in frozen if f not in chosen and ok(f)] or [f for f in substitute(w.rstrip('+'), gi, d, zf, _taken) if ok(f)]:
+        # review p3: a frozen foil a reordered mission cannot read yet is replaced; in missions 1-30 an invented foil
+        # never sounds like a real word (« mér » = mer, homophones.py)
+        fits = lambda f: ok(f) and not re.search(r'([aiouyéè])\1', f) and available_day(f) <= d and not (d <= 30 and sounds_like(f)) and not apart_clash(w, f, d)
+        for f in [f for f in frozen if f not in chosen and fits(f)] or [f for f in substitute(w.rstrip('+'), gi, d, zf, _taken) if fits(f)]:
             if take(f):
                 GENERATED.add(f); _taken.add(f); _fbank.append((f, True)); foils_used.setdefault(key, []).append(f)
                 return True
@@ -359,9 +373,18 @@ for m in MISSIONS:
             c = CONF_TILE.get(g)
             if d <= 30 and {g, c} in ({'m', 'n'}, {'u', 'n'}):   # look-alikes never side by side before their contrast
                 continue
+            if any(d < until and {g, c} == {x.replace('e_schwa', 'e'), y} for x, y, until in APART_UNTIL):
+                continue
             if c and available_day((c + 'a') if c[0] not in 'aeiouéèêy' else ('l' + c)) <= d and c not in t and c not in dis \
                     and not any(spells_same(t, i, c) for i in range(len(t))):
                 dis.append(c)
+        # review p3: the first missions have no close letter to offer: a known letter that is not in the word, so the
+        # last stone is never found by elimination (M4: li with l, i and a)
+        if not dis and d <= 30:
+            known = [x for x in ('a', 'i', 'o', 'l', 'r', 'm', 'é', 'u', 's', 'f', 'n', 'ch', 'ou', 'v')
+                     if available_day(x + 'a' if x not in ('a', 'i', 'o', 'u', 'ou', 'é') else 'l' + x) <= d and x not in t
+                     and not any(d < until and {g_, x} == {a_.replace('e_schwa', 'e'), b_} for g_ in t for a_, b_, until in APART_UNTIL)]
+            dis = known[-1:]
         # review p2: a long word (« animal », 6 stones) gets one wrong stone, not two
         build.append({'word': w, 'tiles': t, 'distractors': dis[:1 if len(t) >= 5 else 2]})
     m['build'] = build
@@ -499,6 +522,9 @@ for m in MISSIONS:
             errors.append(f'D{d:03d} {field}: {e}')
     if re.search(SOUND_MARK, m['hook']) or d <= 30 and re.search(SOUND_MARK, m['title']):
         errors.append(f'D{d:03d} the title and the hook are said by the narrator alone (no sound inside)')
+    # review p3: in missions 1-30 a name is met BEFORE it is read: in an earlier story, or in today's opening (the
+    # hook and its second line are said first; today's story comes at the end of the mission)
+    met = introduced | {t.lower() for t in tokens(m['hook'] + ' ' + (m.get('frame') or ''))}
     introduced |= {t.lower() for t in tokens(m['narr'])}
     if d > 30:
         continue
@@ -530,12 +556,12 @@ for m in MISSIONS:
         wl = strip(w.rstrip('+')).lower()
         if wl in UNFAMILIAR:
             errors.append(f"D{d:03d} reading word « {w} » is not a word a five-year-old knows (or its clip is doubtful)")
-        if wl in NAMES and wl not in introduced:
-            errors.append(f"D{d:03d} « {w} » is read before a story has introduced this character")
+        if wl in NAMES and wl not in met:
+            errors.append(f"D{d:03d} « {w} » is read before a story or the opening has introduced this character")
     for t in m['story']:
         for tok in tokens(t):
-            if tok.lower() in NAMES and tok.lower() not in introduced:
-                errors.append(f"D{d:03d} « {tok} » is read before a story has introduced this character")
+            if tok.lower() in NAMES and tok.lower() not in met:
+                errors.append(f"D{d:03d} « {tok} » is read before a story or the opening has introduced this character")
     if any(c in ''.join(m['words'] + m['story']) for c in 'àâ'):
         errors.append(f'D{d:03d} child-read text with « à » or « â » (never taught in missions 1-30)')
 
@@ -592,7 +618,7 @@ for m in MISSIONS:
                         errors.append(f'D{d:03d} glide « {spec} »: « {g} » cannot be held')
                     elif not taught(g, d):
                         errors.append(f'D{d:03d} glide « {spec} »: « {g} » is not taught yet')
-                if parts[-1] not in _VOWELS and not (word == 'lune' and d == 19):
+                if parts[-1] not in _VOWELS and word not in ('lune', 'mur'):   # two held glides heard right (« LUNE », « Mure »)
                     errors.append(f'D{d:03d} glide « {spec} » ends on a consonant (it fades: « vache » heard « va »)')
         targets.setdefault(word, []).append(d)
         if d <= 9 and any(_first_ph(f) == _first_ph(word) for f in foils):
@@ -639,6 +665,63 @@ if len(_read_in.get('salami', [])) > 2:
     errors.append(f"« salami » is read in missions {_read_in['salami']} (twice at most)")
 if _emoji.get('papa') == '👨':
     errors.append('papa is Papa Ours: never the picture of a man')
+
+# ---- review p3 (missions 1-30): pace, blending with the day's letter, bridges that give nothing away, hooks resolved,
+# invented words that sound like no real word, dictation tiles, the word « briller »
+_new_days = [SKILL_DAY[k] for k in SKILL_DAY if SKILL_DAY[k] <= 30] + [FUNCTION_WORDS['et']]
+for a_ in range(1, 31, 5):
+    n_ = sum(a_ <= x < a_ + 5 for x in _new_days)
+    if n_ > 3:
+        errors.append(f'missions {a_}-{a_ + 4} bring {n_} new correspondences (three at most in five missions)')
+_TARGET_PH = {'a': 'a', 'i': 'i', 'l': 'l', 'r': 'R', 'o': 'o', 'm': 'm', 'é': 'e', 'u': 'y', 's': 's', 'f': 'f', 'n': 'n',
+              'e_schwa': '@', 'ch': 'S', 'ou': 'u', 'v': 'v', 'p': 'p'}
+_STOPW = {'lumi', 'le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'il', 'elle', 'est', 'et', 'a', 'en', 'au', 'son', 'sa', 'ses',
+          'dans', 'sur', 'avec', 'pour', 'qui', 'que', 'ce', 'se', 'paillette', 'chant', 'chante', 'lettre', 'lettres', 'avait',
+          'lumis', 'à', 'près', 'plus', 'coccinelle', 'caneton', 'lama', 'vache', 'ourson', 'serpent', 'fourmi', 'hérisson',
+          'chouette', 'loup', 'cheval', 'ours', 'loutre'} | NAMES
+HOOK_RESOLVED = {9: 'moulin', 29: 'cascade'}   # hooks asking about something that must be set right at the end
+for m in MISSIONS[:30]:
+    d = m['day']
+    if m['kind'] == 'NEW' and m['new'] in _TARGET_PH:
+        ph = _TARGET_PH[m['new']]
+        if not any(ph in (OCP(word) or []) for spec, word, foils in BLENDS.get(d, [])):
+            errors.append(f"D{d:03d} no blending item uses the day's letter « {m['new']} »")
+    heard_here = set()
+    for game in (m.get('oral'), m.get('oral2')):
+        if game and game[0] != 'paires':
+            heard_here |= {x.replace('-', '').lower() for x in game[2]}
+    for spec, word, foils in BLENDS.get(d, []):
+        if word in heard_here:
+            errors.append(f'D{d:03d} « {word} » is heard in a listening game, then blended: memory, not blending')
+    answer = {t.lower() for t in tokens(m['a'])} - _STOPW
+    for field in ('bridge', 'frame'):
+        give = answer & {t.lower() for t in tokens(m.get(field) or '')}
+        if give and m['qtype'] != 'vocabulary':
+            errors.append(f"D{d:03d} the {field} says « {', '.join(sorted(give))} », the answer of the story question")
+    if d in HOOK_RESOLVED:
+        last = re.split(r'(?<=[.!?…])\s+', m['narr'].strip())[-1]
+        if HOOK_RESOLVED[d] not in last:
+            errors.append(f'D{d:03d} the hook ({HOOK_RESOLVED[d]}) is not resolved in the last sentence of the story')
+    if 'scintill' in m['narr']:
+        errors.append(f'D{d:03d} the story says « scintiller »: the word learnt is « briller »')
+    for p_ in m['pseudo']:
+        if sounds_like(p_):
+            errors.append(f"D{d:03d} invented word « {p_} » sounds like « {sounds_like(p_)} »")
+    for w, fs in m['voice_foils'].items():
+        for f in fs[:2]:
+            if f in GENERATED and f.lower() not in all_words and sounds_like(f):
+                errors.append(f"D{d:03d} invented voice foil « {f} » (for « {w} ») sounds like « {sounds_like(f)} »")
+            if apart_clash(w, f, d):
+                errors.append(f"D{d:03d} voice foil « {f} » for « {w} » mixes sounds kept apart until their contrast")
+    for b_ in m['build']:
+        if not b_['distractors'] and m['kind'] != 'BOOK':
+            errors.append(f"D{d:03d} dictation « {b_['word']} » has no wrong stone (the last stone would be found by elimination)")
+        for c in b_['distractors']:
+            if apart_clash(b_['word'], c + ('a' if c not in ('a', 'i', 'o', 'u', 'ou', 'é', 'e') else ''), d):
+                errors.append(f"D{d:03d} dictation « {b_['word']} »: stone « {c} » before its contrast mission")
+_sw = sum(1 for d in range(31, 101) for p_ in day_of[d]['pseudo'] if sounds_like(p_))
+if _sw:
+    warnings.append(f'{_sw} invented words of missions 31-100 sound like a real word (homophones.py; reviewed with world 3)')
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

@@ -46,11 +46,33 @@ CUR_DAY = 0
 # Robin's clips have R keys (RW:, RX:, RS3:, RP:) so the build and voice_build.py know which voice records them.
 ROBIN_KINDS = {'word', 'invented', 'foil', 'sentence', 'variant', 'oral', 'phoneme', 'blend'}
 
+# Review p3: missions moved (the 5-mission blocks of 1-30 were reordered) keep their recordings. A clip is found by
+# its TEXT: when the key's own recording was made from another text, a recording of the same text under another key
+# of the same voice (R keys = Robin) is used instead, so an unchanged narration that moved from mission 11 to 5 is
+# not recorded again. A key already planned with another text gets a fresh key (« PN:011#2 »), never two texts.
+_PREC = os.path.join(ROOT, 'audio', 'parcours')
+PTEXTS = json.load(open(os.path.join(_PREC, 'texts.json'), encoding='utf-8')) if os.path.exists(os.path.join(_PREC, 'texts.json')) else {}
+BY_TEXT = {}
+for _k in sorted(RECORDED):
+    if _k in PTEXTS:
+        BY_TEXT.setdefault((_k.startswith('R'), PTEXTS[_k]), _k)
+
 def need(key, text, kind, optional=False):
     if kind in ROBIN_KINDS and key.startswith('P'):
         key = 'R' + key[1:]
     if key in MANIFEST:
         return key
+    if key in plan and plan[key]['text'] == text:
+        return key
+    if PTEXTS.get(key) != text or key in plan:
+        alt = BY_TEXT.get((key.startswith('R'), text))
+        if alt and (alt not in plan or plan[alt]['text'] == text):
+            key = alt
+        elif key in plan:
+            n = 2
+            while f'{key}#{n}' in plan and plan[f'{key}#{n}']['text'] != text:
+                n += 1
+            key = f'{key}#{n}'
     plan.setdefault(key, {'key': key, 'text': text, 'kind': kind, 'day': CUR_DAY, **({'optional': True} if optional else {})})
     return key
 
@@ -82,7 +104,7 @@ SOUND_RE = re.compile(r"/(ill|ou|on|an|en|in|un|eu|oi|ch|gn|[a-zéè])/|\b(ch)h{
 # « {la} »: Robin says the syllable or word (its own recording); « {l~a} »: Robin glides through the sounds without a
 # break (« llllaaaa », one continuous clip), the blend the child hears before the syllable said normally
 CLIP_RE = re.compile(r"\{([^{}~]+(?:~[^{}~]+)*)\}")
-from content_blend import STRETCH   # the letter runs of a held glide (review p2: ≈ 0.6 s a sound)
+from content_blend import STRETCH, BLEND_TEXT   # the letter runs of a held glide (review p2: ≈ 0.6 s a sound)
 STOPS = {'p', 't', 'b', 'd', 'c', 'k', 'g', 'qu'}
 from oral_check import STOP_ANCHOR
 
@@ -95,6 +117,8 @@ def stretch_text(spec):
     return ''.join(STRETCH[g] for g in parts)
 
 def clip_key(spec):
+    if spec in BLEND_TEXT:   # review p3: a text written for the voice (« la… pain »), or the text of a clip heard right
+        return need('PB:' + spec, BLEND_TEXT[spec], 'blend')
     if '~' in spec:
         # « l~a-m~a »: two held syllables, one after the other (« llllaaaa… mmmmaaaa »); « l~i »: one glide
         return need('PB:' + spec, '… '.join(stretch_text(x) if '~' in x else x for x in spec.split('-')), 'blend')
@@ -254,6 +278,8 @@ prompts = {
  'f1': "Écoute bien ce son. Où est-il écrit ? Touche-le !",
  # a stop is heard in its syllable (« pa »): the question is about a piece of word, not « ce son » (review p2)
  'f1_syl': "Écoute bien. Où est-ce écrit ? Touche-le !",
+ # review p3: et / est told apart in writing (mission 24): the phrase is heard, the little word is chosen by its meaning
+ 'f1_fw': "Écoute la phrase. Quel petit mot va dedans ? Touche-le !",
  'f2_debut': "Est-ce que ce mot commence par le son…", 'f2_fin': "Est-ce que ce mot finit par le son…",
  'f2_comme': "Est-ce que ce mot commence comme…",
  'yn_help': "Pouce levé, c'est oui. Pouce baissé, c'est non.",
@@ -261,9 +287,8 @@ prompts = {
  'f2_rime': "Est-ce que ces deux mots finissent pareil, comme dans une chanson ?",
  'f2_paire': "Écoute bien. Est-ce que ça sonne pareil, ou pas pareil ?",
  'f2_phrase': "Écoute la phrase. Combien de mots entends-tu ?",
- # review p2: « dit tout doucement » was heard « dis tout doucement » (an order to speak)
- 'f2_fusion': "Écoute ce mot qui chante tout doucement. Quel est ce mot ? Touche son image.",
- 'f2_fusion_syll': "Écoute les morceaux du mot, colle-les ensemble, et touche son image.",
+ # review p3: one instruction for the same skill, syllables or held glide (there were two)
+ 'f2_fusion': "Écoute ce mot. Colle les sons ensemble, et touche son image.",
  'f2_plus': "Écoute bien. Il y en a un seul, ou plusieurs ?",
  'f3': "Touche chaque son et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
  # a word with a stop is read by pieces (« pa | pi »): a stop is never said alone (review p2)
@@ -456,7 +481,8 @@ for m in V.MISSIONS:
     missions_out.append({
         'day': d, 'world': next(i + 1 for i, w in enumerate(V.WORLDS) if m in w), 'kind': m['kind'], 'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['title']),
         'titleAudio': spoken(m['title'], 'PT:%03d' % d, 'title'), 'new': m['new'], 'model': model, 'oral': oral, 'oral2': oral2, 'blend': blend,
-        'words': words, 'pseudo': pseudo, 'build': build, 'story': story, 'narr': narr, 'q': q, 'options': options,
+        'words': words, 'pseudo': pseudo, 'build': build, 'story': story,
+        'fw': [{'t': x['t'], 'a': say_sentence(x['t'], 'oral'), 'answer': x['answer'], 'options': x['options']} for x in m.get('fw') or []], 'narr': narr, 'q': q, 'options': options,
         # hook: today's problem in one sentence (for the opening ritual; text only, no clip yet); qtype: literal,
         # inference or vocabulary (what the story question checks)
         'hook': m['hook'], 'qtype': m['qtype'], 'hookAudio': spoken(m['hook'], 'PK:%03d' % d, 'hook'),

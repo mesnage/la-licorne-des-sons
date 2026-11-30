@@ -13,7 +13,8 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `render.py` | Regenerates the catalogue tables (markdown) |
 | `build_runtime.py` | Validated sources → `content/parcours/parcours-v3.json` (runtime missions), `voice-plan.json`, `pictures.html` |
 | `emoji.json` | Word → picture (emoji) |
-| `stretch_sounds.py` | Long copies (≥ 0.6 s) of Robin's isolated continuous sounds by time-stretching their steady part (ffmpeg `atempo`, pitch kept) into `audio/phonemes-robin/long/` with a provenance note; adds `P:robin:long:*` to `audio/manifest.json` (run on the Mac, then `build_runtime.py` and `offline_files.mjs`) |
+| `stretch_sounds.py` | Long copies of Robin's isolated continuous sounds: ≥ 0.6 s of AUDIBLE sound (silences not counted), the voiced release of ch cut first, the steady middle slowed at most 3× (ffmpeg `atempo`, pitch kept) then repeated with raised-cosine crossfades, into `audio/phonemes-robin/long/` with a provenance note (`--check` renders in a temporary folder and prints the table); adds `P:robin:long:*` to `audio/manifest.json` (run on the Mac, then `build_runtime.py` and `offline_files.mjs`; listen to the « loop » clips first) |
+| `homophones.py` | Review p3: an invented word or invented voice foil that SOUNDS like a common French word (wordfreq list read with `oral_check.phonemes`, é = è) or an article + word (« lavu » = la vue): refused in missions 1-30 by `validate.py`, counted as a warning after |
 | `voice_build.py` | Generates the missing clips with Robin (ElevenLabs) on the Mac; `--missions 1-10` = starter pack |
 | `parcours.test.mjs` | Node tests of the engine (`node --test tools/parcours/*.test.mjs` runs all of them) |
 | `smoke-browser.py`, `smoke-extra.py` | Browser checks at 390×844 with Playwright and Chrome |
@@ -37,3 +38,11 @@ python3 tools/parcours/build_runtime.py   # what the game reads (runs the valida
 
 Never edit `content/parcours/parcours-v3.json` by hand: change the sources, re-run the validator.
 Child-read words ending in a silent verb `-ent` carry a `+` (`chantent+`).
+
+## Review p3: clips to record again
+
+The texts of these blends changed (`content_blend.BLEND_TEXT`), so `voice_build.py --generate` records them again
+(new take, nothing else to pass): `RB:la-pin`, `RB:sa-pin`, `RB:pou-ssin`, `RB:ca-deau`, `RB:l~o`, `RB:r~é`, `RB:f~é`,
+`RB:n~é`, `RB:m~é-m~é`, `RB:r~ou` (`content_blend.REDO_P3`). The u and ou models no longer use `RB:l~u` / `RB:l~ou`
+(heard « non » and « l'eau »): they use `RB:l~u~n` (« lune ») and `RB:ch~ou` (« chou »), already heard right; the
+souris glide is `RB:s~ou~r~i` (heard « souris »). Listen to all of them before the pilot.

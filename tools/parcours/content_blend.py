@@ -19,39 +19,54 @@ games of missions 1-30 may use (premier/dernier son, syllables, rhymes, blending
 STRETCH = {'l': 'llllll', 'r': 'rrrrrr', 'm': 'mmmmmm', 'n': 'nnnnnn', 's': 'ssssss', 'f': 'ffffff', 'v': 'vvvvvv',
            'ch': 'chhhhhh', 'j': 'jjjjjj', 'a': 'aaaaaa', 'i': 'iiiiii', 'o': 'oooooo', 'u': 'uuuuuu', 'ou': 'ouuuuuu',
            'é': 'éééééé'}
+# review p3: texts written for the voice where the recogniser kept failing, and the texts of glides it heard right
+# (their recordings are reused): « la… pain » (« pin » was heard « Tang »), « pou… sin » (« ssin » was spelled), a
+# closed o written « ô » (« l~o » was heard « l'or »), shorter consonant runs for é and ou (« Mme… », « Rrrr »)
+BLEND_TEXT = {
+    'la-pin': 'la… pain', 'sa-pin': 'sa… pain', 'pou-ssin': 'pou… sin', 'ca-deau': 'ca… do',
+    'l~o': 'llllôôôôôô', 'r~é': 'rrrréééééé', 'f~é': 'ffffééééé', 'n~é': 'nnnnéééééé', 'm~é-m~é': 'mmmméééé… mmmméééé',
+    'r~ou': 'rrrrouuuuu', 'l~ou': 'llllouuuuu',
+    # heard right as recorded (voice-check.json): keep their texts so the recordings stay valid
+    's~ou~r~i': 'ssssouuuurrrriiii', 'm~u~r': 'mmmmuuuurrrr',
+}
+# keys of the blends and models re-recorded for review p3 (voice_build.py --redo): see tools/parcours/README.md
+REDO_P3 = ['RB:la-pin', 'RB:sa-pin', 'RB:pou-ssin', 'RB:ca-deau', 'RB:l~o', 'RB:r~é', 'RB:f~é', 'RB:n~é', 'RB:m~é-m~é', 'RB:r~ou']
 
 BLENDS = {
+    # review p3: on the day of a new letter one item uses that letter (M7 moto, M12 mur, M26 vélo); a word blended
+    # twice is seven missions apart or more where possible; foils of a sound's first blending never start like it
     1: [('la-pin', 'lapin', ['vache', 'fleur']), ('ba-teau', 'bateau', ['singe', 'tomate'])],
-    2: [('cha-peau', 'chapeau', ['vélo', 'fraise']), ('ca-nard', 'canard', ['pomme', 'étoile'])],
+    2: [('pi-zza', 'pizza', ['vélo', 'fraise']), ('ca-nard', 'canard', ['pomme', 'étoile'])],
     3: [('so-leil', 'soleil', ['banane', 'dauphin']), ('mai-son', 'maison', ['tortue', 'requin'])],
     4: [('gâ-teau', 'gâteau', ['nuage', 'crayon']), ('é-lé-phant', 'éléphant', ['souris', 'bonbon'])],
-    5: [('r~a', 'rat', ['lune', 'moto']), ('pou-ssin', 'poussin', ['ballon', 'avion'])],
-    6: [('r~i', 'riz', ['chat', 'tulipe']), ('mou-ton', 'mouton', ['fleur', 'cadeau'])],
-    7: [('l~i', 'lit', ['poule', 'requin']), ('to-mate', 'tomate', ['nuage', 'vache'])],
-    8: [('l~a-m~a', 'lama', ['tigre', 'étoile']), ('ca-mion', 'camion', ['banane', 'dent'])],
-    9: [('r~a', 'rat', ['moto', 'singe']), ('tam-bour', 'tambour', ['fraise', 'dauphin'])],
-    10: [('m~é-m~é', 'mémé', ['mouton', 'chat']), ('ba-lon', 'ballon', ['bateau', 'crayon'])],
-    11: [('r~i', 'riz', ['robot', 'sac']), ('ca-rotte', 'carotte', ['camion', 'bébé'])],
-    12: [('l~a-m~a', 'lama', ['lapin', 'vélo']), ('pi-zza', 'pizza', ['pomme', 'nuage'])],
-    13: [('m~é-m~é', 'mémé', ['moto', 'fraise']), ('dra-gon', 'dragon', ['dauphin', 'lune'])],
-    14: [('l~i', 'lit', ['lion', 'singe']), ('gâ-teau', 'gâteau', ['girafe', 'bonbon'])],
-    15: [('s~o', 'seau', ['sac', 'tortue']), ('sa-pin', 'sapin', ['sucette', 'poule'])],
-    16: [('f~é', 'fée', ['fraise', 'lit']), ('fu-sée', 'fusée', ['fourmi', 'robot'])],
+    5: [('l~i', 'lit', ['vache', 'robot']), ('ca-rotte', 'carotte', ['bébé', 'pomme'])],
+    6: [('r~a', 'rat', ['lune', 'moto']), ('pou-ssin', 'poussin', ['ballon', 'avion'])],
+    7: [('mo-to', 'moto', ['sapin', 'fraise']), ('r~i', 'riz', ['chat', 'tulipe'])],
+    8: [('l~a', 'lait', ['robot', 'singe']), ('to-mate', 'tomate', ['nuage', 'vache'])],
+    9: [('l~a-m~a', 'lama', ['tigre', 'étoile']), ('mou-ton', 'mouton', ['fleur', 'cadeau'])],
+    10: [('l~i', 'lit', ['pomme', 'tulipe']), ('dra-gon', 'dragon', ['crayon', 'sapin'])],
+    11: [('m~é-m~é', 'mémé', ['chat', 'vache']), ('ba-lon', 'ballon', ['bateau', 'avion'])],
+    12: [('m~u~r', 'mur', ['poule', 'tomate']), ('tam-bour', 'tambour', ['fraise', 'dauphin'])],
+    13: [('r~a', 'rat', ['moto', 'singe']), ('ba-nane', 'banane', ['bonbon', 'pomme'])],
+    14: [('r~i', 'riz', ['robot', 'sac']), ('gâ-teau', 'gâteau', ['girafe', 'crayon'])],
+    15: [('s~o', 'seau', ['tortue', 'lapin']), ('sa-pin', 'sapin', ['sucette', 'poule'])],
+    16: [('f~é', 'fée', ['fraise', 'lit']), ('fu-sée', 'fusée', ['fourmi', 'bateau'])],
     17: [('s~i', 'scie', ['singe', 'lune']), ('four-mi', 'fourmi', ['fleur', 'cadeau'])],
-    18: [('n~é', 'nez', ['nid', 'moto']), ('noi-sette', 'noisette', ['nuage', 'pomme'])],
-    19: [('l~u~n', 'lune', ['lion', 'vélo']), ('lu-nettes', 'lunettes', ['lapin', 'sucette'])],
-    20: [('n~i', 'nid', ['nez', 'lait']), ('ra-dio', 'radio', ['robot', 'fleur'])],
-    21: [('ch~a-m~o', 'chameau', ['chapeau', 'tortue']), ('cho-co-lat', 'chocolat', ['chaussure', 'cheval'])],
-    22: [('r~ou', 'roue', ['riz', 'rat']), ('ch~ou', 'chou', ['chat', 'chien'])],
-    23: [('l~ou', 'loup', ['lion', 'lit']), ('s~ou-r~i', 'souris', ['sapin', 'serpent'])],
-    24: [('s~o', 'seau', ['sac', 'sucette']), ('vio-lon', 'violon', ['valise', 'voiture'])],
-    25: [('r~ou', 'roue', ['robot', 'rose']), ('ca-deau', 'cadeau', ['carotte', 'chapeau'])],
-    26: [('v~é-l~o', 'vélo', ['vache', 'lune']), ('mou-ton', 'mouton', ['moto', 'mouche'])],
-    27: [('s~ou-r~i', 'souris', ['serpent', 'sapin']), ('ca-nard', 'canard', ['camion', 'chat'])],
-    28: [('ch~ou', 'chou', ['cheval', 'chapeau']), ('fro-mage', 'fromage', ['fraise', 'fusée'])],
+    18: [('n~é', 'nez', ['sac', 'pomme']), ('noi-sette', 'noisette', ['nuage', 'tulipe'])],
+    19: [('n~i', 'nid', ['vélo', 'banane']), ('me-lon', 'melon', ['moto', 'fraise'])],
+    20: [('l~a-m~a', 'lama', ['lapin', 'singe']), ('ra-dio', 'radio', ['robot', 'fleur'])],
+    21: [('ch~a-m~o', 'chameau', ['tortue', 'pomme']), ('cho-co-lat', 'chocolat', ['chaussure', 'cheval'])],
+    22: [('r~ou', 'roue', ['riz', 'rat']), ('mou-ton', 'mouton', ['mouche', 'tigre'])],
+    23: [('l~u~n', 'lune', ['robot', 'girafe']), ('ch~ou', 'chou', ['chat', 'chien'])],
+    24: [('s~ou~r~i', 'souris', ['sapin', 'serpent']), ('ca-deau', 'cadeau', ['carotte', 'chapeau'])],
+    25: [('ch~a', 'chat', ['vache', 'lapin']), ('fro-mage', 'fromage', ['fraise', 'fusée'])],
+    26: [('v~é-l~o', 'vélo', ['voiture', 'lune']), ('vio-lon', 'violon', ['chameau', 'robot'])],
+    27: [('f~é', 'fée', ['moto', 'tomate']), ('ca-nard', 'canard', ['camion', 'chat'])],
+    28: [('ch~ou', 'chou', ['cheval', 'chapeau']), ('é-toile', 'étoile', ['école', 'éléphant'])],
     29: [('pou-ssin', 'poussin', ['pomme', 'pirate']), ('pi-zza', 'pizza', ['pain', 'tortue'])],
     30: [('pa-ra-pluie', 'parapluie', ['papillon', 'poisson']), ('pi-rate', 'pirate', ['panda', 'lapin'])],
 }
+
 
 FAMILIAR = set('''
 ananas avion arbre abeille âne étoile éléphant école oreille orange ours oiseau hibou île

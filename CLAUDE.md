@@ -307,7 +307,7 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   session.js: no new format on a new-letter day. `reviewPlan()`: a word by picture (F4) or a sentence by scene (F8P)
   at most once in five missions; scenes in `content_scenes.py`. Each mission opens with a HOOK step (hook `PK:` + frame).
 - **Review p2 rules (missions 1-30, `validate.py` + `review.test.mjs`).** One new format a mission (`FORMAT_FROM`;
-  syllable claps M2, held glides M5, last sound M9, word count M12, pairs M17, F8P M20, rhymes M27); a new-letter day
+  the order is p3's, below); a new-letter day
   may only bring a listening game. Each opening has its own second line (`stories_v2.FRAMES`, key `PF:`), each new
   letter a bridge line said before the card appears (`bridge`, `PMB:`; the card shows « A a »). Yesterday's word is a
   riddle (`RIDDLES`, `PVQ:`, generic from the definition after day 29): silent pictures, the word said after the
@@ -318,6 +318,20 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   (`ask`, `PA:`), F1 « Où est-ce écrit ? » (`f1_syl`), words read by pieces (`sylTiles`, `f3_syl`), silent stop stones.
   Isolated continuous sounds use `P:robin:long:*` once `tools/parcours/stretch_sounds.py` has made them (then rebuild
   and rerun `offline_files.mjs`). Pictures an emoji showed wrongly are inline SVG (`stories_v2.DRAWN`).
+- **Review p3 rules (missions 1-30, `validate.py` + `review.test.mjs`).** At most three correspondences in each block of
+  five missions (`SKILL_DAY`: r 6, o 7, m 9, é 11, u 12, v 26, et/est 24; missions moved, stories kept with their sound;
+  `build_runtime.need()` reuses a recording by its TEXT, so a moved unchanged line is never recorded again). Formats:
+  F6 4, F5 5, F8 8, last sound 10, F7 10 (= F5 on invented words), F4 14; syllables and held glides are one blending game
+  with one instruction (`f2_fusion`). `session.js early1to30`: at most 3 letter questions (F1) a mission, from mission 8
+  at least 4 scored reading items, 24 steps (22 for p); a word whose voices a first-and-last-letter reader could guess is
+  blended (F3), not scored. Each new letter is blended on its day; a blended word is never heard earlier in the mission.
+  u is modelled with « lune » (`l~u~n`), ou with « chou » (`ch~ou`): the clips heard right. et/est are chosen in writing
+  (`fw` in the content, F1 `fw` steps, prompt `f1_fw`). Names are met in the opening (hook, frame) or an earlier story
+  before they are read; bridges and frames never say the story's answer; review sentences of 29-30 stay in their world.
+  Invented words and invented voice foils of 1-30 never sound like a real word (`homophones.py`, wordfreq); close sounds
+  (e/é, u/ou, f/v) stay apart in voice foils and dictation stones until their contrast. `content_blend.BLEND_TEXT`: texts
+  written for the voice (« la… pain », « llllôôôô ») and the texts of reused glides. `stretch_sounds.py` measures the
+  audible part, cuts the voiced tail of ch, slows at most 3× and repeats the steady middle with crossfades (run on the Mac).
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

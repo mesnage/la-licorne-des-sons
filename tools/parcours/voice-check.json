@@ -32096,16 +32096,14 @@
   "problems": []
  },
  "RB:la-pin": {
-  "file": "parcours/38a69a58dc6eda3f56b8.mp3",
-  "text": "la… pin",
+  "file": "parcours/852c65f6056945b4b5c5.mp3",
+  "text": "la… pain",
   "kind": "blend",
   "day": 1,
-  "seconds": 1.8,
-  "heard": "La...Tang",
-  "similarity": 0.62,
-  "problems": [
-   "heard « La...Tang »"
-  ]
+  "seconds": 1.65,
+  "heard": "La... Tain",
+  "similarity": 0.86,
+  "problems": []
  },
  "PK:002": {
   "file": "parcours/fb02988998bd0edca8bb.mp3",
@@ -32214,15 +32212,15 @@
   "problems": []
  },
  "RB:l~o": {
-  "file": "parcours/870133cabd6fa4b1c14f.mp3",
-  "text": "lllllloooooo",
+  "file": "parcours/4a33b800f512dec4895f.mp3",
+  "text": "llllôôôôôô",
   "kind": "blend",
-  "day": 6,
+  "day": 7,
   "seconds": 1.8,
-  "heard": "L'or",
-  "similarity": 0.25,
+  "heard": "LÔR",
+  "similarity": 0.31,
   "problems": [
-   "heard « L'or »"
+   "heard « LÔR »"
   ]
  },
  "RB:r~a": {
@@ -32334,15 +32332,15 @@
   "problems": []
  },
  "RB:r~é": {
-  "file": "parcours/6cfae9e9cb0484bd813c.mp3",
-  "text": "rrrrrréééééé",
+  "file": "parcours/80aa08833b32805131e0.mp3",
+  "text": "rrrréééééé",
   "kind": "blend",
-  "day": 10,
-  "seconds": 1.72,
-  "heard": "Rrrrrrreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-  "similarity": 0.18,
+  "day": 11,
+  "seconds": 1.57,
+  "heard": "Rê",
+  "similarity": 0.17,
   "problems": [
-   "heard « Rrrrrrreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee »"
+   "heard « Rê »"
   ]
  },
  "RB:é-toile": {
@@ -32452,15 +32450,15 @@
   ]
  },
  "RB:f~é": {
-  "file": "parcours/d4c7e86c1008e0529972.mp3",
-  "text": "fffffféééééé",
+  "file": "parcours/51578ad36c436705acf7.mp3",
+  "text": "ffffééééé",
   "kind": "blend",
   "day": 16,
-  "seconds": 1.65,
-  "heard": "*Bruit de s'occuper*",
+  "seconds": 1.57,
+  "heard": "*Soupir*",
   "similarity": 0.0,
   "problems": [
-   "heard « *Bruit de s'occuper* »"
+   "heard « *Soupir* »"
   ]
  },
  "PK:017": {
@@ -32672,16 +32670,14 @@
   "problems": []
  },
  "RB:r~ou": {
-  "file": "parcours/aa36caaa1bc51a7499d7.mp3",
-  "text": "rrrrrrouuuuuu",
+  "file": "parcours/3079284837680265c71b.mp3",
+  "text": "rrrrouuuuu",
   "kind": "blend",
   "day": 22,
-  "seconds": 1.8,
-  "heard": "Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
-  "similarity": 0.27,
-  "problems": [
-   "heard « Rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr »"
-  ]
+  "seconds": 1.57,
+  "heard": "Rrrrrrruuuuuh",
+  "similarity": 0.78,
+  "problems": []
  },
  "PK:026": {
   "file": "parcours/cd0405e4ea25c016e681.mp3",
@@ -33174,16 +33170,14 @@
   "problems": []
  },
  "RB:pou-ssin": {
-  "file": "parcours/7c51c677a347a3cbfd28.mp3",
-  "text": "pou… ssin",
+  "file": "parcours/2714fabd8d250cbc9a1c.mp3",
+  "text": "pou… sin",
   "kind": "blend",
-  "day": 5,
+  "day": 6,
   "seconds": 1.8,
-  "heard": "P...S...E...",
-  "similarity": 0.46,
-  "problems": [
-   "heard « P...S...E... »"
-  ]
+  "heard": "Poux, cin.",
+  "similarity": 0.8,
+  "problems": []
  },
  "RB:mou-ton": {
   "file": "parcours/06109dd4ef332bf50f2b.mp3",
@@ -33262,13 +33256,13 @@
   "problems": []
  },
  "RB:m~é-m~é": {
-  "file": "parcours/e40d23c21e78a81414ed.mp3",
-  "text": "mmmmmméééééé… mmmmmméééééé",
+  "file": "parcours/302b0b4f9a5d989d6dbe.mp3",
+  "text": "mmmméééé… mmmméééé",
   "kind": "blend",
-  "day": 10,
+  "day": 11,
   "seconds": 3.0,
   "heard": "Mme... Mme...",
-  "similarity": 0.31,
+  "similarity": 0.42,
   "problems": [
    "heard « Mme... Mme... »"
   ]
@@ -33318,15 +33312,15 @@
   ]
  },
  "RB:sa-pin": {
-  "file": "parcours/72e3dc3d9edd330f9cc4.mp3",
-  "text": "sa… pin",
+  "file": "parcours/ba452dada3e776898198.mp3",
+  "text": "sa… pain",
   "kind": "blend",
   "day": 15,
   "seconds": 1.88,
-  "heard": "Ça... T'en...",
-  "similarity": 0.46,
+  "heard": "sa... tam",
+  "similarity": 0.62,
   "problems": [
-   "heard « Ça... T'en... »"
+   "heard « sa... tam »"
   ]
  },
  "RW:seau": {
@@ -33428,15 +33422,15 @@
   "problems": []
  },
  "RB:n~é": {
-  "file": "parcours/5be62419c6cfe60a247d.mp3",
-  "text": "nnnnnnéééééé",
+  "file": "parcours/43957601a71a42beaecb.mp3",
+  "text": "nnnnéééééé",
   "kind": "blend",
   "day": 18,
   "seconds": 1.88,
-  "heard": "Neeeeeeh",
-  "similarity": 0.1,
+  "heard": "Neeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "similarity": 0.03,
   "problems": [
-   "heard « Neeeeeeh »"
+   "heard « Neeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee »"
   ]
  },
  "RS3:a3d59ca48f": {
@@ -33646,15 +33640,15 @@
   "problems": []
  },
  "RB:ca-deau": {
-  "file": "parcours/0dcdea28b3d77ff0f061.mp3",
-  "text": "ca… deau",
+  "file": "parcours/5d1f887beb1dca41668b.mp3",
+  "text": "ca… do",
   "kind": "blend",
-  "day": 25,
-  "seconds": 1.65,
-  "heard": "K-2",
-  "similarity": 0.62,
+  "day": 24,
+  "seconds": 1.57,
+  "heard": "K-Do",
+  "similarity": 0.67,
   "problems": [
-   "heard « K-2 »"
+   "heard « K-Do »"
   ]
  },
  "RB:v~é-l~o": {
@@ -33773,6 +33767,38 @@
   "kind": "foil",
   "day": 83,
   "seconds": 0.91,
+  "problems": []
+ },
+ "RB:mo-to": {
+  "file": "parcours/ec1ca05ecd7f9ccd22c7.mp3",
+  "text": "mo… to",
+  "kind": "blend",
+  "day": 7,
+  "seconds": 1.41,
+  "heard": "Motto.",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RB:ba-nane": {
+  "file": "parcours/90c8b764b593c21c2f25.mp3",
+  "text": "ba… nane",
+  "kind": "blend",
+  "day": 13,
+  "seconds": 1.65,
+  "heard": "... ... ... ... ... ... ... ... ... ... ... ... ... ... ...",
+  "similarity": 0.0,
+  "problems": [
+   "heard « ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... »"
+  ]
+ },
+ "RB:me-lon": {
+  "file": "parcours/b84bf3fe3a72810cc51d.mp3",
+  "text": "me… lon",
+  "kind": "blend",
+  "day": 19,
+  "seconds": 1.57,
+  "heard": "Ne... Long.",
+  "similarity": 0.77,
   "problems": []
  }
 }

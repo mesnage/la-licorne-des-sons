@@ -9,10 +9,11 @@ VOWELS = set("aeiouyéèêàâîôûë")
 
 # skill -> mission where it becomes available (single source of truth, mirrors the plan table)
 SKILL_DAY = {
+    # review p3: three correspondences at most in each block of five missions of 1-30 (3/3/3/3/3/2)
     # World 1
-    'a': 1, 'i': 2, 'l': 3, 'r': 5, 'o': 6, 'm': 8, 'u': 9, 'é': 10,
+    'a': 1, 'i': 2, 'l': 3, 'r': 6, 'o': 7, 'm': 9, 'é': 11, 'u': 12,
     # World 2
-    's': 15, 'f': 16, 'n': 18, 'e_schwa': 19, 'ch': 21, 'ou': 22, 'v': 24,
+    's': 15, 'f': 16, 'n': 18, 'e_schwa': 19, 'ch': 21, 'ou': 22, 'v': 26,
     # World 3
     'p': 29, 't': 31, 'e_silent': 33, 'on': 35, 'j': 37, 'CL1': 38, 'd': 39,
     # World 4
@@ -31,7 +32,7 @@ CL2 = {'bl', 'br', 'cl', 'cr', 'dr'}
 CL3 = {'gl', 'gr'}
 
 # Function words taught as whole units (exceptions) before they are decodable.
-FUNCTION_WORDS = {'et': 25, 'est': 25, 'un': 36, 'les': 54, 'des': 54, "c'est": 54, 'dans': 54, 'avec': 45}
+FUNCTION_WORDS = {'et': 24, 'est': 24, 'un': 36, 'les': 54, 'des': 54, "c'est": 54, 'dans': 54, 'avec': 45}
 # words whose pronunciation the rules get wrong: explicit segmentation
 OVERRIDES = {
     'mer': [('m', 'm'), ('e', 'e_closed'), ('r', 'r')],
