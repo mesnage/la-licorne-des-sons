@@ -146,8 +146,10 @@ def generate():
                 cands.append({'name': name, 'error': str(err)[:120], 'text': text})
             print(sid, name, 'ok' if 'file' in cands[-1] else cands[-1]['error'], flush=True)
         robin = ROOT / 'audio/phonemes-robin' / f'{sid}.mp3'
+        if robin.exists():   # copied next to the page: browsers block file:// audio outside the page's folder
+            (out / 'robin').mkdir(exist_ok=True); shutil.copy2(robin, out / 'robin' / f'{sid}.mp3')
         rows.append({'id': sid, 'label': label, 'example': ex, 'candidates': cands,
-                     'robin': f'../../../../audio/phonemes-robin/{sid}.mp3' if robin.exists() else None})
+                     'robin': f'robin/{sid}.mp3' if robin.exists() else None})
     (out / 'plan.json').write_text(json.dumps({'voice': VOICE, 'model': MODEL, 'settings': SETTINGS,
                                                'target_mean_db': round(target, 1), 'sounds': rows}, ensure_ascii=False, indent=1))
     (out / 'index.html').write_text(page(rows, out.name))
