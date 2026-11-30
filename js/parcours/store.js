@@ -170,6 +170,15 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
     },
     addMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.minutes[k] = Math.round(((p.minutes[k] || 0) + min) * 10) / 10; }); },
     minutesToday() { return api.profile?.minutes[dayKey(new Date(now()))] || 0; },
+    /** One mission a day: after today's mission (or the time limit), Paillette sleeps until tomorrow, unless a parent
+     * granted one more today (each grant opens one more mission and lifts the time limit). */
+    resting() {
+      const p = api.profile; if (!p) return false;
+      const today = dayKey(new Date(now()));
+      const grants = (p.extraToday || []).filter(k => k === today).length;
+      const missions = Object.values(p.done).filter(x => x && !x.placed && x.at && dayKey(new Date(x.at)) === today).length;
+      return missions >= 1 + grants || (!grants && api.minutesToday() >= p.settings.limit);
+    },
     nextDay() {
       const p = api.profile; if (!p) return 1;
       for (let d = 1; d <= 100; d++) if (!p.done[d]) return d;

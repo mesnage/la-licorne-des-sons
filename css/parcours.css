@@ -1,4 +1,77 @@
 /* Paillette · parcours 100 missions — portrait first, 64px targets */
+/* What this page used from the main game's sheets (style.css, curriculum-play.css, meadow-game.css), kept here so
+ * the page loads one stylesheet (round 3, L3). Base rules first: the parcours rules below override them. */
+/* style.css */
+:root { --ink: #45185a; --pink-t: #ffb3d8; --pink-b: #ff4f9e; --pink-e: #c2276f; --lilac-t: #d2baff; --lilac-b: #8b5cf6; --lilac-e: #5b2fc2; --aqua-t: #9af5f2; --aqua-b: #1fc0cd; --aqua-e: #0d8592; --sun-t: #fff09a; --sun-b: #ffb51f; --sun-e: #c97900; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0px; min-height: 100%; }
+body { font-family: Fredoka, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: linear-gradient(rgb(111, 180, 255) 0%, rgb(169, 164, 255) 38%, rgb(255, 168, 214) 74%, rgb(255, 226, 239) 100%) fixed; min-height: 100dvh; overflow-x: hidden; user-select: none; touch-action: manipulation; }
+button { font-family: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, input:focus-visible { outline: rgb(91, 47, 194) solid 3px; outline-offset: 4px; }
+:root { --ink: #493b69; --pink-t: #ffd5e5; --pink-b: #ed88b3; --pink-e: #c96394; --lilac-t: #e8dfff; --lilac-b: #ae95df; --lilac-e: #8270b7; --aqua-t: #d0f7ed; --aqua-b: #78cabb; --aqua-e: #459f95; --sun-t: #fff2c2; --sun-b: #edc46b; --sun-e: #c79a45; --ease-soft: cubic-bezier(.22,1,.36,1); }
+body { background: radial-gradient(at 16% 8%, rgba(255, 247, 227, 0.667), transparent 48%), linear-gradient(rgb(196, 223, 240), rgb(225, 217, 239) 52%, rgb(248, 233, 228)) fixed; }
+@media (prefers-reduced-motion: reduce){*, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }}
+/* curriculum-play.css */
+[hidden] { display: none !important; }
+.pilot-world { position: fixed; inset: 0px; z-index: -1; overflow: hidden; pointer-events: none; }
+.pilot-panel { margin-top: 10px; }
+.pilot-panel { background: rgb(255, 253, 247); }
+/* meadow-game.css */
+.painted-scene { display: block; width: 100%; height: 100%; border: 0px; pointer-events: none; }
+.painted-game { --ink: #35372f; --paper: #fff8e9; --meadow: #587a48; --pink: #e59aa4; color: var(--ink); }
+.painted-game .adventure-header { padding: 12px 20px; background: none; }
+.painted-game .adventure-finish, .painted-game dialog { background: rgb(255, 248, 233); color: var(--ink); }
+.painted-game button:focus-visible, .painted-game a:focus-visible { outline: rgb(185, 80, 107) solid 3px; outline-offset: 4px; }
+.painted-game .pilot-world { z-index: -1; background: rgb(143, 203, 201); }
+.painted-game .pilot-panel { margin-top: clamp(150px, 24vh, 230px); background: rgba(255, 248, 233, 0.92); border: 1px solid rgb(239, 227, 201); border-radius: 26px; box-shadow: rgba(41, 72, 46, 0.07) 0px 5px 25px; padding: 18px 22px; }
+@media (max-width: 600px){.painted-game .adventure-header { padding: 10px; gap: 6px; }}
+@media (max-width: 600px){.painted-game .pilot-panel { margin-top: clamp(120px, 23vh, 200px); padding: 14px 12px; }}
+@media (max-height: 550px) and (orientation: landscape){.painted-game .pilot-panel { margin-top: 30px; }}
+@media (prefers-reduced-motion: reduce){.painted-game * { scroll-behavior: auto !important; }}
+.painted-game .pilot-panel { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(740px, 100% - 28px); box-sizing: border-box; max-height: 48dvh; overflow: auto; margin: 0px; scrollbar-width: thin; overscroll-behavior: contain; }
+@media (max-width: 600px){.painted-game .pilot-panel { max-height: 45dvh; padding: 14px 12px; }}
+@media (max-height: 550px) and (orientation: landscape){.painted-game .pilot-panel { left: auto; right: 12px; transform: none; width: 58%; max-height: calc(100dvh - 70px); }}
+.painted-game.road-choices .pilot-panel { transform: none; left: 12px; right: 12px; width: auto; max-height: 28dvh; overflow: visible; background: rgba(255, 248, 233, 0.93); }
+@media (max-width: 600px){.painted-game.road-choices .pilot-panel { padding: 10px 12px; }}
+@media (max-height: 550px) and (orientation: landscape){.painted-game .adventure-header { padding: 6px 10px; }}
+.painted-scene.portal-arrival { animation: 0.55s ease-out 0s 1 normal both running portal-arrival; }
+@keyframes portal-arrival { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce){.painted-scene.portal-arrival { animation: auto ease 0s 1 normal none running none; }}
+.painted-game [data-road-door] { z-index: 3; transform: none; translate: none; animation: 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0s 1 normal both running door-sign-in; transition: transform 0.12s; position: fixed !important; left: var(--road-x) !important; top: var(--road-y) !important; width: var(--road-w) !important; height: var(--road-h) !important; min-width: 0px !important; min-height: 0px !important; max-width: none !important; margin: 0px !important; padding: 2px 6px !important; box-sizing: border-box !important; display: flex !important; flex-flow: wrap !important; align-items: baseline !important; place-content: center !important; gap: 0px 4px !important; text-align: center !important; font-size: var(--choice-font,30px) !important; line-height: 1 !important; font-weight: 800 !important; color: rgb(53, 55, 47) !important; white-space: nowrap !important; background: linear-gradient(rgb(255, 253, 243), rgb(251, 240, 214)) !important; border: 3px solid rgb(185, 143, 94) !important; border-radius: 18px !important; box-shadow: rgba(138, 106, 66, 0.4) 0px 4px 0px, rgba(255, 255, 255, 0.8) 0px 2px 0px inset !important; filter: none !important; opacity: 1 !important; }
+.painted-game [data-road-door]:nth-child(2) { animation-delay: 0.07s; }
+.painted-game [data-road-door]:nth-child(3) { animation-delay: 0.14s; }
+.painted-game [data-road-door]:nth-child(4) { animation-delay: 0.21s; }
+.painted-game [data-road-door] small { opacity: 0.82; font-size: 0.72em !important; font-weight: 700 !important; }
+.painted-game [data-road-door] span, .painted-game [data-road-door] small { line-height: 1 !important; }
+.painted-game [data-road-door]::after { left: -4px; right: -4px; top: -10px; bottom: calc(-1 * var(--door-reach,0px)); content: "" !important; display: block !important; position: absolute !important; background: none !important; border: 0px !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; mask: none !important; height: auto !important; border-radius: 0px !important; }
+.painted-game [data-road-door]::before { content: none !important; }
+.painted-game [data-road-door]:not(:disabled):active { transform: scale(0.95); }
+.painted-game [data-road-door]:focus-visible { outline: rgb(185, 80, 107) solid 4px; outline-offset: 3px; }
+.painted-game [data-road-door].correct { animation: 1s ease-in 0s 1 normal both running door-sign-joy; background: linear-gradient(rgb(255, 251, 230), rgb(246, 216, 134)) !important; border-color: rgb(201, 165, 80) !important; }
+.painted-game [data-road-door].retry { animation: 0.5s ease-in-out 0s 1 normal both running door-sign-no; background: rgb(236, 230, 218) !important; border-color: rgb(181, 170, 152) !important; color: rgb(124, 118, 107) !important; }
+.painted-game [data-road-door]:disabled:not(.correct):not(.retry) { opacity: 0.55 !important; }
+@keyframes door-sign-in { 
+  0% { transform: translateY(-14px) scale(0.7); }
+  100% { transform: none; }
+}
+@keyframes door-sign-joy { 
+  0% { transform: scale(1); }
+  18% { transform: scale(1.16); }
+  34% { transform: scale(1.04); }
+  100% { transform: scale(1.06); }
+}
+@keyframes door-sign-no { 
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-7px) rotate(-3deg); }
+  50% { transform: translateX(6px) rotate(3deg); }
+  80% { transform: translateX(-3px); }
+}
+@media (prefers-reduced-motion: reduce){.painted-game [data-road-door], .painted-game [data-road-door].correct, .painted-game [data-road-door].retry { animation: auto ease 0s 1 normal none running none !important; }}
+.painted-game .pilot-button[data-road-door] { font-size: clamp(26px,calc(var(--road-h) * .6),46px) !important; }
+/* ---------- parcours ---------- */
 @font-face{font-family:'Paillette Display';src:url('../assets/fonts/fredoka-latin.woff2') format('woff2');font-weight:300 700;font-display:swap}
 /* Reading font with distinct l / I / 1 (Andika, SIL, OFL, unmodified file): only for what the child reads (UX W12) */
 @font-face{font-family:'Andika';src:url('../assets/fonts/Andika-SemiBold.woff2') format('woff2');font-weight:400 800;font-display:swap}
@@ -48,16 +121,14 @@
 .p-tile-btn{flex:1;min-height:64px;border-radius:20px;border:2px solid var(--edge);background:#fff;font:inherit;font-size:19px}
 /* mission */
 .p-mission{min-height:100dvh}
-.p-mission-head{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;z-index:5}
+.p-mission-head{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;z-index:5}
 .p-round{width:56px;height:56px;border-radius:50%;border:0;background:#fff8e9ee;font-size:24px;box-shadow:0 3px 0 #d5c7a6}
-.p-mtitle{flex:1;text-align:center;background:#fff8e9e8;border-radius:20px;padding:8px 12px;font-size:15px;color:#43553b}
 .p-hud{position:fixed;top:72px;left:12px;right:12px;z-index:5;background:#fff8e9e0;border-radius:18px;padding:6px 10px}
 .stops{display:flex;justify-content:space-between;gap:4px}
 .stop{display:flex;flex-direction:column;align-items:center;flex:1;color:#8a8577;min-width:0}
 .stop i{font-style:normal;font-size:18px;line-height:28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;filter:grayscale(.7);opacity:.55}
 .stop.past i{filter:none;opacity:.9;background:#dff0dc}
 .stop.cur{flex:1.6}.stop.cur i{filter:none;opacity:1;font-size:26px;width:40px;height:40px;background:#fde3ea;box-shadow:0 0 0 3px #e2a7b6}
-.stop.cur b{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;margin-top:2px}
 .p-hud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.p-hud .stops{flex:1}.p-hud .p-bar{flex-basis:100%}
 .p-gems{display:flex;align-items:center;gap:4px;font-weight:800;font-size:18px;color:var(--plum);background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 2px 0 var(--edge)}
 .p-gems.bump{animation:gem-bump .5s ease}
@@ -74,7 +145,6 @@
 .p-note{position:fixed;top:132px;left:50%;transform:translateX(-50%);z-index:6;background:#fffaf1;border-radius:18px;padding:8px 16px;box-shadow:0 4px 16px #0002;font-size:16px}
 .p-panel{position:fixed!important;left:0;right:0;bottom:0;margin:0!important;z-index:4;max-height:75dvh;overflow:auto;border-radius:28px 28px 0 0!important;padding:12px 16px calc(14px + env(safe-area-inset-bottom))!important;background:#fff8e9f2!important}
 .p-panel-head{display:flex;align-items:center;justify-content:flex-start;gap:12px}
-.p-panel-head h2{margin:0!important;font-size:14px!important;color:#647357!important;text-transform:uppercase;letter-spacing:.05em}
 .p-help{width:56px;height:56px;order:-1;border-radius:50%;border:0;background:#fff;font-size:22px;box-shadow:0 2px 0 var(--edge)}
 .p-stim{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0;container-type:inline-size}
 .p-read{background:#fffdf7;border:2px solid #e8dcc2;border-radius:22px;padding:14px 22px;min-width:60%;max-width:100%;box-sizing:border-box;text-align:center}
@@ -96,7 +166,7 @@
 .p-listen svg{width:26px;height:26px}
 .p-listen.big{min-height:64px;font-size:20px}
 .p-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,28%),1fr));gap:12px;margin:8px 0}
-.p-choices:has(.p-voice):not(.p-cards){grid-template-columns:repeat(3,1fr)}
+.p-choices:has(.p-voice){grid-template-columns:repeat(3,1fr)}
 /* four answers (claps): two rows of two, never an orphan fourth card (UX W11) */
 .p-choices:has(>.p-choice:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
 .p-choice{min-height:84px;border-radius:24px;border:2px solid #b9af9b;border-bottom-width:7px;background:#efe6d3;font-family:var(--read);font-size:40px;color:#1f2125;cursor:pointer;
@@ -107,8 +177,6 @@
 .p-choice.p-voice svg{width:34px;height:34px}
 .p-choice.playing{transform:scale(1.06)}
 .p-choice.no{animation:shake .45s}
-.p-cards{grid-template-columns:1fr}
-.p-cards .p-choice{min-height:64px;justify-content:flex-start;padding:8px 16px;font-family:inherit;font-size:19px}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .p-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .p-undo{min-height:64px;min-width:80px;padding:6px 16px;border-radius:32px;border:2px solid var(--edge);background:#fff;font:inherit;font-size:34px;line-height:1;color:#6b5a48}
@@ -216,14 +284,12 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 
 /* sideways phones: the world on the left, the question panel on the right (answers as cards, never doors) */
 @media (orientation:landscape) and (max-height:540px){
-  .p-mtitle{visibility:hidden}
   .p-mission-head{padding:8px 12px;pointer-events:none}.p-mission-head>*{pointer-events:auto}
   .p-round{width:56px;height:56px;font-size:22px}
   .p-hud{top:8px;left:76px;right:calc(50% + 8px);padding:4px 8px}
   .p-panel{top:0;left:auto!important;right:0;bottom:0;width:50%;max-height:none!important;border-radius:28px 0 0 28px!important;padding:72px 14px 10px!important}
   .p-panel-head{position:absolute;top:8px;left:14px}
   .p-note{top:auto;bottom:12px;left:28%}
-  .p-panel-head h2{visibility:hidden}
   body[data-pscreen=screenMission] .p-caption{bottom:8px;right:calc(50% + 8px)}
   .p-word{font-size:clamp(34px,10vh,54px)}.p-sentence .p-word{font-size:clamp(20px,6vh,30px)}
   .p-grapheme{font-size:72px;min-width:120px;padding:8px 18px}
@@ -247,9 +313,8 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 .parcours:not(.road-choices) .p-panel.pilot-panel{max-height:min(75dvh,calc(100dvh - 150px))}
 @media (orientation:landscape) and (max-height:540px){.parcours .p-panel.pilot-panel{max-height:none;transform:none;width:50%}}
 @media (max-width:360px){
-  .stop i{width:24px;height:24px;font-size:15px;line-height:24px}.stop.cur i{width:32px;height:32px;font-size:20px}.stop.cur b{font-size:11px}
+  .stop i{width:24px;height:24px;font-size:15px;line-height:24px}.stop.cur i{width:32px;height:32px;font-size:20px}
   .p-gems{font-size:15px;padding:2px 8px}.p-hud{flex-wrap:nowrap}.p-hud .p-bar{display:none}
-  .p-mtitle{font-size:12px;padding:6px 8px}
 }
 
 /* pause: pictures only (she cannot read yet) — a sleeping Paillette, a big play button, a small house */
@@ -307,6 +372,14 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 .p-pick{display:flex;align-items:center;justify-content:center;gap:8px;min-height:72px;min-width:64px;border-radius:20px;border:3px solid var(--tone-d);background:var(--tone);color:#2b2620;cursor:pointer;font:inherit;font-size:19px;filter:saturate(.35) brightness(1.08);box-shadow:0 4px 0 var(--tone-d)}
 .p-pick .p-door-icon{width:34px;height:44px;flex:none}
 .p-pick .p-emoji{font-size:40px}
+/* in the panel (no doors): one card per option in a row of three; tap = hear, second tap on the lit card = choose */
+.p-pick-ear{display:none}
+.p-choice.p-voice:not([data-road-door]){grid-template-rows:1fr}
+.p-voice:not([data-road-door]) .p-hear,.p-voice:not([data-road-door]) .p-pick .p-door-icon{display:none}
+.p-voice:not([data-road-door]) .p-pick-ear{display:inline-flex}
+.p-voice:not([data-road-door]) .p-pick-ear svg{width:30px;height:30px}
+.p-voice.lit:not([data-road-door]) .p-pick{filter:none;box-shadow:0 0 0 4px #fff,0 0 0 8px var(--tone-d)}
+.p-voice.playing:not([data-road-door]) .p-pick{animation:ripple .9s ease-out infinite}
 /* heard: the speaker gets a music note (never a ✓, which means « right »), the door wakes up in full colour */
 .p-heard{display:none}
 .p-voice.heard .p-heard{display:grid;place-items:center;position:absolute;left:-8px;top:-10px;width:28px;height:28px;border-radius:50%;background:var(--tone-d);color:#fff;font:700 17px/1 system-ui,sans-serif;font-style:normal}
@@ -320,8 +393,6 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 .p-voice.ok .p-hear,.p-voice.ok .p-pick,.p-voice.shown .p-hear,.p-voice.shown .p-pick{background:#2f7d46;border-color:#1d5230;color:#fff;filter:none}
 .p-voice.out .p-pick,.p-voice.out .p-hear{background:#6e6862;border-color:#4d4843;color:#fff;filter:none}
 /* story answers: one row each, speaker on the left, the door (with the adult's label) on the right */
-.p-cards .p-choice.p-voice{grid-template-rows:none;grid-template-columns:72px 1fr;min-height:64px}
-.p-cards .p-voice .p-pick{justify-content:flex-start;min-height:64px;padding:4px 14px;text-align:left}
 .p-opt-label{line-height:1.15}
 /* on the crossroads the sign is the speaker and the whole painted door is the « choose » button */
 .parcours [data-road-door].p-voice{padding:0!important;overflow:visible;height:max(var(--road-h),60px)!important}
@@ -395,6 +466,7 @@ body[data-pscreen=screenMission] .p-caption{bottom:calc(var(--panel-h,58dvh) + 6
 .p-read.p-invented::before{content:'🦄';position:absolute;left:-10px;top:-20px;font-size:36px;line-height:1;transform:rotate(-12deg)}
 
 /* round 2 (L2): the end screen is pictures and one round button home (a moon when today's time is used up) */
-.p-end-home{min-width:96px;min-height:96px;border-radius:50%;font-size:48px;padding:0}
+/* a round button: never stretched by .p-next.big's full width */
+.p-next.big.p-end-home{width:96px;height:96px;min-width:96px;min-height:96px;flex:none;border-radius:50%;font-size:48px;padding:0;margin:14px auto 0}
 .p-end-home.p-tomorrow-night{background:#3e3a6b}
 .p-tomorrow{justify-content:center;background:none;box-shadow:none}

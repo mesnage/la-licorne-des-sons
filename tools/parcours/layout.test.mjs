@@ -29,7 +29,7 @@ test('sideways and narrow phones use cards; portrait phones and tablets use door
   const zwj = { fmt: 'F4', options: [{ pic: '👩‍🚒' }, { pic: '🧑‍🍳' }, { pic: '👨‍👩‍👧' }] };
   assert.equal(onDoors(zwj), true, 'picture doors even for long ZWJ emoji');
   assert.equal(onDoors({ fmt: 'F2', prompt: 'f2_syll', options: [1, 2, 3, 4] }), false, 'four claps stay cards');
-  assert.equal(onDoors({ fmt: 'STORY', options: [1, 2, 3] }), false, 'story answers stay cards');
+  assert.equal(onDoors({ fmt: 'STORY', options: [1, 2, 3] }), true, 'story answers use the doors like F5');
 });
 
 test('the answer area changes side at most once per stop in every mission (UX req 4)', () => {

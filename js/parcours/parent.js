@@ -90,7 +90,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     lim.onchange = () => store.update(q => { q.settings.limit = Number(lim.value); });
     row('Temps de jeu par jour', lim);
     const extra = el('button', 'p-next', 'Encore une mission aujourd’hui'); extra.type = 'button';
-    extra.onclick = () => { store.update(q => { q.extraToday = [dayKey()]; }); extra.textContent = 'D’accord !'; };
+    extra.onclick = () => { store.update(q => { q.extraToday = [...(q.extraToday || []).filter(k => k === dayKey()), dayKey()]; }); extra.textContent = 'D’accord !'; };
     box.append(extra);
     row('Mode test, pour les adultes seulement : sous-titres et missions dont les voix ne sont pas encore enregistrées', check(s.captions === true, (q, v) => { q.settings.captions = v; }));
     box.append(el('h3', '', 'Sons déjà vus à l’école'), el('p', 'p-small', 'Pour ces sons, la mission commence par un petit test : si elle le réussit, l’explication est sautée.'));

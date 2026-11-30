@@ -64,7 +64,7 @@ def page_for(b, query='debug&fast&noworld&voiced', vp=(390, 844), init=None, set
     return ctx, pg, errs
 
 
-QUESTION = "() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && document.querySelector('#pStim').children.length) }"
+QUESTION = "() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && ['#pStim', '#pChoices', '#pActions'].some(q => document.querySelector(q).children.length)) }"
 
 
 def ready(pg, t=10):
@@ -265,8 +265,18 @@ with sync_playwright() as p:
         check('finish.no_final_walk', not hit, 'the mission screen stayed after the mission was saved as done')
         check('finish.mission_stays_finished', after['done'] and after['current'] is None and after['sessions'] == s0 + 1, json.dumps(after, ensure_ascii=False)[:240])
         check('finish.ending_shown_once', after['screen'] == 'screenEnd' and after['sticker'] and after['title'] == 'Belle aventure !' and after['pending'] is None, json.dumps(after, ensure_ascii=False)[:240])
+        # one mission a day: the end offers « à demain » (🌙) and home shows the sleeping Paillette
+        night = pg.evaluate("() => ({ label: document.querySelector('#endNext').getAttribute('aria-label'), w: document.querySelector('#endNext').getBoundingClientRect().width, h: document.querySelector('#endNext').getBoundingClientRect().height })")
+        check('finish.end_says_tomorrow', night['label'] == 'À demain', json.dumps(night))
+        check('finish.home_button_round', abs(night['w'] - night['h']) < 2, json.dumps(night))
         pg.evaluate("() => document.querySelector('#endNext').click()")
         pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'")
+        asleep = pg.evaluate("() => ({ off: document.querySelector('#btnContinue').disabled, art: document.querySelector('#screenHome .p-hero-art').classList.contains('p-asleep') })")
+        check('finish.home_sleeps_after_todays_mission', asleep['off'] and asleep['art'], json.dumps(asleep))
+        # a parent grants one more (parents' area): the next mission opens
+        time.sleep(0.8)   # one action per tap: the house button ignores a second tap within 700 ms
+        pg.evaluate("() => { const k = new Date(); const day = k.getFullYear() + '-' + String(k.getMonth() + 1).padStart(2, '0') + '-' + String(k.getDate()).padStart(2, '0'); window.__parcours.store.update(p => { p.extraToday = [day]; }); document.querySelector('[data-home]').click(); }")
+        time.sleep(0.4)
         pg.evaluate("() => document.querySelector('#btnContinue').click()")
         pg.wait_for_function("() => window.__parcours.run", timeout=10000)
         nxt = pg.evaluate("() => ({ day: window.__parcours.run.session.day, sessions: window.__parcours.store.profile.sessions })")

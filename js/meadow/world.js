@@ -3,9 +3,10 @@ import { createDoorSigns } from './door-signs.js?v=review-16';
 /* Adapter shared by every workshop and curriculum exercise.
  * The iframe isolates the scene's SVG IDs/styles; answers/audio/storage stay in the host.
  */
-export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}}={}){
+/* `initial`: the painted world to mount first (a host that knows it never builds the meadow just to replace it). */
+export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{},initial=0}={}){
   let frame=null,sceneFrame=null,pendingResolve=null,scene=null,disposed=false;
-  let sceneBiome=paintedWorld(0),biome=paintedWorld(0),total=20,count=0,paused=false,first=true,loading=null,loadVersion=0,moveVersion=0,travelling=0,queuedTheme=null;
+  let sceneBiome=paintedWorld(initial),biome=paintedWorld(initial),total=20,count=0,paused=false,first=true,loading=null,loadVersion=0,moveVersion=0,travelling=0,queuedTheme=null;
   let lamp={total:0,lit:0}; // the stop's lantern post, re-applied when a new scene arrives
   const signs=createDoorSigns(parent.ownerDocument??document,()=>scene);
   function loadTheme(next,portal=false){

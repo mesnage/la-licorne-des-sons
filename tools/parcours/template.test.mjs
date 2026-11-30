@@ -91,11 +91,11 @@ test('read more, listen less: listening-only games only in worlds 1–2 and cont
 });
 
 test('real or invented: how many real words varies, the first answer never gives the second', () => {
-  const seqs = PLAY.filter(x => x.m.day >= 29).map(x => x.s.steps.filter(y => y.fmt === 'F9' && y.stop === 'mystery').map(y => y.answer));
+  const seqs = PLAY.filter(x => x.m.day >= 29).map(x => x.s.steps.filter(y => y.fmt === 'F9').map(y => y.answer));
   const pairs = seqs.flatMap(a => a.slice(1).map((x, i) => [a[i], x]));
   // before: always one real then one invented (the second answer was free)
   const opposite = pairs.filter(a => a[0] !== a[1]).length / pairs.length;
-  assert.ok(pairs.length > 500 && opposite > 0.25 && opposite < 0.75, `opposite answers in ${(opposite * 100).toFixed(0)} % of pairs`);
+  assert.ok(pairs.length > 300 && opposite > 0.25 && opposite < 0.75, `opposite answers in ${(opposite * 100).toFixed(0)} % of pairs`);
   const firstReal = seqs.filter(a => a.length).filter(a => a[0] === 'vrai').length / seqs.filter(a => a.length).length;
   assert.ok(firstReal > 0.2 && firstReal < 0.8, 'first is real ' + firstReal);
 });
@@ -108,4 +108,34 @@ test('models: day 63 teaches one rule, day 88 shows only words written with i, l
   for (const w of m88.words) assert.match(w.t, /ill/, w.t);
   // no new spoken line: every model clip is an existing one
   assert.deepEqual(m63.a, ['PM:063', 'P:robin:e-open', 'RW:belle', 'RW:perle', 'w:veste']);
+});
+
+test('« vrai mot ? » ≤ 10 % of scored items (days 29–98), random answers in every stop, ≤ 3 equal answers in a row', async () => {
+  const { f9Plan } = await import('../../js/parcours/session.js');
+  const mid = PLAY.filter(x => x.m.day >= 29 && x.m.day <= 98);
+  const f9 = mid.flatMap(x => x.s.steps.filter(y => y.fmt === 'F9'));
+  const scored = mid.reduce((t, x) => t + x.s.steps.filter(y => y.scored).length, 0);
+  assert.ok(f9.length / scored <= 0.1, `F9 share ${(f9.length / scored * 100).toFixed(1)} %`);
+  for (const x of mid) assert.ok(x.s.steps.filter(y => y.fmt === 'F9').length <= 2, `D${x.m.day}`);
+  for (const stop of new Set(f9.map(y => y.stop))) {
+    const real = f9.filter(y => y.stop === stop && y.answer === 'vrai').length / f9.filter(y => y.stop === stop).length;
+    assert.ok(real > 0.3 && real < 0.7, `${stop}: real ${real}`);
+  }
+  // over the whole path, as she plays it (one seed = one child)
+  for (let seed = 1; seed <= 20; seed++) {
+    const seq = ALL.filter(x => x.s.seed === seed).flatMap(x => x.s.steps.filter(y => y.fmt === 'F9').map(y => y.answer));
+    let run = 1;
+    seq.forEach((a, i) => { run = i && a === seq[i - 1] ? run + 1 : 1; assert.ok(run <= 3, `seed ${seed}: ${run} « ${a} » in a row`); });
+    assert.deepEqual(seq, ALL.filter(x => x.s.seed === seed).flatMap(x => (x.s.steps.some(y => y.fmt === 'F9') ? f9Plan(content, seed, x.m.day).map(r => (r ? 'vrai' : 'licorne')) : [])));
+  }
+  // the freed time goes to reading sentences with a picture
+  const f8p = mid.reduce((t, x) => t + x.s.steps.filter(y => y.fmt === 'F8P').length, 0) / mid.length;
+  assert.ok(f8p >= 1.5, 'sentences with a picture per mission ' + f8p);
+});
+
+test('no scored word twice in a mission', () => {
+  for (const { m, s } of PLAY) {
+    const words = s.steps.filter(y => y.scored && y.word && y.fmt !== 'F6').map(y => y.word.t.toLowerCase());
+    assert.equal(new Set(words).size, words.length, `D${m.day}/${s.seed}: ${words}`);
+  }
 });

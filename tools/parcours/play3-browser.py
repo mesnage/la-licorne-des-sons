@@ -1,8 +1,10 @@
 """Fast « play 3 missions » suite (one per commit): plays missions as the child with the real recordings and measures
 the dead time the plan limits (round 2, L2). Each run starts from a fresh profile.
 
-  first       seconds from the tap on « L'aventure » to the first item on screen (≤ 6 s, mission 1 included);
-              first_tap: to the first enabled answer control (an explanation's button waits for its talk)
+  first       seconds from the tap on « L'aventure » to the first item on screen
+  first_tap   to the first enabled answer control (≤ 6 s, mission 1 included: an explanation's arrow shows at once)
+  tap_paint   p95 of real taps on the answers, from the touch to the next paint (Event Timing; --max-tap)
+  frame_p95   p95 frame gap over the mission (--max-frame; with --cpu 4 for an old tablet)
   between     seconds from the answer that ends a stop to the next stop's first item (≤ 3 s after the praise)
   retry       after a first mistake, seconds until a tap on another answer is accepted (≤ 3 s)
   end         seconds from the last answer to the end screen (≤ 4 s)
@@ -22,6 +24,8 @@ ap.add_argument('--cpu', type=float, default=1)
 ap.add_argument('--think', type=float, default=0.3)
 ap.add_argument('--size', default='390x844')
 ap.add_argument('--json', default='')
+ap.add_argument('--max-frame', type=float, default=0, help='fail when the frame p95 (ms) is above this')
+ap.add_argument('--max-tap', type=float, default=0, help='fail when the tap-to-paint p95 (ms) is above this')
 ap.add_argument('--report-only', action='store_true', help='print the numbers, never fail')
 args = ap.parse_args()
 W, H = (int(x) for x in args.size.split('x'))
@@ -34,6 +38,8 @@ CONTROLS = """() => { const r = window.__parcours?.run; if (!r || r.locked || r.
 ITEM = "() => { const r = window.__parcours?.run; return !!(r && !r.walking && r.handlers && r.shownAt && document.querySelector('#pStim, #pChoices, #pActions') && (document.querySelector('#pStim').children.length || document.querySelector('#pActions').children.length || document.querySelector('#pChoices').children.length)); }"
 PROBE = """() => { window.__lt = []; window.__frames = [];
   try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__lt.push([e.startTime, e.duration]))).observe({type: 'longtask', buffered: true}); } catch (e) {}
+  window.__taps = [];
+  try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (['pointerdown', 'pointerup', 'click'].includes(e.name)) window.__taps.push([e.interactionId, e.duration]); })).observe({type: 'event', durationThreshold: 16, buffered: false}); } catch (e) {}
   let last = performance.now(); const f = t => { window.__frames.push(t - last); last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); }"""
 
 
@@ -97,7 +103,17 @@ def play(browser, day):
         before = page.evaluate("() => window.__parcours.run.index")
         shown = page.evaluate("() => window.__parcours.run.shownAt")
         stop_before = step['stop']
-        page.evaluate("() => window.__parcours.correct()")
+        # a real tap on the right answer where it is on screen (tap -> paint), else the debug answer
+        sel = page.evaluate("""() => { const s = window.__parcours.step(); if (!s.options || s.answer === undefined || s.fmt === 'F6') return null;
+          const b = document.querySelector(`[data-id="${s.answer}"]`); if (!b || b.disabled) return null; const r = b.getBoundingClientRect();
+          const x = r.left + r.width / 2, y = r.top + r.height / 2; return r.width && document.elementFromPoint(x, y)?.closest(`[data-id="${s.answer}"]`) ? [x, y] : null; }""")
+        if sel:
+            n0 = page.evaluate("() => window.__taps.length")
+            page.touchscreen.tap(sel[0], sel[1])   # a finger, as on the tablet (no mouse hover)
+            time.sleep(0.3)
+            r.setdefault('tap_by_fmt', []).append([step['fmt'], round(max([d for _, d in page.evaluate(f"() => window.__taps.slice({n0})")] or [0]))])
+        else:
+            page.evaluate("() => window.__parcours.correct()")
         r['steps'] += 1
         t_ans = time.time()
         moved = wait_until(page, f"() => !window.__parcours.run || window.__parcours.run.index !== {before}", 20)
@@ -120,6 +136,11 @@ def play(browser, day):
     r['minutes'] = round((time.time() - t0) / 60, 2)
     frames = page.evaluate(f"() => window.__frames.slice({frames0})")
     r['frame_p95_ms'] = p95(frames)
+    taps = {}
+    for i, d in page.evaluate("() => window.__taps"):
+        taps[i] = max(taps.get(i, 0), d)
+    r['taps'] = len(taps)
+    r['tap_paint_p95_ms'] = p95(list(taps.values()))
     r['errors'] = errors[:3]
     ctx.close()
     return r
@@ -133,8 +154,12 @@ with sync_playwright() as p:
         print(json.dumps(r))
         if r['errors']:
             failures.append(f'mission {day}: page errors {r["errors"]}')
-        if r['first'] is None or r['first'] > LIMITS['first']:
-            failures.append(f'mission {day}: first tap after {r["first"]} s')
+        if r['first_tap'] is None or r['first_tap'] > LIMITS['first']:
+            failures.append(f'mission {day}: first tap after {r["first_tap"]} s')
+        if args.max_frame and r['frame_p95_ms'] > args.max_frame:
+            failures.append(f'mission {day}: frame p95 {r["frame_p95_ms"]} ms')
+        if args.max_tap and (not r['taps'] or r['tap_paint_p95_ms'] > args.max_tap):
+            failures.append(f'mission {day}: tap to paint p95 {r["tap_paint_p95_ms"]} ms over {r["taps"]} taps')
         if any(x > LIMITS['between'] for x in r['between']):
             failures.append(f'mission {day}: between stops {r["between"]}')
         if r['retry'] is not None and r['retry'] > LIMITS['retry']:

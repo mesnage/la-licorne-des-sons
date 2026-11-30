@@ -12,7 +12,6 @@ import { createScenery } from './scenery.js?v=monde-21';
 import { createCrossroads } from './crossroads.js?v=monde-21';
 import { createBeats, reactionFor } from './gags.js?v=monde-21';
 import { createLanterns } from './lanterns.js?v=monde-21';
-import { createFrameBudget } from './frame-budget.js';
 
 /* The scene is built in slices (round 2, L2): between two slices the page breathes, so the host's taps, voice and
  * music never wait behind one long task while the world mounts. The host waits for window.meadowSceneReady. */
@@ -662,10 +661,8 @@ function step(a,dt,target,max,snap){const want=Math.max(0,Math.min(max,(target-a
 let lastStepSide=0;
 let fN=0,fT=0,forkWait=0,forkTick=false;
 
-const budget=createFrameBudget();let lite=false;
 function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.min(.05,elapsed);last=now;const workStart=performance.now();
   if(paused){requestAnimationFrame(frame);return;}
-  if(budget.verdict==='watch'&&budget.feed(elapsed*1000,!document.hidden)==='lite'){lite=true;document.body.classList.add('calm','lite');for(const b of flock)b.n.style.display='none';}
   if(fork?.visible&&!journey.state().moving){forkWait+=dt;if(fork.state().decided||(forkTick=!forkTick)){fork.update(Math.min(.05,forkWait));forkWait=0;}layoutListener?.();requestAnimationFrame(frame);return;}
   for(const job of [...scheduled]){job.left-=dt;if(job.left<=0){scheduled.splice(scheduled.indexOf(job),1);job.fn();}}
   T+=reduced?0:dt;
@@ -689,10 +686,10 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   const tc=Math.max(0,focus-VW/2);cam=Math.abs(tc-cam)<.08?tc:cam+(tc-cam)*(1-Math.exp(-dt*4));
   syncTiles(document.body.dataset.moving==='true'||state==='walk'||state==='finale'?0:1);
   for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}
-  animals(reduced||lite?0:dt);
+  animals(reduced?0:dt);
   Llive.setAttribute('transform',`translate(${(-cam).toFixed(2)} ${(-stageLift).toFixed(2)})`);
-  if(!lite)for(const b of flock){b.x+=b.v*dt;b.p+=dt*5.2;if(b.x>cam*.15+VW+80)b.x=cam*.15-80;if(b.x<cam*.15-120)b.x=cam*.15+VW+60;b.n.style.transform=`translate3d(${b.x.toFixed(1)}px,${(b.y+Math.sin(b.p*.31)*7).toFixed(1)}px,0) scale(${b.s.toFixed(2)},${(b.s*(.35+.65*Math.abs(Math.sin(b.p)))).toFixed(3)})`;}
-  for(const c of clouds){c.x+=c.v*(reduced||lite?0:dt);if(c.x>2500)c.x=-240;c.n.style.transform=`translate3d(${(c.x-110*c.sc).toFixed(1)}px,${(c.y-52*c.sc).toFixed(1)}px,0)`;}
+  for(const b of flock){b.x+=b.v*dt;b.p+=dt*5.2;if(b.x>cam*.15+VW+80)b.x=cam*.15-80;if(b.x<cam*.15-120)b.x=cam*.15+VW+60;b.n.style.transform=`translate3d(${b.x.toFixed(1)}px,${(b.y+Math.sin(b.p*.31)*7).toFixed(1)}px,0) scale(${b.s.toFixed(2)},${(b.s*(.35+.65*Math.abs(Math.sin(b.p)))).toFixed(3)})`;}
+  for(const c of clouds){c.x+=c.v*(reduced?0:dt);if(c.x>2500)c.x=-240;c.n.style.transform=`translate3d(${(c.x-110*c.sc).toFixed(1)}px,${(c.y-52*c.sc).toFixed(1)}px,0)`;}
   // unicorn (plus the comic beat or tap reaction of the moment)
   const bm=beats.update(dt),M=bm.uni,Pm=bm.pal;for(const p of posts)p.update(dt);
   {const u=uni,gy=surfaceY(u.x)+6-route.hop(u.x,reduced)*Math.min(1,w*2),A=26*w,s=Math.sin(u.ph),bob=-Math.abs(s)*4*w+Math.sin(T*1.6)*1.2*(1-w);
@@ -789,7 +786,7 @@ if(embedded){
     releaseScenery,
     setPaused(value){setPaused(value);},
     react(emotion){if(emotion==='proud'){uni.hop=reduced?-1:0;pal.hop=reduced?-1:0;cheerAnimals();}else uni.tilt=1;},
-    state(){return {ready:true,lite,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
+    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
       lanterns:{total:post.total,lit:post.lit,shown:post.shown,fork:fork.lanternState()},beats:beats.state(),liveNodes:svg.querySelectorAll('*').length,forkNodes:document.querySelectorAll('#fork svg *').length};},
     destroy(){cancel();releaseScenery();for(const c of document.querySelectorAll('canvas'))releaseCanvas(c);destroyed=true;layoutListener=null;fork.destroy();for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();fauna.destroy();hush();}
   };

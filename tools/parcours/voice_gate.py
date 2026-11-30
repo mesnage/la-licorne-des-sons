@@ -73,6 +73,8 @@ def needs(day):
                 keys_in(f.get('a'), keys)
         keys_in(x.get('vocab'), keys)
         keys_in(x.get('oral'), keys)  # earlier listening games come back in the wake-up of worlds 1-2
+        if x['day'] > 14:   # from world 3 an earlier sentence with a picture is read again
+            keys_in([s for s in x.get('story', []) if s.get('pic')], keys)
     for g in content['graphemes'].values():
         if g.get('s') and g['day'] <= day:
             keys_in(g['s'], keys)   # one clip, or several for a two-sound grapheme (oin = w + in)

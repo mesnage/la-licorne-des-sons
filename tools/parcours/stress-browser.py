@@ -47,7 +47,7 @@ def page_for(b, vp=(390, 844), query='debug&voiced', setup=True, init=None):
 def ready(pg, t=10):
     """Waits until a question is on screen (not a stop card, not feedback)."""
     for _ in range(int(t / 0.1)):
-        if pg.evaluate("() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && document.querySelector('#pStim').children.length) }"):
+        if pg.evaluate("() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && ['#pStim', '#pChoices', '#pActions'].some(q => document.querySelector(q).children.length)) }"):
             return True
         time.sleep(0.1)
     return False

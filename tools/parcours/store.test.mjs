@@ -1,7 +1,7 @@
 // node --test tools/parcours/store.test.mjs — saved progress: safe defaults, migrations, backups, import/export.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStore, STORE_KEY, BACKUP_KEY, SCHEMA, migrate } from '../../js/parcours/store.js';
+import { createStore, STORE_KEY, BACKUP_KEY, SCHEMA, migrate, dayKey } from '../../js/parcours/store.js';
 
 function memory(initial = {}, { failOn = () => false } = {}) {
   const m = new Map(Object.entries(initial));
@@ -156,4 +156,21 @@ test('the answer log keeps what was asked and what she chose (confusions)', () =
   assert.deepEqual([f1.t, f1.c, f1.o], ['b', 'd', ['b', 'd', 'p']]);
   assert.equal(f6.t, undefined);
   assert.equal(store.profile.skills.b.attempts, 1);
+});
+
+test('one mission a day: after it Paillette sleeps until tomorrow, unless a parent grants one more', () => {
+  const m = new Map(); let t = new Date(2026, 10, 30, 17).getTime();
+  const store = createStore({ getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }, { now: () => t });
+  store.createProfile({ avatar: '🦄' });
+  store.update(p => { p.done[1] = { at: t - 86400000 * 3, placed: true }; });   // placed (test-out) days never count
+  assert.equal(store.resting(), false);
+  store.update(p => store.finishDay(p, 2, { score: 1 }));
+  assert.equal(store.resting(), true, 'today\'s mission is done');
+  store.update(p => store.finishDay(p, 2, { score: 1 }));   // a replay is not a new mission
+  store.update(p => { p.extraToday = [dayKey(new Date(t))]; });
+  assert.equal(store.resting(), false, 'one more granted');
+  store.update(p => store.finishDay(p, 3, { score: 1 }));
+  assert.equal(store.resting(), true, 'the granted one is done');
+  t += 86400000;
+  assert.equal(store.resting(), false, 'a new day');
 });

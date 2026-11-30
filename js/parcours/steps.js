@@ -82,26 +82,31 @@ export function createRenderer(ctx) {
     return buttons;
   }
 
-  /** Spoken options: the speaker only plays, the door only chooses. Listening again never answers;
-   * a door she has not heard yet asks her to listen first. Each option keeps the colour of its door. */
+  /** Spoken options: on the doors the speaker only plays and the door only chooses. Listening again never answers;
+   * a door she has not heard yet asks her to listen first. Each option keeps the colour of its door. In the panel
+   * (no doors: sideways phones) each option is one card in a row of three: a tap plays it, a second tap on the card
+   * just heard chooses it. */
   let explained = false;
   function voiceChoices(step) {
     const heard = new Set();
+    let lit = null;
     const wraps = step.options.map((o, i) => {
       const w = el('div', `p-choice p-voice tone-${i % 4}` + (o.pic ? ' p-pic' : ''));
       w.dataset.id = o.id; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Réponse ' + (i + 1));
       const hear = el('button', 'p-hear', `${SPEAKER}<i class="p-heard" aria-hidden="true"></i>`); hear.type = 'button';
       hear.setAttribute('aria-label', 'Écouter la réponse ' + (i + 1));
       const face = (o.pic ? `<span class="p-emoji">${o.pic}</span>` : '') + (o.label ? `<span class="p-opt-label">${esc(o.label)}</span>` : '');
-      const pick = el('button', 'p-pick', DOOR + face); pick.type = 'button';
+      const pick = el('button', 'p-pick', DOOR + `<span class="p-pick-ear" aria-hidden="true">${SPEAKER}</span>` + face); pick.type = 'button';
       pick.setAttribute('aria-label', 'Choisir la réponse ' + (i + 1) + (o.label ? ' : ' + o.label : ''));
-      hear.addEventListener('click', () => {
-        heard.add(o.id); w.classList.add('heard');
-        wraps.forEach(x => x.classList.toggle('playing', x === w));
+      const play = () => {
+        heard.add(o.id); w.classList.add('heard'); lit = o.id;
+        wraps.forEach(x => { x.classList.toggle('playing', x === w); x.classList.toggle('lit', x === w); });
         speak([o.audio], { secret: true }).then(() => w.classList.remove('playing'));
-      });
+      };
+      hear.addEventListener('click', play);
       pick.addEventListener('click', () => {
         if (pick.disabled) return;
+        if (!w.hasAttribute('data-road-door') && lit !== o.id) { play(); return; }   // a card: first tap hears it
         if (!heard.has(o.id)) {
           // nothing is recorded: the speaker of this door asks to be heard first
           hear.classList.remove('p-nudge'); void hear.offsetWidth; hear.classList.add('p-nudge');
@@ -137,21 +142,15 @@ export function createRenderer(ctx) {
         // tapping the letter repeats its sound, but never cuts the teacher's explanation
         big.addEventListener('click', () => { if (!modelDone) return; big.classList.add('pulse'); speak([card.s]).then(() => big.classList.remove('pulse')); });
         stim.append(big);
-      } else {
-        // an explanation without a letter card (contrast, sentences…): a big « listen again » button, never an empty panel
-        const again = el('button', 'p-listen big', `${SPEAKER}<span>Écoute</span>`); again.type = 'button';
-        again.addEventListener('click', () => { if (modelDone) speak([step.model?.a]); });
-        stim.append(again);
       }
+      // an explanation without a letter card is heard again with the 👂 of the header (one listen control)
       // the model is heard, not read: no adult caption and no sound notation in the child's view (UX W6)
+      // the arrow is there at once: she may go on whenever she wants (the 👂 repeats the explanation)
       const go = continueButton('J’ai compris');
-      go.disabled = true;
-      speak([step.model?.a, 400, card?.s, 600, card?.s]).then(() => { modelDone = true; go.disabled = false; go.classList.add('p-ready'); });
+      speak([step.model?.a, 400, card?.s, 600, card?.s]).then(() => { modelDone = true; go.classList.add('p-ready'); });
       return { replay: () => speak([step.model?.a]) };
     },
     F1(step) {
-      stim.append(el('div', 'p-ear', `<button type="button" class="p-listen big">${SPEAKER}<span>Écoute</span></button>`));
-      stim.querySelector('button').addEventListener('click', () => speak([step.sound]));
       makeChoices(step, { big: true });
       speak([intro(step), step.intro ? 300 : 0, step.sound]);
       return { replay: () => speak([prompts[step.prompt], 300, step.sound]), help: () => { speak([step.sound]); dim(step); } };
@@ -162,7 +161,7 @@ export function createRenderer(ctx) {
       const pic = it.pic ? `<button type="button" class="p-emoji huge p-picbtn" aria-label="Écouter le mot">${it.pic}</button>` : '';
       // the sound asked about is shown on a card (« a », « ch »): the question is about THIS sound
       const card = step.target ? `<span class="p-soundcard" aria-label="le son ${esc(step.target)}">${esc(step.target)}</span>` : '';
-      stim.append(el('div', 'p-oral', `${pic}${card}<button type="button" class="p-listen big">${SPEAKER}<span>Écoute</span></button>`));
+      if (pic || card) stim.append(el('div', 'p-oral', `${pic}${card}`));
       // the word first, then one natural question; thumbs are explained the first time in missions 1–2 only
       const yn = step.options?.[0]?.id === 'oui';
       const help = step.intro && yn && step.ynHelp ? [400, prompts.yn_help] : [];
@@ -173,7 +172,6 @@ export function createRenderer(ctx) {
         if (step.prompt === 'f2_fusion') return [prompts.f2_fusion, 400, ...step.parts.flatMap(p => [p, 350])];
         return [prompts[step.prompt], 300, it.a];
       };
-      stim.querySelector('.p-listen').addEventListener('click', () => speak(seq()));
       stim.querySelector('.p-picbtn')?.addEventListener('click', () => speak([it.a]));
       makeChoices(step, { big: true });
       speak(seq());
@@ -246,11 +244,9 @@ export function createRenderer(ctx) {
       const pool = el('div', 'p-pool');
       const placed = [];
       let wipe = 0;
-      const ear = el('button', 'p-listen big', `${SPEAKER}<span>Écoute le mot</span>`); ear.type = 'button';
-      ear.addEventListener('click', () => speak([step.word.a]));
       // the « take back » arrow sits next to the word being built (like a backspace), not below the stones
       const undo = el('button', 'p-undo', '<b aria-hidden="true">↶</b>'); undo.type = 'button'; undo.setAttribute('aria-label', 'Enlever');
-      const top = el('div', 'p-build-top'); top.append(ear, undo);
+      const top = el('div', 'p-build-top'); top.append(undo);
       stim.append(top, slots);
       choices.append(pool);
       const show = list => [...slots.children].forEach((s, i) => { s.textContent = list[i] || ''; s.classList.toggle('filled', !!list[i]); s.classList.toggle('p-multi', (list[i] || '').length > 1); });
@@ -279,21 +275,20 @@ export function createRenderer(ctx) {
       refresh();
       speak([intro(step), step.intro ? 300 : 0, step.word.a]);
       return {
-        replay: () => speak([prompts.f6, 300, step.word.a]),
+        replay: () => speak([step.word.a]),   // the 👂 says the word again (the only listen control)
         help: () => { if (!placed.length) { const t = step.tiles.find(x => x.g === step.answer[0]); pool.querySelector(`[data-id="${t.id}"]`)?.click(); } },
         // second miss: the right spelling appears in the slots while the voice says the word
         reveal: () => { clearTimeout(wipe); slots.classList.add('shown'); [...slots.children].forEach(s => s.classList.remove('ok', 'no')); show(step.answer); undo.disabled = true; pool.querySelectorAll('button').forEach(b => { b.disabled = true; }); }
       };
     },
     STORY(step) {
-      stim.append(el('div', 'p-story', `<img src="assets/storybook/paillette-et-caneton.svg" alt=""><button type="button" class="p-listen big">${SPEAKER}<span>Écoute l’histoire</span></button>`));
-      stim.querySelector('button').addEventListener('click', () => speak([step.narr.a, 500, step.q.a]));
-      choices.classList.add('p-cards');
-      // spoken options: a five-year-old cannot read them, so each is heard with its speaker and chosen with its door
-      makeChoices(step, { listenFirst: true });
+      stim.append(el('div', 'p-story', `<img src="assets/storybook/paillette-et-caneton.svg" alt="">`));
+      // spoken options, as in every « listen to three » item: heard on the door's sign, chosen with the door (she
+      // cannot read them, so the written answer stays off the child's screen)
+      makeChoices({ ...step, options: step.options.map(o => ({ ...o, label: '' })) }, { listenFirst: true });
       const first = !explained; explained = true;
       speak([prompts.story, 300, step.narr.a, 600, step.q.a, ...(first ? [300, prompts.ui_listen] : [])]);
-      return { replay: () => speak([step.q.a, 300, prompts.ui_listen]) };
+      return { replay: () => speak([step.narr.a, 500, step.q.a]) };   // the 👂 tells the story again
     },
     VOCAB(step) {
       stim.append(el('div', 'p-vocab', `<span class="p-emoji huge">${step.vocab.pic || '⭐'}</span><span class="p-vocab-text"><b class="p-vocab-word">${esc(step.vocab.w)}</b><small>${esc(step.vocab.def || '')}</small></span>`));
@@ -302,9 +297,7 @@ export function createRenderer(ctx) {
       return { replay: () => speak([step.vocab.a]) };
     },
     VOCABR(step) {
-      stim.append(el('div', 'p-oral', `<span class="p-emoji huge">⭐</span><button type="button" class="p-listen big">${SPEAKER}<span>Écoute</span></button>`));
       const seq = () => [prompts.vocab_recall, 200, step.vocab.wa];
-      stim.querySelector('button').addEventListener('click', () => speak(seq()));
       makeChoices(step, { big: true });
       speak(seq());
       return { replay: () => speak(seq()) };

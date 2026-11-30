@@ -107,7 +107,9 @@ with sync_playwright() as p:
     st1 = snapshot(page)
     r2 = reactions(page)
     tapped = tap(page, 'paillette'); time.sleep(1.3); tap(page, 'momo'); time.sleep(0.4)
-    check(tapped and reactions(page) - r2 >= 1, f'walking view: Paillette reacts ({reactions(page) - r2})')
+    # an item answered in the panel: the painted world stands still (its frames go to her taps), so Paillette does
+    # not react there; she reacts again on the doors and on the walks
+    check(tapped and reactions(page) - r2 == 0 and page.evaluate(f"() => {SCENE}.state().paused"), f'panel item: the world stands still ({reactions(page) - r2} reactions)')
     check(snapshot(page) == st1, 'walking view: taps never answer')
     for _ in range(12):
         s = page.evaluate(f"() => {{ const s = {P}.step(); return s && {{fmt: s.fmt, quiet: {P}.ambience.music.state().silenced}}; }}")
@@ -159,6 +161,7 @@ with sync_playwright() as p:
     base = page.evaluate("() => { const d = document.querySelector('.painted-scene').contentDocument; return [...d.querySelectorAll('#svg [data-lanterns]')].reduce((n, g) => n + 1 + g.querySelectorAll('*').length, 0) + 3; }")
     ids = page.evaluate("() => import('./js/meadow/gags.js').then(m => m.GAG_IDS)")
     peak_extra, shown = 0, 0
+    page.evaluate(f"() => {P}.world.setPaused(false)")   # beats play on the walks, where the world runs
     for gid in ids:
         shown += 1 if page.evaluate(f"() => {SCENE}.gag('{gid}')") else 0
         for _ in range(8):

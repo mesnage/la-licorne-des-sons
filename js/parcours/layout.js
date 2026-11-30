@@ -2,7 +2,7 @@
  * Pure, so the rule is tested over all 100 missions in Node (tools/parcours/layout.test.mjs). */
 
 /** Formats whose answers are pictures, letters, thumbs or voices: the crossroads doors when the screen has room. */
-export const DOOR_FORMATS = new Set(['F1', 'F2', 'F4', 'F5', 'F7', 'F8', 'F8P', 'F9', 'VOCABR']);
+export const DOOR_FORMATS = new Set(['F1', 'F2', 'F4', 'F5', 'F7', 'F8', 'F8P', 'F9', 'VOCABR', 'STORY']);
 
 /** Sideways phones keep the panel on the right, and phones under 360 px would get signs smaller than a finger. */
 export const doorsFit = (w, h) => !(w > h && h < 540) && w >= 360;

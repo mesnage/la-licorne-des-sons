@@ -10,11 +10,8 @@
 <link rel="manifest" href="parcours.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Paillette 100">
-<link rel="stylesheet" href="css/style.css?v=review-16">
-<link rel="stylesheet" href="css/curriculum-play.css?v=roue-dinos-1">
-<link rel="stylesheet" href="css/meadow-game.css?v=perf-19">
 <link rel="preload" href="assets/fonts/Andika-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/parcours.css?v=p3-a3">
+<link rel="stylesheet" href="css/parcours.css?v=l3-1">
 <link rel="stylesheet" href="css/parcours-parent.css?v=e2">
 <script src="js/parcours/support.js?v=e1"></script>
 </head>
@@ -64,7 +61,6 @@
 <main id="screenMission" data-screen hidden class="p-mission">
   <header class="adventure-header p-mission-head">
     <button id="btnPause" class="p-round" type="button" aria-label="Pause">⏸</button>
-    <span id="mTitle" class="p-mtitle"></span>
     <button id="btnReplay" class="p-round" type="button" aria-label="Réécouter">👂</button>
   </header>
   <div id="adventureHud" class="p-hud">
@@ -75,7 +71,7 @@
   <div id="pWorld" class="pilot-world" aria-hidden="true"></div>
   <p id="mNote" class="p-note" role="status" hidden></p>
   <section id="pPanel" class="pilot-panel p-panel" aria-live="polite">
-    <div class="p-panel-head"><h2 id="pStopName"></h2><button id="btnHelp" class="p-help" type="button" aria-label="Aide" hidden>💡</button></div>
+    <div class="p-panel-head"><button id="btnHelp" class="p-help" type="button" aria-label="Aide" hidden>💡</button></div>
     <div id="pStim" class="p-stim"></div>
     <div id="pChoices" class="p-choices"></div>
     <div id="pActions" class="p-actions"></div>

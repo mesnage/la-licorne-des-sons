@@ -82,7 +82,7 @@ function resumeFromPause() {
     const saved = store.profile?.[slot];
     return saved?.sessionId === mine ? enterMission(saved, 'ui_resume') : home();
   }
-  run.tickAt = Date.now(); world?.setPaused(false); ambience.resume();
+  run.tickAt = Date.now(); world?.setPaused(calm); ambience.resume();
   // the answer clock does not count the pause (response times feed the parents' speed per sound)
   if (run.shownAt) run.shownAt += Date.now() - pausedAt;
   if (!run.locked) replay();
@@ -243,7 +243,7 @@ function home() {
   // Paillette introduces herself the first time the home screen opens (always after a tap on the setup screen)
   if (!p.welcomed) welcome();
   const d = store.nextDay(), m = mission(d), w = worldOf(d);
-  const tired = !ALL && store.minutesToday() >= p.settings.limit && !p.extraToday?.includes(dayKey());
+  const tired = !ALL && store.resting();
   $('#homeStorage').hidden = store.persistent && !store.problem;
   if (store.problem) $('#homeStorage').textContent = '⚠️ Pour les parents : la progression enregistrée n’a pas pu être lue. Une copie a été gardée : voir Parents › Réglages › Sauvegarde.';
   $('#homeAvatar').textContent = p.avatar;
@@ -397,7 +397,6 @@ function enterMission(cur, notice) {
   show('screenMission');
   const d = cur.session.day, m = d ? mission(d) : null;
   const ws = WORKSHOPS.find(w => w.id === cur.session.workshop);
-  $('#mTitle').textContent = cur.session.kind === 'REMEDIAL' ? 'Petit entraînement' : m ? `Mission ${d} · ${m.title}` : ws ? `Atelier · ${ws.title}` : 'Petit entraînement';
   renderer.reset();
   hud();
   mountWorld(worldOf(d || Math.min(100, store.nextDay() || 1)).habitat);
@@ -413,7 +412,7 @@ const OPENING_WORLD_WAIT = 2500, OPENING_TITLE_WAIT = 3000;
 async function opening(token, title) {
   const step = run.session.steps[run.index];
   if (!step) return renderStep();
-  renderer.clear(); $('#btnHelp').hidden = true; $('#pStopName').textContent = '';
+  renderer.clear(); $('#btnHelp').hidden = true;
   run.handlers = { replay: () => speak([title]) };
   run.walking = true;
   const t0 = Date.now();
@@ -434,21 +433,27 @@ function mountWorld(habitat) {
   if (NOWORLD) { $('#pWorld').classList.add('pilot-world-static'); return; }
   const target = HABITAT_ID[habitat] ?? 0;
   const at = STOPS.indexOf(run.session.steps[run.index]?.stop ?? 'warm');
-  if (world) { world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(false); return; }
+  if (world) { world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(calm); return; }
   import('../meadow/world.js?v=monde-21').then(({ createWorld }) => {
     world = createWorld($('#pWorld'), {
-      onReady() { worldReady = true; world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(false); },
+      initial: target,
+      onReady() { worldReady = true; world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(calm); },
       onError() { $('#pWorld').classList.add('pilot-world-static'); }
     });
   }).catch(() => $('#pWorld').classList.add('pilot-world-static'));
 }
 
+/** The painted world stands still while an item is answered in the panel (building, reading, cards): its animation
+ * only runs for walks and door questions, so a slow tablet spends its frames on her taps. */
+let calm = false;
+function sceneCalm(on) { calm = !!on; if (world && worldReady && !paused) world.setPaused(calm); }
 function offerDoors(buttons) {
   document.body.classList.toggle('p-has-cards', buttons.length > 0);
-  if (!worldReady || !world) return false;
+  if (!worldReady || !world) { if (!run?.walking) calm = true; return false; }
   const doors = doorsFit(innerWidth, innerHeight) && buttons.length > 0 && onDoors(run?.session.steps[run.index]);
   const placed = world.placeChoices(doors ? buttons : []);
   document.body.classList.toggle('p-has-cards', buttons.length > 0 && !placed);
+  if (!run?.walking) sceneCalm(!placed);
   return placed;
 }
 
@@ -458,7 +463,7 @@ function hud() {
   const stopsHere = STOPS.filter(s => steps.some(x => x.stop === s));
   stopsHere.forEach(s => {
     const cur = step && s === step.stop, past = step ? stopsHere.indexOf(s) < stopsHere.indexOf(step.stop) : true;
-    const n = el('span', 'stop' + (cur ? ' cur' : '') + (past ? ' past' : ''), `<i aria-hidden="true">${STOP_ICONS[s]}</i>${cur ? `<b>${STOP_LABELS[s]}</b>` : ''}`);
+    const n = el('span', 'stop' + (cur ? ' cur' : '') + (past ? ' past' : ''), `<i aria-hidden="true">${STOP_ICONS[s]}</i>`);
     n.setAttribute('aria-label', STOP_LABELS[s]);
     dots.append(n);
   });
@@ -489,10 +494,9 @@ async function renderStep() {
       // a short walk to the next stop (the HUD icon changes; no card, no spoken label); the mission's one comic
       // beat plays during it; never longer than STOP_WALK_MAX
       renderer.clear(); hud(); $('#btnHelp').hidden = true;
-      $('#pStopName').textContent = '';
       const token = run;
       run.handlers = { replay: () => {} };
-      run.walking = true;
+      run.walking = true; sceneCalm(false);
       await Promise.race([Promise.all([worldReady ? world.moveTo(STOPS.indexOf(step.stop)) : wait(FAST ? 20 : 600), ambience.walk(run, () => true)]), wait(FAST ? 20 : STOP_WALK_MAX)]);
       await whenRunning();
       if (!alive(token)) return;
@@ -501,7 +505,6 @@ async function renderStep() {
     }
     run.lastStop = step.stop;
   }
-  $('#pStopName').textContent = STOP_LABELS[step.stop];
   // a clip of this item that cannot be played makes it « silent »: her answer is then not evidence
   run.tries = 0; run.assisted = false; run.silent = false; run.shownAt = Date.now();
   run.handlers = renderer.render(step); ambience.item(step, run);
@@ -668,7 +671,7 @@ async function retrySound() {
   if (!noSound || !run) return;
   if (!ok) { sfx.boing(); logDiag('pas de son : nouvel essai sans succès', where()); return; }
   closeNoSound(); resetFailures(); run.missed = 0;
-  setPaused(false); run.tickAt = Date.now(); world?.setPaused(false);
+  setPaused(false); run.tickAt = Date.now(); world?.setPaused(calm);
   if (run.shownAt) run.shownAt += Date.now() - pausedAt;
   // the item starts again with its sound (a walk or the opening goes on by itself)
   if (!run.locked && !run.walking) renderStep();
@@ -736,7 +739,7 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null }) {
   if (chest !== null) $('#endChestText').textContent = `${PLUSH[chest % PLUSH.length].split(' ')[0]} ${COSTUMES[chest % COSTUMES.length].split(' ')[0]}`;
   $('#endSpin').hidden = !spin;
   $('#endSpin').onclick = once(() => spinWheel());
-  const tired = !ALL && store.minutesToday() >= p.settings.limit;
+  const tired = !ALL && store.resting();
   $('#endNext').textContent = tired ? '🌙' : '🏠';
   $('#endNext').setAttribute('aria-label', tired ? 'À demain' : 'Retour à la maison');
   $('#endNext').classList.toggle('p-tomorrow-night', tired);

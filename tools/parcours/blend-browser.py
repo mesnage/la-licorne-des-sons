@@ -16,7 +16,7 @@ def check(ok, what):
     if not ok: fails.append(what)
 
 def ready(page):
-    page.wait_for_function(f"() => {P}.run && !{P}.run.locked && !document.querySelector('.p-stopcard') && document.querySelector('#pStim').children.length", timeout=15000)
+    page.wait_for_function(f"() => {P}.run && !{P}.run.locked && !document.querySelector('.p-stopcard') && ['#pStim', '#pChoices', '#pActions'].some(q => document.querySelector(q).children.length)", timeout=15000)
 
 def play_to_end(page, limit=80):
     for _ in range(limit):
