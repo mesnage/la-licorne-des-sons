@@ -265,7 +265,7 @@ pale in-game pictograms for the menu only).
 
 ## Paillette 100 jours (parcours.html)
 
-**Voices (30 Nov).** Everything the path says — instructions, stories, words, syllables, sentences, invented words — is one voice, Guillaume – Narrator (`PW:`/`PX:`/`PS3:`… in audio/parcours). Do not borrow the main game's `w:`/`SY:` clips (another voice). The only other voice is the human-approved set of isolated sounds `P:robin:*` (audio/phonemes-robin), kept because TTS mangles isolated phonemes; replace it only with a set approved by listening.
+**Voices (30 Nov).** Two voices, each with one job. Robin (`ZLsOpArVEayz7qulwa9E`, cloned) reads what the child reads or decodes: isolated sounds (`P:robin:*`, `RP:oi`), words (the main game's `w:`/`SY:` Robin clips, else `RW:`), invented words (`RX:`) and sentences, variants and oral items (`RS3:`). Guillaume – Narrator says everything else (instructions, stories, questions, options, titles, models, words of the day: `P*:` keys). `build_runtime.need()` turns the key of a reading kind into an R key and `voice_build.py` records R keys with Robin. Keep it so: never mix voices inside one kind.
 The 100-mission reading path is its own page with its own code (`js/parcours/`), content (`content/parcours/`, built
 from `tools/parcours/` sources by `build_runtime.py`, never edited by hand) and storage key `licorne.parcours.v3`.
 Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.

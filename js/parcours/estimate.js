@@ -10,7 +10,7 @@ export function clipSeconds(content, key) {
   if (Array.isArray(key)) return key.reduce((t, k) => t + clipSeconds(content, k), 0);
   if (content.durations?.[key] !== undefined) return content.durations[key];   // measured recording, when known
   if (typeof key === 'number') return key / 1000;
-  if (key.startsWith('P:') || key.startsWith('PP:')) return 0.7;
+  if (key.startsWith('P:') || key.startsWith('RP:')) return 0.7;
   const text = content.captions?.[key] ?? key.slice(key.indexOf(':') + 1);
   return 0.4 + text.length / SPEECH;
 }

@@ -71,7 +71,7 @@ def main():
             problems.append('too short')
         if d > 0.6 * len(c['text']) + 1.5:
             problems.append('too long')
-        if not (k.startswith('PX:') or k.startswith('PP:')):
+        if not k.startswith(('PX:', 'PP:', 'RX:', 'RP:')):
             s = rec.create_stream(); s.accept_waveform(16000, pcm(path)); rec.decode_stream(s)
             heard = s.result.text.strip()
             sim = difflib.SequenceMatcher(None, norm(c['text']), norm(heard)).ratio()

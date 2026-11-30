@@ -26,7 +26,7 @@ RECORDED = set(json.load(open(_rec, encoding='utf-8'))) if os.path.exists(_rec) 
 PH_CLIP = {'a': 'a', 'i': 'i', 'o': 'o', 'y': 'u', 'u': 'ou', 'e': 'e', 'E': 'e-open', '@': 'schwa', '2': 'eu', 'O~': 'on',
            'A~': 'an', 'E~': 'in', 'j': 'yod', 'w': 'w', 'b': 'b', 'd': 'd', 'f': 'f', 'g': 'g', 'k': 'k', 'l': 'l', 'm': 'm',
            'n': 'n', 'p': 'p', 'R': 'r', 's': 's', 'S': 'ch', 't': 't', 'v': 'v', 'z': 'z', 'Z': 'j', 'J': 'gn'}
-WHOLE_CLIP = {'oi': 'PP:oi', 'un': 'P:robin:un'}   # one recorded clip for the whole tile (« oua », the /un/ vowel)
+WHOLE_CLIP = {'oi': 'RP:oi', 'un': 'P:robin:un'}   # one recorded clip for the whole tile (« oua », the /un/ vowel)
 SILENT = SILENT_SKILLS
 TARGET_SOUND = {'a': 'a', 'i': 'i', 'r': 'r', 'o': 'o', 'm': 'm', 'u': 'u', 'é': 'e', 's': 's', 'f': 'f', 'n': 'n',
                 'ch': 'ch', 'ou': 'ou', 'v': 'v', 'p': 'p', 't': 't', 'on': 'on', 'j': 'j', 'd': 'd', 'an': 'an',
@@ -35,7 +35,14 @@ TARGET_SOUND = {'a': 'a', 'i': 'i', 'r': 'r', 'o': 'o', 'm': 'm', 'u': 'u', 'é'
 plan = {}  # key -> {text, kind, day}: day = first mission that needs the clip (0 = shared prompts)
 CUR_DAY = 0
 
+# Two voices, each with one job: Robin reads what the child reads or decodes (words, invented words, sentences and their
+# variants, oral items, sounds); Guillaume says everything else (instructions, stories, questions, options, titles).
+# Robin's clips have R keys (RW:, RX:, RS3:, RP:) so the build and voice_build.py know which voice records them.
+ROBIN_KINDS = {'word', 'invented', 'foil', 'sentence', 'variant', 'oral', 'phoneme'}
+
 def need(key, text, kind, optional=False):
+    if kind in ROBIN_KINDS and key.startswith('P'):
+        key = 'R' + key[1:]
     if key in MANIFEST:
         return key
     plan.setdefault(key, {'key': key, 'text': text, 'kind': kind, 'day': CUR_DAY, **({'optional': True} if optional else {})})
@@ -47,8 +54,10 @@ def h(text):
 def word_key(w):
     """Existing clip of the word ALONE if any, else a new parcours word clip.
     Never `W:` keys: those are the old word game's whole prompts (« Trouve le mot, orange ! »)."""
-    # one voice for everything the path says (Guillaume): the main game's word and syllable clips are in another
-    # voice, so they are no longer borrowed; only the approved isolated sounds (P:robin:*) still are
+    # words are read by Robin: reuse the main game's Robin clips of the word alone, else a new Robin clip (RW:)
+    for k in ('w:' + w, 'w:' + w.lower(), 'SY:' + w.lower()):
+        if k in MANIFEST:
+            return k
     return need('PW:' + w.lower(), w, 'word')
 
 # sound notation in spoken texts -> recorded phoneme clip. TTS reads « /a/ » as « slash a slash » and « llll » as
@@ -56,7 +65,7 @@ def word_key(w):
 SOUND_CLIP = {'a': 'a', 'i': 'i', 'o': 'o', 'u': 'u', 'ou': 'ou', 'é': 'e', 'è': 'e-open', 'e': 'schwa', 'eu': 'eu', 'on': 'on',
               'an': 'an', 'en': 'an', 'in': 'in', 'un': 'un', 'oi': None, 'l': 'l', 'r': 'r', 'm': 'm', 'n': 'n', 's': 's', 'z': 'z',
               'f': 'f', 'v': 'v', 'ch': 'ch', 'j': 'j', 'p': 'p', 't': 't', 'k': 'k', 'b': 'b', 'd': 'd', 'g': 'g', 'gn': 'gn'}
-SOUND_CLIP.update({'oi': 'PP:oi', 'ill': 'yod'})
+SOUND_CLIP.update({'oi': 'RP:oi', 'ill': 'yod'})
 SOUND_RE = re.compile(r"/(ill|ou|on|an|en|in|un|eu|oi|ch|gn|[a-zéè])/|\b(ch)h{2,}\b|\b(o)u{2,}\b|\b([a-zéè])\4{2,}\b")
 QUOTED = re.compile(r"^(?:«\s*([\wâàéèêëîïôûùç'’-]+)\s*»[\s,.!?;:…]*)+$")
 
@@ -73,8 +82,10 @@ def spoken(text, key, kind):
     for mt in SOUND_RE.finditer(text):
         snd = mt.group(1) or (mt.group(2) and 'ch') or (mt.group(3) and 'ou') or mt.group(4)
         clip = SOUND_CLIP.get(snd)
-        full = clip if clip and clip.startswith('PP:') else 'P:robin:' + clip if clip else None
-        if not full or (full not in MANIFEST and full not in RECORDED):
+        full = clip if clip and clip.startswith('RP:') else 'P:robin:' + clip if clip else None
+        if full and full.startswith('RP:'):
+            need(full, 'oua', 'phoneme')   # Robin's « oua », planned for recording like any other clip
+        elif not full or (full not in MANIFEST and full not in RECORDED):
             continue
         chunk = text[last:mt.start()].strip(' ,')
         if last:  # a part that starts right after a sound must not start with « . » (read « point »)
@@ -95,14 +106,14 @@ def tile_sound(g, sk):
         return None
     if sk in WHOLE_CLIP:
         k = WHOLE_CLIP[sk]
-        return need(k, 'oua', 'phoneme') if k.startswith('PP:') else k
+        return need(k, 'oua', 'phoneme') if k.startswith('RP:') else k
     clips = ['P:robin:' + PH_CLIP[p] for p in ph]
     return clips[0] if len(clips) == 1 else clips
 
 def clip_ph(clips):
     """Phonemes heard when the clips are played (inverse of tile_sound), to check tiles against pronunciations."""
     inv = {'P:robin:' + c: p for p, c in PH_CLIP.items()}
-    inv.update({'PP:oi': 'w a', 'P:robin:un': 'E~'})
+    inv.update({'RP:oi': 'w a', 'P:robin:un': 'E~'})
     out = []
     for c in ([clips] if isinstance(clips, str) else clips or []):
         out += inv[c].split()

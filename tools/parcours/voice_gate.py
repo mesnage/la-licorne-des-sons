@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(os.environ.get('PARCOURS_ROOT') or Path(__file__).resolve().parents[2])
-KEY_RE = re.compile(r'^(P[A-Z0-9]*|W|w|n|u|SY):')
+KEY_RE = re.compile(r'^([PR][A-Z0-9]*|W|w|n|u|SY):')
 
 
 def load(path, default=None):

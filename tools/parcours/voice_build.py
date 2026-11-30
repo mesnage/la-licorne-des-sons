@@ -65,10 +65,10 @@ def main():
         print('Dry run. Add --generate to send the requests.')
         return
     from elevenlabs_s import request  # reads ELEVENLABS_API_KEY from .env.local, never prints it
-    voice = json.loads(ROBIN.read_text()) if '--voice' in sys.argv and 'robin' in sys.argv else GUILLAUME
-    print('Voice:', voice['voice_name'], flush=True)
-    body_base = {k: voice[k] for k in ['model_id', 'language_code', 'voice_settings', 'seed']}
-    redo_seed = body_base['seed'] + 7   # a new take for clips that were heard wrong
+    # R keys (what the child reads: words, invented words, sentences, sounds) are Robin's, the rest Guillaume's
+    robin = json.loads(ROBIN.read_text())
+    voice_of = lambda key: robin if key.startswith('R') else GUILLAUME
+    print('Voices: Robin for R keys, Guillaume for the rest', flush=True)
     lock, done, stop = threading.Lock(), [0], threading.Event()
 
     def one(clip):
@@ -76,7 +76,9 @@ def main():
             return
         name = hashlib.sha256((clip['key'] + '|' + clip['text'] + ('|redo' if clip['key'] in redo else '')).encode()).hexdigest()[:20] + '.mp3'
         try:
-            body = dict(body_base, text=clip['text'], **({'seed': redo_seed} if clip['key'] in redo else {}))
+            voice = voice_of(clip['key'])
+            body = {k: voice[k] for k in ['model_id', 'language_code', 'voice_settings', 'seed']}
+            body.update(text=clip['text'], **({'seed': voice['seed'] + 7} if clip['key'] in redo else {}))
             raw, headers = request('/v1/text-to-speech/' + voice['voice_id'] + '?output_format=' + voice['output_format'], body)
         except Exception as e:  # quota reached, network down…: keep what is done, retry nothing
             stop.set(); print(f'Stopped at {clip["key"]} (mission {clip.get("day", 0)}): {str(e)[:120]}', flush=True); return

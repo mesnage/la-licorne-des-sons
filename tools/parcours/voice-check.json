@@ -27830,5 +27830,4263 @@
   "problems": [
    "heard « Régnant. »"
   ]
+ },
+ "RS3:2f249199f1": {
+  "file": "parcours/26d98b3a42ee17f9d34e.mp3",
+  "text": "Lili rira.",
+  "kind": "sentence",
+  "day": 5,
+  "seconds": 1.31,
+  "heard": "Lili rira.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0ec00bbfab": {
+  "file": "parcours/d5940050f4f0b04f5d98.mp3",
+  "text": "Lili rit.",
+  "kind": "variant",
+  "day": 5,
+  "seconds": 1.31,
+  "heard": "Lily Rhee",
+  "similarity": 0.59,
+  "problems": [
+   "heard « Lily Rhee »"
+  ]
+ },
+ "RS3:84fd02dd99": {
+  "file": "parcours/1a8e3ee723778b797803.mp3",
+  "text": "Lili lira.",
+  "kind": "variant",
+  "day": 5,
+  "seconds": 1.49,
+  "heard": "Lili Lira",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:48e48c10d0": {
+  "file": "parcours/f024bd7d7b68185e386e.mp3",
+  "text": "Il a lu, il a ri !",
+  "kind": "variant",
+  "day": 6,
+  "seconds": 1.8,
+  "heard": "Il a lu, il a ri.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:df88c9e375": {
+  "file": "parcours/6a60554f6a9a7928ea93.mp3",
+  "text": "Il a ri, il a ri !",
+  "kind": "sentence",
+  "day": 6,
+  "seconds": 1.96,
+  "heard": "Il a ri, il a ri !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ece1ba513e": {
+  "file": "parcours/ecada676712b95e7b8e3.mp3",
+  "text": "Il a ri, il a lu !",
+  "kind": "variant",
+  "day": 6,
+  "seconds": 1.88,
+  "heard": "Il a rie, il a lu.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:6cf58d83c9": {
+  "file": "parcours/18fdbaad0afaeb245563.mp3",
+  "text": "Il a ri ? Lili a ri !",
+  "kind": "sentence",
+  "day": 7,
+  "seconds": 2.27,
+  "heard": "Il arrive, Lily arrive.",
+  "similarity": 0.74,
+  "problems": [
+   "heard « Il arrive, Lily arrive. »"
+  ]
+ },
+ "RS3:d0705065ba": {
+  "file": "parcours/15d08cb9bed1850867a1.mp3",
+  "text": "Il a lu ? Lili a ri !",
+  "kind": "variant",
+  "day": 7,
+  "seconds": 2.27,
+  "heard": "Il a lu Lili Harry.",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "RS3:e95e4d5e9f": {
+  "file": "parcours/5d27043f689ea829990e.mp3",
+  "text": "Il a ri ? Momo a ri !",
+  "kind": "variant",
+  "day": 7,
+  "seconds": 2.27,
+  "heard": "Il arrive, Momo arrive.",
+  "similarity": 0.79,
+  "problems": []
+ },
+ "RS3:4232cea331": {
+  "file": "parcours/40f36ebc4ee942f680ba.mp3",
+  "text": "Lulu a mal.",
+  "kind": "variant",
+  "day": 8,
+  "seconds": 1.23,
+  "heard": "L'olue a mal.",
+  "similarity": 0.73,
+  "problems": [
+   "heard « L'olue a mal. »"
+  ]
+ },
+ "RS3:9522404dcb": {
+  "file": "parcours/d47bedf6b47f71b06473.mp3",
+  "text": "Momo a ri.",
+  "kind": "variant",
+  "day": 8,
+  "seconds": 1.41,
+  "heard": "J'ai un mot à rire.",
+  "similarity": 0.44,
+  "problems": [
+   "heard « J'ai un mot à rire. »"
+  ]
+ },
+ "RS3:9e231aa2d4": {
+  "file": "parcours/3bc885abc9c6a461d023.mp3",
+  "text": "Momo a mal.",
+  "kind": "sentence",
+  "day": 8,
+  "seconds": 1.49,
+  "heard": "Moumou Amal",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "RS3:538cb34834": {
+  "file": "parcours/f30b7120e804dd280501.mp3",
+  "text": "Lulu a bu.",
+  "kind": "variant",
+  "day": 9,
+  "seconds": 1.41,
+  "heard": "Lili Adieu",
+  "similarity": 0.53,
+  "problems": [
+   "heard « Lili Adieu »"
+  ]
+ },
+ "RS3:68ce366923": {
+  "file": "parcours/d045da4ae0c685401edb.mp3",
+  "text": "Momo a lu.",
+  "kind": "variant",
+  "day": 9,
+  "seconds": 1.23,
+  "heard": "Momo allume.",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RS3:0b8a447963": {
+  "file": "parcours/a5c98b96a4399ac4f624.mp3",
+  "text": "Lulu a lu.",
+  "kind": "sentence",
+  "day": 9,
+  "seconds": 1.49,
+  "heard": "Lului Allus",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RS3:4e0ff006bf": {
+  "file": "parcours/e6f589d099ca33c6df32.mp3",
+  "text": "Lulu a ramé.",
+  "kind": "variant",
+  "day": 10,
+  "seconds": 1.49,
+  "heard": "Lulu a gammé.",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:f228fb8cbc": {
+  "file": "parcours/7d8bc073aeea94ed022c.mp3",
+  "text": "Momo a ramé.",
+  "kind": "sentence",
+  "day": 10,
+  "seconds": 1.49,
+  "heard": "Momo Arrani",
+  "similarity": 0.73,
+  "problems": [
+   "heard « Momo Arrani »"
+  ]
+ },
+ "RS3:bf6d634736": {
+  "file": "parcours/93104b00aaabcd32d5a0.mp3",
+  "text": "Momo a raté.",
+  "kind": "variant",
+  "day": 10,
+  "seconds": 1.57,
+  "heard": "Moumou Agaté",
+  "similarity": 0.78,
+  "problems": []
+ },
+ "RS3:0c10259df2": {
+  "file": "parcours/f366564607627db66e75.mp3",
+  "text": "Lulu a mal ? Momo rira.",
+  "kind": "sentence",
+  "day": 11,
+  "seconds": 2.43,
+  "heard": "L'Union de l'Inde nous mourirait.",
+  "similarity": 0.42,
+  "problems": [
+   "heard « L'Union de l'Inde nous mourirait. »"
+  ]
+ },
+ "RS3:648ca58a51": {
+  "file": "parcours/1d382b88397c38409e55.mp3",
+  "text": "Lulu a mal ? Momo lira.",
+  "kind": "variant",
+  "day": 11,
+  "seconds": 2.35,
+  "heard": "L'Hurdu à Mal, Momo l'ira.",
+  "similarity": 0.82,
+  "problems": []
+ },
+ "RS3:ca86350075": {
+  "file": "parcours/7db0f4c2f3836c159389.mp3",
+  "text": "Lulu a ri ? Momo rira.",
+  "kind": "variant",
+  "day": 11,
+  "seconds": 2.51,
+  "heard": "Lului a ri, Momo rira.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:131dd629f6": {
+  "file": "parcours/5b6beec3d458db3a44cd.mp3",
+  "text": "Lulu a ri.",
+  "kind": "variant",
+  "day": 12,
+  "seconds": 1.41,
+  "heard": "Lului a riche.",
+  "similarity": 0.82,
+  "problems": []
+ },
+ "RS3:1e2689d2c6": {
+  "file": "parcours/3fc8942944fdf9c3ddc3.mp3",
+  "text": "Momo rame.",
+  "kind": "oral",
+  "day": 12,
+  "seconds": 1.41,
+  "heard": "Momo, gagne.",
+  "similarity": 0.74,
+  "problems": [
+   "heard « Momo, gagne. »"
+  ]
+ },
+ "RS3:23834cf2cf": {
+  "file": "parcours/3d21b62960116011d2cc.mp3",
+  "text": "Lili a lu.",
+  "kind": "sentence",
+  "day": 12,
+  "seconds": 1.31,
+  "heard": "Lili Allu",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "RS3:53f87129e7": {
+  "file": "parcours/f6de6625f600c966cd14.mp3",
+  "text": "Lulu rit.",
+  "kind": "oral",
+  "day": 12,
+  "seconds": 1.31,
+  "heard": "Luluri",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "RS3:fb1f7db251": {
+  "file": "parcours/bece300da935d00b9671.mp3",
+  "text": "Lili a bu.",
+  "kind": "variant",
+  "day": 12,
+  "seconds": 1.41,
+  "heard": "Lili Abu",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:944ca08fb3": {
+  "file": "parcours/2cf3feb76049fa5df040.mp3",
+  "text": "Il a lu ! Il a raté !",
+  "kind": "variant",
+  "day": 13,
+  "seconds": 1.96,
+  "heard": "Il a lu, il a raté.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e0a41058f7": {
+  "file": "parcours/e0e04810c8efbc0fd19c.mp3",
+  "text": "Il a lu ! Il a ramé !",
+  "kind": "sentence",
+  "day": 13,
+  "seconds": 2.04,
+  "heard": "Il a lu, il a ramé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ad9686236c": {
+  "file": "parcours/e5bbd6f44501f3cc590b.mp3",
+  "text": "Il a bu ! Il a ramé !",
+  "kind": "variant",
+  "day": 13,
+  "seconds": 2.27,
+  "heard": "Il a bu, il a ramé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:226870f526": {
+  "file": "parcours/9e237663a4f356a53f43.mp3",
+  "text": "Lili a lu à Momo.",
+  "kind": "sentence",
+  "day": 14,
+  "seconds": 1.72,
+  "heard": "Lili a lu un moment.",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RS3:606732f76f": {
+  "file": "parcours/0cb8bf051e8b1f8d659e.mp3",
+  "text": "Momo a ri, ri, ri !",
+  "kind": "sentence",
+  "day": 14,
+  "seconds": 2.27,
+  "heard": "Momo a ri chi chi",
+  "similarity": 0.81,
+  "problems": []
+ },
+ "RS3:65ac69fd01": {
+  "file": "parcours/7368b4f627e07f3a5ffe.mp3",
+  "text": "Lili a lu, Lulu a ri.",
+  "kind": "sentence",
+  "day": 14,
+  "seconds": 2.59,
+  "heard": "Lili Allu Lululu Ari",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:ace4520b03": {
+  "file": "parcours/44d88b96eb74c1136c42.mp3",
+  "text": "Lulu a ri, Momo a ri.",
+  "kind": "sentence",
+  "day": 14,
+  "seconds": 2.43,
+  "heard": "L'Elu Harry, Momo Harry",
+  "similarity": 0.68,
+  "problems": [
+   "heard « L'Elu Harry, Momo Harry »"
+  ]
+ },
+ "RS3:5414247334": {
+  "file": "parcours/0c6354be54ea1b0559b7.mp3",
+  "text": "Sami a sali.",
+  "kind": "variant",
+  "day": 15,
+  "seconds": 1.49,
+  "heard": "Sami Asali",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:f4a9a79e12": {
+  "file": "parcours/3c0b8fc101d847b5ce30.mp3",
+  "text": "Il a ramé, ramé, ramé !",
+  "kind": "sentence",
+  "day": 14,
+  "seconds": 2.59,
+  "heard": "Il a gammé, gammé, gammé.",
+  "similarity": 0.78,
+  "problems": []
+ },
+ "RS3:9dabe8fa29": {
+  "file": "parcours/ec654a9b3b52e3915708.mp3",
+  "text": "Sami a sauté.",
+  "kind": "variant",
+  "day": 15,
+  "seconds": 1.41,
+  "heard": "Sami Asso'te",
+  "similarity": 0.67,
+  "problems": [
+   "heard « Sami Asso'te »"
+  ]
+ },
+ "RS3:c5e933354b": {
+  "file": "parcours/27f91f24ad09de1da386.mp3",
+  "text": "Sami a salé.",
+  "kind": "sentence",
+  "day": 15,
+  "seconds": 1.41,
+  "heard": "Samia Salih",
+  "similarity": 0.82,
+  "problems": []
+ },
+ "RS3:27611cb51f": {
+  "file": "parcours/87225dadad73aa6230b0.mp3",
+  "text": "Fifi a fini.",
+  "kind": "variant",
+  "day": 16,
+  "seconds": 1.49,
+  "heard": "Fifi a fini.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:32bf90d365": {
+  "file": "parcours/09f7d5b385b9a07c13f9.mp3",
+  "text": "Fifi a filé.",
+  "kind": "sentence",
+  "day": 16,
+  "seconds": 1.31,
+  "heard": "Fichier à filer.",
+  "similarity": 0.62,
+  "problems": [
+   "heard « Fichier à filer. »"
+  ]
+ },
+ "RS3:a3aca86948": {
+  "file": "parcours/1e0dc7e8ef6467320a7c.mp3",
+  "text": "Lili a filé.",
+  "kind": "variant",
+  "day": 16,
+  "seconds": 1.41,
+  "heard": "Lely a filé.",
+  "similarity": 0.82,
+  "problems": []
+ },
+ "RS3:9099740c24": {
+  "file": "parcours/f3ccf9afa2374935b9cf.mp3",
+  "text": "Fifi a salé.",
+  "kind": "variant",
+  "day": 17,
+  "seconds": 1.49,
+  "heard": "Fifi assale",
+  "similarity": 0.82,
+  "problems": []
+ },
+ "RS3:f368edc039": {
+  "file": "parcours/1e89b6a6101795034b44.mp3",
+  "text": "Fifi a sali.",
+  "kind": "sentence",
+  "day": 17,
+  "seconds": 1.57,
+  "heard": "Fifi Assali",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "RS3:40dfe666ea": {
+  "file": "parcours/55ac5f3758c6b0a70652.mp3",
+  "text": "Nina a fini.",
+  "kind": "variant",
+  "day": 18,
+  "seconds": 1.23,
+  "heard": "Nina a fini.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ad45ce5162": {
+  "file": "parcours/0124032d7c5b5cc99d42.mp3",
+  "text": "Nono a fini.",
+  "kind": "sentence",
+  "day": 18,
+  "seconds": 1.15,
+  "heard": "Nono a fini.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ada971715e": {
+  "file": "parcours/3ebf494c499266c036c9.mp3",
+  "text": "Nono a filé.",
+  "kind": "variant",
+  "day": 18,
+  "seconds": 1.31,
+  "heard": "Nono a filé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4e9275a1f9": {
+  "file": "parcours/475531acc38a06e26b5b.mp3",
+  "text": "Le lama a ri.",
+  "kind": "variant",
+  "day": 19,
+  "seconds": 1.49,
+  "heard": "Le Lama Harry",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RS3:575981db72": {
+  "file": "parcours/f9f09af2a4b57a0b61b5.mp3",
+  "text": "Le lapin a mal.",
+  "kind": "variant",
+  "day": 19,
+  "seconds": 1.57,
+  "heard": "Le latin a mal.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:dee6b79076": {
+  "file": "parcours/28f4ee544be9bcce4f5e.mp3",
+  "text": "Le lama a mal.",
+  "kind": "sentence",
+  "day": 19,
+  "seconds": 1.57,
+  "heard": "Le Lama Amal",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:6cbc73989a": {
+  "file": "parcours/b7f3c1b5474b2f46d246.mp3",
+  "text": "Le lama a lu le menu.",
+  "kind": "sentence",
+  "day": 20,
+  "seconds": 1.65,
+  "heard": "Le lamin allume le menu.",
+  "similarity": 0.84,
+  "problems": []
+ },
+ "RS3:bb30cd3006": {
+  "file": "parcours/60de854b2e03fe948aa5.mp3",
+  "text": "Le lama a lu le livre.",
+  "kind": "variant",
+  "day": 20,
+  "seconds": 1.88,
+  "heard": "Le lama allut le livre.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:300ee1f06c": {
+  "file": "parcours/f2cb74ae39dc57dafa3d.mp3",
+  "text": "Le lama a vu le menu.",
+  "kind": "variant",
+  "day": 20,
+  "seconds": 1.8,
+  "heard": "Le laman a vu le menu.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:43b9d73bbe": {
+  "file": "parcours/b0c0b1feef5fb87c7b2f.mp3",
+  "text": "Momo a marché.",
+  "kind": "sentence",
+  "day": 21,
+  "seconds": 1.57,
+  "heard": "Momo a marché",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:83effcff4d": {
+  "file": "parcours/bc305fdfde685399d566.mp3",
+  "text": "Momo a mâché.",
+  "kind": "variant",
+  "day": 21,
+  "seconds": 1.57,
+  "heard": "Mumu Amashi",
+  "similarity": 0.52,
+  "problems": [
+   "heard « Mumu Amashi »"
+  ]
+ },
+ "RS3:942cc08086": {
+  "file": "parcours/045805e5b7a665d4056b.mp3",
+  "text": "Fifi a mâché le fil.",
+  "kind": "variant",
+  "day": 21,
+  "seconds": 1.8,
+  "heard": "Fifi à mâcher le fil.",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:c9f2c5937e": {
+  "file": "parcours/fd75d4628de3a3729a03.mp3",
+  "text": "Fifi a caché le fil.",
+  "kind": "variant",
+  "day": 21,
+  "seconds": 1.72,
+  "heard": "Fifi a caché le fil.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:dcc8e084bc": {
+  "file": "parcours/32288ef849e13852e4a1.mp3",
+  "text": "Lulu a marché.",
+  "kind": "variant",
+  "day": 21,
+  "seconds": 1.57,
+  "heard": "Lulu a marché.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:dfa9d9a3f1": {
+  "file": "parcours/c301fe13d9e200fdae2e.mp3",
+  "text": "Fifi a lâché le fil.",
+  "kind": "sentence",
+  "day": 21,
+  "seconds": 1.72,
+  "heard": "Fifi à lâcher le fil.",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:0b2ed6cb67": {
+  "file": "parcours/a8d5f6686b6d9fd24cd9.mp3",
+  "text": "Le chou a roulé.",
+  "kind": "sentence",
+  "day": 22,
+  "seconds": 1.65,
+  "heard": "Le sous a roulé.",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:cd7c6ad7ba": {
+  "file": "parcours/f9e9f4d80cc07e452c4f.mp3",
+  "text": "Le loup a roulé.",
+  "kind": "variant",
+  "day": 22,
+  "seconds": 1.41,
+  "heard": "Le loup a roulé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d1ce5a3593": {
+  "file": "parcours/d1d95bf5e7ef2653e8f1.mp3",
+  "text": "Le chou a coulé.",
+  "kind": "variant",
+  "day": 22,
+  "seconds": 1.57,
+  "heard": "Le chou a coulé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2b539b1c64": {
+  "file": "parcours/c0be78afb0dd07e08249.mp3",
+  "text": "Le chou a roulé sous le mur.",
+  "kind": "variant",
+  "day": 23,
+  "seconds": 2.04,
+  "heard": "Le chou a ronné sous le mur.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:441d83b459": {
+  "file": "parcours/63eb42d3ad92a04daaed.mp3",
+  "text": "Le loup a roulé sur le mur.",
+  "kind": "variant",
+  "day": 23,
+  "seconds": 2.04,
+  "heard": "Le loup a roulé sur le nuire.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:8289a8c79a": {
+  "file": "parcours/e39280a91b0993245362.mp3",
+  "text": "Le chou a roulé sur le mur.",
+  "kind": "sentence",
+  "day": 23,
+  "seconds": 2.04,
+  "heard": "Le chou a roulé sur le mur.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b0e83fad2b": {
+  "file": "parcours/2b8ef1eae999e82a5a25.mp3",
+  "text": "Le cheval a lavé le vélo.",
+  "kind": "sentence",
+  "day": 24,
+  "seconds": 1.96,
+  "heard": "Le chevan à la ville Vélot",
+  "similarity": 0.8,
+  "problems": []
+ },
+ "RS3:f56a147506": {
+  "file": "parcours/f200c9be8ba51d9f000b.mp3",
+  "text": "Le cheval a volé le vélo.",
+  "kind": "variant",
+  "day": 24,
+  "seconds": 1.88,
+  "heard": "Le cheval a voli le vélo.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:fd28564cfc": {
+  "file": "parcours/41d83f6cb13fb19336f8.mp3",
+  "text": "Le cheval a lavé le veau.",
+  "kind": "variant",
+  "day": 24,
+  "seconds": 2.12,
+  "heard": "Le cheval a lavé le voau.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:6dee155428": {
+  "file": "parcours/d29444488a0dbe05cb48.mp3",
+  "text": "Momo et Lulu",
+  "kind": "oral",
+  "day": 25,
+  "seconds": 1.49,
+  "heard": "Momo et Lulu",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7da3faab36": {
+  "file": "parcours/056e8ce4c163dbde1ad3.mp3",
+  "text": "Momo est ravi.",
+  "kind": "sentence",
+  "day": 25,
+  "seconds": 1.49,
+  "heard": "Momo est ravie",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:8f07901e42": {
+  "file": "parcours/09cc5c137b1a5cb87bc7.mp3",
+  "text": "Le chou est fou.",
+  "kind": "variant",
+  "day": 25,
+  "seconds": 1.49,
+  "heard": "Le sous est fou.",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:a0c49d8e3e": {
+  "file": "parcours/8bb9ffb1f2d4704ce10d.mp3",
+  "text": "Le loup est mou.",
+  "kind": "variant",
+  "day": 25,
+  "seconds": 1.41,
+  "heard": "Le loup est mort.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:a56a0515ac": {
+  "file": "parcours/4cd31fd977a52074d714.mp3",
+  "text": "le chou est mou",
+  "kind": "oral",
+  "day": 25,
+  "seconds": 1.57,
+  "heard": "Le chou est mou.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b7fb00c165": {
+  "file": "parcours/55c5f93ac7e58e13d127.mp3",
+  "text": "Lulu est ravi.",
+  "kind": "variant",
+  "day": 25,
+  "seconds": 1.49,
+  "heard": "Lulu est ravie.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:c3910bb207": {
+  "file": "parcours/5b3427c9637c43cfdfb0.mp3",
+  "text": "Momo est parti.",
+  "kind": "variant",
+  "day": 25,
+  "seconds": 1.49,
+  "heard": "Momo est parti.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e61f5f36bf": {
+  "file": "parcours/4b94cab2b5df6065bf11.mp3",
+  "text": "Le chou est mou.",
+  "kind": "sentence",
+  "day": 25,
+  "seconds": 1.57,
+  "heard": "Le sous est mou.",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:585946b4f0": {
+  "file": "parcours/f1168f8c1cde416453ef.mp3",
+  "text": "Le veau est sur le sol.",
+  "kind": "variant",
+  "day": 26,
+  "seconds": 1.72,
+  "heard": "Le veau est sur le sol.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:003ef748f5": {
+  "file": "parcours/15ccc30fd6428a6bee43.mp3",
+  "text": "Le vélo est sur le sable.",
+  "kind": "variant",
+  "day": 26,
+  "seconds": 1.88,
+  "heard": "Le véneau est sur le sable.",
+  "similarity": 0.88,
+  "problems": []
+ },
+ "RS3:cabe60b7a3": {
+  "file": "parcours/a7191c381a1d91068a30.mp3",
+  "text": "Le vélo est sur le sol.",
+  "kind": "sentence",
+  "day": 26,
+  "seconds": 1.65,
+  "heard": "Le vélo est sur le sol.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f4aecdb4a8": {
+  "file": "parcours/34d343645437fd27b849.mp3",
+  "text": "Le cheval est ravi et Momo a ri.",
+  "kind": "sentence",
+  "day": 26,
+  "seconds": 2.85,
+  "heard": "Le cheval est ravi et Momo a ri.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e471ad2c30": {
+  "file": "parcours/30ebe95869e439446d57.mp3",
+  "text": "Le cheval est ravi et Momo a lu.",
+  "kind": "variant",
+  "day": 26,
+  "seconds": 2.85,
+  "heard": "Le cheval est ravi et Momo a lu.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:34a2b844d4": {
+  "file": "parcours/031c7237bf10ea560446.mp3",
+  "text": "Momo est sur le vélo et Fifi a lu.",
+  "kind": "variant",
+  "day": 27,
+  "seconds": 2.77,
+  "heard": "Momo est sur le vélo et Fifi allure.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:4a8727afc6": {
+  "file": "parcours/7f905d6a826f881abdb4.mp3",
+  "text": "Momo est sur le vélo et Fifi a ri.",
+  "kind": "sentence",
+  "day": 27,
+  "seconds": 2.59,
+  "heard": "Momo est sur le vélo et Fifi arrive.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:4e6ec53736": {
+  "file": "parcours/7bb8481117c52dd43d12.mp3",
+  "text": "Momo est sous le vélo et Fifi a ri.",
+  "kind": "variant",
+  "day": 27,
+  "seconds": 2.77,
+  "heard": "Momo est sous le vélo et Shishi a riz.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:21be5f14a9": {
+  "file": "parcours/f80d4aa79542b498334b.mp3",
+  "text": "Le chou est mou et salé.",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 2.04,
+  "heard": "Le chou est mou et salé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:24f41c9a91": {
+  "file": "parcours/8b9c221deb05522290cc.mp3",
+  "text": "Le cheval est ravi.",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 1.8,
+  "heard": "Le cheval est ravi.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:48b91021bd": {
+  "file": "parcours/c7d61de5b8baf8bf949a.mp3",
+  "text": "Le chou a roulé sur le vélo.",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 2.04,
+  "heard": "Le chou a roulé sur le vélo",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7222ca5541": {
+  "file": "parcours/6c8df8f31b384e601a75.mp3",
+  "text": "Nono a vu le chou.",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 1.65,
+  "heard": "Nono a vu le chou.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b5054c3147": {
+  "file": "parcours/4c0952e50c510bea5418.mp3",
+  "text": "Le chou a roulé sur le sol.",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 2.04,
+  "heard": "Le chou a roulé sur le sol.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b6ad4f7abe": {
+  "file": "parcours/772e7e65f1454a361c31.mp3",
+  "text": "Le chou est fini !",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 1.57,
+  "heard": "Le chou est fini.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5495ee51f2": {
+  "file": "parcours/e4d626d4066cb999db60.mp3",
+  "text": "Papi est sur le vélo.",
+  "kind": "variant",
+  "day": 29,
+  "seconds": 1.57,
+  "heard": "TAPI est sur le vélo.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:c1b0ed809c": {
+  "file": "parcours/57ae473aa458309eceb9.mp3",
+  "text": "Fifi a filé sur le chou.",
+  "kind": "sentence",
+  "day": 28,
+  "seconds": 2.04,
+  "heard": "Fifi à filer sur le chou",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "RS3:84f8993876": {
+  "file": "parcours/399c9ab470331e10ac06.mp3",
+  "text": "Papa est sur le veau.",
+  "kind": "variant",
+  "day": 29,
+  "seconds": 1.65,
+  "heard": "Tata est sur le veau.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:a51f3e174a": {
+  "file": "parcours/17201d5cbda21aee5d38.mp3",
+  "text": "Papa est sur le vélo.",
+  "kind": "sentence",
+  "day": 29,
+  "seconds": 1.65,
+  "heard": "Tata est sur le vélo.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:3da3f3aaf0": {
+  "file": "parcours/f43060778c793ec109ae.mp3",
+  "text": "Papa a poli le vélo.",
+  "kind": "variant",
+  "day": 30,
+  "seconds": 1.8,
+  "heard": "Tapa a poli le vélo.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:be7d9f52c2": {
+  "file": "parcours/c2832e7720fa79e29fcb.mp3",
+  "text": "Papi a pris le vélo.",
+  "kind": "variant",
+  "day": 30,
+  "seconds": 1.41,
+  "heard": "TAPI a pris le vélo.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:d6a3bed700": {
+  "file": "parcours/b0d91ba4938a9a1a14bf.mp3",
+  "text": "Papi a poli le vélo.",
+  "kind": "sentence",
+  "day": 30,
+  "seconds": 1.72,
+  "heard": "TAPI à poly le vélo.",
+  "similarity": 0.84,
+  "problems": []
+ },
+ "RS3:2deddafbe9": {
+  "file": "parcours/645f6f96e508a6d331ba.mp3",
+  "text": "Momo a goûté le pâté.",
+  "kind": "variant",
+  "day": 31,
+  "seconds": 2.04,
+  "heard": "Momo a goûté le pâté.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:76db291a95": {
+  "file": "parcours/5cced16d0ffa1055faef.mp3",
+  "text": "Momo a raté le gâteau.",
+  "kind": "variant",
+  "day": 31,
+  "seconds": 1.96,
+  "heard": "Momo a raté le gâteau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:92be58b4e3": {
+  "file": "parcours/fc35b3b56efd104f9354.mp3",
+  "text": "Momo a raté le pâté.",
+  "kind": "sentence",
+  "day": 31,
+  "seconds": 1.96,
+  "heard": "Momo a raté le pâté.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7729be037b": {
+  "file": "parcours/e7073033ced36ae55c8d.mp3",
+  "text": "Le cheval est parti et Momo a ri.",
+  "kind": "variant",
+  "day": 26,
+  "seconds": 2.69,
+  "heard": "Le cheval est parti et Momo a ri.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2f2a10b43f": {
+  "file": "parcours/1ff23b0175bac7caf35b.mp3",
+  "text": "Le tutu est pour Lili.",
+  "kind": "variant",
+  "day": 32,
+  "seconds": 1.72,
+  "heard": "Le tutu est pour Lily",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:336b857b55": {
+  "file": "parcours/d311a76b38f696a58c1e.mp3",
+  "text": "Le pâté est pour Momo.",
+  "kind": "sentence",
+  "day": 32,
+  "seconds": 1.65,
+  "heard": "Le pâté est pour Momo.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5dee70df4a": {
+  "file": "parcours/2fab4239f7e3566b3906.mp3",
+  "text": "Le tutu est sur Fifi.",
+  "kind": "variant",
+  "day": 32,
+  "seconds": 1.88,
+  "heard": "Le tutu est sur fifi.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:62406097c3": {
+  "file": "parcours/bbe222f11a9d58127802.mp3",
+  "text": "Le tutu est pour Fifi.",
+  "kind": "sentence",
+  "day": 32,
+  "seconds": 1.72,
+  "heard": "Le tutu est pour fifi",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ba5bda55ab": {
+  "file": "parcours/c3d5309c3f1d3b51f07b.mp3",
+  "text": "Le gâteau est pour Momo.",
+  "kind": "variant",
+  "day": 32,
+  "seconds": 1.72,
+  "heard": "Le gâteau est pour Momo.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c85f889e46": {
+  "file": "parcours/5980788edcccc374b259.mp3",
+  "text": "Le pâté est pour Lulu.",
+  "kind": "variant",
+  "day": 32,
+  "seconds": 1.72,
+  "heard": "Le pâté est pour l'ulule.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:16c51cbd8d": {
+  "file": "parcours/b6573b7fed768eaae79e.mp3",
+  "text": "Une vache est sur la lune.",
+  "kind": "sentence",
+  "day": 33,
+  "seconds": 1.8,
+  "heard": "Une vache est sur la lune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7cb251ad59": {
+  "file": "parcours/6930a290a625b527e30c.mp3",
+  "text": "Une vache est sous la lune.",
+  "kind": "variant",
+  "day": 33,
+  "seconds": 1.8,
+  "heard": "Une vache est sous la lune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:fa6d3cab36": {
+  "file": "parcours/4ca661967cea07fdbab1.mp3",
+  "text": "Une vache est sur la dune.",
+  "kind": "variant",
+  "day": 33,
+  "seconds": 1.8,
+  "heard": "Une vache est sur la dunne.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:59290c748d": {
+  "file": "parcours/096263d5a1e2300a0fd0.mp3",
+  "text": "Une mouche est sur la carte.",
+  "kind": "variant",
+  "day": 34,
+  "seconds": 1.72,
+  "heard": "Une mouche est sur la carte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:77fc44d01f": {
+  "file": "parcours/df4aad4e3225fa0bef96.mp3",
+  "text": "Une moule est sur la tarte.",
+  "kind": "variant",
+  "day": 34,
+  "seconds": 1.72,
+  "heard": "Une moule est sur la tarte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:969bd1967a": {
+  "file": "parcours/c1259dbfbdb8899d7243.mp3",
+  "text": "Une mouche est sur la tarte.",
+  "kind": "sentence",
+  "day": 34,
+  "seconds": 1.72,
+  "heard": "Une mouche est sur la tarte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:37d0786d21": {
+  "file": "parcours/0cabcd51b1de73463bd0.mp3",
+  "text": "Le chaton est sous le melon.",
+  "kind": "variant",
+  "day": 35,
+  "seconds": 1.96,
+  "heard": "Le châton est sous le melon.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:cc453b5fb1": {
+  "file": "parcours/32aef7f9cc24974523b8.mp3",
+  "text": "Le chaton est sur le mouton.",
+  "kind": "variant",
+  "day": 35,
+  "seconds": 1.96,
+  "heard": "Le chaton est sur le mouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e8735c56e1": {
+  "file": "parcours/b5fa6b0158357d138c04.mp3",
+  "text": "Le chaton est sur le melon.",
+  "kind": "sentence",
+  "day": 35,
+  "seconds": 2.04,
+  "heard": "Le châton est sur le melon.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:8290e89ec4": {
+  "file": "parcours/777379ed18e8a2229614.mp3",
+  "text": "Un lion a vu un mouton.",
+  "kind": "sentence",
+  "day": 36,
+  "seconds": 2.12,
+  "heard": "Un lion a vu un mouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:fd381c6842": {
+  "file": "parcours/99c55ce325ebd4f1216b.mp3",
+  "text": "Un lion a vu un bouton.",
+  "kind": "variant",
+  "day": 36,
+  "seconds": 2.04,
+  "heard": "Un lion a vu un bouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ca079e5a72": {
+  "file": "parcours/a666f617db61362d52b8.mp3",
+  "text": "Un lion a vu un melon.",
+  "kind": "variant",
+  "day": 36,
+  "seconds": 1.88,
+  "heard": "Un lion a vu un melon.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:1b4bbd360c": {
+  "file": "parcours/95aaabdf8c83e7cfa054.mp3",
+  "text": "Julie a une jolie loupe.",
+  "kind": "variant",
+  "day": 37,
+  "seconds": 1.88,
+  "heard": "Julie a une jolie loupe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5e5a409280": {
+  "file": "parcours/0924cc23d074e5fc0288.mp3",
+  "text": "Julie a une jolie jupe.",
+  "kind": "sentence",
+  "day": 37,
+  "seconds": 2.04,
+  "heard": "Julie a une jolie jupe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:eba65a5eae": {
+  "file": "parcours/5be5101c9b1ea18749b2.mp3",
+  "text": "Julie a une jolie jument.",
+  "kind": "variant",
+  "day": 37,
+  "seconds": 1.96,
+  "heard": "Julie a une jolie jument.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5030f52d45": {
+  "file": "parcours/59bec1166ea1a33fa04a.mp3",
+  "text": "Une plume est sur le lit.",
+  "kind": "variant",
+  "day": 38,
+  "seconds": 1.8,
+  "heard": "Une plume est sur le lit.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5292a27b70": {
+  "file": "parcours/d78ed15b3a76efc3ad33.mp3",
+  "text": "Une plume est sur le livre.",
+  "kind": "sentence",
+  "day": 38,
+  "seconds": 1.96,
+  "heard": "Une plume est sur le livre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:78e41494fc": {
+  "file": "parcours/7d42fa079a5360015643.mp3",
+  "text": "Une pluie est sur le livre.",
+  "kind": "variant",
+  "day": 38,
+  "seconds": 1.96,
+  "heard": "Une truit est sur le livre.",
+  "similarity": 0.88,
+  "problems": []
+ },
+ "RS3:13799bfc53": {
+  "file": "parcours/1d0c90ba099e871523b4.mp3",
+  "text": "Le mouton est parti.",
+  "kind": "variant",
+  "day": 39,
+  "seconds": 1.49,
+  "heard": "Le mouton est parti.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6e69479ac0": {
+  "file": "parcours/af56a9cb46c405657400.mp3",
+  "text": "Le mouton est malade.",
+  "kind": "sentence",
+  "day": 39,
+  "seconds": 1.49,
+  "heard": "Le mouton est malade.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a2eec5c9ce": {
+  "file": "parcours/1abf82aae3e4d8539588.mp3",
+  "text": "Le mouton est malin.",
+  "kind": "variant",
+  "day": 39,
+  "seconds": 1.57,
+  "heard": "Le mouton est malin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6ff486a83c": {
+  "file": "parcours/34b773aa3eb287e4dc6f.mp3",
+  "text": "Le lion a dormi sur une dune.",
+  "kind": "sentence",
+  "day": 40,
+  "seconds": 2.12,
+  "heard": "Le lion a dormi sur une dune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9c83ddae5f": {
+  "file": "parcours/caf28bf3d735536f4051.mp3",
+  "text": "Le lion a dormi sous une dune.",
+  "kind": "variant",
+  "day": 40,
+  "seconds": 2.19,
+  "heard": "Le lion a dormi sous une dune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f51414f46f": {
+  "file": "parcours/a0d010b72fd95920dfe7.mp3",
+  "text": "Le lion a dormi sur une lune.",
+  "kind": "variant",
+  "day": 40,
+  "seconds": 2.19,
+  "heard": "Le lion a dormi sur une lune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9a02b66ff4": {
+  "file": "parcours/906dcb53b2fa2d23de4d.mp3",
+  "text": "Un mouton a vu une plume et une prune.",
+  "kind": "sentence",
+  "day": 41,
+  "seconds": 2.77,
+  "heard": "Un mouton a vu une plume et une prune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ae1758824c": {
+  "file": "parcours/0e1169bb315dc326ddbd.mp3",
+  "text": "Un mouton a vu une plume et une pomme.",
+  "kind": "variant",
+  "day": 41,
+  "seconds": 2.77,
+  "heard": "Un mouton a vu une plume et une pomme.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c3c9b0a427": {
+  "file": "parcours/6e321b6f7e82ad59c846.mp3",
+  "text": "Un mouton a vu une pluie et une prune.",
+  "kind": "variant",
+  "day": 41,
+  "seconds": 2.77,
+  "heard": "Un mouton a vu une colie et une prune.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:0dc24c09f7": {
+  "file": "parcours/fbb99b3d44e1fa0a6e2d.mp3",
+  "text": "Le mouton a fini la soupe.",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 1.8,
+  "heard": "Le mouton a fini la soupe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:249cbea103": {
+  "file": "parcours/0b64771d3e71fa53b839.mp3",
+  "text": "Le mouton de Julie est malade.",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 2.04,
+  "heard": "Le mouton de Julie est malade.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2b15cb1d8e": {
+  "file": "parcours/c5bd7e3a24b5729f876f.mp3",
+  "text": "Le mouton a dormi.",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 1.57,
+  "heard": "Le mouton a dormi.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:3f9062aba3": {
+  "file": "parcours/d27ca611fb7ca7760f96.mp3",
+  "text": "Le lion a une prune.",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 1.72,
+  "heard": "Le lion a une prune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4c3feaced6": {
+  "file": "parcours/39117af1114fd940cd58.mp3",
+  "text": "Julie a une soupe.",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 1.72,
+  "heard": "Julie a une soupe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:dd79f2a448": {
+  "file": "parcours/04b0ebc4ccbf4edad2ce.mp3",
+  "text": "Le mouton est ravi.",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 1.72,
+  "heard": "Le mouton est ravie.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:f187be6694": {
+  "file": "parcours/531a79277a527cb8e7ba.mp3",
+  "text": "Il a mal.",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 1.15,
+  "heard": "Il a mal.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:fe582e883f": {
+  "file": "parcours/ff647ea2e4e768fa059d.mp3",
+  "text": "Il a filé sur la dune !",
+  "kind": "sentence",
+  "day": 42,
+  "seconds": 1.72,
+  "heard": "Il a filé sur la dune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7f4742d293": {
+  "file": "parcours/df24a6889fec895b23a2.mp3",
+  "text": "Maman a dansé pour le mouton.",
+  "kind": "variant",
+  "day": 43,
+  "seconds": 2.04,
+  "heard": "Maman a dansé pour le mouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:89dbb4e666": {
+  "file": "parcours/3f99ef77463542f0d49d.mp3",
+  "text": "Mamie a chanté pour le mouton.",
+  "kind": "variant",
+  "day": 43,
+  "seconds": 2.04,
+  "heard": "Manny a chanté pour le mouton.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:c496ef41dc": {
+  "file": "parcours/f243cca6930f42d85f12.mp3",
+  "text": "Maman a chanté pour le mouton.",
+  "kind": "sentence",
+  "day": 43,
+  "seconds": 2.12,
+  "heard": "Maman a chanté pour le mouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:caf6fb47b7": {
+  "file": "parcours/0d99396bbc5c81a878fc.mp3",
+  "text": "Le pantalon de mamie est sur le mouton.",
+  "kind": "variant",
+  "day": 44,
+  "seconds": 2.43,
+  "heard": "Le pantalon de Mamie est sur le mouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:099a4a0050": {
+  "file": "parcours/2210b0879f16b5bd724f.mp3",
+  "text": "Le pantalon de maman est sur le mouton.",
+  "kind": "sentence",
+  "day": 44,
+  "seconds": 2.35,
+  "heard": "Le pantalon de maman est sur le mouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f02dc28d05": {
+  "file": "parcours/48b02749c873d911af46.mp3",
+  "text": "Le pantalon de maman est sous le mouton.",
+  "kind": "variant",
+  "day": 44,
+  "seconds": 2.43,
+  "heard": "Le pantalon de maman est sous le mouton.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0326537c19": {
+  "file": "parcours/2045407005ae733e00ef.mp3",
+  "text": "Momo est sur le canapé avec Lulu.",
+  "kind": "sentence",
+  "day": 45,
+  "seconds": 2.35,
+  "heard": "Momo est sur le canapé avec l'ugue.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:a15c1850ba": {
+  "file": "parcours/74272badaa54054c8324.mp3",
+  "text": "Momo est sous le canapé avec Lulu.",
+  "kind": "variant",
+  "day": 45,
+  "seconds": 2.27,
+  "heard": "Momo est sous le canapé avec Lulu.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bc77b21f66": {
+  "file": "parcours/46db07f61abc98f5113b.mp3",
+  "text": "Momo est sur le canapé avec Lili.",
+  "kind": "variant",
+  "day": 45,
+  "seconds": 2.19,
+  "heard": "Momo est sur le canapé avec Lily.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:05216fcdc0": {
+  "file": "parcours/ad54801ceecdfa6041b7.mp3",
+  "text": "Le cochon a caché le café.",
+  "kind": "sentence",
+  "day": 46,
+  "seconds": 2.04,
+  "heard": "Le cochon a caché le cassé.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:a1c0e53415": {
+  "file": "parcours/e55be387c133ea878884.mp3",
+  "text": "Le cochon a lâché le café.",
+  "kind": "variant",
+  "day": 46,
+  "seconds": 2.12,
+  "heard": "Le cochon a lâché le café.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ed29055f56": {
+  "file": "parcours/c91a1e88ecfe925ea0e8.mp3",
+  "text": "Le cochon a caché le cadeau.",
+  "kind": "variant",
+  "day": 46,
+  "seconds": 2.04,
+  "heard": "Le cochon a caché le cadeau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:36a4257c33": {
+  "file": "parcours/52728696c92d923008bd.mp3",
+  "text": "Un lutin a couru sur le chemin.",
+  "kind": "variant",
+  "day": 47,
+  "seconds": 2.04,
+  "heard": "Un luthin a couru sur le chemin.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:3c439b6081": {
+  "file": "parcours/aaefe9b1c906e8e6fae2.mp3",
+  "text": "Un lapin a roulé sur le chemin.",
+  "kind": "variant",
+  "day": 47,
+  "seconds": 2.04,
+  "heard": "Un lapin a roulé sur le chemin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:91d4515fd8": {
+  "file": "parcours/b68eded06bb93a309bbd.mp3",
+  "text": "Un lapin a couru sur le chemin.",
+  "kind": "sentence",
+  "day": 47,
+  "seconds": 2.04,
+  "heard": "Un lapin a couru sur le chemin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:03ef16bf61": {
+  "file": "parcours/c286107ceafae67919e7.mp3",
+  "text": "Le lutin a vu un lion.",
+  "kind": "variant",
+  "day": 48,
+  "seconds": 1.88,
+  "heard": "Le lutin a vu un lion.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:1ae337389a": {
+  "file": "parcours/bf0d60a357ac2d4aef1e.mp3",
+  "text": "Le lutin a vu un lapin.",
+  "kind": "sentence",
+  "day": 48,
+  "seconds": 1.88,
+  "heard": "Le lutin a vu un lapin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2be00aec76": {
+  "file": "parcours/01838d747304a9b1d5df.mp3",
+  "text": "Le lapin a chanté sur le chemin.",
+  "kind": "variant",
+  "day": 48,
+  "seconds": 2.12,
+  "heard": "Le lapin a chanté sur le chemin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5ac5d702e7": {
+  "file": "parcours/42596132e8a5e0c3984f.mp3",
+  "text": "Le lutin a vu un sapin.",
+  "kind": "variant",
+  "day": 48,
+  "seconds": 2.04,
+  "heard": "Le lutin a vu au sapeur.",
+  "similarity": 0.84,
+  "problems": []
+ },
+ "RS3:d1ddf3b687": {
+  "file": "parcours/b2861f17576f2d6031c2.mp3",
+  "text": "Le lapin a filé sur le chemin.",
+  "kind": "sentence",
+  "day": 48,
+  "seconds": 2.04,
+  "heard": "Le lapin a filé sur le chemin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ee4a4096b9": {
+  "file": "parcours/c9e4fc94a818f04012e5.mp3",
+  "text": "Le lapin a filé sur le moulin.",
+  "kind": "variant",
+  "day": 48,
+  "seconds": 2.12,
+  "heard": "Le latin a filé sur le moule.",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "RS3:637a74d568": {
+  "file": "parcours/355c97a9d5091a5eaf8e.mp3",
+  "text": "Le bébé a une cabane.",
+  "kind": "variant",
+  "day": 49,
+  "seconds": 1.72,
+  "heard": "Le bébé a une cabane.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8e557646b1": {
+  "file": "parcours/1bc00c3e5a5474dab8ce.mp3",
+  "text": "Le bébé a une baleine.",
+  "kind": "variant",
+  "day": 49,
+  "seconds": 1.96,
+  "heard": "Le bébé a une baleine.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c5a1fd9459": {
+  "file": "parcours/d98bca7e62ca1cc40ea6.mp3",
+  "text": "Le bébé a une banane.",
+  "kind": "sentence",
+  "day": 49,
+  "seconds": 1.8,
+  "heard": "Le bébé a une banane.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:24c91bdd71": {
+  "file": "parcours/f20e30e98fda62c9b097.mp3",
+  "text": "Le bébé a un dé et une banane.",
+  "kind": "sentence",
+  "day": 50,
+  "seconds": 2.51,
+  "heard": "Le bébé a un dé et une balane.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:960c99bf92": {
+  "file": "parcours/6c967bc9774fdfc795dc.mp3",
+  "text": "Le bébé a un bol et une banane.",
+  "kind": "variant",
+  "day": 50,
+  "seconds": 2.43,
+  "heard": "Le bébé a un bol et une banane.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:cc93be4030": {
+  "file": "parcours/8c6785b6ed303176918e.mp3",
+  "text": "Le bébé a un dé et une cabane.",
+  "kind": "variant",
+  "day": 50,
+  "seconds": 2.51,
+  "heard": "Le Dd à 1d et une cabane.",
+  "similarity": 0.77,
+  "problems": []
+ },
+ "RS3:2f3d142ed8": {
+  "file": "parcours/019956137478030725d3.mp3",
+  "text": "Un crabe est sur la table.",
+  "kind": "sentence",
+  "day": 51,
+  "seconds": 2.04,
+  "heard": "Un crabe est sur la table.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:32600f951e": {
+  "file": "parcours/8781111ed431f504ba65.mp3",
+  "text": "Un crabe est sous la table.",
+  "kind": "variant",
+  "day": 51,
+  "seconds": 1.88,
+  "heard": "Un crab est sous la table.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:6cb5a6d7f4": {
+  "file": "parcours/a6957494d532311a6254.mp3",
+  "text": "Un crabe est sur la tarte.",
+  "kind": "variant",
+  "day": 51,
+  "seconds": 1.72,
+  "heard": "Un crabe est sur la tarte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:02ad4c9030": {
+  "file": "parcours/8745afc346037f36de66.mp3",
+  "text": "Le crocodile a une crevette.",
+  "kind": "variant",
+  "day": 52,
+  "seconds": 2.12,
+  "heard": "Le crocodile a une crevette.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:683e5b937a": {
+  "file": "parcours/00f18b466a06ba062c20.mp3",
+  "text": "Elle est drôle !",
+  "kind": "variant",
+  "day": 52,
+  "seconds": 1.07,
+  "heard": "Elle est drôle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2f0cdf6697": {
+  "file": "parcours/4a081609660b92cec565.mp3",
+  "text": "Il est drôle !",
+  "kind": "sentence",
+  "day": 52,
+  "seconds": 1.15,
+  "heard": "Il est drôle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:72305ef112": {
+  "file": "parcours/2f3901367dc323242541.mp3",
+  "text": "Le crocodile a une carotte.",
+  "kind": "variant",
+  "day": 52,
+  "seconds": 2.04,
+  "heard": "Le crocodile a une carotte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:74ddcb06a7": {
+  "file": "parcours/4637c083a93237585358.mp3",
+  "text": "Il est gros !",
+  "kind": "variant",
+  "day": 52,
+  "seconds": 1.49,
+  "heard": "Il est gros.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e3a6cfede0": {
+  "file": "parcours/2ab8291f14df185feef4.mp3",
+  "text": "Le crocodile a une cravate.",
+  "kind": "sentence",
+  "day": 52,
+  "seconds": 2.04,
+  "heard": "Le crocodile a une cravate.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4ae4ce2e33": {
+  "file": "parcours/caf2569e473b9c288d20.mp3",
+  "text": "des chats",
+  "kind": "oral",
+  "day": 53,
+  "seconds": 0.84,
+  "heard": "Des chars",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "RS3:87668ef6d4": {
+  "file": "parcours/76ba68f129893434d1ef.mp3",
+  "text": "Le petit rat dort sur le tapis.",
+  "kind": "variant",
+  "day": 53,
+  "seconds": 2.12,
+  "heard": "Le petit rat dort sur le tapis.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:958d041f47": {
+  "file": "parcours/17801225777e35cd2b9e.mp3",
+  "text": "un chat",
+  "kind": "oral",
+  "day": 53,
+  "seconds": 0.91,
+  "heard": "Un chac.",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "RS3:9a4e6a9bfe": {
+  "file": "parcours/75895d3caf21caef2d8f.mp3",
+  "text": "Le petit chat dort sur le tapis.",
+  "kind": "sentence",
+  "day": 53,
+  "seconds": 2.12,
+  "heard": "Le petit chat dort sur le tapis.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c50b3e1da8": {
+  "file": "parcours/f16162950fcfad668e18.mp3",
+  "text": "un ami",
+  "kind": "oral",
+  "day": 53,
+  "seconds": 0.91,
+  "heard": "Un ami.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f39a2f2567": {
+  "file": "parcours/0ac3a826c667fe5df799.mp3",
+  "text": "Le petit chat dort sous le tapis.",
+  "kind": "variant",
+  "day": 53,
+  "seconds": 2.19,
+  "heard": "Le petit chat dort sous le tapis.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0042689b04": {
+  "file": "parcours/fcbcafabe3b8abc60b75.mp3",
+  "text": "Un loup arrive !",
+  "kind": "oral",
+  "day": 54,
+  "seconds": 1.31,
+  "heard": "Un loup arrive.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:213d62b883": {
+  "file": "parcours/86cb1dc835f238104adc.mp3",
+  "text": "C'est un loup !",
+  "kind": "sentence",
+  "day": 54,
+  "seconds": 1.15,
+  "heard": "C'est un loup !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:34f31cf597": {
+  "file": "parcours/a32ee44b567c87b0e87e.mp3",
+  "text": "Les lutins sont dans la cabane.",
+  "kind": "variant",
+  "day": 54,
+  "seconds": 1.88,
+  "heard": "Les lutins sont dans la cabane.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:592187890b": {
+  "file": "parcours/b06f9101c9f2be8226f3.mp3",
+  "text": "C'est un chou !",
+  "kind": "variant",
+  "day": 54,
+  "seconds": 1.07,
+  "heard": "C'est en chou.",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "RS3:907641fc1c": {
+  "file": "parcours/5599b73496534659bae7.mp3",
+  "text": "C'est un lion !",
+  "kind": "variant",
+  "day": 54,
+  "seconds": 1.15,
+  "heard": "C'est un lion.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8f44a4a109": {
+  "file": "parcours/9685122ff6488ade9cc8.mp3",
+  "text": "Les lapins sont dans le jardin.",
+  "kind": "oral",
+  "day": 54,
+  "seconds": 1.88,
+  "heard": "Les lapins sont dans le jardin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bf3248d5b4": {
+  "file": "parcours/8af13bf079f5d2b0ae96.mp3",
+  "text": "Les lapins sont dans la cabane.",
+  "kind": "sentence",
+  "day": 54,
+  "seconds": 1.88,
+  "heard": "Les lapins sont dans la cabane.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d186e7d03c": {
+  "file": "parcours/12f67d2a88f2697f3d30.mp3",
+  "text": "Les lapins sont dans la cabine.",
+  "kind": "variant",
+  "day": 54,
+  "seconds": 1.72,
+  "heard": "Les latins sont dans la cabine.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:34f4f81810": {
+  "file": "parcours/f182275252a2fc302fbe.mp3",
+  "text": "C'est fou !",
+  "kind": "variant",
+  "day": 55,
+  "seconds": 1.07,
+  "heard": "C'est fou !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:42a9ada841": {
+  "file": "parcours/48a0c527e3b77b770897.mp3",
+  "text": "Les souris sont sur le canapé.",
+  "kind": "sentence",
+  "day": 55,
+  "seconds": 1.88,
+  "heard": "Les souris sont sur le canapé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:570113e141": {
+  "file": "parcours/e53aa522750522282e48.mp3",
+  "text": "Les souris sont sur le tapis.",
+  "kind": "variant",
+  "day": 55,
+  "seconds": 1.88,
+  "heard": "Les souris sont sur le tapis.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e7e9faed1f": {
+  "file": "parcours/dc4aad2973d48e5ed724.mp3",
+  "text": "C'est drôle !",
+  "kind": "sentence",
+  "day": 55,
+  "seconds": 0.99,
+  "heard": "Fédereaux",
+  "similarity": 0.3,
+  "problems": [
+   "heard « Fédereaux »"
+  ]
+ },
+ "RS3:f0b5fefdcd": {
+  "file": "parcours/231ca4f9e53267d54f41.mp3",
+  "text": "C'est dur !",
+  "kind": "variant",
+  "day": 55,
+  "seconds": 1.23,
+  "heard": "C'est dur.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f316d009bf": {
+  "file": "parcours/5f5068593895eea52b54.mp3",
+  "text": "Les souris sont sous le canapé.",
+  "kind": "variant",
+  "day": 55,
+  "seconds": 1.96,
+  "heard": "Les souris sont sous le canapé.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0acbf1e8d5": {
+  "file": "parcours/d55be72f11432d4e0684.mp3",
+  "text": "Le loup a un petit bol.",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 1.72,
+  "heard": "Le loup a un petit bol.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:39ad54e33a": {
+  "file": "parcours/c576a4d4be8e5f274742.mp3",
+  "text": "Les lapins ont ri.",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 1.57,
+  "heard": "Les latins ont ri.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:3a5820bfc1": {
+  "file": "parcours/25b207ad7884d275d953.mp3",
+  "text": "Les petits lapins sont dans la cabane.",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 2.04,
+  "heard": "Les petits lapins sont dans la cabane.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:84bf061d7f": {
+  "file": "parcours/d7f5b310af0bb4291ca6.mp3",
+  "text": "Il a du sucre ?",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 1.07,
+  "heard": "Il a du sucre ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4f2ec63d85": {
+  "file": "parcours/0f53331382d8e6a9e9a4.mp3",
+  "text": "Toc, toc, toc !",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 1.23,
+  "heard": "Toc toc toc",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c4e704ab69": {
+  "file": "parcours/3e107bf79c90019403ec.mp3",
+  "text": "Le loup a dîné avec les lapins.",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 2.04,
+  "heard": "Le loup a dîné avec les lapins.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e617570c88": {
+  "file": "parcours/d5736fa0ff966f2a5191.mp3",
+  "text": "C'est le loup !",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 1.15,
+  "heard": "c'est le loup",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f8d36a041a": {
+  "file": "parcours/b85c43b5d66a8eda8b08.mp3",
+  "text": "Les lapins sont cachés.",
+  "kind": "sentence",
+  "day": 56,
+  "seconds": 1.49,
+  "heard": "Les lapins sont cachés.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6af9e0dd4d": {
+  "file": "parcours/6c286ad691aefb5b2d55.mp3",
+  "text": "Le tigre a un gros gant.",
+  "kind": "variant",
+  "day": 57,
+  "seconds": 1.88,
+  "heard": "Le tigre a un gros gant.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8f58883639": {
+  "file": "parcours/dc4cf40cf184bd2ff65e.mp3",
+  "text": "Le tigre a un grand gâteau.",
+  "kind": "variant",
+  "day": 57,
+  "seconds": 2.12,
+  "heard": "Le tigre a un grand gâteau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:93de30fcac": {
+  "file": "parcours/c0597cb0c02940ac5ed3.mp3",
+  "text": "Le tigre a un grand gant.",
+  "kind": "sentence",
+  "day": 57,
+  "seconds": 2.04,
+  "heard": "Le tigre a un grand gant.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0945e1a70e": {
+  "file": "parcours/a1a99bbe9b0cfa977fb1.mp3",
+  "text": "Qui a piqué le masque ?",
+  "kind": "sentence",
+  "day": 58,
+  "seconds": 1.49,
+  "heard": "Qui a piqué le masque ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:42afa49bf4": {
+  "file": "parcours/e6cdcc307f3a94476baa.mp3",
+  "text": "Qui a piqué le casque ?",
+  "kind": "variant",
+  "day": 58,
+  "seconds": 1.49,
+  "heard": "Qui a piqué le casque ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:698a312d97": {
+  "file": "parcours/6151e17f310de7cf86ee.mp3",
+  "text": "Qui a caché le masque ?",
+  "kind": "variant",
+  "day": 58,
+  "seconds": 1.49,
+  "heard": "Qui a caché le masque ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7fcc713cd8": {
+  "file": "parcours/201952e4c3095cdd2447.mp3",
+  "text": "C'est un moulin !",
+  "kind": "variant",
+  "day": 58,
+  "seconds": 1.15,
+  "heard": "C'est un moulin !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:74683d47cd": {
+  "file": "parcours/6d3742583db543b40d00.mp3",
+  "text": "C'est un moustique !",
+  "kind": "sentence",
+  "day": 58,
+  "seconds": 1.31,
+  "heard": "C'est un moustique !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ba7ceedb46": {
+  "file": "parcours/81ffdd9678e1067ce686.mp3",
+  "text": "C'est un mouton !",
+  "kind": "variant",
+  "day": 58,
+  "seconds": 1.15,
+  "heard": "C'est un mouton !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2e108331fb": {
+  "file": "parcours/cfcb46efe601d709d12d.mp3",
+  "text": "Le roi a une voile noire.",
+  "kind": "variant",
+  "day": 59,
+  "seconds": 2.04,
+  "heard": "Le roi a une voile noire.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:827e011d5e": {
+  "file": "parcours/16f9221666cd1f340a97.mp3",
+  "text": "Le roi a une voiture neuve.",
+  "kind": "variant",
+  "day": 59,
+  "seconds": 2.04,
+  "heard": "Le roi a une voiture neuve.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b02975f714": {
+  "file": "parcours/7c33616f8c950d0423a1.mp3",
+  "text": "Le roi a une voiture noire.",
+  "kind": "sentence",
+  "day": 59,
+  "seconds": 2.04,
+  "heard": "Le roi a une voiture noire.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:66595867ea": {
+  "file": "parcours/84825fd4eb934162ca49.mp3",
+  "text": "Trois rois sont sous la voiture.",
+  "kind": "variant",
+  "day": 60,
+  "seconds": 1.96,
+  "heard": "Trois Rois sont sous la voiture.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c3076aafc7": {
+  "file": "parcours/1d0c273574035ff951ad.mp3",
+  "text": "Trois rois sont dans la voiture.",
+  "kind": "sentence",
+  "day": 60,
+  "seconds": 1.88,
+  "heard": "Trois Rois sont dans la voiture.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c86c48c7bf": {
+  "file": "parcours/4c2bf01094497ae4b151.mp3",
+  "text": "Trois rats sont dans la voiture.",
+  "kind": "variant",
+  "day": 60,
+  "seconds": 2.04,
+  "heard": "Trois rats sombrant la voiture.",
+  "similarity": 0.85,
+  "problems": []
+ },
+ "RS3:3fdbc9e5e0": {
+  "file": "parcours/99903b7ba82cad4bbc97.mp3",
+  "text": "La chèvre est à la mer.",
+  "kind": "variant",
+  "day": 61,
+  "seconds": 1.72,
+  "heard": "La chèvre est à la mer.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5a55edfdbc": {
+  "file": "parcours/3ce721e1b262e139228f.mp3",
+  "text": "La chèvre est à la fête.",
+  "kind": "sentence",
+  "day": 61,
+  "seconds": 1.72,
+  "heard": "La chèvre est à la fête.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5ad01a5b3c": {
+  "file": "parcours/9acf439ee2f69df3a056.mp3",
+  "text": "La chèvre est à la ferme.",
+  "kind": "variant",
+  "day": 61,
+  "seconds": 1.8,
+  "heard": "La chèvre est à la ferme.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6dd5265d81": {
+  "file": "parcours/1ca8e1d326a94163c4b6.mp3",
+  "text": "Le père de Momo a une crêpe sur la tête.",
+  "kind": "sentence",
+  "day": 62,
+  "seconds": 2.51,
+  "heard": "Le père de Momo a une crêpe sur la tête.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a7e224b2c4": {
+  "file": "parcours/b49688e3a4c79f13484a.mp3",
+  "text": "Le frère de Momo a une crêpe sur la tête.",
+  "kind": "variant",
+  "day": 62,
+  "seconds": 2.59,
+  "heard": "Le frère de Momo a une crêpe sur la tête.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d32aa18e0e": {
+  "file": "parcours/3cf08db34b97d0d0e4c2.mp3",
+  "text": "Le père de Momo a une crêpe sur la table.",
+  "kind": "variant",
+  "day": 62,
+  "seconds": 2.51,
+  "heard": "Le père de Momo a une crêpe sur la table.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:409f3498ce": {
+  "file": "parcours/f4d28b40f2dd45f76c6e.mp3",
+  "text": "Elle a une belle poire.",
+  "kind": "variant",
+  "day": 63,
+  "seconds": 1.57,
+  "heard": "Elle a une belle poire.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5ff380cec8": {
+  "file": "parcours/de7be06e613b85074788.mp3",
+  "text": "Elle a une belle pelle.",
+  "kind": "variant",
+  "day": 63,
+  "seconds": 1.65,
+  "heard": "Elle a une belle peine.",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "RS3:fda088c8ed": {
+  "file": "parcours/5dbfc1fee5a01d2677fb.mp3",
+  "text": "Elle a une belle pomme.",
+  "kind": "sentence",
+  "day": 63,
+  "seconds": 1.57,
+  "heard": "Elle a une belle pomme.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:51ebc74cec": {
+  "file": "parcours/69ae2b680f6953623596.mp3",
+  "text": "Elle va à la ferme.",
+  "kind": "variant",
+  "day": 64,
+  "seconds": 1.41,
+  "heard": "Elle va à la ferme.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:80a4553d91": {
+  "file": "parcours/63a9867207c7ede3e4b1.mp3",
+  "text": "Elle va à la mer.",
+  "kind": "sentence",
+  "day": 64,
+  "seconds": 1.31,
+  "heard": "Elle va à la mer.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:cc570ff7c5": {
+  "file": "parcours/0c351912692baa61133c.mp3",
+  "text": "Elle a une pomme et une balle.",
+  "kind": "variant",
+  "day": 64,
+  "seconds": 2.04,
+  "heard": "Elle a une pomme et une balle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e2345de7fa": {
+  "file": "parcours/4b82b06c51261279a581.mp3",
+  "text": "Elle va à la mare.",
+  "kind": "variant",
+  "day": 64,
+  "seconds": 1.31,
+  "heard": "Elle va à la marche.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:ec7c510455": {
+  "file": "parcours/b7c9d4a7cf9e24da309b.mp3",
+  "text": "Elle a une pelle et une bulle.",
+  "kind": "variant",
+  "day": 64,
+  "seconds": 1.96,
+  "heard": "Elle a une telle et une bulle.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:f3b427abde": {
+  "file": "parcours/c98198b17f914afa425a.mp3",
+  "text": "Elle a une pelle et une balle.",
+  "kind": "sentence",
+  "day": 64,
+  "seconds": 2.04,
+  "heard": "Elle a une telle et une balle.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:29e40a78c5": {
+  "file": "parcours/ae7844b5f9c1cea9c6c2.mp3",
+  "text": "L'autruche saute sur une moto jaune.",
+  "kind": "variant",
+  "day": 65,
+  "seconds": 2.27,
+  "heard": "L'autruche saute sur une moto jaune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2f18f1d74e": {
+  "file": "parcours/af4f5f8e8f589c37b104.mp3",
+  "text": "L'autruche monte sur une auto jaune.",
+  "kind": "variant",
+  "day": 65,
+  "seconds": 2.12,
+  "heard": "L'autruche monte sur une auto jaune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ceaeaec379": {
+  "file": "parcours/0dd7da9b15543f5080c1.mp3",
+  "text": "L'autruche saute sur une auto jaune.",
+  "kind": "sentence",
+  "day": 65,
+  "seconds": 2.27,
+  "heard": "L'autruche saute sur une auto jaune.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:622526ad77": {
+  "file": "parcours/ac9e0a6dd6261bf88691.mp3",
+  "text": "Elle saute dans la mare.",
+  "kind": "sentence",
+  "day": 66,
+  "seconds": 1.41,
+  "heard": "elle saute dans la marre.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:b51bc2358a": {
+  "file": "parcours/383a5a5454b12442d8be.mp3",
+  "text": "La taupe a chaud.",
+  "kind": "sentence",
+  "day": 66,
+  "seconds": 1.41,
+  "heard": "La taupe a chaud.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6fcf915c1d": {
+  "file": "parcours/89802f83830cc944bb2c.mp3",
+  "text": "La poule a chaud.",
+  "kind": "variant",
+  "day": 66,
+  "seconds": 1.41,
+  "heard": "La tour à chaud.",
+  "similarity": 0.77,
+  "problems": []
+ },
+ "RS3:bb7caf7b8c": {
+  "file": "parcours/6e2b0e4b257e9767b2e7.mp3",
+  "text": "La taupe a froid.",
+  "kind": "variant",
+  "day": 66,
+  "seconds": 1.65,
+  "heard": "La taupe à froid",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:f10b7d6127": {
+  "file": "parcours/ef5079d91d2db9ddd05f.mp3",
+  "text": "Elle saute dans la gare.",
+  "kind": "variant",
+  "day": 66,
+  "seconds": 1.41,
+  "heard": "Elle saute dans la gare.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e5c9530c3a": {
+  "file": "parcours/40df0d0cb3223ae317e4.mp3",
+  "text": "Elle saute dans la mer.",
+  "kind": "variant",
+  "day": 66,
+  "seconds": 1.57,
+  "heard": "Elle saute dans la mer.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:237fab824e": {
+  "file": "parcours/91a72e6bc37610661ee2.mp3",
+  "text": "Le serpent entre dans la tour.",
+  "kind": "variant",
+  "day": 67,
+  "seconds": 2.12,
+  "heard": "Le serpent entre dans la tour.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:1afe3ed21a": {
+  "file": "parcours/ac0c5c27157661521c2b.mp3",
+  "text": "Le serpent rentre dans la tente.",
+  "kind": "variant",
+  "day": 67,
+  "seconds": 2.12,
+  "heard": "Le serpent rentre dans la tente.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a9a577351e": {
+  "file": "parcours/4602ece7517f7dbefe26.mp3",
+  "text": "Le serpent entre dans la tente.",
+  "kind": "sentence",
+  "day": 67,
+  "seconds": 2.12,
+  "heard": "Le serpent entre dans la tente.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:08e8724551": {
+  "file": "parcours/6bacface13d16b7206e3.mp3",
+  "text": "Le vent souffle sur la tente.",
+  "kind": "sentence",
+  "day": 68,
+  "seconds": 1.96,
+  "heard": "Le vent souffle sur la tente.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0d16f85812": {
+  "file": "parcours/026bce8ff5129cae23f7.mp3",
+  "text": "Les éléphants ont froid.",
+  "kind": "variant",
+  "day": 68,
+  "seconds": 1.88,
+  "heard": "Les éléphants ont froid.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6c0c026893": {
+  "file": "parcours/3643b89b8cbaf826cf1f.mp3",
+  "text": "Les enfants ont faim.",
+  "kind": "variant",
+  "day": 68,
+  "seconds": 1.57,
+  "heard": "Les enfants ont faim.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:20ad6f893d": {
+  "file": "parcours/7f582ccaa8c049cac83b.mp3",
+  "text": "Le vent souffle sur la tête.",
+  "kind": "variant",
+  "day": 68,
+  "seconds": 1.88,
+  "heard": "Le vent souffle sur la tête.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:92b2257d5a": {
+  "file": "parcours/af975a11430ef64a3d61.mp3",
+  "text": "Les enfants ont froid.",
+  "kind": "sentence",
+  "day": 68,
+  "seconds": 1.65,
+  "heard": "Les enfants ont froid.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e00a3abeab": {
+  "file": "parcours/07b73bf523bcfb63f38a.mp3",
+  "text": "Le vent souffle.",
+  "kind": "oral",
+  "day": 68,
+  "seconds": 1.57,
+  "heard": "Le vent souffle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f84c13923b": {
+  "file": "parcours/8a82bfb40013ff8f5918.mp3",
+  "text": "Le vent souffle sous la tente.",
+  "kind": "variant",
+  "day": 68,
+  "seconds": 1.96,
+  "heard": "Le vent souffle sous la tente.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2de02f389f": {
+  "file": "parcours/6312c7ba8a5cfd961bd1.mp3",
+  "text": "Il est très fort.",
+  "kind": "variant",
+  "day": 69,
+  "seconds": 1.31,
+  "heard": "Il est très fort.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4ef4a57429": {
+  "file": "parcours/bca293c87862ca756c14.mp3",
+  "text": "Un enfant a perdu une tente.",
+  "kind": "variant",
+  "day": 69,
+  "seconds": 2.04,
+  "heard": "Un enfant a perdu une tente.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:cde2e9e395": {
+  "file": "parcours/9c53576dfb307cd20776.mp3",
+  "text": "Un enfant a perdu une dent.",
+  "kind": "sentence",
+  "day": 69,
+  "seconds": 1.88,
+  "heard": "Un enfant a perdu une dent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d065e23747": {
+  "file": "parcours/d3b1b6eb9d5dbb7d0c8f.mp3",
+  "text": "Il est très fier.",
+  "kind": "sentence",
+  "day": 69,
+  "seconds": 1.31,
+  "heard": "Il est très fier.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d293fdd360": {
+  "file": "parcours/cb7c63d052212f886965.mp3",
+  "text": "Un éléphant a perdu une dent.",
+  "kind": "variant",
+  "day": 69,
+  "seconds": 1.96,
+  "heard": "Un éléphant a perdu une dent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f2fb66e429": {
+  "file": "parcours/8a6ff4c23969062e62cf.mp3",
+  "text": "Il est très vieux.",
+  "kind": "variant",
+  "day": 69,
+  "seconds": 1.41,
+  "heard": "Il est très vieux.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2309eedcff": {
+  "file": "parcours/8b039f49207a1dcce587.mp3",
+  "text": "C'est la fête !",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.41,
+  "heard": "C'est la fête !",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:03755e8add": {
+  "file": "parcours/315cb467ba12455ef3cf.mp3",
+  "text": "Le tigre a une crêpe.",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.8,
+  "heard": "Le tigre a une crêpe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:51283ad207": {
+  "file": "parcours/a0683ab7fa982d577da7.mp3",
+  "text": "La chèvre a une belle robe.",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.96,
+  "heard": "La chèvre a une belle robe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2bbbb588ce": {
+  "file": "parcours/a43055ebba0689ba4ebe.mp3",
+  "text": "Le vent souffle sur les tentes.",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.96,
+  "heard": "Le vent souffle sur les tentes.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8dae455f53": {
+  "file": "parcours/62775cf0c4c1886d87e0.mp3",
+  "text": "Le roi arrive en voiture.",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.8,
+  "heard": "Le roi arrive en voiture.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c62244ee72": {
+  "file": "parcours/b564fe8a401e4520e4de.mp3",
+  "text": "Quelle belle fête !",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.57,
+  "heard": "Quel bel fête !",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:9e97896b22": {
+  "file": "parcours/bb389c3f0f49af9e80e5.mp3",
+  "text": "Les enfants ont une pomme.",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.88,
+  "heard": "Les enfants ont une pomme.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:da45c3495b": {
+  "file": "parcours/8b1752f721630ea20640.mp3",
+  "text": "L'autruche saute.",
+  "kind": "sentence",
+  "day": 70,
+  "seconds": 1.41,
+  "heard": "L'Autruche saute",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:644ea0807f": {
+  "file": "parcours/41414ce7b9b50f9b2131.mp3",
+  "text": "La reine aime le lait.",
+  "kind": "sentence",
+  "day": 71,
+  "seconds": 1.65,
+  "heard": "La reine aime le lait.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e50edf8a1f": {
+  "file": "parcours/39ff8b483a6e3f29d44f.mp3",
+  "text": "La reine aime le lit.",
+  "kind": "variant",
+  "day": 71,
+  "seconds": 1.72,
+  "heard": "La reine aime le lit.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4ceb4de8a6": {
+  "file": "parcours/aea198262d3b4641ac4f.mp3",
+  "text": "La reine aime le lac.",
+  "kind": "variant",
+  "day": 71,
+  "seconds": 1.72,
+  "heard": "L'arène aime le lac.",
+  "similarity": 0.87,
+  "problems": []
+ },
+ "RS3:226235465b": {
+  "file": "parcours/83b2244153ce66645dc9.mp3",
+  "text": "Elle aime la terre.",
+  "kind": "variant",
+  "day": 72,
+  "seconds": 1.31,
+  "heard": "El Mlatère",
+  "similarity": 0.64,
+  "problems": [
+   "heard « El Mlatère »"
+  ]
+ },
+ "RS3:26382b208f": {
+  "file": "parcours/061b9e99fd479c11bf82.mp3",
+  "text": "La baleine est très grosse.",
+  "kind": "variant",
+  "day": 72,
+  "seconds": 1.96,
+  "heard": "La baleine est très grosse.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:30ee05b9dd": {
+  "file": "parcours/04e6b17fb7f037212dfe.mp3",
+  "text": "La baleine est très grande.",
+  "kind": "sentence",
+  "day": 72,
+  "seconds": 1.96,
+  "heard": "La baleine est très grande.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ad81f9e759": {
+  "file": "parcours/bf42ea25d5008674125d.mp3",
+  "text": "Elle aime la mer.",
+  "kind": "sentence",
+  "day": 72,
+  "seconds": 1.23,
+  "heard": "Elle aime la mer.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b56b31e762": {
+  "file": "parcours/f915d424db66cba439ce.mp3",
+  "text": "La baleine est très lente.",
+  "kind": "variant",
+  "day": 72,
+  "seconds": 1.96,
+  "heard": "La baleine est très lente.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ffc85d4365": {
+  "file": "parcours/283dabd3f370ffca5c83.mp3",
+  "text": "Elle aime la mare.",
+  "kind": "variant",
+  "day": 72,
+  "seconds": 1.41,
+  "heard": "Elle aime la marre.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:4902c11293": {
+  "file": "parcours/c5c8766490c4d7845386.mp3",
+  "text": "Le roi a un beau chapeau.",
+  "kind": "sentence",
+  "day": 73,
+  "seconds": 1.88,
+  "heard": "Le roi a un beau chapeau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8ee6a9f4fd": {
+  "file": "parcours/457c027c2db450e3034e.mp3",
+  "text": "Le roi a un beau château.",
+  "kind": "variant",
+  "day": 73,
+  "seconds": 1.88,
+  "heard": "Le roi a un beau château.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d82b2ded16": {
+  "file": "parcours/d18e0bc8b05122824f4f.mp3",
+  "text": "Le roi a un beau gâteau.",
+  "kind": "variant",
+  "day": 73,
+  "seconds": 2.04,
+  "heard": "Le roi a un beau gâteau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:3077feb414": {
+  "file": "parcours/bd3216b2436e1b991a6b.mp3",
+  "text": "Le gâteau est sur l'eau.",
+  "kind": "variant",
+  "day": 74,
+  "seconds": 1.57,
+  "heard": "Le gâteau est sur l'eau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:81143d64fe": {
+  "file": "parcours/12c0ca547d1507e8143c.mp3",
+  "text": "Le gâteau est beau.",
+  "kind": "variant",
+  "day": 74,
+  "seconds": 1.49,
+  "heard": "Le gâteau est beau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:973fca3436": {
+  "file": "parcours/4ce3c9bad0043248a61b.mp3",
+  "text": "Le bateau est sur l'eau.",
+  "kind": "sentence",
+  "day": 74,
+  "seconds": 1.49,
+  "heard": "Le bateau est sur l'eau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9b1720c0ec": {
+  "file": "parcours/ff3cf7166e7817e7621a.mp3",
+  "text": "Le château est beau.",
+  "kind": "sentence",
+  "day": 74,
+  "seconds": 1.57,
+  "heard": "Le château est beau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a45e614e6c": {
+  "file": "parcours/130632dd5ad3e9823b59.mp3",
+  "text": "Le bateau est sous l'eau.",
+  "kind": "variant",
+  "day": 74,
+  "seconds": 1.57,
+  "heard": "Le bateau est sous l'eau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:cd6b874698": {
+  "file": "parcours/72bb487f790dfb4defab.mp3",
+  "text": "Le chapeau est beau.",
+  "kind": "variant",
+  "day": 74,
+  "seconds": 1.49,
+  "heard": "Le chapeau est beau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:3fa7f717e2": {
+  "file": "parcours/f0f433834105e73dde98.mp3",
+  "text": "Un oiseau est sous la maison.",
+  "kind": "variant",
+  "day": 75,
+  "seconds": 1.88,
+  "heard": "Un oiseau est sous la maison.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7b923ea682": {
+  "file": "parcours/0bb7ea2520d35dc43254.mp3",
+  "text": "Un oiseau est sur la maison.",
+  "kind": "sentence",
+  "day": 75,
+  "seconds": 1.8,
+  "heard": "Un oiseau est sur la maison.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bd62135f8e": {
+  "file": "parcours/51e4f0f228cf3b923717.mp3",
+  "text": "Un oiseau est sur la mousse.",
+  "kind": "variant",
+  "day": 75,
+  "seconds": 1.96,
+  "heard": "Un oiseau est sur la mousse.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:12550c70e9": {
+  "file": "parcours/88710edfa5283ba1b47d.mp3",
+  "text": "Le poisson est dans la casserole !",
+  "kind": "sentence",
+  "day": 76,
+  "seconds": 1.96,
+  "heard": "Le poisson est dans la casserole.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:321fcac18e": {
+  "file": "parcours/9b235d0168e3fafaba80.mp3",
+  "text": "Le poison est dans la casserole !",
+  "kind": "variant",
+  "day": 76,
+  "seconds": 1.96,
+  "heard": "Le poison est dans la casserole.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:59764e149f": {
+  "file": "parcours/ce355290526259857029.mp3",
+  "text": "Le poisson est sous la casserole !",
+  "kind": "variant",
+  "day": 76,
+  "seconds": 1.8,
+  "heard": "Le poisson est sous la casserole.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:1754549d79": {
+  "file": "parcours/27711dbd3a38b53f5385.mp3",
+  "text": "Le garçon a une glace à la fraise.",
+  "kind": "variant",
+  "day": 77,
+  "seconds": 2.19,
+  "heard": "Le garçon a une glace à la fraise.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0ae7e94a93": {
+  "file": "parcours/bed86c6cc6b580f67ccf.mp3",
+  "text": "Le cochon a une glace à la cerise.",
+  "kind": "variant",
+  "day": 77,
+  "seconds": 2.27,
+  "heard": "Le cochon a une glace à la cerise.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8d37c107c2": {
+  "file": "parcours/86e679df274e9aa5050e.mp3",
+  "text": "Le garçon a une glace à la cerise.",
+  "kind": "sentence",
+  "day": 77,
+  "seconds": 2.27,
+  "heard": "Le garçon a une glace à la cerise.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7ba0475de6": {
+  "file": "parcours/c3b063237164e022ecef.mp3",
+  "text": "Merci pour la crêpe au citron !",
+  "kind": "variant",
+  "day": 78,
+  "seconds": 1.65,
+  "heard": "Merci pour la crêpe au citron.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9bfbbe47e7": {
+  "file": "parcours/e9e1a85084383e14fe42.mp3",
+  "text": "Merci pour la glace au melon !",
+  "kind": "variant",
+  "day": 78,
+  "seconds": 1.72,
+  "heard": "Merci pour la glace au melon.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4f578045d4": {
+  "file": "parcours/2c96895a8491412adaaf.mp3",
+  "text": "Merci pour la glace au citron !",
+  "kind": "sentence",
+  "day": 78,
+  "seconds": 1.65,
+  "heard": "Merci pour la glace au citron.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:33c13f4ba5": {
+  "file": "parcours/3c9145d03b8abe9b35e0.mp3",
+  "text": "La girafe mange une orange.",
+  "kind": "sentence",
+  "day": 79,
+  "seconds": 2.04,
+  "heard": "La giraffe mange une orange.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:ddac2552fc": {
+  "file": "parcours/53e96868d401f553bc7a.mp3",
+  "text": "La girafe range une orange.",
+  "kind": "variant",
+  "day": 79,
+  "seconds": 1.96,
+  "heard": "La giraffe range une orange.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:e1236b7ab9": {
+  "file": "parcours/a25376486ca2b692a516.mp3",
+  "text": "La girafe mange une éponge.",
+  "kind": "variant",
+  "day": 79,
+  "seconds": 2.12,
+  "heard": "La giraffe mange une éponge.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:091c93b727": {
+  "file": "parcours/3b3f4d7230d040813314.mp3",
+  "text": "Il neige sur la plage.",
+  "kind": "sentence",
+  "day": 80,
+  "seconds": 1.72,
+  "heard": "Il neige sur la plage.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:479dd9a7e1": {
+  "file": "parcours/b2bc6cc47797bdd805ce.mp3",
+  "text": "La girafe a un marteau rouge.",
+  "kind": "variant",
+  "day": 80,
+  "seconds": 2.27,
+  "heard": "La girafe a un marteau rouge.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:69a302a4b6": {
+  "file": "parcours/f786f76ef861b153795d.mp3",
+  "text": "La girafe a un manteau rouge.",
+  "kind": "sentence",
+  "day": 80,
+  "seconds": 2.19,
+  "heard": "La giraf à un manteau rouge",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:98fea6e6da": {
+  "file": "parcours/bec70a20dacba409c597.mp3",
+  "text": "La girafe a un manteau rose.",
+  "kind": "variant",
+  "day": 80,
+  "seconds": 2.27,
+  "heard": "La Girafe a un manteau rose.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d73d9b822d": {
+  "file": "parcours/f2e827b54d3fc3c61643.mp3",
+  "text": "Il pleut sur la plage.",
+  "kind": "variant",
+  "day": 80,
+  "seconds": 1.65,
+  "heard": "Il pleut sur la plage.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e51149e95d": {
+  "file": "parcours/89fcae591a0be3832a78.mp3",
+  "text": "Il neige sur la page.",
+  "kind": "variant",
+  "day": 80,
+  "seconds": 1.72,
+  "heard": "Il neige sur la page.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6374d15b81": {
+  "file": "parcours/c4ad994734304580d611.mp3",
+  "text": "Le loup a peur du jeu.",
+  "kind": "variant",
+  "day": 81,
+  "seconds": 1.72,
+  "heard": "Le nous a peur du jeu.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:cfa930c7b1": {
+  "file": "parcours/40e2b28f3fa1da2a4a19.mp3",
+  "text": "Le loup a peur du feu.",
+  "kind": "sentence",
+  "day": 81,
+  "seconds": 1.72,
+  "heard": "Le loup a peur du feu.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:fbe45cef8a": {
+  "file": "parcours/2f400e461118cadd6862.mp3",
+  "text": "Le loup a peur du fou.",
+  "kind": "variant",
+  "day": 81,
+  "seconds": 1.96,
+  "heard": "Me loup à peur du fou.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:378c71bf34": {
+  "file": "parcours/800637f0545626470d33.mp3",
+  "text": "Il veut un râteau.",
+  "kind": "variant",
+  "day": 82,
+  "seconds": 1.41,
+  "heard": "Il veut ton râteau.",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "RS3:89345b11ef": {
+  "file": "parcours/2fa86fc3ab6480428a72.mp3",
+  "text": "Lulu va chez le boulanger.",
+  "kind": "variant",
+  "day": 82,
+  "seconds": 1.8,
+  "heard": "Lulu va chez le boulanger.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:90515efa02": {
+  "file": "parcours/2d1b3fb8515d3525606f.mp3",
+  "text": "Momo va chez le boulanger.",
+  "kind": "sentence",
+  "day": 82,
+  "seconds": 1.8,
+  "heard": "Momo va chez le boulanger.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:dd41a874f2": {
+  "file": "parcours/d40b4e7f5e4b5fdcce17.mp3",
+  "text": "Il veut un château.",
+  "kind": "variant",
+  "day": 82,
+  "seconds": 1.41,
+  "heard": "Il veut un château.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:e359cd0499": {
+  "file": "parcours/aee9f730d0ea994f5cd0.mp3",
+  "text": "Il veut un gâteau.",
+  "kind": "sentence",
+  "day": 82,
+  "seconds": 1.41,
+  "heard": "Il veut un gâteau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:facb5b3c33": {
+  "file": "parcours/0f21ae8aa7e9c02c55d5.mp3",
+  "text": "Momo va chez le boucher.",
+  "kind": "variant",
+  "day": 82,
+  "seconds": 1.72,
+  "heard": "Momo va chez le boucher.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4d70597c43": {
+  "file": "parcours/27bd5724a1186572893e.mp3",
+  "text": "Il aime jouer avec les éléphants.",
+  "kind": "variant",
+  "day": 83,
+  "seconds": 1.88,
+  "heard": "Il aime jouer avec les éléphants.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:67c7efed6b": {
+  "file": "parcours/0f820704469643ca49c9.mp3",
+  "text": "Il aime jouer avec les enfants.",
+  "kind": "sentence",
+  "day": 83,
+  "seconds": 1.88,
+  "heard": "Il aime jouer avec les enfants.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a62aec64ce": {
+  "file": "parcours/80b9c3be43e7eb85d3e8.mp3",
+  "text": "Le boulanger a un gros nez rouge.",
+  "kind": "sentence",
+  "day": 83,
+  "seconds": 2.35,
+  "heard": "Le boulanger a un gros nid rouge.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "RS3:b5cd2e0772": {
+  "file": "parcours/737d70c2693cef15fa68.mp3",
+  "text": "Le boulanger a un gros nez rond.",
+  "kind": "variant",
+  "day": 83,
+  "seconds": 2.43,
+  "heard": "Le boulanger a un gros nairon.",
+  "similarity": 0.9,
+  "problems": []
+ },
+ "RS3:cac2e1eecc": {
+  "file": "parcours/b4e1575aca47655c48d9.mp3",
+  "text": "Le boucher a un gros nez rouge.",
+  "kind": "variant",
+  "day": 83,
+  "seconds": 2.27,
+  "heard": "Le boucher a un gros nez rouge.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d1026fd84e": {
+  "file": "parcours/927fab66a9e6961f7569.mp3",
+  "text": "Il aime danser avec les enfants.",
+  "kind": "variant",
+  "day": 83,
+  "seconds": 1.88,
+  "heard": "Il aime danser avec les enfants.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4cec953858": {
+  "file": "parcours/b70bd7b3b6b80ac2041f.mp3",
+  "text": "La reine mange un gâteau.",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 1.88,
+  "heard": "La reine mange un gâteau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0e8b933528": {
+  "file": "parcours/31bec3b33c1a4700c3dc.mp3",
+  "text": "Le livre est sur une étagère.",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 2.04,
+  "heard": "Le livre est sur une étagère.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:61c62172fa": {
+  "file": "parcours/f104f3f200423d1beee4.mp3",
+  "text": "Elle lit à la reine.",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 1.57,
+  "heard": "Elle lit à la reine.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5c6eaa1c72": {
+  "file": "parcours/138913636ca8f4c15fd5.mp3",
+  "text": "La girafe aime les livres.",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 1.88,
+  "heard": "La giraffe aime les livres.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "RS3:7366067f4e": {
+  "file": "parcours/887df981dbbcf40a828b.mp3",
+  "text": "Quelle belle journée !",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 1.49,
+  "heard": "Quel bel journée !",
+  "similarity": 0.89,
+  "problems": []
+ },
+ "RS3:b87d27ab91": {
+  "file": "parcours/c1d7fc8a744e395e0bfa.mp3",
+  "text": "La girafe a le livre !",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 1.65,
+  "heard": "La girafe à le livre.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:8db818ff08": {
+  "file": "parcours/58dab28c070fede34e7a.mp3",
+  "text": "Elle passe la tête par la fenêtre.",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 1.8,
+  "heard": "Elle passe la tête par la fenêtre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bac6994586": {
+  "file": "parcours/7f2a64b8de072aa05730.mp3",
+  "text": "Le boulanger a une échelle.",
+  "kind": "sentence",
+  "day": 84,
+  "seconds": 1.88,
+  "heard": "Le boulanger a une échelle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:83517e254f": {
+  "file": "parcours/7eb79f070fb3b2a8bd8c.mp3",
+  "text": "Lundi, un ours brun a mis du parfum.",
+  "kind": "sentence",
+  "day": 85,
+  "seconds": 2.93,
+  "heard": "Lundi, un ours-bran a mis du parfum.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:8b0a790ce1": {
+  "file": "parcours/ff4f4022ad2851662b17.mp3",
+  "text": "Mardi, un ours brun a mis du parfum.",
+  "kind": "variant",
+  "day": 85,
+  "seconds": 2.93,
+  "heard": "Mardi, un ours-bran a mis du parfum.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:db0cb7f751": {
+  "file": "parcours/89c8fdb769aac06bfe70.mp3",
+  "text": "Lundi, un ours brun a pris du parfum.",
+  "kind": "variant",
+  "day": 85,
+  "seconds": 2.93,
+  "heard": "Lundi, un ours-bran a pris du parfum.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:2462a9a121": {
+  "file": "parcours/1c41345a880bedfad9b0.mp3",
+  "text": "Un chaton mignon est sur la montagne.",
+  "kind": "variant",
+  "day": 86,
+  "seconds": 2.35,
+  "heard": "Un chaton mignon est sur la montagne.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:3bcf96416c": {
+  "file": "parcours/cc5ee97e59d3cc116853.mp3",
+  "text": "Un agneau mignon est sur la fontaine.",
+  "kind": "variant",
+  "day": 86,
+  "seconds": 2.19,
+  "heard": "Un anu mignon est sur la fontaine.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:59d104d1cf": {
+  "file": "parcours/91ed73de8052060e69e7.mp3",
+  "text": "Un agneau mignon est sur la montagne.",
+  "kind": "sentence",
+  "day": 86,
+  "seconds": 2.19,
+  "heard": "Un anu mignon est sur la montagne.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "RS3:2f1d453e8b": {
+  "file": "parcours/4f462248d6d7b67f3f95.mp3",
+  "text": "L'araignée a gagné la coupe.",
+  "kind": "variant",
+  "day": 87,
+  "seconds": 1.96,
+  "heard": "L'araignée a gagné la coupe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bf3b8058cc": {
+  "file": "parcours/3e55385c3db8ce6db23b.mp3",
+  "text": "L'araignée a perdu la course.",
+  "kind": "variant",
+  "day": 87,
+  "seconds": 1.96,
+  "heard": "L'araignée a perdu la course.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d29133e426": {
+  "file": "parcours/04e74596ecd75d85c183.mp3",
+  "text": "L'araignée a gagné la course.",
+  "kind": "sentence",
+  "day": 87,
+  "seconds": 1.8,
+  "heard": "L'araignée a gagné la course.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:14c59974d2": {
+  "file": "parcours/2323750f1077ca1c5b4e.mp3",
+  "text": "Une abeille est sur la fleur.",
+  "kind": "variant",
+  "day": 88,
+  "seconds": 1.8,
+  "heard": "Une abeille est sur la fleur.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:862c2dc9a6": {
+  "file": "parcours/610331b176a07231bdf2.mp3",
+  "text": "Une bouteille est sur la feuille.",
+  "kind": "variant",
+  "day": 88,
+  "seconds": 1.88,
+  "heard": "Une bouteille est sur la feuille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c93b60575a": {
+  "file": "parcours/8a95f5b57b380c1ff3ff.mp3",
+  "text": "Une abeille est sur la feuille.",
+  "kind": "sentence",
+  "day": 88,
+  "seconds": 1.96,
+  "heard": "Une abeille est sur la feuille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:10de5b372b": {
+  "file": "parcours/050706b3509a284db554.mp3",
+  "text": "La fille de la grenouille dort au soleil.",
+  "kind": "variant",
+  "day": 89,
+  "seconds": 2.43,
+  "heard": "La fille de la grenouille dort au soleil.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:338d75c47d": {
+  "file": "parcours/78b959daedcf0c9921d1.mp3",
+  "text": "La famille de la grenouille dort au salon.",
+  "kind": "variant",
+  "day": 89,
+  "seconds": 2.43,
+  "heard": "La famille de la grenouille dort au salon.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:969c8b8da4": {
+  "file": "parcours/6ae9f5c89c322953e2b4.mp3",
+  "text": "La famille de la grenouille dort au soleil.",
+  "kind": "sentence",
+  "day": 89,
+  "seconds": 2.51,
+  "heard": "La famille de la grenouille dort au soleil.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0a6d53d49f": {
+  "file": "parcours/673d4a176b24031034fa.mp3",
+  "text": "La fille a trouvé une balle sous la feuille.",
+  "kind": "variant",
+  "day": 90,
+  "seconds": 2.35,
+  "heard": "La fille a trouvé une balle sous la feuille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c7056c4c0a": {
+  "file": "parcours/c1852c9bb35811f13f56.mp3",
+  "text": "La fille a trouvé une bille sous la feuille.",
+  "kind": "sentence",
+  "day": 90,
+  "seconds": 2.43,
+  "heard": "La fille a trouvé une bille sous la feuille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:faeb3e2879": {
+  "file": "parcours/91a4998eca9150354df2.mp3",
+  "text": "La fille a trouvé une bille sur la feuille.",
+  "kind": "variant",
+  "day": 90,
+  "seconds": 2.43,
+  "heard": "La fille a trouvé une bille sur la feuille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b0380e53dc": {
+  "file": "parcours/9dfc40e6f56afe5fe395.mp3",
+  "text": "Mon cousin a du pain dans la main.",
+  "kind": "variant",
+  "day": 91,
+  "seconds": 2.04,
+  "heard": "Mon cousin a du pain dans la main.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:98694b4e35": {
+  "file": "parcours/4b4a0e0d06aca32795a3.mp3",
+  "text": "Mon copain a du sel dans la main.",
+  "kind": "variant",
+  "day": 91,
+  "seconds": 2.12,
+  "heard": "Mon copain a du sel dans la main.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b825500d7d": {
+  "file": "parcours/42fcbe58d9fb2fdbaacc.mp3",
+  "text": "Mon copain a du pain dans la main.",
+  "kind": "sentence",
+  "day": 91,
+  "seconds": 2.04,
+  "heard": "Mon copain a du pain dans la main.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:20223df5a4": {
+  "file": "parcours/7c14db08b611f0c0871b.mp3",
+  "text": "Le pompier joue du tambour dans la chambre.",
+  "kind": "sentence",
+  "day": 92,
+  "seconds": 2.51,
+  "heard": "Le pompier joue du tambour dans la chambre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7de37c923c": {
+  "file": "parcours/5bbee7a0a60fb50da240.mp3",
+  "text": "Le pompier joue du piano dans la chambre.",
+  "kind": "variant",
+  "day": 92,
+  "seconds": 2.35,
+  "heard": "Le pompier joue du piano dans la chambre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6d1349c83d": {
+  "file": "parcours/cd32f7440af9552358ef.mp3",
+  "text": "Le pompier joue du tambour dans la cuisine.",
+  "kind": "variant",
+  "day": 92,
+  "seconds": 2.51,
+  "heard": "Le pompier joue du tambour dans la cuisine.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:059d1b3b1e": {
+  "file": "parcours/3c2e79e21c068dd529e4.mp3",
+  "text": "Le lapin passe.",
+  "kind": "variant",
+  "day": 93,
+  "seconds": 1.41,
+  "heard": "Le lapin passe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4672a04de8": {
+  "file": "parcours/43649af2bb8d0390bda2.mp3",
+  "text": "Le train passe.",
+  "kind": "sentence",
+  "day": 93,
+  "seconds": 1.23,
+  "heard": "Le train passe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:47b8fc849f": {
+  "file": "parcours/a6d85ec8562802211950.mp3",
+  "text": "Le pompier a mal à la jambe.",
+  "kind": "sentence",
+  "day": 93,
+  "seconds": 2.12,
+  "heard": "Le pompier a mal à la jambe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5251e3c38c": {
+  "file": "parcours/f6ce8116a43d964026c9.mp3",
+  "text": "Le pompier a mal à la tête.",
+  "kind": "variant",
+  "day": 93,
+  "seconds": 2.12,
+  "heard": "Le pompier a mal à la tête.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8b74e66e6b": {
+  "file": "parcours/977f99a0472c6f17f3bf.mp3",
+  "text": "Le pompier a mal à la main.",
+  "kind": "variant",
+  "day": 93,
+  "seconds": 1.88,
+  "heard": "Le pompier a mal à la main.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9241f48da8": {
+  "file": "parcours/311605e8ec9e655ca13a.mp3",
+  "text": "Le train part.",
+  "kind": "variant",
+  "day": 93,
+  "seconds": 1.15,
+  "heard": "Le train part.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0e465c889a": {
+  "file": "parcours/064e6cfcb2d2816a65f0.mp3",
+  "text": "Un enfant téléphone à un dauphin.",
+  "kind": "variant",
+  "day": 94,
+  "seconds": 1.96,
+  "heard": "Un enfant téléphone à un dauphin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d56cd8e81c": {
+  "file": "parcours/b564272423f561a8a2e2.mp3",
+  "text": "Un éléphant téléphone à un dragon.",
+  "kind": "variant",
+  "day": 94,
+  "seconds": 2.27,
+  "heard": "Un éléphant téléphone à un dragon.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0fdb2ac2aa": {
+  "file": "parcours/e70e6a303ed8d66601f3.mp3",
+  "text": "Un éléphant téléphone à un dauphin.",
+  "kind": "sentence",
+  "day": 94,
+  "seconds": 2.12,
+  "heard": "Un éléphant téléphone un dauphin.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:374f6f8808": {
+  "file": "parcours/8c38ebbd74952451c4fa.mp3",
+  "text": "Le chien est là.",
+  "kind": "variant",
+  "day": 95,
+  "seconds": 1.31,
+  "heard": "Le chien est là.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:33f19c62e3": {
+  "file": "parcours/bc0afb669d32caaf28d6.mp3",
+  "text": "Il est bien caché dans le coin.",
+  "kind": "variant",
+  "day": 95,
+  "seconds": 1.8,
+  "heard": "Il est bien caché dans le cône.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:859d9b7518": {
+  "file": "parcours/2cb19d4fc728e4e1546f.mp3",
+  "text": "Il est bien caché dans le foin.",
+  "kind": "sentence",
+  "day": 95,
+  "seconds": 1.88,
+  "heard": "Il est bien caché dans le foin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bdb408604c": {
+  "file": "parcours/d1db6e4ea8eb9d6f73c5.mp3",
+  "text": "Il est bien couché dans le foin.",
+  "kind": "variant",
+  "day": 95,
+  "seconds": 1.88,
+  "heard": "Il est bien couché dans le foin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f691e856b9": {
+  "file": "parcours/ec0e79eafe9aae3b0a9f.mp3",
+  "text": "Le chien est loin.",
+  "kind": "sentence",
+  "day": 95,
+  "seconds": 1.41,
+  "heard": "Le chien est loin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bfc746c81c": {
+  "file": "parcours/a1cbf9b6460514e77578.mp3",
+  "text": "Le chat est loin.",
+  "kind": "variant",
+  "day": 95,
+  "seconds": 1.31,
+  "heard": "Le chat est loin.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:202ed57793": {
+  "file": "parcours/582a6c25e920b7569bf4.mp3",
+  "text": "Les enfants dansent.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 1.49,
+  "heard": "Les enfants dansent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5a11b2adeb": {
+  "file": "parcours/09423a0c2cc00c7e19ca.mp3",
+  "text": "Les éléphants chantent.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 1.72,
+  "heard": "Les éléphants chantent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:365fc44811": {
+  "file": "parcours/8a4d6c9f446349da4b46.mp3",
+  "text": "Les chiens dansent et les chats rangent.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 2.59,
+  "heard": "Les chiens dansent et les chats rangent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:66a00185ec": {
+  "file": "parcours/d40a67dde950a24dccaa.mp3",
+  "text": "Les chiens dansent et les chats mangent.",
+  "kind": "sentence",
+  "day": 96,
+  "seconds": 2.43,
+  "heard": "Les chiens dansent et les chats mangent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8e7ee083f8": {
+  "file": "parcours/2fec18cbb673aa230b9e.mp3",
+  "text": "Le roi tape dans ses mains.",
+  "kind": "oral",
+  "day": 96,
+  "seconds": 1.72,
+  "heard": "Le roi tape dans ses mains.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9905d4305f": {
+  "file": "parcours/4607d83dca08a1d425e3.mp3",
+  "text": "Les enfants chantent.",
+  "kind": "sentence",
+  "day": 96,
+  "seconds": 1.49,
+  "heard": "Les enfants chantent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a3223caab0": {
+  "file": "parcours/8fcf18c04652d99863d5.mp3",
+  "text": "Les filles chantent.",
+  "kind": "oral",
+  "day": 96,
+  "seconds": 1.41,
+  "heard": "Les filles chantent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ea7944d0c1": {
+  "file": "parcours/652e73e06b0df3e653a5.mp3",
+  "text": "Les chiens chantent et les chats mangent.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 2.43,
+  "heard": "Les chiens chantent et les chats mangent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:04661b1a7b": {
+  "file": "parcours/fe2e2c9b0a2042b38107.mp3",
+  "text": "Non, elle est sur le tapis !",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 2.04,
+  "heard": "Non, elle est sur le tapis.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:115b726c0c": {
+  "file": "parcours/109f2c190b9e7cdfe884.mp3",
+  "text": "Elle est dans un lit ?",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.07,
+  "heard": "Elle est dans un lit ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:1de2f90dba": {
+  "file": "parcours/0e45aa89b5d72ca5ff92.mp3",
+  "text": "Le chat a trouvé la lettre.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.72,
+  "heard": "Le chat a trouvé la lettre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:459c055642": {
+  "file": "parcours/77f80dd077eaad9d6bb8.mp3",
+  "text": "Il la cherche dans le château.",
+  "kind": "sentence",
+  "day": 97,
+  "seconds": 1.8,
+  "heard": "Il la cherche dans le château.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:3567621f2a": {
+  "file": "parcours/4e1a28a62438582817dd.mp3",
+  "text": "Le roi a perdu une botte.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 2.04,
+  "heard": "Le roi a perdu une botte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:46b8826913": {
+  "file": "parcours/eae921e56d58ab1c6e2a.mp3",
+  "text": "Il la cherche dans le chapeau.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.72,
+  "heard": "Il la cherche dans le chapeau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:768ee0823e": {
+  "file": "parcours/4cffa2da55f79bd641d3.mp3",
+  "text": "Le roi est ravi.",
+  "kind": "sentence",
+  "day": 97,
+  "seconds": 1.65,
+  "heard": "Le roi est ravie.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:7e05da0757": {
+  "file": "parcours/7b21477c9b1b8700afa3.mp3",
+  "text": "Le roi a vendu une lettre.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 2.04,
+  "heard": "Le roi a vendu une lettre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9007914da3": {
+  "file": "parcours/542824a16b7b5f29d72e.mp3",
+  "text": "Le chien a trouvé la lettre.",
+  "kind": "sentence",
+  "day": 97,
+  "seconds": 1.8,
+  "heard": "Le chien a trouvé la lettre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9ccf7571c9": {
+  "file": "parcours/7e8cab4341f8e0a9247e.mp3",
+  "text": "Le roi est assis.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.57,
+  "heard": "Le roi est assis.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9409e01cd2": {
+  "file": "parcours/964de709dce889fe6784.mp3",
+  "text": "Non, elle est sous le tapis !",
+  "kind": "sentence",
+  "day": 97,
+  "seconds": 1.88,
+  "heard": "Non, elle est sous le tapis.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ad1030f625": {
+  "file": "parcours/9b5212f87282895f2ea0.mp3",
+  "text": "Elle est sous un livre ?",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.49,
+  "heard": "Elle est sous un livre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c3b477e778": {
+  "file": "parcours/aa6dbe37a2641838cc16.mp3",
+  "text": "Le roi est parti.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.41,
+  "heard": "Le roi est parti.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c312208741": {
+  "file": "parcours/85d40699527edc9d5343.mp3",
+  "text": "Non, elle est sous le lit !",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.8,
+  "heard": "Non, elle est sous le lit.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d3d574e040": {
+  "file": "parcours/5966794c76531fd68105.mp3",
+  "text": "Elle est dans un livre ?",
+  "kind": "sentence",
+  "day": 97,
+  "seconds": 1.23,
+  "heard": "Elle est dans un livre ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:dbabab3e8a": {
+  "file": "parcours/4b1dfa7b7aecf93255a7.mp3",
+  "text": "Le roi a perdu une lettre.",
+  "kind": "sentence",
+  "day": 97,
+  "seconds": 1.88,
+  "heard": "Le roi a perdu une lettre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:ecdd68edfa": {
+  "file": "parcours/9743b6b64d94d4d547fe.mp3",
+  "text": "Le chien a mangé la lettre.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.8,
+  "heard": "Le chien a mangé la lettre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f665a407fc": {
+  "file": "parcours/598da557d3f1b35157e3.mp3",
+  "text": "Il la cherche dans le gâteau.",
+  "kind": "variant",
+  "day": 97,
+  "seconds": 1.72,
+  "heard": "Il la cherche dans le gâteau.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:00d97a3dbe": {
+  "file": "parcours/8fb553ad9572450e8eed.mp3",
+  "text": "Les amis de Momo vont les chercher.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.88,
+  "heard": "Les amis de Momo vont les chercher.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:0249b6d88a": {
+  "file": "parcours/e37a617cb4a568623d47.mp3",
+  "text": "Une page est dans la prairie.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 2.04,
+  "heard": "Une page est dans la prairie.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:102d843f91": {
+  "file": "parcours/332357c1a920920142c4.mp3",
+  "text": "Le chat a pris les pages.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.8,
+  "heard": "Le chat a pris les pages.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:12c9698192": {
+  "file": "parcours/273cafd132f7a519a8a2.mp3",
+  "text": "Ils marchent très loin.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 1.72,
+  "heard": "Il marche très loin.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:2e45ab8730": {
+  "file": "parcours/20393c9c58023e518b1b.mp3",
+  "text": "Le soir, ils ont toutes les pages.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 2.27,
+  "heard": "Le soir, ils ont toutes les pages.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:32f87ce2b1": {
+  "file": "parcours/c759c15187bcdd27a029.mp3",
+  "text": "Une poule est dans la prairie.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.88,
+  "heard": "Une poule est dans la prairie.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5f58652ca7": {
+  "file": "parcours/7718d56c419b6a7b7e8b.mp3",
+  "text": "Le vent a pris les pages.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 1.72,
+  "heard": "Le vent a pris les pages.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:3a5b4fd59f": {
+  "file": "parcours/0585ff61b2aa15c7d9ec.mp3",
+  "text": "Le soir, ils ont toutes les pommes.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 2.35,
+  "heard": "Le soir, ils ont toutes les pommes.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6696dbd7be": {
+  "file": "parcours/80487ac641f33bb65e78.mp3",
+  "text": "Une plume est dans la prairie.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.72,
+  "heard": "Une plume est dans la prairie.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6ad7e0d9e0": {
+  "file": "parcours/7fb242d077acb8f05f36.mp3",
+  "text": "Une page est sur la fontaine.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.96,
+  "heard": "Une page est sur la fontaine.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7bf8259377": {
+  "file": "parcours/7699dc20e466db2130cd.mp3",
+  "text": "Une chèvre est sur la montagne.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.96,
+  "heard": "Une chèvre est sur la montagne.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7feb6fe848": {
+  "file": "parcours/8390e43f7317128e53c8.mp3",
+  "text": "Ils marchent très bien.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.31,
+  "heard": "Il marche très bien.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:9c267f3a2f": {
+  "file": "parcours/32daaa63e504f265d68a.mp3",
+  "text": "Le vent a pris les plumes.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.72,
+  "heard": "Le vent a pris les plumes.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9e71e28aed": {
+  "file": "parcours/dd1d2397819efc6a0ca1.mp3",
+  "text": "Les amis de Momo partent les chercher.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 2.04,
+  "heard": "Les amis de Momo partent les chercher.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a789e4cbf3": {
+  "file": "parcours/0dd74c64fc468c5f4ff0.mp3",
+  "text": "Une page est sur la montagne.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 2.12,
+  "heard": "Une tâche est sur la montagne.",
+  "similarity": 0.88,
+  "problems": []
+ },
+ "RS3:b190e47cf2": {
+  "file": "parcours/d59e709b85561b2bda54.mp3",
+  "text": "Une page est dans la rivière.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 2.04,
+  "heard": "Une page est dans la rivière.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:c556a885e5": {
+  "file": "parcours/23ab6d6d64e5af9d2071.mp3",
+  "text": "Une pierre est dans la rivière.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.88,
+  "heard": "Une pierre est dans la rivière.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:cc01f6fffa": {
+  "file": "parcours/8c60e64b577c657d8944.mp3",
+  "text": "Ils marchent très vite.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.49,
+  "heard": "Il marche très vite.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "RS3:cc4cd6d3d0": {
+  "file": "parcours/9758681634b60476a6a3.mp3",
+  "text": "Une page est dans la lumière.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 1.88,
+  "heard": "Une page est dans la lumière.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:cc673ac74b": {
+  "file": "parcours/6425de35306c35d190a7.mp3",
+  "text": "Les amis de Lulu partent les chercher.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 2.04,
+  "heard": "Les amis de Lulu partent les chercher.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f8e206c24d": {
+  "file": "parcours/54ee7d2ef6851ae5d44e.mp3",
+  "text": "Le matin, ils ont toutes les pages.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 2.27,
+  "heard": "Le matin, ils ont toutes les pages.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:1d208e4fd0": {
+  "file": "parcours/af52d21c43c836b25c35.mp3",
+  "text": "Les mondes chantent ensemble.",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 2.04,
+  "heard": "Les mondes chantent ensemble.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4562b84477": {
+  "file": "parcours/28678802f851212cccb8.mp3",
+  "text": "Le Grand Livre est sur la table.",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 1.88,
+  "heard": "Le grand livre est sur la table.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:4cda2a9e5f": {
+  "file": "parcours/cb3f5430ebc479dad31d.mp3",
+  "text": "Momo est très fier.",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 1.65,
+  "heard": "Momo est très fier.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:58595a4f2a": {
+  "file": "parcours/60835655cfc25ef15db8.mp3",
+  "text": "Et toi, tu lis les livres !",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 2.04,
+  "heard": "Et toi, tu lis les livres.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:685d6bea6a": {
+  "file": "parcours/d0a5669c3e0e8ea8d9f6.mp3",
+  "text": "Momo place les pages dans le livre.",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 2.12,
+  "heard": "Momo place les pages dans le livre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:793c278dc2": {
+  "file": "parcours/f4081264980a1e8b2a03.mp3",
+  "text": "Le roi et la reine dansent.",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 1.96,
+  "heard": "Le roi et la reine dansent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:8a6288d740": {
+  "file": "parcours/06a020abce521ea81259.mp3",
+  "text": "Une lumière jaillit !",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 1.72,
+  "heard": "Une lumière jaillie.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "RS3:fb1ff6c28e": {
+  "file": "parcours/975ded876ec144b7edbd.mp3",
+  "text": "Les enfants jouent dans le jardin.",
+  "kind": "sentence",
+  "day": 100,
+  "seconds": 1.96,
+  "heard": "Les enfants jouent dans le jardin.",
+  "similarity": 1.0,
+  "problems": []
  }
 }

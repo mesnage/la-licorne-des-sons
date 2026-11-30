@@ -8,7 +8,7 @@
  *
  * A mission needs the shared prompts, every clip of its own content, and the clips a session may borrow from earlier
  * missions (words and invented words as voice options, yesterday's word of the day, letter sounds). */
-export const KEY_RE = /^(P[A-Z0-9]*|W|w|n|u|SY):/;
+export const KEY_RE = /^([PR][A-Z0-9]*|W|w|n|u|SY):/;
 
 /** Optional lines never lock a mission (one list for the game and tools/parcours/voice_gate.py): the « pas de son »
  * line, the interface lines, variety lines. build_runtime.py writes them to content.voiceOptional as
