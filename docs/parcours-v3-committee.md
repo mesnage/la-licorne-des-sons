@@ -65,3 +65,28 @@ the child reads, Guillaume the rest; unused clips removed. The fix pass after ro
 Rejected under the lean principle: the Lumis, picture map, chests and opening/ending rituals (branch wsD1).
 Open items: Paillette's own praise, connected text in late missions, a build-time voice map (fewer requests), hashed
 module URLs, publishing only the parcours, and a real iPad/Safari check with the child.
+
+## Pedagogy rounds, missions 1–30 (Nov 30 – Dec 1)
+
+Simulated committee: reading researcher (CSEN conformity), CP teacher / speech therapist, children's editor (coherence).
+Each round: mission-by-mission review of the dossier (`tools/parcours/dossier.mjs 1 30 <seed>`, seeds 1–3), a consolidated
+plan, content changes with a validator for every rule, new lines recorded (Robin for reading material, Guillaume for
+instructions) and checked by speech recognition. Reports and plans live outside the repo.
+
+| Round | Science | Teacher | Coherence | Commit |
+|---|---|---|---|---|
+| p1 | 5.5 | 5 | 5.5 | ff01e98 |
+| p2 | 6.5 | 7 | 7 | d432894 |
+| p3 | 7 | 7.5 | 8 | d4fb6f4 |
+| p4 | 7.5 | 8 | 8.5 | b1b6384 |
+| p5 | 8 | 8.5 | 8.5 | 9933b2b |
+| p6 | 8.5 | 9 | 9 | 672357b |
+| p7 | 9 | 9 | 9.5 | bd60f3a |
+| p8 | 9 | 9 | 9.5 | a3bded7 |
+| p9 | 9.5 | 9.5 | 9.5 | dacc224 |
+| p10 | 9.5 | 10 | 10 | 72144dc |
+| p11 | 10 | 10 | 10 | fab4613 |
+
+Not graded, left to the owner: the blend audio (A/B page tools/voice/previews/ecoute-glides/, export choix-glides.json),
+then a blind listen and an iPad session. Same listening pass: the short Robin clips that speech recognition heard
+imperfectly (tools/parcours/voice-check.json, e.g. « Lulu a relu. », « Papa a loupé ! », « Sami a limé. »).
