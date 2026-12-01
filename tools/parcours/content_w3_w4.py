@@ -7,17 +7,20 @@ W3 = [
  # papa by picture (🐻, Papa Ours) and built
  M(29, 'NEW', "Le plouf de Papa Ours", new='p',
    bridge="Le Lumi fait des bulles. Son chant commence par une lettre.",
-   model="Voici la lettre p. Tes lèvres se collent, puis s'ouvrent d'un coup, comme une bulle qui éclate. On ne peut pas la chanter toute seule : on l'entend toujours avec un autre son. Écoute : {pa} {pi} {po}",
+   # review p7: the model says why words with p are read by pieces (« morceaux »), the word used tomorrow
+   model="Voici la lettre p. Tes lèvres se collent, puis s'ouvrent d'un coup, comme une bulle qui éclate. On ne peut pas la chanter toute seule : on l'entend toujours avec un autre son. Alors, dans les mots, on la lit par morceaux. Écoute : {pa} {pi} {po}",
    # review p2: a child compares syllables, so the question is « commence par pa, comme papa ? » (three « oui »)
-   oral=('premier son', 'p', ['papillon', 'parapluie', 'patate', 'lune', 'vélo'], 3),
+   # review p7: four words whose answers alternate (session.js yesNoOrder); papillon leaves (a shorter mission)
+   oral=('premier son', 'p', ['parapluie', 'patate', 'lune', 'vélo'], 2),
    # review p4: no puma or pépé (no picture, no story): « loupé » is the story's own word
-   words=['pa', 'pi', 'po', 'papa', 'loupé'], story=['Papa a loupé !'], build=['papa', 'pa'], voiced=['loupé']),
+   # review p7: papa and fou built (Papa Ours zigzags like mad after a fish; fou read in M22)
+   words=['pa', 'pi', 'po', 'papa', 'loupé'], story=['Papa a loupé !'], build=['papa', 'fou'], voiced=['loupé']),
  # review p4: words of the story only (pou, loupé), no polo or pépé; « pain » (mission 8) is « loup » in the syllables
  # review p6: loupé was read yesterday: Papi (papa, popi) and pou with voices, only « Papi a ri. » read
  # (Papi Ours closes his book: no « a lu » stuck on the story); the last two invented words are blended, pifou and
  # lipou are « vrai mot ? »; syllables of pain, panda, ananas (papillon was heard yesterday)
  M(30, 'PRACTICE', "Les galets de Papi Ours", words=['papi', 'pou'], vfoils={'papi': ['papa', 'popi']}, voiced=['papi', 'pou'],
-   story=['Papi a ri.'],
+   story=['Papi a ri.'], build=['pou', 'roulé'],   # review p7: roulé (read in M28): the water has rolled the pebbles
    oral=('syllabes', None, ['pain', 'pan-da', 'a-na-nas']), pseudo=['nafou', 'pifou', 'lipou', 'fipo', 'nipou', 'navo']),
  M(31, 'NEW', "Le tic-tac du castor", new='t',
    model='Voici la lettre t. Le bout de la langue tape derrière les dents : /t/ ! Comme une horloge : tic, tac. Écoute : /t/… /a/… « ta » !',

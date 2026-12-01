@@ -200,7 +200,8 @@ export function weakFoil(word, foil) {
 }
 
 /** Review p4: close sounds are never side by side before the mission that contrasts them (validate.py APART_UNTIL). */
-const APART_SKILLS = [['e_schwa', 'é', 20], ['u', 'ou', 23], ['f', 'v', 26]];
+// review p7: u / ou may stand side by side from the day of ou (M22: « fou » with the voice « fu »), the plan's contrast
+const APART_SKILLS = [['e_schwa', 'é', 20], ['u', 'ou', 22], ['f', 'v', 26]];
 const skillsOf = w => new Set((w.tiles || []).map(t => t.k));
 export function apartClash(word, foil, day) {
   const a = skillsOf(word), b = skillsOf(foil);
@@ -272,7 +273,14 @@ function oralSteps(oral, b, R) {
     const prompt = oral.like ? 'f2_comme' : oral.kind === 'premier son' ? 'f2_debut' : 'f2_fin';
     // words with the sound and words without, in a new order each time (never « oui, oui, non »); a stop asks its
     // own question in one sentence (« commence par pa, comme papa ? », review p2)
-    oral.items.forEach((it, i) => steps.push({ ...base, prompt, sound: oral.sound, ...(oral.ask ? { ask: oral.ask } : {}), target: oral.display || oral.target, item: it, options: yn, answer: (it.yes ?? i < 2) ? 'oui' : 'non' }));
+    // review p7: the first « finit par… » game is shown first with a spoken example (oral.demo), kept with it as one block
+    const block = oral.demo ? { block: 'fin' } : {};
+    oral.items.forEach((it, i) => steps.push({ ...base, ...block, prompt, sound: oral.sound, ...(oral.ask ? { ask: oral.ask } : {}), target: oral.display || oral.target, item: it, options: yn, answer: (it.yes ?? i < 2) ? 'oui' : 'non' }));
+    const out = yesNoOrder(shuffle(steps, R), R, !!oral.ask);
+    // the example and the first two words stay together; the other words may mix with the day's other games (never
+    // four alike in a row)
+    if (oral.demo) { out.forEach((x, i) => { if (i >= 2) delete x.block; }); out.unshift({ fmt: 'MODEL', prompt: null, card: null, model: { a: oral.demo.a, pics: oral.demo.pics }, skills: [], block: 'fin' }); }
+    return out;
   } else if (oral.kind === 'syllabes') {
     oral.items.forEach(it => steps.push({ ...base, prompt: 'f2_syll', item: it, options: [1, 2, 3, 4].map(n => ({ id: String(n), label: '👏'.repeat(n), caption: String(n), audio: 'PI:num' + n })), answer: String(it.n) }));
   } else if (oral.kind === 'rime') {
@@ -313,7 +321,23 @@ function oralSteps(oral, b, R) {
     });
   }
   // yes/no and same/different games: a new order every time, so the answer pattern cannot be learnt
-  return ['premier son', 'dernier son', 'paires', 'un ou plusieurs'].includes(oral.kind) ? shuffle(steps, R) : steps;
+  return ['paires', 'un ou plusieurs'].includes(oral.kind) ? shuffle(steps, R) : steps;
+}
+
+/** Review p7: the first-syllable game of a stop in 1-30 (« commence par pa, comme papa ? », M29) alternates its answers
+ * (oui, non, oui, non or non, oui, non, oui; it had oui, oui, oui, non, non); every other yes / no game never gives the same answer three
+ * times in a row; the words keep a new order each time. */
+export function yesNoOrder(steps, R, alternate = false) {
+  const yes = steps.filter(s => s.answer === 'oui'), no = steps.filter(s => s.answer === 'non');
+  if (alternate && Math.abs(yes.length - no.length) <= 1) {
+    const [a, b] = yes.length > no.length || (yes.length === no.length && R() < 0.5) ? [yes, no] : [no, yes];
+    return a.flatMap((s, i) => (b[i] ? [s, b[i]] : [s]));
+  }
+  for (let k = 0; k < 50; k++) {
+    if (!steps.some((s, i) => i >= 2 && s.answer === steps[i - 1].answer && s.answer === steps[i - 2].answer)) return steps;
+    steps = shuffle(steps, R);
+  }
+  return steps;
 }
 
 function f8(sentence, R) {
@@ -596,18 +620,29 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
 
   // review p3: et / est told apart in writing (FUNC missions): she hears « Momo et Lulu » and touches the written
   // little word that goes in it. They sound alike to many ears: the meaning decides (« et » joins two friends)
-  (m.fw || []).forEach((x, i) => push('read', fwChoice(x, R), 7 - i * 0.5));
+  // review p7: the four gap sentences of mission 24 are all kept (the fourth was cut by the step budget)
+  // (one block: the arrangement never leaves out the fourth « et / est » choice as a fourth item alike in a row)
+  (m.fw || []).forEach((x, i) => push('read', { ...fwChoice(x, R), ...(day <= 30 ? { block: 'fw' } : {}) }, day <= 30 ? 8 : 7 - i * 0.5));
+  // and a word read with voices between the second and the third (never four alike in a row)
+  if (day <= 30 && (m.fw || []).length >= 4) {
+    const fws = steps.filter(x => x.fw), r = steps.findIndex(x => x.stop === 'read' && x.fmt === 'F5');
+    if (r >= 0) { const [x] = steps.splice(r, 1); steps.splice(steps.indexOf(fws[2]), 0, { ...x, prio: Math.max(x.prio, 7.6) }); }
+  }
 
   // 4. build (dictation): three words in worlds 1–2 where few words can be pictured, two afterwards
   // review p6: on a new letter's day of 1-30 the first dictation (a word with that letter) is kept before a listening item
   // (M26 lost its only F6, the encoding of v)
-  const spell = (x, i) => (i === 0 && day <= 30 && m.kind === 'NEW' && x.tiles.some(t => t.k === m.new) ? 9.5 : [7, 5][i] ?? 2);
+  // review p7: the spaced dictation word (read two to seven missions before, not today) is kept like the new letter's
+  const spaced = x => { const w = b.words.find(y => lower(y.t) === lower(x.t)); return day <= 30 && w?.first != null && w.first <= day - 2 && !m.words.some(y => lower(y.t) === lower(x.t)); };
+  const spell = (x, i) => (i === 0 && day <= 30 && m.kind === 'NEW' && x.tiles.some(t => t.k === m.new) ? 9.5 : spaced(x) ? 9.4 : [7, 5][i] ?? 2);
   if (allowed('F6', day)) m.build.slice(0, early ? 3 : 2).forEach((x, i) => push('build', f6(x, R), spell(x, i)));
 
   // 5. invented words: one « mot de licorne » with voices; « vrai mot ? » comes after the story sentences (below)
   // the invented-word missions of worlds 1-2 (13, 27) read three of them: they are kept before other voices (review p2)
   const mystery = m.kind === 'TRANSFER' && day <= 30;
-  if (allowed('F7', day)) m.pseudo.filter(p => !blendPseudo.includes(p)).slice(0, mystery ? 3 : 1).forEach((p, i) => push('mystery', f5(p, b, R, 'F7'), mystery ? 9 : i ? 3 : day <= 30 ? 3.5 : 6));
+  // review p7: the e / é checkpoint of 1-30 (M20) reads two invented words where only the accent decides (nefa, méfa)
+  const twoF7 = day <= 30 && m.kind === 'CHECKPOINT';
+  if (allowed('F7', day)) m.pseudo.filter(p => !blendPseudo.includes(p)).slice(0, mystery ? 3 : twoF7 ? 2 : 1).forEach((p, i) => push('mystery', f5(p, b, R, 'F7'), mystery ? 9 : twoF7 ? 7.6 : i ? 3 : day <= 30 ? 3.5 : 6));
 
   // 6. story: the sentences (with pictures whenever they can be), the story question, the word of the day
   if (m.kind === 'BOOK') push('story', { fmt: 'BOOK', prompt: null, pages: m.story, skills: [] });

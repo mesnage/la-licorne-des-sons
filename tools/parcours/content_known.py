@@ -7,7 +7,7 @@ answer depends on decoding, not on vocabulary (pedagogy W3). Never a syllable (�
 """
 
 KNOWN = set('''
-lama mur sol fil chou vélo cheval papa papi moto tutu lune tarte patate tomate vache mouche
+lama mur sol fil chou vélo papa papi moto tutu lune tarte patate tomate vache mouche
 rue tulipe route ruche niche pile mouton melon savon lion chaton salon jupe joli joue plume prune flûte livre frite
 pluie propre trou dodo domino salade malade midi radio maman pantalon danse tante plante cou café canapé école carte
 cochon lapin sapin matin moulin jardin lutin patin chemin bébé banane bol robe cabane bonbon bouche table arbre crabe
@@ -34,5 +34,5 @@ kangourou koala hibou chouette crayon stylo cuillère couteau bouteille bouton p
 # and built (F6) only: a « Lis le mot » with three voices (F5) is about a word, a name or an announced « mot de
 # licorne » (validate.py: every one- or two-letter-sound item of 1-30 is a word or listed here; session.js `syl`).
 SYLLABLES = set('''
-li ri ra lo ro ma mi ré re sa si fa fi ni na cha chi va vi pa pi po
+li ri ra lo ro ma mi ré re sa si fa fi ni na cha chi va  pa pi po
 '''.split())

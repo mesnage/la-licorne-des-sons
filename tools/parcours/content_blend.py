@@ -105,12 +105,14 @@ BLENDS = {
     28: [('sa-lade', 'salade', ['singe', 'ballon']), ('é-toile', 'étoile', ['avion', 'gâteau'])],
     # review p6: no clips of M6 and M2 again (poussin, pizza): pirate and poule (M22, seven missions before); poisson
     # in mission 30 (pirate was there)
-    29: [('pi-rate', 'pirate', ['tomate', 'citron']), ('pou-le', 'poule', ['fleur', 'tortue'])],
+    # review p7: « pou… pée » (poupée) in place of poule (blended in M22 too)
+    29: [('pi-rate', 'pirate', ['tomate', 'citron']), ('pou-pée', 'poupée', ['fleur', 'tortue'])],
     30: [('pa-ra-pluie', 'parapluie', ['nuage', 'vache']), ('poi-sson', 'poisson', ['panda', 'lapin'])],
 }
 
 
 FAMILIAR = set('''
+poupée jus
 ananas avion arbre abeille âne étoile éléphant école oreille orange ours oiseau hibou île
 lapin lune lit loup lion lama lait lampe livre licorne lunettes
 moto mouton mouche maison main mur melon miel

@@ -333,7 +333,7 @@ prompts = {
  'f2_plus': "Écoute bien. Il y en a un seul, ou plusieurs ?",
  'f3': "Touche chaque son et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
  # a word with a stop is read by pieces (« pa | pi »): a stop is never said alone (review p2)
- 'f3_syl': "Touche chaque morceau et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
+ 'f3_syl': "Ce mot a un son qui ne chante pas tout seul : touche chaque morceau et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
  'f4': "Lis le mot. Puis touche l'image qui va avec.",
  'f5': "Lis le mot. Puis écoute les trois boutons, et touche celui qui dit ce mot.",
  'f6': "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
@@ -483,7 +483,8 @@ for m in V.MISSIONS:
         game = {'kind': kind, 'target': target, 'display': display, 'sound': snd, 'items': its}
         # review p5: the first rhyme game is one block after a spoken example (« chat… rat : pareil ! chat… lune : pas
         # pareil »), said by the narrator with Robin's words and shown with their pictures
-        if kind == 'rime' and m.get('demo'):
+        # review p7: the first « finit par… » game (M12) has its spoken example too
+        if kind in ('rime', 'dernier son') and m.get('demo'):
             text, words = m['demo']
             game['demo'] = {'a': spoken(text, 'PRD:%03d' % d, 'model'), 'pics': [EMOJI[w] for w in words]}
         return game

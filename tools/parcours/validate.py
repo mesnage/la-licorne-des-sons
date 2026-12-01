@@ -174,7 +174,7 @@ def _gdist(a, b):
 from homophones import sounds_like
 # review p3: close sounds stay apart until the mission that contrasts them (session.js APART_UNTIL): no « rulé » voice
 # for « roulé » before the u/ou contrast, no tile u in the dictation of « mou »
-APART_UNTIL = [('e_schwa', 'é', 20), ('u', 'ou', 23), ('f', 'v', 26)]
+APART_UNTIL = [('e_schwa', 'é', 20), ('u', 'ou', 22), ('f', 'v', 26)]   # review p7: u / ou side by side from the day of ou
 def _skills(w):
     return {sk for _, sk in segment(w)}
 def apart_clash(w, f, d):
@@ -872,8 +872,12 @@ for m in MISSIONS[:30]:
     opening = ' '.join([m['title'], m['hook'], STORIES_V2.FRAMES.get(d, '')])
     said = {_deacc(w) for t in tokens(opening + ' ' + m['narr']) for w in re.split(r"['’]", t) if w}
     seen = _told_before | {_deacc(w) for t in tokens(opening) for w in re.split(r"['’]", t) if w}
-    if m['kind'] != 'BOOK':
-        for sent in m['story']:
+    # review p7: a book page is a sentence read earlier in the same world (a reread), or it says today's story like the
+    # sentences of other missions (« Rémi a ramé ! » in M14: the story must have Rémi row)
+    _nb = lambda t: re.sub(r'\s+', ' ', re.sub(r"[^\w\s']", ' ', t.replace('+', '').lower())).strip()
+    _earlier = {_nb(x) for e in MISSIONS[:d - 1] if e['kind'] != 'BOOK' and _world_of[e['day']] == _world_of[d] for x in e['story']}
+    if True:
+        for sent in (m['story'] if m['kind'] != 'BOOK' else [x for x in m['story'] if _nb(x) not in _earlier]):
             for tok in tokens(sent):
                 w = _deacc(strip(tok.rstrip('+')))
                 if w in FUNCTION_WORDS or w in ('a', 'il', 'sur', 'le', 'la', 'et', 'est'):
@@ -906,6 +910,7 @@ for m in MISSIONS[:30]:
 _norm = lambda t: re.sub(r'\s+', ' ', re.sub(r"[^\w\s']", ' ', t.replace('+', '').lower())).strip()
 _ari = {}
 _said_sent = {}
+_read_any = {}
 for m in MISSIONS[:30]:
     d = m['day']
     # 1. a character named in the opening (hook, second line) acts in the story (« Lara a peur » and then Lili, M6)
@@ -913,9 +918,20 @@ for m in MISSIONS[:30]:
     for tok in tokens(opening):
         if tok.lower() in NAMES and tok not in tokens(m['narr']):
             errors.append(f"D{d:03d} « {tok} » is in the opening but not in the story (what the opening promises, the story pays)")
-    # 2. « ___ a ri » read in two missions of a world at most (seven of twenty-three sentences said it)
-    if any(re.search(r"\ba ri\b", x) for x in m['story']):
-        _ari.setdefault(_world_of[d], []).append(d)
+    # 2. « ___ a ri » read in two missions of a world at most (seven of twenty-three sentences said it); review p7: the
+    #    same for « a lu » and « a mal » (the tic moved to them), books apart (a book reads earlier sentences again)
+    for verb in ('ri', 'lu', 'mal'):
+        if m['kind'] != 'BOOK' and any(re.search(r"\ba " + verb + r"\b", x) for x in m['story']):
+            _ari.setdefault((_world_of[d], verb), []).append(d)
+    # review p7: a sentence is read once in 1-30 (sentences read and gap sentences); a book page is a sentence read
+    # before in the same world, or it says what today's story tells (checked with the narration below: « Rémi a ramé ! »
+    # is true only if Rémi rows)
+    if m['kind'] != 'BOOK':
+        for x in m['story'] + [f['t'].replace(f['answer'], f['answer']) for f in m.get('fw') or []]:
+            e = _read_any.get(_norm(x))
+            if e and e != d:
+                errors.append(f"D{d:03d} the sentence « {x} » was read in mission {e} (a sentence is read once in 1-30, books apart)")
+            _read_any.setdefault(_norm(x), d)
     # 3. a sentence read (not a book page), counted aloud or shown with a gap is not met again within three missions,
     #    and a sentence counted aloud is never the one read after it in the mission (memory, not reading)
     counted = [x for g in (m.get('oral'), m.get('oral2')) if g and g[0] == 'phrase' for x in g[2]]
@@ -930,9 +946,9 @@ for m in MISSIONS[:30]:
         _said_sent[x] = d
     if any(c.isalpha() for c in ''.join(counted)) and any(x[:1].islower() for x in counted):
         errors.append(f"D{d:03d} a counted sentence starts with a small letter (« {counted} »)")
-for wi, days in _ari.items():
+for (wi, verb), days in _ari.items():
     if len(days) > 2:
-        errors.append(f"« ___ a ri » read in missions {days} of world {wi} (two missions a world at most: vary the verbs)")
+        errors.append(f"« ___ a {verb} » read in missions {days} of world {wi} (two missions a world at most: vary the verbs)")
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

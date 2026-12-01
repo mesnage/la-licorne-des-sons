@@ -21,7 +21,12 @@ FAMILY = {'mémie', 'mamie', 'papi', 'mémé', 'pépé', 'mimi', 'nounou', 'doud
           'lulu', 'lola', 'nina', 'sami', 'rémi', 'léon', 'julie', 'ali', 'léa', 'lila', 'milo', 'malo', 'nemo', 'rémi'}
 # review p5: invented voices whose look-alike real word a five-year-old does not know (« al », the one voice one sound
 # from « il » in mission 5 besides « li », sounds like « halle »): still « not a word » for her
-NOT_CHILD_WORDS = {'al'}
+# review p7: the voices that carry a contrast the plan asks for: « lé » for « le » on the day of e / é (M20: it sounds like
+# « les », a little word she reads in mission 54) and « lafé » for « lavé » on the day of f / v (M26: « la fait » is no
+# word for her)
+# and the u / ou voices of the day of ou (M22) and after: « fu », « mu », « chu » sound like « fut », « mue », « chu »,
+# words no five-year-old uses
+NOT_CHILD_WORDS = {'al', 'lé', 'lafé', 'fu', 'mu', 'chu'}
 ARTICLES = ['l', 'la', 'le', 'les', 'un', 'une', 'des']
 LOOSE = {'E': 'e', '@': '2'}
 WORD_ZIPF, AFTER_ARTICLE_ZIPF, TOP = 3.0, 3.5, 60000

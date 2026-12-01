@@ -14,8 +14,6 @@ VARIANTS = {
     'Sami a ri.': ['Sami a lu.', 'Momo a ri.'],
     'Fifi a ri.': ['Fifi a lu.', 'Lili a ri.'],
     'Fifi a fini !': ['Fifi a ri !', 'Sami a fini !'],   # review p6: M18, Fifi brings the last feathers
-    'Momo et Lulu !': ['Momo et Lili !', 'Nono et Lulu !'],
-    'Le chou a roulé sur le sol.': ['Le loup a roulé sur le sol.', 'Le chou a roulé sur le seau.'],
     'Momo est sur le vélo.': ['Momo est sous le vélo.', 'Lulu est sur le vélo.'],
     'Papi a ri.': ['Papa a ri.', 'Papi a lu.'],
     'Papa a loupé !': ['Papi a loupé !', 'Papa a coupé !'],   # review p6: M29, Papa Ours misses his fish
@@ -23,14 +21,16 @@ VARIANTS = {
     'Momo a mal.': ['Lulu a mal.', 'Momo a ri.'],
     'Lulu a lu.': ['Momo a lu.', 'Lulu a bu.'],
     # review p5: sentences that say the day's story (M10 Lola bumps into a tree, M13 Momo falls, M19 Lulu reread, M20 Nono)
-    'Lola a mal !': ['Lola a ri !', 'Lili a mal !'],
-    'Momo a ri, il a mal.': ['Momo a ri, il a lu.', 'Lulu a ri, il a mal.'],
-    'Lili a lu, Momo a ri.': ['Lili a lu, Lola a ri.', 'Lili a ri, Momo a ri.'],
     'Lulu a relu.': ['Lulu a lu.', 'Lili a relu.'],
     'Nono a fini !': ['Nono a dit !', 'Nina a fini !'],
     'Lulu a lu et relu.': ['Lili a lu et relu.', 'Lulu a vu et relu.'],   # review p6: M25, he reads the message twice
     'Momo a ramé.': ['Momo a raté.', 'Lulu a ramé.'],
     'Lili a lu.': ['Momo a lu.', 'Lili a bu.'],
+    # review p7: M10 Lola laughs (no bump), M13 Momo mimes Rémi rowing
+    'Lola a ri !': ['Lola a lu !', 'Lili a ri !'],
+    'Lulu a roulé sur le chou.': ['Lulu a roulé sous le chou.', 'Léon a roulé sur le chou.'],
+    'Nina est sur le mur.': ['Nina est sous le mur.', 'Nono est sur le mur.'],
+    'Momo a mimé Rémi.': ['Momo a aimé Rémi.', 'Lulu a mimé Rémi.'],
     # World 2
     'Fifi a sali.': ['Fifi a ri.', 'Sami a sali.'],   # review p6: « Fifi a fini ! » is read the next day
     'Le lama a mal.': ['Le lama a ri.', 'Le lapin a mal.'],

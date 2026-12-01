@@ -380,6 +380,15 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   (`content_blend.REDO_P6`: « laaa… pain », « ééé… lééé… fant »). Seeds: sessions of 1-30 DO vary with the seed (the
   wake-up, extra items, choice order); `dossier.mjs` used to pass the seed as the learner, so every dossier showed seed 1.
   New invented foils get their `pron.json` line from their tiles (listen to them with the others).
+- **Review p7 rules (missions 1-30, `session_check.mjs` + `validate.py` + `review.test.mjs`).** From mission 4 the scored
+  words are never the same set as one of the two missions before; from 7 nothing read alone, blended or built is read or
+  built the next day or put in its sentences, and a sentence's content words are never yesterday's targets (two
+  sentences in a row may share the story's thing); from 8 one dictation word was read 2-7 missions before and not that
+  day (`spaced`, kept like the new letter's); a sentence is read once in 1-30, only books reread (a page is an earlier
+  sentence of the world or today's story); « a ri / a lu / a mal » two missions a world; contrast days (M17, M20,
+  M22-23, M26) give every word with the sound a voice where only it changes (`homophones.NOT_CHILD_WORDS` lets « lé »,
+  « fu », « mu », « chu », « lafé » through); u/ou may stand side by side from M22. A first « finit par… » game has a
+  `demo`; « commence par pa ? » alternates; the four et/est gaps are one block with a word between.
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of
