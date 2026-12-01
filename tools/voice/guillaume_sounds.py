@@ -109,7 +109,7 @@ def homogenize(src, dst, sid, target_db):
 
 def target_level():
     man = json.loads((ROOT / 'audio/parcours/manifest.json').read_text())
-    words = [ROOT / 'audio' / f for k, f in man.items() if k.startswith('PW:')][:60]
+    words = [ROOT / 'audio' / f for k, f in man.items() if k[:3] in ('PW:', 'RW:')][:60]
     return statistics.median(rms_db(p) for p in words)
 
 
@@ -121,8 +121,10 @@ def plans_for(sid, sus, carrier):
 
 
 def generate():
-    out = ROOT / 'tools/voice/previews' / ('guillaume-sounds-' + time.strftime('%Y%m%dT%H%M%S'))
-    (out / 'raw').mkdir(parents=True)
+    # a run can be resumed: pass --out <folder name> to reuse its takes already downloaded
+    name = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'guillaume-sounds-' + time.strftime('%Y%m%dT%H%M%S')
+    out = ROOT / 'tools/voice/previews' / name
+    (out / 'raw').mkdir(parents=True, exist_ok=True)
     target = target_level()
     rows = []
     for sid, label, ex, sus, carrier in SOUNDS:
@@ -130,8 +132,12 @@ def generate():
         for name, text, seed, cut in plans_for(sid, sus, carrier):
             raw = out / 'raw' / f'{sid}-{name}.mp3'
             try:
-                audio, al = tts(text, seed, bool(cut))
-                raw.write_bytes(audio)
+                done = raw.with_suffix('.json')
+                if raw.exists() and done.exists():
+                    al = json.loads(done.read_text())
+                else:
+                    audio, al = tts(text, seed, bool(cut))
+                    raw.write_bytes(audio); done.write_text(json.dumps(al))
                 src = raw
                 if cut:
                     s, e = char_times(al, dur(raw))

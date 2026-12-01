@@ -65,10 +65,10 @@ def main():
         print('Dry run. Add --generate to send the requests.')
         return
     from elevenlabs_s import request  # reads ELEVENLABS_API_KEY from .env.local, never prints it
-    # R keys (what the child reads: words, invented words, sentences, sounds) are Robin's, the rest Guillaume's
-    robin = json.loads(ROBIN.read_text())
-    voice_of = lambda key: robin if key.startswith('R') else GUILLAUME
-    print('Voices: Robin for R keys, Guillaume for the rest', flush=True)
+    # Dec 1: the owner wants one voice, Guillaume, for everything (R keys included). --robin-r restores the old split.
+    robin = json.loads(ROBIN.read_text()) if '--robin-r' in sys.argv else None
+    voice_of = lambda key: robin if robin and key.startswith('R') else GUILLAUME
+    print('Voices: ' + ('Robin for R keys, Guillaume for the rest' if robin else 'Guillaume for every clip'), flush=True)
     lock, done, stop = threading.Lock(), [0], threading.Event()
 
     def one(clip):
