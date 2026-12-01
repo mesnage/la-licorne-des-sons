@@ -196,6 +196,7 @@ function nearItems(target, pool, R, n = 2) {
  * inside it, or three letters longer or shorter (pantalon/« métal »). */
 export function weakFoil(word, foil) {
   const a = lower(word.t).replace(/[^\p{L}]/gu, ''), f = lower(foil.t).replace(/[^\p{L}]/gu, '');
+  if (a.includes('ou') && a.replace('ou', 'o') === f) return false;   // review p8: « po » for « pou » is the ou -> o misreading itself
   return f.length <= 2 && a.length >= 4 || a.includes(f) || f.includes(a) || Math.abs(a.length - f.length) >= 3;
 }
 
@@ -244,7 +245,7 @@ function f5(word, b, R, fmt = 'F5', today = null) {
   if (fmt === 'F5' && today && today <= 30 && word.day != null && word.day < today) foils = freshPair(word, foils, pool, today);
   if (!foils) return null;
   const options = shuffle([word, ...foils], R).map((w, i) => ({ id: lower(w.t), audio: w.a, label: '', aria: 'Voix ' + (i + 1) }));
-  return { fmt, prompt: fmt === 'F7' ? 'f7' : 'f5', word, options, answer: lower(word.t), skills: contrastSkills(word, foils) };
+  return { fmt, prompt: fmt === 'F7' ? 'f7' : word.syl ? 'f5_syl' : 'f5', word, options, answer: lower(word.t), skills: contrastSkills(word, foils) };
 }
 
 /** Clips of stops said alone: a dictation stone never says them (review p2: a stop is only heard in a syllable). */
@@ -276,7 +277,7 @@ function oralSteps(oral, b, R) {
     // review p7: the first « finit par… » game is shown first with a spoken example (oral.demo), kept with it as one block
     const block = oral.demo ? { block: 'fin' } : {};
     oral.items.forEach((it, i) => steps.push({ ...base, ...block, prompt, sound: oral.sound, ...(oral.ask ? { ask: oral.ask } : {}), target: oral.display || oral.target, item: it, options: yn, answer: (it.yes ?? i < 2) ? 'oui' : 'non' }));
-    const out = yesNoOrder(shuffle(steps, R), R, !!oral.ask);
+    const out = yesNoOrder(shuffle(steps, R), R, !!oral.ask || b.day <= 30);   // review p8: oui / non alternate in 1-30 (M26, M27)
     // the example and the first two words stay together; the other words may mix with the day's other games (never
     // four alike in a row)
     if (oral.demo) { out.forEach((x, i) => { if (i >= 2) delete x.block; }); out.unshift({ fmt: 'MODEL', prompt: null, card: null, model: { a: oral.demo.a, pics: oral.demo.pics }, skills: [], block: 'fin' }); }
@@ -610,7 +611,7 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     // review p5: a piece of word (« ra », « po ») is blended, never read « as a word » with three voices; a word read on
     // an earlier day is not blended again (that measures memory): it is read with voices or left out
     const again = memo(w);
-    if (day <= 30 && (w.syl || !endsFoil(w))) return again ? null : blendToo.push({ prio: 5, fmt: 'F3', prompt: 'f3', word: w, skills: [], stop: 'read' });
+    if (day <= 30 && ((w.syl && !(w.voiced && day <= EARLY.sylUntil)) || !endsFoil(w))) return again ? null : blendToo.push({ prio: 5, fmt: 'F3', prompt: 'f3', word: w, skills: [], stop: 'read' });
     // review p6: in 1-30 the words the content reads with voices (`voiced`) are kept before a wake-up letter or an
     // invented word (three real reading items from mission 4)
     push('read', f5(w, b, R), (day <= 30 && w.voiced ? [7, 6.8, 6.6] : [5, 4])[voices++] ?? 2);
@@ -642,7 +643,8 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   const mystery = m.kind === 'TRANSFER' && day <= 30;
   // review p7: the e / é checkpoint of 1-30 (M20) reads two invented words where only the accent decides (nefa, méfa)
   const twoF7 = day <= 30 && m.kind === 'CHECKPOINT';
-  if (allowed('F7', day)) m.pseudo.filter(p => !blendPseudo.includes(p)).slice(0, mystery ? 3 : twoF7 ? 2 : 1).forEach((p, i) => push('mystery', f5(p, b, R, 'F7'), mystery ? 9 : twoF7 ? 7.6 : i ? 3 : day <= 30 ? 3.5 : 6));
+  // review p8: Momo's clown word (M5) is read with voices before the unicorn words of mission 10, with its own prompt
+  if (allowed('F7', day) || m.pprompt) m.pseudo.filter(p => !blendPseudo.includes(p)).slice(0, mystery ? 3 : twoF7 ? 2 : 1).forEach((p, i) => push('mystery', { ...f5(p, b, R, 'F7'), ...(m.pprompt ? { prompt: m.pprompt } : {}) }, mystery ? 9 : twoF7 ? 7.6 : i ? 3 : day <= 30 ? 3.5 : 6));
 
   // 6. story: the sentences (with pictures whenever they can be), the story question, the word of the day
   if (m.kind === 'BOOK') push('story', { fmt: 'BOOK', prompt: null, pages: m.story, skills: [] });
@@ -703,7 +705,10 @@ export const endsFoil = w => phs(w).length < 3 || (w.foils || []).some(f => { co
  * mission 8 at least four scored reading items (words and sentences, never read the day before when others exist);
  * a mission of worlds 1-2 keeps 16 scored items (yesterday's listening games and words to read fill it, not more
  * letters) and 24 steps at most (22 for p, mission 29, the longest before). */
-export const EARLY = { letters: 3, readFrom: 8, reads: 4, steps: 22, stepsP: 22, realFrom: 4, real: 3, repeatFrom: 7 };
+/** Review p8: in missions 4-8 a new syllable listed with its voices (`voiced`: li, ri, lo, ro) is read with them
+ * (prompt « Lis ce petit morceau de mot ») — with a, i, l only four words exist, and no scored word comes back the next
+ * day in week 1. From mission 20 at least five scored reading items (`readsLate`). */
+export const EARLY = { letters: 3, readFrom: 8, reads: 4, readsLate: 5, readsLateFrom: 20, steps: 22, stepsP: 22, realFrom: 4, real: 3, repeatFrom: 7, sylUntil: 8 };
 /** Review p6: a scored item where she reads a real word or sentence (invented words and « vrai mot ? » on an invented
  * word are decoding too, but every mission from 4 reads at least three real items: CSEN, intensive decoding). */
 export const isRealReading = s => ['F4', 'F5', 'F8', 'F8P'].includes(s.fmt) || !!s.fw || (s.fmt === 'F9' && s.answer === 'vrai');
@@ -768,6 +773,7 @@ function early1to30(kept, content, m, b, R) {
   // review p4: names are read on their own day and in the sentences, never drawn again as review words (Momo was the
   // target of five three-voice items)
   const ofDay = dayWords(m);
+  const minReads = day >= EARLY.readsLateFrom ? EARLY.readsLate : EARLY.reads;   // review p8: five from mission 20
   const around = notAround(content, day, b);
   const readable = b.words.filter(w => w.tiles.length >= 2 && !w.skills.some(k => k.startsWith('FW:')) && !met.has(lower(w.t)) && (reviewable(w) || w.day === day) && ofDay(w) && !around.has(lower(w.t)));
   // words not read yesterday first, and among them those with a foil that starts and ends like them (the whole word
@@ -799,7 +805,7 @@ function early1to30(kept, content, m, b, R) {
     for (let n = out.filter(isRealReading).length; n < EARLY.real; n++) { const s = readStep(true, true) || readStep(false, true); if (!s) break; insertRead(s); }
   }
   if (day >= EARLY.readFrom) {
-    for (let n = out.filter(isReading).length; n < EARLY.reads; n++) { const s = readStep() || readStep(false); if (!s) break; insertRead(s); }
+    for (let n = out.filter(isReading).length; n < minReads; n++) { const s = readStep() || readStep(false); if (!s) break; insertRead(s); }
   }
   if (book) return out;
   // 3. sixteen scored items: yesterday's listening games (with the other doors of the wake-up), then words to read
@@ -807,15 +813,21 @@ function early1to30(kept, content, m, b, R) {
   let at = out.findIndex(x => x.stop !== 'warm' || region(x) === 'bottom');
   if (out[at - 1]?.fmt === 'MODEL') at--;   // an explanation stays right before its listening game
   const least = day <= 4 ? 12 : TEMPLATE.minEarly;   // missions 3-4 keep a short wake-up (review p2)
+  const most0 = m.new === 'p' ? EARLY.stepsP : EARLY.steps;
   for (const g of games.slice(0, 3)) {
-    if (out.filter(willScore).length >= least) break;
+    // review p8: never past the step budget (five reading items from mission 20 leave less room for listening)
+    if (out.filter(willScore).length >= least || out.length >= most0) break;
+    if (g.fmt === 'F2' && g.kind === 'paires' && out.some(k => k.kind === 'paires' && k.item?.t === g.item?.t)) continue;
     out.splice(at < 0 ? out.length : at, 0, { prio: 1, ...g, stop: 'warm', ynHelp: false }); if (at >= 0) at++;
   }
   while (allowed('F5', day) && out.filter(willScore).length < least) { const s = readStep(); if (!s) break; insertRead(s); }
   // 4. 22 steps at most: listening games of the wake-up go first, then other low-priority items (never the story,
   // the opening, the lesson or the last reading items)
   // a mission of worlds 1-2 keeps its sixteen scored items, its blending and the lesson's games
-  const keep = s => ['HOOK', 'MODEL', 'STORY', 'VOCAB', 'VOCABR', 'BOOK', 'F3', 'F9'].includes(s.fmt) || s.lead || s.stop === 'new' || s.kind === 'fusion' || s.prio >= 7.5;
+  // review p8: over the budget, the lesson's second letter question may go (five reading items from mission 20)
+  const firstLetter = out.find(s => s.stop === 'new' && isLetter(s));
+  const spareLetter = s => day >= EARLY.readsLateFrom && isLetter(s) && s.stop === 'new' && s !== firstLetter;
+  const keep = s => ['HOOK', 'MODEL', 'STORY', 'VOCAB', 'VOCABR', 'BOOK', 'F3', 'F9'].includes(s.fmt) || s.lead || (s.stop === 'new' && !spareLetter(s)) || s.kind === 'fusion' || (s.prio >= 7.5 && !spareLetter(s));
   const floor = day <= TEMPLATE.earlyUntil ? TEMPLATE.minEarly : 0;
   // mission 29 (p, a first sound game of five words) was the longest of all: 22 steps (review p3)
   const most = m.new === 'p' ? EARLY.stepsP : EARLY.steps;
@@ -823,7 +835,7 @@ function early1to30(kept, content, m, b, R) {
   const rank = s => s.prio + (s.fmt === 'F6' ? 3 : 0) - (s.fmt === 'F2' && s.stop === 'warm' ? 1 : 0);
   while (out.length > most) {
     const reads = out.filter(isReading).length, scored = out.filter(willScore).length, real = out.filter(isRealReading).length;
-    const cands = out.map((s, i) => ({ s, i })).filter(({ s }) => !keep(s) && !(isReading(s) && reads <= EARLY.reads) && !(isRealReading(s) && real <= EARLY.real) && !(willScore(s) && scored <= floor))
+    const cands = out.map((s, i) => ({ s, i })).filter(({ s }) => !keep(s) && !(isReading(s) && reads <= minReads) && !(isRealReading(s) && real <= EARLY.real) && !(willScore(s) && scored <= floor))
       .sort((x, y) => rank(x.s) - rank(y.s) || y.i - x.i);
     if (!cands.length) break;
     out.splice(cands[0].i, 1);

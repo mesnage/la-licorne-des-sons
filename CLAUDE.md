@@ -389,6 +389,14 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   M22-23, M26) give every word with the sound a voice where only it changes (`homophones.NOT_CHILD_WORDS` lets « lé »,
   « fu », « mu », « chu », « lafé » through); u/ou may stand side by side from M22. A first « finit par… » game has a
   `demo`; « commence par pa ? » alternates; the four et/est gaps are one block with a word between.
+- **Review p8 rules (missions 1-30, `validate.py` + `session_check.mjs` + `review.test.mjs`).** Every name, thing and action
+  of a story question (1-100) is in the day's hook, narration or answer (`stories_v2.QUESTION_WORDS` for the asking itself,
+  `Q_TOLD` for other wordings): rewrite a story, recheck its question. Week 1 (M4-M6): no word scored (read or built) two
+  days running, « la » / « il » in two missions at most; with a, i, l only four words exist, so M4-M8 read new syllables
+  with voices (`voiced` syl, prompt `f5_syl`) and M5 reads Momo's clown word (`pprompt: 'f7_clown'`). A word is built in two
+  missions at most, only once read. A common noun of a sentence is not in the next day's sentences (the cabbage, `THREAD`,
+  apart). From M20 five scored reading items within 22 steps (the lesson's second letter question goes first). Yes / no
+  games of 1-30 alternate. « po » is a fair voice for « pou » (weakFoil exception).
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

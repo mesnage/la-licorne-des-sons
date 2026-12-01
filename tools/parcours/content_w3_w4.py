@@ -14,13 +14,14 @@ W3 = [
    oral=('premier son', 'p', ['parapluie', 'patate', 'lune', 'vélo'], 2),
    # review p4: no puma or pépé (no picture, no story): « loupé » is the story's own word
    # review p7: papa and fou built (Papa Ours zigzags like mad after a fish; fou read in M22)
-   words=['pa', 'pi', 'po', 'papa', 'loupé'], story=['Papa a loupé !'], build=['papa', 'fou'], voiced=['loupé']),
+   words=['pa', 'pi', 'po', 'papa', 'loupé'], story=['Papa a loupé !'], build=['papa', 'vol'], voiced=['loupé']),   # review p8: vol (M27), not fou a third time
  # review p4: words of the story only (pou, loupé), no polo or pépé; « pain » (mission 8) is « loup » in the syllables
  # review p6: loupé was read yesterday: Papi (papa, popi) and pou with voices, only « Papi a ri. » read
  # (Papi Ours closes his book: no « a lu » stuck on the story); the last two invented words are blended, pifou and
  # lipou are « vrai mot ? »; syllables of pain, panda, ananas (papillon was heard yesterday)
- M(30, 'PRACTICE', "Les galets de Papi Ours", words=['papi', 'pou'], vfoils={'papi': ['papa', 'popi']}, voiced=['papi', 'pou'],
-   story=['Papi a ri.'], build=['pou', 'roulé'],   # review p7: roulé (read in M28): the water has rolled the pebbles
+ M(30, 'PRACTICE', "Les galets de Papi Ours", words=['papi', 'pou'], vfoils={'papi': ['papa', 'popi'], 'pou': ['po', 'fou']},   # review p8: « po » tests ou
+   voiced=['papi', 'pou'],
+   story=['Papi a ri.'], build=['pou', 'roulé'],   # review p7-p8: roulé (in M27's sentence): the water has rolled the pebbles
    oral=('syllabes', None, ['pain', 'pan-da', 'a-na-nas']), pseudo=['nafou', 'pifou', 'lipou', 'fipo', 'nipou', 'navo']),
  M(31, 'NEW', "Le tic-tac du castor", new='t',
    model='Voici la lettre t. Le bout de la langue tape derrière les dents : /t/ ! Comme une horloge : tic, tac. Écoute : /t/… /a/… « ta » !',

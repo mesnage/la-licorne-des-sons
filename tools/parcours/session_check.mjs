@@ -21,14 +21,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildMission, EARLY, isRealReading, oneSound } from '../../js/parcours/session.js';
+// Review p8 (reviews/p8/PLAN.md items 2, 3, 4, 6), same seeds:
+//  - week 1 (missions 4-6): no scored word (read with voices or built) is scored again the next day; « la » and « il »
+//    are scored in two missions at most in 1-10. In missions 4-8 a new syllable or Momo's clown word read with voices
+//    counts as one of the three reading items (four words exist with a, i, l);
+//  - a word is built (F6) in two missions at most in 1-30, and only once it was read (listed, or in a sentence);
+//  - a common noun of a sentence (after le, la, un, une…) is not in the next day's sentences (« vélo » M26 -> M27),
+//    books apart; the cabbage of M22-M24 (THREAD) is the episode's subject and is read on purpose;
+//  - from mission 20 at least five scored reading items (books apart).
+import { buildMission, EARLY, FORMAT_FROM, isRealReading, isReading, oneSound } from '../../js/parcours/session.js';
 
 export const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const norm = t => String(t).toLowerCase().replace(/[^\p{L}\s]/gu, '').replace(/\s+/g, ' ').trim();
 const READ_FMT = new Set(['F4', 'F5', 'F7', 'F8', 'F8P', 'F9']);
 export const LITTLE = new Set(['a', 'à', 'le', 'la', 'les', 'il', 'elle', 'et', 'est', 'sur', 'sous', 'un', 'une', 'de', 'du', 'au']);
 export const CONTRAST = { 17: ['s', 'f'], 20: ['@', 'e'], 22: ['y', 'u'], 23: ['y', 'u'], 26: ['f', 'v'] };
-export const REPEAT7 = 7, SPACED_FROM = 8, SAME_SET_FROM = 4;
+export const REPEAT7 = 7, SPACED_FROM = 8, SAME_SET_FROM = 4, WEEK1 = [4, 10], BUILD_MAX = 2;
+export const THREAD = new Set(['chou']);
+const DET = new Set(['le', 'la', 'les', 'un', 'une', 'du', 'des', 'l']);
+/** common nouns of a sentence: the word after an article (« le vélo », « la rive ») */
+export const sentNouns = t => { const w = toks(t).map(x => x.toLowerCase()); return w.filter((x, i) => i && DET.has(w[i - 1]) && !LITTLE.has(x)); };
 const toks = t => String(t).replace(/[^\p{L}'’\s-]/gu, ' ').split(/[\s'’-]+/u).filter(Boolean);
 /** content words of a sentence: no names (a capital), no little words */
 export const sentWords = t => toks(t).filter(w => !/^\p{Lu}/u.test(w)).map(w => w.toLowerCase()).filter(w => !LITTLE.has(w));
@@ -86,8 +98,18 @@ export function sessionProblems(content) {
           if (e == null) readOnce.set(k, d);
         }
       } else for (const p of m.story) if (!readOnce.has(norm(p.t))) readOnce.set(norm(p.t), d);
-      const real = st.filter(s => s.scored && isRealReading(s)).length;
+      const real = st.filter(s => s.scored && (d <= EARLY.sylUntil ? isReading(s) : isRealReading(s))).length;
       if (d >= EARLY.realFrom && real < EARLY.real) out.push(`D${d} seed ${seed}: ${real} scored real reading items (at least ${EARLY.real})`);
+      const reads = st.filter(s => s.scored && isReading(s)).length;
+      if (d >= EARLY.readsLateFrom && m.kind !== 'BOOK' && reads < EARLY.readsLate) out.push(`D${d} seed ${seed}: ${reads} scored reading items (at least ${EARLY.readsLate} from mission ${EARLY.readsLateFrom})`);
+      if (d >= SAME_SET_FROM && d < REPEAT7 && Y) {
+        const yScored = new Set([...Y.iso, ...Y.build]);
+        for (const w of [...P.iso, ...P.build]) if (yScored.has(w)) out.push(`D${d}: « ${w} » was scored in mission ${d - 1} (week 1)`);
+      }
+      if (Y && m.kind !== 'BOOK' && content.missions[d - 2].kind !== 'BOOK') {
+        const yN = new Set(Y.lines.flatMap(sentNouns));
+        for (const w of P.lines.flatMap(sentNouns)) if (yN.has(w) && !THREAD.has(w)) out.push(`D${d}: « ${w} » of a sentence was in a sentence of mission ${d - 1}`);
+      }
       for (const s of st) {
         if (!s.scored) continue;
         if ((READ_FMT.has(s.fmt) && s.word) || s.fmt === 'F4') targets.get(d).add(norm(s.word?.t ?? s.answer));
@@ -111,6 +133,21 @@ export function sessionProblems(content) {
     if (d >= EARLY.repeatFrom) for (const t of targets.get(d)) if (targets.get(d - 1).has(t)) out.push(`D${d}: « ${t} » was read the day before (mission ${d - 1})`);
     for (const t of sentences.get(d)) for (const e of [d - 1, d - 2]) if (e >= 1 && sentences.get(e).has(t)) out.push(`D${d}: the sentence « ${t} » was read or counted in mission ${e}`);
   }
+  // week 1: « la » and « il » scored in two missions at most; builds: twice at most in 1-30, never before being read
+  for (const seed of SEEDS) for (const w of ['la', 'il']) {
+    const days = []; for (let d = WEEK1[0]; d <= WEEK1[1]; d++) { const P = prof.get(`${seed}:${d}`); if (P.iso.has(w) || P.build.has(w)) days.push(d); }
+    if (days.length > 2) out.push(`« ${w} » scored in missions ${days.join(', ')} (two at most in week 1)`);
+  }
+  const built = new Map(), read = new Set();
+  for (const m of content.missions.slice(0, 30)) {
+    m.words.forEach(w => read.add(norm(w.t))); m.story.forEach(x => allWords(x.t).forEach(w => read.add(w)));
+    for (const b of m.day >= FORMAT_FROM.F6 ? m.build : []) {   // no dictation before mission 5
+      const w = norm(b.t);
+      built.set(w, [...(built.get(w) || []), m.day]);
+      if (!read.has(w)) out.push(`D${m.day}: « ${b.t} » is built but was never read`);
+    }
+  }
+  for (const [w, days] of built) if (days.length > BUILD_MAX) out.push(`« ${w} » built in missions ${days.join(', ')} (${BUILD_MAX} at most in 1-30)`);
   return [...new Set(out)];
 }
 

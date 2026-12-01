@@ -30,14 +30,14 @@ W1 = [
  M(1, 'NEW', "Le Lumi qui chante", new='a',
    bridge="Le Lumi chante un son. Ce son s'écrit avec une lettre.",
    model="Regarde cette lettre : a. Elle chante au début du mot ananas. Écoute-la : /a/ Ouvre grand la bouche et chante avec elle : /a/",
-   oral=('premier son', 'a', ['ananas', 'avion', 'lune', 'moto']),
+   oral=('premier son', 'a', ['abeille', 'avion', 'lune', 'moto']),   # review p8: not the model's word (ananas)
    # review p3: syllables are clapped on day 1 (the day of the first games), not on the day of i
    oral2=('syllabes', None, ['nid', 'ca-deau', 'cho-co-lat']),
    words=['a'], story=[]),
  M(2, 'NEW', "Momo rit : hi hi hi !", new='i',
    bridge="Le Lumi se réveille, et il chante un son. Il s'écrit avec une lettre.",
    model="Voici la lettre i, avec son petit point. Elle chante au début du mot île. Écoute-la : /i/ Fais un grand sourire et chante avec elle : /i/",
-   oral=('premier son', 'i', ['hibou', 'île', 'poule', 'carotte']),
+   oral=('premier son', 'i', ['hibou', 'image', 'poule', 'carotte']),   # review p8: not the model's word (île)
    words=['a', 'i'], story=[]),
  M(3, 'NEW', "Le fil de lumière", new='l',
    bridge="Au bout du fil de lumière, le Lumi chante un son. Il s'écrit avec une lettre.",
@@ -57,10 +57,14 @@ W1 = [
  # is read with new voices one sound away (li, al); la is not read a third time with the same voices
  # review p6: Ali blended, then la, Lili and il with new voices (four words only exist yet); first dictation: li and il
  # (the order of the letters) and la (Ali has no wrong stone yet: a, l, i are all the letters; not Lili a third time)
- M(5, 'PRACTICE', "Momo fait le clown", words=['Ali', 'la', 'Lili', 'il'],
+ M(5, 'PRACTICE', "Momo fait le clown", words=['Ali', 'li'],
    # review p7: not the three words of yesterday again: Ali (met in the opening) is read with voices in place of il;
    # il (read in M3, two days before) and li are built: the order of the letters
-   vfoils={'Ali': ['ili', 'ari'], 'la': ['al', 'ra'], 'Lili': ['rili', 'loli']}, voiced=['Ali', 'la', 'Lili'], story=[], pseudo=[], build=['li', 'il'],
+   # review p8: no scored word two days running in week 1 (la, il, Lili were M4's): Ali, the new syllable li (read as
+   # « un petit morceau de mot », voices la / lo) and Momo's clown word « lilala » (told in the story, prompt f7_clown);
+   # li built (Ali has no wrong stone: a, l, i are all the letters)
+   vfoils={'Ali': ['ili', 'ari'], 'li': ['la', 'lo'], 'lilala': ['lilara', 'lilola']}, voiced=['Ali', 'li'], story=[], pseudo=['lilala'], build=['li'],
+   pprompt='f7_clown',
    oral=('syllabes', None, ['chat', 'la-pin', 'é-lé-phant'])),
  M(6, 'NEW', "Le ruisseau qui ronronne", new='r',
    bridge="Au fond du ruisseau, le Lumi ronronne. Son chant s'écrit avec une lettre.",
@@ -69,8 +73,10 @@ W1 = [
    # review p5: « ar » was not a word: Lara the dragonfly (met in the opening) is read instead (lala, lari: one sound);
    # il and Lili (read three days running) leave
    # review p6: Lara, splashed in the story, is read with voices (lala, lari), with Ali (she hides behind him) and il (ir: the new sound decides)
-   words=['ri', 'ra', 'Lara', 'Ali', 'il'], story=[], pseudo=['rili', 'rala'], build=['ri', 'Lara'],
-   vfoils={'il': ['ir', 'ol'], 'Lara': ['lama', 'rara'], 'Ali': ['oli', 'ari']}, voiced=['Lara', 'Ali', 'il']),
+   # review p8: not Ali (read yesterday) nor il (twice at most in week 1): Lara, the new syllable ri (ra, li) and Lili
+   # (read in M4, with voices she never had)
+   words=['ri', 'ra', 'Lara', 'Lili'], story=[], pseudo=['rili', 'rala'], build=['ri', 'Lara'],
+   vfoils={'ri': ['ra', 'li'], 'Lara': ['lama', 'rara'], 'Lili': ['loli', 'rili']}, voiced=['Lara', 'ri', 'Lili']),
  M(7, 'NEW', "L'anneau de Momo", new='o',
    bridge="Près de Momo, un son se cache. Il s'écrit avec une lettre toute ronde.",
    model="Voici la lettre o. Elle est toute ronde, comme ta bouche quand tu la chantes. Écoute : /o/ Maintenant, écoute le son l qui glisse jusqu'au o : {l~o} {lo}",
@@ -78,15 +84,18 @@ W1 = [
    # review p5: « or » (the gold Momo thinks he found: ro, ol) and Lili, where only o tells the voices apart (loli, lilo)
    # review p7: Lola, who is in the story, is read with voices (rola, lora) in place of la (read in M4 and M5); lo and
    # Lola are built (nothing read yesterday)
-   words=['lo', 'ro', 'Lola', 'or', 'Lili'], story=[], build=['lo', 'Lola'],
-   vfoils={'or': ['ro', 'ol'], 'Lili': ['loli', 'lilo'], 'Lola': ['rola', 'lona']}, voiced=['or', 'Lola', 'Lili']),
+   # review p8: the new syllable lo (la, ro) in place of Lili (read in M6)
+   words=['lo', 'ro', 'Lola', 'or'], story=[], build=['lo', 'Lola'],
+   vfoils={'or': ['ro', 'ol'], 'lo': ['la', 'ro'], 'Lola': ['rola', 'lona']}, voiced=['or', 'Lola', 'lo']),
  # review p4: the syllables of the five sounds read with three voices (li / lo / la, ra / ri / ro): four scored items
  # review p5: the rhymes leave the day of m: one block here, after a spoken example (`demo`), in place of the third round
  # of syllable claps
  # review p7: nothing read yesterday (or, Lola, Lili) and not M6's three words again: la, Lara and Ali (they watch the
  # stars in the story); il, read in M6, is built (spaced), with ri
- M(8, 'CHECKPOINT', "Les cinq étoiles", words=['ri', 'la', 'Lara', 'Ali'],
-   vfoils={'la': ['lo', 'li'], 'Lara': ['lama', 'laro'], 'Ali': ['ari', 'uli']}, voiced=['la', 'Lara', 'Ali'], build=['il', 'ri'],
+ # review p8: nothing of M6 (Lara, ri, Lili) or M7 (ro was blended there): la, Ali and the syllable ra (ri, ro); li (read in
+ # M5) and Lili built
+ M(8, 'CHECKPOINT', "Les cinq étoiles", words=['ri', 'ra', 'la', 'Ali'],
+   vfoils={'la': ['lo', 'li'], 'ra': ['ri', 'ro'], 'Ali': ['ari', 'uli']}, voiced=['la', 'ra', 'Ali'], build=['li', 'Lili'],
    story=['Lili a ri !'],
    oral=('rime', None, ['lit', 'riz', 'banane', 'nid']),
    demo=("Écoute bien la fin des mots : {chat} {rat} Ils finissent pareil, comme dans une chanson ! Écoute encore : {chat} {lune} Ça ne finit pas pareil. À toi !", ['chat', 'rat', 'lune'])),
@@ -101,7 +110,7 @@ W1 = [
  # review p3: old mission 13, before é and u: invented words of a, i, l, r, o, m; the last sound is heard first here
  # review p7: no second bump in a row: Lola dances and laughs, and the Lumis repeat the unicorn words (« Lola a ri ! »);
  # Lola and il read with voices (nothing of M9), Lara and Lili built (read two and three missions before)
- M(10, 'TRANSFER', "La langue secrète des licornes", words=['Lola', 'il'], vfoils={'Lola': ['loma', 'mola'], 'il': ['al', 'im']}, voiced=['Lola', 'il'],
+ M(10, 'TRANSFER', "La langue secrète des licornes", words=['Lola', 'il'], vfoils={'Lola': ['loma', 'mola'], 'il': ['al', 'ir']}, voiced=['Lola', 'il'],
    story=['Lola a ri !'], pseudo=['rimo', 'lomal', 'mirol', 'malir'], build=['Lara', 'Lili'],
    oral=('premier son', 'r', ['raisin', 'radio', 'lune', 'moto'])),
  M(11, 'NEW', "Le Lumi de l'étang", new='é',
@@ -125,8 +134,10 @@ W1 = [
    words=['mur', 'Lulu', 'Lumi'], story=['Lulu a lu.'], vfoils={'Lumi': ['lumo', 'limi']}, voiced=['Lulu', 'Lumi'], build=['mur', 'Lola']),
  # review p7: no fall and no « a mal »: Lili reads the sentence aloud, Momo mimes it (he plays Rémi rowing). mimé is
  # blended, then read in the sentence; ramé read with voices; Ali and mal built (read in M8 and M9; nothing of M12)
- M(13, 'SENTENCE', "Lili lit, Momo mime", words=['ramé', 'mimé'],
-   story=['Lili a lu.', 'Momo a mimé Rémi.'], build=['Ali', 'mal'],
+ # review p8: a sentence in two parts (the title: « Lili a lu, Momo a mimé. »), not a copy of M12's « Lulu a lu. »; mimé
+ # read with voices (mumé, limé)
+ M(13, 'SENTENCE', "Lili lit, Momo mime", words=['ramé', 'mimé'], vfoils={'mimé': ['mumé', 'limé']}, voiced=['mimé'],
+   story=['Lili a lu, Momo a mimé.', 'Momo a mimé Rémi.'], build=['Ali', 'mal'],
    oral=('phrase', None, ['Momo mime.', 'Lili lit la phrase.']), pseudo=['ruri', 'rélu', 'lumo']),
  # review p4: four scored reading items in the book too: lama by picture (lapin, lion), Rémi with three voices, an
  # invented word; Momo, Lili and Lulu are read on the pages
@@ -134,7 +145,7 @@ W1 = [
  # (Momo rows, then Rémi takes the oars); Lumi (read in M12) and Momo built
  M(14, 'BOOK', "Livre 1 : Momo a ramé !", words=['lama', 'Rémi', 'Lola'], build=['Lumi', 'Momo'],
    pseudo=['rolu'], vfoils={'Rémi': ['rumi', 'rémo'], 'rolu': ['rilu', 'ralu']},
-   story=['Lili a ri !', 'Momo a ramé.', 'Lulu a lu.', 'Momo a mimé Rémi.', 'Momo a ramé, ramé, ramé !', 'Rémi a ramé !'],
+   story=['Lili a ri !', 'Lola a ri !', 'Lulu a lu.', 'Momo a mimé Rémi.', 'Momo a ramé, ramé, ramé !', 'Rémi a ramé !'],   # review p8: two « ramé » pages, Lola dances (M10)
    oral=('raconter', None, [])),
 ]
 
@@ -152,7 +163,7 @@ W2 = [
    oral=('premier son', 'f', ['fleur', 'fourmi', 'serpent', 'chameau']),
    # review p6: Fifi read with voices (fa and fi are blended)
    # review p7: fil and lama built (lama read two days before), not Fifi a third time
-   words=['fa', 'Fifi', 'fil', 'fi'], story=['Fifi a ri.'], build=['fil', 'lama'], vfoils={'Fifi': ['fili', 'fifo']}, voiced=['Fifi', 'fil']),
+   words=['fa', 'Fifi', 'fil', 'fi'], story=['Fifi a ri.'], build=['fil', 'ramé'], vfoils={'Fifi': ['fili', 'fifo']}, voiced=['Fifi', 'fil']),   # review p8: ramé (M13), lama built twice already
  # review p6: Fifi (read yesterday, read and built six times in two missions) leaves: sali and Sami read with voices
  # review p7: the voices carry the day's s / f (fali, fami); fil (built yesterday) leaves: sol and sur, the title's words
  M(17, 'PRACTICE', "Les traces sur le sol", words=['sali', 'Sami'], build=['sol', 'sur'], vfoils={'sali': ['soli', 'fali'], 'Sami': ['fami', 'somi'], 'fulo': ['sulo', 'folo']},
@@ -198,16 +209,16 @@ W2 = [
    # review p7: fou and mou, both in the story (« Ce chou est fou ! », a soft cabbage), read with voices where ou is
    # neither o nor u (fu, fo; mu, mo); chou and roulé are in today's and tomorrow's sentences, so they are not read or
    # built alone (the new sound is blended in two invented words); mou and sur built
-   words=['fou', 'mou'], story=['Le chou a roulé.'], pseudo=['choufi', 'momou', 'roufa'], build=['mou', 'sur'],
-   vfoils={'fou': ['fu', 'fo'], 'mou': ['mu', 'mo'], 'choufi': ['chufi', 'chofi']}, voiced=['fou', 'mou']),
+   words=['fou', 'mou'], story=['Le chou a roulé.'], pseudo=['loufi', 'choufi', 'momou', 'roufa'], build=['mou', 'fini'],   # review p8: fini (M18, M20), not sur a third time
+   vfoils={'fou': ['fu', 'fa'], 'mou': ['mu', 'ma'], 'choufi': ['chufi', 'chofi'], 'loufi': ['lufi', 'lofi']}, voiced=['fou', 'mou']),
  # review p7: Lulu hides on top of the cabbage (« Lulu a roulé sur le chou. »: u and ou in one sentence; sur / sous in
  # the pictures; « sous » itself ends with a silent letter, mission 53); Lulu read with
  # voices where only u / ou changes (Lulou, Loulu); somu (somou); relu and four built: u and ou stones side by side
  # (« sous » ends with a silent letter, taught in mission 53)
  M(23, 'CONTRAST', "Lulu ou le loup ?", new=None,
    model="Écoute bien : {lu} {lou} Avec u, tu dis i et tu avances les lèvres en petit rond, la langue tout devant : /u/ Avec ou, tes lèvres font le même petit rond, mais le son vient du fond de la bouche, comme le loup : /ou/ Écoute encore : {mu} {mou}",
-   oral=('paires', None, ['lu-lou', 'mu-mou', 'su-sou', 'fou-fu']),
-   words=['Lulu', 'mur'], story=['Lulu a roulé sur le chou.'], build=['relu', 'four'], pseudo=['somu', 'chémo', 'lurou'],
+   oral=('paires', None, ['lu-lou', 'mou=mou', 'fou-fu', 'su=su', 'mu-mou']),   # review p8: two « pareil », three « pas pareil »
+   words=['Lulu', 'mur'], story=['Lulu a roulé sur le chou.'], build=['relu', 'Lulu'], pseudo=['somu', 'chémo', 'lurou'],   # review p8: no « four » (never read): Lulu, read today
    vfoils={'Lulu': ['Lulou', 'Loulu'], 'mur': ['mour', 'mul'], 'somu': ['somou', 'simu']}, voiced=['Lulu', 'mur']),
  # review p3: old mission 25, before v (ravi is its word of the day, read in mission 26); et and est told apart in writing
  # review p7: every gap sentence is new and none is read again as a sentence (« Le chou est mou. » is read, not filled);
@@ -217,7 +228,7 @@ W2 = [
    oral=('phrase', None, ['Momo et Lulu dorment.', 'Paillette ronfle très fort.']),
    fw=[('Momo et Lulu', 'et', ['est', 'le']), ('Momo est sur le chou', 'est', ['et', 'a']), ('Lili et Lola', 'et', ['est', 'a']),
        ('Lili est sur le fil', 'est', ['et', 'il'])],
-   words=['et', 'est', 'mou'], story=['Le chou est mou.'], build=['fou', 'sur']),
+   words=['et', 'est', 'mou'], story=['Le chou est mou.'], build=['chéri', 'fou']),   # review p8: chéri (M21), not sur a fourth time
  # review p4: Lulu reads the message (the horse and the bike only come in mission 26)
  # review p7: not « Lulu a lu. » again (M12): Nina waits on the old wall (« Nina est sur le mur. »: est, yesterday's
  # word); roulé (read in M23) and lu built
@@ -228,22 +239,24 @@ W2 = [
    bridge="Le Lumi vibre de rire. Son chant s'écrit avec une lettre.",
    model="Voici la lettre v. Son chant ressemble à celui de f, mais ta gorge vibre. Pose ta main sur ta gorge ! Écoute : /v/ Maintenant, elle glisse jusqu'au son a. Écoute : {v~a} {va}",
    oral=('premier son', 'v', ['vache', 'valise', 'fleur', 'tigre']),
-   oral2=('paires', None, ['fa-va', 'fi-vi']),
+   oral2=('paires', None, ['fa-va', 'vi=vi']),   # review p8: one « pas pareil », one « pareil » (room for five reading items)
    # review p7: the voices carry f / v (lafé, rafi); vélo is read in today's and tomorrow's sentences, so ravi and fou
    # (read in M22) are built: v and f stones; « va » alone is blended (22 steps with the spaced dictation word)
-   words=['va', 'lavé', 'ravi'], story=['Le cheval a lavé le vélo.'], build=['ravi', 'fou'],
-   vfoils={'lavé': ['lafé', 'mavé'], 'ravi': ['rafi', 'rari'], 'vafi': ['fafi', 'vachi']}, voiced=['lavé', 'ravi'], pseudo=['vafi']),
+   words=['va', 'lavé', 'ravi'], story=['Le cheval a lavé le vélo.'], build=['vélo', 'marché'],   # review p8: vélo (the story's) and marché (M21)
+   vfoils={'lavé': ['lafé', 'mavé'], 'ravi': ['rafi', 'rari'], 'vafi': ['fafi', 'vachi'], 'vimo': ['fimo', 'vimu']}, voiced=['lavé', 'ravi'], pseudo=['vimo', 'vafi']),   # review p8: five reading items from M20
  # review p7: only words of the story: a frog makes a « vol plané » (vol: vul, nol) and lands on a soft water lily
  # (mou: mo, mi); no cheval or ravi (yesterday's), no vélo alone (read in yesterday's and today's sentences); mur
  # (read in M23 and M25) built
- M(27, 'TRANSFER', "Les grenouilles du lac", words=['vol', 'mou'], vfoils={'vol': ['vul', 'nol'], 'mou': ['mo', 'mi']}, voiced=['vol', 'mou'],
-   story=['Momo est sur le vélo.'], build=['mur'], pseudo=['vuri', 'vicho', 'somou', 'mofé'],
+ # review p8: vélo was read yesterday (in M26's sentence) and mou twice already: Momo is read with voices (spaced, M9)
+ # and the sentence says how he came (« Momo a roulé jusqu'au lac »)
+ M(27, 'TRANSFER', "Les grenouilles du lac", words=['vol', 'Momo'], vfoils={'vol': ['vul', 'nol'], 'Momo': ['mamo', 'momu']}, voiced=['vol', 'Momo'],
+   story=['Momo a roulé.'], build=['mur'], pseudo=['vuri', 'vicho', 'somou', 'mofé'],
    oral=('rime', None, ['chou', 'loup', 'nuage', 'roue', 'lit']), oral2=('phrase', None, ['Les grenouilles coassent.'])),
  # review p7: the book reads world 2 again: each page is a sentence read in M15-M27 or what today's story tells (the
  # soft cabbage becomes a salty soup, and it is all gone); salé and Nina built (not vélo, read yesterday)
- M(28, 'BOOK', "Livre 2 : Le chou de la forêt", words=['chou', 'salé', 'Nono', 'roulé'], build=['salé', 'Nina'], voiced=['roulé', 'chou'],
+ M(28, 'BOOK', "Livre 2 : Le chou de la forêt", words=['chou', 'salé', 'Nono'], build=['salé', 'Nina'], voiced=['chou', 'salé'],   # review p8: salé read with voices (roulé was in M27's sentence)
    story=['Sami a ri.', 'Fifi a sali.', 'Fifi a fini !', 'Lulu a roulé sur le chou.', 'Le cheval a lavé le vélo.',
           'Le chou est mou et salé.', 'Le chou est fini !'],
-   vfoils={'Nono': ['mono', 'nano'], 'salé': ['solé'], 'chou': ['chu', 'cha']}, pseudo=['vémou'],
+   vfoils={'Nono': ['mono', 'nano'], 'salé': ['solé', 'sulé'], 'chou': ['chu', 'cha']}, pseudo=['vémou'],
    oral=('raconter', None, [])),
 ]

@@ -44,7 +44,7 @@ SCENES = {
     # review p6: M25, Lulu reads the message twice (« a ri » twice a world); M29, Papa Ours misses his fish
     'Lulu a lu et relu.': ('🧸' + LIT + LIT, ['🐞' + LIT + LIT, '🧸' + RIT + LIT]),
     # review p7: no bear with glasses before Papi Ours comes (M30): the otter who brought Paillette fishes instead
-    'Papa a loupé !': ('🐻🐟💦', ['🦦🐟💦', '🐻😂']),
+    'Papa a loupé !': ('🐻💦', ['🐻🐟😋', '🦦🐟💦']),   # review p8: only « loupé » tells the splash from the caught fish
     # review p7: Lulu rolls onto the cabbage (M23: sur, and sous in a foil), Nina on the old wall (M25)
     'Lulu a roulé sur le chou.': (_stack('🧸', '🥬', False), [_stack('🥬', '🧸', True), _stack('🐺', '🥬', False)]),
     'Nina est sur le mur.': ('🦉🧱', ['🦔🧱', '🦉🌳']),

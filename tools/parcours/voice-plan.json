@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2702,
- "characters": 98762,
+ "count": 2708,
+ "characters": 99012,
  "clips": [
   {
    "key": "PA:029",
@@ -149,7 +149,7 @@
   },
   {
    "key": "PF:024",
-   "text": "Momo est ravi : il a une idée ! Tu aides Paillette à lire ce qu'il en fait ?",
+   "text": "Momo a une idée ! Tu aides Paillette à lire ce qu'il en fait ?",
    "kind": "hook",
    "day": 24
   },
@@ -316,6 +316,12 @@
    "day": 0
   },
   {
+   "key": "PI:f5_syl",
+   "text": "Lis ce petit morceau de mot. Puis écoute les trois boutons, et touche celui qui le dit.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
    "key": "PI:f6",
    "text": "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
    "kind": "prompt",
@@ -324,6 +330,12 @@
   {
    "key": "PI:f7",
    "text": "Un mot de licorne ! Il n'existe pas, mais on peut le lire. Lis-le, puis touche le bouton qui le dit.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:f7_clown",
+   "text": "Voici le mot de clown de Momo ! Il n'existe pas, mais on peut le lire. Lis-le, puis touche le bouton qui le dit.",
    "kind": "prompt",
    "day": 0
   },
@@ -792,7 +804,7 @@
   },
   {
    "key": "PK:024",
-   "text": "Le gros chou est tout cabossé d'avoir tant roulé : que vont en faire les amis ?",
+   "text": "Le gros chou est tout mou d'avoir tant roulé : que vont en faire les amis ?",
    "kind": "hook",
    "day": 24
   },
@@ -1986,13 +1998,13 @@
   },
   {
    "key": "PN:005",
-   "text": "Les trois Lumis sont si timides qu'ils se cachent sous les feuilles. Momo fait le clown : il pose une fraise sur son bec, comme un gros nez rouge, et marche sur la tête. Lili la coccinelle s'envole pour mieux voir, Ali l'escargot et Paillette rient. Les Lumis éclatent de rire… et sortent de leur cachette.",
+   "text": "Les Lumis sont si timides qu'ils se cachent sous les feuilles. Momo fait le clown : il pose une fraise sur son bec, comme un nez rouge, marche sur la tête et chante « lilala ! ». Lili la coccinelle s'envole pour mieux voir, Ali l'escargot et Paillette rient. Les Lumis éclatent de rire… et sortent de leur cachette.",
    "kind": "narration",
    "day": 5
   },
   {
    "key": "PN:006",
-   "text": "Au bord du ruisseau, quelque chose ronronne comme un chat. Lara la libellule se cache derrière Ali l'escargot. Paillette cherche sous les feuilles, puis trempe son sabot dans l'eau. Un Lumi tout mouillé en sort et éclabousse Lara. Elle n'a plus peur : elle rit ! C'est le quatrième Lumi. Il ronronne :",
+   "text": "Au bord du ruisseau, quelque chose ronronne comme un chat. Lara la libellule et Lili la coccinelle se cachent derrière Ali l'escargot. Paillette trempe son sabot dans l'eau. Un Lumi tout mouillé en sort et éclabousse Lara. Elle n'a plus peur : elle rit ! C'est le quatrième Lumi. Il ronronne :",
    "kind": "narration",
    "day": 6
   },
@@ -2094,7 +2106,7 @@
   },
   {
    "key": "PN:023",
-   "text": "Léon, un loup gentil, joue à cache-cache avec Lulu et Paillette. Lulu se roule en boule sur le gros chou. Paillette choisit une cachette derrière un arbre. Léon crie : « Lu-lu, je te vois ! » Paillette croit entendre « Loup ! Loup ! » : un autre loup ? Elle sort pour voir, se cogne contre Léon… et perd la partie !",
+   "text": "Léon, un loup gentil, joue à cache-cache avec Lulu et Paillette. Lulu roule et se met en boule sur le gros chou. Paillette choisit une cachette derrière un arbre. Léon crie : « Lu-lu, je te vois ! » Paillette croit entendre « Loup ! Loup ! » : un autre loup ? Elle sort pour voir… et tombe nez à nez avec Léon : perdu !",
    "kind": "narration",
    "day": 23
   },
@@ -2106,7 +2118,7 @@
   },
   {
    "key": "PN:025",
-   "text": "Au carrefour, Nina la chouette est sur un vieux mur. Elle a accroché un message à une branche. Paillette le regarde… mais elle le tient à l'envers ! Lulu l'ourson, qui adore les livres, le retourne. Il le lit, puis le relit pour être sûr : « Au lac, cherchez les grenouilles ! » Paillette saute de joie.",
+   "text": "Au carrefour, Nina la chouette, perchée sur un vieux mur, a accroché un message à une branche. Paillette le regarde… mais elle le tient à l'envers ! Lulu l'ourson, qui adore les livres, le retourne. Il le lit, puis le relit pour être sûr : « Au lac, cherchez les grenouilles ! » Paillette saute de joie.",
    "kind": "narration",
    "day": 25
   },
@@ -2118,13 +2130,13 @@
   },
   {
    "key": "PN:027",
-   "text": "Momo arrive au lac en zigzaguant sur le vieux vélo. Des grenouilles coassent dans la langue secrète des licornes ! Paillette hennit pour répondre. Une grenouille saute de surprise, fait un vol plané et retombe sur un nénuphar tout mou, en éclaboussant Momo. Le voilà tout mouillé, et il éclate de rire !",
+   "text": "Momo a roulé jusqu'au lac en zigzaguant sur le vieux vélo. Des grenouilles coassent dans la langue secrète des licornes ! Paillette hennit pour répondre. Une grenouille saute de surprise, fait un vol plané et retombe sur un nénuphar tout mou, en éclaboussant Momo. Le voilà tout mouillé, et il éclate de rire !",
    "kind": "narration",
    "day": 27
   },
   {
    "key": "PN:028",
-   "text": "Près du lac, les sept Lumis chantent, et toutes les lanternes brillent. Les grenouilles coassent, Nono danse avec ses piquants. Lulu lit le livre de la forêt : toutes leurs aventures sont dedans ! Le gros chou, tout mou, finit en soupe bien salée, servie à la louche. Le chou est vite fini ! Nina montre la rivière.",
+   "text": "Les sept Lumis chantent, les lanternes brillent. Les grenouilles coassent, Nono danse avec ses piquants. Lulu lit le livre de la forêt : toutes leurs aventures sont dedans ! Le gros chou, tout mou, finit en soupe salée, servie à la louche. Paillette en reprend trois fois : miam ! Le chou est vite fini ! Nina montre la rivière.",
    "kind": "narration",
    "day": 28
   },
@@ -2310,7 +2322,7 @@
   },
   {
    "key": "PN:059",
-   "text": "Le roi du village est un vieux hibou. Il roule dans une voiture noire, et il donne des coups de klaxon : tut, tut ! Il veut aider Paillette, mais en plein jour, il voit très mal. Il la prend pour une chèvre et lui offre du foin ! Paillette rit, et un Lumi tombe de sa couronne.",
+   "text": "Le roi du village est un vieux hibou. Il roule dans une voiture noire et donne des coups de klaxon : tut, tut ! En plein jour, il voit très mal : il se cogne contre un arbre, puis prend Paillette pour une chèvre et lui offre du foin ! Paillette rit, et un Lumi tombe de sa couronne.",
    "kind": "narration",
    "day": 59
   },
@@ -7925,12 +7937,6 @@
    "day": 67
   },
   {
-   "key": "RS3:23834cf2cf",
-   "text": "Lili a lu.",
-   "kind": "sentence",
-   "day": 13
-  },
-  {
    "key": "RS3:2462a9a121",
    "text": "Un chaton mignon est sur la montagne.",
    "kind": "variant",
@@ -8741,12 +8747,6 @@
    "day": 40
   },
   {
-   "key": "RS3:70a1451dbf",
-   "text": "Momo est sur le vélo.",
-   "kind": "sentence",
-   "day": 27
-  },
-  {
    "key": "RS3:72305ef112",
    "text": "Le crocodile a une carotte.",
    "kind": "variant",
@@ -8799,12 +8799,6 @@
    "text": "Une pluie est sur le livre.",
    "kind": "variant",
    "day": 38
-  },
-  {
-   "key": "RS3:79134f6f52",
-   "text": "Lulu est sur le vélo.",
-   "kind": "variant",
-   "day": 27
   },
   {
    "key": "RS3:792282a22b",
@@ -9221,6 +9215,12 @@
    "day": 97
   },
   {
+   "key": "RS3:9dc1a62d87",
+   "text": "Lulu a roulé.",
+   "kind": "variant",
+   "day": 27
+  },
+  {
    "key": "RS3:9e231aa2d4",
    "text": "Momo a mal.",
    "kind": "sentence",
@@ -9237,6 +9237,12 @@
    "text": "Les enfants ont une pomme.",
    "kind": "sentence",
    "day": 70
+  },
+  {
+   "key": "RS3:9efccc4bf4",
+   "text": "Lili a lu, Momo a ri.",
+   "kind": "variant",
+   "day": 13
   },
   {
    "key": "RS3:a0c49d8e3e",
@@ -9303,12 +9309,6 @@
    "text": "Le serpent entre dans la tente.",
    "kind": "sentence",
    "day": 67
-  },
-  {
-   "key": "RS3:ab47f7840d",
-   "text": "Momo est sous le vélo.",
-   "kind": "variant",
-   "day": 27
   },
   {
    "key": "RS3:ad1030f625",
@@ -9701,6 +9701,12 @@
    "day": 97
   },
   {
+   "key": "RS3:d48d7a18c4",
+   "text": "Momo a roulé.",
+   "kind": "sentence",
+   "day": 27
+  },
+  {
    "key": "RS3:d56cd8e81c",
    "text": "Un éléphant téléphone à un dragon.",
    "kind": "variant",
@@ -9833,6 +9839,12 @@
    "day": 66
   },
   {
+   "key": "RS3:e61169eebb",
+   "text": "Lili a lu, Momo a mimé.",
+   "kind": "sentence",
+   "day": 13
+  },
+  {
    "key": "RS3:e617570c88",
    "text": "C'est le loup !",
    "kind": "sentence",
@@ -9879,6 +9891,12 @@
    "text": "Elle a une pelle et une bulle.",
    "kind": "variant",
    "day": 64
+  },
+  {
+   "key": "RS3:ecb53b0121",
+   "text": "Lulu a lu, Momo a mimé.",
+   "kind": "variant",
+   "day": 13
   },
   {
    "key": "RS3:ecdd68edfa",
@@ -10029,12 +10047,6 @@
    "text": "La fille a trouvé une bille sur la feuille.",
    "kind": "variant",
    "day": 90
-  },
-  {
-   "key": "RS3:fb1f7db251",
-   "text": "Lili a bu.",
-   "kind": "variant",
-   "day": 13
   },
   {
    "key": "RS3:fb1ff6c28e",
@@ -10571,12 +10583,6 @@
    "day": 17
   },
   {
-   "key": "RW:fivi",
-   "text": "fivi",
-   "kind": "word",
-   "day": 26
-  },
-  {
    "key": "RW:flûte",
    "text": "flûte",
    "kind": "word",
@@ -10591,12 +10597,6 @@
   {
    "key": "RW:foufu",
    "text": "foufu",
-   "kind": "word",
-   "day": 23
-  },
-  {
-   "key": "RW:four",
-   "text": "four",
    "kind": "word",
    "day": 23
   },
@@ -10683,6 +10683,12 @@
    "text": "il",
    "kind": "word",
    "day": 3
+  },
+  {
+   "key": "RW:image",
+   "text": "image",
+   "kind": "word",
+   "day": 2
   },
   {
    "key": "RW:in",
@@ -11055,6 +11061,12 @@
    "text": "mou",
    "kind": "word",
    "day": 22
+  },
+  {
+   "key": "RW:mou=mou",
+   "text": "mou=mou",
+   "kind": "word",
+   "day": 23
   },
   {
    "key": "RW:moule",
@@ -11594,7 +11606,7 @@
    "key": "RW:sou",
    "text": "sou",
    "kind": "word",
-   "day": 23
+   "day": 74
   },
   {
    "key": "RW:souffle",
@@ -11603,16 +11615,16 @@
    "day": 68
   },
   {
+   "key": "RW:su=su",
+   "text": "su=su",
+   "kind": "word",
+   "day": 23
+  },
+  {
    "key": "RW:sur",
    "text": "sur",
    "kind": "word",
    "day": 15
-  },
-  {
-   "key": "RW:susou",
-   "text": "susou",
-   "kind": "word",
-   "day": 23
   },
   {
    "key": "RW:table",
@@ -11741,6 +11753,12 @@
    "day": 81
   },
   {
+   "key": "RW:vi=vi",
+   "text": "vi=vi",
+   "kind": "word",
+   "day": 26
+  },
+  {
    "key": "RW:vin",
    "text": "vin",
    "kind": "word",
@@ -11787,12 +11805,6 @@
    "text": "été",
    "kind": "word",
    "day": 31
-  },
-  {
-   "key": "RW:île",
-   "text": "île",
-   "kind": "word",
-   "day": 2
   },
   {
    "key": "RX:Loulu",
@@ -12854,7 +12866,7 @@
    "key": "RX:fimo",
    "text": "fimo",
    "kind": "foil",
-   "day": 30
+   "day": 26
   },
   {
    "key": "RX:fincra",
@@ -13295,12 +13307,6 @@
    "day": 5
   },
   {
-   "key": "RX:im",
-   "text": "im",
-   "kind": "foil",
-   "day": 10
-  },
-  {
    "key": "RX:imi",
    "text": "imi",
    "kind": "foil",
@@ -13565,12 +13571,6 @@
    "day": 92
   },
   {
-   "key": "RX:laro",
-   "text": "laro",
-   "kind": "foil",
-   "day": 8
-  },
-  {
    "key": "RX:lavi",
    "text": "lavi",
    "kind": "foil",
@@ -13601,10 +13601,28 @@
    "day": 16
   },
   {
+   "key": "RX:lilala",
+   "text": "lilala",
+   "kind": "invented",
+   "day": 5
+  },
+  {
+   "key": "RX:lilara",
+   "text": "lilara",
+   "kind": "foil",
+   "day": 5
+  },
+  {
    "key": "RX:lilo",
    "text": "lilo",
    "kind": "foil",
    "day": 4
+  },
+  {
+   "key": "RX:lilola",
+   "text": "lilola",
+   "kind": "foil",
+   "day": 5
   },
   {
    "key": "RX:lilu",
@@ -13685,6 +13703,12 @@
    "day": 21
   },
   {
+   "key": "RX:lofi",
+   "text": "lofi",
+   "kind": "foil",
+   "day": 22
+  },
+  {
    "key": "RX:lolal",
    "text": "lolal",
    "kind": "foil",
@@ -13694,7 +13718,7 @@
    "key": "RX:loli",
    "text": "loli",
    "kind": "foil",
-   "day": 5
+   "day": 6
   },
   {
    "key": "RX:lolu",
@@ -13739,10 +13763,10 @@
    "day": 22
   },
   {
-   "key": "RX:loulé",
-   "text": "loulé",
-   "kind": "foil",
-   "day": 28
+   "key": "RX:loufi",
+   "text": "loufi",
+   "kind": "invented",
+   "day": 22
   },
   {
    "key": "RX:loumé",
@@ -13761,6 +13785,12 @@
    "text": "lourou",
    "kind": "foil",
    "day": 23
+  },
+  {
+   "key": "RX:lufi",
+   "text": "lufi",
+   "kind": "foil",
+   "day": 22
   },
   {
    "key": "RX:lufo",
@@ -13935,6 +13965,12 @@
    "text": "mama",
    "kind": "foil",
    "day": 9
+  },
+  {
+   "key": "RX:mamo",
+   "text": "mamo",
+   "kind": "foil",
+   "day": 27
   },
   {
    "key": "RX:mamon",
@@ -14279,6 +14315,12 @@
    "day": 23
   },
   {
+   "key": "RX:mumé",
+   "text": "mumé",
+   "kind": "foil",
+   "day": 13
+  },
+  {
    "key": "RX:mécou",
    "text": "mécou",
    "kind": "invented",
@@ -14594,19 +14636,13 @@
    "key": "RX:ol",
    "text": "ol",
    "kind": "foil",
-   "day": 6
+   "day": 7
   },
   {
    "key": "RX:oleille",
    "text": "oleille",
    "kind": "foil",
    "day": 88
-  },
-  {
-   "key": "RX:oli",
-   "text": "oli",
-   "kind": "foil",
-   "day": 6
   },
   {
    "key": "RX:ompre",
@@ -15243,12 +15279,6 @@
    "text": "rolu",
    "kind": "invented",
    "day": 14
-  },
-  {
-   "key": "RX:rolé",
-   "text": "rolé",
-   "kind": "foil",
-   "day": 28
   },
   {
    "key": "RX:romal",
@@ -15965,6 +15995,18 @@
    "day": 27
   },
   {
+   "key": "RX:vilo",
+   "text": "vilo",
+   "kind": "foil",
+   "day": 26
+  },
+  {
+   "key": "RX:vimo",
+   "text": "vimo",
+   "kind": "invented",
+   "day": 26
+  },
+  {
    "key": "RX:vimou",
    "text": "vimou",
    "kind": "foil",
@@ -16119,12 +16161,6 @@
    "text": "vrèblu",
    "kind": "invented",
    "day": 93
-  },
-  {
-   "key": "RX:vucho",
-   "text": "vucho",
-   "kind": "foil",
-   "day": 27
   },
   {
    "key": "RX:vul",

@@ -346,7 +346,8 @@ test('review p5: a « read the word » item is a word (never « ar », « po »)
     const heard = new Set();
     for (const s of st) {
       if (s.fmt === 'F5' || s.fmt === 'F7') {
-        if (s.fmt === 'F5') assert.ok(!s.word.syl, `D${d}: « ${s.word.t} » is a piece of word read « as a word »`);
+        // review p8: in missions 4-8 a new syllable is read « as a piece of word » (its own prompt), never as a word
+        if (s.fmt === 'F5') assert.ok(!s.word.syl || (d <= 8 && s.prompt === 'f5_syl'), `D${d}: « ${s.word.t} » is a piece of word read « as a word »`);
         for (const o of s.options) if (o.id !== s.answer) assert.ok(oneSound(s.word, PH.get(o.id)), `D${d} seed ${seed}: « ${o.id} » for « ${s.answer} »`);
       }
       // a word heard in the mission (a listening game, a blending item or its pictures, a voice) is not then read
@@ -433,7 +434,7 @@ test('review p7: rereading books, sentences read once, contrast voices, the revi
   const voices = (d, t) => M(d).words.concat(M(d).pseudo).find(w => w.t === t)?.foils.map(f => f.t) || [];
   assert.ok(voices(20, 'le').includes('lé') && voices(23, 'Lulu').includes('Lulou') && voices(17, 'Sami').includes('fami') && voices(23, 'somu').includes('somou'));
   // M27 reads the story's words (vol, mou), no cheval or ravi; M29's scene has no bear with glasses before Papi
-  assert.deepEqual(M(27).words.map(w => w.t).sort(), ['mou', 'vol']);
+  assert.deepEqual(M(27).words.map(w => w.t).sort(), ['Momo', 'vol']);   // review p8: Momo (spaced), not mou a third time
   assert.ok(!M(29).story.find(x => x.t === 'Papa a loupé !').scene.foils.some(f => f.includes('👓')));
   assert.match(M(29).narr.t, /se réveille/);
   assert.match(M(30).q.t, /tout doux/);
@@ -442,5 +443,65 @@ test('review p7: rereading books, sentences read once, contrast voices, the revi
   for (const seed of [1, 2, 3]) {
     const yn = buildMission(content, 29, {}, { seed }).steps.filter(s => s.fmt === 'F2' && s.kind === 'premier son').map(s => s.answer);
     assert.ok(yn.every((a, i) => !i || a !== yn[i - 1]), `M29 seed ${seed}: ${yn}`);
+  }
+});
+
+// review p8 (reviews/p8/PLAN.md items 1-7)
+import { sentNouns } from './session_check.mjs';
+test('review p8: the question is told, week 1, spaced builds, five reading items, varied sentences, the reviewers\' items', () => {
+  const M = d => content.missions[d - 1];
+  const norm = t => t.toLowerCase().replace(/[^\p{L}\s]/gu, '').replace(/\s+/g, ' ').trim();
+  // 1. M28: the soup Paillette takes three times is in the story the question asks about (validate.py checks 1-100)
+  assert.match(M(28).narr.t, /Paillette en reprend trois fois/);
+  assert.match(M(28).q.t, /trois fois/);
+  // 6. the sentence check catches a common noun read in two days' sentences: « vélo » M26 -> M27 (p8's exact case)
+  const broken = JSON.parse(JSON.stringify({ ...content, _index: undefined }));
+  const old = broken.missions[26].story[0];
+  broken.missions[26].story[0] = { ...old, t: 'Momo est sur le vélo.', tokens: ['Momo', 'est', 'sur', 'le', 'vélo'], scene: null };
+  assert.deepEqual(sentNouns('Momo est sur le vélo.'), ['vélo']);
+  assert.ok(sessionProblems(broken).some(x => /D27: « vélo » of a sentence was in a sentence of mission 26/.test(x)), 'vélo M26 -> M27 is caught');
+  assert.ok(!M(27).story.some(x => /vélo/.test(x.t)));
+  for (const { d, st } of P5.filter(x => x.d === 27)) assert.ok(!st.some(s => s.fmt === 'F5' && s.answer === 'mou'), `D${d}: mou`);
+  // 2. week 1: Ali is not read in M6, M8 reads none of M6's words; « la » / « il » twice at most (session_check.mjs)
+  for (const { d, st } of P5.filter(x => [6, 8].includes(x.d))) {
+    const read = st.filter(s => s.scored && s.fmt === 'F5').map(s => s.answer);
+    if (d === 6) assert.ok(!read.includes('ali'), 'M6 reads Ali again');
+    if (d === 8) assert.ok(!read.some(w => ['lara', 'ali', 'ri', 'lili'].includes(w) && w !== 'ali') && !read.includes('lara'), `M8: ${read}`);
+  }
+  assert.equal(M(5).pprompt, 'f7_clown');
+  assert.match(M(5).narr.t, /lilala/);
+  // 3. no « four » (never read), each word built twice at most (session_check.mjs)
+  assert.ok(!content.missions.slice(0, 30).some(m => m.build.some(b => b.t === 'four')));
+  // 4. from mission 20 five scored reading items (books apart); M13 reads a sentence in two parts and « mimé »
+  assert.ok(M(13).story.some(x => x.t === 'Lili a lu, Momo a mimé.') && !M(13).story.some(x => x.t === 'Lili a lu.'));
+  for (const { d, st } of P5.filter(x => x.d === 13)) assert.ok(st.some(s => s.fmt === 'F5' && s.answer === 'mimé'), 'M13: mimé read with voices');
+  // 5. sentences: from mission 24 one « X a … » sentence a mission at most; « X est sur le Y » three times at most in 1-30
+  let estSur = 0;
+  for (const m of content.missions.slice(0, 30)) {
+    if (m.kind === 'BOOK') continue;
+    const lines = [...m.story.map(x => x.t), ...(m.fw || []).map(f => f.t)];
+    estSur += lines.filter(t => /\best sur le\b/.test(t)).length;
+    if (m.day >= 24) assert.ok(m.story.filter(x => /^\S+(?: \S+)? a \p{L}+/u.test(x.t)).length <= 1, `D${m.day}: two « X a … » sentences`);
+  }
+  assert.ok(estSur <= 3, `« est sur le » read ${estSur} times`);
+  // 7. small fixes
+  assert.ok(!/cabossé|ravi/.test(M(24).hook) && !/ravi/.test(M(24).frame?.t || ''), 'M24: no cabossé, no ravi before it is taught');
+  const loupe = M(29).story.find(x => x.t === 'Papa a loupé !').scene;
+  assert.ok(!loupe.ok.includes('🐟') && loupe.foils.some(f => f.includes('🐻') && f.includes('🐟')), 'M29: the caught fish is the wrong picture');
+  assert.equal(M(14).story.filter(x => /ramé/.test(x.t)).length, 2, 'M14: two « ramé » pages');
+  for (const d of [26, 27]) for (const seed of [1, 2, 3]) {
+    const yn = buildMission(content, d, {}, { seed }).steps.filter(s => s.fmt === 'F2' && ['premier son', 'dernier son', 'rime'].includes(s.kind));
+    for (const kind of new Set(yn.map(s => s.kind))) {
+      const a = yn.filter(s => s.kind === kind).map(s => s.answer);
+      assert.ok(a.every((x, i) => i < 1 || x !== a[i - 1] || kind === 'rime'), `M${d} seed ${seed} ${kind}: ${a}`);
+    }
+  }
+  const pairs = M(23).oral.items;
+  assert.equal(pairs.filter(it => it.same).length, 2, 'M23: two « pareil »');
+  assert.ok(!/se cogne/.test(M(23).narr.t), 'M23: no second « se cogne »');
+  for (const [d, w] of [[1, 'ananas'], [2, 'île']]) assert.ok(!M(d).oral.items.some(it => it.t === w), `M${d}: the model's word is not asked`);
+  for (const { d, st } of P5.filter(x => [10, 30].includes(x.d))) for (const s of st.filter(x => x.fmt === 'F5')) {
+    if (s.answer === 'il') assert.ok(!s.options.some(o => o.id === 'im'), 'M10: no « im »');
+    if (s.answer === 'pou') assert.ok(s.options.some(o => o.id === 'po'), 'M30: « po » for pou');
   }
 });

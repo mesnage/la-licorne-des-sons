@@ -1,6 +1,8 @@
 {
-"6:Ali": [
-"ili"
+"5:lilala": [
+"lalala",
+"lilila",
+"lilali"
 ],
 "6:rala": [
 "rara"
@@ -18,7 +20,8 @@
 "roli"
 ],
 "8:Ali": [
-"oli"
+"oli",
+"ili"
 ],
 "9:Momo": [
 "molo",
@@ -131,7 +134,6 @@
 "lumé"
 ],
 "13:mimé": [
-"mumé",
 "mima",
 "momé"
 ],
@@ -366,6 +368,11 @@
 "choufé",
 "soufi"
 ],
+"22:loufi": [
+"roufi",
+"louchi",
+"loufu"
+],
 "22:momou": [
 "momu",
 "monou",
@@ -466,6 +473,15 @@
 "vofi",
 "vali"
 ],
+"26:vimo": [
+"vilo",
+"nimo",
+"vumo"
+],
+"27:Momo": [
+"vomo",
+"moumo"
+],
 "27:mofé": [
 "nofé",
 "moufé",
@@ -481,9 +497,7 @@
 "27:vicho": [
 "vucho",
 "licho",
-"vifo",
-"vicha",
-"vichu"
+"vifo"
 ],
 "27:vol": [
 "voul",
@@ -500,14 +514,6 @@
 "28:Nono": [
 "vono",
 "nouno"
-],
-"28:roulé": [
-"rolé",
-"loulé",
-"rouré",
-"roula",
-"noulé",
-"rouvé"
 ],
 "28:salé": [
 "nalé",

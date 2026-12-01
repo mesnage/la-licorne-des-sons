@@ -338,6 +338,9 @@ prompts = {
  'f5': "Lis le mot. Puis écoute les trois boutons, et touche celui qui dit ce mot.",
  'f6': "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
  'f7': "Un mot de licorne ! Il n'existe pas, mais on peut le lire. Lis-le, puis touche le bouton qui le dit.",
+ # review p8: week 1 has four words only (la, il, Lili, Ali): a new syllable and Momo's clown word are read with voices
+ 'f5_syl': "Lis ce petit morceau de mot. Puis écoute les trois boutons, et touche celui qui le dit.",
+ 'f7_clown': "Voici le mot de clown de Momo ! Il n'existe pas, mais on peut le lire. Lis-le, puis touche le bouton qui le dit.",
  'f8': "Lis la phrase. Puis écoute les trois boutons, et touche celui qui dit cette phrase.",
  'f8p': "Lis la phrase. Puis touche l'image qui va avec.",
  'f9': "Ce mot existe-t-il vraiment ? Si c'est un vrai mot, touche le livre. Si c'est un mot inventé, touche la licorne.",
@@ -536,7 +539,7 @@ for m in V.MISSIONS:
     missions_out.append({
         'day': d, 'world': next(i + 1 for i, w in enumerate(V.WORLDS) if m in w), 'kind': m['kind'], 'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['title']),
         'titleAudio': spoken(m['title'], 'PT:%03d' % d, 'title'), 'new': m['new'], 'model': model, 'oral': oral, 'oral2': oral2, 'blend': blend,
-        'words': words, 'pseudo': pseudo, 'build': build, 'story': story,
+        'words': words, 'pseudo': pseudo, 'build': build, 'story': story, **({'pprompt': m['pprompt']} if m.get('pprompt') else {}),
         'fw': [{'t': x['t'], 'a': say_sentence(x['t'], 'oral'), 'gap': re.sub(r'(?<![\w])' + re.escape(x['answer']) + r'(?![\w])', '___', x['t'], count=1),
                 'answer': x['answer'], 'options': x['options']} for x in m.get('fw') or []], 'narr': narr, 'q': q, 'options': options,
         # hook: today's problem in one sentence (for the opening ritual; text only, no clip yet); qtype: literal,

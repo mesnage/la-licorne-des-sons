@@ -4,7 +4,8 @@ Run from the repository root:
     python3 tools/parcours/validate.py --json content/parcours/parcours-v3.json
 Exit code 1 if any error. Needs `pip install wordfreq` for the invented-word checks (skipped with a warning otherwise).
 """
-import re, sys, json, random, os
+import re
+import unicodedata, sys, json, random, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 try:
@@ -263,6 +264,9 @@ def weak_foil(w, f):
     """session.js weakFoil: a foil she could reject without reading it (a fragment of the word, the word inside it, or
     three letters longer or shorter); the game replaces it, so it must not be counted as one of the two voices."""
     a, b = _letters(w), _letters(f)
+    # review p8: « po » for « pou » is the ou -> o misreading itself (she must read the whole ou), not a fragment
+    if 'ou' in a and a.replace('ou', 'o', 1) == b:
+        return False
     return (len(b) <= 2 and len(a) >= 4) or b in a or a in b or abs(len(a) - len(b)) >= 3
 def vary_pair(m, w, chosen, pseudo=False):
     if m['day'] > 30 or len(chosen) < 2:
@@ -732,6 +736,35 @@ _STOPW = {'lumi', 'le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'il', 'elle
           'dans', 'sur', 'avec', 'pour', 'qui', 'que', 'ce', 'se', 'paillette', 'chant', 'chante', 'lettre', 'lettres', 'avait',
           'lumis', 'à', 'près', 'plus', 'coccinelle', 'caneton', 'lama', 'vache', 'ourson', 'serpent', 'fourmi', 'hérisson',
           'chouette', 'loup', 'cheval', 'ours', 'loutre'} | NAMES
+# review p8: a story question relies only on what the day's story tells (M28 asked about soup Paillette no longer took):
+# each name, thing and action of the question is in the hook, the narration or the answer (stems, accents and plurals
+# aside); words of the asking itself are in stories_v2.QUESTION_WORDS, other wordings name their story words in Q_TOLD
+_Q_STOP = set("""qui que quoi quel quelle quels quelles pourquoi comment où combien quand est-ce ce cet cette ces le la les
+un une des de du au aux à a et est il elle ils elles on se sa son ses leur leurs lui y en ne pas plus dans sur sous avec
+pour par chez qu fait font faire va vont veut veulent peut être avoir ont sont tout toute tous toutes très bien si mais
+ou alors après avant enfin encore aussi même fois était pendant peuvent""".split())
+def _qnorm(w):
+    w = unicodedata.normalize('NFD', w.lower())
+    w = ''.join(c for c in w if unicodedata.category(c) != 'Mn').rstrip('sx')
+    return w[:5]
+def question_gaps(d, s):
+    told = {_qnorm(w) for w in re.findall(r"[\wÀ-ÿœ]+", ' '.join([s['hook'], s['narr'], s['a']]))}
+    out = []
+    for w in re.findall(r"[\wÀ-ÿœ]+", s['q']):
+        lw = w.lower()
+        if lw in _Q_STOP or len(lw) <= 2 or lw in STORIES_V2.QUESTION_WORDS or _qnorm(lw) in told:
+            continue
+        alt = STORIES_V2.Q_TOLD.get(d, {}).get(lw)
+        if alt and _qnorm(alt) in told:
+            continue
+        out.append(w)
+    return out
+for _d in sorted(SW):
+    _gap = question_gaps(_d, SW[_d])
+    if _gap:
+        errors.append(f"D{_d:03d} the story question relies on « {', '.join(_gap)} », not told in the day's story: {SW[_d]['q']}")
+# the rule catches the p8 regression itself (M28 told without « Paillette en reprend trois fois »)
+assert question_gaps(28, {**SW[28], 'narr': SW[28]['narr'].replace('Paillette en reprend trois fois : miam ! ', '')}) == ['Paillette', 'reprend', 'trois'], 'question rule'
 HOOK_RESOLVED = {9: 'moulin', 29: 'cascade'}   # hooks asking about something that must be set right at the end
 for m in MISSIONS[:30]:
     d = m['day']
