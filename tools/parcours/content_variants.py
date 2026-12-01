@@ -11,11 +11,13 @@ Book pages are read aloud with an adult and have no variants.
 VARIANTS = {
     # review p1: sentences that tell the day's story
     'Lili a ri !': ['Lili a lu !', 'Lola a ri !'],
-    'Sami a ri.': ['Sami a lu.', 'Momo a ri.'],
-    'Fifi a ri.': ['Fifi a lu.', 'Lili a ri.'],
+    # review p9: « a ri » twice at most in 1-30; two days in a row are never tested by the same change: M15 tests the u
+    # of salué (salé) and the name, M16 the f of filé (pilé) and of Fifi (Lili)
+    'Sami a salué.': ['Sami a salé.', 'Lulu a salué.'],
+    'Fifi a filé !': ['Fifi a pilé !', 'Lili a filé !'],
     'Fifi a fini !': ['Fifi a ri !', 'Sami a fini !'],   # review p6: M18, Fifi brings the last feathers
-    'Momo a roulé.': ['Momo a ramé.', 'Lulu a roulé.'],   # review p8
-    'Papi a ri.': ['Papa a ri.', 'Papi a lu.'],
+    'Momo a roulé.': ['Momo a ramé.', 'Momo a coulé.'],   # review p8; p9: not « Lulu a roulé » (M23's echo)
+    'Papi a lu.': ['Papa a lu.', 'Papi a bu.'],   # review p9: M30, Papi reads before closing his book
     'Papa a loupé !': ['Papi a loupé !', 'Papa a coupé !'],   # review p6: M29, Papa Ours misses his fish
     # World 1
     'Momo a mal.': ['Lulu a mal.', 'Momo a ri.'],

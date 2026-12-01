@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2708,
- "characters": 99012,
+ "count": 2719,
+ "characters": 99302,
  "clips": [
   {
    "key": "PA:029",
@@ -125,7 +125,7 @@
   },
   {
    "key": "PF:020",
-   "text": "Nono le hérisson a tellement faim qu'il renifle partout. Pour trouver le bon sentier, il faudra bien écouter Nina… et bien renifler, comme lui ! Tu aides Paillette ?",
+   "text": "Nono le hérisson renifle partout. Tu aides Paillette à trouver le bon sentier ?",
    "kind": "hook",
    "day": 20
   },
@@ -298,8 +298,20 @@
    "day": 0
   },
   {
+   "key": "PI:f3_morceau",
+   "text": "Touche chaque son et dis-le. Puis dis le petit morceau entier, et écoute pour vérifier.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
    "key": "PI:f3_syl",
    "text": "Ce mot a un son qui ne chante pas tout seul : touche chaque morceau et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:f3_syl_morceau",
+   "text": "Lis ce petit morceau de mot. Un de ses sons ne chante pas tout seul : on le lit d'un coup. Touche-le, dis-le, puis écoute pour vérifier.",
    "kind": "prompt",
    "day": 0
   },
@@ -324,6 +336,12 @@
   {
    "key": "PI:f6",
    "text": "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
+   "kind": "prompt",
+   "day": 0
+  },
+  {
+   "key": "PI:f6_morceau",
+   "text": "Écoute ce petit morceau de mot. Construis-le avec les pierres, dans l'ordre.",
    "kind": "prompt",
    "day": 0
   },
@@ -774,7 +792,7 @@
   },
   {
    "key": "PK:019",
-   "text": "Rémi le lama arrive avec Lulu l'ourson, mais il a mal aux pattes !",
+   "text": "Rémi le lama arrive avec Lulu l'ourson, mais Rémi a mal aux pattes !",
    "kind": "hook",
    "day": 19
   },
@@ -1290,7 +1308,7 @@
   },
   {
    "key": "PM:003",
-   "text": "Voici la lettre l. Quand on lit, elle chante sans s'arrêter : la pointe de ta langue touche le haut, derrière tes dents. Écoute :",
+   "text": "Voici la lettre l. Elle chante sans s'arrêter : la pointe de ta langue touche le haut, derrière tes dents. Écoute :",
    "kind": "model",
    "day": 3
   },
@@ -1362,7 +1380,7 @@
   },
   {
    "key": "PM:012b",
-   "text": "On l'entend dans lune et dans tutu. Maintenant, écoute le mot lune, son après son :",
+   "text": "On l'entend dans lune et dans plume. Maintenant, écoute le mot lune, son après son :",
    "kind": "model",
    "day": 12
   },
@@ -1392,7 +1410,7 @@
   },
   {
    "key": "PM:018",
-   "text": "Voici la lettre n. Le son passe par le nez. Écoute :",
+   "text": "Voici la lettre n. Le son passe par tes narines : pince-les, et il s'arrête ! Écoute :",
    "kind": "model",
    "day": 18
   },
@@ -2058,13 +2076,13 @@
   },
   {
    "key": "PN:015",
-   "text": "À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Une petite voix siffle dans les feuilles : c'est Sami, un serpent gentil. Il rit, glisse sur le sol et lui montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle :",
+   "text": "À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Une petite voix siffle dans les feuilles : c'est Sami, un serpent gentil. Il salue Paillette, glisse sur le sol et lui montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle :",
    "kind": "narration",
    "day": 15
   },
   {
    "key": "PN:016",
-   "text": "Un petit vent se lève dans la forêt. Fifi la fourmi a peur : elle s'accroche à une feuille… qui s'envole ! La feuille tourne, et Fifi tombe dans la crinière de Paillette. Elle n'a plus peur, elle rit. La deuxième lanterne s'allume, et là, bien au chaud, un Lumi souffle comme le vent :",
+   "text": "Un petit vent se lève dans la forêt. Fifi la fourmi s'accroche à une feuille… qui s'envole ! La feuille file dans le vent, avec Fifi dessus. Puis Fifi tombe dans la crinière de Paillette. La deuxième lanterne s'allume, et là, bien au chaud, un Lumi souffle comme le vent :",
    "kind": "narration",
    "day": 16
   },
@@ -2100,7 +2118,7 @@
   },
   {
    "key": "PN:022",
-   "text": "Un énorme chou, tout mou, descend la colline. Momo court derrière : « Ouh là là ! Ce chou est fou ! » Paillette veut l'arrêter avec sa corne, mais le chou rebondit. Il roule, roule, et boum, il se cogne contre un arbre ! La sixième lanterne s'allume : dedans, un Lumi tout étourdi hurle comme un loup :",
+   "text": "Un énorme chou, tout mou, descend la colline. Momo court derrière : « Ouh là là ! Ce chou est fou ! » Paillette veut l'arrêter, mais le chou rebondit. Il roule, et boum, il se cogne contre un arbre ! La sixième lanterne s'allume : du fond du chou sort un Lumi tout étourdi, qui hurle comme un loup :",
    "kind": "narration",
    "day": 22
   },
@@ -2148,7 +2166,7 @@
   },
   {
    "key": "PN:030",
-   "text": "Papi Ours referme son livre et ramasse des galets sur le sable, ronds comme des bonbons. Paillette, gourmande, en lèche un. Pouah ! Il a le goût de la rivière ! Papi se gratte la tête : un pou ? Non, du sable ! Il rit : l'eau a roulé et frotté les galets, et ils sont devenus tout doux.",
+   "text": "Papi Ours a lu son livre. Il le referme et ramasse des galets sur le sable, ronds comme des bonbons. Paillette, gourmande, en lèche un. Pouah ! Il a le goût de la rivière ! Papi se gratte la tête : un pou ? Non, du sable ! L'eau a roulé et frotté les galets : ils sont devenus tout doux.",
    "kind": "narration",
    "day": 30
   },
@@ -7751,12 +7769,6 @@
    "day": 22
   },
   {
-   "key": "RS3:0b4e6d46b2",
-   "text": "Sami a lu.",
-   "kind": "variant",
-   "day": 15
-  },
-  {
    "key": "RS3:0b8a447963",
    "text": "Lulu a lu.",
    "kind": "sentence",
@@ -7847,6 +7859,12 @@
    "day": 25
   },
   {
+   "key": "RS3:16817ef553",
+   "text": "Fifi a pilé !",
+   "kind": "variant",
+   "day": 16
+  },
+  {
    "key": "RS3:16c51cbd8d",
    "text": "Une vache est sur la lune.",
    "kind": "sentence",
@@ -7857,6 +7875,12 @@
    "text": "Le garçon a une glace à la fraise.",
    "kind": "variant",
    "day": 77
+  },
+  {
+   "key": "RS3:18d6c092f4",
+   "text": "Fifi a filé !",
+   "kind": "sentence",
+   "day": 16
   },
   {
    "key": "RS3:1ae337389a",
@@ -7887,6 +7911,12 @@
    "text": "Le chat a trouvé la lettre.",
    "kind": "variant",
    "day": 97
+  },
+  {
+   "key": "RS3:1e917c60fc",
+   "text": "Sami a salué.",
+   "kind": "sentence",
+   "day": 15
   },
   {
    "key": "RS3:20223df5a4",
@@ -8201,12 +8231,6 @@
    "day": 47
   },
   {
-   "key": "RS3:3cfd4c8642",
-   "text": "Papi a ri.",
-   "kind": "sentence",
-   "day": 30
-  },
-  {
    "key": "RS3:3d2a601bb0",
    "text": "Paillette masse Rémi.",
    "kind": "oral",
@@ -8279,6 +8303,12 @@
    "day": 97
   },
   {
+   "key": "RS3:45ff851aba",
+   "text": "Lili a filé !",
+   "kind": "variant",
+   "day": 16
+  },
+  {
    "key": "RS3:4672a04de8",
    "text": "Le train passe.",
    "kind": "sentence",
@@ -8329,8 +8359,8 @@
   {
    "key": "RS3:4b5f001a9b",
    "text": "Fifi a ri.",
-   "kind": "sentence",
-   "day": 16
+   "kind": "variant",
+   "day": 17
   },
   {
    "key": "RS3:4c3feaced6",
@@ -8561,12 +8591,6 @@
    "day": 98
   },
   {
-   "key": "RS3:5f8c82ce97",
-   "text": "Papa a ri.",
-   "kind": "variant",
-   "day": 30
-  },
-  {
    "key": "RS3:5ff380cec8",
    "text": "Elle a une belle pelle.",
    "kind": "variant",
@@ -8707,7 +8731,7 @@
   {
    "key": "RS3:6d05b33210",
    "text": "Papi a lu.",
-   "kind": "variant",
+   "kind": "sentence",
    "day": 30
   },
   {
@@ -8735,6 +8759,12 @@
    "day": 39
   },
   {
+   "key": "RS3:6f58b9f77a",
+   "text": "Lulu a salué.",
+   "kind": "variant",
+   "day": 15
+  },
+  {
    "key": "RS3:6fcf915c1d",
    "text": "La poule a chaud.",
    "kind": "variant",
@@ -8751,12 +8781,6 @@
    "text": "Le crocodile a une carotte.",
    "kind": "variant",
    "day": 52
-  },
-  {
-   "key": "RS3:7332b033d6",
-   "text": "Lili a ri.",
-   "kind": "variant",
-   "day": 16
   },
   {
    "key": "RS3:7366067f4e",
@@ -8933,16 +8957,16 @@
    "day": 27
   },
   {
-   "key": "RS3:88cfc1b26a",
-   "text": "Fifi a lu.",
-   "kind": "variant",
-   "day": 16
-  },
-  {
    "key": "RS3:89345b11ef",
    "text": "Lulu va chez le boulanger.",
    "kind": "variant",
    "day": 82
+  },
+  {
+   "key": "RS3:893988587a",
+   "text": "Papi a bu.",
+   "kind": "variant",
+   "day": 30
   },
   {
    "key": "RS3:89dbb4e666",
@@ -9083,12 +9107,6 @@
    "day": 93
   },
   {
-   "key": "RS3:928f23dab7",
-   "text": "Sami a ri.",
-   "kind": "sentence",
-   "day": 15
-  },
-  {
    "key": "RS3:92b2257d5a",
    "text": "Les enfants ont froid.",
    "kind": "sentence",
@@ -9215,12 +9233,6 @@
    "day": 97
   },
   {
-   "key": "RS3:9dc1a62d87",
-   "text": "Lulu a roulé.",
-   "kind": "variant",
-   "day": 27
-  },
-  {
    "key": "RS3:9e231aa2d4",
    "text": "Momo a mal.",
    "kind": "sentence",
@@ -9311,6 +9323,12 @@
    "day": 67
   },
   {
+   "key": "RS3:acb0706dbd",
+   "text": "Momo a coulé.",
+   "kind": "variant",
+   "day": 27
+  },
+  {
    "key": "RS3:ad1030f625",
    "text": "Elle est sous un livre ?",
    "kind": "variant",
@@ -9371,12 +9389,6 @@
    "day": 83
   },
   {
-   "key": "RS3:b6ad4f7abe",
-   "text": "Le chou est fini !",
-   "kind": "sentence",
-   "day": 28
-  },
-  {
    "key": "RS3:b825500d7d",
    "text": "Mon copain a du pain dans la main.",
    "kind": "sentence",
@@ -9387,6 +9399,12 @@
    "text": "La girafe a le livre !",
    "kind": "sentence",
    "day": 84
+  },
+  {
+   "key": "RS3:b96f59695e",
+   "text": "Papa a lu.",
+   "kind": "variant",
+   "day": 30
   },
   {
    "key": "RS3:ba5bda55ab",
@@ -9525,6 +9543,12 @@
    "text": "Le bébé a une banane.",
    "kind": "sentence",
    "day": 49
+  },
+  {
+   "key": "RS3:c5e933354b",
+   "text": "Sami a salé.",
+   "kind": "variant",
+   "day": 15
   },
   {
    "key": "RS3:c62244ee72",
@@ -9969,6 +9993,12 @@
    "text": "Les souris sont sous le canapé.",
    "kind": "variant",
    "day": 55
+  },
+  {
+   "key": "RS3:f3604b0c70",
+   "text": "Il est fini !",
+   "kind": "sentence",
+   "day": 28
   },
   {
    "key": "RS3:f368edc039",
@@ -10460,7 +10490,7 @@
    "key": "RW:dune",
    "text": "dune",
    "kind": "word",
-   "day": 39
+   "day": 33
   },
   {
    "key": "RW:désert",
@@ -10601,6 +10631,12 @@
    "day": 23
   },
   {
+   "key": "RW:four",
+   "text": "four",
+   "kind": "word",
+   "day": 83
+  },
+  {
    "key": "RW:froid",
    "text": "froid",
    "kind": "word",
@@ -10665,6 +10701,12 @@
    "text": "grande",
    "kind": "word",
    "day": 72
+  },
+  {
+   "key": "RW:géant",
+   "text": "géant",
+   "kind": "word",
+   "day": 79
   },
   {
    "key": "RW:i",
@@ -11189,6 +11231,12 @@
    "day": 7
   },
   {
+   "key": "RW:os",
+   "text": "os",
+   "kind": "word",
+   "day": 7
+  },
+  {
    "key": "RW:ou",
    "text": "ou",
    "kind": "word",
@@ -11469,12 +11517,6 @@
    "text": "robe",
    "kind": "word",
    "day": 49
-  },
-  {
-   "key": "RW:roulé",
-   "text": "roulé",
-   "kind": "word",
-   "day": 25
   },
   {
    "key": "RW:route",
@@ -13571,6 +13613,12 @@
    "day": 92
   },
   {
+   "key": "RX:laro",
+   "text": "laro",
+   "kind": "foil",
+   "day": 10
+  },
+  {
    "key": "RX:lavi",
    "text": "lavi",
    "kind": "foil",
@@ -13809,6 +13857,12 @@
    "text": "luli",
    "kind": "foil",
    "day": 25
+  },
+  {
+   "key": "RX:lulo",
+   "text": "lulo",
+   "kind": "foil",
+   "day": 14
   },
   {
    "key": "RX:lulou",
@@ -15077,6 +15131,12 @@
    "day": 11
   },
   {
+   "key": "RX:ramal",
+   "text": "ramal",
+   "kind": "foil",
+   "day": 10
+  },
+  {
    "key": "RX:rane",
    "text": "rane",
    "kind": "foil",
@@ -15185,6 +15245,12 @@
    "day": 10
   },
   {
+   "key": "RX:rimal",
+   "text": "rimal",
+   "kind": "invented",
+   "day": 10
+  },
+  {
    "key": "RX:rimi",
    "text": "rimi",
    "kind": "foil",
@@ -15194,6 +15260,12 @@
    "key": "RX:rimo",
    "text": "rimo",
    "kind": "invented",
+   "day": 10
+  },
+  {
+   "key": "RX:rimol",
+   "text": "rimol",
+   "kind": "foil",
    "day": 10
   },
   {
@@ -15353,12 +15425,6 @@
    "day": 34
   },
   {
-   "key": "RX:rumi",
-   "text": "rumi",
-   "kind": "foil",
-   "day": 14
-  },
-  {
    "key": "RX:rumé",
    "text": "rumé",
    "kind": "foil",
@@ -15422,7 +15488,7 @@
    "key": "RX:rémo",
    "text": "rémo",
    "kind": "foil",
-   "day": 14
+   "day": 15
   },
   {
    "key": "RX:révon",

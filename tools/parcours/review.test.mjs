@@ -179,7 +179,7 @@ test('review p2: p is read and heard by pieces (« pa | pi »), never alone; « 
     const st = buildMission(content, d, {}, { seed }).steps;
     for (const s of st) {
       if (s.fmt === 'F3') s.word.tiles.forEach(t => assert.ok(!alone.has(t.s), `D${d} F3 « ${s.word.t} » plays ${t.s}`));
-      if (s.fmt === 'F3' && s.word.t.includes('p')) assert.equal(s.prompt, 'f3_syl');
+      if (s.fmt === 'F3' && s.word.t.includes('p')) assert.equal(s.prompt, s.word.syl ? 'f3_syl_morceau' : 'f3_syl');   // review p9: « pa » is a piece
       if (s.fmt === 'F6') s.tiles.forEach(t => assert.ok(!alone.has(t.s), `D${d} F6 stone plays ${t.s}`));
       if (s.fmt === 'F1' && s.answer === 'p') assert.equal(s.prompt, 'f1_syl');
     }
@@ -504,4 +504,56 @@ test('review p8: the question is told, week 1, spaced builds, five reading items
     if (s.answer === 'il') assert.ok(!s.options.some(o => o.id === 'im'), 'M10: no « im »');
     if (s.answer === 'pou') assert.ok(s.options.some(o => o.id === 'po'), 'M30: « po » for pou');
   }
+});
+
+// review p9 (reviews/p9/PLAN.md items 1-20); validate.py checks the content rules (model words, « a ri », « roulé »,
+// consecutive foils, dictation stones, short openings), session_check.mjs the session rules (pieces of words, rhymes, names)
+import { pieceWording, PIECE_OK } from './session_check.mjs';
+test('review p9: « petit morceau », model words never asked, caps, the reviewers\' items', () => {
+  const M = d => content.missions[d - 1];
+  const say = name => content.captions[content.prompts[name]];
+  const clone = () => JSON.parse(JSON.stringify({ ...content, _index: undefined }));
+  // 1-2. a piece of word is « un petit morceau (de mot) » in every instruction; the check catches « Écoute le mot »
+  for (const k of ['f3_morceau', 'f3_syl_morceau', 'f6_morceau', 'f5_syl']) assert.ok(pieceWording(say(k)) && PIECE_OK.test(say(k)), k);
+  assert.ok(!pieceWording(say('f6')) && !pieceWording(say('f3')) && !pieceWording(say('f3_syl')));
+  const steps = d => SEEDS.slice(0, 3).flatMap(seed => buildMission(content, d, {}, { seed }).steps);
+  for (const [d, w, fmt, prompt] of [[5, 'li', 'F5', 'f5_syl'], [6, 'ri', 'F6', 'f6_morceau'], [6, 'ra', 'F3', 'f3_morceau'], [29, 'pa', 'F3', 'f3_syl_morceau'], [7, 'lo', 'F6', 'f6_morceau']]) {
+    const s = steps(d).filter(x => x.fmt === fmt && x.word?.t === w);
+    assert.ok(s.length && s.every(x => x.prompt === prompt), `M${d} ${fmt} ${w}: ${s.map(x => x.prompt)}`);
+  }
+  const broken = clone(); broken.captions[broken.prompts.f6_morceau] = 'Écoute le mot. Construis-le avec les pierres, dans l\'ordre.';
+  assert.ok(sessionProblems(broken).some(x => /« ri » is a piece of word/.test(x)), 'the wording check catches « mot »');
+  // 3. the model's words are not asked (M12 plume, M22 hibou / kangourou)
+  assert.ok(/plume/.test(M(12).model.t) && !/tutu/.test(M(12).model.t) && M(12).oral.items.some(it => it.t === 'tutu'));
+  assert.ok(!M(22).oral.items.some(it => ['loup', 'chou'].includes(it.t)) && M(22).oral.items.some(it => it.t === 'hibou'));
+  // 4-7. « a ri » twice in 1-30, not on consecutive days; « roulé » three times; M15 / M16 tested differently
+  const ari = content.missions.slice(0, 30).filter(m => m.kind !== 'BOOK' && m.story.some(x => /\ba ri\b/.test(x.t))).map(m => m.day);
+  assert.ok(ari.length <= 2 && ari.every((d, i) => !i || d - ari[i - 1] > 1), `« a ri »: ${ari}`);
+  const roule = content.missions.slice(0, 30).filter(m => [...m.words, ...m.build, ...m.story].some(x => /\broulé\b/.test(x.t))).map(m => m.day);
+  assert.ok(roule.length <= 3, `roulé: ${roule}`);
+  assert.equal(M(16).story[0].t, 'Fifi a filé !'); assert.match(M(16).narr.t, /La feuille file dans le vent/);
+  const v = d => M(d).story[0].variants.map(x => x.t);
+  assert.ok(!v(27).includes('Lulu a roulé.') && !v(16).some(x => / a ri\b/.test(x)), `${v(16)} / ${v(27)}`);
+  // 6. Lili three times at most in missions 1-10 (session_check.mjs: names)
+  // 8-20. the reviewers' items
+  assert.ok(M(7).oral.items.some(it => it.t === 'os') && !M(7).oral.items.some(it => it.t === 'auto'));
+  const rh8 = M(8).oral.items.slice(1).map(it => it.yes);
+  assert.deepEqual([rh8.filter(Boolean).length, rh8.filter(x => !x).length], [1, 2], 'M8: one « oui », two « non »');
+  assert.ok(!M(10).words.some(w => w.t === 'il') && M(10).pseudo.some(p => p.t === 'rimal'));
+  assert.ok(M(13).build.some(b => b.t === 'Rémi') && M(13).build.every(b => b.t === 'Rémi' || !/Momo|Lili/.test(b.t)));
+  assert.ok(M(24).build.some(b => b.t === 'Momo'), 'M24 builds a word of its story (Momo)');
+  assert.ok(M(16).build.some(b => b.t === 'Fifi') && !M(16).build.some(b => b.t === 'fil'), 'M16: Fifi built, fil read only');
+  assert.match(M(19).hook, /mais Rémi a mal aux pattes/);
+  const frame20 = content.captions[M(20).frame];
+  assert.ok(frame20.split(/[.!?] /).length <= 2 && frame20.split(' ').length <= 21, frame20);
+  assert.match(M(22).narr.t, /du fond du chou sort un Lumi tout étourdi/);
+  assert.ok(M(25).words.find(w => w.t === 'le').foils.some(f => f.t === 'lé'), 'M25: « le » has the voice « lé »');
+  assert.ok(M(25).build.every(b => b.tiles.length >= 3) && !M(25).build.some(b => b.t === 'lu'));
+  assert.ok(M(5).build.every(b => b.t !== 'li' && b.tiles.length >= 3) && M(5).build[0].distractors.length, 'M5: Ali, with a second l');
+  const pages = M(28).story.map(x => x.t);
+  assert.equal(pages.filter(t => /^Le chou est/.test(t)).length, 1, 'M28: one « Le chou est… » page');
+  const doll = M(29).blend.items.find(it => it.t === 'poupée');
+  assert.ok(doll && /<svg/.test(doll.pic), 'M29: the doll is drawn (🪆 is a Russian doll)');
+  assert.ok(M(30).oral.items.every(it => it.n >= 2) && !M(30).oral.items.some(it => ['pain', 'ananas'].includes(it.t.replace(/-/g, ''))));
+  assert.equal(M(30).story[0].t, 'Papi a lu.');
 });

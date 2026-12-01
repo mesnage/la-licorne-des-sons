@@ -440,6 +440,10 @@ for m in MISSIONS:
                      if available_day(x + 'a' if x not in ('a', 'i', 'o', 'u', 'ou', 'é') else 'l' + x) <= d and x not in t
                      and not any(d < until and {g_, x} == {a_.replace('e_schwa', 'e'), b_} for g_ in t for a_, b_, until in APART_UNTIL)]
             dis = known[-1:]
+            # review p9: no letter outside the word is known yet (M5 « Ali »: a, l, i are all the letters): a second copy of
+            # one of its consonants, so the last stone is still never found by elimination
+            if not dis:
+                dis = [g for g in t if g not in ('a', 'i', 'o', 'u', 'ou', 'é')][:1]
         # review p2: a long word (« animal », 6 stones) gets one wrong stone, not two
         build.append({'word': w, 'tiles': t, 'distractors': dis[:1 if len(t) >= 5 else 2]})
     m['build'] = build
@@ -449,7 +453,7 @@ for m in MISSIONS:
         if any(sk in SILENT_CONS for _, sk in segment(b['word'])):
             errors.append(f"D{d:03d} dictation « {b['word']} » has a silent consonant")
         for c in b['distractors']:
-            if any(spells_same(b['tiles'], i, c) for i in range(len(b['tiles']))):
+            if c not in b['tiles'] and any(spells_same(b['tiles'], i, c) for i in range(len(b['tiles']))):   # p9: a second copy is not a spelling
                 errors.append(f"D{d:03d} dictation « {b['word']} »: tile « {c} » spells the same sounds")
 
 # ---- rich stories (stories_v2.py, B2; pedagogy W9, W10): length, inference, Paillette, voice, options, words of the day
@@ -687,7 +691,8 @@ for m in MISSIONS:
             ny = game[3] if len(game) > 3 else 2
             fillers.setdefault(d, []).extend(game[2][ny:])
         if game[0] == 'rime':
-            fillers.setdefault(d, []).extend(game[2][2::2])
+            from oral_check import rime as _rime   # review p9: the intruders are the words that do not rhyme
+            fillers.setdefault(d, []).extend(w for w in game[2][1:] if _rime(w) != _rime(game[2][0]))
             # review p5: three items are enough after the spoken example (one pair that rhymes, one that does not)
             if len(game[2]) < (4 if m.get('demo') else 5):
                 errors.append(f'D{d:03d} rhymes: four items after the word heard first, or three after the example (not a coin toss)')
@@ -982,6 +987,75 @@ for m in MISSIONS[:30]:
 for (wi, verb), days in _ari.items():
     if len(days) > 2:
         errors.append(f"« ___ a {verb} » read in missions {days} of world {wi} (two missions a world at most: vary the verbs)")
+
+# ---- review p9 (reviews/p9/PLAN.md, checked by validate.py; sessions by session_check.mjs)
+# B3. A word the model (or its bridge line, or a spoken example `demo`) names is never an item of the day's listening
+#     games or blending (1-100): « On l'entend dans lune et dans tutu » then « tutu finit par u ? » is answered from
+#     memory (M12; M22 loup / chou). A word of the opening (hook, second line) is never an item of a yes / no or
+#     clapping game either (M22 « chou »). `MODEL_SAYS` keeps the token lists the tests reuse.
+_LISTEN_KINDS = ('premier son', 'dernier son', 'rime', 'syllabes', 'fusion')
+def _said_words(t):
+    t = re.sub(r'\{([^{}]+)\}', lambda x: ' ' + x.group(1).replace('~', '').replace('-', '') + ' ', t or '')
+    return {w.lower() for tok in tokens(t) for w in re.split(r"['’]", tok) if w}
+MODEL_SAYS = {}
+for m in MISSIONS:
+    d = m['day']
+    said = _said_words(' '.join([m.get('model') or '', m.get('bridge') or '', (m.get('demo') or ('',))[0]]))
+    opening = _said_words(' '.join([m['hook'], m.get('frame') or STORIES_V2.FRAMES.get(d, '')]))
+    MODEL_SAYS[d] = sorted(said)
+    games = [(g[0], [x.replace('-', '').replace('=', ' ').lower() for x in g[2]]) for g in (m.get('oral'), m.get('oral2')) if g and g[0] in _LISTEN_KINDS]
+    games += [('fusion', [w for _, w, _ in (m.get('blend') or [])])]
+    for kind, items in games:
+        for w in items:
+            for x in w.split():
+                if x in said:
+                    errors.append(f"D{d:03d} « {x} » is said by the model, then asked in the {kind} game (answered from memory)")
+                elif x in opening and kind != 'fusion':
+                    errors.append(f"D{d:03d} « {x} » is said in the opening, then asked in the {kind} game")
+# C4-C5. Repetition caps in 1-30. « X a ri » read in two missions at most (books apart: a book reads earlier sentences
+#     again), never two days running (M15 « Sami a ri. », M16 « Fifi a ri. »); « roulé » in three missions at most,
+#     books included (read alone, built or in a sentence: it came back six times in nine missions)
+_ari_days = [m['day'] for m in MISSIONS[:30] if m['kind'] != 'BOOK' and any(re.search(r"\ba ri\b", x) for x in m['story'])]
+if len(_ari_days) > 2 or any(b - a < 2 for a, b in zip(_ari_days, _ari_days[1:])):
+    errors.append(f"« ___ a ri » read in missions {_ari_days} (two missions at most in 1-30, never two days running)")
+CAPS = {'roulé': 3}
+for w, cap in CAPS.items():
+    days = [m['day'] for m in MISSIONS[:30] if any(w in [strip(t.rstrip('+')).lower() for t in tokens(x)] for x in m['words'] + m['story'] + (m.get('build_words') or []))]
+    if len(days) > cap:
+        errors.append(f"« {w} » read or built in missions {days} ({cap} at most in 1-30)")
+# C7. The sentences of two missions in a row are never tested by the same change (« Sami a ri. » / « Sami a lu. »,
+#     then « Fifi a ri. » / « Fifi a lu. »): each wrong voice changes another word, or the word into another one
+def _swaps(sent):
+    a = tokens(sent)
+    out = set()
+    for v in VARIANTS.get(sent.replace('+', ''), []):
+        b = tokens(v)
+        if len(a) == len(b):
+            out |= {(x.lower(), y.lower()) for x, y in zip(a, b) if x != y and not x[:1].isupper()}
+    return out
+for m, n in zip(MISSIONS[:29], MISSIONS[1:30]):
+    if 'BOOK' in (m['kind'], n['kind']):
+        continue
+    same = set().union(*[_swaps(x) for x in m['story']] or [set()]) & set().union(*[_swaps(x) for x in n['story']] or [set()])
+    for x, y in sorted(same):
+        errors.append(f"D{n['day']:03d} a wrong voice changes « {x} » into « {y} » again (as in mission {m['day']}): vary the test")
+# D16-D17. Dictations that ask something: from mission 20 three stones at least (or a two-letter stone, « fou »), and
+#     never just every letter taught so far, once each (M5 « li » with a, i, l: the last stone came by elimination)
+for m in MISSIONS[:30]:
+    d = m['day']
+    known = {g for g in ('a', 'i', 'o', 'l', 'r', 'm', 'é', 'u', 's', 'f', 'n', 'ch', 'ou', 'v', 'e', 'p')
+             if available_day(g + 'a' if g not in ('a', 'i', 'o', 'u', 'ou', 'é', 'e') else 'l' + g) <= d}
+    for b in (m['build'] if d >= 5 else []):   # dictation from mission 5 (session.js FORMAT_FROM)
+        stones = list(b['tiles']) + list(b['distractors'])
+        if d >= 20 and len(b['tiles']) < 3 and not any(len(t) > 1 for t in b['tiles']):
+            errors.append(f"D{d:03d} dictation « {b['word']} »: two stones only (three at least from mission 20)")
+        if sorted(stones) == sorted(known):
+            errors.append(f"D{d:03d} dictation « {b['word']} »: its stones are just every letter taught, once each")
+# D14. The opening's second line stays short (M20 had three sentences, 27 words)
+for m in MISSIONS[:30]:
+    f = m.get('frame') or ''
+    if len(_words(f)) > 21:
+        errors.append(f"D{m['day']:03d} the opening's second line has {len(_words(f))} words (21 at most)")
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

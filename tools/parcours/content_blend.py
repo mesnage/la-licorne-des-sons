@@ -112,7 +112,7 @@ BLENDS = {
 
 
 FAMILIAR = set('''
-poupée jus
+poupée jus os kangourou
 ananas avion arbre abeille âne étoile éléphant école oreille orange ours oiseau hibou île image
 lapin lune lit loup lion lama lait lampe livre licorne lunettes
 moto mouton mouche maison main mur melon miel

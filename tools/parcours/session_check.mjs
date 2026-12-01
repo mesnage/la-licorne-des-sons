@@ -148,7 +148,42 @@ export function sessionProblems(content) {
     }
   }
   for (const [w, days] of built) if (days.length > BUILD_MAX) out.push(`« ${w} » built in missions ${days.join(', ')} (${BUILD_MAX} at most in 1-30)`);
+  out.push(...p9Problems(content, prof));
   return [...new Set(out)];
+}
+
+// Review p9 (reviews/p9/PLAN.md items 1-2, 6, 9), same seeds:
+//  - a piece of word (`syl`: li, ra, pa…) is never introduced by an instruction that calls it « mot » (only « petit
+//    morceau (de mot) »): built, blended, read by pieces or with voices;
+//  - the answers of a rhyme game of 1-30 never give « oui » twice in a row, nor more « oui » than « non »;
+//  - in missions 1-10 a name (Lili…) is scored, built or read in a sentence in three missions at most.
+export const PIECE_OK = /petit morceau|morceau de mot/;
+export const pieceWording = text => !/\bmots?\b/i.test(String(text).replace(/morceaux? de mots?/gi, ''));
+export const NAME_WINDOW = [1, 10], NAME_MAX = 3;
+function p9Problems(content, prof) {
+  const out = [];
+  const say = name => content.captions[content.prompts[name]] ?? '';
+  for (let d = 1; d <= 30; d++) for (const seed of SEEDS) {
+    const st = buildMission(content, d, {}, { seed }).steps;
+    for (const s of st) {
+      if (s.word?.syl && s.prompt && (!pieceWording(say(s.prompt)) || !PIECE_OK.test(say(s.prompt)))) out.push(`D${d} seed ${seed}: « ${s.word.t} » is a piece of word, but ${s.fmt} says « ${say(s.prompt)} »`);
+    }
+    const rh = st.filter(s => s.fmt === 'F2' && s.kind === 'rime').map(s => s.answer);
+    if (rh.some((a, i) => i && a === 'oui' && rh[i - 1] === 'oui')) out.push(`D${d} seed ${seed}: two « oui » in a row in the rhymes (${rh.join(', ')})`);
+    if (rh.filter(a => a === 'oui').length > rh.filter(a => a === 'non').length) out.push(`D${d} seed ${seed}: more « oui » than « non » in the rhymes (${rh.join(', ')})`);
+  }
+  for (const seed of SEEDS) {
+    const days = new Map();
+    for (let d = NAME_WINDOW[0]; d <= NAME_WINDOW[1]; d++) {
+      const P = prof.get(`${seed}:${d}`), m = content.missions[d - 1];
+      if (!P) continue;
+      const names = new Set([...P.iso, ...P.build].filter(w => m.words.concat(m.build).some(x => x.t.toLowerCase() === w && /^\p{Lu}/u.test(x.t))));
+      for (const l of P.lines) for (const t of l.split(/[^\p{L}]+/u)) if (/^\p{Lu}/u.test(t)) names.add(t.toLowerCase());
+      for (const n of names) days.set(n, [...(days.get(n) || []), d]);
+    }
+    for (const [n, ds] of days) if (ds.length > NAME_MAX) out.push(`seed ${seed}: « ${n} » scored, built or read in a sentence in missions ${ds.join(', ')} (${NAME_MAX} at most in ${NAME_WINDOW.join('-')})`);
+  }
+  return out;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

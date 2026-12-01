@@ -225,6 +225,16 @@ DRAWN = {
                           '<circle cx="50" cy="28" r="1.6" fill="#8a3d63"/><circle cx="50" cy="33" r="1.6" fill="#8a3d63"/>'
                           '<path d="M37 18l-4 4M39 24l-4 2M39 38l-4-2M37 43l-4-4" stroke="#d1709c" stroke-width="2.5" stroke-linecap="round"/>'
                           '<path d="M52 8c-3-4-9 0-5 5l5 5 5-5c4-5-2-9-5-5z" fill="#ef476f"/>'),
+    # review p9: « poupée » (M29 blending): 🪆 is a Russian doll; a little rag doll with pigtails and a dress
+    'poupee': _SVG.format('<path d="M22 32h20l8 24H14z" fill="#ef476f" stroke="#b02a4f" stroke-width="2"/>'
+                          '<path d="M24 34l-10 10M40 34l10 10" stroke="#f3c9a8" stroke-width="4" stroke-linecap="round"/>'
+                          '<path d="M26 56v6M38 56v6" stroke="#f3c9a8" stroke-width="4" stroke-linecap="round"/>'
+                          '<circle cx="32" cy="20" r="11" fill="#f3c9a8" stroke="#c99a7a" stroke-width="1.5"/>'
+                          '<path d="M21 18c0-9 22-9 22 0-4-4-18-4-22 0z" fill="#8a5a2b"/>'
+                          '<circle cx="19" cy="22" r="4" fill="#8a5a2b"/><circle cx="45" cy="22" r="4" fill="#8a5a2b"/>'
+                          '<circle cx="28" cy="21" r="1.6" fill="#222"/><circle cx="36" cy="21" r="1.6" fill="#222"/>'
+                          '<path d="M28 26q4 3 8 0" fill="none" stroke="#b02a4f" stroke-width="1.5" stroke-linecap="round"/>'
+                          '<path d="M27 40h10" stroke="#fff" stroke-width="2" stroke-dasharray="2 3"/>'),
     # a ladle: long handle, round bowl full of soup
     'louche': _SVG.format('<path d="M50 6c5 1 6 6 3 9L36 38" fill="none" stroke="#8d939c" stroke-width="5" stroke-linecap="round"/>'
                           '<path d="M10 36h32c0 10-7 17-16 17S10 46 10 36z" fill="#b9c0c9" stroke="#6f757e" stroke-width="2.5"/>'
@@ -253,7 +263,7 @@ FRAMES = {
     17: "Pour savoir qui est passé, il faut bien observer. Tu aides Paillette ?",
     18: 'Et si un Lumi pouvait rendre ce nid tout chaud ? Tu aides Paillette à trouver son chant ?',
     19: "Un tout petit Lumi se cache peut-être dans la laine de Rémi. Tu aides Paillette à trouver son chant ?",
-    20: "Nono le hérisson a tellement faim qu'il renifle partout. Pour trouver le bon sentier, il faudra bien écouter Nina… et bien renifler, comme lui ! Tu aides Paillette ?",
+    20: "Nono le hérisson renifle partout. Tu aides Paillette à trouver le bon sentier ?",   # review p9: two short sentences
     21: "Près du grand arbre, un Lumi dort. Tu aides Paillette à trouver son chant ?",
     22: "Et si quelqu'un chantait, tout au fond de ce chou ? Tu aides Paillette à le découvrir ?",
     23: "Mais attention : Lulu et loup, ça se ressemble beaucoup ! Pour ne pas se tromper, il faut bien écouter. Tu aides Paillette ?",   # review p7: the gag is not told before
@@ -431,17 +441,17 @@ STORIES = {
  15: dict(
     hook="À l'entrée de la forêt, toutes les lanternes sont éteintes : par où passer ?",
     narr=("À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Une "
-          "petite voix siffle dans les feuilles : c'est Sami, un serpent gentil. Il rit, glisse sur le sol et lui "
-          "montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle : /s/ !"),
+          "petite voix siffle dans les feuilles : c'est Sami, un serpent gentil. Il salue Paillette, glisse sur le sol "
+          "et lui montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle : /s/ !"),
     q="Pourquoi Paillette n'ose-t-elle pas entrer ?", a='il fait tout noir', foils=['il pleut très fort', 'il y a du vent'],
     qtype='inference', pics={'a': '🌃', 'foils': ['🌧️', '🌬️']},
     vocab=('une lanterne', "une petite lampe qu'on porte ou qu'on accroche, avec une lumière dedans", '🏮'),  # repris aux jours 17, 28
     home="Sifflez comme Sami le serpent : « s ». Puis dites « sa », « si » en sifflant, et faites ramper vos mains sur la table comme deux serpents. Tracez un « s » comme un serpent qui ondule."),
  16: dict(
     hook="Un petit vent se lève dans la forêt, et Fifi la fourmi s'envole !",
-    narr=("Un petit vent se lève dans la forêt. Fifi la fourmi a peur : elle s'accroche à une feuille… qui "
-          "s'envole ! La feuille tourne, et Fifi tombe dans la crinière de Paillette. Elle n'a plus peur, elle "
-          "rit. La deuxième lanterne s'allume, et là, bien au chaud, un Lumi souffle comme le vent : /f/ !"),
+    narr=("Un petit vent se lève dans la forêt. Fifi la fourmi s'accroche à une feuille… qui "
+          "s'envole ! La feuille file dans le vent, avec Fifi dessus. Puis Fifi tombe dans la crinière de "
+          "Paillette. La deuxième lanterne s'allume, et là, bien au chaud, un Lumi souffle comme le vent : /f/ !"),
     q='Où Fifi tombe-t-elle ?', a='dans la crinière de Paillette', foils=['sur une fleur', 'dans la rivière'],
     qtype='literal', pics={'a': '🦄', 'foils': ['🌸', '🏞️']},
     vocab=('une crinière', 'la touffe de longs poils sur le cou du cheval, du lion ou de la licorne', '🦄'),  # repris aux jours 25, 36, 45, 68, 78, 92
@@ -464,7 +474,7 @@ STORIES = {
     vocab=('un piquant', 'une petite pointe dure qui pique, comme sur le dos du hérisson', '🦔'),  # repris aux jours 20, 28
     home="Bouchez-vous le nez en disant « n » : le son s'arrête ! Puis dites « ni », « na » le nez bouché, et riez de la drôle de voix. Tracez un « n » avec une seule bosse."),
  19: dict(
-    hook="Rémi le lama arrive avec Lulu l'ourson, mais il a mal aux pattes !",   # review p6: Lulu arrives here (not in M23)
+    hook="Rémi le lama arrive avec Lulu l'ourson, mais Rémi a mal aux pattes !",   # review p9: no ambiguous « il »   # review p6: Lulu arrives here (not in M23)
     narr=('Rémi le lama a mal aux pattes. Paillette les lui masse avec son museau. Lulu, lui, relit à Rémi son '
           "histoire préférée, pour qu'il oublie sa douleur. Dans la laine de Rémi, un tout petit Lumi se "
           "réveille, et la quatrième lanterne s'allume. Il chante si bas qu'on l'entend à peine : /e/ !"),
@@ -490,7 +500,7 @@ STORIES = {
     home="Chuchotez-vous des mots à l'oreille : « chat », « chou », « chapeau ». L'enfant répète tout bas et dit si elle entend « ch », comme dans « chut ». Tracez « ch » : deux lettres, un seul son."),
  22: dict(
     hook='Un énorme chou roule tout seul dans la forêt : où va-t-il ?',
-    narr="Un énorme chou, tout mou, descend la colline. Momo court derrière : « Ouh là là ! Ce chou est fou ! » Paillette veut l'arrêter avec sa corne, mais le chou rebondit. Il roule, roule, et boum, il se cogne contre un arbre ! La sixième lanterne s'allume : dedans, un Lumi tout étourdi hurle comme un loup : /ou/ !",
+    narr="Un énorme chou, tout mou, descend la colline. Momo court derrière : « Ouh là là ! Ce chou est fou ! » Paillette veut l'arrêter, mais le chou rebondit. Il roule, et boum, il se cogne contre un arbre ! La sixième lanterne s'allume : du fond du chou sort un Lumi tout étourdi, qui hurle comme un loup : /ou/ !",   # review p9: the Lumi was in the cabbage
     q='Pourquoi la tête du Lumi tourne-t-elle ?', a='il a beaucoup roulé', foils=['il a trop mangé', 'il a très sommeil'],
     qtype='inference', pics={'a': '🥬', 'foils': ['🍰', '😴']},
     vocab=('être étourdi', "avoir la tête qui tourne, après avoir beaucoup tourné", '😵‍💫'),  # repris aux jours 26, 27
@@ -548,7 +558,7 @@ STORIES = {
  30: dict(
     # review p4: Papi's glasses are told (the scenes show 🐻👓), and the words read are the story's (pou, loupé)
     hook='Papi Ours, avec ses grosses lunettes, ramasse des galets : pourquoi sont-ils si doux ?',
-    narr="Papi Ours referme son livre et ramasse des galets sur le sable, ronds comme des bonbons. Paillette, gourmande, en lèche un. Pouah ! Il a le goût de la rivière ! Papi se gratte la tête : un pou ? Non, du sable ! Il rit : l'eau a roulé et frotté les galets, et ils sont devenus tout doux.",
+    narr="Papi Ours a lu son livre. Il le referme et ramasse des galets sur le sable, ronds comme des bonbons. Paillette, gourmande, en lèche un. Pouah ! Il a le goût de la rivière ! Papi se gratte la tête : un pou ? Non, du sable ! L'eau a roulé et frotté les galets : ils sont devenus tout doux.",
     q='Pourquoi les galets sont-ils tout doux ?', a="l'eau les a frottés", foils=['Papi les a lavés', 'ce sont des bonbons'],
     qtype='inference', pics={'a': '💧', 'foils': ['🧼', '🍬']},
     vocab=('un galet', "un caillou tout lisse, arrondi par l'eau", '🪨'),  # repris aux jours 37, 40

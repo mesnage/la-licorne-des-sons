@@ -139,11 +139,13 @@ def check_game(m, o):
                 errors.append(f'D{d:03d} syllabes: « {w} » is {n} said syllables, not {written}')
     elif kind == 'rime':
         ref, rest = items[0], items[1:]
-        for i, w in enumerate(rest):   # rhyme, intruder, rhyme, intruder
-            if i % 2 == 0 and rime(ref) != rime(w):
-                errors.append(f'D{d:03d} rime: « {ref} » and « {w} » do not rhyme')
-            if i % 2 == 1 and rime(ref) == rime(w):
-                errors.append(f'D{d:03d} rime: the intruder « {w} » rhymes with « {ref} »')
+        # review p9: the answers follow the sounds (build_runtime: yes = rhymes with the word heard first), in any order;
+        # at least one rhyme and one intruder, and in missions 1-30 never more « oui » than « non » (M8 had two of three)
+        yes = [w for w in rest if rime(ref) == rime(w)]
+        if not yes or len(yes) == len(rest):
+            errors.append(f'D{d:03d} rime: « {ref} » needs at least one word that rhymes and one that does not')
+        if d <= 30 and len(yes) > len(rest) - len(yes):
+            errors.append(f'D{d:03d} rime: {len(yes)} « oui » for {len(rest) - len(yes)} « non » (never more « oui » in 1-30)')
     elif kind == 'paires':
         for it in items:
             same_wanted = '=' in it

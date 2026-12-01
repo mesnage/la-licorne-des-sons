@@ -21,8 +21,11 @@ W3 = [
  # lipou are « vrai mot ? »; syllables of pain, panda, ananas (papillon was heard yesterday)
  M(30, 'PRACTICE', "Les galets de Papi Ours", words=['papi', 'pou'], vfoils={'papi': ['papa', 'popi'], 'pou': ['po', 'fou']},   # review p8: « po » tests ou
    voiced=['papi', 'pou'],
-   story=['Papi a ri.'], build=['pou', 'roulé'],   # review p7-p8: roulé (in M27's sentence): the water has rolled the pebbles
-   oral=('syllabes', None, ['pain', 'pan-da', 'a-na-nas']), pseudo=['nafou', 'pifou', 'lipou', 'fipo', 'nipou', 'navo']),
+   # review p9: Papi reads before closing his book (no fifth « a ri »); salé (M28: Paillette tastes a pebble) built, not
+   # roulé a fourth time (not lavé: « Papi les a lavés » is a wrong answer of the story question)
+   story=['Papi a lu.'], build=['pou', 'salé'],
+   # review p9: two or three syllables, not 1-2-3 (pain, panda, ananas was too easy on day 30)
+   oral=('syllabes', None, ['pi-zza', 'pa-pi-llon', 'pou-ssin']), pseudo=['nafou', 'pifou', 'lipou', 'fipo', 'nipou', 'navo']),
  M(31, 'NEW', "Le tic-tac du castor", new='t',
    model='Voici la lettre t. Le bout de la langue tape derrière les dents : /t/ ! Comme une horloge : tic, tac. Écoute : /t/… /a/… « ta » !',
    oral=('premier son', 't', ['tortue', 'table', 'domino']),
@@ -40,7 +43,7 @@ W3 = [
    home="Faites un paquet « pour papa » et laissez l'enfant lire l'étiquette « pour »."),
  M(33, 'NEW', "La lettre qui se tait", new='e_silent',
    model="Regarde la fin de « lune » : il y a un e, mais on ne l'entend pas. Il est muet, il ne dit rien. On lit « lune ».",
-   oral=('rime', None, ['lune', 'prune', 'vache']),
+   oral=('rime', None, ['dune', 'prune', 'vache']),   # review p9: not a word the model or the opening names
    words=['lune', 'rame', 'mule', 'tarte', 'patate', 'tomate', 'vache', 'mouche', 'une', 'rue'],
    story=['Une vache est sur la lune.'],
    narr="Ce soir, la lune se reflète dans la rivière. Une vache croit que la lune est tombée dans l'eau, et elle veut la repêcher !",
@@ -65,7 +68,7 @@ W3 = [
    home="Pincez le nez en disant « on » : ça change le son !"),
  M(36, 'FUNC', "Le petit mot un", new='FW:un',
    model="Voici un petit mot très utile : « un ». Un mouton, un lion. On le lit d'un coup, comme un ami qu'on reconnaît.",
-   oral=('syllabes', None, ['mou-ton', 'cha-ton', 'pan-ta-lon']),
+   oral=('syllabes', None, ['la-pin', 'cha-ton', 'pan-ta-lon']),   # review p9: not a word the model or the opening names
    words=['un', 'mouton', 'lion', 'melon', 'savon'], story=['Un lion a vu un mouton.'],
    narr="Un lion très timide voit un mouton. Il se cache derrière un rocher, car c'est lui qui a peur !",
    q="Qui a peur ?", a='le lion', foils=['le mouton', 'le rocher'],
@@ -81,7 +84,7 @@ W3 = [
    home="Comparez « ch » et « j » : chhh ne vibre pas, jjjj vibre."),
  M(38, 'NEW', "Deux sons qui se suivent", new='CL1',
    model='Parfois, deux lettres se suivent, et on entend les deux sons, très vite : /p/… /l/… « plume ». /p/… /r/… « prune ».',
-   oral=('fusion', None, ['p-l-u-me', 'f-r-i-te', 'l-i-v-re']),
+   oral=('fusion', None, ['p-l-u-ie', 'f-r-i-te', 'l-i-v-re']),   # review p9: not a word the model or the opening names
    words=['plume', 'prune', 'flûte', 'livre', 'frite', 'pluie', 'propre', 'trou'],
    story=['Une plume est sur le livre.'],
    narr="Il pleut sur la rivière. Julie la loutre protège son livre avec une grande feuille.",
@@ -151,14 +154,14 @@ W4 = [
    home="Claquez deux cuillères : k, k, k. Puis « ca », « co »."),
  M(46, 'PRACTICE', "La cabane de la montagne", words=['école', 'carte', 'coco', 'caché', 'cochon', 'café', 'cou'],
    story=['Le cochon a caché le café.'],
-   oral=('syllabes', None, ['co-chon', 'ca-fé', 'col']),
+   oral=('syllabes', None, ['ca-nard', 'ca-fé', 'col']),   # review p9: not a word the model or the opening names
    narr="Tout en haut de la montagne, un cochon garde une cabane. Il cache des trésors sous son lit.",
    q="Où le cochon cache-t-il ses trésors ?", a='sous son lit', foils=['dans la neige', 'dans un arbre'],
    vocab=('une cabane', 'une petite maison en bois', '🛖'),
    home="Cherchez des mots qui commencent par /k/ dans la cuisine."),
  M(47, 'NEW', "Le lapin et le sapin", new='in',
    model='Voici i et n, collés ensemble : in. Un son qui passe par le nez, en souriant : /in/, comme dans « lapin ».',
-   oral=('dernier son', 'in', ['lapin', 'sapin', 'bateau']),
+   oral=('dernier son', 'in', ['raisin', 'sapin', 'bateau']),   # review p9: not a word the model or the opening names
    words=['in', 'lapin', 'sapin', 'matin', 'moulin', 'jardin', 'lutin', 'patin', 'chemin', 'pin'],
    story=['Un lapin a couru sur le chemin.'],
    narr="Ce matin, un lapin court entre les sapins. Il a perdu sa carotte et la cherche partout.",
@@ -192,7 +195,7 @@ W4 = [
    home="Faites un « lit » avec vos deux poings, pouces levés : le b à gauche, le d à droite."),
  M(51, 'NEW', "Le crabe et la cloche", new='CL2',
    model='Encore deux lettres qui se suivent : on entend les deux sons. /k/… /r/… « crabe ». /b/… /l/… « blé ».',
-   oral=('fusion', None, ['c-r-a-be', 'b-l-é', 't-a-b-le']),
+   oral=('fusion', None, ['c-l-é', 'g-l-a-ce', 't-a-b-le']),   # review p9: not a word the model or the opening names
    words=['table', 'arbre', 'crabe', 'cravate', 'clé', 'cloche', 'blé', 'drôle', 'crocodile', 'sable'],
    story=['Un crabe est sur la table.'],
    narr="Un crabe a escaladé toute la montagne. En haut, il sonne une cloche pour dire à tout le monde : « J'ai réussi ! »",
@@ -226,7 +229,7 @@ W4 = [
    home="Cherchez « les » et « dans » sur une boîte de céréales."),
  M(55, 'TRANSFER', "Les souris du grenier", words=['souris', 'canapé', 'petit', 'tapis', 'lapins', 'drôle'],
    story=['Les souris sont sur le canapé.', "C'est drôle !"],
-   oral=('syllabes', None, ['gâ-teau', 'sou-ris', 'ca-na-pé']),
+   oral=('syllabes', None, ['gâ-teau', 'mou-ton', 'ca-na-pé']),   # review p9: not a word the model or the opening names
    narr="Les souris ont fabriqué un toboggan avec un vieux livre. Elles glissent jusqu'au canapé.",
    q="Avec quoi ont-elles fait le toboggan ?", a='un vieux livre', foils=['une planche', 'de la neige'],
    vocab=('un toboggan', 'une pente pour glisser', '🛝'),

@@ -230,7 +230,7 @@ export function createRenderer(ctx) {
       actions.prepend(check);
       cue();
       speak([intro(step)]);
-      return { replay: () => speak([prompts.f3]) };
+      return { replay: () => speak([prompts[step.prompt] || prompts.f3]) };   // review p9: the step's own wording (« morceau »)
     },
     F4(step) {
       stim.append(el('div', 'p-read', wordHTML(step.word)));

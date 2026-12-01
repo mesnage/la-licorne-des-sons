@@ -18,6 +18,9 @@ if V.errors:
 
 MANIFEST = json.load(open(os.path.join(ROOT, 'audio', 'manifest.json'), encoding='utf-8'))
 EMOJI = json.load(open(os.path.join(HERE, 'emoji.json'), encoding='utf-8'))
+# review p9: words an emoji shows wrongly get the small drawing of stories_v2.DRAWN (🪆 is a Russian doll)
+DRAWN_WORDS = {'poupée': 'poupee'}
+EMOJI.update({w: V.STORIES_V2.DRAWN[k] for w, k in DRAWN_WORDS.items()})
 _rec = os.path.join(ROOT, 'audio', 'parcours', 'manifest.json')
 RECORDED = set(json.load(open(_rec, encoding='utf-8'))) if os.path.exists(_rec) else set()
 
@@ -334,6 +337,10 @@ prompts = {
  'f3': "Touche chaque son et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
  # a word with a stop is read by pieces (« pa | pi »): a stop is never said alone (review p2)
  'f3_syl': "Ce mot a un son qui ne chante pas tout seul : touche chaque morceau et dis-le. Puis dis le mot entier, et écoute pour vérifier.",
+ # review p9 (coherence #1): a piece of word (« li », « ra », « pa ») is never called « mot » (session.js PIECE_PROMPT)
+ 'f3_morceau': "Touche chaque son et dis-le. Puis dis le petit morceau entier, et écoute pour vérifier.",
+ 'f3_syl_morceau': "Lis ce petit morceau de mot. Un de ses sons ne chante pas tout seul : on le lit d'un coup. Touche-le, dis-le, puis écoute pour vérifier.",
+ 'f6_morceau': "Écoute ce petit morceau de mot. Construis-le avec les pierres, dans l'ordre.",
  'f4': "Lis le mot. Puis touche l'image qui va avec.",
  'f5': "Lis le mot. Puis écoute les trois boutons, et touche celui qui dit ce mot.",
  'f6': "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
@@ -455,7 +462,8 @@ for m in V.MISSIONS:
             if kind in ('premier son', 'dernier son'):
                 entry['yes'] = i < nyes       # authored: the words with the sound first, then words without it
             if kind == 'rime' and i:
-                entry['yes'] = i % 2 == 1     # authored: the word heard first, then rhyme, intruder, rhyme, intruder
+                # review p9: the answer follows the sounds (M8: lit… pomme, banane, nid: one « oui », two « non »)
+                entry['yes'] = OC.rime(plain) == OC.rime(items[0].split('|')[0].replace('-', ''))
             if kind == 'syllabes':
                 entry['n'] = x.count('-') + 1
             if kind == 'un ou plusieurs':  # one picture of the thing, never a stand-in (no 🐱 for « un ami »)
@@ -534,7 +542,8 @@ for m in V.MISSIONS:
     build = []
     for b in m['build']:
         it = item(b['word'])
-        build.append({'t': it['t'], 'a': it['a'], 'tiles': it['tiles'], 'distractors': b['distractors'],
+        # review p9: a piece of word built (« li ») keeps its flag: its instruction says « petit morceau de mot »
+        build.append({'t': it['t'], 'a': it['a'], 'tiles': it['tiles'], 'distractors': b['distractors'], **({'syl': True} if it.get('syl') else {}),
                       'dsounds': {g: tile_sound(g, {'e': 'e_schwa', 'er': 'er_final', 'ez': 'ez_final'}.get(g, g)) for g in b['distractors']}})
     missions_out.append({
         'day': d, 'world': next(i + 1 for i, w in enumerate(V.WORLDS) if m in w), 'kind': m['kind'], 'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['title']),

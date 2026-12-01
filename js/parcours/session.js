@@ -254,7 +254,7 @@ const voiced = s => (STOP_ALONE.has(s) ? null : s);
 function f6(build, R) {
   const tiles = shuffle([...build.tiles.map(t => ({ g: t.g, s: voiced(t.s) })), ...build.distractors.map(g => ({ g, s: voiced(build.dsounds?.[g] || null) }))], R)
     .map((t, i) => ({ ...t, id: i }));
-  return { fmt: 'F6', prompt: 'f6', word: { t: build.t, a: build.a }, tiles, answer: build.tiles.map(t => t.g), skills: ['ENCODE'] };
+  return { fmt: 'F6', prompt: 'f6', word: { t: build.t, a: build.a, ...(build.syl ? { syl: true } : {}) }, tiles, answer: build.tiles.map(t => t.g), skills: ['ENCODE'] };
 }
 
 /** A little word chosen in writing (et / est): the phrase is shown with a gap (« Momo ___ Lulu », review p4) and
@@ -290,7 +290,8 @@ function oralSteps(oral, b, R) {
     // review p5: with its spoken example (oral.demo) the game is one block (`block`: kept together by arrange)
     const block = oral.demo ? { block: 'rime' } : {};
     rest.forEach((it, i) => steps.push({ ...base, ...block, prompt: 'f2_rime', ref, item: it, options: yn, answer: (it.yes ?? i === 0) ? 'oui' : 'non' }));
-    shuffle(steps, R).forEach((x, i) => { steps[i] = x; });
+    // review p9: in 1-30 the rhyme answers alternate too (never « oui », « oui »: M8, M27 by seed)
+    yesNoOrder(shuffle(steps, R), R, b.day <= 30).forEach((x, i) => { steps[i] = x; });
     if (oral.demo) steps.unshift({ fmt: 'MODEL', prompt: null, card: null, model: { a: oral.demo.a, pics: oral.demo.pics }, skills: [], block: 'rime' });
   } else if (oral.kind === 'paires') {
     const same = [{ id: 'pareil', label: '🔵🔵', caption: 'pareil', audio: 'PI:pareil' }, { id: 'different', label: '🔵🔺', caption: 'pas pareil', audio: 'PI:different' }];
@@ -500,7 +501,9 @@ export const scoredCap = day => (day <= TEMPLATE.earlyUntil ? TEMPLATE.scoredEar
 // au décodage »): their three-voice items replace letter questions, so they keep two more
 export const listenCap = m => {
   const base = m.day <= 30 && m.day >= FORMAT_FROM.F5 ? TEMPLATE.listen + 2 : TEMPLATE.listen;
-  return m.kind === 'TRANSFER' && m.day <= 30 ? base + 1 : base;
+  // review p9: the unicorn-word days of 1-30 read three invented words with voices AND three real items (M10: « il », a
+  // filler, became a third invented word): two more listening items
+  return m.kind === 'TRANSFER' && m.day <= 30 ? base + 2 : base;
 };
 const F9_OPTIONS = [{ id: 'vrai', label: '📖', audio: 'PI:vrai' }, { id: 'licorne', label: '🦄', audio: 'PI:licorne' }];
 /** Real or invented? A whole-word decision: evidence for word reading (LEX), never for one sound. */
@@ -957,8 +960,14 @@ function intros(steps) {
 /** A word with a stop is shown and sounded by pieces (« pa | pi »): its blending asks to « touch each piece »
  * (review p2: a stop is never said alone). */
 function byPieces(s) {
-  if (!s.word?.sylTiles) return s;
-  return { ...s, word: { ...s.word, tiles: s.word.sylTiles }, ...(s.fmt === 'F3' ? { prompt: 'f3_syl' } : {}) };
+  return piece(!s.word?.sylTiles ? s : { ...s, word: { ...s.word, tiles: s.word.sylTiles }, ...(s.fmt === 'F3' ? { prompt: 'f3_syl' } : {}) });
+}
+/** Review p9 (coherence #1): a piece of word (`syl`: « li », « ri », « pa ») is called « petit morceau (de mot) » in
+ * every instruction, never « mot »: blended (« dis le petit morceau entier »), built (« Écoute ce petit morceau de
+ * mot »), read by pieces (« Lis ce petit morceau de mot… »). Real words keep « mot ». session_check.mjs checks it. */
+export const PIECE_PROMPT = { f3: 'f3_morceau', f3_syl: 'f3_syl_morceau', f6: 'f6_morceau', f5: 'f5_syl' };
+function piece(s) {
+  return s.word?.syl && PIECE_PROMPT[s.prompt] ? { ...s, prompt: PIECE_PROMPT[s.prompt] } : s;
 }
 
 function finish(steps, m, seed) {
