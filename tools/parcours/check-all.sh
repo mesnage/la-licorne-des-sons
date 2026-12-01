@@ -41,6 +41,7 @@ run "play3 (missions 1, 30, 70: first item ≤ 6 s, walks ≤ 3 s, retry, end)" 
 run "smoke (missions 1, 12, 45)" python3 tools/parcours/smoke-browser.py --url "$URL" --browser-path "$BROWSER" --days 1,12,45 --shots /tmp/parcours-shots
 run "extras (workshops, wheel, bedroom)" python3 tools/parcours/smoke-extra.py --url "$URL" --browser-path "$BROWSER"
 run "flows (voice guard, workshop, pause clock, final walk, no sound, old browsers, parents, backup)" python3 tools/parcours/flows-browser.py --url "$URL" --browser-path "$BROWSER"
+run "path (home, worlds, winding path, ending, Paillette walks, isolated test mode; three sizes)" python3 tools/parcours/path-browser.py --url "$URL" --browser-path "$BROWSER"
 run "presence (taps, lanterns, music buses, beats)" python3 tools/parcours/presence-browser.py --url "$URL" --browser-path "$BROWSER"
 if [ "${FULL:-0}" = 1 ]; then
 run "stress (all scenarios)" python3 tools/parcours/stress-browser.py --url "$URL" --browser-path "$BROWSER"

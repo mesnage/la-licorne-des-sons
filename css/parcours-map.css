@@ -1,0 +1,450 @@
+/* Paillette · parcours — UX r1 plan (round r2): the path as a journey, in the look of the main menu and of the first
+ * curriculum. Painted world behind every screen around the missions (one fixed image, no veil, no blur), cream cards
+ * of css/menu.css, Paillette Display for titles and buttons, gold = the adventure, pastels = the workshops.
+ * Loaded after parcours.css; never touches what the child reads as an answer inside a question. */
+.parcours{--display:'Paillette Display',ui-rounded,'SF Pro Rounded',system-ui,sans-serif;--plum:#4b3160;--plum-soft:#7b6a8a;--paper:#fffaf1;--edge:#eadcc0;
+  --gold-a:#ffedb4;--gold-b:#ffd985;--gold-edge:#e2ac4c;--gold-ink:#553a14}
+.p-ico{display:block;width:100%;height:100%}
+
+/* ---------- painted screens and cream sheets ---------- */
+.p-screen.p-painted{max-width:none;margin:0;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));position:relative;isolation:isolate;background:none}
+.p-painted::before{content:"";position:fixed;inset:0;z-index:-1;background:#cfe3d6 var(--pano,url(../assets/storybook/meadow.jpg)) 50% 62%/cover no-repeat;pointer-events:none}
+.p-sheet{position:relative;background:var(--paper);border:1px solid #fff;border-radius:32px;box-shadow:0 3px 0 var(--edge),0 22px 54px #2a443a38;padding:22px 20px 20px}
+.p-title{display:block;margin:2px 0 16px;color:var(--plum);font:600 clamp(28px,6.4vw,40px)/1.08 var(--display);letter-spacing:-.005em;text-align:center}
+.p-sheet-mascot{position:absolute;left:50%;bottom:calc(100% - 24px);width:164px;height:auto;translate:-50% 0;pointer-events:none;user-select:none}
+.p-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;margin:0 0 8px}
+.p-who{display:flex;align-items:center;gap:8px}
+.p-who .avatar.big{width:64px;height:64px;font-size:38px;border:3px solid #fff;box-shadow:0 3px 0 var(--edge),0 8px 18px #2d463422}
+.p-pill{min-height:48px;padding:6px 20px;border-radius:999px;border:1px solid #fff;background:var(--paper);color:var(--plum);font:600 17px/1 var(--display);box-shadow:0 2px 0 var(--edge),0 8px 18px #2d463422;cursor:pointer}
+.p-icon-btn{display:grid;place-items:center;flex:none;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #fff;background:var(--paper);box-shadow:0 3px 0 var(--edge),0 8px 18px #2d463422;cursor:pointer}
+.p-icon-btn svg{width:28px;height:28px}
+.p-icon-btn:active,.p-pill:active{transform:translateY(2px)}
+.p-section{display:flex;align-items:center;gap:12px;margin:20px 4px 12px;color:var(--plum-soft);font:600 13px/1 var(--display);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.p-section::before,.p-section::after{content:"";flex:1;height:2px;border-radius:2px;background:#efe3cd}
+.p-gold-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:8px 28px;border:0;border-radius:999px;background:linear-gradient(var(--gold-a),var(--gold-b));
+  box-shadow:0 5px 0 var(--gold-edge),0 12px 22px #c9902a2e;color:var(--gold-ink);font:600 22px/1.1 var(--display);cursor:pointer}
+.p-gold-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-edge)}
+.p-gold-play{padding-left:10px}
+.p-gold-dot{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#fffdf6;color:#8a5a12;box-shadow:0 2px 0 var(--gold-edge)}
+.p-gold-dot svg{width:26px;height:26px;margin-left:3px}
+.p-gold-play.asleep{background:linear-gradient(#e6e1f3,#cfc7e8);box-shadow:0 5px 0 #a99cd0;color:#3e3a6b}
+.p-gold-play.asleep .p-gold-dot svg{margin-left:0}
+.p-test-badge{position:fixed;z-index:60;top:max(6px,env(safe-area-inset-top));left:50%;translate:-50% 0;margin:0;padding:3px 12px;border-radius:999px;background:#7b5a12;color:#fff;font:600 12px/1.4 var(--display);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;opacity:.9}
+body[data-pscreen=screenMission] .p-test-badge{top:auto;bottom:max(6px,env(safe-area-inset-bottom));left:auto;right:10px;translate:none}
+
+/* ---------- first run (parent) ---------- */
+.p-setup{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:150px!important}
+.p-setup-card{width:min(560px,100%);padding:64px 28px 22px;text-align:center}
+.p-setup-card h1{margin:0 0 8px;color:var(--plum);font:600 clamp(32px,7vw,42px)/1.1 var(--display)}
+.p-lead{margin:0 auto 18px;max-width:34ch;font:500 19px/1.4 var(--display);color:#5d4a6b}
+.p-setup-card h2{margin:0 0 10px;color:var(--plum-soft);font:600 13px/1 var(--display);letter-spacing:.09em;text-transform:uppercase}
+.p-avatars{justify-content:center;gap:10px;margin-bottom:22px}
+.p-avatars .avatar{width:64px;height:64px;font-size:36px;border:3px solid #f1e6d2;background:#fff;box-shadow:0 3px 0 var(--edge);cursor:pointer}
+.p-avatars .avatar.on{border-color:#e0ad4c;background:#fff6d6;box-shadow:0 3px 0 var(--gold-edge),0 0 0 4px #fff3c4}
+.p-setup-card .p-gold-btn{width:100%;min-height:68px;font-size:24px}
+.p-more{margin:18px auto 0;max-width:46ch;text-align:left;color:#5d4a6b}
+.p-more summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:999px;background:#f6eddd;color:var(--plum);font:600 15px var(--display);cursor:pointer;list-style:none}
+.p-more summary::-webkit-details-marker{display:none}
+.p-more summary::after{content:"";width:7px;height:7px;margin:-3px 2px 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;opacity:.6}
+.p-more[open] summary::after{rotate:-135deg;margin-top:4px}
+.p-more p{font:15px/1.5 system-ui,sans-serif;margin:10px 4px 0}
+
+/* ---------- home: « Joue avec Paillette » ---------- */
+.p-home{display:flex;flex-direction:column;align-items:center}
+.p-home .p-topbar{align-self:stretch}
+.p-home-mascot{position:relative;z-index:1;width:156px;height:auto;margin:6px 0 -22px;cursor:pointer;-webkit-user-drag:none}
+.p-home-card{width:min(32rem,100%);padding-top:26px}
+.p-home .p-title{margin-bottom:16px}
+.p-adventure{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:108px;padding:12px 14px 12px 12px;border:0;border-radius:26px;text-align:left;cursor:pointer;
+  background:linear-gradient(118deg,var(--gold-a),var(--gold-b));box-shadow:0 5px 0 var(--gold-edge),0 14px 26px #c9902a2e;color:var(--gold-ink)}
+.p-adventure:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-edge)}
+.p-adv-thumb{flex:none;width:78px;height:78px;border-radius:50%;overflow:hidden;border:4px solid #fffdf6;box-shadow:0 2px 0 var(--gold-edge);background:#cfe3d6}
+.p-adv-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.p-adv-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.p-adv-copy strong{font:600 27px/1.05 var(--display);color:var(--gold-ink)}
+.p-adv-copy small{font:500 15px/1.2 var(--display);color:#80601f}
+.p-adv-go,.p-adv-moon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#fffdf6;color:#8a5a12;box-shadow:0 2px 0 var(--gold-edge)}
+.p-adv-go svg{width:24px;height:24px;margin-left:3px}
+.p-adv-moon{position:absolute;right:14px;top:50%;translate:0 -50%;background:#3e3a6b;box-shadow:0 2px 0 #29264d}
+.p-adv-moon svg{width:32px;height:32px}
+.p-adventure.asleep .p-adv-go{visibility:hidden}
+.p-adventure.asleep{background:linear-gradient(118deg,#f3eedf,#e7dcc2);box-shadow:0 5px 0 #cbbd9f}
+/* the little stones of her world (gold = done) */
+.pm-mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.pm-mini i{width:10px;height:10px;border-radius:50%;background:#fffdf6;box-shadow:inset 0 0 0 1.5px #d8c39a}
+.pm-mini i.done{background:#f0bf4d;box-shadow:inset 0 0 0 1.5px #c9952b}
+.pm-mini i.current{background:#fff;box-shadow:0 0 0 2.5px #e58a9b}
+.pm-mini i.book{border-radius:3px;width:12px}
+.p-workshops{grid-template-columns:repeat(2,1fr)!important;gap:12px}
+.p-workshop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:118px;padding:14px 8px 13px;border:0;border-radius:26px;
+  background:var(--tile-bg,#f6eddd);box-shadow:0 5px 0 var(--tile-edge,#dccdb0),0 12px 22px #4b316012;color:var(--plum)}
+.p-workshop:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--tile-edge,#dccdb0)}
+.p-workshop[data-workshop=lettres]{--tile-bg:#ffe2e9;--tile-edge:#f2b1c2}
+.p-workshop[data-workshop=sons]{--tile-bg:#daf3e6;--tile-edge:#9fd5bc}
+.p-workshop[data-workshop=mots]{--tile-bg:#dcedfc;--tile-edge:#a4c9ee}
+.p-workshop[data-workshop=phrases]{--tile-bg:#ebe3fb;--tile-edge:#c2b0ec}
+.p-workshop-ico{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--tile-edge,#dccdb0)}
+.p-workshop-ico svg,.p-workshop .p-workshop-icon{width:38px;height:38px}
+.p-workshop b{font:600 20px/1.1 var(--display);color:var(--plum)}
+.p-workshop.locked{--tile-bg:#f1ece3;--tile-edge:#dcd3c3;opacity:1;cursor:default}
+.p-workshop.locked .p-workshop-ico svg,.p-workshop.locked b{opacity:.45}
+.p-workshop-lock{position:absolute;top:10px;right:12px;width:30px;height:30px}
+.p-home-foot{display:flex;justify-content:center;gap:34px;margin-top:20px}
+.p-foot-btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px;padding:0;border:0;background:none;color:var(--plum);font:600 15px/1.1 var(--display);cursor:pointer}
+.p-foot-ico{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#f6eddd;box-shadow:0 3px 0 #e3d3b6}
+.p-foot-ico svg{width:42px;height:42px}
+.p-foot-btn:active .p-foot-ico{transform:translateY(2px);box-shadow:0 1px 0 #e3d3b6}
+.p-home-card .p-test{margin:14px 0 0;font-family:system-ui,sans-serif}
+.p-home .p-hero-art.p-asleep{filter:saturate(.6) brightness(.92)}
+@media (min-width:700px){
+  /* tablets: the card on the right, Paillette on the painted ground on the left (as the main menu) */
+  .p-home{display:grid;grid-template-columns:minmax(0,1fr) min(31rem,52%);grid-template-rows:auto 1fr;column-gap:28px;align-items:center;padding-inline:max(24px,4vw)!important}
+  .p-home .p-topbar{grid-column:1/-1}
+  .p-home-mascot{grid-column:1;grid-row:2;align-self:end;justify-self:center;width:min(310px,32vw);margin:0 0 max(4vh,20px)}
+  .p-home-card{grid-column:2;grid-row:2;width:100%;padding-top:22px}
+}
+@media (max-width:699px){ .p-adventure .pm-mini{display:none} }
+@media (orientation:landscape) and (max-height:540px){
+  .p-home{grid-template-columns:minmax(0,1fr) min(34rem,62%);column-gap:14px}
+  .p-home .p-topbar{min-height:52px;margin:0}
+  .p-who .avatar.big{width:52px;height:52px;font-size:30px}
+  .p-home-mascot{width:min(200px,26vw);margin-bottom:8px}
+  .p-home-card{padding:12px 14px 14px;border-radius:26px}
+  .p-home .p-title{font-size:24px;margin:0 0 8px}
+  .p-adventure{min-height:72px;padding:8px 12px 8px 8px;border-radius:22px}
+  .p-adv-thumb{width:56px;height:56px;border-width:3px}
+  .p-adv-copy strong{font-size:22px}
+  .p-adv-go,.p-adv-moon{width:44px;height:44px}
+  .p-section{margin:12px 4px 8px}
+  .p-workshops{grid-template-columns:repeat(4,1fr)!important;gap:8px}
+  .p-workshop{min-height:76px;gap:4px;padding:8px 4px;border-radius:20px}
+  .p-workshop-ico{width:40px;height:40px}.p-workshop-ico svg,.p-workshop .p-workshop-icon{width:26px;height:26px}
+  .p-workshop b{font-size:15px}
+  .p-workshop-lock{width:22px;height:22px;top:6px;right:6px}
+  .p-home-foot{margin-top:12px}
+  .p-foot-btn{flex-direction:row;gap:8px}
+  .p-foot-ico{width:52px;height:52px}.p-foot-ico svg{width:32px;height:32px}
+}
+@media (max-width:699px) and (max-height:700px){
+  .p-home-mascot{width:112px;margin-bottom:-16px}
+  .p-home .p-title{font-size:26px;margin-bottom:10px}
+  .p-adventure{min-height:88px}
+  .p-workshop{min-height:92px;gap:6px}
+  .p-workshop-ico{width:46px;height:46px}.p-workshop-ico svg,.p-workshop .p-workshop-icon{width:30px;height:30px}
+}
+
+/* ---------- « Mon parcours de lecture »: the seven worlds ---------- */
+.p-worlds .p-topbar,.pm-hero,.pm-worlds{max-width:1000px;margin-inline:auto}
+.pm-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,28%);align-items:center;gap:12px;margin-bottom:18px;padding:24px 28px}
+.pm-hero .p-title{text-align:left;margin:0 0 6px}
+.pm-count{margin:0 0 16px;color:#647357;font:600 16px var(--display)}
+.pm-hero-art{width:100%;max-height:180px;object-fit:contain}
+.pm-worlds{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.pm-world{display:grid;grid-template-columns:36% minmax(0,1fr);min-height:132px;overflow:hidden;padding:0;border:2px solid #fffaf0;border-radius:24px;text-align:left;cursor:pointer;color:inherit;
+  background:#fff8e9f5;box-shadow:0 4px 0 #d5c7a6,0 10px 24px #29482e14}
+.pm-world:active:not(:disabled){transform:translateY(2px)}
+.pm-world.current{border-color:#e9b949;box-shadow:0 4px 0 #d9a441,0 0 0 5px #fff6cf99,0 10px 24px #29482e14}
+.pm-world.locked{cursor:default;background:#fbf6ecf0}
+.pm-world.locked .pm-world-copy{opacity:.72}
+.pm-thumb{position:relative;display:block;min-height:100%;background:#e8e0d0}
+.pm-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pm-world-copy{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px 16px}
+.pm-label{color:#647357;font:600 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.pm-world-copy strong{font:600 25px/1.1 var(--display);color:#35372f}
+.pm-world-copy small{color:#647357;font:500 15px var(--display)}
+.pm-world-copy .pm-mini i{width:11px;height:11px}
+.pm-badge{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fffaf1;box-shadow:0 2px 0 #d5c7a6}
+.pm-badge svg{width:30px;height:30px}
+.pm-here{position:absolute;left:6px;bottom:2px;width:64px;height:64px;background:url(../assets/storybook/paillette-peinte.svg) center bottom/contain no-repeat}
+@media (min-width:700px){ .pm-worlds{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:699px){
+  .pm-hero{grid-template-columns:minmax(0,1fr) 34%;padding:18px 16px}
+  .pm-hero .p-gold-btn{font-size:18px;min-height:58px;padding-right:18px}
+  .pm-world{min-height:108px}.pm-world-copy strong{font-size:21px}
+}
+
+/* ---------- one world: the winding path (from the first curriculum's chapter view) ---------- */
+.p-map .pm-head,.pm-trail{max-width:1000px;margin-inline:auto}
+.pm-head{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:14px;padding:14px 18px;border-radius:28px}
+.pm-head-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pm-head .p-title{margin:0;text-align:left;font-size:clamp(28px,5vw,42px)}
+.pm-lumis{display:flex;flex-wrap:wrap;gap:3px}
+.pm-lumis i{width:24px;height:24px}
+.pm-lumis i:not(.on) path{fill:#efe4cc;stroke:#d4c4a0}
+.pm-lumis-n{display:block;margin-top:2px;color:#647357;font:500 13px var(--display)}
+.pm-worlds-btn{width:auto;height:auto;min-height:56px;padding:6px 16px 6px 8px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.pm-worlds-btn svg{width:40px;height:40px}
+.p-icon-label{font:600 16px/1 var(--display);color:var(--plum)}
+.pm-trail{position:relative;border-radius:32px;background:#fff8e959;padding:64px clamp(8px,2.4vw,22px) 30px}
+.pm-stones{list-style:none;margin:0;padding:0}
+.pm-row{position:relative;display:grid;align-items:center;min-height:118px}
+.pm-row.book{min-height:140px}
+.pm-road{position:absolute;inset:50% 0 -50%;pointer-events:none}
+.pm-road svg{width:100%;height:100%;overflow:visible}
+.pm-road path{fill:none;stroke:#c9a56c;stroke-width:32px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.pm-road path+path{stroke:#f6e6c0;stroke-width:25px}
+.pm-road.walked path+path{stroke:#ffe08a}
+/* stones (the centring uses the translate property: transform stays free for the « pas encore » shake) */
+.pm-stone{position:absolute;z-index:1;left:var(--stop);top:50%;translate:-50% -50%;display:grid;place-items:center;width:64px;height:58px;padding:0;border:0;border-bottom:5px solid #a3957b;
+  border-radius:47% 45% 32% 34%/52% 50% 30% 30%;background:radial-gradient(120% 90% at 30% 10%,#fdf8ec,#ddd2bc);box-shadow:0 7px 8px -4px #2c3f2b66;color:#33352e;cursor:pointer}
+.pm-stone.new{width:78px;height:70px}
+.pm-stone.done{background:radial-gradient(120% 90% at 30% 10%,#fffbe6,#f1d27e);border-bottom-color:#c9a550}
+.pm-stone.new.done{box-shadow:0 0 0 5px #fff6d0,0 0 24px 8px #ffd76a8c,0 7px 8px -4px #2c3f2b66}
+.pm-stone.future{background:radial-gradient(120% 90% at 30% 10%,#f8f3e8,#e2dacb)}
+.pm-stone.future .pm-pic{opacity:.5}
+.pm-stone.current{background:radial-gradient(120% 90% at 30% 10%,#fffdf2,#f6e3b0);border-bottom-color:#c9a550}
+.pm-stone.current::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid #f0c25a;pointer-events:none}
+.pm-pic{width:32px;height:32px}
+.pm-letter{font:600 36px/1 var(--read);color:#4a3210;letter-spacing:-.01em}
+.pm-letter.long{font-size:27px}
+.pm-mystery{font:700 28px/1 var(--display);color:#b3a58a}
+.pm-num{position:absolute;top:calc(100% + 6px);left:50%;translate:-50% 0;padding:0 6px;border-radius:8px;background:#fff8e9d9;color:#5d6a50;font:600 13px/1.4 var(--display);pointer-events:none}
+.pm-stone.k-book{width:112px;height:104px;border:0;border-radius:20px;background:none;box-shadow:none}
+.pm-stone.k-book .pm-pic{width:100px;height:100px}
+.pm-stone.k-book.done .pm-pic{filter:drop-shadow(0 0 10px #ffd76a)}
+.pm-stone.k-book.future .pm-pic{opacity:.65}
+.pm-stone.k-book.current::after{inset:-6px -2px;border-radius:24px}
+.pm-stone:focus-visible{outline:4px solid #b9506b;outline-offset:4px}
+.pm-nope{animation:pm-nope .45s ease}
+@keyframes pm-nope{20%,60%{transform:translateX(-7px) rotate(-4deg)}40%,80%{transform:translateX(7px) rotate(4deg)}}
+/* the cards on the right: titles and states for the adult, the big gold ▶ on today's stone */
+.pm-card{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:56%;margin-left:43%;min-height:70px;padding:10px 12px 10px 18px;border:1px solid #fffaf0;border-radius:22px;
+  background:#fff8e9f2;box-shadow:0 3px 0 #d5c7a6}
+.pm-card-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pm-card strong{font:600 20px/1.15 var(--display);color:#35372f}
+.pm-card small{font:500 15px/1.2 var(--display);color:#647357}
+.pm-card.current{background:#fff3c4;border-color:#e0ad4c;box-shadow:0 4px 0 #d9a441,0 0 0 5px #fff6cf99}
+.pm-card.done{background:#f1f7e5f2}
+.pm-card.future{background:#fff8e9c4}
+.pm-card.future strong{color:#5a5c52}
+.pm-row.selected .pm-card{border-color:#e0ad4c}
+.pm-play{display:grid;place-items:center;flex:none;margin-left:auto;width:86px;height:86px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#7a4b0c;
+  background:linear-gradient(#ffe69b,#ffd272);box-shadow:0 6px 0 var(--gold-edge),0 12px 22px #c9902a40}
+.pm-play svg{width:42px;height:42px;margin-left:6px}
+.pm-play:active{transform:translateY(3px);box-shadow:0 3px 0 var(--gold-edge)}
+.pm-play.again{width:66px;height:66px}.pm-play.again svg{width:32px;height:32px;margin-left:4px}
+.pm-play.night,.pm-play:disabled{background:#3e3a6b;box-shadow:0 6px 0 #29264d;color:#ffe08a;cursor:default}
+.pm-play.night svg,.pm-play:disabled svg{margin-left:0}
+.pm-play:disabled{pointer-events:none}   /* the tap reaches the card, which says why (Paillette sleeps) */
+/* Paillette standing on her stone */
+.pm-traveler{position:absolute;z-index:3;left:var(--stop);top:50%;translate:-50% -100%;margin-top:-22px;width:92px;height:92px;padding:0;border:0;cursor:pointer;
+  background:url(../assets/storybook/paillette-peinte.svg) center bottom/contain no-repeat}
+.pm-row.book .pm-traveler{margin-top:-40px}
+.pm-zz{display:none;position:absolute;right:-8px;top:-6px;color:#5b56a8;font:700 22px/1 var(--display)}
+.pm-zz b{font-size:15px;vertical-align:top}
+.pm-traveler.p-asleep .pm-zz{display:block}
+.pm-traveler.walking{animation:pm-bob .32s ease-in-out infinite alternate}
+.pm-traveler.landed,.pm-traveler.hello{animation:pm-land .6s ease-out}
+@keyframes pm-bob{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes pm-land{35%{scale:1.1 .88}65%{scale:.96 1.06}}
+@media (prefers-reduced-motion:no-preference){
+  .pm-stone.current::after{animation:pm-ring 1.8s ease-in-out infinite}
+  .pm-traveler.p-asleep .pm-zz{animation:float 2.4s ease-in-out infinite}
+}
+@keyframes pm-ring{50%{scale:1.08;opacity:.55}}
+/* when the world is finished: the next world waits at the end of the path */
+.pm-arrival{min-height:120px;justify-items:center}
+.pm-nextworld{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border:0;border-radius:28px;background:linear-gradient(118deg,var(--gold-a),var(--gold-b));box-shadow:0 5px 0 var(--gold-edge);color:var(--gold-ink);cursor:pointer}
+.pm-nextworld img{width:96px;height:70px;object-fit:cover;border-radius:18px;border:3px solid #fffdf6}
+.pm-nextworld span{display:flex;flex-direction:column;text-align:left}
+.pm-nextworld small{font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#80601f}
+.pm-nextworld strong{font:600 24px var(--display)}
+.pm-go{width:30px;height:30px;color:#8a5a12}
+@media (max-width:699px){
+  /* phones: the stones only; today's card (or the stone she chose) appears beside its stone */
+  .pm-head{grid-template-columns:56px minmax(0,1fr) auto;gap:10px;padding:12px 12px;border-radius:24px}
+  .pm-head .p-title{font-size:28px}
+  .pm-lumis i{width:19px;height:19px}
+  .pm-worlds-btn{padding:6px;border-radius:50%;width:56px;height:56px;justify-content:center}
+  .pm-worlds-btn .p-icon-label{display:none}
+  .pm-trail{padding:60px 6px 24px;border-radius:26px}
+  .pm-row{min-height:100px}
+  .pm-row.book{min-height:128px}
+  .pm-stone{width:56px;height:52px}.pm-stone.new{width:68px;height:62px}
+  .pm-letter{font-size:31px}.pm-letter.long{font-size:23px}
+  .pm-pic{width:28px;height:28px}
+  .pm-stone.k-book{width:96px;height:90px}.pm-stone.k-book .pm-pic{width:86px;height:86px}
+  .pm-card:not(.open){display:none}
+  .pm-card{width:auto;margin-left:55%;margin-right:2px;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;text-align:center}
+  .pm-card strong{font-size:17px}.pm-card small{font-size:13px}
+  .pm-play{margin:0;width:76px;height:76px}
+  .pm-traveler{width:80px;height:80px}
+  .pm-road path{stroke-width:28px}.pm-road path+path{stroke-width:22px}
+}
+
+/* ---------- mission: the crystals of the journey in the top bar (UX r1 plan, item 8) ---------- */
+.p-round{display:grid;place-items:center;padding:0;border:1px solid #fff;background:#fffaf1;box-shadow:0 3px 0 #d5c7a6,0 6px 14px #2d463420}
+.p-round svg{width:30px;height:30px}
+.parcours .p-hud{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));left:82px;right:82px;height:56px;margin:0 auto;max-width:720px;padding:4px 14px;display:flex;align-items:center;justify-content:center;
+  background:#fff8e9eb;border:1px solid #fff;border-radius:28px;box-shadow:0 3px 0 #d5c7a6}
+.parcours .p-hud .stops{display:flex;align-items:center;justify-content:space-around;gap:6px;width:100%;flex:1}
+.parcours .p-hud .stop{flex:0 1 auto;display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0;color:inherit}
+.parcours .p-hud .stop .stop-ico{position:relative;display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:none;box-shadow:none;filter:none;opacity:1;font-size:0}
+.parcours .p-hud .stop .stop-ico svg{width:26px;height:26px}
+.parcours .p-hud .stop:not(.cur):not(.past) .stop-ico svg{opacity:.55}
+.parcours .p-hud .stop.cur .stop-ico{width:44px;height:44px;background:#fde3ea;box-shadow:0 0 0 3px #e2a7b6}
+.parcours .p-hud .stop.cur .stop-ico svg{width:34px;height:34px}
+.parcours .p-hud .stop.past .stop-ico::after{content:"✓";position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#3f8a55;color:#fff;font:800 11px/1 system-ui,sans-serif}
+.parcours .p-hud .gems{display:flex;flex-wrap:wrap;align-content:center;gap:1px 2px;max-width:72px}
+.parcours .p-hud .gem{display:block;width:10px;height:10px;rotate:45deg;margin:2px;border:1.5px solid #b9a3bd;border-radius:2px;background:#fffaf8}
+.parcours .p-hud .gem.on{border-color:#815598;background:linear-gradient(140deg,#dfacf4 0 46%,#a777c0 48% 100%)}
+.parcours .p-hud .gem.pop{animation:gem-pop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gem-pop{0%{scale:2.2}100%{scale:1}}
+@media (max-width:600px){
+  .parcours .p-hud{left:76px;right:76px;padding:3px 6px}
+  .parcours .p-hud .stops{gap:2px}
+  .parcours .p-hud .stop{flex-direction:column;gap:1px}
+  .parcours .p-hud .stop .stop-ico{width:24px;height:24px}.parcours .p-hud .stop .stop-ico svg{width:20px;height:20px}
+  .parcours .p-hud .stop.cur .stop-ico{width:30px;height:30px;box-shadow:0 0 0 2px #e2a7b6}.parcours .p-hud .stop.cur .stop-ico svg{width:24px;height:24px}
+  .parcours .p-hud .stop.past .stop-ico::after{width:12px;height:12px;font-size:9px;right:-4px;bottom:-3px}
+  .parcours .p-hud .gems{max-width:34px;gap:1px;justify-content:center}
+  .parcours .p-hud .gem{width:6px;height:6px;margin:1px;border-width:1px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .parcours .p-hud{top:8px;left:76px;right:calc(50% + 8px);height:52px}
+}
+/* the bulb is a round button of its own; the panel only shows when it holds something for her */
+.parcours #btnHelp.p-help{position:fixed;z-index:6;left:14px;bottom:calc(var(--panel-h,0px) + 12px);width:60px;height:60px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid #fff;background:#fffaf1;box-shadow:0 3px 0 #e3d3b6,0 8px 18px #2d463428}
+.parcours #btnHelp.p-help svg{width:36px;height:36px}
+body.p-panel-empty #btnHelp.p-help{bottom:max(16px,env(safe-area-inset-bottom))}
+/* the door signs live in the panel (position:fixed): an empty panel collapses and turns invisible instead of display:none */
+body.p-panel-empty .p-panel.pilot-panel{min-height:0!important;padding:0!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;pointer-events:none;overflow:visible!important}
+body.p-panel-empty .p-panel [data-road-door]{pointer-events:auto}
+body.p-panel-empty .p-panel .p-stim,body.p-panel-empty .p-panel .p-choices,body.p-panel-empty .p-panel .p-actions{margin:0}
+@media (min-width:900px){ body:not(.road-choices) #btnHelp.p-help{bottom:24px;left:24px} }
+@media (orientation:landscape) and (max-height:540px){ .parcours #btnHelp.p-help{bottom:12px;left:auto;right:calc(50% + 12px)} }
+/* door signs: letters as big as the sign allows (≈ 52 px tablet, 42 px phone); pictures shrink to fit side by side */
+.parcours [data-road-door].p-choice:not(.p-voice){--choice-font:min(52px,calc(var(--road-h,60px) * .82),calc((var(--road-w,120px) - 16px) / (var(--sign-n,1) * .6)))}
+.parcours [data-road-door].p-choice.p-pic .p-emoji{font-size:min(54px,calc(var(--road-h,60px) * .86),calc((var(--road-w,120px) - 14px) / var(--pics,1) * .9));line-height:1;white-space:nowrap}
+@media (max-width:560px){ .parcours [data-road-door].p-choice:not(.p-voice){--choice-font:min(42px,calc(var(--road-h,60px) * .8),calc((var(--road-w,100px) - 12px) / (var(--sign-n,1) * .6)))} }
+/* the word to read: a white card with the stone's shadow; the panel grows to hold it (never cut at 1024×768) */
+.parcours.road-choices .p-panel.pilot-panel{max-height:42dvh}
+.p-read{background:#fff;border:2px solid #efe4cc;box-shadow:0 6px 0 #dccba6;border-radius:24px}
+/* phones: the building panels keep Paillette in view */
+@media (max-width:600px) and (orientation:portrait){
+  body[data-fmt=F6] .p-panel.pilot-panel,body[data-fmt=F3] .p-panel.pilot-panel{max-height:56dvh}
+}
+
+/* ---------- the ending, on the painting of her world (UX r1 plan, item 7) ---------- */
+.p-screen.p-end{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:132px!important;text-align:center}
+.p-end-card{width:min(540px,100%);padding:60px 22px 18px}
+.p-end-art{width:178px}
+.p-end h1{margin:0 0 12px;color:var(--plum);font:600 clamp(36px,9vw,48px)/1.05 var(--display)}
+.p-end-gems{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 5px;max-width:380px;margin:0 auto 16px}
+.p-end-gem{width:28px;height:28px;animation:p-gem-in .4s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes p-gem-in{from{opacity:0;scale:.2;translate:0 -24px}}
+.p-end-stones{display:flex;align-items:center;justify-content:center;margin:4px 0 14px}
+.p-end-stones .pm-stone{position:relative;left:auto;top:auto;translate:none;cursor:default}
+.p-end-stones .end-today{width:124px;height:112px;border-bottom-width:7px;animation:p-stone-light 1.2s ease-out .6s backwards}
+.p-end-stones .end-today .pm-letter{font-size:58px}
+.p-end-stones .end-today .pm-letter.long{font-size:42px}
+.p-end-stones .end-today .pm-pic{width:56px;height:56px}
+.p-end-stones .end-today.new{box-shadow:0 0 0 6px #fff6d0,0 0 34px 12px #ffd76a99,0 8px 10px -4px #2c3f2b66}
+@keyframes p-stone-light{from{background:radial-gradient(120% 90% at 30% 10%,#f8f3e8,#e2dacb);box-shadow:none;scale:.85}}
+.p-end-road{width:56px;height:24px;margin:0 -6px;background:#f6e6c0;border-block:4px solid #c9a56c}
+.p-end-next .pm-stone{width:80px;height:72px}
+.p-end-next .p-mystery{cursor:pointer}
+.p-end-next .p-mystery .pm-mystery{font-size:34px;color:#8a72c7}
+.p-end-next .p-mystery{background:radial-gradient(120% 90% at 30% 10%,#fbf7ff,#e3d8f6);border-bottom-color:#a99cd0}
+@media (prefers-reduced-motion:no-preference){ .p-end-next .p-mystery{animation:p-wiggle 2.6s ease-in-out 1.8s infinite} .p-end-art{animation:p-hop .7s ease-out .3s 2} }
+@keyframes p-wiggle{0%,80%,100%{transform:none}85%{transform:rotate(-7deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+@keyframes p-hop{40%{translate:-50% -18px}}
+.p-chest{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px auto 14px;padding:12px 18px;border-radius:24px;background:#fff3d9}
+.p-chest-icon{display:block;width:92px;height:92px}
+.p-chest-prize{font-size:52px;line-height:1;letter-spacing:6px}
+.p-end #endSpin{margin:0 auto 8px;min-height:56px;font:600 19px var(--display);background:#ffe2e9;box-shadow:0 4px 0 #f2b1c2;color:var(--plum)}
+.p-end .p-wheel{margin-bottom:8px}
+.p-end-actions{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:10px}
+.p-end .p-end-house{width:60px;height:60px}
+.p-end .p-end-house svg{width:34px;height:34px}
+.p-next.big.p-end-home{display:grid;place-items:center;width:100px;height:100px;min-width:100px;min-height:100px;margin:0;padding:0;border-radius:50%;
+  background:linear-gradient(#ffe69b,#ffd272);box-shadow:0 7px 0 var(--gold-edge),0 14px 26px #c9902a40;color:#7a4b0c}
+.p-next.big.p-end-home svg{width:50px;height:50px;margin-left:6px}
+.p-next.big.p-end-home.p-tomorrow-night{background:#3e3a6b;box-shadow:0 7px 0 #29264d;color:#ffe08a}
+.p-next.big.p-end-home.p-tomorrow-night svg,.p-next.big.p-end-home.p-end-workshop svg{margin-left:0}
+.p-next.big.p-end-home.p-end-workshop{background:#fffaf1;box-shadow:0 6px 0 var(--edge),0 12px 22px #2d463428}
+@media (max-height:700px){ .p-screen.p-end{padding-top:96px!important} .p-end-art{width:128px} .p-end-card{padding-top:44px} .p-end-stones .end-today{width:104px;height:94px} }
+@media (orientation:landscape) and (max-height:540px){
+  .p-screen.p-end{padding-top:12px!important}
+  .p-end-card{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;width:min(760px,100%);padding:16px 20px;text-align:left}
+  .p-end-card>*{grid-column:2}
+  .p-end-art{position:static;grid-column:1;grid-row:1/span 6;translate:none;width:150px}
+  .p-end h1{margin-bottom:6px}.p-end-gems{justify-content:flex-start;margin:0 0 8px}
+  .p-end-stones{justify-content:flex-start;margin:0 0 8px}.p-end-actions{justify-content:flex-start}
+  .p-end-stones .end-today{width:96px;height:86px}.p-end-stones .end-today .pm-letter{font-size:44px}
+}
+
+/* ---------- books and bedroom ---------- */
+.p-list-screen .p-topbar,.p-list-screen>.p-sheet{max-width:900px;margin-inline:auto}
+.p-title-ico{display:flex;align-items:center;justify-content:center;gap:12px}
+.p-title-ico .p-ico{width:44px;height:44px;flex:none}
+.books{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:14px}
+.book-card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:0;padding:0 0 12px;overflow:hidden;border:0;border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--edge);text-align:center;cursor:pointer}
+.book-cover{position:relative;display:block;aspect-ratio:4/3;background:#eadfcf}
+.book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book-badge{position:absolute;right:8px;bottom:-14px;width:40px!important;height:40px!important}
+.book-n{margin-top:12px;color:#647357;font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.book-t{padding:0 10px;color:#35372f;font:600 17px/1.2 var(--display)}
+.book-card.locked{opacity:1;cursor:default;box-shadow:0 3px 0 #e8e0d0}
+.book-card.locked .book-t,.book-card.locked .book-n{opacity:.6}
+#screenRoom{background:none;--pano:url(../assets/storybook/peluches.webp)}
+#screenRoom h1,#screenRoom h2,#screenRoom #roomStickers{background:none;padding:0;display:flex}
+#screenRoom #roomStickers{display:block;margin:10px 0 0;color:#5d4a6b;font:500 16px var(--display);text-align:center}
+#screenRoom .calendar{max-width:520px;margin:0 auto}
+.p-list-screen .p-test{font-family:system-ui,sans-serif}
+.p-pause-play .p-ico-slot,.p-pause-home .p-ico-slot,.p-nosound .p-ico-slot{display:grid;place-items:center}
+.p-pause-play .p-ico{width:62px;height:62px;color:#fff}
+.p-pause-home .p-ico{width:36px;height:36px}
+.p-pause-play span{transform:translateX(4px)}
+
+/* ---------- parents: where she is on the 100 missions ---------- */
+.p-pathmap{margin:0 0 18px}
+.p-pathmap-rows{display:grid;gap:6px;margin:8px 0}
+.p-pathmap-row{display:grid;grid-template-columns:minmax(110px,30%) 1fr auto;align-items:center;gap:10px;font-size:14px}
+.p-pathmap-dots{display:flex;flex-wrap:wrap;gap:4px}
+.p-pathmap-dots i{width:12px;height:12px;border-radius:50%;background:#efe6d6;box-shadow:inset 0 0 0 1.5px #d8c9ad}
+.p-pathmap-dots i.new{border-radius:3px}
+.p-pathmap-dots i.book{width:16px;border-radius:3px}
+.p-pathmap-dots i.done{background:#f0bf4d;box-shadow:inset 0 0 0 1.5px #c9952b}
+.p-pathmap-dots i.current{background:#fff;box-shadow:0 0 0 3px #e58a9b}
+.p-pathmap-row small{color:#6b665c}
+
+@media (prefers-reduced-motion:reduce){ .pm-traveler,.pm-stone,.p-end-gem,.p-end-stones .end-today,.gem{animation:none!important} }
+
+/* ---------- r2 polish after the first captures ---------- */
+.pm-row.book .pm-traveler{left:calc(var(--stop) + 84px);margin-top:30px}
+@media (max-width:699px){
+  .p-adv-thumb{width:64px;height:64px}
+  .p-adv-copy strong{font-size:24px;white-space:nowrap}
+  .pm-world-copy .pm-mini{gap:3px}.pm-world-copy .pm-mini i{width:9px;height:9px}
+  .pm-hero .p-gold-btn{white-space:normal;text-align:left;line-height:1.1}
+  .pm-row.book .pm-traveler{left:calc(var(--stop) + 70px)}
+}
+@media (min-width:700px){ .p-home .p-topbar{grid-row:1} }
+@media (orientation:landscape) and (max-height:540px){
+  .p-home{grid-template-rows:auto 1fr;align-items:start}
+  .p-home .p-topbar{grid-column:1;grid-row:1}
+  .p-home-mascot{grid-column:1;grid-row:2;align-self:end}
+  .p-home-card{grid-column:2;grid-row:1/span 2}
+  .p-setup{padding-top:16px!important;justify-content:flex-start}
+  .p-setup .p-sheet-mascot{display:none}
+  .p-setup-card{padding:16px 22px}
+  .p-setup-card h1{font-size:28px;margin-bottom:4px}.p-lead{font-size:16px;margin-bottom:10px}
+  .p-avatars{margin-bottom:12px}.p-avatars .avatar{width:52px;height:52px;font-size:30px}
+  .p-setup-card .p-gold-btn{min-height:56px;font-size:21px}
+  /* the crystal bar shares the left half with the scene: compact groups as on portrait phones */
+  .parcours .p-hud{padding:3px 6px}
+  .parcours .p-hud .stops{gap:2px}
+  .parcours .p-hud .stop{flex-direction:column;gap:1px}
+  .parcours .p-hud .stop .stop-ico{width:24px;height:24px}.parcours .p-hud .stop .stop-ico svg{width:20px;height:20px}
+  .parcours .p-hud .stop.cur .stop-ico{width:30px;height:30px;box-shadow:0 0 0 2px #e2a7b6}.parcours .p-hud .stop.cur .stop-ico svg{width:24px;height:24px}
+  .parcours .p-hud .stop.past .stop-ico::after{width:12px;height:12px;font-size:9px;right:-4px;bottom:-3px}
+  .parcours .p-hud .gems{max-width:40px;gap:1px;justify-content:center}
+  .parcours .p-hud .gem{width:6px;height:6px;margin:1px;border-width:1px}
+}
+@media (max-width:600px){ .parcours .p-hud .stop.past .stop-ico::after{right:-7px;bottom:auto;top:-4px} }
+@media (max-width:520px){
+  .p-pathmap-row{grid-template-columns:1fr auto;row-gap:3px}
+  .p-pathmap-dots{grid-column:1/-1;grid-row:2}
+  .p-pathmap-dots i{width:14px;height:14px}
+}

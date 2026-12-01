@@ -189,7 +189,7 @@ def setup(b, vp, query):
 
 def crawl(pg, kind, arg, label):
     if kind == 'workshop':
-        pg.evaluate("() => { window.__parcours.store.update(p => { p.current = null; for (let d = 1; d <= 30; d++) p.done[d] = p.done[d] || { at: Date.now(), placed: true }; }); document.querySelector('#endNext').click(); }")
+        pg.evaluate("() => { window.__parcours.store.update(p => { p.current = null; for (let d = 1; d <= 30; d++) p.done[d] = p.done[d] || { at: Date.now(), placed: true }; }); document.querySelector('#endHouse').click(); }")
         time.sleep(0.8)
     return pg.evaluate('([k, a, l]) => window.__crawl(k, a, l)', [kind, arg, label])
 

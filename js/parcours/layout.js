@@ -8,6 +8,8 @@ export const DOOR_FORMATS = new Set(['F1', 'F2', 'F4', 'F5', 'F7', 'F8', 'F8P', 
 export const doorsFit = (w, h) => !(w > h && h < 540) && w >= 360;
 
 /** True when this step's answers belong on the doors (two or three options of a door format). */
+/* Pictures of a whole scene (F8P, three emoji) shrink to the sign's width (app.js signSizes, --pics) instead of
+ * overflowing it: they stay on doors, so the story stop keeps one answer place (UX req 4). */
 export const onDoors = step => !!step && DOOR_FORMATS.has(step.fmt) && (step.options?.length || 0) >= 2 && step.options.length <= 3;
 
 /** Steps with nothing to answer (an explanation, the word of the day, a page read alone, the adult's check): they

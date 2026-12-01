@@ -1,5 +1,5 @@
 /* Paillette · 100 missions pour apprendre à lire — controller (screens, mission runner, rewards). */
-import { buildMission, buildRemedial, buildWorkshop, workshopOpen, WORKSHOPS, check, STOPS, STOP_LABELS, STOP_ICONS } from './session.js';
+import { buildMission, buildRemedial, buildWorkshop, workshopOpen, WORKSHOPS, check, STOPS, STOP_LABELS } from './session.js';
 import { illustration } from '../illustrations.js';
 import { createStore, dayKey, STORE_KEY } from './store.js';
 import { gateOpen, status } from './mastery.js';
@@ -14,6 +14,8 @@ import { logDiag, logSound } from './diag.js';
 import { registerOffline, keepVoices, persistStorage, onOfflineChange } from './offline.js';
 import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
+import { icon, STOP_PICTURES } from './icons.js';
+import { worldModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, thumb, panorama } from './map.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -33,8 +35,20 @@ const FAST = QS.has('debug') && QS.has('fast'), NOWORLD = QS.has('debug') && QS.
 // automated checks only: ?debug&voiced plays the child's flow as if every planned clip were recorded (silent clips,
 // voice.js); &unvoiced=KEY,KEY keeps those clips missing (a mission locked on purpose). Never without ?debug.
 const VOICED = QS.has('debug') && QS.has('voiced') ? (QS.get('unvoiced') || '').split(',').filter(Boolean) : null;
+/** Adults' tests (?tout, ?test) play in their own progress, never the child's (UX r1 plan, item 2): the path, its
+ * backups and the family wheel are kept under separate keys, so a test never changes her missions, her stats or
+ * her prizes. The parents' « mode test » switch (captions) stays a setting of her profile. */
+const ISOLATED = QS.has('tout') || QS.has('test');
+export const TEST_KEYS = { [STORE_KEY]: STORE_KEY + '.test', [STORE_KEY + '.backups']: STORE_KEY + '.test.backups', 'licorne.rewards.v1': 'licorne.rewards.v1.test' };
+const storeKey = ISOLATED ? TEST_KEYS[STORE_KEY] : STORE_KEY;
+function safeStorage() {
+  let s;
+  try { s = window.localStorage; } catch (e) { const m = new Map(); s = { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; }
+  if (!ISOLATED) return s;
+  const k = key => TEST_KEYS[key] || key;
+  return { getItem: key => s.getItem(k(key)), setItem: (key, v) => s.setItem(k(key), v), removeItem: key => s.removeItem(k(key)) };
+}
 const rewards = createRewards(safeStorage());
-function safeStorage() { try { return window.localStorage; } catch (e) { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; } }
 
 /* ---------- diagnostics: the last errors, kept for the parents' area ---------- */
 const where = () => ({ step: run ? `${run.session.day}-${run.index}` : '' });
@@ -91,7 +105,7 @@ function resumeFromPause() {
 /* ---------- the same game in another tab or window ---------- */
 let parentView = null;
 addEventListener('storage', e => {
-  if (e.key !== STORE_KEY || !store) return;
+  if (e.key !== storeKey || !store) return;
   if (run && document.body.dataset.pscreen === 'screenMission') {
     otherTab = true; openPause();
     // said only when this window is in view (a hidden one would talk over the window she is playing in)
@@ -102,6 +116,8 @@ addEventListener('storage', e => {
   // the parents' area stays open and shows the new progress (it never jumps back to the child's home)
   if (document.body.dataset.pscreen === 'screenParent') { if (store.profile) parentView?.refresh(); else home(); return; }
   if (document.body.dataset.pscreen === 'screenHome') home();
+  else if (document.body.dataset.pscreen === 'screenMap') openMap(mapWorld);
+  else if (document.body.dataset.pscreen === 'screenWorlds') openWorlds();
 });
 
 /* ---------- Back button: pause in a mission, home elsewhere ---------- */
@@ -126,7 +142,15 @@ function show(id) {
   const was = document.body.dataset.pscreen;
   document.body.dataset.pscreen = id;
   if (id !== 'screenMission') { world?.setPaused(true); $('#caption').hidden = true; ambience.leave(); }
+  // the painted screens open at their top (the map scrolls to today's stone itself)
+  if (was !== id && id !== 'screenMission') window.scrollTo(0, 0);
+  $('#testBadge').hidden = !testOn;
   if (was !== id) syncHistory(id);
+}
+/** The painting of a world behind a screen (one fixed image, no veil, no blur: performance pass 19). */
+function paint(screen, habitat) {
+  const s = $(screen); s.dataset.habitat = habitat;
+  s.style.setProperty('--pano', `url("${new URL(panorama(habitat), location.href).href}")`);
 }
 
 /* ---------- where the answers go: one place per format at a given screen size (UX W4) ----------
@@ -174,8 +198,28 @@ async function boot() {
 }
 
 function wire() {
-  $('#btnContinue').addEventListener('click', once(() => startNext()));
-  $('#btnParent').addEventListener('click', () => { parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)) }); });
+  // drawn pictures instead of interface emoji (UX r1 plan, item 6)
+  document.querySelectorAll('[data-ico]').forEach(n => { n.innerHTML = icon(n.dataset.ico); });
+  document.querySelectorAll('.p-icon-btn[data-home]:not(.p-end-house)').forEach(b => { b.innerHTML = icon('back'); });
+  $('#endHouse').innerHTML = icon('house');
+  $('#btnWorlds').insertAdjacentHTML('afterbegin', icon('worlds'));
+  $('#btnPause').innerHTML = icon('pause');
+  $('#btnReplay').innerHTML = icon('chapter-sounds');
+  $('#btnHelp').innerHTML = icon('bulb');
+  $('#btnBooks .p-foot-ico').innerHTML = icon('books');
+  $('#btnRoom .p-foot-ico').innerHTML = icon('teddy');
+  $('#booksTitle').insertAdjacentHTML('afterbegin', icon('books'));
+  $('#roomTitle').insertAdjacentHTML('afterbegin', icon('teddy'));
+  $('#homeTired').innerHTML = icon('moon');
+  $('#screenHome .p-adv-go').innerHTML = icon('next');
+  $('#worldsContinue .p-gold-dot').innerHTML = icon('play');
+  $('#endChest .p-chest-icon').innerHTML = icon('chest');
+  $('#btnAdventure').addEventListener('click', once(() => openMap()));
+  $('#btnWorlds').addEventListener('click', once(() => openWorlds()));
+  $('#worldsContinue').addEventListener('click', once(() => { if (!continueBlocked()) startNext(); else if (store.resting()) speak([content.prompts.sleep]); }));
+  // the ending's big ▶ goes back to the path, where Paillette walks to her new stone (a workshop's goes home)
+  $('#endNext').addEventListener('click', once(() => (endTarget === 'home' ? home() : openMap(null, { hopFrom: endTarget }))));
+  $('#btnParent').addEventListener('click', () => { parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }) }); });
   $('#btnBooks').addEventListener('click', () => books());
   $('#btnRoom').addEventListener('click', () => room());
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
@@ -242,23 +286,23 @@ function home() {
   show('screenHome');
   // Paillette introduces herself the first time the home screen opens (always after a tap on the setup screen)
   if (!p.welcomed) welcome();
-  const d = store.nextDay(), m = mission(d), w = worldOf(d);
-  const tired = !ALL && store.resting();
+  const d = store.nextDay(), m = mission(d);
+  const model = pathModel(), w = currentWorld(model);
+  const { tired, voiceless, cov } = dayState(d);
+  paint('#screenHome', w.habitat);
   $('#homeStorage').hidden = store.persistent && !store.problem;
   if (store.problem) $('#homeStorage').textContent = '⚠️ Pour les parents : la progression enregistrée n’a pas pu être lue. Une copie a été gardée : voir Parents › Réglages › Sauvegarde.';
   $('#homeAvatar').textContent = p.avatar;
+  // the gold tile: her world, its stones; « Monde 2 · La Forêt » and the mission's name are for the adult
+  $('#homeThumb').src = thumb(w.habitat);
   $('#homeWorld').textContent = `Monde ${w.n} · ${w.title}`;
   $('#homeMission').textContent = `Mission ${d} · ${m.title}`;
-  // a mission whose voices are missing or out of date never starts for the child (captions are for adults: she
-  // cannot read them); a session also borrows the words of earlier missions, so every one of those is checked too
-  const cov = coverage(missionNeeds(content, d));
-  const voiceless = cov.missing.length > 0 && !testOn;
-  $('#btnContinue').disabled = tired || voiceless;
+  $('#homeStones').innerHTML = miniStones(w);
   $('#homeTired').hidden = !(tired || voiceless);
+  $('#btnAdventure').classList.toggle('asleep', tired || voiceless);
   // a sleeping Paillette says it herself: the child cannot read « Paillette dort » (UX W5)
   $('#screenHome .p-hero-art').classList.toggle('p-asleep', tired || voiceless);
   if (tired && p.welcomed) speak([content.prompts.sleep]);
-  calendar($('#homeCalendar'), p);
   workshops(p);
   $('#homeProfiles').replaceChildren(...store.profiles.filter(x => x.id !== p.id).map(x => {
     const b = el('button', 'avatar small', x.avatar); b.type = 'button'; b.setAttribute('aria-label', 'Changer de joueur');
@@ -269,8 +313,87 @@ function home() {
   $('#homeAudio').textContent = voiceless
     ? `Pour les parents : les voix de la mission ${d} ne sont pas encore enregistrées (${cov.missing.length} voix${stale}). La mission s’ouvrira dès qu’elles seront ajoutées au jeu.`
     : `Mode test (adultes) : ${cov.missing.length} voix de cette mission manquent${stale} ; sous-titres affichés.`;
+  // today's world is drawn behind the scenes (hidden): « Mon aventure » opens it at once, and its ▶ is always there
+  drawMap(w.n, model);
   keepAhead();
 }
+
+/* ---------- the path: « Les 7 mondes » and one world's winding path (js/parcours/map.js) ---------- */
+/** Adults' tests open every stone and world (?tout, ?test: their own progress, see ISOLATED). */
+const mapOpen = () => ALL || QS.has('test');
+const pathModel = () => worldModel(content, store.profile, { next: store.nextDay(), open: mapOpen() });
+/** Why the next mission cannot start now: today's mission is done (or the time is used up), or its voices are missing. */
+function dayState(d = store.nextDay()) {
+  const tired = !ALL && store.resting();
+  const cov = coverage(missionNeeds(content, d));
+  return { tired, voiceless: cov.missing.length > 0 && !testOn, cov };
+}
+const continueBlocked = () => { const s = dayState(); return s.tired || s.voiceless; };
+let mapWorld = null, mapSelected = null, mapView = null;
+const isPhone = () => innerWidth < 700;
+/** Draws world n's path into the map screen (hidden or shown). */
+function drawMap(n, model = pathModel(), { hopFrom = null } = {}) {
+  const w = model.find(x => x.n === n) || currentWorld(model);
+  if (mapWorld !== w.n) mapSelected = null;
+  mapWorld = w.n;
+  const p = store.profile, { tired, voiceless } = dayState();
+  paint('#screenMap', w.habitat);
+  $('#mapLabel').textContent = `Monde ${w.n}`;
+  $('#mapTitle').textContent = w.title;
+  $('#mapLumis').innerHTML = lumiStars(w) + `<small class="pm-lumis-n">${w.lumis.on} / ${w.lumis.total} Lumis · ${w.done} / ${w.total} missions</small>`;
+  const half = p.current && !p.current.finished && p.current.session?.day && p.current.session.day !== store.nextDay();
+  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, selected: half ? null : mapSelected, hopFrom }, {
+    onPlay: once(day => {
+      const cur = model.find(x => x.n === w.n).stones.find(s => s.day === day);
+      if (cur?.status === 'current') { if (continueBlocked()) return speak([content.prompts.sleep]); return startNext(); }
+      if (!ALL && store.resting()) return speak([content.prompts.sleep]);
+      if (playable(day) || mapOpen()) startMission(day);
+    }),
+    onSelect: day => { mapSelected = mapSelected === day ? null : day; drawMap(w.n); const m = mission(day); if (m?.titleAudio) speak([m.titleAudio]); },
+    onFuture: () => sfx.boing(),
+    onTraveler: () => {
+      const tr = mapView?.traveler; tr?.classList.remove('hello'); void tr?.offsetWidth; tr?.classList.add('hello');
+      if (tired || voiceless) return speak([content.prompts.sleep]);
+      const m = mission(store.nextDay()); if (m?.titleAudio) speak([m.titleAudio]);
+    },
+    onNextWorld: next => openMap(next)
+  });
+  // the ▶ of today's stone: off while Paillette sleeps (a tap on the moon still says why: .pm-card listens)
+  const go = $('#btnContinue');
+  if (go) {
+    go.disabled = tired || voiceless;
+    go.closest('.pm-card')?.addEventListener('click', e => { if (go.disabled && e.target !== go) speak([content.prompts.sleep]); });
+  }
+  return w;
+}
+/** Shows a world's path (today's world by default), centred on Paillette; after a mission she walks to her stone. */
+function openMap(n = null, { hopFrom = null } = {}) {
+  run = null; stop();
+  const model = pathModel();
+  const w = drawMap(n ?? currentWorld(model).n, model);
+  show('screenMap');
+  requestAnimationFrame(() => { mapView?.centre(); if (hopFrom) mapView?.hop(hopFrom); });
+  return w;
+}
+function openWorlds() {
+  run = null; stop();
+  const model = pathModel(), w = currentWorld(model), p = store.profile;
+  paint('#screenWorlds', w.habitat);
+  $('#worldsCount').textContent = `${Math.min(100, Object.keys(p.done).length)} / 100 missions`;
+  const blocked = continueBlocked();
+  $('#worldsContinue').classList.toggle('asleep', blocked);
+  $('#worldsContinue .p-gold-dot').innerHTML = icon(blocked ? 'moon' : 'play');
+  renderWorlds($('#worldsList'), model, { onWorld: n => openMap(n) });
+  show('screenWorlds');
+}
+window.addEventListener('resize', () => {
+  // phone ↔ tablet: the stones swing differently and the cards come and go
+  const phone = isPhone();
+  if (phone === drawMap.phone) return;
+  drawMap.phone = phone;
+  if (mapWorld && document.body.dataset.pscreen === 'screenMap') { drawMap(mapWorld); requestAnimationFrame(() => mapView?.centre()); }
+});
+drawMap.phone = innerWidth < 700;
 
 /** Keeps on the device (offline) the clips of the current session first, then of every mission up to a little
  * ahead of the child: the next one, what the workshops may revise, and the earlier words sessions borrow. */
@@ -290,8 +413,10 @@ function keepAhead(first = []) {
 function workshops(p) {
   $('#homeWorkshops').replaceChildren(...WORKSHOPS.map(w => {
     const open = ALL || workshopOpen(w, p);
-    const b = el('button', 'p-workshop' + (open ? '' : ' locked'), `${illustration(w.icon, 'p-workshop-icon')}<b>${w.title}</b><small>${open ? w.text : `🔒 après la mission ${w.after}`}</small>`);
+    // titles only for the child; a locked workshop is greyed with a drawn padlock (when it opens: parents' area)
+    const b = el('button', 'p-workshop' + (open ? '' : ' locked'), `<span class="p-workshop-ico">${illustration(w.icon, 'p-workshop-icon')}</span><b>${w.title}</b>${open ? '' : `<span class="p-workshop-lock">${icon('lock')}</span>`}`);
     b.type = 'button'; b.disabled = !open; b.dataset.workshop = w.id;
+    b.setAttribute('aria-label', open ? w.title : `${w.title} (après la mission ${w.after})`);
     b.addEventListener('click', once(() => startWorkshop(w)));
     return b;
   }));
@@ -412,7 +537,7 @@ const OPENING_WORLD_WAIT = 2500, OPENING_TITLE_WAIT = 3000;
 async function opening(token, title) {
   const step = run.session.steps[run.index];
   if (!step) return renderStep();
-  renderer.clear(); $('#btnHelp').hidden = true;
+  renderer.clear(); $('#btnHelp').hidden = true; panelState();
   run.handlers = { replay: () => speak([title]) };
   run.walking = true;
   const t0 = Date.now();
@@ -451,26 +576,66 @@ function offerDoors(buttons) {
   document.body.classList.toggle('p-has-cards', buttons.length > 0);
   if (!worldReady || !world) { if (!run?.walking) calm = true; return false; }
   const doors = doorsFit(innerWidth, innerHeight) && buttons.length > 0 && onDoors(run?.session.steps[run.index]);
+  if (doors) signSizes(buttons);
   const placed = world.placeChoices(doors ? buttons : []);
   document.body.classList.toggle('p-has-cards', buttons.length > 0 && !placed);
   if (!run?.walking) sceneCalm(!placed);
+  requestAnimationFrame(panelState);
   return placed;
 }
+/** Door signs (UX r1 plan, item 9): letters as big as the sign allows (≈ 52 px on a tablet, 42 px on a phone), words
+ * and several pictures shrink to the sign's width instead of overflowing it. CSS reads --sign-n (characters, a
+ * picture counting for two) and --pics (pictures side by side). Presentation only. */
+const graphemes = t => (Intl.Segmenter ? [...new Intl.Segmenter('fr', { granularity: 'grapheme' }).segment(t)].length : [...t].length);
+function signSizes(buttons) {
+  for (const b of buttons) {
+    const label = b.querySelector('.p-label, .p-opt-label')?.textContent || '';
+    const pics = b.querySelector('.p-emoji') ? graphemes(b.querySelector('.p-emoji').textContent) : 0;
+    b.style.setProperty('--sign-n', Math.max(1, graphemes(label) + pics * 2));
+    b.style.setProperty('--pics', Math.max(1, pics));
+  }
+}
+/** The bottom panel only shows when it holds something for her (a word, a picture, cards, tiles, an arrow); the
+ * bulb is a round button of its own (UX r1 plan, item 9). */
+function panelState() {
+  const panel = $('#pPanel'); if (!panel) return;
+  const free = [...panel.querySelectorAll('#pStim > *, #pChoices > *, #pActions > *')].some(n => !n.hasAttribute('data-road-door'));
+  document.body.classList.toggle('p-panel-empty', !free);
+}
+if (window.MutationObserver) new window.MutationObserver(() => requestAnimationFrame(panelState)).observe(document.getElementById('pPanel'), { childList: true, subtree: true, attributes: true, attributeFilter: ['data-road-door'] });
 
+/** The mission's crystals, grouped by stop like the first curriculum's « cristaux du voyage » (UX r1 plan, item 8):
+ * each stop has its drawn picture (today's in full size on a pink disc, the past ones ticked) and one small diamond
+ * per scored question, filled when she found it at the first try. No text, no number. */
 function hud() {
   const steps = run.session.steps, step = steps[run.index];
-  const dots = $('#mStops'); dots.replaceChildren();
+  const box = $('#mStops');
   const stopsHere = STOPS.filter(s => steps.some(x => x.stop === s));
-  stopsHere.forEach(s => {
-    const cur = step && s === step.stop, past = step ? stopsHere.indexOf(s) < stopsHere.indexOf(step.stop) : true;
-    const n = el('span', 'stop' + (cur ? ' cur' : '') + (past ? ' past' : ''), `<i aria-hidden="true">${STOP_ICONS[s]}</i>`);
-    n.setAttribute('aria-label', STOP_LABELS[s]);
-    dots.append(n);
-  });
+  const at = step ? stopsHere.indexOf(step.stop) : stopsHere.length;
+  const key = stopsHere.join() + '|' + at;
+  if (box.dataset.key !== key) {
+    box.dataset.key = key;
+    box.replaceChildren(...stopsHere.map((s, i) => {
+      const g = el('span', 'stop' + (i === at ? ' cur' : '') + (i < at ? ' past' : ''), `<i class="stop-ico">${icon(STOP_PICTURES[s])}</i><span class="gems"></span>`);
+      g.setAttribute('aria-label', STOP_LABELS[s]); g.dataset.stop = s;
+      return g;
+    }));
+  }
+  for (const g of box.children) {
+    const scored = steps.filter(x => x.stop === g.dataset.stop && x.scored);
+    const gems = g.querySelector('.gems');
+    if (gems.children.length !== scored.length) gems.replaceChildren(...scored.map(() => el('b', 'gem')));
+    scored.forEach((x, i) => {
+      const r = run.results[x.id], on = !!(r && r.ok && !r.assisted), gem = gems.children[i];
+      if (on && !gem.classList.contains('on') && box.dataset.ready) gem.classList.add('pop');
+      gem.classList.toggle('on', on);
+    });
+  }
   $('#mGems').textContent = run.crystals;
-  const scored = steps.filter(s => s.scored).length, doneScored = steps.slice(0, run.index).filter(s => s.scored).length;
-  $('#mBar').style.setProperty('--p', Math.round(doneScored / Math.max(1, scored) * 100) + '%');
+  box.dataset.ready = '1';
 }
+/** A crystal lands in its slot (a small pop, the only animation; none in reduced motion). */
+const gemLanded = () => hud();
 
 function note(text) { const n = $('#mNote'); n.textContent = text; n.hidden = false; clearTimeout(note.t); note.t = setTimeout(() => { n.hidden = true; }, 3500); }
 /** A notice for the child (« ui_resume », « ui_remedial », « ui_othertab »): she cannot read it, so it is a spoken
@@ -493,7 +658,7 @@ async function renderStep() {
     if (run.lastStop !== null) {
       // a short walk to the next stop (the HUD icon changes; no card, no spoken label); the mission's one comic
       // beat plays during it; never longer than STOP_WALK_MAX
-      renderer.clear(); hud(); $('#btnHelp').hidden = true;
+      renderer.clear(); hud(); $('#btnHelp').hidden = true; panelState();
       const token = run;
       run.handlers = { replay: () => {} };
       run.walking = true; sceneCalm(false);
@@ -507,6 +672,7 @@ async function renderStep() {
   }
   // a clip of this item that cannot be played makes it « silent »: her answer is then not evidence
   run.tries = 0; run.assisted = false; run.silent = false; run.shownAt = Date.now();
+  document.body.dataset.fmt = step.fmt;
   run.handlers = renderer.render(step); ambience.item(step, run);
   // the next item's clips are fetched and decoded now, so its first word comes without a wait (the LRU holds 32)
   const following = run.session.steps[run.index + 1];
@@ -567,7 +733,7 @@ function answer(value, button) {
     ambience.right(step, run);
     if (run.tries === 1 && step.scored && !run.assisted) {
       const n = ++run.crystals;
-      setTimeout(() => { if (!alive(token)) return; const g = $('#mGems'); g.textContent = n; g.parentElement.classList.remove('bump'); void g.offsetWidth; g.parentElement.classList.add('bump'); }, 250);
+      setTimeout(() => { if (!alive(token)) return; $('#mGems').textContent = n; gemLanded(); }, 250);
     }
     world?.react('proud');
     // the shared praise fits every format (« Bien lu ! » never follows a listening game: layout.test.mjs)
@@ -690,12 +856,12 @@ async function finishMission() {
     const crystals = run.crystals;
     store.update(q => { q.workshop = null; q.sessions++; q.workshops = (q.workshops || 0) + 1; });
     run = null;
-    return endScreen({ title: 'Atelier terminé ! Bravo !', sticker: false, crystals });
+    return endScreen({ title: 'Bravo !', sticker: false, crystals, workshop: true });
   }
   if (session.kind === 'REMEDIAL') {
     store.update(q => { q.current = null; q.sessions++; });
     run = null;
-    return endScreen({ title: 'Bravo ! Le son est plus solide maintenant.', sticker: false });
+    return endScreen({ title: 'Bravo !', sticker: false, crystals: token.crystals });
   }
   const d = session.day;
   let ending = null;
@@ -710,7 +876,7 @@ async function finishMission() {
     }
     if (q.settings.wheel && q.wheelDay !== dayKey()) { q.wheelDay = dayKey(); spin = true; }
     // kept until it is shown: leaving during the walk or reloading still shows this ending once
-    ending = q.pendingEnd = { title: 'Belle aventure !', sticker: true, chest, spin, day: d, crystals: token.crystals };
+    ending = q.pendingEnd = { title: 'Bravo !', sticker: true, chest, spin, day: d, crystals: token.crystals };
   });
   if (!ending) { run = null; return home(); }
   if (ending.spin) rewards.earn();
@@ -721,29 +887,50 @@ async function finishMission() {
   endScreen(ending);
 }
 
-/** The ending for the child: pictures only (the sticker landing on her strip, the chest, the wheel if the parents
- * chose it, a tap-to-hear « ? » for tomorrow's sound) and one button home, a moon when today's time is used up. */
-function endScreen({ title, sticker, chest = null, spin = false, day = null }) {
-  show('screenEnd');
+/** The ending for the child, on the painting of her world (UX r1 plan, item 7): « Bravo ! », her crystals filling
+ * one by one, today's stone lighting up (with its letter for a new sound) next to tomorrow's mystery stone (tap: the
+ * sound of tomorrow), the chest every five missions, the wheel if the parents chose it, and one big gold ▶ back to
+ * the path (a moon when today's time is used up; a workshop goes home). The small house always goes home. */
+let endTarget = 'home';
+function endScreen({ title, sticker, chest = null, spin = false, day = null, crystals = 0, workshop = false }) {
   const p = store.profile;
   if (p.pendingEnd) store.update(q => { q.pendingEnd = null; });
+  const model = pathModel();
+  const w = (day && model.find(x => x.stones.some(st => st.day === day))) || currentWorld(model);
+  paint('#screenEnd', w.habitat);
+  show('screenEnd');
   $('#endTitle').textContent = title;
-  $('#endStrip').hidden = !sticker;
-  if (sticker) { calendar($('#endStrip'), p); $('#endStrip').lastElementChild?.classList.add('land'); }
-  // tomorrow: a new sound is teased by its voice, not its letter
-  const nd = store.nextDay(), nm = nd && nd <= 100 ? mission(nd) : null;
+  // the crystals of the mission, drawn, filling one after the other (at most 24 drawn)
+  const gems = $('#endCrystals'), n = Math.min(24, crystals || 0);
+  gems.replaceChildren(...Array.from({ length: n }, (_, i) => { const g = el('i', 'p-end-gem', icon('gem')); g.style.animationDelay = (0.5 + i * 0.08) + 's'; return g; }));
+  gems.hidden = !n;
+  // today's stone lights up; tomorrow's waits beside it (its « ? » plays tomorrow's new sound)
+  const strip = $('#endStrip');
+  strip.hidden = !sticker;
+  const nd = store.nextDay(), nm = nd && nd <= 100 && p.done[day] && nd !== day ? mission(nd) : null;
   const nextCard = sticker && nm && nm.kind === 'NEW' ? Object.values(content.graphemes).find(c => c.skill === nm.new) : null;
-  $('#endTomorrow').hidden = !nextCard;
-  $('#endTomorrow').innerHTML = nextCard ? `<button type="button" class="p-listen p-mystery" aria-label="Écouter le son de demain">?</button>` : '';
-  $('#endTomorrow').querySelector('button')?.addEventListener('click', () => speak([content.prompts.tomorrow, 300, nextCard.s]));
+  if (sticker) {
+    const today = w.stones.find(st => st.day === day) || { kind: 'PRACTICE', picture: 'star', status: 'done', day };
+    const after = nm && model.flatMap(x => x.stones).find(st => st.day === nd);
+    strip.innerHTML = `<span class="pm-stone end-today k-${today.kind.toLowerCase()} done${today.kind === 'NEW' ? ' new' : ''}">${stoneFace({ ...today, status: 'done' })}</span>`
+      + (after ? `<span class="p-end-road" aria-hidden="true"></span><span id="endTomorrow" class="p-end-next">${nextCard
+        ? '<button type="button" class="pm-stone new future p-mystery" aria-label="Écouter le son de demain"><b class="pm-mystery">?</b></button>'
+        : `<span class="pm-stone future k-${after.kind.toLowerCase()}">${stoneFace(after)}</span>`}</span>` : '');
+    strip.querySelector('.p-mystery')?.addEventListener('click', () => speak([content.prompts.tomorrow, 300, nextCard.s]));
+  } else strip.replaceChildren();
   $('#endChest').hidden = chest === null;
   if (chest !== null) $('#endChestText').textContent = `${PLUSH[chest % PLUSH.length].split(' ')[0]} ${COSTUMES[chest % COSTUMES.length].split(' ')[0]}`;
   $('#endSpin').hidden = !spin;
+  $('#endWheel').hidden = true;
   $('#endSpin').onclick = once(() => spinWheel());
   const tired = !ALL && store.resting();
-  $('#endNext').textContent = tired ? '🌙' : '🏠';
-  $('#endNext').setAttribute('aria-label', tired ? 'À demain' : 'Retour à la maison');
-  $('#endNext').classList.toggle('p-tomorrow-night', tired);
+  endTarget = workshop ? 'home' : (sticker ? day : null);
+  const next = $('#endNext');
+  next.innerHTML = icon(workshop ? 'house' : tired ? 'moon' : 'play');
+  next.setAttribute('aria-label', workshop ? 'Retour à la maison' : tired ? 'À demain' : 'Au chemin');
+  next.classList.toggle('p-tomorrow-night', tired && !workshop);
+  next.classList.toggle('p-end-workshop', workshop);
+  $('#endHouse').hidden = workshop;
   speak([tired ? content.prompts.sleep : content.prompts.end]);
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
 }
@@ -765,7 +952,8 @@ function spinWheel() {
   const target = 360 * 5 + (360 - (r.segment * slice + slice / 2));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(() => { disc.style.transition = reduce ? 'none' : 'transform 3.2s cubic-bezier(.15,.85,.25,1)'; disc.style.transform = `rotate(${target}deg)`; });
-  setTimeout(() => { const pr = box.querySelector('.prize'); pr.textContent = `${r.prize.icon} ${r.prize.label} !`; pr.hidden = false; sfx.fanfare(); }, reduce ? 200 : 3400);
+  box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(() => { const pr = box.querySelector('.prize'); pr.textContent = `${r.prize.icon} ${r.prize.label} !`; pr.hidden = false; sfx.fanfare(); pr.scrollIntoView({ block: 'nearest' }); }, reduce ? 200 : 3400);
 }
 
 /* ---------- reading aloud with an adult (F10) ---------- */
@@ -793,11 +981,14 @@ function withGrown(m) {
 
 /* ---------- books and bedroom ---------- */
 function books() {
+  const model = pathModel();
+  paint('#screenBooks', currentWorld(model).habitat);
   show('screenBooks');
   const p = store.profile, box = $('#booksList'); box.replaceChildren();
+  // one cover per world: its painting, the book's title; a book not read yet is a pale cover with a padlock
   content.missions.filter(m => m.kind === 'BOOK').forEach((m, i) => {
-    const open = p.done[m.day];
-    const b = el('button', 'book-card' + (open ? '' : ' locked'), `<span class="book-n">📕 Livre ${i + 1}</span><span>${esc(m.title.replace(/^Livre \d+ : /, ''))}</span>`);
+    const open = p.done[m.day], w = model[i] || model[0];
+    const b = el('button', 'book-card' + (open ? '' : ' locked'), `<span class="book-cover"><img src="${thumb(w.habitat, !open)}" alt="" loading="lazy">${open ? icon('book', 'book-badge') : icon('lock', 'book-badge')}</span><span class="book-n">Livre ${i + 1}</span><span class="book-t">${esc(m.title.replace(/^Livre \d+ : /, ''))}</span>`);
     b.type = 'button'; b.disabled = !open;
     b.addEventListener('click', () => readBook(m));
     box.append(b);
@@ -805,7 +996,7 @@ function books() {
 }
 function readBook(m) {
   const box = $('#bookReader'); box.hidden = false;
-  box.innerHTML = `<div class="book-pages">${m.story.map((s, i) => `<section class="book-page"><p>${esc(s.t)}</p><button type="button" class="p-listen" data-a="${esc(s.a)}">🔊</button><small>${i + 1}</small></section>`).join('')}<section class="book-page narr"><p>${esc(m.narr.t)}</p></section></div><div class="book-tools"><button type="button" class="p-next" data-print>Imprimer</button><button type="button" class="p-next" data-close>Fermer</button></div>`;
+  box.innerHTML = `<div class="book-pages">${m.story.map((s, i) => `<section class="book-page"><p>${esc(s.t)}</p><button type="button" class="p-listen" data-a="${esc(s.a)}" aria-label="Écouter">${icon('chapter-sounds')}</button><small>${i + 1}</small></section>`).join('')}<section class="book-page narr"><p>${esc(m.narr.t)}</p></section></div><div class="book-tools"><button type="button" class="p-next" data-print>Imprimer</button><button type="button" class="p-next" data-close>Fermer</button></div>`;
   box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => speak([b.dataset.a])));
   box.querySelector('[data-print]').addEventListener('click', () => { document.body.classList.add('printing-book'); window.print(); setTimeout(() => document.body.classList.remove('printing-book'), 500); });
   box.querySelector('[data-close]').addEventListener('click', () => { box.hidden = true; });
@@ -813,6 +1004,8 @@ function readBook(m) {
 function room() {
   show('screenRoom');
   const p = store.profile, newest = p.chests[p.chests.length - 1];
+  // her stars of the last two weeks (moved here from the home and the ending: the path shows her progress)
+  calendar($('#homeCalendar'), p);
   const item = (list, i) => {
     const on = p.chests.includes(i), [icon, ...name] = list[i].split(' ');
     const n = el('span', 'plush' + (on ? ' on' : '') + (on && i === newest && !p.roomSeen?.includes(i) ? ' new' : ''), `<b>${icon}</b>${on ? `<small>${esc(name.join(' '))}</small>` : ''}`);
@@ -840,7 +1033,8 @@ if (new URLSearchParams(location.search).has('debug')) {
     step() { return run?.session.steps[run.index]; },
     said() { return renderer.said; },
     replaySaid() { return renderer.capture(() => run?.handlers?.replay?.()); },
-    end(opts) { rewards.earn(); store.update(p => { p.chests = [0, 1, 2]; }); endScreen({ title: 'Belle aventure !', sticker: true, spin: true, day: 12, crystals: 20, ...opts }); },
+    end(opts) { rewards.earn(); store.update(p => { p.chests = [0, 1, 2]; }); endScreen({ title: 'Bravo !', sticker: true, spin: true, day: 12, crystals: 20, ...opts }); },
+    map(n, opts) { return openMap(n, opts); }, worlds() { openWorlds(); },
     room() { room(); },
     start(day) { store.update(p => { for (let d = 1; d < day; d++) if (!p.done[d]) p.done[d] = { at: Date.now(), placed: true }; p.current = null; p.settings.limit = 999; }); startMission(day); },
     correct() {

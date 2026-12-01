@@ -23,6 +23,8 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `stress-browser.py` | Interruptions, taps, reloads, failures, five screen sizes, memory, all 100 missions |
 | `flows-browser.py` | State machine and safety paths: voice guard, workshop vs mission, pause clock, final walk, no sound, old browsers, parents' gate and area, reading with a grown-up behind the same gate, backup import |
 | `crawl-browser.py` | Child steps at five sizes: target sizes, nothing off-screen or covered, words fit, voice matches the screen, one answer place per format. By default 25 missions spread over the seven worlds and the four workshops (about a quarter of the time); `CRAWL=full` (or `--days 1-100`) crawls all 100 missions |
+| `path-browser.py` | UX r2: home → today's world path → the seven worlds → mission → ending → the path (Paillette walks to her new stone), the adults' test mode in its own progress, at 1024×768, 390×844 and 844×390 |
+| `map.test.mjs` | UX r2: the seven worlds and their stones (`js/parcours/map.js` worldModel), pictures present |
 | `offline-browser.py` | Offline: install, no network (missions 1 and 58), a deployment; starts and stops its own server |
 | `session_check.mjs` | Review p6: rules only the built sessions of 1-30 show (three real reading items from mission 4, nothing read the day before from 7, no sentence again within three missions, one-sound voices); run by `build_runtime.py` (exit 1) and `review.test.mjs` |
 | `voice_gate.py` | Locked missions and the recording queue (characters); optional lines (`content.voiceOptional`) never lock a mission; exit 1 only when the game's voice guard is unsafe |

@@ -7,6 +7,7 @@ import { diagnostics, soundLog } from './diag.js';
 import { keysIn, missionNeeds } from './voicecheck.js';
 import { confusions, soundRows, weekSummary, weeklyAction } from './insights.js';
 import { adultGate } from './gate.js';
+import { WORKSHOPS } from './session.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
 
 const $ = s => document.querySelector(s);
@@ -22,7 +23,7 @@ const PROBLEM = {
 };
 const REASON = { corrupt: 'données illisibles', newer: 'version plus récente', migration: 'avant une mise à jour', import: 'avant un import', delete: 'avant un effacement', daily: 'copie du jour' };
 
-export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null }) {
+export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null, path = null }) {
   let current = 'week', cleanup = [];
   const view = { refresh: () => { if (document.body.dataset.pscreen === 'screenParent') tab(current); } };
   gate(() => {
@@ -46,6 +47,8 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
   function week(box) {
     const p = store.profile, now = Date.now();
     if (store.problem) box.append(el('p', 'p-flags', `⚠️ ${esc(PROBLEM[store.problem] || PROBLEM.corrupt)}`));
+    // where she is on the 100 missions: the seven worlds, one dot per mission (UX r1 plan: the parent's map)
+    if (path) box.append(pathMap(path(), store.nextDay()));
     const w = weekSummary(content, p, now);
     const action = weeklyAction(content, p, now);
     box.append(el('div', 'p-action', `<h3>À faire cette semaine</h3><p>${esc(action.text)}</p>`));
@@ -70,6 +73,21 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     }
     const adult = (p.adult || []).slice(-3).reverse();
     if (adult.length) box.append(el('ul', 'p-list', adult.map(a => `<li>${date(a.at)}${a.day ? ` · mission ${a.day}` : ''} : ${a.items.filter(x => x.ok).length} mots bien lus sur ${a.items.length}</li>`).join('')));
+  }
+
+  /** Seven rows of 14 (16) dots: gold = done, ringed = next; the workshops and when each one opens. */
+  function pathMap(model, next) {
+    const cur = model.find(w => w.stones.some(s => s.day === next)) || model[model.length - 1];
+    const m = content.missions[next - 1];
+    const box = el('section', 'p-pathmap');
+    box.append(el('h3', '', 'Son parcours'), el('p', 'p-week-line', `Mission ${next} / 100 · Monde ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
+    const rows = el('div', 'p-pathmap-rows');
+    for (const w of model) {
+      rows.append(el('div', 'p-pathmap-row', `<span>${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
+    }
+    box.append(rows);
+    box.append(el('p', 'p-small', 'Les ateliers de révision s’ouvrent au fil des missions : ' + WORKSHOPS.map(w => `${w.title.toLowerCase()} ${w.after ? `après la mission ${w.after}` : 'dès le début'}`).join(', ') + '.'));
+    return box;
   }
 
   function settings(box) {
