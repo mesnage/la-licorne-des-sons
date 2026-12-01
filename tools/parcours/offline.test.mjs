@@ -20,7 +20,7 @@ test('it holds the page, every parcours module, the content and the voice manife
   const { files, version } = listed();
   const names = files.map(([f]) => f);
   assert.match(version, /^[0-9a-f]{12}$/);
-  for (const f of ['parcours.html', 'parcours.webmanifest', 'meadow-preview.html', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
+  for (const f of ['parcours.html', 'manifest.webmanifest', 'meadow-preview.html', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
     'audio/parcours/manifest.json', 'audio/parcours/texts.json', 'css/parcours.css', 'css/parcours-parent.css', 'js/parcours/support.js',
     'js/meadow/world.js', 'js/meadow/preview.js', 'js/audio.js', 'assets/storybook/paillette-et-caneton.svg'])
     assert.ok(names.includes(f), f);

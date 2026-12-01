@@ -22,10 +22,9 @@ test('each format shows its answers in one place at a given screen size, whateve
   }
 });
 
-test('sideways and narrow phones use cards; portrait phones and tablets use doors for door formats', () => {
+test('narrow phones use cards; sideways phones (UX r3 plan, item 9), portrait phones and tablets use doors for door formats', () => {
   assert.equal(doorsFit(320, 568), false);
-  assert.equal(doorsFit(844, 390), false);
-  for (const [w, h] of [[390, 844], [820, 1180], [1024, 768]]) assert.equal(doorsFit(w, h), true);
+  for (const [w, h] of [[844, 390], [390, 844], [820, 1180], [1024, 768]]) assert.equal(doorsFit(w, h), true);
   const zwj = { fmt: 'F4', options: [{ pic: '👩‍🚒' }, { pic: '🧑‍🍳' }, { pic: '👨‍👩‍👧' }] };
   assert.equal(onDoors(zwj), true, 'picture doors even for long ZWJ emoji');
   assert.equal(onDoors({ fmt: 'F2', prompt: 'f2_syll', options: [1, 2, 3, 4] }), false, 'four claps stay cards');

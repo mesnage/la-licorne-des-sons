@@ -4,6 +4,11 @@ home « Joue avec Paillette » → today's world (winding path, Paillette on her
 the path → the mission → its ending → the path again, where Paillette walks to her new stone; the adults' test mode
 plays in its own progress (the child's is never touched) with every stone open; no page error, nothing wider than
 the screen. MP3s are answered with a silent clip (the flow, not the recordings, is tested here).
+UX r3 plan (round r4): sticky compact map header, no veil, today's gold-pink stone, chest markers, Parents in the
+corner, drawn animal, locked workshops that shake, « Continuer mon aventure » = the path, two world cards in view,
+the hook's lone gold ▶, doors on sideways phones, the phone HUD gauges, the bulb never over Paillette, the sound doors
+heard one after the other, the ending without scrolling, the wheel dialog, the end-of-world ceremony, the parents'
+test-mode button reloading into the isolated profile and the test-mode journal.
 
 python3 tools/parcours/path-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME]
 """
@@ -39,11 +44,25 @@ def page(ctx, query):
     pg.goto(f'{args.url}?{query}', wait_until='networkidle')
     return pg
 
-def play_to_end(pg):
+# what each step of a mission looks like (UX r3 plan): where the answers are, the lone ▶, the bulb against Paillette
+LOOK = """() => { const P = window.__parcours, s = P.step(); if (!s) return null;
+  const r = n => { const b = n && n.getBoundingClientRect(); return b && b.width ? { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height } : null; };
+  const frames = [...document.querySelectorAll('#pWorld iframe')], scene = frames.length ? frames[frames.length - 1].contentWindow?.meadowScene : null;
+  const pt = scene?.pokeTargets?.()?.paillette, help = document.querySelector('#btnHelp');
+  const hb = pt && pt.width ? { l: pt.x, r: pt.x + pt.width, t: pt.y, b: pt.y + pt.height } : null;
+  const bb = help && !help.hidden ? r(help) : null;
+  return { fmt: s.fmt, ready: P.worldReady, doors: document.querySelectorAll('[data-road-door]').length, solo: document.body.classList.contains('p-panel-solo'),
+    arrow: r(document.querySelector('#pActions .p-arrow')), helpOverHero: !!(hb && bb && bb.l < hb.r && bb.r > hb.l && bb.t < hb.b && bb.b > hb.t),
+    heard: document.querySelectorAll('.p-voice.heard').length, voices: document.querySelectorAll('.p-voice').length }; }"""
+def play_to_end(pg, looks=None):
+    last = None
     for _ in range(300):
         st = pg.evaluate(f"() => ({{ s: document.body.dataset.pscreen, w: {P}.run?.walking, l: {P}.run?.locked, i: {P}.run?.index }})")
         if st['s'] == 'screenEnd': return True
-        if st['s'] == 'screenMission' and not st['w'] and not st['l']: pg.evaluate(f"() => {P}.correct()")
+        if st['s'] == 'screenMission' and not st['w'] and not st['l']:
+            if looks is not None and st['i'] != last:
+                pg.wait_for_timeout(250); last = st['i']; looks.append(pg.evaluate(LOOK))
+            pg.evaluate(f"() => {P}.correct()")
         pg.wait_for_timeout(120)
     return False
 
@@ -55,6 +74,14 @@ with sync_playwright() as pw:
         pg.wait_for_selector('#screenSetup:not([hidden])')
         check(f'{size}.setup_start_in_view', pg.evaluate(IN_VIEW, '#setupStart'))
         pg.click('#setupStart'); pg.wait_for_selector('#screenHome:not([hidden])')
+        lk = pg.evaluate("""() => { const t = document.querySelector('.p-workshop[aria-disabled=true]'); if (!t) return null; t.click();
+          const lock = t.querySelector('.p-workshop-lock').getBoundingClientRect(), title = t.querySelector('b').getBoundingClientRect();
+          return { shake: t.classList.contains('pm-nope'), screen: document.body.dataset.pscreen, run: !!window.__parcours.run, opacity: getComputedStyle(t).opacity,
+            lock: Math.round(lock.width), clear: lock.bottom <= title.top || lock.left >= title.right }; }""")
+        check(f'{size}.home_locked_workshop_shakes', bool(lk) and lk['shake'] and lk['screen'] == 'screenHome' and not lk['run'] and lk['opacity'] == '0.6' and lk['lock'] <= 30 and lk['clear'], json.dumps(lk))
+        pr = pg.evaluate("() => { const r = document.querySelector('#btnParent').getBoundingClientRect(); return { right: innerWidth - r.right, top: r.top }; }")
+        check(f'{size}.home_parents_top_right', pr['right'] <= 24 and pr['top'] <= 16, json.dumps(pr))
+        check(f'{size}.home_animal_drawn', pg.evaluate("() => !!document.querySelector('#homeAvatar svg') && !/[\\u{1F300}-\\u{1FAFF}]/u.test(document.querySelector('#homeAvatar').textContent)"))
         pg.evaluate(f"() => {P}.store.update({DONE % 18})"); pg.evaluate("() => document.querySelector('[data-home]').click()"); pg.wait_for_timeout(300)
         check(f'{size}.home_adventure_in_view', pg.evaluate(IN_VIEW, '#btnAdventure'))
         check(f'{size}.home_no_sideways_scroll', pg.evaluate(WIDE))
@@ -68,6 +95,14 @@ with sync_playwright() as pw:
         check(f'{size}.map_play_in_view', pg.evaluate(IN_VIEW, '#btnContinue'))
         check(f'{size}.map_traveler_in_view', pg.evaluate(IN_VIEW, '.pm-traveler'))
         check(f'{size}.map_no_sideways_scroll', pg.evaluate(WIDE))
+        pg.evaluate("() => window.scrollBy(0, 300)"); pg.wait_for_timeout(300)
+        hd = pg.evaluate("""() => { const h = document.querySelector('#screenMap .pm-head').getBoundingClientRect(), b = document.querySelector('#screenMap .pm-head [data-home]').getBoundingClientRect();
+          return { top: Math.round(h.top), h: Math.round(h.height), back: Math.round(b.width), worlds: document.querySelector('#btnWorlds').getBoundingClientRect().top >= 0, scrolled: scrollY > 0 }; }""")
+        check(f'{size}.map_header_sticky_compact', hd['scrolled'] and 0 <= hd['top'] <= 12 and hd['h'] <= 64 and hd['back'] >= 44 and hd['worlds'], json.dumps(hd))
+        st = pg.evaluate("""() => { const c = document.querySelector('.pm-stone.current'); return { veil: getComputedStyle(document.querySelector('.pm-trail')).backgroundColor,
+          gold: getComputedStyle(c).backgroundImage.includes('gradient'), face: c.querySelector('.pm-mystery') ? '?' : c.querySelector('svg') ? 'drawn' : 'other',
+          ring: getComputedStyle(c, '::after').borderTopWidth, chests: [...document.querySelectorAll('.pm-stone .pm-chest')].map(x => x.closest('.pm-stone').dataset.day) }; }""")
+        check(f'{size}.map_vivid_today_stone_chests', st['veil'] in ('rgba(0, 0, 0, 0)', 'transparent') and st['gold'] and st['face'] == 'drawn' and st['ring'] == '4px' and st['chests'] == ['15', '20', '25'], json.dumps(st))
         pg.evaluate("() => document.querySelector('.pm-stone[data-day=\"22\"]').click()"); pg.wait_for_timeout(100)
         check(f'{size}.map_future_stone_only_shakes', pg.evaluate("() => document.querySelector('.pm-stone[data-day=\"22\"]').classList.contains('pm-nope') && document.body.dataset.pscreen === 'screenMap' && !window.__parcours.run"))
         pg.evaluate("() => document.querySelector('.pm-stone[data-day=\"16\"]').click()"); pg.wait_for_timeout(200)
@@ -76,6 +111,12 @@ with sync_playwright() as pw:
         w = pg.evaluate("() => [...document.querySelectorAll('.pm-world')].map(c => c.className.replace('pm-world ', ''))")
         check(f'{size}.worlds_seven_cards', len(w) == 7 and w[0].startswith('done') and w[1].startswith('current') and all('locked' in x for x in w[2:]), json.dumps(w))
         check(f'{size}.worlds_no_sideways_scroll', pg.evaluate(WIDE))
+        seen = pg.evaluate("() => [...document.querySelectorAll('.pm-world')].filter(c => { const r = c.getBoundingClientRect(); return r.top < innerHeight - 40; }).length")
+        check(f'{size}.worlds_two_cards_in_view', seen >= 2, str(seen))
+        check(f'{size}.worlds_names_match_paintings', pg.evaluate("() => document.querySelector('.pm-world[data-world=\"5\"] strong').textContent") == 'Le Village de la plage')
+        pg.click('#worldsContinue'); pg.wait_for_selector('#screenMap:not([hidden])'); pg.wait_for_timeout(800)
+        check(f'{size}.worlds_continue_opens_path', pg.evaluate("() => document.body.dataset.pscreen === 'screenMap' && !window.__parcours.run && document.querySelector('.pm-traveler').closest('.pm-row').dataset.day === '18'"))
+        pg.click('#btnWorlds'); pg.wait_for_selector('#screenWorlds:not([hidden])')
         pg.click('.pm-world[data-world="1"]'); pg.wait_for_selector('#screenMap:not([hidden])')
         check(f'{size}.world1_all_done', pg.evaluate("() => document.querySelectorAll('.pm-stone.done').length === 14 && !!document.querySelector('.pm-nextworld')"))
         pg.click('.pm-nextworld'); pg.wait_for_timeout(300)
@@ -84,15 +125,51 @@ with sync_playwright() as pw:
         pg.click('#btnContinue'); pg.wait_for_selector('#screenMission:not([hidden])')
         hud = pg.evaluate("() => ({ groups: document.querySelectorAll('#mStops .stop').length, gems: document.querySelectorAll('#mStops .gem').length, emoji: /[\\u2600-\\u27bf\\u{1F300}-\\u{1FAFF}]/u.test(document.querySelector('.p-mission-head').textContent + document.querySelector('#adventureHud').textContent) })")
         check(f'{size}.hud_crystal_groups_no_emoji', hud['groups'] >= 4 and hud['gems'] >= 8 and not hud['emoji'], json.dumps(hud))
-        check(f'{size}.mission_reaches_end', play_to_end(pg))
+        hudp = pg.evaluate("""() => { const g = [...document.querySelectorAll('#mStops .stop')], cur = g.find(x => x.classList.contains('cur')), other = g.find(x => !x.classList.contains('cur'));
+          const vis = n => n && getComputedStyle(n).display !== 'none'; return { bar: vis(cur.querySelector('.gbar')), gems: vis(cur.querySelector('.gems')),
+          other: Math.round(other.querySelector('.stop-ico').getBoundingClientRect().width), gem: Math.round(document.querySelector('#mStops .gem').getBoundingClientRect().width) }; }""")
+        if size == 'tablet': check(f'{size}.hud_diamonds_14px', hudp['gems'] and not hudp['bar'] and hudp['gem'] >= 14, json.dumps(hudp))
+        else: check(f'{size}.hud_gauges_on_phones', hudp['bar'] and not hudp['gems'] and hudp['other'] >= 28, json.dumps(hudp))
+        looks = []
+        check(f'{size}.mission_reaches_end', play_to_end(pg, looks))
+        looks = [x for x in looks if x]
+        hook = next((x for x in looks if x['fmt'] == 'HOOK'), None)
+        check(f'{size}.hook_lone_gold_play', bool(hook) and hook['solo'] and hook['arrow'] and hook['arrow']['w'] >= 78, json.dumps(hook))
+        door_fmts = [x for x in looks if x['fmt'] in ('F1', 'F5', 'F7', 'F8', 'STORY', 'VOCABR') and x['ready']][1:]   # (the first may come before the scene)
+        check(f'{size}.door_formats_on_doors', door_fmts and all(x['doors'] >= 2 for x in door_fmts), json.dumps([(x['fmt'], x['doors']) for x in door_fmts]))
+        check(f'{size}.bulb_never_over_paillette', not any(x['helpOverHero'] for x in looks), json.dumps([x['fmt'] for x in looks if x['helpOverHero']]))
         pg.wait_for_timeout(400)
         e = pg.evaluate("() => ({ title: document.querySelector('#endTitle').textContent, today: document.querySelector('#endStrip .end-today .pm-letter')?.textContent, next: document.querySelector('#endNext').getAttribute('aria-label') })")
         check(f'{size}.end_lights_todays_stone', e['title'] == 'Bravo !' and e['today'] == 'n', json.dumps(e, ensure_ascii=False))
         check(f'{size}.end_buttons_in_view', pg.evaluate(IN_VIEW, '#endNext'))
+        if size != 'phone':
+            check(f'{size}.end_two_columns_no_scroll', pg.evaluate("() => document.scrollingElement.scrollHeight <= innerHeight + 1") and pg.evaluate(IN_VIEW, '#endHouse'))
         pg.click('#endNext'); pg.wait_for_selector('#screenMap:not([hidden])'); pg.wait_for_timeout(500)
         hop = pg.evaluate("() => ({ here: document.querySelector('.pm-traveler').closest('.pm-row').dataset.day, anim: document.querySelector('.pm-traveler').getAnimations().length, lit: document.querySelector('.pm-stone[data-day=\"18\"] .pm-letter')?.textContent })")
         check(f'{size}.path_after_mission_paillette_walks', hop['here'] == '19' and hop['anim'] >= 1 and hop['lit'] == 'n', json.dumps(hop))
         check(f'{size}.path_tired_moon', pg.evaluate("() => document.querySelector('#btnContinue').disabled && document.querySelector('.pm-traveler').classList.contains('p-asleep')"))
+        # the sound doors are heard one after the other (fast mode: at once), each door marked « heard »
+        pg.evaluate(f"() => {{ {P}.store.update(p => {{ p.current = null; p.settings.limit = 999; p.extraToday = []; }}); }}")
+        pg.evaluate(f"() => {P}.start(18)"); pg.wait_for_selector('#screenMission:not([hidden])')
+        heard = None
+        for _ in range(200):
+            x = pg.evaluate(f"() => ({{ f: {P}.step()?.fmt, w: {P}.run?.walking, l: {P}.run?.locked, s: document.body.dataset.pscreen }})")
+            if x['s'] != 'screenMission': break
+            if x['f'] == 'F5' and not x['w']:
+                pg.wait_for_timeout(400); heard = pg.evaluate("() => ({ heard: document.querySelectorAll('.p-voice.heard').length, voices: document.querySelectorAll('.p-voice').length, dots: document.querySelectorAll('[data-road-door] .p-dot').length })"); break
+            if not x['w'] and not x['l']: pg.evaluate(f"() => {P}.correct()")
+            pg.wait_for_timeout(120)
+        check(f'{size}.sound_doors_heard_in_turn', bool(heard) and heard['heard'] == heard['voices'] == 3 and heard['dots'] == 3, json.dumps(heard))
+        pg.evaluate("() => { document.querySelector('#btnPause').click(); }"); pg.wait_for_timeout(100); pg.evaluate("() => document.querySelector('#pauseQuit').click()"); pg.wait_for_timeout(300)
+        # the family wheel opens as its own dialog; the end of a world wakes the next one up
+        pg.evaluate(f"() => {P}.end({{ chest: 2, day: 18 }})"); pg.wait_for_timeout(300)
+        pg.evaluate("() => document.querySelector('#endSpin').click()"); pg.wait_for_timeout(600)
+        check(f'{size}.wheel_dialog', pg.evaluate("() => document.querySelector('#wheelDialog').open && !document.querySelector('#endWheel').hidden && !!document.querySelector('#endWheel .prize')"))
+        pg.evaluate("() => document.querySelector('#wheelDialog').close()")
+        pg.evaluate(f"() => {P}.map(undefined, {{ hopFrom: 14 }})"); pg.wait_for_timeout(500)
+        cer = pg.evaluate("() => ({ title: document.querySelector('#mapTitle').textContent, ceremony: !!document.querySelector('.pm-nextworld.ceremony'), cheer: document.querySelector('.pm-traveler').classList.contains('cheer') })")
+        check(f'{size}.end_of_world_ceremony', cer['title'] == 'La Prairie' and cer['ceremony'] and cer['cheer'], json.dumps(cer, ensure_ascii=False))
+        check(f'{size}.ceremony_next_world_in_view', pg.evaluate(IN_VIEW, '.pm-nextworld'))
         child = pg.evaluate("() => localStorage.getItem('licorne.parcours.v3')")
         pg.close()
         # adults' tests: their own progress, a badge, every stone open; the child's progress is untouched
@@ -108,7 +185,26 @@ with sync_playwright() as pw:
         play_to_end(pg)
         after = pg.evaluate("() => ({ child: localStorage.getItem('licorne.parcours.v3'), test: JSON.parse(localStorage.getItem('licorne.parcours.v3.test') || 'null')?.profiles?.[0]?.done })")
         check(f'{size}.test_never_touches_child', after['child'] == child and after['test'] and '9' in after['test'], json.dumps(after['test'])[:120])
-        pg.close(); ctx.close()
+        jr = pg.evaluate("""async () => { const before = localStorage.getItem('licorne.parcours.diag'); const d = await import('./js/parcours/diag.js'); d.logDiag('r4 test journal');
+          return { child: localStorage.getItem('licorne.parcours.diag') === before, test: (localStorage.getItem('licorne.parcours.diag.test') || '').includes('r4 test journal') }; }""")
+        check(f'{size}.test_journal_isolated', jr['child'] and jr['test'], json.dumps(jr))
+        pg.close()
+        if size == 'tablet':
+            # the parents' « Mode test » button reloads into the isolated profile (never a badge on the child's)
+            pg = page(ctx, 'debug&voiced&fast'); pg.wait_for_selector('#screenHome:not([hidden])')
+            check('child_profile_no_badge', not pg.is_visible('#testBadge'))
+            pg.click('#btnParent'); pg.wait_for_timeout(300)
+            num = pg.evaluate("""async () => { const { frenchNumber } = await import('./js/parcours/insights.js'); const q = document.querySelector('.gate-q')?.innerText || '';
+              const w = (q.match(/«\\s*(.+?)\\s*»/) || [])[1]; for (let n = 100; n < 1000; n++) if (frenchNumber(n) === w) return String(n); return null; }""")
+            for d in num or '': pg.locator('.gate-key', has_text=d).first.click(); pg.wait_for_timeout(60)
+            pg.wait_for_selector('#screenParent:not([hidden])')
+            check('parents_banner_round_back', pg.evaluate("() => { const r = document.querySelector('#parentClose').getBoundingClientRect(), b = document.querySelector('.p-parent-banner').getBoundingClientRect(); return r.width >= 56 && Math.abs(r.width - r.height) < 2 && b.height >= 110; }"))
+            pg.click('[data-ptab=settings]'); pg.wait_for_timeout(200)
+            with pg.expect_navigation(): pg.click('.p-test-switch')
+            pg.wait_for_selector('#screenHome:not([hidden]), #screenSetup:not([hidden])')
+            check('parents_test_switch_reloads_isolated', 'test' in pg.url and pg.is_visible('#testBadge') and pg.evaluate("() => localStorage.getItem('licorne.parcours.v3') !== null"), pg.url)
+            pg.close()
+        ctx.close()
     check('no_page_errors', not errors, json.dumps(errors[:3]))
     b.close()
 print(json.dumps({'failures': failures}, ensure_ascii=False))

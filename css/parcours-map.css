@@ -352,7 +352,6 @@ body.p-panel-empty .p-panel .p-stim,body.p-panel-empty .p-panel .p-choices,body.
 .p-chest{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px auto 14px;padding:12px 18px;border-radius:24px;background:#fff3d9}
 .p-chest-icon{display:block;width:92px;height:92px}
 .p-chest-prize{font-size:52px;line-height:1;letter-spacing:6px}
-.p-end #endSpin{margin:0 auto 8px;min-height:56px;font:600 19px var(--display);background:#ffe2e9;box-shadow:0 4px 0 #f2b1c2;color:var(--plum)}
 .p-end .p-wheel{margin-bottom:8px}
 .p-end-actions{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:10px}
 .p-end .p-end-house{width:60px;height:60px}
@@ -447,4 +446,310 @@ body.p-panel-empty .p-panel .p-stim,body.p-panel-empty .p-panel .p-choices,body.
   .p-pathmap-row{grid-template-columns:1fr auto;row-gap:3px}
   .p-pathmap-dots{grid-column:1/-1;grid-row:2}
   .p-pathmap-dots i{width:14px;height:14px}
+}
+
+/* =====================================================================================================================
+ * UX r3 plan (round r4): missions on phones and sideways phones, the gold ▶, the sound doors
+ * ===================================================================================================================== */
+/* the child's « go on »: the round gold ▶ of the path (items 10–11) */
+.parcours .p-next.p-arrow{display:grid;place-items:center;width:80px;height:80px;min-width:80px;min-height:80px;margin:8px 0 0;padding:0;border:0;border-radius:50%;
+  background:linear-gradient(#ffe69b,#ffd272);box-shadow:0 6px 0 var(--gold-edge),0 12px 22px #c9902a40;color:#7a4b0c}
+.parcours .p-next.p-arrow .p-arrow-ico{width:40px;height:40px;margin-left:5px}
+.parcours .p-next.p-arrow:active{transform:translateY(3px);box-shadow:0 3px 0 var(--gold-edge)}
+.parcours .p-next.p-arrow:disabled{opacity:.5;box-shadow:0 6px 0 var(--gold-edge)}
+@media (prefers-reduced-motion:no-preference){ .parcours .p-next.p-arrow.p-ready{animation:p-go 1.8s ease-in-out 3} }
+@keyframes p-go{50%{scale:1.08;box-shadow:0 6px 0 var(--gold-edge),0 0 0 10px #ffe08a66}}
+/* nothing in the panel but the ▶ (the hook…): no panel, the ▶ floats alone at the bottom right */
+body.p-panel-solo .p-panel.pilot-panel{top:auto!important;left:auto!important;right:max(16px,env(safe-area-inset-right))!important;bottom:max(16px,env(safe-area-inset-bottom))!important;
+  width:auto!important;min-height:0!important;max-height:none!important;padding:0!important;transform:none!important;overflow:visible!important;
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;pointer-events:none}
+body.p-panel-solo .p-panel .p-stim,body.p-panel-solo .p-panel .p-choices{display:none}
+body.p-panel-solo .p-panel .p-actions{margin:0}
+body.p-panel-solo .p-panel .p-arrow{pointer-events:auto;margin:0}
+body.p-panel-solo #btnHelp.p-help{bottom:max(16px,env(safe-area-inset-bottom))}
+
+/* MODEL: the letter card on the right (Paillette stays whole on the left), lit while its sound is said */
+.parcours .p-grapheme{transition:box-shadow .25s,scale .25s}
+.parcours .p-grapheme.p-saying{box-shadow:0 6px 0 #dccba6,0 0 0 6px #fff3c4,0 0 34px 12px #ffd76acc;background:#fffbe9}
+@media (prefers-reduced-motion:no-preference){ .parcours .p-grapheme.p-saying{animation:p-say 1.1s ease-in-out infinite} }
+@keyframes p-say{50%{scale:1.07}}
+@media (min-width:700px) and (min-height:541px){
+  body[data-fmt=MODEL]:not(.p-panel-solo) .p-panel.pilot-panel{left:auto!important;right:16px!important;bottom:16px!important;transform:none!important;width:min(420px,50vw)!important;max-height:none!important;height:auto;
+    display:flex;flex-direction:column;align-items:center;padding:20px!important;border-radius:28px!important}
+  body[data-fmt=MODEL] .p-grapheme{font-size:120px;min-width:190px}
+}
+@media (max-width:699px) and (orientation:portrait){
+  body[data-fmt=MODEL] .p-panel.pilot-panel{max-height:38dvh!important;display:flex;flex-direction:column;align-items:center}
+  body[data-fmt=MODEL] .p-grapheme{font-size:88px;min-width:140px;padding:6px 22px}
+  body[data-fmt=MODEL] .p-stim{margin:2px 0}
+}
+
+/* HUD: crystals readable everywhere (item 8) */
+.parcours .p-hud{max-width:860px}
+.parcours .p-hud .stop .stop-ico{transition:background .3s}
+.parcours .p-hud .stop .stop-ico::after{content:none!important}
+.parcours .p-hud .stop-ok{display:none;position:absolute;right:-5px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:#3f9a5c;color:#fff;box-shadow:0 0 0 2px #fff}
+.parcours .p-hud .stop-ok svg{display:block;width:100%!important;height:100%!important;padding:3px;box-sizing:border-box;opacity:1!important}
+.parcours .p-hud .stop.past .stop-ok{display:block}
+.parcours .p-hud .stop.past .stop-ico{background:#fff1c2;box-shadow:0 0 0 2px #f0c25a}
+.parcours .p-hud .stop:not(.cur):not(.past) .stop-ico svg{opacity:.7}
+.parcours .p-hud .gems{gap:3px;max-width:124px}
+.parcours .p-hud .gem{width:14px;height:14px;margin:2px}
+.parcours .p-hud .gbar{display:none;width:22px;height:6px;border-radius:3px;background:#efe4f3;box-shadow:inset 0 0 0 1px #d8c5e0;overflow:hidden}
+.parcours .p-hud .gbar i{display:block;height:100%;width:0;border-radius:3px;background:#8b5cf6;transition:width .4s}
+.parcours .p-hud .stop.empty .gbar{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){ .parcours .p-hud .stop.cheer .stop-ico{animation:stop-cheer .9s ease-out} }
+@keyframes stop-cheer{0%{scale:1}35%{scale:1.35;box-shadow:0 0 0 4px #f0c25a,0 0 18px 8px #ffd76acc}100%{scale:1}}
+@media (max-width:600px),(orientation:landscape) and (max-height:540px){
+  .parcours .p-hud .gems{display:none}
+  .parcours .p-hud .gbar{display:block}
+  .parcours .p-hud .stop{flex-direction:column;gap:3px}
+  .parcours .p-hud .stop .stop-ico{width:28px;height:28px}.parcours .p-hud .stop .stop-ico svg{width:22px;height:22px}
+  .parcours .p-hud .stop.cur .stop-ico{width:36px;height:36px;box-shadow:0 0 0 2px #e2a7b6}.parcours .p-hud .stop.cur .stop-ico svg{width:28px;height:28px}
+  .parcours .p-hud .stop.past .stop-ico{box-shadow:0 0 0 1.5px #f0c25a}
+  .parcours .p-hud .stop-ok{width:14px;height:14px;right:-6px;top:-4px;bottom:auto}
+}
+
+/* the bulb: 56 px, never over Paillette (item 12): bottom left beside the doors, under the pause button otherwise */
+.parcours #btnHelp.p-help{width:56px;height:56px}
+.parcours #btnHelp.p-help svg{width:34px;height:34px}
+@media (max-width:600px) and (orientation:portrait){
+  body:not(.p-panel-empty):not(.road-choices) #btnHelp.p-help{top:calc(max(10px,env(safe-area-inset-top)) + 70px);bottom:auto!important;left:12px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .parcours #btnHelp.p-help{top:72px;bottom:auto!important;left:14px!important;right:auto!important}
+}
+
+/* F6: the word to hear (and its picture) on top, the take-back arrow right of the boxes */
+.p-build-top{margin-bottom:6px}
+.parcours .p-build-hear{min-height:60px;padding:6px 18px;gap:10px;border-radius:30px}
+.parcours .p-build-hear svg{width:30px;height:30px}
+.parcours .p-build-hear .p-emoji{font-size:40px;line-height:1}
+.p-build-row{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.p-build-row .p-slots{width:auto;flex:0 1 auto}
+.p-build-row .p-slot{--w:min(64px,calc((100vw - 120px - (var(--n,4) - 1) * var(--gap)) / var(--n,4)))}
+@supports (width:1cqi){ .p-build-row .p-slot{--w:min(64px,calc((100cqi - 66px - (var(--n,4) - 1) * var(--gap)) / var(--n,4)))} }
+.parcours .p-build-row .p-undo{flex:none;width:56px;height:56px;min-width:56px;min-height:56px;padding:0;border-radius:50%;font-size:28px;display:grid;place-items:center}
+
+/* sound doors: a dot of the door's own colour on each sign and card (item 13) */
+.p-dot{position:absolute;left:8px;top:50%;translate:0 -50%;width:16px;height:16px;border-radius:50%;background:var(--tone-d);box-shadow:0 0 0 3px #fff}
+.p-voice:not([data-road-door]) .p-dot{display:none}
+.parcours [data-road-door].p-voice .p-hear .p-dot{display:block}
+.parcours [data-road-door].p-voice.lit .p-hear{box-shadow:0 0 0 4px var(--tone),0 0 22px 6px #ffe08acc}
+.parcours [data-road-door].p-voice.playing{scale:1.06;transition:scale .2s}
+.p-voice:not([data-road-door]){position:relative}
+.p-voice:not([data-road-door])::after{content:"";position:absolute;left:10px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--tone-d);box-shadow:0 0 0 3px #fff;pointer-events:none}
+body.road-choices .p-story{display:none}
+
+/* ---------- sideways phones (844×390): doors beside Paillette, cards in an opaque tray (item 9) ---------- */
+@media (orientation:landscape) and (max-height:540px){
+  .parcours .p-hud{left:76px;right:76px;height:52px}
+  .parcours .p-panel.pilot-panel{top:auto!important;left:auto!important;right:10px!important;bottom:10px!important;width:min(46vw,420px)!important;height:auto;max-height:calc(100dvh - 80px)!important;
+    border-radius:24px!important;padding:12px 14px!important;background:#fffaf1!important;border:1px solid #fff;box-shadow:0 4px 0 #e3d3b6,0 12px 28px #2d463430;transform:none!important}
+  .parcours .p-panel .p-choices{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+  .parcours .p-panel .p-choice{min-height:88px;font-size:52px}.parcours .p-panel .p-choice.p-big{min-height:88px;font-size:52px}
+  .parcours .p-panel .p-choice.p-voice{min-height:88px}
+  /* doors: the word or the sentence sits under them, on the right of Paillette */
+  .parcours.road-choices .p-panel.pilot-panel{left:31%!important;width:auto!important;bottom:8px!important;padding:6px 12px!important;max-height:34dvh!important;overflow:visible!important}
+  .parcours.road-choices .p-panel .p-stim{margin:0}
+  .parcours.road-choices .p-read{padding:2px 18px;min-width:0}
+  .parcours.road-choices .p-word{font-size:clamp(30px,10vh,44px)}
+  .parcours.road-choices .p-sentence .p-word{font-size:clamp(22px,7vh,30px)}
+  .parcours.road-choices .p-oral .p-emoji.huge{font-size:44px}
+  body.p-panel-empty.road-choices .p-panel.pilot-panel{border:0}
+  /* signs of about 150×68 whatever the size of the painted doors (the doors are smaller beside Paillette) */
+  .parcours [data-road-door].p-choice{--sign-w:max(var(--road-w,120px),min(150px,calc(var(--road-w,120px) * 1.6)));left:calc(var(--road-x) + var(--road-w) / 2 - var(--sign-w) / 2)!important;width:var(--sign-w)!important;height:max(var(--road-h),66px)!important}
+  .parcours [data-road-door].p-choice:not(.p-voice){--choice-font:min(44px,calc((var(--sign-w) - 16px) / (var(--sign-n,1) * .6)))}
+  .parcours [data-road-door].p-choice.p-pic .p-emoji{font-size:min(48px,calc((var(--sign-w) - 14px) / var(--pics,1) * .9))}
+  .parcours.road-choices .p-panel.pilot-panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 6px 4px!important;pointer-events:none}
+  .parcours.road-choices .p-panel .p-stim>*{pointer-events:auto;box-shadow:0 5px 0 #dccba6,0 10px 24px #2d463430}
+  .parcours.road-choices .p-panel .p-oral{background:#fffaf1;border-radius:22px;padding:4px 16px}
+  body[data-pscreen=screenMission] .p-caption{right:auto;left:76px;max-width:40%}
+}
+
+.parcours .p-grapheme .p-fit{white-space:nowrap}
+
+/* =====================================================================================================================
+ * UX r3 plan (round r4): bearings — sticky map header, vivid path, today's stone, worlds, home, parents
+ * ===================================================================================================================== */
+/* 1. the map's header stays reachable; compact (≤ 64 px) once the path scrolls */
+.p-map .pm-head{position:sticky;top:max(6px,env(safe-area-inset-top));z-index:6;transition:padding .2s,border-radius .2s}
+.pm-head.is-stuck{min-height:0;padding:4px 10px;gap:10px;border-radius:999px;grid-template-columns:48px minmax(0,1fr) auto}
+.pm-head.is-stuck>.p-icon-btn{width:48px;height:48px}
+.pm-head.is-stuck .pm-label,.pm-head.is-stuck #mapLumis{display:none}
+.pm-head.is-stuck .p-title{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-head.is-stuck .pm-worlds-btn{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;justify-content:center}
+.pm-head.is-stuck .pm-worlds-btn .p-icon-label{display:none}
+.pm-head.is-stuck .pm-worlds-btn svg{width:34px;height:34px}
+/* 2. no veil over the painting: the path keeps its own outline and shadows */
+.pm-trail{background:none!important}
+.pm-road path{stroke:#b8925a}
+.pm-num{background:#fffaf1;box-shadow:0 1px 0 #d9c9a8}
+.pm-card,.pm-card.done,.pm-card.future{background:#fffaf1}
+.pm-card.done{background:#f3f8ea}
+.pm-card.future strong{color:#5a5c52}
+/* 3. today's stone: gold-pink, a drawn spark, a gold ring that breathes */
+.pm-stone.current{background:linear-gradient(#fff3c4,#f6c9d6);border-bottom-color:#d49aa9}
+.pm-stone.current::after{inset:-10px;border:4px solid #e9b949;box-shadow:0 0 14px 2px #ffd76a99}
+.pm-stone.current .pm-spark{width:42px;height:42px}
+.pm-stone.k-book.current{background:none}
+.pm-traveler.p-asleep .pm-zz{right:-14px;top:-24px}
+/* chest stones every five missions (a marker only: the chests themselves come from the store) */
+.pm-chest{position:absolute;right:-16px;top:-14px;width:30px;height:30px;padding:2px;border-radius:50%;background:#fffaf1;box-shadow:0 2px 0 #d9c9a8;pointer-events:none}
+.pm-chest .p-ico{width:100%;height:100%}
+.pm-stone.future .pm-chest{opacity:.85}
+/* phones: the « Paillette est ici » card points at its stone */
+@media (max-width:699px){
+  .pm-card.open::before{content:"";position:absolute;left:-11px;top:50%;width:20px;height:20px;translate:0 -50%;rotate:45deg;background:inherit;border-left:1px solid #e0ad4c;border-bottom:1px solid #e0ad4c;border-radius:0 0 0 4px}
+  .pm-card.done.open::before,.pm-card.future.open::before{border-color:#fffaf0}
+}
+/* landscape: a compact path (rows ≈ 96 px) */
+@media (orientation:landscape) and (max-height:500px){
+  .pm-head{padding:6px 12px;gap:12px;grid-template-columns:48px minmax(0,1fr) auto;margin-bottom:8px}
+  .pm-head>.p-icon-btn{width:48px;height:48px}
+  .pm-head .p-title{font-size:26px}
+  .pm-head .pm-label{display:none}
+  .pm-lumis i{width:18px;height:18px}
+  .pm-worlds-btn{min-height:48px}
+  .pm-trail{padding:40px 8px 16px}
+  .pm-row{min-height:96px}.pm-row.book{min-height:112px}
+  .pm-stone{width:60px;height:52px}.pm-stone.new{width:66px;height:58px}
+  .pm-letter{font-size:30px}
+  .pm-card{min-height:64px;padding:6px 10px 6px 14px}
+  .pm-card strong{font-size:17px}.pm-card small{font-size:13px}
+  .pm-play{width:72px;height:72px}.pm-play svg{width:36px;height:36px}
+  .pm-play.again{width:56px;height:56px}
+  .pm-traveler{width:76px;height:76px;margin-top:-18px}
+  .pm-stone.k-book{width:88px;height:82px}.pm-stone.k-book .pm-pic{width:80px;height:80px}
+}
+/* 15. end of a world: the next world's picture wakes up, Paillette cheers */
+.pm-next-pic{position:relative;display:block;width:96px;height:70px;border-radius:18px;overflow:hidden;border:3px solid #fffdf6;flex:none}
+.pm-next-pic img{position:absolute;inset:0;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;object-fit:cover}
+.pm-next-pic .asleep{opacity:0}
+.pm-nextworld.ceremony .pm-next-pic .asleep{opacity:1;animation:pm-wake 2.2s ease-in-out .9s forwards}
+.pm-nextworld.ceremony{animation:pm-glow 1.6s ease-in-out 1s 2}
+@keyframes pm-wake{to{opacity:0}}
+@keyframes pm-glow{50%{box-shadow:0 5px 0 var(--gold-edge),0 0 0 8px #fff3c4,0 0 30px 10px #ffd76acc;scale:1.04}}
+.pm-traveler.cheer{animation:pm-cheer .55s ease-out 3}
+@keyframes pm-cheer{40%{translate:-50% calc(-100% - 26px)}}
+@media (prefers-reduced-motion:reduce){ .pm-nextworld.ceremony .pm-next-pic .asleep{animation:none;opacity:0} }
+
+/* 4. the seven worlds: a compact hero on sideways phones (two world cards visible) */
+.pm-world-copy strong{line-height:1.08}
+@media (orientation:landscape) and (max-height:500px){
+  .p-worlds .p-topbar{position:fixed;z-index:4;top:8px;left:12px;min-height:0;margin:0}
+  .p-worlds .p-topbar .p-icon-btn{width:48px;height:48px}
+  .pm-hero{grid-template-columns:auto minmax(0,1fr) 90px;gap:14px;min-height:0;height:120px;box-sizing:border-box;padding:10px 18px 10px 70px;margin-bottom:12px;border-radius:26px}
+  .pm-hero-copy{display:contents}
+  .pm-hero .p-title{grid-column:1;font-size:26px;margin:0}
+  .pm-count{position:absolute;left:72px;bottom:12px;margin:0;font-size:14px}
+  .pm-hero .p-title{align-self:start;margin-top:4px}
+  .pm-hero .p-gold-btn{grid-column:2;justify-self:end;min-height:56px;font-size:18px;padding:4px 18px 4px 6px}
+  .pm-hero .p-gold-dot{width:44px;height:44px}
+  .pm-hero-art{grid-column:3;width:90px;max-height:100px}
+  .pm-world{min-height:112px}
+  .pm-worlds{gap:12px}
+}
+/* 6. home: Parents in the corner, the animal drawn, the sleeping Paillette, locked workshops */
+#btnParent{position:fixed;z-index:6;top:max(10px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+.p-home .p-topbar{padding-right:120px}
+.p-avatar-pic{display:block;width:78%;height:78%}
+.p-who .avatar.big{display:grid;place-items:center;background:#fffaf1;padding:0}
+.p-who .avatar.small{display:grid;place-items:center;width:48px;height:48px;padding:0;background:#fffaf1}
+.p-avatars .avatar{display:grid;place-items:center;padding:0}
+.p-avatars .avatar .p-avatar-pic{width:80%;height:80%}
+.p-home .p-hero-art.p-asleep,.p-hero-art.p-asleep{filter:none}
+.p-home-zz{position:absolute;z-index:2;color:#5b56a8;font:700 30px/1 var(--display);pointer-events:none;text-shadow:0 2px 0 #fffaf1}
+.p-home-zz b{font-size:22px;vertical-align:top;margin-left:2px}
+.p-home-zz i{font-style:normal;font-size:16px;vertical-align:top;margin-left:2px;position:relative;top:-14px}
+@media (prefers-reduced-motion:no-preference){ .p-home-zz{animation:float 2.4s ease-in-out infinite} }
+.p-workshop[aria-disabled=true]{opacity:.6;cursor:default}
+.p-workshop[aria-disabled=true] .p-workshop-ico svg,.p-workshop[aria-disabled=true] b{opacity:1}
+.p-workshop-lock{top:8px!important;right:8px!important;width:24px!important;height:24px!important;padding:3px;border-radius:50%;background:#fffaf1;box-shadow:0 1px 0 #d9c9a8;box-sizing:content-box}
+.p-workshop-lock .p-ico{width:100%;height:100%}
+.p-workshop.pm-nope{animation:pm-nope .45s ease}
+@media (orientation:landscape) and (max-height:540px){
+  .p-home .p-topbar{padding-right:0}
+  #btnParent{min-height:44px;padding:4px 16px;font-size:15px}
+  .p-home-card{margin-top:52px}
+  .p-home-card .p-title{font-size:22px}
+}
+/* 7. parents: a painted banner and a round back button */
+.p-parent-banner{position:relative;display:flex;align-items:center;gap:16px;height:120px;margin:-12px -16px 16px;padding:0 20px;border-radius:0 0 28px 28px;
+  background:#cfe3d6 url(../assets/storybook/meadow.jpg) 50% 70%/cover no-repeat;box-sizing:border-box}
+.p-parent-banner h1{margin:0;padding:6px 18px;border-radius:999px;background:#fffaf1;color:var(--plum);font:600 clamp(22px,4.6vw,30px)/1.1 var(--display);box-shadow:0 3px 0 var(--edge)}
+.p-parent-back{width:56px;height:56px}
+.p-test-switch{margin:4px 0 14px}
+
+/* =====================================================================================================================
+ * 14. the ending: two columns on sideways phones, the chest opening big, the wheel as its own moment
+ * ===================================================================================================================== */
+.p-chest{position:relative;flex-direction:column;gap:6px;padding:10px 18px 14px;background:#fff3d9}
+.p-chest-icon{position:relative;width:110px;height:92px;animation:none}
+.p-chest-icon i{position:absolute;inset:0}
+.p-chest-icon .p-ico{width:100%;height:100%}
+.p-chest-lid{transform-origin:12% 44%;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.p-chest.open .p-chest-lid{transform:rotate(-24deg)}
+.p-chest-prize{display:flex;align-items:flex-end;justify-content:center;gap:18px;height:0;overflow:visible;letter-spacing:0;transition:height .5s}
+.p-chest-prize b{display:grid;place-items:center;font-size:96px;line-height:1;opacity:0;scale:.3;translate:0 50px;transition:opacity .4s .25s,scale .6s cubic-bezier(.3,1.6,.5,1) .25s,translate .6s .25s}
+.p-chest-prize b .p-ico{width:120px;height:120px}
+.p-chest.open .p-chest-prize{height:124px}
+.p-chest.open .p-chest-prize b{opacity:1;scale:1;translate:0 0}
+.p-chest.open .p-chest-prize .p-prize-costume{transition-delay:.5s}
+.p-chest-prize{order:-1}
+@media (prefers-reduced-motion:reduce){ .p-chest-prize b,.p-chest-lid{transition:none} }
+.p-end .p-spin-btn{display:grid;place-items:center;flex:none;width:72px;height:72px;margin:0;padding:0;border:0;border-radius:50%;background:#ffe2e9;box-shadow:0 5px 0 #f2b1c2,0 10px 20px #c96b8030;cursor:pointer}
+.p-end .p-spin-btn[hidden]{display:none}
+.p-spin-ico{display:block;width:56px;height:56px}
+@media (prefers-reduced-motion:no-preference){ .p-spin-disc{transform-origin:32px 32px;animation:spin 6s linear infinite} }
+.p-wheel-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:min(520px,100vw);max-width:100vw;height:min(640px,100dvh);max-height:100dvh;padding:16px;border-radius:32px}
+.p-wheel-dialog .wheel-wrap{width:min(340px,70vw,56dvh)}
+.p-wheel-dialog .wheel-disc span{font-size:32px}
+.p-wheel-dialog .prize{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;font:600 26px/1.1 var(--display);color:var(--plum)}
+.p-wheel-dialog .prize-ico{font-size:72px;line-height:1}
+.p-wheel-dialog #wheelClose{margin:0;width:80px;height:80px;min-width:80px;min-height:80px}
+.p-wheel-dialog #wheelClose svg{width:40px;height:40px;margin-left:5px}
+@media (orientation:landscape) and (max-height:540px){
+  .p-wheel-dialog[open]{flex-direction:row;flex-wrap:wrap;width:min(760px,100vw);height:100dvh;border-radius:0}
+  .p-wheel-dialog .p-wheel{display:flex;align-items:center;gap:20px}
+  .p-wheel-dialog .wheel-wrap{width:min(300px,76dvh);margin:0}
+  .p-wheel-dialog .prize-ico{font-size:60px}
+}
+.p-end-actions{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:3;gap:22px!important}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  .p-screen.p-end{min-height:100dvh;padding:12px!important;box-sizing:border-box}
+  .p-end-card{display:grid!important;grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:18px;row-gap:6px;align-items:center;
+    width:min(800px,calc(100vw - 24px));height:min(calc(100dvh - 24px),600px);box-sizing:border-box;padding:14px 20px!important;overflow:hidden;text-align:center}
+  .p-end-card>*{grid-column:auto}
+  .p-end-art{grid-column:1!important;grid-row:1!important;position:static!important;translate:none!important;width:150px!important;justify-self:center;margin:0}
+  .p-end h1{grid-column:1;grid-row:2;margin:0;font-size:34px}
+  .p-end-gems{grid-column:1;grid-row:3;align-self:start;justify-content:center!important;margin:0!important;max-width:none}
+  .p-end-gem{width:18px;height:18px}
+  .p-end-stones{grid-column:2;grid-row:1/span 2;justify-content:center!important;margin:0!important}
+  .p-end-stones .end-today{width:96px;height:86px}
+  .p-end-next .pm-stone{width:64px;height:58px}
+  .p-chest{grid-column:2;grid-row:3;flex-direction:row;margin:0 auto;padding:6px 14px}
+  .p-chest-icon{width:64px;height:54px}
+  .p-chest-prize{order:0;height:auto!important;gap:10px}
+  .p-chest-prize b{font-size:40px}.p-chest-prize b .p-ico{width:52px;height:52px}
+  .p-end-actions{justify-self:end}
+  .p-end-actions{grid-column:2;grid-row:4;justify-content:flex-end!important;gap:18px;margin:0;position:static}
+  .p-end .p-end-house{width:56px;height:56px}
+  .p-next.big.p-end-home{width:80px;height:80px;min-width:80px;min-height:80px;margin:0}
+  .p-next.big.p-end-home svg{width:40px;height:40px}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:541px){
+  .p-end-card{padding:26px 30px!important;column-gap:28px}
+  .p-end-art{width:210px!important}
+  .p-end h1{font-size:48px}
+  .p-end-gem{width:26px;height:26px}
+  .p-end-stones .end-today{width:124px;height:112px}
+  .p-end-next .pm-stone{width:80px;height:72px}
+  .p-chest{flex-direction:column}
+  .p-chest-icon{width:96px;height:80px}
+  .p-chest-prize{order:-1}
+  .p-chest-prize b{font-size:72px}.p-chest-prize b .p-ico{width:96px;height:96px}
+  .p-next.big.p-end-home{width:96px;height:96px;min-width:96px;min-height:96px}
+  .p-next.big.p-end-home svg{width:46px;height:46px}
+  .p-end .p-end-house{width:60px;height:60px}
 }

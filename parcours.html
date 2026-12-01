@@ -7,13 +7,13 @@
 <title>Paillette · 100 missions pour apprendre à lire</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="manifest" href="parcours.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Paillette 100">
+<meta name="apple-mobile-web-app-title" content="Paillette">
 <link rel="preload" href="assets/fonts/Andika-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/parcours.css?v=l3-1">
-<link rel="stylesheet" href="css/parcours-parent.css?v=e2">
-<link rel="stylesheet" href="css/parcours-map.css?v=r2-1">
+<link rel="stylesheet" href="css/parcours.css?v=r3-1">
+<link rel="stylesheet" href="css/parcours-parent.css?v=r3-1">
+<link rel="stylesheet" href="css/parcours-map.css?v=r3-1">
 <script src="js/parcours/support.js?v=e1"></script>
 </head>
 <body class="painted-game parcours">
@@ -42,6 +42,7 @@
     <button id="btnParent" class="p-pill" type="button" aria-label="Espace des parents">Parents</button>
   </header>
   <img src="assets/storybook/paillette-et-caneton.svg" alt="Paillette" class="p-hero-art p-home-mascot">
+  <span id="homeZz" class="p-home-zz" aria-hidden="true" hidden>z<b>z</b><i>z</i></span>
   <section class="p-sheet p-home-card">
     <h1 class="p-title">Joue avec Paillette</h1>
     <button id="btnAdventure" class="p-adventure" type="button">
@@ -113,10 +114,9 @@
     <h1 id="endTitle"></h1>
     <div id="endCrystals" class="p-end-gems" aria-hidden="true"></div>
     <div id="endStrip" class="p-end-stones" hidden></div>
-    <div id="endChest" class="p-chest" hidden><span class="p-chest-icon"></span><span id="endChestText" class="p-chest-prize"></span></div>
-    <button id="endSpin" class="p-next" type="button" hidden>Tourner la roue des cadeaux</button>
-    <div id="endWheel" class="p-wheel" hidden></div>
+    <div id="endChest" class="p-chest" hidden><span class="p-chest-icon"><i class="p-chest-box"></i><i class="p-chest-lid"></i></span><span id="endChestText" class="p-chest-prize"></span></div>
     <div class="p-end-actions">
+      <button id="endSpin" class="p-spin-btn" type="button" hidden aria-label="Tourner la roue des cadeaux"><span class="p-spin-ico" aria-hidden="true"></span></button>
       <button id="endHouse" class="p-icon-btn p-end-house" type="button" data-home aria-label="Retour à la maison"></button>
       <button id="endNext" class="p-next big p-end-home" type="button"></button>
     </div>
@@ -145,15 +145,22 @@
 </main>
 
 <main id="screenParent" data-screen hidden class="p-screen p-card-screen p-parent-screen">
-  <h1>Espace des parents</h1>
+  <header class="p-parent-banner">
+    <button id="parentClose" class="p-icon-btn p-parent-back" type="button" aria-label="Retour au jeu"></button>
+    <h1>Espace des parents</h1>
+  </header>
   <nav class="p-tabs" role="tablist">
     <button data-ptab="week" role="tab" type="button">Ses progrès</button>
     <button data-ptab="settings" role="tab" type="button">Réglages</button>
   </nav>
   <div id="parentBody" class="p-parent-body"></div>
-  <button id="parentClose" class="p-next" type="button">Retour au jeu</button>
 </main>
 
+<!-- The family wheel opens as its own full-screen moment (UX r3 plan, item 14) -->
+<dialog id="wheelDialog" class="p-dialog p-wheel-dialog" aria-label="La roue des cadeaux">
+  <div id="endWheel" class="p-wheel" hidden></div>
+  <button id="wheelClose" class="p-next big p-end-home" type="button" aria-label="Continuer" hidden></button>
+</dialog>
 <dialog id="pauseDialog" class="p-dialog p-pause" aria-label="Pause">
   <div class="p-pause-art" aria-hidden="true"><img src="assets/storybook/paillette-et-caneton.svg" alt=""><span>💤</span></div>
   <button id="pauseResume" class="p-pause-play" type="button" aria-label="Reprendre"><span aria-hidden="true" class="p-ico-slot" data-ico="play"></span></button>
@@ -172,6 +179,6 @@
 <dialog id="grownDialog" class="p-dialog"><div class="grown-gate"></div><div class="grown-body" hidden><h2>Avec un grand</h2><p>Votre enfant lit chaque mot à voix haute. Touchez ✓ quand un mot est bien lu. S’il bloque, lisez-le ensemble : ce n’est pas un test.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></div></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=r2-1"></script>
+<script type="module" src="js/parcours/app.js?v=r3-1"></script>
 </body>
 </html>

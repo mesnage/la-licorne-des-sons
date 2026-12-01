@@ -20,6 +20,3 @@
   Cache-Control: no-cache
 /audio/parcours/*.json
   Cache-Control: no-cache
-/parcours.webmanifest
-  Content-Type: application/manifest+json
-  Cache-Control: public, max-age=300

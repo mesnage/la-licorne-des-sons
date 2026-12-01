@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUTPUT = 'js/parcours/offline-files.js';
 const ENTRY = 'parcours.html';
-const ALWAYS = ['parcours.html', 'parcours.webmanifest', 'favicon.svg', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
+const ALWAYS = ['parcours.html', 'manifest.webmanifest', 'favicon.svg', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
   'audio/parcours/manifest.json', 'audio/parcours/texts.json', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png',
   'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png'];
 const IMAGE = /\.(webp|jpe?g|png|svg|woff2?)$/i;

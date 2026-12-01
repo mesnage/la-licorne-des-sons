@@ -14,7 +14,7 @@ import { logDiag, logSound } from './diag.js';
 import { registerOffline, keepVoices, persistStorage, onOfflineChange } from './offline.js';
 import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
-import { icon, STOP_PICTURES } from './icons.js';
+import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
 import { worldModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, thumb, panorama } from './map.js';
 
 const $ = s => document.querySelector(s);
@@ -60,7 +60,9 @@ window.addEventListener('unhandledrejection', e => logDiag(e.reason?.message || 
 let testOn = false;
 // ?tout (adults, testing only): every mission and workshop open, no daily limit, captions for missing voices
 const ALL = QS.has('tout');
-const testMode = p => ALL || QS.has('test') || p?.settings.captions === true;
+/* UX r3 plan, item 7: test mode only exists in the adults' own progress (?tout, ?test); the parents' « Mode test »
+ * button reloads into it, so the badge never shows on the child's profile (an old « captions » setting is ignored). */
+const testMode = () => ALL || QS.has('test');
 /** Every clip key a built session (mission, training, workshop) needs, plus the shared prompts; optional lines
  * (content.voiceOptional: interface lines, the « pas de son » line) never lock a session. */
 const sessionKeys = session => sessionNeeds(content, session);
@@ -164,6 +166,10 @@ if (window.ResizeObserver) new ResizeObserver(() => {
   if (r && r.height) document.documentElement.style.setProperty('--panel-h', Math.round(innerHeight - r.top) + 'px');
 }).observe(document.getElementById('pPanel'));
 let layoutSideways = !doorsFit(innerWidth, innerHeight);
+/** Sideways phones keep the doors (UX r3 plan, item 9): Paillette, seen from behind, takes at most 45 % of the height
+ * so three signs fit beside her (read by js/meadow/door-signs.js, passed to the crossroads). */
+const syncFork = () => { document.body.dataset.forkHero = innerWidth > innerHeight && innerHeight < 540 ? '0.45' : ''; };
+syncFork(); addEventListener('resize', syncFork);
 addEventListener('resize', () => {
   const now = !doorsFit(innerWidth, innerHeight);
   if (now === layoutSideways) return;
@@ -213,16 +219,23 @@ function wire() {
   $('#homeTired').innerHTML = icon('moon');
   $('#screenHome .p-adv-go').innerHTML = icon('next');
   $('#worldsContinue .p-gold-dot').innerHTML = icon('play');
-  $('#endChest .p-chest-icon').innerHTML = icon('chest');
+  $('#endChest .p-chest-box').innerHTML = icon('chest-box');
+  $('#endChest .p-chest-lid').innerHTML = icon('chest-lid');
+  $('#endSpin .p-spin-ico').innerHTML = WHEEL_ICON;
+  $('#wheelClose').innerHTML = icon('play');
+  $('#wheelClose').addEventListener('click', () => $('#wheelDialog').close());
+  $('#parentClose').innerHTML = icon('back');
   $('#btnAdventure').addEventListener('click', once(() => openMap()));
   $('#btnWorlds').addEventListener('click', once(() => openWorlds()));
-  $('#worldsContinue').addEventListener('click', once(() => { if (!continueBlocked()) startNext(); else if (store.resting()) speak([content.prompts.sleep]); }));
+  // « Continuer mon aventure » does what the home's gold tile does: today's path, Paillette on her stone (item 5)
+  $('#worldsContinue').addEventListener('click', once(() => openMap()));
   // the ending's big ▶ goes back to the path, where Paillette walks to her new stone (a workshop's goes home)
   $('#endNext').addEventListener('click', once(() => (endTarget === 'home' ? home() : openMap(null, { hopFrom: endTarget }))));
   $('#btnParent').addEventListener('click', () => { parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }) }); });
   $('#btnBooks').addEventListener('click', () => books());
   $('#btnRoom').addEventListener('click', () => room());
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
+  $('#screenHome .p-hero-art').addEventListener('load', () => placeZz());
   $('#btnPause').addEventListener('click', () => openPause());
   $('#pauseResume').addEventListener('click', () => resumeFromPause());
   // Escape / the dialog's own close: same as Continuer, unless she chose to stop (the close event comes later)
@@ -245,7 +258,7 @@ function setupScreen() {
   const avatars = $('#setupAvatars'); avatars.replaceChildren();
   let avatar = '🦄';
   ['🦄', '🐻', '🦊', '🐰', '🐼', '🐸'].forEach(a => {
-    const b = el('button', 'avatar' + (a === avatar ? ' on' : ''), a); b.type = 'button';
+    const b = el('button', 'avatar' + (a === avatar ? ' on' : ''), avatarPicture(a) || a); b.type = 'button'; b.setAttribute('aria-label', a);
     b.addEventListener('click', () => { avatar = a; avatars.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
     avatars.append(b);
   });
@@ -292,20 +305,26 @@ function home() {
   paint('#screenHome', w.habitat);
   $('#homeStorage').hidden = store.persistent && !store.problem;
   if (store.problem) $('#homeStorage').textContent = '⚠️ Pour les parents : la progression enregistrée n’a pas pu être lue. Une copie a été gardée : voir Parents › Réglages › Sauvegarde.';
-  $('#homeAvatar').textContent = p.avatar;
+  $('#homeAvatar').innerHTML = avatarPicture(p.avatar) || esc(p.avatar);
   // the gold tile: her world, its stones; « Monde 2 · La Forêt » and the mission's name are for the adult
   $('#homeThumb').src = thumb(w.habitat);
-  $('#homeWorld').textContent = `Monde ${w.n} · ${w.title}`;
+  $('#homeWorld').textContent = `Monde ${w.n} · ${w.name || w.title}`;
   $('#homeMission').textContent = `Mission ${d} · ${m.title}`;
   $('#homeStones').innerHTML = miniStones(w);
   $('#homeTired').hidden = !(tired || voiceless);
   $('#btnAdventure').classList.toggle('asleep', tired || voiceless);
   // a sleeping Paillette says it herself: the child cannot read « Paillette dort » (UX W5)
-  $('#screenHome .p-hero-art').classList.toggle('p-asleep', tired || voiceless);
+  const hero = $('#screenHome .p-hero-art'), asleep = tired || voiceless;
+  hero.classList.toggle('p-asleep', asleep);
+  // UX r3 plan, item 6: really asleep (closed eyes, zZ), never just faded
+  const art = `assets/storybook/${asleep ? 'paillette-dort.svg' : 'paillette-et-caneton.svg'}`;
+  if (!hero.getAttribute('src').endsWith(art.split('/').pop())) hero.src = art;
+  $('#homeZz').hidden = !asleep;
+  if (asleep) requestAnimationFrame(placeZz);
   if (tired && p.welcomed) speak([content.prompts.sleep]);
   workshops(p);
   $('#homeProfiles').replaceChildren(...store.profiles.filter(x => x.id !== p.id).map(x => {
-    const b = el('button', 'avatar small', x.avatar); b.type = 'button'; b.setAttribute('aria-label', 'Changer de joueur');
+    const b = el('button', 'avatar small', avatarPicture(x.avatar) || esc(x.avatar)); b.type = 'button'; b.setAttribute('aria-label', 'Changer de joueur');
     b.addEventListener('click', () => { store.select(x.id); home(); }); return b;
   }));
   $('#homeAudio').hidden = !cov.missing.length;
@@ -317,6 +336,16 @@ function home() {
   drawMap(w.n, model);
   keepAhead();
 }
+
+/** The zZ floats above the sleeping Paillette of the home screen, wherever the layout put her. */
+function placeZz() {
+  const hero = $('#screenHome .p-hero-art'), z = $('#homeZz'), box = $('#screenHome');
+  if (z.hidden || !hero.offsetWidth) return;
+  const h = hero.getBoundingClientRect(), b = box.getBoundingClientRect();
+  z.style.left = Math.round(h.left - b.left + h.width * 0.66) + 'px';
+  z.style.top = Math.round(h.top - b.top - 6) + 'px';
+}
+addEventListener('resize', () => requestAnimationFrame(placeZz));
 
 /* ---------- the path: « Les 7 mondes » and one world's winding path (js/parcours/map.js) ---------- */
 /** Adults' tests open every stone and world (?tout, ?test: their own progress, see ISOLATED). */
@@ -332,17 +361,17 @@ const continueBlocked = () => { const s = dayState(); return s.tired || s.voicel
 let mapWorld = null, mapSelected = null, mapView = null;
 const isPhone = () => innerWidth < 700;
 /** Draws world n's path into the map screen (hidden or shown). */
-function drawMap(n, model = pathModel(), { hopFrom = null } = {}) {
+function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false } = {}) {
   const w = model.find(x => x.n === n) || currentWorld(model);
   if (mapWorld !== w.n) mapSelected = null;
   mapWorld = w.n;
   const p = store.profile, { tired, voiceless } = dayState();
   paint('#screenMap', w.habitat);
   $('#mapLabel').textContent = `Monde ${w.n}`;
-  $('#mapTitle').textContent = w.title;
+  $('#mapTitle').textContent = w.name || w.title;
   $('#mapLumis').innerHTML = lumiStars(w) + `<small class="pm-lumis-n">${w.lumis.on} / ${w.lumis.total} Lumis · ${w.done} / ${w.total} missions</small>`;
   const half = p.current && !p.current.finished && p.current.session?.day && p.current.session.day !== store.nextDay();
-  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, selected: half ? null : mapSelected, hopFrom }, {
+  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, selected: half ? null : mapSelected, hopFrom, ceremony, headHeight: innerHeight < 500 ? 68 : 76 }, {
     onPlay: once(day => {
       const cur = model.find(x => x.n === w.n).stones.find(s => s.day === day);
       if (cur?.status === 'current') { if (continueBlocked()) return speak([content.prompts.sleep]); return startNext(); }
@@ -370,11 +399,33 @@ function drawMap(n, model = pathModel(), { hopFrom = null } = {}) {
 function openMap(n = null, { hopFrom = null } = {}) {
   run = null; stop();
   const model = pathModel();
-  const w = drawMap(n ?? currentWorld(model).n, model);
+  // UX r3 plan, item 15: the last mission of a world was just finished: its path opens on the book, Paillette hops
+  // and the next world's picture wakes up from grey to colour, with « Monde suivant » to go on
+  let ceremony = false;
+  if (n === null && hopFrom) {
+    const fw = model.find(x => x.stones.some(st => st.day === hopFrom));
+    if (fw && fw.state === 'done' && model[fw.n]) { n = fw.n; ceremony = true; }
+  }
+  const w = drawMap(n ?? currentWorld(model).n, model, { ceremony });
   show('screenMap');
-  requestAnimationFrame(() => { mapView?.centre(); if (hopFrom) mapView?.hop(hopFrom); });
+  stickHead();
+  requestAnimationFrame(() => {
+    if (ceremony) { mapView?.ceremony(); setTimeout(() => sfx.fanfare(), 500); return; }
+    mapView?.centre(); if (hopFrom) mapView?.hop(hopFrom);
+  });
   return w;
 }
+/** The map's header stays on top (sticky) and turns compact once the path scrolls (UX r3 plan, item 1). Its lost
+ * height goes into its bottom margin, so the path does not jump while it shrinks. */
+function stickHead() {
+  const head = $('#screenMap .pm-head'); if (!head) return;
+  const stuck = document.body.dataset.pscreen === 'screenMap' && window.scrollY > 8;
+  if (stuck === head.classList.contains('is-stuck')) return;
+  const before = head.offsetHeight;
+  head.classList.toggle('is-stuck', stuck);
+  head.style.marginBottom = stuck ? (14 + before - head.offsetHeight) + 'px' : '';
+}
+addEventListener('scroll', stickHead, { passive: true });
 function openWorlds() {
   run = null; stop();
   const model = pathModel(), w = currentWorld(model), p = store.profile;
@@ -382,7 +433,7 @@ function openWorlds() {
   $('#worldsCount').textContent = `${Math.min(100, Object.keys(p.done).length)} / 100 missions`;
   const blocked = continueBlocked();
   $('#worldsContinue').classList.toggle('asleep', blocked);
-  $('#worldsContinue .p-gold-dot').innerHTML = icon(blocked ? 'moon' : 'play');
+  $('#worldsContinue .p-gold-dot').innerHTML = icon(blocked ? 'moon' : 'next');
   renderWorlds($('#worldsList'), model, { onWorld: n => openMap(n) });
   show('screenWorlds');
 }
@@ -415,9 +466,11 @@ function workshops(p) {
     const open = ALL || workshopOpen(w, p);
     // titles only for the child; a locked workshop is greyed with a drawn padlock (when it opens: parents' area)
     const b = el('button', 'p-workshop' + (open ? '' : ' locked'), `<span class="p-workshop-ico">${illustration(w.icon, 'p-workshop-icon')}</span><b>${w.title}</b>${open ? '' : `<span class="p-workshop-lock">${icon('lock')}</span>`}`);
-    b.type = 'button'; b.disabled = !open; b.dataset.workshop = w.id;
+    b.type = 'button'; b.dataset.workshop = w.id;
+    // a locked workshop answers like a future stone: a little shake and the « boing » (UX r3 plan, item 6)
+    if (!open) b.setAttribute('aria-disabled', 'true');
     b.setAttribute('aria-label', open ? w.title : `${w.title} (après la mission ${w.after})`);
-    b.addEventListener('click', once(() => startWorkshop(w)));
+    b.addEventListener('click', open ? once(() => startWorkshop(w)) : () => { b.classList.remove('pm-nope'); void b.offsetWidth; b.classList.add('pm-nope'); sfx.boing(); });
     return b;
   }));
 }
@@ -551,6 +604,10 @@ async function opening(token, title) {
   renderStep();
 }
 
+/** The family wheel's button: a small drawn wheel that turns slowly (no text for the child). */
+const WHEEL_ICON = '<svg viewBox="0 0 64 64" class="p-ico"><g class="p-spin-disc"><circle cx="32" cy="32" r="26" fill="#fff" stroke="#c96b80" stroke-width="3"/>'
+  + ['#f59ab8', '#ffd25e', '#8cc0e8', '#a6dcb6', '#c9a2ef', '#f7b27a'].map((c, i) => { const a = i * Math.PI / 3, b = (i + 1) * Math.PI / 3; return `<path d="M32 32L${(32 + 24 * Math.sin(a)).toFixed(1)} ${(32 - 24 * Math.cos(a)).toFixed(1)}A24 24 0 0 1 ${(32 + 24 * Math.sin(b)).toFixed(1)} ${(32 - 24 * Math.cos(b)).toFixed(1)}Z" fill="${c}"/>`; }).join('')
+  + '<circle cx="32" cy="32" r="5" fill="#fff" stroke="#c96b80" stroke-width="2"/></g><path d="M32 2l6 9h-12Z" fill="#5b3f73"/></svg>';
 const STORYBOOK = { meadow: 'meadow.jpg', forest: 'forest.webp', jungle: 'jungle.webp', beach: 'beach.webp', ice: 'ice.webp', peluches: 'peluches.webp', fairy: 'fairy.webp' };
 function mountWorld(habitat) {
   // the world's painting shows at once and stays if the live scene cannot load; the scene covers it when painted
@@ -577,9 +634,12 @@ function offerDoors(buttons) {
   if (!worldReady || !world) { if (!run?.walking) calm = true; return false; }
   const doors = doorsFit(innerWidth, innerHeight) && buttons.length > 0 && onDoors(run?.session.steps[run.index]);
   if (doors) signSizes(buttons);
+  // pictures on the door leaves (the story's answers): Paillette's « ? » moves to the left of her head (item 13)
+  document.body.dataset.forkBubble = doors && buttons.some(b => b.classList.contains('p-voice') && b.querySelector('.p-emoji')) ? 'left' : '';
   const placed = world.placeChoices(doors ? buttons : []);
   document.body.classList.toggle('p-has-cards', buttons.length > 0 && !placed);
-  if (!run?.walking) sceneCalm(!placed);
+  // the hook keeps the world alive: its camera settles on Paillette (a still scene keeps the framing of its first frame)
+  if (!run?.walking) sceneCalm(!placed && run?.session.steps[run.index]?.fmt !== 'HOOK');
   requestAnimationFrame(panelState);
   return placed;
 }
@@ -588,19 +648,25 @@ function offerDoors(buttons) {
  * picture counting for two) and --pics (pictures side by side). Presentation only. */
 const graphemes = t => (Intl.Segmenter ? [...new Intl.Segmenter('fr', { granularity: 'grapheme' }).segment(t)].length : [...t].length);
 function signSizes(buttons) {
-  for (const b of buttons) {
+  // one size for the whole crossroads: the three signs read alike, so only their content differs (UX r3 plan, item 13)
+  const sizes = buttons.map(b => {
     const label = b.querySelector('.p-label, .p-opt-label')?.textContent || '';
     const pics = b.querySelector('.p-emoji') ? graphemes(b.querySelector('.p-emoji').textContent) : 0;
-    b.style.setProperty('--sign-n', Math.max(1, graphemes(label) + pics * 2));
-    b.style.setProperty('--pics', Math.max(1, pics));
-  }
+    return { n: Math.max(1, graphemes(label) + pics * 2), pics: Math.max(1, pics) };
+  });
+  const n = Math.max(1, ...sizes.map(x => x.n)), pics = Math.max(1, ...sizes.map(x => x.pics));
+  for (const b of buttons) { b.style.setProperty('--sign-n', n); b.style.setProperty('--pics', pics); }
 }
 /** The bottom panel only shows when it holds something for her (a word, a picture, cards, tiles, an arrow); the
  * bulb is a round button of its own (UX r1 plan, item 9). */
 function panelState() {
   const panel = $('#pPanel'); if (!panel) return;
-  const free = [...panel.querySelectorAll('#pStim > *, #pChoices > *, #pActions > *')].some(n => !n.hasAttribute('data-road-door'));
-  document.body.classList.toggle('p-panel-empty', !free);
+  const doors = document.body.classList.contains('road-choices');
+  // the story's small Paillette is not something for her when the doors carry the answers (UX r3 plan, item 13)
+  const items = [...panel.querySelectorAll('#pStim > *, #pChoices > *, #pActions > *')].filter(n => !n.hasAttribute('data-road-door') && !(doors && n.classList.contains('p-story')));
+  document.body.classList.toggle('p-panel-empty', !items.length);
+  // nothing but the gold ▶ (the hook, an explanation without a letter): no panel, the ▶ floats alone (items 9, 11)
+  document.body.classList.toggle('p-panel-solo', items.length === 1 && items[0].classList.contains('p-arrow'));
 }
 if (window.MutationObserver) new window.MutationObserver(() => requestAnimationFrame(panelState)).observe(document.getElementById('pPanel'), { childList: true, subtree: true, attributes: true, attributeFilter: ['data-road-door'] });
 
@@ -616,7 +682,8 @@ function hud() {
   if (box.dataset.key !== key) {
     box.dataset.key = key;
     box.replaceChildren(...stopsHere.map((s, i) => {
-      const g = el('span', 'stop' + (i === at ? ' cur' : '') + (i < at ? ' past' : ''), `<i class="stop-ico">${icon(STOP_PICTURES[s])}</i><span class="gems"></span>`);
+      const g = el('span', 'stop' + (i === at ? ' cur' : '') + (i < at ? ' past' : '') + (i === at - 1 && box.dataset.ready ? ' cheer' : ''),
+        `<i class="stop-ico">${icon(STOP_PICTURES[s])}<b class="stop-ok">${icon('check')}</b></i><span class="gems"></span><span class="gbar"><i></i></span>`);
       g.setAttribute('aria-label', STOP_LABELS[s]); g.dataset.stop = s;
       return g;
     }));
@@ -625,11 +692,15 @@ function hud() {
     const scored = steps.filter(x => x.stop === g.dataset.stop && x.scored);
     const gems = g.querySelector('.gems');
     if (gems.children.length !== scored.length) gems.replaceChildren(...scored.map(() => el('b', 'gem')));
+    let lit = 0;
     scored.forEach((x, i) => {
       const r = run.results[x.id], on = !!(r && r.ok && !r.assisted), gem = gems.children[i];
       if (on && !gem.classList.contains('on') && box.dataset.ready) gem.classList.add('pop');
-      gem.classList.toggle('on', on);
+      gem.classList.toggle('on', on); lit += on;
     });
+    // phones: one small gauge per stop instead of diamonds too small to see (UX r3 plan, item 8)
+    g.querySelector('.gbar i').style.width = scored.length ? Math.round(100 * lit / scored.length) + '%' : '0%';
+    g.classList.toggle('empty', !scored.length);
   }
   $('#mGems').textContent = run.crystals;
   box.dataset.ready = '1';
@@ -659,6 +730,8 @@ async function renderStep() {
       // a short walk to the next stop (the HUD icon changes; no card, no spoken label); the mission's one comic
       // beat plays during it; never longer than STOP_WALK_MAX
       renderer.clear(); hud(); $('#btnHelp').hidden = true; panelState();
+      // a short wordless cheer: the finished group glows in the bar (CSS) and Paillette is proud before she walks
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) world?.react('proud');
       const token = run;
       run.handlers = { replay: () => {} };
       run.walking = true; sceneCalm(false);
@@ -918,8 +991,14 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
         : `<span class="pm-stone future k-${after.kind.toLowerCase()}">${stoneFace(after)}</span>`}</span>` : '');
     strip.querySelector('.p-mystery')?.addEventListener('click', () => speak([content.prompts.tomorrow, 300, nextCard.s]));
   } else strip.replaceChildren();
-  $('#endChest').hidden = chest === null;
-  if (chest !== null) $('#endChestText').textContent = `${PLUSH[chest % PLUSH.length].split(' ')[0]} ${COSTUMES[chest % COSTUMES.length].split(' ')[0]}`;
+  // the chest opens big: its lid swings, the plush and the costume rise out of it (drawn where art exists)
+  const chestBox = $('#endChest');
+  chestBox.hidden = chest === null; chestBox.classList.remove('open');
+  if (chest !== null) {
+    const plush = PLUSH[chest % PLUSH.length].split(' ')[0], costume = COSTUMES[chest % COSTUMES.length].split(' ')[0];
+    $('#endChestText').innerHTML = `<b class="p-prize-plush">${plush === '🧸' ? icon('teddy') : plush}</b><b class="p-prize-costume">${costume}</b>`;
+    setTimeout(() => chestBox.classList.add('open'), 2000);
+  }
   $('#endSpin').hidden = !spin;
   $('#endWheel').hidden = true;
   $('#endSpin').onclick = once(() => spinWheel());
@@ -940,7 +1019,8 @@ function spinWheel() {
   $('#endSpin').hidden = true;
   if (!r) return;
   const box = $('#endWheel'), n = SEGMENTS.length, slice = 360 / n;
-  box.hidden = false;
+  box.hidden = false; $('#wheelClose').hidden = true;
+  openDialog($('#wheelDialog'));
   const grad = SEGMENTS.map((pz, i) => `${PRIZES[pz].color} ${i * slice}deg ${(i + 1) * slice}deg`).join(',');
   const icons = SEGMENTS.map((pz, i) => {
     const a = (i * slice + slice / 2) * Math.PI / 180;
@@ -952,8 +1032,11 @@ function spinWheel() {
   const target = 360 * 5 + (360 - (r.segment * slice + slice / 2));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(() => { disc.style.transition = reduce ? 'none' : 'transform 3.2s cubic-bezier(.15,.85,.25,1)'; disc.style.transform = `rotate(${target}deg)`; });
-  box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-  setTimeout(() => { const pr = box.querySelector('.prize'); pr.textContent = `${r.prize.icon} ${r.prize.label} !`; pr.hidden = false; sfx.fanfare(); pr.scrollIntoView({ block: 'nearest' }); }, reduce ? 200 : 3400);
+  setTimeout(() => {
+    // the prize in big, then the gold ▶ closes the wheel (the ending's buttons are under it)
+    const pr = box.querySelector('.prize'); pr.innerHTML = `<b class="prize-ico">${r.prize.icon}</b><span>${esc(r.prize.label)} !</span>`; pr.hidden = false; sfx.fanfare();
+    $('#wheelClose').hidden = false;
+  }, reduce ? 200 : 3400);
 }
 
 /* ---------- reading aloud with an adult (F10) ---------- */

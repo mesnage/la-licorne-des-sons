@@ -99,8 +99,10 @@ try:
         for path in ['/curriculum.html?pwa=1', '/curriculum-play.html?pwa=1', '/classic.html?pwa=1', '/index.html?pwa=1']:
             response = page.goto(BASE + path, wait_until='domcontentloaded')
             assert response and response.status == 200, path
+        # one app only (1 Dec): the first curriculum forwards to the 100-mission path
         page.goto(BASE + '/curriculum.html?pwa=1', wait_until='load'); page.wait_for_timeout(1500)
-        assert page.locator('main').count() == 1
+        assert page.url.split('?')[0].endswith('/parcours.html'), page.url
+        assert page.locator('main').count() >= 1
         assert not errors, errors
         browser.close()
 finally:

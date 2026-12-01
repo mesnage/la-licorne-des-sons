@@ -110,7 +110,12 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const extra = el('button', 'p-next', 'Encore une mission aujourd’hui'); extra.type = 'button';
     extra.onclick = () => { store.update(q => { q.extraToday = [...(q.extraToday || []).filter(k => k === dayKey()), dayKey()]; }); extra.textContent = 'D’accord !'; };
     box.append(extra);
-    row('Mode test, pour les adultes seulement : sous-titres et missions dont les voix ne sont pas encore enregistrées', check(s.captions === true, (q, v) => { q.settings.captions = v; }));
+    // UX r3 plan, item 7: the test mode is a separate progress (?test): the page reloads into it, so a parent's test
+    // never changes her missions, her statistics or her prizes, and the « Mode test » badge always means exactly that
+    const testing = /[?&](test|tout)\b/.test(location.search);
+    const tst = el('button', 'p-next p-test-switch', testing ? 'Quitter le mode test (retour à sa progression)' : 'Ouvrir le mode test'); tst.type = 'button';
+    tst.onclick = () => { const u = new URL(location.href); if (testing) { u.searchParams.delete('test'); u.searchParams.delete('tout'); } else u.searchParams.set('test', ''); location.assign(u.href.replace(/test=(&|$)/, 'test$1')); };
+    box.append(el('h3', '', 'Mode test (adultes)'), el('p', 'p-small', 'Pour essayer une mission avant elle : sous-titres, missions dont les voix manquent, tout le chemin ouvert. Le mode test a sa propre progression, séparée de la sienne : rien de ce que vous y faites ne compte pour elle.'), tst);
     box.append(el('h3', '', 'Sons déjà vus à l’école'), el('p', 'p-small', 'Pour ces sons, la mission commence par un petit test : si elle le réussit, l’explication est sautée.'));
     const chips = el('div', 'chips');
     Object.values(content.graphemes).filter(g => g.s && g.day <= 60).sort((a, b) => a.day - b.day).forEach(g => {

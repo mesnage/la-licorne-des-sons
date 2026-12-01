@@ -193,7 +193,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
       base=hud+8+dh*(1+crown)+12;hs=clamp((bottom-base-26)/236,.34,1.5);if(base+hs*236+10>bottom)base=Math.max(hud+dh*.82,bottom-hs*236-10);
       hx=w/2;hy=bottom-8;
     }else{
-      const low=Math.max(bottom,insets.low||0);area=bottom-top;hs=clamp((low-hud-8)/250,.34,1.2);hx=Math.max(70,Math.min(w*.2,hs*150));hy=low-6;
+      const low=Math.max(bottom,insets.low||0);area=bottom-top;hs=clamp((low-hud-8)/250,.34,1.2);if(insets.hero)hs=Math.max(.34,Math.min(hs,h*insets.hero/236));hx=Math.max(70,Math.min(w*.2,hs*150));hy=low-6;
       const left=hx+hs*96,room=w-8-left;slot=room/n;dh=Math.min((area-16)/(1+crown),260);dw=Math.min(dh/1.42,(slot-10)/spread);dh=dw*1.42;
       xs=Array.from({length:n},(_,i)=>left+slot*(i+.5));base=Math.min(bottom-18,top+10+dh*(1+crown)+Math.max(0,(area-dh*(1+crown)-24)*.45));
     }
@@ -289,10 +289,12 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     {const py=m.bottom-12,ps=clamp(Math.min(dh/180,(py-base-14)/205),.42,1.1),px=w-24*ps-Math.max(6,w*.025);
      post=createLanterns({el,parent:live,pole:W.trunk?.hex??'#8a6a52',reduced,burst:(x,y,k)=>burst(x,y,k)});post.setup(lamp.total,lamp.lit);post.place(px,py,ps);}
     // her question
+    // a host may ask for the bubble on the left of her head (pictures on the door leaves: never hide one)
+    const bl=insets.bubbleLeft?-1:1;
     bubble=el('g',{},live);
-    for(const [dx,dy,r] of [[0,0,5],[9,-13,8]])E(bubble,dx,dy,r,r,'#fffaf0',{stroke:'#d9c9b0','stroke-width':1.5});
-    E(bubble,34,-46,30,27,'#fffaf0',{stroke:'#d9c9b0','stroke-width':2});
-    const q=el('text',{x:34,y:-34,'text-anchor':'middle','font-size':38,'font-weight':800,fill:'#b9506b','font-family':'ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif'},bubble);q.textContent='?';
+    for(const [dx,dy,r] of [[0,0,5],[9,-13,8]])E(bubble,dx*bl,dy,r,r,'#fffaf0',{stroke:'#d9c9b0','stroke-width':1.5});
+    E(bubble,34*bl,-46,30,27,'#fffaf0',{stroke:'#d9c9b0','stroke-width':2});
+    const q=el('text',{x:34*bl,y:-34,'text-anchor':'middle','font-size':38,'font-weight':800,fill:'#b9506b','font-family':'ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif'},bubble);q.textContent='?';
     const fx=el('g',{},svg);
     if(guest){guest.gx=tall?Math.max(44,hx-hs*150):hx+hs*124;guest.gy=tall?hy-hs*84:hy-hs*34;guest.gs=hs*(guest.small?1.3:1);}
     root.sparks=fx;clock=was?.clock??0;shown=was?.shown??0;if(was){hero.look=was.look;chosen=was.chosen&&doors[was.chosen.i]?was.chosen:null;}pose(0);
@@ -340,7 +342,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     h.ears.forEach((e,i)=>e.setAttribute('transform',`rotate(${r1((i?1:-1)*(fl*(i?1:.4)+look*6*(i?-1:1))+(h.no>0?(i?1:-1)*16:0)+(i?1:-1)*rear)} ${i?24:-24} -196)`));
     // thought bubble pops in, bobs, and goes once she has decided
     const bs=chosen?Math.max(0,1-chosen.t*5):ease(clamp(shown*1.4-.3));
-    bubble.setAttribute('transform',`translate(${r1(x+34*s)} ${r1(y-228*s+(reduced?0:Math.sin(T*2.2)*3))}) scale(${(bs*Math.max(.8,s)).toFixed(3)})`);
+    bubble.setAttribute('transform',`translate(${r1(x+(insets.bubbleLeft?-34:34)*s)} ${r1(y-228*s+(reduced?0:Math.sin(T*2.2)*3))}) scale(${(bs*Math.max(.8,s)).toFixed(3)})`);
     // duckling looks up at her and bounces along
     const dk=duck,dj=dk.hop>=0?Math.sin(Math.PI*dk.hop)*26:0;if(dk.hop>=0){dk.hop+=dt/.45;if(dk.hop>=1)dk.hop=-1;}
     const side=dk.x<h.x?1:-1;
@@ -360,7 +362,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
   }
   return {
     get visible(){return visible;},life,
-    setInsets(next){const same=next.top===insets.top&&next.hud===insets.hud&&next.bottom===insets.bottom&&next.low===insets.low;insets={...next};if(!same&&visible&&!chosen)build(true);},
+    setInsets(next){const same=next.top===insets.top&&next.hud===insets.hud&&next.bottom===insets.bottom&&next.low===insets.low&&(next.hero||0)===(insets.hero||0)&&!!next.bubbleLeft===!!insets.bubbleLeft;insets={...next};if(!same&&visible&&!chosen)build(true);},
     setGuests(list){guests=list;},
     /** The stop's lantern post: `total` lanterns, `lit` already lit (no animation). */
     lanterns(total,lit=0){lamp={total,lit};post?.setup(total,lit);},

@@ -64,7 +64,8 @@ export function lumiStars(world) {
 /** What a stone shows: its letter once a new sound is woken up, a picture for the other missions. */
 export function stoneFace(stone, { big = false } = {}) {
   if (stone.kind === 'NEW' && stone.status === 'done' && stone.letter) return `<b class="pm-letter${stone.letter.length > 2 ? ' long' : ''}">${esc(stone.letter)}</b>`;
-  if (stone.kind === 'NEW') return stone.status === 'done' ? icon('sparkle', 'pm-pic') : `<b class="pm-mystery">?</b>`;
+  // today's new sound: a drawn spark on the gold-pink stone (the grey « ? » stays for the sounds to come)
+  if (stone.kind === 'NEW') return stone.status === 'done' || stone.status === 'current' ? icon('sparkle', 'pm-pic' + (stone.status === 'current' ? ' pm-spark' : '')) : `<b class="pm-mystery">?</b>`;
   return icon(stone.picture, 'pm-pic' + (big ? ' big' : ''));
 }
 
@@ -74,12 +75,12 @@ export function renderWorlds(host, model, { onWorld }) {
     const asleep = !w.open;
     const card = el('button', `pm-world ${w.state}${asleep ? ' locked' : ''}`);
     card.type = 'button'; card.disabled = asleep; card.dataset.world = w.n;
-    card.setAttribute('aria-label', `Monde ${w.n} : ${w.title}${asleep ? ' (pas encore)' : ''}`);
+    card.setAttribute('aria-label', `Monde ${w.n} : ${w.name || w.title}${asleep ? ' (pas encore)' : ''}`);
     const badge = w.state === 'done' ? `<span class="pm-badge done">${icon('book')}</span>`
       : asleep ? `<span class="pm-badge lock">${icon('lock')}</span>` : '';
     const here = w.state === 'current' ? '<span class="pm-here" aria-hidden="true"></span>' : '';
     card.innerHTML = `<span class="pm-thumb"><img src="${thumb(w.habitat, asleep)}" alt="" loading="lazy" decoding="async">${badge}${here}</span>
-      <span class="pm-world-copy"><span class="pm-label">Monde ${w.n}</span><strong>${esc(w.title)}</strong>${miniStones(w)}<small>${w.done} / ${w.total} missions</small></span>`;
+      <span class="pm-world-copy"><span class="pm-label">Monde ${w.n}</span><strong>${esc(w.name || w.title)}</strong>${miniStones(w)}<small>${w.done} / ${w.total} missions</small></span>`;
     card.addEventListener('click', () => onWorld(w.n));
     return card;
   }));
@@ -119,7 +120,8 @@ export function renderPath(host, world, model, opts, handlers) {
       const shape = `M ${stop} 0 C ${stop} 52 ${nextStop} 48 ${nextStop} 100`;
       li.insertAdjacentHTML('beforeend', `<div class="pm-road${s.status === 'done' ? ' walked' : ''}" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${shape}"/><path d="${shape}"/></svg></div>`);
     }
-    const stone = el('button', `pm-stone k-${s.kind.toLowerCase()} ${s.status}${s.kind === 'NEW' ? ' new' : ''}`, stoneFace(s) + `<small class="pm-num">${s.day}</small>`);
+    const chest = s.day % 5 === 0 && s.kind !== 'BOOK' ? `<i class="pm-chest${s.status === 'done' ? ' open' : ''}" aria-hidden="true">${icon(s.status === 'done' ? 'chest-open' : 'chest')}</i>` : '';
+    const stone = el('button', `pm-stone k-${s.kind.toLowerCase()} ${s.status}${s.kind === 'NEW' ? ' new' : ''}`, stoneFace(s) + `<small class="pm-num">${s.day}</small>` + chest);
     stone.type = 'button'; stone.dataset.day = s.day;
     stone.setAttribute('aria-label', `Mission ${s.day} : ${s.title} · ${opts.open && s.status === 'future' ? 'À tester' : STATUS[s.status]}`);
     stone.addEventListener('click', () => {
@@ -150,7 +152,8 @@ export function renderPath(host, world, model, opts, handlers) {
   if (finished && nextWorld) {
     const li = el('li', 'pm-row pm-arrival');
     li.style.setProperty('--stop', '50%');
-    const go = el('button', 'pm-nextworld', `<img src="${thumb(nextWorld.habitat)}" alt=""><span><small>Monde suivant</small><strong>${esc(nextWorld.title)}</strong></span>${icon('next', 'pm-go')}`);
+    // the next world's picture wakes up from grey to colour when the world has just been finished (the ceremony)
+    const go = el('button', 'pm-nextworld' + (opts.ceremony ? ' ceremony' : ''), `<span class="pm-next-pic"><img src="${thumb(nextWorld.habitat, true)}" alt="" class="asleep"><img src="${thumb(nextWorld.habitat)}" alt="" class="awake"></span><span><small>Monde suivant</small><strong>${esc(nextWorld.name || nextWorld.title)}</strong></span>${icon('next', 'pm-go')}`);
     go.type = 'button'; go.addEventListener('click', () => handlers.onNextWorld(nextWorld.n));
     li.append(go); list.append(li);
   }
@@ -159,12 +162,22 @@ export function renderPath(host, world, model, opts, handlers) {
   return {
     traveler,
     /** Brings today's stone into the middle of the screen (no animation: the map opens on it). */
-    centre() {
-      const row = travelerRow || list.querySelector('.pm-row.current');
+    centre(target = null) {
+      const row = target || travelerRow || list.querySelector('.pm-row.current');
       if (!row) return;
+      // the middle of what the sticky header leaves free (its compact height), a little low for Paillette's head
+      const head = opts.headHeight || 72;
       const r = row.getBoundingClientRect();
-      const y = window.scrollY + r.top + r.height / 2 - window.innerHeight * 0.55;
+      const y = window.scrollY + r.top + r.height / 2 - (head + (window.innerHeight - head) * 0.56);
       window.scrollTo(0, Math.max(0, y));
+    },
+    /** End of a world (UX r3 plan, item 15): the path scrolls to the book, Paillette hops, the next world wakes up. */
+    ceremony() {
+      const arrival = list.querySelector('.pm-arrival');
+      if (!arrival) return;
+      this.centre(arrival);
+      traveler.classList.remove('hello'); void traveler.offsetWidth; traveler.classList.add('hello', 'cheer');
+      setTimeout(() => traveler.classList.remove('cheer'), 1800);
     },
     /** Paillette walks from yesterday's stone to today's (transform only, ≤ 1.4 s; nothing in reduced motion). */
     hop(fromDay) {

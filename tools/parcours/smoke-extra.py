@@ -22,7 +22,7 @@ with sync_playwright() as p:
     time.sleep(0.6)
     # no starting game: the home screen comes straight after the setup, with the four workshops visible
     report['home_after_setup'] = page.evaluate("() => document.body.dataset.pscreen")
-    report['workshops'] = page.evaluate("() => [...document.querySelectorAll('#homeWorkshops .p-workshop')].map(b => b.dataset.workshop + (b.disabled ? ':locked' : ':open'))")
+    report['workshops'] = page.evaluate("() => [...document.querySelectorAll('#homeWorkshops .p-workshop')].map(b => b.dataset.workshop + (b.getAttribute('aria-disabled') === 'true' ? ':locked' : ':open'))")
     report['welcomed'] = page.evaluate("() => window.__parcours.store.profile.welcomed === true")
     page.evaluate("() => { window.__parcours.store.update(p => { for (let d = 1; d <= 20; d++) p.done[d] = { at: Date.now() }; }); document.querySelector('[data-home]').click(); }")
     time.sleep(0.5)

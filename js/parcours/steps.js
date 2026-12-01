@@ -19,7 +19,8 @@ const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4
 const DOOR = '<svg class="p-door-icon" viewBox="0 0 40 52" aria-hidden="true"><path d="M4 51V20a16 16 0 0 1 32 0v31z" fill="var(--tone)" stroke="var(--tone-d)" stroke-width="3"/><path d="M13 51V24a7 7 0 0 1 14 0v27" fill="none" stroke="var(--tone-d)" stroke-width="2" opacity=".5"/><circle cx="29" cy="34" r="2.8" fill="#f6d36b"/></svg>';
 /** First child of every answer: holds the right / wrong icon, and keeps the door-sign fit decision on the count. */
 const MARK = '<i class="p-mark" aria-hidden="true"></i>';
-const ARROW = '<b aria-hidden="true">➜</b>';
+/** The child's « go on »: the round gold ▶ of the path and of the ending (UX r3 plan, item 10). */
+const ARROW = '<svg class="p-arrow-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 12.5c0-3 3.2-4.9 5.8-3.4l26 16.6c2.4 1.5 2.4 5 0 6.6l-26 16.6C25.2 50.4 22 48.5 22 45.5Z" fill="currentColor"/></svg>';
 /** After the last tile, time for her to say the word before she can hear it (ms). */
 export const BLEND_PAUSE = 2000;
 
@@ -65,8 +66,8 @@ export function createRenderer(ctx) {
   function enableLater(b, ms) { b.disabled = true; const t = setTimeout(() => { b.disabled = false; b.classList.add('p-ready'); }, ms); return t; }
 
   /** Answer buttons that choose at once (letters, pictures, thumbs…). */
-  function makeChoices(step, { listenFirst = false, big = false } = {}) {
-    if (listenFirst) return voiceChoices(step);
+  function makeChoices(step, { listenFirst = false, big = false, lead = null } = {}) {
+    if (listenFirst) return voiceChoices(step, lead);
     const buttons = step.options.map(o => {
       const count = !o.pic && /^(.)\1*$/u.test(o.label || '') && [...(o.label || '')].length > 2;
       const b = el('button', 'p-choice' + (o.pic ? ' p-pic' : '') + (big ? ' p-big' : '') + (count ? ' p-count' : ''));
@@ -87,13 +88,14 @@ export function createRenderer(ctx) {
    * (no doors: sideways phones) each option is one card in a row of three: a tap plays it, a second tap on the card
    * just heard chooses it. */
   let explained = false;
-  function voiceChoices(step) {
+  function voiceChoices(step, lead = null) {
     const heard = new Set();
     let lit = null;
     const wraps = step.options.map((o, i) => {
       const w = el('div', `p-choice p-voice tone-${i % 4}` + (o.pic ? ' p-pic' : ''));
       w.dataset.id = o.id; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Réponse ' + (i + 1));
-      const hear = el('button', 'p-hear', `${SPEAKER}<i class="p-heard" aria-hidden="true"></i>`); hear.type = 'button';
+      // each door keeps its own coloured dot (« le son rose »), on the sign and on the card
+      const hear = el('button', 'p-hear', `<i class="p-dot" aria-hidden="true"></i>${SPEAKER}<i class="p-heard" aria-hidden="true"></i>`); hear.type = 'button';
       hear.setAttribute('aria-label', 'Écouter la réponse ' + (i + 1));
       const face = (o.pic ? `<span class="p-emoji">${o.pic}</span>` : '') + (o.label ? `<span class="p-opt-label">${esc(o.label)}</span>` : '');
       const pick = el('button', 'p-pick', DOOR + `<span class="p-pick-ear" aria-hidden="true">${SPEAKER}</span>` + face); pick.type = 'button';
@@ -121,6 +123,24 @@ export function createRenderer(ctx) {
       return w;
     });
     ctx.doors(wraps);
+    // UX r3 plan, item 13: after the instruction the three answers are heard one after the other, each door lighting
+    // up while its answer plays and keeping its « heard » mark; a tap (or any other speech) stops the sequence
+    if (lead) {
+      (async () => {
+        if (!await speak(lead)) return;
+        for (const [i, w] of wraps.entries()) {
+          if (current !== step || !w.isConnected) return;
+          const o = step.options[i];
+          heard.add(o.id); lit = o.id; w.classList.add('heard');
+          wraps.forEach(x => { x.classList.toggle('playing', x === w); x.classList.toggle('lit', x === w); });
+          const done = await speak([i ? 350 : 250, o.audio], { secret: true });
+          w.classList.remove('playing');
+          if (!done) return;
+        }
+        if (current === step) wraps.forEach(x => x.classList.remove('lit'));
+        lit = null;
+      })();
+    }
     return wraps;
   }
   /** The first spoken-options question of a session says how it works (listen with the speaker, choose a door). */
@@ -167,8 +187,10 @@ export function createRenderer(ctx) {
       const go = continueButton('J’ai compris');
       const show = () => { big?.classList.remove('p-later'); refit(); };
       (bridge ? speak([bridge]).then(show) : Promise.resolve(show()))
-        .then(() => (stim.isConnected && current === step ? speak([step.model?.a, 400, snd, 600, snd]) : null))
-        .then(() => { modelDone = true; go.classList.add('p-ready'); });
+        .then(() => (stim.isConnected && current === step ? speak([step.model?.a, 400]) : null))
+        // UX r3 plan, item 10: the letter lights up while its sound is said (twice), then rests
+        .then(said => { if (!said || current !== step) return null; big?.classList.add('p-saying'); return speak([snd, 600, snd]); })
+        .then(() => { big?.classList.remove('p-saying'); modelDone = true; go.classList.add('p-ready'); });
       return { replay: () => speak([...(bridge ? [bridge, 300] : []), step.model?.a]) };
     },
     F1(step) {
@@ -240,15 +262,13 @@ export function createRenderer(ctx) {
     },
     F5(step) {
       stim.append(el('div', 'p-read', wordHTML(step.word)));
-      makeChoices(step, { listenFirst: true });
-      speak(voiceIntro(step));
+      makeChoices(step, { listenFirst: true, lead: voiceIntro(step) });
       return { replay: () => speak([prompts[step.prompt], 300, prompts.ui_listen]), help: () => blendHelp(step.word) };
     },
     F7(step) { const r = R.F5(step); stim.querySelector('.p-read')?.classList.add('p-invented'); return r; },
     F8(step) {
       stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(step.sentence.t)}</span>`));
-      makeChoices(step, { listenFirst: true });
-      speak(voiceIntro(step));
+      makeChoices(step, { listenFirst: true, lead: voiceIntro(step) });
       return { replay: () => speak([prompts.f8, 300, prompts.ui_listen]) };
     },
     F8P(step) {
@@ -272,8 +292,15 @@ export function createRenderer(ctx) {
       let wipe = 0;
       // the « take back » arrow sits next to the word being built (like a backspace), not below the stones
       const undo = el('button', 'p-undo', '<b aria-hidden="true">↶</b>'); undo.type = 'button'; undo.setAttribute('aria-label', 'Enlever');
-      const top = el('div', 'p-build-top'); top.append(undo);
-      stim.append(top, slots);
+      // UX r3 plan, item 12: what to write comes first (the word to hear, its picture if it has one); the take-back
+      // arrow sits right of the boxes, like a backspace
+      const top = el('div', 'p-build-top');
+      const hearWord = el('button', 'p-listen p-build-hear', SPEAKER + (step.word?.pic ? `<span class="p-emoji">${step.word.pic}</span>` : '')); hearWord.type = 'button';
+      hearWord.setAttribute('aria-label', 'Écouter le mot');
+      hearWord.addEventListener('click', () => speak([step.word.a]));
+      top.append(hearWord);
+      const row = el('div', 'p-build-row'); row.append(slots, undo);
+      stim.append(top, row);
       choices.append(pool);
       const show = list => [...slots.children].forEach((s, i) => { s.textContent = list[i] || ''; s.classList.toggle('filled', !!list[i]); s.classList.toggle('p-multi', (list[i] || '').length > 1); });
       const refresh = () => {
@@ -311,9 +338,8 @@ export function createRenderer(ctx) {
       stim.append(el('div', 'p-story', `<img src="assets/storybook/paillette-et-caneton.svg" alt="">`));
       // spoken options, as in every « listen to three » item: heard on the door's sign, chosen with the door (she
       // cannot read them, so the written answer stays off the child's screen)
-      makeChoices({ ...step, options: step.options.map(o => ({ ...o, label: '' })) }, { listenFirst: true });
       const first = !explained; explained = true;
-      speak([prompts.story, 300, step.narr.a, 600, step.q.a, ...(first ? [300, prompts.ui_listen] : [])]);
+      makeChoices({ ...step, options: step.options.map(o => ({ ...o, label: '' })) }, { listenFirst: true, lead: [prompts.story, 300, step.narr.a, 600, step.q.a, ...(first ? [300, prompts.ui_listen] : [])] });
       return { replay: () => speak([step.narr.a, 500, step.q.a]) };   // the 👂 tells the story again
     },
     VOCAB(step) {

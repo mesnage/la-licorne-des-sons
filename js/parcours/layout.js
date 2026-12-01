@@ -4,8 +4,9 @@
 /** Formats whose answers are pictures, letters, thumbs or voices: the crossroads doors when the screen has room. */
 export const DOOR_FORMATS = new Set(['F1', 'F2', 'F4', 'F5', 'F7', 'F8', 'F8P', 'F9', 'VOCABR', 'STORY']);
 
-/** Sideways phones keep the panel on the right, and phones under 360 px would get signs smaller than a finger. */
-export const doorsFit = (w, h) => !(w > h && h < 540) && w >= 360;
+/** Phones under 360 px would get signs smaller than a finger: cards there. Sideways phones keep the doors, beside a
+ * smaller Paillette (UX r3 plan, item 9: app.js caps her height, the word sits under the doors). */
+export const doorsFit = (w, h) => w >= 360;
 
 /** True when this step's answers belong on the doors (two or three options of a door format). */
 /* Pictures of a whole scene (F8P, three emoji) shrink to the sign's width (app.js signSizes, --pics) instead of

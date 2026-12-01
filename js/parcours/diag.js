@@ -1,7 +1,9 @@
 /* The last errors of the page and the last sound failures (kept on the device, shown in the parents' area to send
  * with a bug report; nothing leaves the device by itself). */
-const DIAG_KEY = 'licorne.parcours.diag';
-const SOUND_KEY = 'licorne.parcours.sound';
+// the adults' test mode (?tout, ?test) keeps its own journal (UX r3 plan, item 7)
+const TEST = typeof location !== 'undefined' && /[?&](test|tout)\b/.test(location.search) ? '.test' : '';
+const DIAG_KEY = 'licorne.parcours.diag' + TEST;
+const SOUND_KEY = 'licorne.parcours.sound' + TEST;
 function read(key) {
   try { const list = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(list) ? list : []; } catch (e) { return []; }
 }

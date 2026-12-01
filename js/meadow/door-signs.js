@@ -58,7 +58,10 @@ export function createDoorSigns(doc,currentScene){
       top:Math.round(header?header.bottom:h*.08),
       hud:Math.round(counter&&counter.top<h*.4?counter.bottom:0),
       bottom:Math.round(panel&&panel.top>h*.4?panel.top:h*.8),
-      low:beside?Math.round(note&&note.top>h*.5?note.top-4:h-8):0
+      low:beside?Math.round(note&&note.top>h*.5?note.top-4:h-8):0,
+      // a host may cap Paillette's height on short screens (fraction of the height; the parcours on sideways phones)
+      hero:Number(body?.dataset?.forkHero)||0,
+      bubbleLeft:body?.dataset?.forkBubble==='left'
     });
   }
   const onResize=()=>{countdown=0;if(offered.length)arrange();};

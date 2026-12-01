@@ -62,7 +62,7 @@ Scoped styles: `css/words.css`. Do not use the original `.lvl` class for new lev
 Browser checks decode the real recordings. Listen on real iPad/Safari before release.
 
 Every completed game earns one spin: the five 20-step phonics modes and all 10-question word/sentence/typo activities.
-The wheel has six equal segments: chocolate twice, candies twice, ten minutes of TV once and one piggy-bank coin once. There is no in-app cash balance or withdrawal. The version-2 record under licorne.rewards.v1 keeps pending spins and new counts; old stories/unicorn wins stay separate in earlier so they are never relabeled as TV or coins. Original five-prize coin counts are retained, without restoring the old cash balance.
+The wheel has ten equal segments (`SEGMENTS` in js/reward-store.js): one piggy-bank coin five times, chocolate twice, candies twice and ten minutes of TV once. There is no in-app cash balance or withdrawal. The version-2 record under licorne.rewards.v1 keeps pending spins and new counts; old stories/unicorn wins stay separate in earlier so they are never relabeled as TV or coins. Original five-prize coin counts are retained, without restoring the old cash balance.
 
 Phonics vocabulary: 58 graphemes and 495 unique illustrated words; 641 recorded prompts, including all alphabet
 consonants plus Y, CH and Ç. The word module reuses the SAME #scene through js/words/journey.js, mapping ten
@@ -72,6 +72,7 @@ do not mount a second world with duplicate SVG gradient IDs. Words retain retry 
 ## Main Phaser adventure
 `index.html` now serves the Phaser 4.2.1 adventure for all modules on prototype/immersive-worlds. `prototype.html`
 is a compatibility redirect; `classic.html` holds the old interface for engine-failure recovery only.
+`curriculum.html` and `curriculum-play.html` now only redirect to the 100-mission path (`parcours.html`, ?tout/?test kept); one manifest (`manifest.webmanifest`) for the whole game.
 The seven themes change every ten crystals, with a protected refuge at five. Mistakes roll back only to that refuge
 or the current world's start. Completed-world variety is persisted in licorne.adventure.v1 across modules.
 AdventureSession tracks unique question credit, so replaying lost crystals cannot inflate mastery or reward spins.
