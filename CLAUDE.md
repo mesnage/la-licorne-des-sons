@@ -366,6 +366,20 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   Held glides: `glides-plan.json` carries `source: tts|assembled` per glide (owner's A/B choice, kept by the build;
   default the Robin TTS take `RB:<spec>` unless `content_blend.TTS_HEARD_WRONG`); glides.py still assembles all of them.
   The weak syllable blends have new texts (`content_blend.REDO_P5`, held vowels « laaa… paaain »): new takes.
+- **Review p6 rules (missions 1-30, `validate.py` + `session_check.mjs`, run by `build_runtime.py` and `review.test.mjs`).**
+  Reading before spelling: three voices on day 4, dictation on day 5 (`FORMAT_FROM`). From mission 4 every mission has
+  at least three scored items where she reads a real word or sentence (`isRealReading`; with a, i, l the voices may use
+  r and o, she only hears them); from mission 7 no scored reading target comes back the next day (`notAround`: random
+  extras and the wake-up's word avoid yesterday's and tomorrow's words); a sentence read, counted or shown with a gap is
+  not met again within three missions (books apart), and a sentence counted aloud is never the one read after it; the
+  wake-up never counts a sentence again. A word given voices in the content (`vfoils`, or `voiced` when the build
+  chooses them) is read with them, never blended first. Voices are one sound away; only a two-sound word may be heard
+  in the other order (« il » / « li », never « lové » for « vélo »). A name in the opening acts in the story;
+  « ___ a ri » in two missions a world at most; the same blend seven missions apart at least; held glides from mission 3
+  (« llllliiii » → lit); papa is 🐻 and Papi 🐻👓 everywhere. Held-vowel blend texts never split a digraph
+  (`content_blend.REDO_P6`: « laaa… pain », « ééé… lééé… fant »). Seeds: sessions of 1-30 DO vary with the seed (the
+  wake-up, extra items, choice order); `dossier.mjs` used to pass the seed as the learner, so every dossier showed seed 1.
+  New invented foils get their `pron.json` line from their tiles (listen to them with the others).
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

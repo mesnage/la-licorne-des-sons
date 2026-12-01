@@ -32,6 +32,9 @@ SCENES = {
     'Le chou a roulé sur le sol.': ('🥬⤵️🌱', ['🐺⤵️🌱', '🥬⤵️🌊']),
     'Le cheval a lavé le vélo.': ('🐴🧼🚲', ['🦙🧼🚲', '🐴🧼🥬']),
     'Lulu a lu et Momo a ri.': ('🧸' + LIT + ' 🐤' + RIT, ['🧸' + LIT + ' 🦔' + RIT, '🧸' + RIT + ' 🐤' + RIT]),
+    # review p6: M25, Lulu reads the message twice (« a ri » twice a world); M29, Papa Ours misses his fish
+    'Lulu a lu et relu.': ('🧸' + LIT + LIT, ['🐞' + LIT + LIT, '🧸' + RIT + LIT]),
+    'Papa a loupé !': ('🐻🐟💦', ['🐻👓🐟💦', '🐻😂']),
     'Momo est sur le vélo.': ('🐤🚲', ['🧸🚲', '🐤🥬']),
     'Papa est sur le vélo.': ('🐻🚲', ['🐤🚲', '🐻🥬']),
     # review p3: Papi Ours is a bear with glasses (👴 showed a man); Papa Ours is the bear without them

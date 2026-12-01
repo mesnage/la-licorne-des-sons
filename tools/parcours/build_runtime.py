@@ -425,6 +425,9 @@ for m in V.MISSIONS:
             it['picFoils'], fl, blind = pic_foils(w, m['new'] if m['kind'] == 'NEW' else None)
             it['picDiag'] = {'fl': fl, 'new': blind}
         it['gpc'] = bool(m['kind'] == 'NEW' and skill_tiles(w, m['new']))   # carries the sound this mission teaches
+        # review p6: a word given its two voices in the content is read with them (session.js: not blended first)
+        if d <= 30 and (w.rstrip('+') in m.get('voiced', []) or len(m.get('vfoils', {}).get(w.rstrip('+'), [])) >= 2):
+            it['voiced'] = True
     story = []
     for s in m['story']:
         clean = s.replace('+', '')
@@ -631,3 +634,10 @@ pics = [w for m in missions_out for w in m['words'] if w['pic']]
 print('words with pictures', len(pics), 'of', sum(len(m['words']) for m in missions_out))
 print('sentences with a picture key word', sum(1 for m in missions_out for x in m['story'] if x['pic']), 'of', sum(len(m['story']) for m in missions_out),
       '| missions from 15 with one', sum(1 for m in missions_out if m['day'] >= 15 and any(x['pic'] for x in m['story'])))
+# review p6: the rules of missions 1-30 that only built sessions show (three real reading items from mission 4, nothing
+# read the day before, no sentence again within three missions, voices one sound away): node session_check.mjs
+import subprocess as _sp
+_r = _sp.run(['node', os.path.join(HERE, 'session_check.mjs')], capture_output=True, text=True)
+print(_r.stdout.strip() or _r.stderr.strip())
+if _r.returncode:
+    sys.exit(1)

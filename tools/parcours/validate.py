@@ -660,8 +660,8 @@ for m in MISSIONS:
         if word == 'renard':
             errors.append(f'D{d:03d} « renard » is not blended (schwa and final r)')
         if '~' in spec:
-            if d < 5:
-                errors.append(f'D{d:03d} held glides start in mission 5 (their own format day)')
+            if d < 3:   # review p6: from the day of l, the first continuous consonant (« llllliiii » -> lit, M3)
+                errors.append(f'D{d:03d} held glides start in mission 3 (the first continuous consonant)')
             for chunk in spec.split('-'):
                 parts = chunk.split('~')
                 for g in parts:
@@ -698,8 +698,9 @@ for m in MISSIONS:
         if strip(w.rstrip('+')).lower() in later_vocab:
             errors.append(f'D{d:03d} « {w} » is read before the mission whose word of the day it is')
 for w, days in targets.items():
-    if len(days) > 2 or any(b - a < 2 for a, b in zip(days, days[1:])):
-        errors.append(f'blending « {w} » in missions {days}: at most twice in 1-30, never two missions in a row')
+    # review p6: the same blend comes back seven missions apart at least (« mai… son » M3 -> M9 was yesterday's clip)
+    if len(days) > 2 or any(b - a < 7 for a, b in zip(days, days[1:])):
+        errors.append(f'blending « {w} » in missions {days}: at most twice in 1-30, seven missions apart at least')
 for d in range(1, 31):
     seen_here = fillers.get(d, [])
     for w in set(seen_here):
@@ -715,8 +716,8 @@ for m in MISSIONS[:30]:
         _read_in.setdefault(strip(w.rstrip('+')).lower(), []).append(m['day'])
 if len(_read_in.get('salami', [])) > 2:
     errors.append(f"« salami » is read in missions {_read_in['salami']} (twice at most)")
-if _emoji.get('papa') == '👨':
-    errors.append('papa is Papa Ours: never the picture of a man')
+if _emoji.get('papa') != '🐻':   # review p6: one picture of Papa Ours everywhere (the word, the scenes, the story)
+    errors.append('papa is Papa Ours: its picture is 🐻')
 
 # ---- review p3 (missions 1-30): pace, blending with the day's letter, bridges that give nothing away, hooks resolved,
 # invented words that sound like no real word, dictation tiles, the word « briller »
@@ -899,6 +900,39 @@ for m in MISSIONS[:30]:
             if key in _vf and _vf[key] != m['day']:
                 errors.append(f"D{m['day']:03d} « {w} » is read with the same voices ({', '.join(fs[:2])}) as in mission {_vf[key]}")
             _vf.setdefault(key, m['day'])
+
+# ---- review p6 (missions 1-30): what the opening promises, the story pays; « a ri » not every day; nothing read or
+# counted again too soon (the sessions are checked by session_check.mjs, run by build_runtime.py)
+_norm = lambda t: re.sub(r'\s+', ' ', re.sub(r"[^\w\s']", ' ', t.replace('+', '').lower())).strip()
+_ari = {}
+_said_sent = {}
+for m in MISSIONS[:30]:
+    d = m['day']
+    # 1. a character named in the opening (hook, second line) acts in the story (« Lara a peur » and then Lili, M6)
+    opening = m['hook'] + ' ' + (m.get('frame') or '')
+    for tok in tokens(opening):
+        if tok.lower() in NAMES and tok not in tokens(m['narr']):
+            errors.append(f"D{d:03d} « {tok} » is in the opening but not in the story (what the opening promises, the story pays)")
+    # 2. « ___ a ri » read in two missions of a world at most (seven of twenty-three sentences said it)
+    if any(re.search(r"\ba ri\b", x) for x in m['story']):
+        _ari.setdefault(_world_of[d], []).append(d)
+    # 3. a sentence read (not a book page), counted aloud or shown with a gap is not met again within three missions,
+    #    and a sentence counted aloud is never the one read after it in the mission (memory, not reading)
+    counted = [x for g in (m.get('oral'), m.get('oral2')) if g and g[0] == 'phrase' for x in g[2]]
+    here = {_norm(x) for x in counted + [f['t'] for f in m.get('fw') or []] + (m['story'] if m['kind'] != 'BOOK' else [])}
+    for x in counted:
+        if _norm(x) in {_norm(y) for y in m['story']}:
+            errors.append(f"D{d:03d} « {x} » is counted aloud, then read: the answer would come from memory")
+    for x in sorted(here):
+        e = _said_sent.get(x)
+        if e and d - e < 3:
+            errors.append(f"D{d:03d} the sentence « {x} » comes back from mission {e} (three missions apart at least)")
+        _said_sent[x] = d
+    if any(c.isalpha() for c in ''.join(counted)) and any(x[:1].islower() for x in counted):
+        errors.append(f"D{d:03d} a counted sentence starts with a small letter (« {counted} »)")
+for wi, days in _ari.items():
+    if len(days) > 2:
+        errors.append(f"« ___ a ri » read in missions {days} of world {wi} (two missions a world at most: vary the verbs)")
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

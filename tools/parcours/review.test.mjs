@@ -36,8 +36,11 @@ test('one new exercise format a mission at most; on a new letter day only a list
     if (m.kind === 'NEW') assert.ok(fs.every(f => f.startsWith('F2:')), `mission ${d} teaches ${m.new} and brings ${fs}`);
   }
   assert.equal(first.get('F2:syllabes'), 1, 'syllable clapping on day 1 (review p3)');
-  assert.equal(first.get('F5'), 5, 'three voices from mission 5');
-  assert.equal(first.get('F2:dernier son'), 10, 'last sound in mission 10, not on the day of u');
+  // review p6: reading before spelling: three voices from mission 4, dictation from 5; the last sound waits for the day
+  // of u (a listening game, the only novelty a new letter day may bring), so mission 10 brings nothing new
+  assert.equal(first.get('F5'), 4, 'three voices from mission 4');
+  assert.equal(first.get('F6'), 5, 'dictation from mission 5');
+  assert.equal(first.get('F2:dernier son'), 12, 'last sound in mission 12');
   for (const [f, d] of Object.entries(FORMAT_FROM)) if (first.has(f)) assert.ok(first.get(f) >= d, f);
 });
 
@@ -383,4 +386,21 @@ test('review p5: sentences true to the day, items the reviewers asked for', () =
   assert.equal(content.missions[23].fw.length, 4, 'M24: four sentences with a gap');
   const m7 = P5.filter(x => x.d === 7);
   for (const { st } of m7) assert.ok(st.filter(s => s.scored && ['F4', 'F5', 'F7', 'F8', 'F8P', 'F9'].includes(s.fmt)).length >= 2, 'M7: two scored reading items');
+});
+
+// review p6 (reviews/p6/PLAN.md): the session rules (three real reading items from mission 4, nothing read the day before
+// from mission 7, no sentence again within three missions, one-sound voices) and the items the reviewers asked for
+import { sessionProblems } from './session_check.mjs';
+test('review p6: session rules of 1-30 (session_check.mjs) and the reviewers\' items', () => {
+  assert.deepEqual(sessionProblems(content), []);
+  const M = d => content.missions[d - 1];
+  assert.match(M(6).narr.t, /éclabousse Lara/);
+  assert.match(M(23).narr.t, /Lu-lu.*Lou-lou/);
+  assert.ok(M(29).story.some(x => x.t === 'Papa a loupé !') && !M(29).story.some(x => / a ri\b/.test(x.t)));
+  assert.ok(!M(29).oral.items.some(it => it.t === 'poule'), 'no poule in « commence par pa ? »');
+  for (const { d, st } of P5.filter(x => x.d === 29)) for (const s of st.filter(x => x.fmt === 'F4' && x.answer === 'papa')) assert.equal(s.options.find(o => o.id === 'papa').pic, '🐻', `D${d}`);
+  assert.ok(M(3).blend.items.some(it => it.t === 'lit'), 'the glide l~i on the day of l');
+  assert.ok(!M(19).words.some(w => w.t === 'lama'), 'no lama with voices on the day of e');
+  const counted = d => [M(d).oral, M(d).oral2].filter(g => g?.kind === 'phrase').flatMap(g => g.items.map(it => it.t));
+  for (let d = 1; d <= 30; d++) for (const t of counted(d)) assert.ok(!M(d).story.some(x => x.t === t), `D${d}: « ${t} » counted then read`);
 });

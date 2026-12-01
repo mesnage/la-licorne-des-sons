@@ -13,35 +13,32 @@ VARIANTS = {
     'Lili a ri !': ['Lili a lu !', 'Lola a ri !'],
     'Sami a ri.': ['Sami a lu.', 'Momo a ri.'],
     'Fifi a ri.': ['Fifi a lu.', 'Lili a ri.'],
-    'Nono a ri !': ['Nono a lu !', 'Momo a ri !'],
+    'Fifi a fini !': ['Fifi a ri !', 'Sami a fini !'],   # review p6: M18, Fifi brings the last feathers
     'Momo et Lulu !': ['Momo et Lili !', 'Nono et Lulu !'],
     'Le chou a roulé sur le sol.': ['Le loup a roulé sur le sol.', 'Le chou a roulé sur le seau.'],
     'Momo est sur le vélo.': ['Momo est sous le vélo.', 'Lulu est sur le vélo.'],
     'Papi a ri.': ['Papa a ri.', 'Papi a lu.'],
-    'Papi a lu.': ['Papi a ri.', 'Papa a lu.'],
-    'Papa a ri.': ['Papa a lu.', 'Papi a ri.'],
+    'Papa a loupé !': ['Papi a loupé !', 'Papa a coupé !'],   # review p6: M29, Papa Ours misses his fish
     # World 1
     'Momo a mal.': ['Lulu a mal.', 'Momo a ri.'],
     'Lulu a lu.': ['Momo a lu.', 'Lulu a bu.'],
-    'Lulu a ri.': ['Lili a ri.', 'Lulu a lu.'],   # review p4: Lulu laughs at the sneezing flower (he never rows)
     # review p5: sentences that say the day's story (M10 Lola bumps into a tree, M13 Momo falls, M19 Lulu reread, M20 Nono)
     'Lola a mal !': ['Lola a ri !', 'Lili a mal !'],
     'Momo a ri, il a mal.': ['Momo a ri, il a lu.', 'Lulu a ri, il a mal.'],
     'Lili a lu, Momo a ri.': ['Lili a lu, Lola a ri.', 'Lili a ri, Momo a ri.'],
     'Lulu a relu.': ['Lulu a lu.', 'Lili a relu.'],
     'Nono a fini !': ['Nono a dit !', 'Nina a fini !'],
-    'Lulu a lu et Momo a ri.': ['Lulu a lu et Momo a lu.', 'Lili a lu et Momo a ri.'],
+    'Lulu a lu et relu.': ['Lili a lu et relu.', 'Lulu a vu et relu.'],   # review p6: M25, he reads the message twice
     'Momo a ramé.': ['Momo a raté.', 'Lulu a ramé.'],
     'Lili a lu.': ['Momo a lu.', 'Lili a bu.'],
     # World 2
-    'Fifi a sali.': ['Fifi a ri.', 'Fifi a fini.'],
+    'Fifi a sali.': ['Fifi a ri.', 'Sami a sali.'],   # review p6: « Fifi a fini ! » is read the next day
     'Le lama a mal.': ['Le lama a ri.', 'Le lapin a mal.'],
     'Momo a marché.': ['Lulu a marché.', 'Momo a mâché.'],
     'Le chou a roulé.': ['Le chou a coulé.', 'Le loup a roulé.'],
     'Le cheval a lavé le vélo.': ['Le cheval a volé le vélo.', 'Le cheval a lavé le veau.'],
     'Le chou est mou.': ['Le chou est fou.', 'Le loup est mou.'],
     # World 3
-    'Papa est sur le vélo.': ['Papi est sur le vélo.', 'Papa est sur le veau.'],
     'Momo a raté le pâté.': ['Momo a goûté le pâté.', 'Momo a raté le gâteau.'],
     'Le pâté est pour Momo.': ['Le gâteau est pour Momo.', 'Le pâté est pour Lulu.'],
     'Le tutu est pour Fifi.': ['Le tutu est sur Fifi.', 'Le tutu est pour Lili.'],

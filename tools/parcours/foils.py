@@ -103,12 +103,14 @@ def first_last(a, b):
 
 def one_sound(a, b):
     """Review p5 (missions 1-30): a voice foil differs from its target by ONE sound (one phoneme changed, added or left
-    out: « cheval » / « chemal », « mur » / « mour »), or says the same sounds in another order (« il » / « li »).
+    out: « cheval » / « chemal », « mur » / « mour »), or says the same two sounds in the other order (« il » / « li »).
     « ilal » for « cheval » or « i » for « ra » could be rejected without reading the word. a, b: phoneme lists."""
     a, b = list(a), list(b)
     if a == b:
         return False
-    if len(a) > 1 and sorted(a) == sorted(b):
+    # review p6: only a two-sound word is heard in the other order (« il » / « li »); « lové » for « vélo » swaps two
+    # syllables: two sounds away (session.js oneSound is the same rule)
+    if len(a) == 2 and a == b[::-1]:
         return True
     d = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):

@@ -20,11 +20,12 @@ const CONF = { a: ['o', 'an'], i: ['é', 'u'], o: ['ou', 'a', 'on'], u: ['ou', '
  * review p2: at most one new thing a mission, review.test.mjs checks it). Day 1 brings the basic games (letters,
  * first sound, blending by syllables, syllable claps, story); F3 (blending a written word tile by tile) is the
  * teaching of each new letter itself. Review p3 (missions reordered, at most three new letters in five missions):
- * dictation 4, three voices 5 (F5; invented words, F7, are the same game from 10), sentences 8, last sound 10, word
+ * dictation 4, three voices 5 (F5; invented words, F7, are the same game from 10), sentences 8, last sound 10 (12 since p6), word
  * count 13, words by picture 14, same / not the same 17, scenes 20, « vrai mot ? » 30; review p4: rhymes 9 (before the
  * last sound, CSEN: syllable, rhyme, phoneme; a listening game, on the day of m, which brings no other format). Held glides are
- * blending with the same instruction (from 5); a sentence read alone (READ) is the fallback of F8. */
-export const FORMAT_FROM = { F6: 4, F5: 5, F8: 8, READ: 8, F7: 10, F4: 14, F8P: 20, F9: 30 };
+ * blending with the same instruction (from 3, review p6); a sentence read alone (READ) is the fallback of F8. Review p6: reading
+ * comes before spelling: three voices on day 4 (every mission from 4 reads three scored items), dictation on day 5. */
+export const FORMAT_FROM = { F6: 5, F5: 4, F8: 8, READ: 8, F7: 10, F4: 14, F8P: 20, F9: 30 };
 const allowed = (fmt, day) => day >= (FORMAT_FROM[fmt] ?? 1);
 /** Look-alike letters never offered side by side in missions 1-30 (no m/n or u/n contrast is taught there). */
 const LOOKALIKE = [['m', 'n'], ['u', 'n'], ['b', 'd'], ['p', 'q']];
@@ -160,13 +161,15 @@ function f4(word, b, R, need = ['fl']) {
 }
 
 /** Review p5 (missions 1-30): a voice foil differs from its target by ONE sound (changed, added or left out), or says
- * the same sounds in another order (« il » / « li »): « ilal » for « cheval », « i » for « ra » could be rejected without
+ * the same two sounds in the other order (« il » / « li »): « ilal » for « cheval », « i » for « ra » could be rejected without
  * reading. validate.py one_sound() is the same rule for the build's foils. */
 const phList = w => (w?.ph || '').split(' ').filter(Boolean);
 export function oneSound(word, foil) {
   const a = phList(word), b = phList(foil);
   if (!a.length || !b.length || a.join(' ') === b.join(' ')) return false;
-  if (a.length > 1 && [...a].sort().join(' ') === [...b].sort().join(' ')) return true;
+  // review p6: only a two-sound word may be heard in the other order (« il » / « li »); « lové » for « vélo » swaps two
+  // syllables, two sounds away
+  if (a.length === 2 && b.length === 2 && a[0] === b[1] && a[1] === b[0]) return true;
   const d = [...Array(b.length + 1).keys()];
   for (let i = 1; i <= a.length; i++) {
     let prev = d[0]; d[0] = i;
@@ -422,9 +425,11 @@ export function warmup(content, day, learner, R, n = 8, avoid = []) {
     if (s) { used.add(t); steps.push({ ...s, stop: 'warm' }); }
   }
   let voices = 0;
+  const today = content.missions[day - 1], ofToday = today && storyWords(today);
   for (const w of allowed('F5', day) ? weakFirst : []) {
     if (steps.length >= n || voices >= 1) break;
     if (used.has(lower(w.t)) || (day <= 30 && (!endsFoil(w) || !reviewable(w) || w.syl))) continue;   // review p5: a word, never « ro »
+    if (day <= 30 && ofToday && !ofToday(w)) continue;   // review p6: a word of today's story or opening (« fou » in M25 was a filler)
     const s = f5(w, b, R, 'F5', day);
     if (s) { used.add(lower(w.t)); voices++; steps.push({ ...s, stop: 'warm' }); }
   }
@@ -445,7 +450,8 @@ export function warmup(content, day, learner, R, n = 8, avoid = []) {
  * (M5 asked lapin and lait again, exactly as M4: memory, not listening); never a rhyme (a block with its model) */
 function wakeGames(content, day, b, R) {
   const from = day <= 30 ? day - 2 : day - 1;
-  const keep = s => s.kind !== 'fusion' && s.kind !== 'rime' && region(s) === 'top';
+  // review p6: a counted sentence is not counted again two days later in 1-30 (« Nina a un message. » M25 -> M27)
+  const keep = s => s.kind !== 'fusion' && s.kind !== 'rime' && !(day <= 30 && s.kind === 'phrase') && region(s) === 'top';
   let games = oralSteps(content.missions[from - 1]?.oral, b, R).filter(keep);
   // the mission before had none (a rhyme block, a book): the one before it
   if (day <= 30 && !games.length) games = oralSteps(content.missions[from - 2]?.oral, b, R).filter(keep);
@@ -520,7 +526,7 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   if (m.hookAudio) push(day === 1 ? 'new' : 'warm', { fmt: 'HOOK', prompt: null, hook: { t: m.hook, a: m.hookAudio }, frame: m.frame, skills: [] }, 11);
   // review p2: the first missions with a wake-up keep it short (yesterday's word and three letters or games)
   const warmN = day <= 4 ? 4 : TEMPLATE.warm;
-  if (day >= 3) warmup(content, day, learner, R, warmN, m.words.map(w => w.t)).forEach(s => push('warm', s, WARM_PRIO[s.fmt] ?? 3));
+  if (day >= 3) warmup(content, day, learner, R, warmN, [...m.words.map(w => w.t), ...notAround(content, day, b)]).forEach(s => push('warm', s, WARM_PRIO[s.fmt] ?? 3));
   else if (day === 2) push('warm', vocabRecall(content, day, R), 7);   // yesterday's word of the day comes back from day 2
 
   // 2. new sound: « Un nouveau son ! » only when the mission teaches a new correspondence; otherwise the
@@ -561,7 +567,8 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   const mystery0 = day <= 30 && !['CHECKPOINT', 'BOOK'].includes(m.kind) && m.pseudo.length >= 3;
   // review p5: guided blending (F3) is on words she has never read (a checkpoint or a book may blend old words)
   const memo = w => day <= 30 && m.kind !== 'CHECKPOINT' && readBefore(w, day);
-  const blend = readable.filter(w => w.tiles.length >= 2 && !memo(w)).slice(0, allowed('F5', day) ? 2 : 7);
+  // review p6: a word given its own voices in the content (`voiced`, authored vfoils) is read with them, not blended
+  const blend = readable.filter(w => w.tiles.length >= 2 && !memo(w) && !(day <= 30 && w.voiced)).slice(0, allowed('F5', day) ? 2 : 7);
   // review p5: an invented-word day of 1-30 with nothing new to blend blends its own new invented words (from the fourth)
   const blendPseudo = !blend.length && mystery0 ? m.pseudo.slice(-2) : [];
   blend.push(...blendPseudo);
@@ -580,7 +587,9 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     // an earlier day is not blended again (that measures memory): it is read with voices or left out
     const again = memo(w);
     if (day <= 30 && (w.syl || !endsFoil(w))) return again ? null : blendToo.push({ prio: 5, fmt: 'F3', prompt: 'f3', word: w, skills: [], stop: 'read' });
-    push('read', f5(w, b, R), [5, 4][voices++] ?? 2);
+    // review p6: in 1-30 the words the content reads with voices (`voiced`) are kept before a wake-up letter or an
+    // invented word (three real reading items from mission 4)
+    push('read', f5(w, b, R), (day <= 30 && w.voiced ? [7, 6.8, 6.6] : [5, 4])[voices++] ?? 2);
   });
   // blended with the other blends, before the reading (the answers do not move back and forth)
   if (blendToo.length) { let at = steps.findIndex(x => x.stop === 'read'); while (at >= 0 && steps[at]?.fmt === 'F3') at++; steps.splice(at < 0 ? steps.length : at, 0, ...blendToo); }
@@ -590,12 +599,15 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   (m.fw || []).forEach((x, i) => push('read', fwChoice(x, R), 7 - i * 0.5));
 
   // 4. build (dictation): three words in worlds 1–2 where few words can be pictured, two afterwards
-  if (allowed('F6', day)) m.build.slice(0, early ? 3 : 2).forEach((x, i) => push('build', f6(x, R), [7, 5][i] ?? 2));
+  // review p6: on a new letter's day of 1-30 the first dictation (a word with that letter) is kept before a listening item
+  // (M26 lost its only F6, the encoding of v)
+  const spell = (x, i) => (i === 0 && day <= 30 && m.kind === 'NEW' && x.tiles.some(t => t.k === m.new) ? 9.5 : [7, 5][i] ?? 2);
+  if (allowed('F6', day)) m.build.slice(0, early ? 3 : 2).forEach((x, i) => push('build', f6(x, R), spell(x, i)));
 
   // 5. invented words: one « mot de licorne » with voices; « vrai mot ? » comes after the story sentences (below)
   // the invented-word missions of worlds 1-2 (13, 27) read three of them: they are kept before other voices (review p2)
   const mystery = m.kind === 'TRANSFER' && day <= 30;
-  if (allowed('F7', day)) m.pseudo.filter(p => !blendPseudo.includes(p)).slice(0, mystery ? 3 : 1).forEach((p, i) => push('mystery', f5(p, b, R, 'F7'), mystery ? 9 : i ? 3 : 6));
+  if (allowed('F7', day)) m.pseudo.filter(p => !blendPseudo.includes(p)).slice(0, mystery ? 3 : 1).forEach((p, i) => push('mystery', f5(p, b, R, 'F7'), mystery ? 9 : i ? 3 : day <= 30 ? 3.5 : 6));
 
   // 6. story: the sentences (with pictures whenever they can be), the story question, the word of the day
   if (m.kind === 'BOOK') push('story', { fmt: 'BOOK', prompt: null, pages: m.story, skills: [] });
@@ -623,8 +635,10 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
       met.add(lower(x.picWord || ''));
       if (n++) reread.push({ prio: 1, ...s, stop: 'story' }); else push('story', s, 4.5);
     }
-    const fresh = list => uniqueBy(shuffle(list.filter(w => !met.has(lower(w.t)) && w.tiles.length >= 2), R), w => lower(w.t));
-    const reals = fresh(b.words.filter(w => w.known && w.day < day)), fakes = fresh([...m.pseudo.slice(1), ...(day <= 30 ? [] : b.pseudo.filter(w => w.day < day))]);   // review p5: never an invented word met before (vuri, fépi in M30)
+    // review p6: a word read by pieces needs two pieces too (« pain » is one piece: nothing to read « vrai mot ? » on)
+    const fresh = list => uniqueBy(shuffle(list.filter(w => !met.has(lower(w.t)) && w.tiles.length >= 2 && (w.sylTiles || w.tiles).length >= 2), R), w => lower(w.t));
+    const around = notAround(content, day, b);   // review p6: not a word read yesterday (« papa » M29 -> M30)
+    const reals = fresh(b.words.filter(w => w.known && w.day < day && !around.has(lower(w.t)))), fakes = fresh([...m.pseudo.slice(1), ...(day <= 30 ? [] : b.pseudo.filter(w => w.day < day))]);   // review p5: never an invented word met before (vuri, fépi in M30)
     const f9s = f9Plan(content, seed, day).map((real, i) => { const w = (real ? reals : fakes).shift(); return w && { prio: 5 - i * 0.5, stop: 'mystery', ...f9(w, real) }; }).filter(Boolean);
     // a wake-up of letters only (no picture yet) takes the first one in place of a letter: four letters in a row are cut
     const letters = steps.filter(x => x.stop === 'warm' && x.fmt === 'F1');
@@ -654,7 +668,23 @@ export const endsFoil = w => phs(w).length < 3 || (w.foils || []).some(f => { co
  * mission 8 at least four scored reading items (words and sentences, never read the day before when others exist);
  * a mission of worlds 1-2 keeps 16 scored items (yesterday's listening games and words to read fill it, not more
  * letters) and 24 steps at most (22 for p, mission 29, the longest before). */
-export const EARLY = { letters: 3, readFrom: 8, reads: 4, steps: 22, stepsP: 22 };
+export const EARLY = { letters: 3, readFrom: 8, reads: 4, steps: 22, stepsP: 22, realFrom: 4, real: 3, repeatFrom: 7 };
+/** Review p6: a scored item where she reads a real word or sentence (invented words and « vrai mot ? » on an invented
+ * word are decoding too, but every mission from 4 reads at least three real items: CSEN, intensive decoding). */
+export const isRealReading = s => ['F4', 'F5', 'F8', 'F8P'].includes(s.fmt) || !!s.fw || (s.fmt === 'F9' && s.answer === 'vrai');
+/** Review p6 (missions 1-30): the scored reading targets of two days in a row never repeat (« ravi » M26 -> M27, « loupé »
+ * M29 -> M30), from mission 7 (before it, a, i, l and r give four words in all). The words a session draws at random
+ * (extra items, the wake-up's word with voices) avoid yesterday's listed words and the words yesterday could draw, and
+ * tomorrow's listed words: no seed can repeat them. Listed words of two days in a row are kept apart by the content
+ * (validate.py, review.test.mjs). */
+function notAround(content, day, b) {
+  const out = new Set();
+  if (day > 30 || day < EARLY.repeatFrom) return out;
+  const y = content.missions[day - 2], t = content.missions[day];
+  for (const w of [...(y?.words || []), ...(t?.words || [])]) out.add(lower(w.t));
+  if (y) { const ofY = dayWords(y); b.words.filter(ofY).forEach(w => out.add(lower(w.t))); }
+  return out;
+}
 const READING = new Set(['F4', 'F5', 'F7', 'F8', 'F8P', 'F9']);
 export const isReading = s => READING.has(s.fmt) || !!s.fw;
 const isLetter = s => s.fmt === 'F1' && !s.fw && !s.testout;
@@ -663,20 +693,31 @@ export const readBefore = (w, day) => w.first != null && w.first < day;
 /** Review p5: what a mission of 1-30 may add as an extra three-voice item: a word (never a piece of word) of the day's
  * list, a word with the day's new sound, or a word of the day's story (hook, narration, sentences). « ami », « si »,
  * « lu », « ra » read to fill a mission measured nothing of the day. */
+function storyWords(m) {
+  const told = new Set([m.hook, m.narr?.t, ...(m.story || []).map(x => x.t)].filter(Boolean).join(' ').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
+  return w => told.has(lower(w.t));
+}
 function dayWords(m) {
   const text = [m.hook, m.narr?.t, ...(m.story || []).map(x => x.t)].filter(Boolean).join(' ').toLowerCase();
   const told = new Set(text.split(/[^\p{L}]+/u).filter(Boolean));
   const own = new Set(m.words.map(w => lower(w.t)));
-  return w => !w.syl && (own.has(lower(w.t)) || told.has(lower(w.t)) || (m.kind === 'NEW' && !!m.new && (w.skills || []).includes(m.new)));
+  // review p6: on the day of a new letter an extra word carries that letter (« lama », told in M19's story, has no e)
+  if (m.kind === 'NEW' && m.new) return w => !w.syl && (own.has(lower(w.t)) || (w.skills || []).includes(m.new));
+  return w => !w.syl && (own.has(lower(w.t)) || told.has(lower(w.t)));
 }
 function early1to30(kept, content, m, b, R) {
   const day = m.day;
   let out = [...kept];
   // 1. letters: the lesson's own first, then the others by priority
   const letters = out.filter(isLetter).sort((x, y) => (y.stop === 'new') - (x.stop === 'new') || y.prio - x.prio);
-  const drop = new Set(letters.slice(EARLY.letters));
+  // review p6: a wake-up letter is not asked twice (M20 asked n, e, n): the second one leaves
+  const asked = new Set(letters.filter(s => s.stop === 'new').map(s => s.answer));
+  const twice = letters.filter(s => s.stop !== 'new' && (asked.has(s.answer) || !asked.add(s.answer)));
+  const drop = new Set([...letters.filter(s => !twice.includes(s)).slice(EARLY.letters), ...twice]);
   out = out.filter(s => !drop.has(s));
   if (day < 3) return out;
+  // review p4: a book of worlds 1-2 reads four scored items too (mission 14 had two), and nothing else is added
+  const book = m.kind === 'BOOK';
   // review p5: a word heard in this mission (a listening game, a blending item or its pictures, a voice of an earlier
   // item) is never then read with voices: the answer would come from memory (mémé blended then read, M11; nefa a foil
   // then the target, M20)
@@ -687,19 +728,18 @@ function early1to30(kept, content, m, b, R) {
     if (['F5', 'F7'].includes(s.fmt)) s.options.forEach(o => heardNow.add(lower(o.id)));
     return true;
   });
-  // review p4: a book of worlds 1-2 reads four scored items too (mission 14 had two), and nothing else is added
-  const book = m.kind === 'BOOK';
   const met = metIn(out);
   const yesterday = new Set((content.missions[day - 2]?.words || []).map(w => lower(w.t)));
   // review p4: names are read on their own day and in the sentences, never drawn again as review words (Momo was the
   // target of five three-voice items)
   const ofDay = dayWords(m);
-  const readable = b.words.filter(w => w.tiles.length >= 2 && !w.skills.some(k => k.startsWith('FW:')) && !met.has(lower(w.t)) && (reviewable(w) || w.day === day) && ofDay(w));
+  const around = notAround(content, day, b);
+  const readable = b.words.filter(w => w.tiles.length >= 2 && !w.skills.some(k => k.startsWith('FW:')) && !met.has(lower(w.t)) && (reviewable(w) || w.day === day) && ofDay(w) && !around.has(lower(w.t)));
   // words not read yesterday first, and among them those with a foil that starts and ends like them (the whole word
   // must be read: content.test.mjs « first and last letters » reader)
   const fresh = [...shuffle(readable.filter(w => !yesterday.has(lower(w.t))), R), ...shuffle(readable.filter(w => yesterday.has(lower(w.t))), R)];
   // a word a first-and-last-letter reader could guess only when nothing else is left
-  const readStep = (strict = true) => {
+  const readStep = (strict = true, realOnly = false) => {
     for (let i = 0; i < fresh.length; i++) {
       if (met.has(lower(fresh[i].t))) { fresh.splice(i--, 1); continue; }
       if (strict && !endsFoil(fresh[i])) continue;
@@ -708,7 +748,7 @@ function early1to30(kept, content, m, b, R) {
       if (s && s.options.every(o => o.id === s.answer || !weakFoil(w, { t: o.id }))) { met.add(lower(w.t)); return { prio: 1.5, ...s, stop: 'read' }; }
     }
     // review p5: nothing of the day left to read with voices: one of the day's invented words (F7) not yet met
-    for (const p of allowed('F7', day) ? m.pseudo : []) {
+    for (const p of allowed('F7', day) && !realOnly ? m.pseudo : []) {
       if (met.has(lower(p.t))) continue;
       const s = f5(p, b, R, 'F7');
       if (s) { met.add(lower(p.t)); return { prio: 1.5, ...s, stop: 'mystery' }; }
@@ -719,7 +759,10 @@ function early1to30(kept, content, m, b, R) {
     let at = out.findIndex(x => (s.stop === 'mystery' ? ['story'] : ['build', 'mystery', 'story']).includes(x.stop));
     out.splice(at < 0 ? out.length : at, 0, s);
   };
-  // 2. reading: at least four scored items from mission 8
+  // 2. reading: review p6, at least three real words or sentences from mission 4; at least four scored items from 8
+  if (day >= EARLY.realFrom && !book) {
+    for (let n = out.filter(isRealReading).length; n < EARLY.real; n++) { const s = readStep(true, true) || readStep(false, true); if (!s) break; insertRead(s); }
+  }
   if (day >= EARLY.readFrom) {
     for (let n = out.filter(isReading).length; n < EARLY.reads; n++) { const s = readStep() || readStep(false); if (!s) break; insertRead(s); }
   }
@@ -744,8 +787,8 @@ function early1to30(kept, content, m, b, R) {
   // the dictation stays (writing), the wake-up's listening games go first
   const rank = s => s.prio + (s.fmt === 'F6' ? 3 : 0) - (s.fmt === 'F2' && s.stop === 'warm' ? 1 : 0);
   while (out.length > most) {
-    const reads = out.filter(isReading).length, scored = out.filter(willScore).length;
-    const cands = out.map((s, i) => ({ s, i })).filter(({ s }) => !keep(s) && !(isReading(s) && reads <= EARLY.reads) && !(willScore(s) && scored <= floor))
+    const reads = out.filter(isReading).length, scored = out.filter(willScore).length, real = out.filter(isRealReading).length;
+    const cands = out.map((s, i) => ({ s, i })).filter(({ s }) => !keep(s) && !(isReading(s) && reads <= EARLY.reads) && !(isRealReading(s) && real <= EARLY.real) && !(willScore(s) && scored <= floor))
       .sort((x, y) => rank(x.s) - rank(y.s) || y.i - x.i);
     if (!cands.length) break;
     out.splice(cands[0].i, 1);

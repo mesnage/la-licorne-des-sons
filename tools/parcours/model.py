@@ -4,10 +4,11 @@
 # game), `build` (the dictation words, when they are not the first words read), `vfoils` (authored voice foils of
 # « read, then choose the voice »: {word: [foil, foil]}); review p3: `fw` (a little word chosen in writing: she hears
 # « Momo et Lulu » and touches « et », not « est »: [(phrase heard, word, [written foils])]); review p5: `demo` (the
-# spoken example said once before a rhyme game, with its pictures: (text, [word, …])
+# spoken example said once before a rhyme game, with its pictures: (text, [word, …]); review p6: `voiced` (words of
+# 1-30 read with three voices, never blended first: the build chooses their voices when `vfoils` does not)
 def M(day, kind, title, new=None, model=None, oral=None, words=(), story=(), narr='', q='', a='', foils=(),
-      vocab=None, home='', pseudo=None, bridge=None, oral2=None, build=None, vfoils=None, fw=None, demo=None):
+      vocab=None, home='', pseudo=None, bridge=None, oral2=None, build=None, vfoils=None, fw=None, demo=None, voiced=()):
     return dict(day=day, kind=kind, title=title, new=new, model=model, oral=oral, words=list(words),
                 story=list(story), narr=narr, q=q, a=a, foils=list(foils), vocab=vocab, home=home, pseudo=pseudo,
-                bridge=bridge, oral2=oral2, build_words=build, vfoils=vfoils or {}, demo=demo,
+                bridge=bridge, oral2=oral2, build_words=build, vfoils=vfoils or {}, demo=demo, voiced=list(voiced),
                 fw=[dict(t=t, answer=ans, options=[ans, *others]) for t, ans, others in (fw or [])])

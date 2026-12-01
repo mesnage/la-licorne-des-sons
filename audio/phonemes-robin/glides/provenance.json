@@ -42,7 +42,7 @@
     "lit"
    ],
    "days": [
-    5
+    3
    ],
    "sounds": [
     [
@@ -403,48 +403,6 @@
     "l": "51130c61fd0f12eb4450b1f7a0f5cc891183cf70bbc1cff1a67e2ba4455675a8",
     "u": "750a853db46037614778c9e61ad31a377b89711be1d58ac35e35bffd9f779e34",
     "n": "19382dacd79b54287d66dd34aa6d5956c3218f239e1122fc4bbcc4b8c1ad4776"
-   },
-   "faults": [],
-   "source": "tts"
-  },
-  {
-   "spec": "m~u~r",
-   "key": "P:robin:glide:m~u~r",
-   "file": "phonemes-robin/glides/m_u_r.mp3",
-   "words": [
-    "mur"
-   ],
-   "days": [
-    12
-   ],
-   "sounds": [
-    [
-     "m",
-     "u",
-     "r"
-    ]
-   ],
-   "note_hz": 100.1,
-   "seconds": 1.823,
-   "audible": 1.76,
-   "joins": [
-    {
-     "from": "m",
-     "to": "u",
-     "pitch_diff_pct": 0.5
-    },
-    {
-     "from": "u",
-     "to": "r",
-     "pitch_diff_pct": 0.7
-    }
-   ],
-   "max_jump_pct": 2.0,
-   "pitch_range_pct": 3.9,
-   "sources": {
-    "m": "d27d161fb9f8d5a023588807b5b7eed53fa9d217e4576efa0a6dc52fb85fe6e4",
-    "u": "750a853db46037614778c9e61ad31a377b89711be1d58ac35e35bffd9f779e34",
-    "r": "40b48a0f9d9b97a302b858af3b8cb7838fc6b8511f94c93109cc582ffa7f164f"
    },
    "faults": [],
    "source": "tts"

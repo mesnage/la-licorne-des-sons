@@ -1,9 +1,9 @@
 {
  "note": "Held glides (written by build_runtime.py). glides.py assembles every one of them from the approved sounds; `source` says which version the game plays: « assembled » (P:robin:glide:<spec>) or « tts » (the Robin take RB:<spec>). Set `source` by ear (A/B), then rebuild: the choice is kept.",
- "count": 27,
+ "count": 26,
  "missing": [],
  "sources": {
-  "tts": 18,
+  "tts": 17,
   "assembled": 9
  },
  "glides": [
@@ -35,7 +35,7 @@
     "lit"
    ],
    "days": [
-    5
+    3
    ],
    "source": "tts",
    "tts": "RB:l~i",
@@ -208,25 +208,6 @@
    "source": "tts",
    "tts": "RB:l~u~n",
    "caption": "lllluuuunnnn"
-  },
-  {
-   "spec": "m~u~r",
-   "sounds": [
-    [
-     "m",
-     "u",
-     "r"
-    ]
-   ],
-   "words": [
-    "mur"
-   ],
-   "days": [
-    12
-   ],
-   "source": "tts",
-   "tts": "RB:m~u~r",
-   "caption": "mmmmuuuurrrr"
   },
   {
    "spec": "s~a",
