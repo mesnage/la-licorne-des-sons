@@ -76,6 +76,10 @@ export function sessionProblems(content) {
     for (const seed of SEEDS) {
       const st = buildMission(content, d, {}, { seed }).steps;
       const P = profile(st, m); prof.set(`${seed}:${d}`, P);
+      // review p11: « vrai mot ? » items in one block, no invented-word step (« un mot de licorne ! ») inside or just before it
+      { const i9 = st.map((x, i) => x.fmt === 'F9' ? i : -1).filter(i => i >= 0);
+        if (i9.length && i9[i9.length - 1] - i9[0] !== i9.length - 1) out.push(`D${d} seed ${seed}: the « vrai mot ? » items are not read together`);
+        if (i9.length && st[i9[0] - 1]?.fmt === 'F7') out.push(`D${d} seed ${seed}: an invented-word step comes just before the « vrai mot ? » items`); }
       const Y = prof.get(`${seed}:${d - 1}`), Y2 = prof.get(`${seed}:${d - 2}`);
       if (d >= SAME_SET_FROM && P.real.size && ((Y && same(P.real, Y.real)) || (Y2 && same(P.real, Y2.real)))) out.push(`D${d} seed ${seed}: the same words read as the mission before (${[...P.real].join(', ')})`);
       if (d >= REPEAT7 && Y) {

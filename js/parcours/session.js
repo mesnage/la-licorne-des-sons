@@ -988,7 +988,20 @@ function piece(s) {
   return s.word?.syl && PIECE_PROMPT[s.prompt] ? { ...s, prompt: PIECE_PROMPT[s.prompt] } : s;
 }
 
+// review p11: the « vrai mot ? » items (F9) are read as one block, and an invented-word step (F7, which says « un mot de
+// licorne ! ») never sits inside or right before it: it would give the next answer away
+export function groupF9(steps) {
+  const at = steps.findIndex(x => x.fmt === 'F9');
+  if (at < 0) return steps;
+  const block = steps.filter(x => x.fmt === 'F9'), rest = steps.filter(x => x.fmt !== 'F9');
+  let pos = rest.length - steps.slice(at).filter(x => x.fmt !== 'F9').length;
+  while (pos > 0 && rest[pos - 1].fmt === 'F7') pos--;
+  rest.splice(pos, 0, ...block);
+  return rest;
+}
+
 function finish(steps, m, seed) {
+  steps = groupF9(steps);
   return { day: m.day, seed, kind: m.kind, steps: intros(steps.map(byPieces)).map((s, i) => { const x = { ...s }; delete x.prio; delete x.alt; delete x.lead; return { ...x, id: `${m.day}-${i}`, scored: SCORED.has(x.fmt) && !x.testout ? true : !!x.testout }; }) };
 }
 
