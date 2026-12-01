@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import held_audio as H  # noqa: E402
 
 ROOT = os.environ.get('PARCOURS_ROOT') or os.path.abspath(os.path.join(HERE, '..', '..'))
-SRC = os.path.join(ROOT, 'audio', 'phonemes-robin')
+SRC = os.path.join(ROOT, 'audio', 'phonemes-guillaume')  # Dec 1: Guillaume's sounds
 OUT = os.path.join(SRC, 'long')
 MANIFEST = os.path.join(ROOT, 'audio', 'manifest.json')
 # continuous sounds the parcours plays alone (build_runtime.PH_CLIP / SOUND_CLIP ids); never a stop
@@ -96,7 +96,7 @@ def main():
         return 1 if bad else 0
     for x in rows:
         x['sha256'] = hashlib.sha256(open(os.path.join(out_dir, x['id'] + '.mp3'), 'rb').read()).hexdigest()
-    prov = {'note': ('Long copies of the approved Robin recordings (../provenance.json), made by '
+    prov = {'note': ('Long copies of the approved Guillaume recordings (../provenance.json), made by '
                      'tools/parcours/stretch_sounds.py (review p4): silences left out, the voiced release of a hiss cut, '
                      'each voiced sound held on one note by pitch-synchronous overlap-add of its own period-grains (the '
                      'recorded spectrum, no loop seam, one level), hisses held with random constant-power grains. No new '
@@ -105,7 +105,7 @@ def main():
     json.dump(prov, open(os.path.join(out_dir, 'provenance.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     manifest = json.load(open(MANIFEST, encoding='utf-8'))
     for x in rows:
-        manifest['P:robin:long:' + x['id']] = 'phonemes-robin/long/' + x['id'] + '.mp3'
+        manifest['P:robin:long:' + x['id']] = 'phonemes-guillaume/long/' + x['id'] + '.mp3'
     open(MANIFEST, 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print('manifest updated; now run glides.py, build_runtime.py and offline_files.mjs')
     return 1 if bad else 0

@@ -34,7 +34,7 @@ sys.path.insert(0, HERE)
 import held_audio as H  # noqa: E402
 
 ROOT = os.environ.get('PARCOURS_ROOT') or os.path.abspath(os.path.join(HERE, '..', '..'))
-SRC = os.path.join(ROOT, 'audio', 'phonemes-robin')
+SRC = os.path.join(ROOT, 'audio', 'phonemes-guillaume')  # Dec 1: Guillaume's sounds
 OUT = os.path.join(SRC, 'glides')
 MANIFEST = os.path.join(ROOT, 'audio', 'manifest.json')
 PLAN = os.path.join(HERE, 'glides-plan.json')
@@ -112,7 +112,7 @@ def main():
             faults.append('pitch at a join')
         if (m.get('jump') or 0) > (MAX_JUMP_NOISY if noisy else MAX_JUMP):
             faults.append('pitch jump')
-        rows.append({'spec': g['spec'], 'key': KEY + g['spec'], 'file': 'phonemes-robin/glides/' + name, 'words': g['words'],
+        rows.append({'spec': g['spec'], 'key': KEY + g['spec'], 'file': 'phonemes-guillaume/glides/' + name, 'words': g['words'],
                      'days': g['days'], 'sounds': g['sounds'], **info, 'seconds': m['seconds'], 'audible': m['audible'],
                      'joins': [{'from': a, 'to': b, 'pitch_diff_pct': j} for (at, a, b, v), j in zip(joins, at_join)],
                      'max_jump_pct': m.get('jump'), 'pitch_range_pct': m.get('range'),
@@ -129,7 +129,7 @@ def main():
     print(f'{len(rows)} glides in {out_dir}' + (f'; missing a target: {" ".join(bad)}' if bad else '; every target met'))
     if check:
         return 1 if bad else 0
-    prov = {'note': ('Glides assembled from the approved Robin recordings (../provenance.json) by tools/parcours/glides.py '
+    prov = {'note': ('Glides assembled from the approved Guillaume recordings (../provenance.json) by tools/parcours/glides.py '
                      f'(review p4): each sound held by pitch-synchronous overlap-add of its own period-grains, all on the '
                      f'first vowel\'s note, consonant {CONS_S} s with its onset, vowel {VOWEL_S} s with its release, '
                      f'{XFADE * 1000:g} ms equal-power crossfades, {PAUSE} s between held syllables. No new recording, no '
