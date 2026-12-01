@@ -883,6 +883,48 @@
    "source": "tts"
   },
   {
+   "spec": "v~a~ch",
+   "key": "P:robin:glide:v~a~ch",
+   "file": "phonemes-robin/glides/v_a_ch.mp3",
+   "words": [
+    "vache"
+   ],
+   "days": [
+    26
+   ],
+   "sounds": [
+    [
+     "v",
+     "a",
+     "ch"
+    ]
+   ],
+   "note_hz": 118.9,
+   "seconds": 1.728,
+   "audible": 1.66,
+   "joins": [
+    {
+     "from": "v",
+     "to": "a",
+     "pitch_diff_pct": 0.3
+    },
+    {
+     "from": "a",
+     "to": "ch",
+     "pitch_diff_pct": null
+    }
+   ],
+   "max_jump_pct": 1.9,
+   "pitch_range_pct": 41.5,
+   "sources": {
+    "v": "4c5ae149dd857a8b2d89bee4e4d30dbcf310a2709892dd306b7e62dd01c1ee97",
+    "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655",
+    "ch": "c271811795306fa6b2701cea69c469635396ce733615430d974813484436b59b"
+   },
+   "faults": [],
+   "source": "assembled"
+  },
+  {
    "spec": "v~é-l~o",
    "key": "P:robin:glide:v~é-l~o",
    "file": "phonemes-robin/glides/v_e__l_o.mp3",
@@ -890,7 +932,7 @@
     "vélo"
    ],
    "days": [
-    26
+    27
    ],
    "sounds": [
     [
@@ -927,48 +969,6 @@
    },
    "faults": [],
    "source": "tts"
-  },
-  {
-   "spec": "v~a~ch",
-   "key": "P:robin:glide:v~a~ch",
-   "file": "phonemes-robin/glides/v_a_ch.mp3",
-   "words": [
-    "vache"
-   ],
-   "days": [
-    27
-   ],
-   "sounds": [
-    [
-     "v",
-     "a",
-     "ch"
-    ]
-   ],
-   "note_hz": 118.9,
-   "seconds": 1.728,
-   "audible": 1.66,
-   "joins": [
-    {
-     "from": "v",
-     "to": "a",
-     "pitch_diff_pct": 0.3
-    },
-    {
-     "from": "a",
-     "to": "ch",
-     "pitch_diff_pct": null
-    }
-   ],
-   "max_jump_pct": 1.9,
-   "pitch_range_pct": 41.5,
-   "sources": {
-    "v": "4c5ae149dd857a8b2d89bee4e4d30dbcf310a2709892dd306b7e62dd01c1ee97",
-    "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655",
-    "ch": "c271811795306fa6b2701cea69c469635396ce733615430d974813484436b59b"
-   },
-   "faults": [],
-   "source": "assembled"
   }
  ]
 }

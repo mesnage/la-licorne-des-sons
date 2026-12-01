@@ -98,10 +98,12 @@ BLENDS = {
     23: [('l~u~n', 'lune', ['robot', 'girafe']), ('m~ou~ch', 'mouche', ['vache', 'lapin'])],
     24: [('s~ou~r~i', 'souris', ['sapin', 'serpent']), ('ca-deau', 'cadeau', ['carotte', 'ballon'])],
     25: [('cha-peau', 'chapeau', ['chat', 'gâteau']), ('fro-mage', 'fromage', ['fraise', 'fusée'])],
-    26: [('v~é-l~o', 'vélo', ['lune', 'tomate']), ('vio-lon', 'violon', ['chameau', 'robot'])],
+    # review p10: the opening of M26 talks about the bike: vache (glide already assembled) is blended that day, vélo in
+    # M27 (glide already recorded); each keeps its day's foils (tomate comes back in M29)
+    26: [('v~a~ch', 'vache', ['lune', 'tomate']), ('vio-lon', 'violon', ['chameau', 'robot'])],
     # review p5: no fée and canard again (M16, M2): radio, and vache from the glide; M28 salade, étoile among avion, gâteau (not école, éléphant)
     # review p6: valise starts like vache (va-): girafe and lapin
-    27: [('ra-dio', 'radio', ['moto', 'sac']), ('v~a~ch', 'vache', ['girafe', 'lapin'])],
+    27: [('ra-dio', 'radio', ['moto', 'sac']), ('v~é-l~o', 'vélo', ['girafe', 'lapin'])],
     28: [('sa-lade', 'salade', ['singe', 'ballon']), ('é-toile', 'étoile', ['avion', 'gâteau'])],
     # review p6: no clips of M6 and M2 again (poussin, pizza): pirate and poule (M22, seven missions before); poisson
     # in mission 30 (pirate was there)

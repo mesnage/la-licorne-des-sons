@@ -25,7 +25,6 @@ def _stack(top, bottom, under):
 SCENES = {
     'Sami a ri.': ('🐍' + RIT, ['🐍' + LIT, '🐜' + RIT]),
     'Fifi a ri.': ('🐜' + RIT, ['🐜' + LIT, '🦔' + RIT]),
-    'Fifi a sali.': ('🐜🟫', ['🐜' + RIT, '🐍🟫']),
     'Nono a ri !': ('🦔' + RIT, ['🦔' + LIT, '🦉' + RIT]),
     # review p4: no horse or bike in a scene before mission 26 brings them (a sheep, a stone)
     'Le lama a mal.': ('🦙' + MAL, ['🦙' + RIT, '🐑' + MAL]),

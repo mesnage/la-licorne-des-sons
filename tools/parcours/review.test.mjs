@@ -557,3 +557,43 @@ test('review p9: « petit morceau », model words never asked, caps, the reviewe
   assert.ok(M(30).oral.items.every(it => it.n >= 2) && !M(30).oral.items.some(it => ['pain', 'ananas'].includes(it.t.replace(/-/g, ''))));
   assert.equal(M(30).story[0].t, 'Papi a lu.');
 });
+
+// review p10 (reviews/p10/PLAN.md items 1-6); validate.py checks the content rules (three openers in a row, the same
+// wrong sentence or foil pattern two days running, authored « vrai mot ? » items), session_check.mjs the sessions
+// (identical scored content on seeds 1-3, the same « vrai mot ? » items on every seed, balanced wake-up pairs)
+import { balancePairs } from '../../js/parcours/session.js';
+test('review p10: M17 / M18 sentences, M30 fixed « vrai mot ? », balanced pairs, M26 / M27 blends', () => {
+  const M = d => content.missions[d - 1];
+  const clone = () => JSON.parse(JSON.stringify({ ...content, _index: undefined }));
+  // 1-2. M17 « Sami a mimé. » (Lulu / limé); M18 tested by « Fifi a filé ! », not « Fifi a ri ! » again
+  assert.equal(M(17).story[0].t, 'Sami a mimé.');
+  assert.deepEqual(M(17).story[0].variants.map(x => x.t).sort(), ['Lulu a mimé.', 'Sami a limé.']);
+  assert.match(M(17).narr.t, /Sami le serpent mime/);
+  assert.deepEqual(M(18).story[0].variants.map(x => x.t).sort(), ['Fifi a filé !', 'Sami a fini !']);
+  // 3a. never the same opener three days running in 1-30 (books apart)
+  const open = m => new Set(m.kind === 'BOOK' ? [] : m.story.map(x => x.t.split(' ')[0].toLowerCase()));
+  for (let d = 3; d <= 30; d++) for (const w of open(M(d))) assert.ok(!(open(M(d - 1)).has(w) && open(M(d - 2)).has(w)), `D${d}: « ${w} » opens three days running`);
+  // 4. M30: lama, pifou, fipo on every seed, all after the dictation; papi built, not salé; two syllable items
+  for (const seed of SEEDS) {
+    const st = buildMission(content, 30, {}, { seed }).steps;
+    assert.deepEqual(st.filter(s => s.fmt === 'F9').map(s => `${s.word.t}=${s.answer}`).sort(), ['fipo=licorne', 'lama=vrai', 'pifou=licorne']);
+    assert.ok(st.filter(s => s.fmt === 'F9').every(s => s.stop === 'mystery'));
+    assert.ok(st.filter(s => s.stop === 'warm' && !['HOOK', 'VOCABR'].includes(s.fmt)).length <= 7, `M30 seed ${seed}: wake-up too long`);
+  }
+  assert.ok(M(30).build.some(b => b.t === 'papi') && !M(30).build.some(b => b.t === 'salé'));
+  assert.deepEqual(M(30).oral.items.map(it => it.t), ['pa-pi-llon', 'pou-ssin']);
+  const loose = clone(); delete loose.missions[29].f9;
+  assert.ok(sessionProblems(loose).some(x => /« vrai mot \? » items differ/.test(x)), 'the seed check sees F9 items drawn at random');
+  // 5. a wake-up with two pairs has a « pareil » and a « pas pareil »
+  for (const d of [19, 25]) for (const seed of SEEDS) {
+    const a = buildMission(content, d, {}, { seed }).steps.filter(s => s.stop === 'warm' && s.kind === 'paires').map(s => s.answer);
+    assert.ok(a.length < 2 || new Set(a).size === 2, `M${d} seed ${seed}: ${a}`);
+  }
+  const p = (t, answer) => ({ fmt: 'F2', kind: 'paires', pair: t.split('-'), item: { t }, answer });
+  const fixed = balancePairs([p('sa-fa', 'different'), p('so-fo', 'different')], [p('sa-sa', 'pareil')]);
+  assert.deepEqual(fixed.map(s => s.answer).sort(), ['different', 'pareil']);
+  // 6. M26 blends vache (its opening talks about the bike), M27 vélo; no « vache » in M26's first-sound game
+  assert.ok(M(26).blend.items.some(it => it.t === 'vache') && !M(26).blend.items.some(it => it.t === 'vélo'));
+  assert.ok(M(27).blend.items.some(it => it.t === 'vélo') && !M(26).oral.items.some(it => it.t === 'vache'));
+  for (const spec of ['v~a~ch', 'v~é-l~o']) assert.ok(GLIDE_SRC[spec], `${spec} keeps its source`);
+});

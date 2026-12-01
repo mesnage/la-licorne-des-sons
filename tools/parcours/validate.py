@@ -1039,6 +1039,41 @@ for m, n in zip(MISSIONS[:29], MISSIONS[1:30]):
     same = set().union(*[_swaps(x) for x in m['story']] or [set()]) & set().union(*[_swaps(x) for x in n['story']] or [set()])
     for x, y in sorted(same):
         errors.append(f"D{n['day']:03d} a wrong voice changes « {x} » into « {y} » again (as in mission {m['day']}): vary the test")
+# ---- review p10 (reviews/p10/PLAN.md item 3; sessions by session_check.mjs)
+# 3a. The same first word does not open the scored sentences of three missions running (M16-M18 « Fifi a … »: she
+#     could guess the subject without reading it); books apart (they read earlier sentences again).
+# 3b. Two missions in a row never use the same wrong sentence (« Fifi a ri. » M17, « Fifi a ri ! » M18), nor the same
+#     foil pattern: the same word place changed into the same word (subject -> « Sami », participle -> « ri »).
+def _openers(m):
+    return set() if m['kind'] == 'BOOK' else {tokens(x.replace('+', ''))[0].lower() for x in m['story'] if tokens(x)}
+for a, b, c in zip(MISSIONS[:28], MISSIONS[1:29], MISSIONS[2:30]):
+    for w in sorted(_openers(a) & _openers(b) & _openers(c)):
+        errors.append(f"D{c['day']:03d} « {w} » opens the sentence read in missions {a['day']}, {b['day']} and {c['day']} (never three days running)")
+def _plain(t):
+    return ' '.join(x.lower() for x in tokens(t))
+def _foils(m):
+    if m['kind'] == 'BOOK':
+        return set(), set()
+    sents, pats = set(), set()
+    for x in m['story']:
+        a = tokens(x.replace('+', ''))
+        for v in VARIANTS.get(x.replace('+', ''), []):
+            sents.add(_plain(v))
+            b = tokens(v)
+            if len(a) == len(b):
+                pats |= {(i, y.lower()) for i, (p, y) in enumerate(zip(a, b)) if p != y}
+    return sents, pats
+for m, n in zip(MISSIONS[:29], MISSIONS[1:30]):
+    (s1, p1), (s2, p2) = _foils(m), _foils(n)
+    for v in sorted(s1 & s2):
+        errors.append(f"D{n['day']:03d} the wrong sentence « {v} » was a wrong sentence in mission {m['day']} too")
+    for i, y in sorted(p1 & p2):
+        errors.append(f"D{n['day']:03d} a wrong sentence changes word {i + 1} into « {y} » again (as in mission {m['day']}): vary the test")
+# 4. Authored « vrai mot ? » items (`f9`): the day's invented words, or real words taught before the day
+for m in MISSIONS:
+    for x in m.get('f9') or []:
+        if x not in m['pseudo'] and x.lower() not in KNOWN:
+            errors.append(f"D{m['day']:03d} « vrai mot ? » item « {x} » is neither an invented word of the day nor a known word")
 # D16-D17. Dictations that ask something: from mission 20 three stones at least (or a two-letter stone, « fou »), and
 #     never just every letter taught so far, once each (M5 « li » with a, i, l: the last stone came by elimination)
 for m in MISSIONS[:30]:

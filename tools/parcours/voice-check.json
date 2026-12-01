@@ -45486,5 +45486,35 @@
   "heard": "Géant",
   "similarity": 1.0,
   "problems": []
+ },
+ "RS3:c57c0ee322": {
+  "file": "parcours/c9f3a5c4f1d22f09e419.mp3",
+  "text": "Sami a mimé.",
+  "kind": "sentence",
+  "day": 17,
+  "seconds": 1.49,
+  "heard": "Sami Amime",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "RS3:4e9c8882c8": {
+  "file": "parcours/9a5245a5c9914aa7dfc9.mp3",
+  "text": "Sami a limé.",
+  "kind": "variant",
+  "day": 17,
+  "seconds": 1.57,
+  "heard": "Sani Alime",
+  "similarity": 0.76,
+  "problems": []
+ },
+ "RS3:6dfc0e46aa": {
+  "file": "parcours/8b1255cdaa9342d10479.mp3",
+  "text": "Lulu a mimé.",
+  "kind": "variant",
+  "day": 17,
+  "seconds": 1.57,
+  "heard": "Lului animé",
+  "similarity": 0.82,
+  "problems": []
  }
 }

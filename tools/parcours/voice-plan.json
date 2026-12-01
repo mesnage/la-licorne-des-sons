@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2719,
- "characters": 99302,
+ "count": 2718,
+ "characters": 99293,
  "clips": [
   {
    "key": "PA:029",
@@ -7640,7 +7640,7 @@
    "key": "RB:v~é-l~o",
    "text": "vvvvvvéééééé… lllllloooooo",
    "kind": "blend",
-   "day": 26
+   "day": 27
   },
   {
    "key": "RB:é-lé-phant",
@@ -8357,12 +8357,6 @@
    "day": 53
   },
   {
-   "key": "RS3:4b5f001a9b",
-   "text": "Fifi a ri.",
-   "kind": "variant",
-   "day": 17
-  },
-  {
    "key": "RS3:4c3feaced6",
    "text": "Julie a une soupe.",
    "kind": "sentence",
@@ -8409,6 +8403,12 @@
    "text": "Le lama a ri.",
    "kind": "variant",
    "day": 19
+  },
+  {
+   "key": "RS3:4e9c8882c8",
+   "text": "Sami a limé.",
+   "kind": "variant",
+   "day": 17
   },
   {
    "key": "RS3:4ef4a57429",
@@ -8471,12 +8471,6 @@
    "day": 12
   },
   {
-   "key": "RS3:5414247334",
-   "text": "Sami a sali.",
-   "kind": "variant",
-   "day": 17
-  },
-  {
    "key": "RS3:570113e141",
    "text": "Les souris sont sur le tapis.",
    "kind": "variant",
@@ -8535,12 +8529,6 @@
    "text": "Le lutin a vu un sapin.",
    "kind": "variant",
    "day": 48
-  },
-  {
-   "key": "RS3:5ac98f0d53",
-   "text": "Fifi a ri !",
-   "kind": "variant",
-   "day": 18
   },
   {
    "key": "RS3:5ad01a5b3c",
@@ -8751,6 +8739,12 @@
    "text": "Momo et Lulu",
    "kind": "oral",
    "day": 24
+  },
+  {
+   "key": "RS3:6dfc0e46aa",
+   "text": "Lulu a mimé.",
+   "kind": "variant",
+   "day": 17
   },
   {
    "key": "RS3:6e69479ac0",
@@ -9539,6 +9533,12 @@
    "day": 98
   },
   {
+   "key": "RS3:c57c0ee322",
+   "text": "Sami a mimé.",
+   "kind": "sentence",
+   "day": 17
+  },
+  {
    "key": "RS3:c5a1fd9459",
    "text": "Le bébé a une banane.",
    "kind": "sentence",
@@ -9999,12 +9999,6 @@
    "text": "Il est fini !",
    "kind": "sentence",
    "day": 28
-  },
-  {
-   "key": "RS3:f368edc039",
-   "text": "Fifi a sali.",
-   "kind": "sentence",
-   "day": 17
   },
   {
    "key": "RS3:f39a2f2567",

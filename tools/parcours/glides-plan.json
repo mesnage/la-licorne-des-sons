@@ -439,6 +439,25 @@
    "caption": "vvvvaaaa"
   },
   {
+   "spec": "v~a~ch",
+   "sounds": [
+    [
+     "v",
+     "a",
+     "ch"
+    ]
+   ],
+   "words": [
+    "vache"
+   ],
+   "days": [
+    26
+   ],
+   "source": "assembled",
+   "tts": "RB:v~a~ch",
+   "caption": "vvvvaaaachhhh"
+  },
+  {
    "spec": "v~é-l~o",
    "sounds": [
     [
@@ -454,30 +473,11 @@
     "vélo"
    ],
    "days": [
-    26
+    27
    ],
    "source": "tts",
    "tts": "RB:v~é-l~o",
    "caption": "vvvvéééé… lllloooo"
-  },
-  {
-   "spec": "v~a~ch",
-   "sounds": [
-    [
-     "v",
-     "a",
-     "ch"
-    ]
-   ],
-   "words": [
-    "vache"
-   ],
-   "days": [
-    27
-   ],
-   "source": "assembled",
-   "tts": "RB:v~a~ch",
-   "caption": "vvvvaaaachhhh"
   }
  ]
 }

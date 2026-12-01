@@ -15,7 +15,9 @@ VARIANTS = {
     # of salué (salé) and the name, M16 the f of filé (pilé) and of Fifi (Lili)
     'Sami a salué.': ['Sami a salé.', 'Lulu a salué.'],
     'Fifi a filé !': ['Fifi a pilé !', 'Lili a filé !'],
-    'Fifi a fini !': ['Fifi a ri !', 'Sami a fini !'],   # review p6: M18, Fifi brings the last feathers
+    # review p10: M18 is not tested like M17 (subject -> Sami and participle -> « ri » two days running): « filé » (read in
+    # M16, two days before) opposes the n of the day to l inside the participle
+    'Fifi a fini !': ['Fifi a filé !', 'Sami a fini !'],   # review p6: M18, Fifi brings the last feathers
     'Momo a roulé.': ['Momo a ramé.', 'Momo a coulé.'],   # review p8; p9: not « Lulu a roulé » (M23's echo)
     'Papi a lu.': ['Papa a lu.', 'Papi a bu.'],   # review p9: M30, Papi reads before closing his book
     'Papa a loupé !': ['Papi a loupé !', 'Papa a coupé !'],   # review p6: M29, Papa Ours misses his fish
@@ -34,7 +36,8 @@ VARIANTS = {
     'Nina est sur le mur.': ['Nina est sous le mur.', 'Nono est sur le mur.'],
     'Momo a mimé Rémi.': ['Momo a aimé Rémi.', 'Lulu a mimé Rémi.'],
     # World 2
-    'Fifi a sali.': ['Fifi a ri.', 'Sami a sali.'],   # review p6: « Fifi a fini ! » is read the next day
+    # review p10: M17, Sami mimes Paillette's big hooves (not « Fifi a … » three days running): the name (Lulu) and m / l
+    'Sami a mimé.': ['Lulu a mimé.', 'Sami a limé.'],
     'Le lama a mal.': ['Le lama a ri.', 'Le lapin a mal.'],
     'Momo a marché.': ['Lulu a marché.', 'Momo a mâché.'],
     'Le chou a roulé.': ['Le chou a coulé.', 'Le loup a roulé.'],

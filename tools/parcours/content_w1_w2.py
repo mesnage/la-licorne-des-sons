@@ -175,7 +175,7 @@ W2 = [
  # review p6: Fifi (read yesterday, read and built six times in two missions) leaves: sali and Sami read with voices
  # review p7: the voices carry the day's s / f (fali, fami); fil (built yesterday) leaves: sol and sur, the title's words
  M(17, 'PRACTICE', "Les traces sur le sol", words=['sali', 'Sami'], build=['sol', 'sur'], vfoils={'sali': ['soli', 'fali'], 'Sami': ['fami', 'somi'], 'fulo': ['sulo', 'folo']},
-   story=['Fifi a sali.'], pseudo=['fulo', 'séfa', 'milu'],
+   story=['Sami a mimé.'], pseudo=['fulo', 'séfa', 'milu'],   # review p10: Sami mimes the big hooves (no third « Fifi a … » in a row)
    oral=('paires', None, ['sa-fa', 'fi-si', 'so-fo'])),
  M(18, 'NEW', "Le nid de Nono", new='n',
    bridge="Au fond du nid, le Lumi chante un son. Il s'écrit avec une lettre.",
@@ -247,7 +247,7 @@ W2 = [
  M(26, 'NEW', "Le vélo qui vibre", new='v',
    bridge="Le Lumi vibre de rire. Son chant s'écrit avec une lettre.",
    model="Voici la lettre v. Son chant ressemble à celui de f, mais ta gorge vibre. Pose ta main sur ta gorge ! Écoute : /v/ Maintenant, elle glisse jusqu'au son a. Écoute : {v~a} {va}",
-   oral=('premier son', 'v', ['vache', 'valise', 'fleur', 'tigre']),
+   oral=('premier son', 'v', ['voiture', 'valise', 'fleur', 'tigre']),   # review p10: vache is blended today
    oral2=('paires', None, ['fa-va', 'vi=vi']),   # review p8: one « pas pareil », one « pareil » (room for five reading items)
    # review p7: the voices carry f / v (lafé, rafi); vélo is read in today's and tomorrow's sentences, so ravi and fou
    # (read in M22) are built: v and f stones; « va » alone is blended (22 steps with the spaced dictation word)

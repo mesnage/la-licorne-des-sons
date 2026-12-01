@@ -549,6 +549,8 @@ for m in V.MISSIONS:
         'day': d, 'world': next(i + 1 for i, w in enumerate(V.WORLDS) if m in w), 'kind': m['kind'], 'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['title']),
         'titleAudio': spoken(m['title'], 'PT:%03d' % d, 'title'), 'new': m['new'], 'model': model, 'oral': oral, 'oral2': oral2, 'blend': blend,
         'words': words, 'pseudo': pseudo, 'build': build, 'story': story, **({'pprompt': m['pprompt']} if m.get('pprompt') else {}),
+        # review p10: authored « vrai mot ? » items (M30), the same on every seed (session.js f9Plan)
+        **({'f9': [{'t': x, 'real': x not in m['pseudo']} for x in m['f9']]} if m.get('f9') else {}),
         'fw': [{'t': x['t'], 'a': say_sentence(x['t'], 'oral'), 'gap': re.sub(r'(?<![\w])' + re.escape(x['answer']) + r'(?![\w])', '___', x['t'], count=1),
                 'answer': x['answer'], 'options': x['options']} for x in m.get('fw') or []], 'narr': narr, 'q': q, 'options': options,
         # hook: today's problem in one sentence (for the opening ritual; text only, no clip yet); qtype: literal,

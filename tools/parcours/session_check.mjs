@@ -149,6 +149,7 @@ export function sessionProblems(content) {
   }
   for (const [w, days] of built) if (days.length > BUILD_MAX) out.push(`« ${w} » built in missions ${days.join(', ')} (${BUILD_MAX} at most in 1-30)`);
   out.push(...p9Problems(content, prof));
+  out.push(...p10Problems(content));
   return [...new Set(out)];
 }
 
@@ -182,6 +183,32 @@ function p9Problems(content, prof) {
       for (const n of names) days.set(n, [...(days.get(n) || []), d]);
     }
     for (const [n, ds] of days) if (ds.length > NAME_MAX) out.push(`seed ${seed}: « ${n} » scored, built or read in a sentence in missions ${ds.join(', ')} (${NAME_MAX} at most in ${NAME_WINDOW.join('-')})`);
+  }
+  return out;
+}
+
+// Review p10 (reviews/p10/PLAN.md items 3c, 4, 5):
+//  - the scored content of a mission outside its wake-up (targets, dictations, sentences, listening games of the lesson)
+//    is the same on seeds 1-3, only the order of the choices changes; « vrai mot ? » items (F9), wherever they are, are
+//    the same on every seed (M30 had lama / chou / fipo on one seed, mur / sol / pifou on another);
+//  - a wake-up with two pairs or more has at least one « pareil » and one « pas pareil » (M19, M25).
+export const IDENTITY_SEEDS = [1, 2, 3];
+const what = s => [s.fmt, s.kind || '', s.word?.t || s.sentence?.t || s.item?.t || s.gap || s.answer || ''].join(':');
+export const scoredSignature = st => st.filter(s => s.stop !== 'warm' && !['HOOK', 'MODEL'].includes(s.fmt)).map(what).sort().join(' | ');
+export const f9Signature = st => st.filter(s => s.fmt === 'F9').map(s => `${s.word.t}=${s.answer}`).sort().join(' | ');
+function p10Problems(content) {
+  const out = [];
+  for (let d = 1; d <= 30; d++) {
+    const sig = new Map(), f9 = new Map();
+    for (const seed of SEEDS) {
+      const st = buildMission(content, d, {}, { seed }).steps;
+      if (IDENTITY_SEEDS.includes(seed)) sig.set(seed, scoredSignature(st));
+      f9.set(seed, f9Signature(st));
+      const pairs = st.filter(s => s.stop === 'warm' && s.fmt === 'F2' && s.kind === 'paires').map(s => s.answer);
+      if (pairs.length >= 2 && new Set(pairs).size < 2) out.push(`D${d} seed ${seed}: the wake-up pairs are all « ${pairs[0] === 'pareil' ? 'pareil' : 'pas pareil'} » (${pairs.length})`);
+    }
+    if (new Set(sig.values()).size > 1) out.push(`D${d}: the scored content differs between seeds ${IDENTITY_SEEDS.join(', ')} (${[...sig.values()].join('  //  ')})`);
+    if (new Set(f9.values()).size > 1) out.push(`D${d}: the « vrai mot ? » items differ between seeds (${[...new Set(f9.values())].join('  //  ')})`);
   }
   return out;
 }

@@ -23,9 +23,13 @@ W3 = [
    voiced=['papi', 'pou'],
    # review p9: Papi reads before closing his book (no fifth « a ri »); salé (M28: Paillette tastes a pebble) built, not
    # roulé a fourth time (not lavé: « Papi les a lavés » is a wrong answer of the story question)
-   story=['Papi a lu.'], build=['pou', 'salé'],
+   # review p10: Papi (the day's p, the story's hero) built, not salé (M28, two days before); vélo (M26) is the spaced
+   # word (pou is read with voices only)
+   story=['Papi a lu.'], build=['papi', 'vélo'],
    # review p9: two or three syllables, not 1-2-3 (pain, panda, ananas was too easy on day 30)
-   oral=('syllabes', None, ['pi-zza', 'pa-pi-llon', 'pou-ssin']), pseudo=['nafou', 'pifou', 'lipou', 'fipo', 'nipou', 'navo']),
+   # review p10: two syllable items (no pizza: a shorter wake-up); the « vrai mot ? » items are the same on every seed
+   oral=('syllabes', None, ['pa-pi-llon', 'pou-ssin']), pseudo=['nafou', 'pifou', 'lipou', 'fipo', 'nipou', 'navo'],
+   f9=['lama', 'pifou', 'fipo']),
  M(31, 'NEW', "Le tic-tac du castor", new='t',
    model='Voici la lettre t. Le bout de la langue tape derrière les dents : /t/ ! Comme une horloge : tic, tac. Écoute : /t/… /a/… « ta » !',
    oral=('premier son', 't', ['tortue', 'table', 'domino']),

@@ -463,13 +463,25 @@ export function warmup(content, day, learner, R, n = 8, avoid = []) {
   for (let i = 0; steps.length < n && spare.length; i++) steps.push(f1(content, spare[i % spare.length], day - 1, R, { stop: 'warm' }));
   // before pictures exist (world 1), yesterday's listening games replace every third letter: never a wake-up of
   // letters only
+  let games = [];
   if (steps.length >= 3 && steps.every(s => s.fmt === 'F1')) {
-    const games = wakeGames(content, day, b, R);
+    games = wakeGames(content, day, b, R);
     for (let i = 2, g = 0; i < steps.length && g < games.length; i += 3) steps[i] = { ...games[g++], stop: 'warm', ynHelp: false };
   }
   // mix the kinds so the warm-up does not run in blocks; yesterday's word of the day opens the warm-up
   const recall = vocabRecall(content, day, R);
-  return [...(recall ? [recall] : []), ...shuffle(steps, R).slice(0, recall ? n - 1 : n)];
+  return balancePairs([...(recall ? [recall] : []), ...shuffle(steps, R).slice(0, recall ? n - 1 : n)], games);
+}
+
+/** Review p10: a wake-up with two pairs or more has a « pareil » and a « pas pareil » (M19, M25: two « pas pareil » on
+ * some seeds, so tapping the same answer twice was right): the last pair takes an unused pair of the other answer. */
+export function balancePairs(steps, games) {
+  const pairs = steps.filter(s => s.fmt === 'F2' && s.kind === 'paires');
+  if (pairs.length < 2 || new Set(pairs.map(s => s.answer)).size > 1) return steps;
+  const used = new Set(pairs.map(s => s.pair.join('|')));
+  const other = games.find(g => g.kind === 'paires' && g.answer !== pairs[0].answer && !used.has(g.pair.join('|')));
+  if (other) steps[steps.indexOf(pairs[pairs.length - 1])] = { ...other, stop: 'warm', ynHelp: false };
+  return steps;
 }
 
 /** Listening games of the wake-up. Review p5: from the mission before yesterday in 1-30, never an item heard yesterday
@@ -519,6 +531,8 @@ export function f9Plan(content, seed, day) {
   const seq = [];
   for (let d = FORMAT_FROM.F9; d <= day; d++) {
     if (byDay.get(d)?.kind === 'CHECK') continue;   // no « vrai mot ? » in the grown-up's check
+    // review p10: a mission with authored items (`f9`, M30) gives the same answers on every seed
+    if (byDay.get(d)?.f9) { seq.push(...byDay.get(d).f9.map(x => !!x.real)); continue; }
     const R = rng(seed * 7919 + d * 31);
     for (let i = 0; i < f9Count(d); i++) {
       let real = R() < 0.5;
@@ -526,7 +540,7 @@ export function f9Plan(content, seed, day) {
       seq.push(real);
     }
   }
-  return day < FORMAT_FROM.F9 ? [] : seq.slice(-f9Count(day));
+  return day < FORMAT_FROM.F9 ? [] : seq.slice(-(byDay.get(day)?.f9?.length || f9Count(day)));
 }
 
 export function buildMission(content, day, learner = {}, { seed = 1, testOut = false } = {}) {
@@ -679,10 +693,14 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     const fresh = list => uniqueBy(shuffle(list.filter(w => !met.has(lower(w.t)) && w.tiles.length >= 2 && (w.sylTiles || w.tiles).length >= 2), R), w => lower(w.t));
     const around = notAround(content, day, b);   // review p6: not a word read yesterday (« papa » M29 -> M30)
     const reals = fresh(b.words.filter(w => w.known && w.day < day && !around.has(lower(w.t)))), fakes = fresh([...m.pseudo.slice(1), ...(day <= 30 ? [] : b.pseudo.filter(w => w.day < day))]);   // review p5: never an invented word met before (vuri, fépi in M30)
-    const f9s = f9Plan(content, seed, day).map((real, i) => { const w = (real ? reals : fakes).shift(); return w && { prio: 5 - i * 0.5, stop: 'mystery', ...f9(w, real) }; }).filter(Boolean);
+    // review p10: authored items (`f9`: M30 lama, pifou, fipo) are the same on every seed, read together after the
+    // dictation (the wake-up stays short: no « vrai mot ? » in place of a letter)
+    const fixed = m.f9 && m.f9.map(x => x.real ? b.words.find(w => lower(w.t) === lower(x.t)) : m.pseudo.find(w => lower(w.t) === lower(x.t)));
+    const f9s = fixed ? m.f9.map((x, i) => fixed[i] && { prio: 5 - i * 0.5, stop: 'mystery', ...f9(fixed[i], !!x.real) }).filter(Boolean)
+      : f9Plan(content, seed, day).map((real, i) => { const w = (real ? reals : fakes).shift(); return w && { prio: 5 - i * 0.5, stop: 'mystery', ...f9(w, real) }; }).filter(Boolean);
     // a wake-up of letters only (no picture yet) takes the first one in place of a letter: four letters in a row are cut
     const letters = steps.filter(x => x.stop === 'warm' && x.fmt === 'F1');
-    if (f9s.length && letters.length >= 4 && !steps.some(x => x.stop === 'warm' && x.fmt === 'F4')) steps[steps.indexOf(letters[3])] = { ...f9s.shift(), stop: 'warm' };
+    if (!fixed && f9s.length && letters.length >= 4 && !steps.some(x => x.stop === 'warm' && x.fmt === 'F4')) steps[steps.indexOf(letters[3])] = { ...f9s.shift(), stop: 'warm' };
     const at2 = steps.findIndex(x => x.stop === 'story');
     steps.splice(at2 < 0 ? steps.length : at2, 0, ...f9s);
   }
