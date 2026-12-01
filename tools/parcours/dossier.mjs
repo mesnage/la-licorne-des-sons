@@ -18,6 +18,8 @@ const say = k => {
   if (typeof k !== 'string') return String(k);
   // review p4: a held glide is assembled from Robin's approved sounds (tools/parcours/glides.py), not recorded
   if (k.startsWith('P:robin:glide:')) return 'R:[glissé assemblé « ' + (cap[k] || k.slice(14)) + ' »]';
+  // review p5: or the older Robin TTS take of the glide, when glides-plan.json chooses it (A/B by ear)
+  if (k.startsWith('RB:') && k.includes('~')) return 'R:[glissé, prise TTS « ' + (cap[k] || k.slice(3)) + ' »]';
   if (k in cap) return (/^R/.test(k) ? 'R:' : 'G:') + '« ' + cap[k] + ' »';
   if (k.startsWith('P:robin:')) return 'R:[son ' + k.slice(8) + ']';
   if (k.startsWith('w:') || k.startsWith('SY:')) return 'R:« ' + k.split(':')[1] + ' »';
@@ -45,11 +47,11 @@ for (let d = a; d <= b; d++) {
   out.push(`\n| # | étape | format | ce qui est dit | ce qui est montré | réponse |`);
   out.push('|---|---|---|---|---|---|');
   s.steps.forEach((st, i) => {
-    const said = [st.hook ? say(st.hook.a) + ' ' + say(st.frame) : '', st.fmt === 'VOCABR' ? say(st.vocab.ra) + ' (le mot après la réponse : ' + say(st.vocab.wa) + ')' : '',
+    const said = [st.hook ? say(st.hook.a) + ' ' + say(st.frame) : '', st.fmt === 'MODEL' && !st.card && st.model?.pics ? 'exemple : ' + say(st.model.a) : '', st.fmt === 'VOCABR' ? say(st.vocab.ra) + ' (le mot après la réponse : ' + say(st.vocab.wa) + ')' : '',
                   st.ask ? say(st.ask) : say(st.prompt), st.sound && !st.ask ? say(st.sound) : '', st.pair ? 'paire: ' + say(st.pair) : '', st.parts ? 'sons enchaînés: ' + say(st.parts) : '',
                   st.item && !st.pair ? say(st.item.a) : '', st.word ? say(st.word.a ?? st.word) : '',
                   st.sentence ? say(st.sentence.a ?? st.sentence) : ''].filter(Boolean).join(' · ');
-    const shown = [st.gap ? 'phrase à trou : ' + st.gap : '', st.fmt === 'MODEL' && st.card ? 'lettre ' + st.card.g.toUpperCase() + ' ' + st.card.g : '', st.item && !st.pair ? show(st.item) : '', st.word?.t ?? '', st.tiles ? 'tuiles: ' + st.tiles.map(t => t.g ?? t.t).join('|') : '',
+    const shown = [st.gap ? 'phrase à trou : ' + st.gap : '', st.fmt === 'MODEL' && st.model?.pics ? st.model.pics.join(' ') : '', st.fmt === 'MODEL' && st.card ? 'lettre ' + st.card.g.toUpperCase() + ' ' + st.card.g : '', st.item && !st.pair ? show(st.item) : '', st.word?.t ?? '', st.tiles ? 'tuiles: ' + st.tiles.map(t => t.g ?? t.t).join('|') : '',
                    (st.options || []).map(o => show(o) + (o.audio ? ' ' + say(o.audio) : '')).join(' / ')].filter(Boolean).join(' ; ');
     out.push(`| ${i + 1} | ${st.stop ?? ''} | ${st.fmt}${st.kind ? ' ' + st.kind : ''}${st.scored ? '' : ' (non noté)'} | ${said.replace(/\|/g, '/')} | ${shown.replace(/\|/g, '/')} | ${st.answer ?? ''} |`);
   });

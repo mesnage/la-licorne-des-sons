@@ -31,7 +31,8 @@
     "l": "51130c61fd0f12eb4450b1f7a0f5cc891183cf70bbc1cff1a67e2ba4455675a8",
     "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "l~i",
@@ -65,7 +66,8 @@
     "l": "51130c61fd0f12eb4450b1f7a0f5cc891183cf70bbc1cff1a67e2ba4455675a8",
     "i": "e0b4cae1b946743ac3d78132da3c185272b08a25e365dd1919d7e07c87b84ef7"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "r~a",
@@ -100,7 +102,8 @@
     "r": "40b48a0f9d9b97a302b858af3b8cb7838fc6b8511f94c93109cc582ffa7f164f",
     "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   },
   {
    "spec": "r~i",
@@ -135,7 +138,8 @@
     "r": "40b48a0f9d9b97a302b858af3b8cb7838fc6b8511f94c93109cc582ffa7f164f",
     "i": "e0b4cae1b946743ac3d78132da3c185272b08a25e365dd1919d7e07c87b84ef7"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "l~o",
@@ -167,7 +171,8 @@
     "l": "51130c61fd0f12eb4450b1f7a0f5cc891183cf70bbc1cff1a67e2ba4455675a8",
     "o": "db6b5f601d8d7a49b14afc5fee82f595a474ffd3f8ab181e09dac03dae271e1a"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   },
   {
    "spec": "l~è",
@@ -201,7 +206,41 @@
     "l": "51130c61fd0f12eb4450b1f7a0f5cc891183cf70bbc1cff1a67e2ba4455675a8",
     "e-open": "498bc85df278f5e22ad9c474788dcbcbc8186a5a42b6859588407094c5a30d7a"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
+  },
+  {
+   "spec": "m~a",
+   "key": "P:robin:glide:m~a",
+   "file": "phonemes-robin/glides/m_a.mp3",
+   "words": [],
+   "days": [
+    9
+   ],
+   "sounds": [
+    [
+     "m",
+     "a"
+    ]
+   ],
+   "note_hz": 118.9,
+   "seconds": 1.268,
+   "audible": 1.2,
+   "joins": [
+    {
+     "from": "m",
+     "to": "a",
+     "pitch_diff_pct": 0.1
+    }
+   ],
+   "max_jump_pct": 1.0,
+   "pitch_range_pct": 2.4,
+   "sources": {
+    "m": "d27d161fb9f8d5a023588807b5b7eed53fa9d217e4576efa0a6dc52fb85fe6e4",
+    "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655"
+   },
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "l~a-m~a",
@@ -211,7 +250,7 @@
     "lama"
    ],
    "days": [
-    9
+    10
    ],
    "sounds": [
     [
@@ -245,39 +284,8 @@
     "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655",
     "m": "d27d161fb9f8d5a023588807b5b7eed53fa9d217e4576efa0a6dc52fb85fe6e4"
    },
-   "faults": []
-  },
-  {
-   "spec": "m~a",
-   "key": "P:robin:glide:m~a",
-   "file": "phonemes-robin/glides/m_a.mp3",
-   "words": [],
-   "days": [
-    9
-   ],
-   "sounds": [
-    [
-     "m",
-     "a"
-    ]
-   ],
-   "note_hz": 118.9,
-   "seconds": 1.268,
-   "audible": 1.2,
-   "joins": [
-    {
-     "from": "m",
-     "to": "a",
-     "pitch_diff_pct": 0.1
-    }
-   ],
-   "max_jump_pct": 1.0,
-   "pitch_range_pct": 2.4,
-   "sources": {
-    "m": "d27d161fb9f8d5a023588807b5b7eed53fa9d217e4576efa0a6dc52fb85fe6e4",
-    "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655"
-   },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "m~é-m~é",
@@ -320,7 +328,8 @@
     "m": "d27d161fb9f8d5a023588807b5b7eed53fa9d217e4576efa0a6dc52fb85fe6e4",
     "e": "842a09b16098d8a8d76e5be53b9027650d70ed30c30ebf3efef9fe40457f515b"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   },
   {
    "spec": "r~é",
@@ -352,7 +361,8 @@
     "r": "40b48a0f9d9b97a302b858af3b8cb7838fc6b8511f94c93109cc582ffa7f164f",
     "e": "842a09b16098d8a8d76e5be53b9027650d70ed30c30ebf3efef9fe40457f515b"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   },
   {
    "spec": "l~u~n",
@@ -394,7 +404,8 @@
     "u": "750a853db46037614778c9e61ad31a377b89711be1d58ac35e35bffd9f779e34",
     "n": "19382dacd79b54287d66dd34aa6d5956c3218f239e1122fc4bbcc4b8c1ad4776"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "m~u~r",
@@ -435,7 +446,8 @@
     "u": "750a853db46037614778c9e61ad31a377b89711be1d58ac35e35bffd9f779e34",
     "r": "40b48a0f9d9b97a302b858af3b8cb7838fc6b8511f94c93109cc582ffa7f164f"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "s~a",
@@ -467,7 +479,8 @@
     "s": "b6d76ba55e4120a010d4ee2ca938f40368eb1afc857394880387835a9c991227",
     "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "s~o",
@@ -501,7 +514,8 @@
     "s": "b6d76ba55e4120a010d4ee2ca938f40368eb1afc857394880387835a9c991227",
     "o": "db6b5f601d8d7a49b14afc5fee82f595a474ffd3f8ab181e09dac03dae271e1a"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "f~i",
@@ -533,7 +547,8 @@
     "f": "c32a40ffbdf55b9ed4152761240c42bda73efa1e16fcae69029f95ccdff46409",
     "i": "e0b4cae1b946743ac3d78132da3c185272b08a25e365dd1919d7e07c87b84ef7"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "f~é",
@@ -543,8 +558,7 @@
     "fée"
    ],
    "days": [
-    16,
-    27
+    16
    ],
    "sounds": [
     [
@@ -568,7 +582,8 @@
     "f": "c32a40ffbdf55b9ed4152761240c42bda73efa1e16fcae69029f95ccdff46409",
     "e": "842a09b16098d8a8d76e5be53b9027650d70ed30c30ebf3efef9fe40457f515b"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   },
   {
    "spec": "n~i",
@@ -600,7 +615,8 @@
     "n": "19382dacd79b54287d66dd34aa6d5956c3218f239e1122fc4bbcc4b8c1ad4776",
     "i": "e0b4cae1b946743ac3d78132da3c185272b08a25e365dd1919d7e07c87b84ef7"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "n~é",
@@ -634,7 +650,8 @@
     "n": "19382dacd79b54287d66dd34aa6d5956c3218f239e1122fc4bbcc4b8c1ad4776",
     "e": "842a09b16098d8a8d76e5be53b9027650d70ed30c30ebf3efef9fe40457f515b"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   },
   {
    "spec": "ch~a",
@@ -666,7 +683,8 @@
     "ch": "c271811795306fa6b2701cea69c469635396ce733615430d974813484436b59b",
     "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "ch~a-m~o",
@@ -711,7 +729,8 @@
     "m": "d27d161fb9f8d5a023588807b5b7eed53fa9d217e4576efa0a6dc52fb85fe6e4",
     "o": "db6b5f601d8d7a49b14afc5fee82f595a474ffd3f8ab181e09dac03dae271e1a"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "ch~ou",
@@ -743,7 +762,8 @@
     "ch": "c271811795306fa6b2701cea69c469635396ce733615430d974813484436b59b",
     "ou": "2dab539c8b63a8a5d633eaa820cf3610a787be7768d5a4f7e101a27b373b2bf6"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "r~ou",
@@ -777,7 +797,8 @@
     "r": "40b48a0f9d9b97a302b858af3b8cb7838fc6b8511f94c93109cc582ffa7f164f",
     "ou": "2dab539c8b63a8a5d633eaa820cf3610a787be7768d5a4f7e101a27b373b2bf6"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "m~ou~ch",
@@ -818,7 +839,8 @@
     "ou": "2dab539c8b63a8a5d633eaa820cf3610a787be7768d5a4f7e101a27b373b2bf6",
     "ch": "c271811795306fa6b2701cea69c469635396ce733615430d974813484436b59b"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   },
   {
    "spec": "s~ou~r~i",
@@ -866,7 +888,8 @@
     "r": "40b48a0f9d9b97a302b858af3b8cb7838fc6b8511f94c93109cc582ffa7f164f",
     "i": "e0b4cae1b946743ac3d78132da3c185272b08a25e365dd1919d7e07c87b84ef7"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "v~a",
@@ -898,7 +921,8 @@
     "v": "4c5ae149dd857a8b2d89bee4e4d30dbcf310a2709892dd306b7e62dd01c1ee97",
     "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "v~é-l~o",
@@ -943,7 +967,8 @@
     "l": "51130c61fd0f12eb4450b1f7a0f5cc891183cf70bbc1cff1a67e2ba4455675a8",
     "o": "db6b5f601d8d7a49b14afc5fee82f595a474ffd3f8ab181e09dac03dae271e1a"
    },
-   "faults": []
+   "faults": [],
+   "source": "tts"
   },
   {
    "spec": "v~a~ch",
@@ -953,7 +978,7 @@
     "vache"
    ],
    "days": [
-    28
+    27
    ],
    "sounds": [
     [
@@ -984,7 +1009,8 @@
     "a": "3a25461456e2a09d0630aba9b143ff2edd938622c7101fb7b796c9b08db56655",
     "ch": "c271811795306fa6b2701cea69c469635396ce733615430d974813484436b59b"
    },
-   "faults": []
+   "faults": [],
+   "source": "assembled"
   }
  ]
 }

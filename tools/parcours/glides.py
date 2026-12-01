@@ -20,6 +20,8 @@ tools/parcours/glides-plan.json, written by build_runtime.py from the models ({l
 that need it stay locked for the child, like any clip not yet recorded: never a TTS stand-in). The table prints each
 glide's sounds, note, length, the pitch difference at each join and the largest pitch jump between two 10 ms frames
 (target ≤ 5 %); exit 1 when a glide misses a target.
+Review p5: every glide of the plan is assembled, whatever its `source`: the owner compares the assembled file with the
+older Robin TTS take (RB:<spec>) by ear and sets `source: tts|assembled` in glides-plan.json; the build plays that one.
 """
 import hashlib
 import json
@@ -116,13 +118,13 @@ def main():
                      'max_jump_pct': m.get('jump'), 'pitch_range_pct': m.get('range'),
                      'sources': {s: hashlib.sha256(open(os.path.join(SRC, s + '.mp3'), 'rb').read()).hexdigest()
                                  for c in g['sounds'] for s in c},
-                     'faults': faults})
+                     'faults': faults, 'source': g.get('source', 'assembled')})
     print(f"{'glide':12s} {'word':10s} {'sounds':16s} {'note':>5s} {'secs':>5s} {'joins %':>12s} {'jump%':>6s}  missions")
     for r in rows:
         js = ' '.join('-' if j['pitch_diff_pct'] is None else f"{j['pitch_diff_pct']:.1f}" for j in r['joins'])
         print(f"{r['spec']:12s} {'/'.join(r['words']):10s} {' | '.join(' '.join(c) for c in r['sounds']):16s} "
               f"{r['note_hz'] or 0:5.0f} {r['seconds']:5.2f} {js:>12s} {r['max_jump_pct'] or 0:6.1f}  {','.join(map(str, r['days']))}"
-              f"{'  <- ' + ', '.join(r['faults']) if r['faults'] else ''}")
+              f"{'  (the game plays the TTS take)' if r['source'] == 'tts' else ''}{'  <- ' + ', '.join(r['faults']) if r['faults'] else ''}")
     bad = [r['spec'] for r in rows if r['faults']]
     print(f'{len(rows)} glides in {out_dir}' + (f'; missing a target: {" ".join(bad)}' if bad else '; every target met'))
     if check:

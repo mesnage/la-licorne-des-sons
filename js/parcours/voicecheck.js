@@ -37,6 +37,7 @@ export function missionNeeds(content, day) {
   keysIn(m, keys);
   for (const x of content.missions.slice(0, day - 1)) {
     for (const w of [...(x.words || []), ...(x.pseudo || [])]) { keysIn(w.a, keys); w.tiles?.forEach(t => keysIn(t.s, keys)); w.sylTiles?.forEach(t => keysIn(t.s, keys)); w.foils?.forEach(f => keysIn(f.a, keys)); }
+    for (const b of x.build || []) { keysIn(b.a, keys); b.tiles?.forEach(t => keysIn(t.s, keys)); }   // review p5: a training dictates earlier words
     if (x.vocab) keysIn(x.vocab, keys);  // yesterday's word of the day is recalled (the step carries the whole entry)
     if (x.oral) keysIn(x.oral, keys);    // earlier listening games come back in the wake-up of worlds 1–2
     if (x.day > 14) keysIn((x.story || []).filter(s => s.pic || s.scene), keys);   // from world 3 an earlier pictured sentence is read again

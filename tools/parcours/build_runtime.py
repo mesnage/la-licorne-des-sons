@@ -118,16 +118,37 @@ GLIDES = {}   # spec -> {'spec', 'sounds', 'words', 'days'}
 GLIDE_CAPTION = {'l': 'llll', 'r': 'rrrr', 'm': 'mmmm', 'n': 'nnnn', 's': 'ssss', 'f': 'ffff', 'v': 'vvvv', 'ch': 'chhhh',
                  'j': 'jjjj', 'z': 'zzzz', 'a': 'aaaa', 'i': 'iiii', 'o': 'oooo', 'u': 'uuuu', 'ou': 'ouuuu', 'é': 'éééé', 'è': 'èèèè'}
 
+# Review p5 (A/B choice): each glide plays either the assembled file (« assembled », P:robin:glide:<spec>) or the older
+# Robin TTS take (« tts », RB:<spec>, already recorded). The owner chooses by ear: the `source` of each glide in
+# tools/parcours/glides-plan.json is kept from one build to the next (edit it there, then rebuild). A glide without a
+# choice yet uses its TTS take when one exists and the speech check heard it right (content_blend.TTS_HEARD_WRONG),
+# else the assembled file. Neither version is ever deleted (glides.py assembles every glide of the plan).
+from content_blend import TTS_HEARD_WRONG
+_GPLAN = os.path.join(HERE, 'glides-plan.json')
+CHOSEN = {g['spec']: g['source'] for g in (json.load(open(_GPLAN, encoding='utf-8')).get('glides', []) if os.path.exists(_GPLAN) else [])
+          if g.get('source') in ('tts', 'assembled')}
+
+def glide_source(spec):
+    if CHOSEN.get(spec) == 'tts' and 'RB:' + spec in RECORDED:
+        return 'tts'
+    if spec in CHOSEN:
+        return 'assembled'
+    return 'tts' if 'RB:' + spec in RECORDED and 'RB:' + spec in PTEXTS and spec not in TTS_HEARD_WRONG else 'assembled'
+
 def glide_key(spec, word=None):
     bad = [g for chunk in spec.split('-') for g in chunk.split('~') if g not in GLIDE_SOUND]
     if bad:
         print(f'held glide « {spec} »: {bad} cannot be held (continuous sounds only)'); sys.exit(1)
-    g = GLIDES.setdefault(spec, {'spec': spec, 'sounds': glide_sounds(spec), 'words': [], 'days': [],
+    src = glide_source(spec)
+    g = GLIDES.setdefault(spec, {'spec': spec, 'sounds': glide_sounds(spec), 'words': [], 'days': [], 'source': src,
+                                 'tts': 'RB:' + spec if 'RB:' + spec in RECORDED else None,
                                  'caption': '… '.join(''.join(GLIDE_CAPTION[x] for x in c.split('~')) for c in spec.split('-'))})
     if word and word not in g['words']:
         g['words'].append(word)
     if CUR_DAY not in g['days']:
         g['days'].append(CUR_DAY)
+    if src == 'tts':   # the recorded take, under its own text (so it is never « out of date »)
+        return need('RB:' + spec, PTEXTS['RB:' + spec], 'blend')
     return GLIDE_KEY + spec
 
 def clip_key(spec, word=None):
@@ -229,7 +250,7 @@ def item(w, pseudo=False):
     return {'t': raw, 'tiles': tiles, 'ph': ' '.join(ph), 'hk': sound_key(ph),
             'a': need('PX:' + raw.lower(), raw, 'invented') if pseudo else word_key(raw),
             'pic': e, 'skills': sorted({sk for _, sk in seg} | ({'FW:' + raw.lower()} if raw.lower() in FUNCTION_WORDS else set())),
-            'pseudo': pseudo, 'known': not pseudo and raw.lower() in V.KNOWN, **({'sylTiles': st} if (st := syllable_tiles(tiles)) else {})}
+            'pseudo': pseudo, 'known': not pseudo and raw.lower() in V.KNOWN, **({'syl': True} if not pseudo and raw.lower() in V.SYLLABLES else {}), **({'sylTiles': st} if (st := syllable_tiles(tiles)) else {})}
 
 PSEUDO_TEXTS = {p for mm in V.MISSIONS for p in mm['pseudo']}
 import oral_check as OC
@@ -397,7 +418,7 @@ for m in V.MISSIONS:
     for w, it in zip(m['words'], words):
         if it['pic'] and it['t'].lower() in PIC_FOILS:
             # review p4: pictures chosen by the reviewers (content_scenes.PIC_FOILS) are used as they are
-            it['picFoils'] = [{'t': c, 'pic': EMOJI[c], 'ph': ' '.join(phonemes(c))} for c in PIC_FOILS[it['t'].lower()]]
+            it['picFoils'] = [{'t': c, 'pic': EMOJI[c], 'ph': ' '.join(phonemes(c) or V.PRON[c].split())} for c in PIC_FOILS[it['t'].lower()]]
             it['picDiag'] = {'fl': True, 'new': True, 'authored': True}
         elif it['pic']:
             # diag: 'fl' = a first-and-last-letter reader cannot choose; 'new' = nor can a reader who skips the new sound
@@ -456,7 +477,13 @@ for m in V.MISSIONS:
             anchor = STOP_ANCHOR[target]
             ask = need('PA:%03d' % d, f"Est-ce que ce mot commence par {OC.first_syllable(anchor)}, comme {anchor} ?", 'prompt') if d <= 30 else None
             return {'kind': kind, 'target': target, 'display': display, 'sound': word_key(anchor), 'like': True, 'ask': ask, 'items': its}
-        return {'kind': kind, 'target': target, 'display': display, 'sound': snd, 'items': its}
+        game = {'kind': kind, 'target': target, 'display': display, 'sound': snd, 'items': its}
+        # review p5: the first rhyme game is one block after a spoken example (« chat… rat : pareil ! chat… lune : pas
+        # pareil »), said by the narrator with Robin's words and shown with their pictures
+        if kind == 'rime' and m.get('demo'):
+            text, words = m['demo']
+            game['demo'] = {'a': spoken(text, 'PRD:%03d' % d, 'model'), 'pics': [EMOJI[w] for w in words]}
+        return game
     o = m['oral']
     oral = oral_game(o) if o and o[0] != 'raconter' else None
     # a second listening game on the same day (review p2: syllables from mission 2, e/é and f/v pairs)
@@ -569,8 +596,11 @@ json.dump(out, open(os.path.join(ROOT, 'content', 'parcours', 'parcours-v3.json'
 json.dump({'note': 'Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.',
            'count': len(plan), 'characters': sum(len(p['text']) for p in plan.values()), 'clips': sorted(plan.values(), key=lambda p: p['key'])},
           open(os.path.join(HERE, 'voice-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-json.dump({'note': 'Held glides to assemble with tools/parcours/glides.py from the approved sounds (written by build_runtime.py).',
-           'count': len(GLIDES), 'missing': sorted(GLIDE_KEY + g for g in GLIDES if GLIDE_KEY + g not in MANIFEST),
+json.dump({'note': ('Held glides (written by build_runtime.py). glides.py assembles every one of them from the approved sounds; '
+                    '`source` says which version the game plays: « assembled » (P:robin:glide:<spec>) or « tts » (the Robin '
+                    'take RB:<spec>). Set `source` by ear (A/B), then rebuild: the choice is kept.'),
+           'count': len(GLIDES), 'missing': sorted(GLIDE_KEY + g for g, x in GLIDES.items() if x['source'] == 'assembled' and GLIDE_KEY + g not in MANIFEST),
+           'sources': {k: sum(1 for x in GLIDES.values() if x['source'] == k) for k in ('tts', 'assembled')},
            'glides': sorted(GLIDES.values(), key=lambda x: (x['days'][0], x['spec']))},
           open(os.path.join(HERE, 'glides-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # a sheet for the parents to check every picture once (emoji can be ambiguous)

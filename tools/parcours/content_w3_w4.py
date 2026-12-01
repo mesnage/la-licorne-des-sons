@@ -13,7 +13,7 @@ W3 = [
  # review p4: words of the story only (pou, loupé), no polo or pépé; « pain » (mission 8) is « loup » in the syllables
  M(30, 'PRACTICE', "Les galets de Papi Ours", words=['papi', 'pou', 'loupé', 'papa'],
    story=['Papi a ri.', 'Papi a lu.'],
-   oral=('syllabes', None, ['loup', 'pan-da', 'pa-pi-llon']), pseudo=['nafou', 'pifou', 'navu']),
+   oral=('syllabes', None, ['loup', 'pan-da', 'pa-pi-llon']), pseudo=['nafou', 'pifou', 'navu', 'lipou']),
  M(31, 'NEW', "Le tic-tac du castor", new='t',
    model='Voici la lettre t. Le bout de la langue tape derrière les dents : /t/ ! Comme une horloge : tic, tac. Écoute : /t/… /a/… « ta » !',
    oral=('premier son', 't', ['tortue', 'table', 'domino']),

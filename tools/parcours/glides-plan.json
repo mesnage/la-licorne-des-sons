@@ -1,7 +1,11 @@
 {
- "note": "Held glides to assemble with tools/parcours/glides.py from the approved sounds (written by build_runtime.py).",
+ "note": "Held glides (written by build_runtime.py). glides.py assembles every one of them from the approved sounds; `source` says which version the game plays: « assembled » (P:robin:glide:<spec>) or « tts » (the Robin take RB:<spec>). Set `source` by ear (A/B), then rebuild: the choice is kept.",
  "count": 27,
  "missing": [],
+ "sources": {
+  "tts": 18,
+  "assembled": 9
+ },
  "glides": [
   {
    "spec": "l~a",
@@ -15,6 +19,8 @@
    "days": [
     3
    ],
+   "source": "tts",
+   "tts": "RB:l~a",
    "caption": "llllaaaa"
   },
   {
@@ -31,6 +37,8 @@
    "days": [
     5
    ],
+   "source": "tts",
+   "tts": "RB:l~i",
    "caption": "lllliiii"
   },
   {
@@ -48,6 +56,8 @@
     6,
     13
    ],
+   "source": "assembled",
+   "tts": "RB:r~a",
    "caption": "rrrraaaa"
   },
   {
@@ -65,6 +75,8 @@
     6,
     14
    ],
+   "source": "tts",
+   "tts": "RB:r~i",
    "caption": "rrrriiii"
   },
   {
@@ -79,6 +91,8 @@
    "days": [
     7
    ],
+   "source": "assembled",
+   "tts": "RB:l~o",
    "caption": "lllloooo"
   },
   {
@@ -95,7 +109,25 @@
    "days": [
     8
    ],
+   "source": "assembled",
+   "tts": null,
    "caption": "llllèèèè"
+  },
+  {
+   "spec": "m~a",
+   "sounds": [
+    [
+     "m",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    9
+   ],
+   "source": "tts",
+   "tts": "RB:m~a",
+   "caption": "mmmmaaaa"
   },
   {
    "spec": "l~a-m~a",
@@ -113,23 +145,11 @@
     "lama"
    ],
    "days": [
-    9
+    10
    ],
+   "source": "tts",
+   "tts": "RB:l~a-m~a",
    "caption": "llllaaaa… mmmmaaaa"
-  },
-  {
-   "spec": "m~a",
-   "sounds": [
-    [
-     "m",
-     "a"
-    ]
-   ],
-   "words": [],
-   "days": [
-    9
-   ],
-   "caption": "mmmmaaaa"
   },
   {
    "spec": "m~é-m~é",
@@ -149,6 +169,8 @@
    "days": [
     11
    ],
+   "source": "assembled",
+   "tts": "RB:m~é-m~é",
    "caption": "mmmméééé… mmmméééé"
   },
   {
@@ -163,6 +185,8 @@
    "days": [
     11
    ],
+   "source": "assembled",
+   "tts": "RB:r~é",
    "caption": "rrrréééé"
   },
   {
@@ -181,6 +205,8 @@
     12,
     23
    ],
+   "source": "tts",
+   "tts": "RB:l~u~n",
    "caption": "lllluuuunnnn"
   },
   {
@@ -198,6 +224,8 @@
    "days": [
     12
    ],
+   "source": "tts",
+   "tts": "RB:m~u~r",
    "caption": "mmmmuuuurrrr"
   },
   {
@@ -212,6 +240,8 @@
    "days": [
     15
    ],
+   "source": "tts",
+   "tts": "RB:s~a",
    "caption": "ssssaaaa"
   },
   {
@@ -228,6 +258,8 @@
    "days": [
     15
    ],
+   "source": "tts",
+   "tts": "RB:s~o",
    "caption": "ssssoooo"
   },
   {
@@ -242,6 +274,8 @@
    "days": [
     16
    ],
+   "source": "tts",
+   "tts": "RB:f~i",
    "caption": "ffffiiii"
   },
   {
@@ -256,9 +290,10 @@
     "fée"
    ],
    "days": [
-    16,
-    27
+    16
    ],
+   "source": "assembled",
+   "tts": "RB:f~é",
    "caption": "fffféééé"
   },
   {
@@ -273,6 +308,8 @@
    "days": [
     18
    ],
+   "source": "tts",
+   "tts": "RB:n~i",
    "caption": "nnnniiii"
   },
   {
@@ -289,6 +326,8 @@
    "days": [
     18
    ],
+   "source": "assembled",
+   "tts": "RB:n~é",
    "caption": "nnnnéééé"
   },
   {
@@ -303,6 +342,8 @@
    "days": [
     21
    ],
+   "source": "tts",
+   "tts": "RB:ch~a",
    "caption": "chhhhaaaa"
   },
   {
@@ -323,6 +364,8 @@
    "days": [
     21
    ],
+   "source": "tts",
+   "tts": "RB:ch~a-m~o",
    "caption": "chhhhaaaa… mmmmoooo"
   },
   {
@@ -337,6 +380,8 @@
    "days": [
     22
    ],
+   "source": "tts",
+   "tts": "RB:ch~ou",
    "caption": "chhhhouuuu"
   },
   {
@@ -353,6 +398,8 @@
    "days": [
     22
    ],
+   "source": "tts",
+   "tts": "RB:r~ou",
    "caption": "rrrrouuuu"
   },
   {
@@ -370,6 +417,8 @@
    "days": [
     23
    ],
+   "source": "assembled",
+   "tts": "RB:m~ou~ch",
    "caption": "mmmmouuuuchhhh"
   },
   {
@@ -388,6 +437,8 @@
    "days": [
     24
    ],
+   "source": "tts",
+   "tts": "RB:s~ou~r~i",
    "caption": "ssssouuuurrrriiii"
   },
   {
@@ -402,6 +453,8 @@
    "days": [
     26
    ],
+   "source": "tts",
+   "tts": "RB:v~a",
    "caption": "vvvvaaaa"
   },
   {
@@ -422,6 +475,8 @@
    "days": [
     26
    ],
+   "source": "tts",
+   "tts": "RB:v~é-l~o",
    "caption": "vvvvéééé… lllloooo"
   },
   {
@@ -437,8 +492,10 @@
     "vache"
    ],
    "days": [
-    28
+    27
    ],
+   "source": "assembled",
+   "tts": "RB:v~a~ch",
    "caption": "vvvvaaaachhhh"
   }
  ]

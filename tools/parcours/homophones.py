@@ -19,6 +19,9 @@ from oral_check import phonemes
 FAMILY = {'mémie', 'mamie', 'papi', 'mémé', 'pépé', 'mimi', 'nounou', 'doudou', 'dodo', 'tutu', 'lolo', 'pipi', 'caca',
           'zizi', 'bobo', 'nana', 'riri', 'fifi', 'loulou', 'coco', 'toto', 'bébé', 'dada', 'kiki', 'nono', 'momo', 'lili',
           'lulu', 'lola', 'nina', 'sami', 'rémi', 'léon', 'julie', 'ali', 'léa', 'lila', 'milo', 'malo', 'nemo', 'rémi'}
+# review p5: invented voices whose look-alike real word a five-year-old does not know (« al », the one voice one sound
+# from « il » in mission 5 besides « li », sounds like « halle »): still « not a word » for her
+NOT_CHILD_WORDS = {'al'}
 ARTICLES = ['l', 'la', 'le', 'les', 'un', 'une', 'des']
 LOOSE = {'E': 'e', '@': '2'}
 WORD_ZIPF, AFTER_ARTICLE_ZIPF, TOP = 3.0, 3.5, 60000
@@ -58,6 +61,8 @@ def sounds_like(word):
     try:
         idx = _index()
     except ImportError:          # wordfreq missing: validate.py warns that the invented-word checks are skipped
+        return None
+    if word.lower() in NOT_CHILD_WORDS:
         return None
     p = phonemes(word.lower().rstrip('+'))
     if not p:

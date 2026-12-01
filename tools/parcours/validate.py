@@ -149,7 +149,7 @@ for m in MISSIONS:
         if available_day(p) > m['day']: errors.append(f"D{m['day']:03d} pseudo '{p}' not decodable")
 
 # ---- invented words follow French spelling (no « n » before p/b/m, no ambiguous final « il »)
-from foils import phonotactic_errors, blind_pattern, matches, first_last, substitute, toks, skill_tiles, RUDE, IRREGULAR
+from foils import phonotactic_errors, blind_pattern, matches, first_last, substitute, toks, skill_tiles, RUDE, IRREGULAR, one_sound
 for m in MISSIONS:
     for p in m['pseudo']:
         for e in phonotactic_errors(p):
@@ -188,7 +188,8 @@ def select_foils(m, w, pseudo):
     key = f"{d}:{w.rstrip('+')}"
     hk = sound_key(P)
     pool = [t for t, ps in _fbank if (ps or not pseudo) and t.rstrip('+') != w.rstrip('+').lower() and sound_key(toks(t)) != hk
-            and not apart_clash(w, t, d) and not (d <= 30 and ps and sounds_like(t))]
+            and not apart_clash(w, t, d) and not (d <= 30 and ps and sounds_like(t)) and (d > 30 or one_sound(toks(t), P))
+            and not (d <= 30 and t in m['pseudo'])]   # review p5: a voice is never another of today's invented words (read after)
     pool = sorted(set(pool), key=lambda t: (_gdist(toks(t), P), t))
     chosen, keys = [], {hk}
     def take(t):
@@ -201,19 +202,23 @@ def select_foils(m, w, pseudo):
     for t in m.get('vfoils', {}).get(w.rstrip('+'), []):
         if t not in _taken and phonotactic_errors(t):
             errors.append(f'D{d:03d} authored voice foil {t!r} breaks the spelling rules')
+        if d <= 30 and not one_sound(toks(t), P):
+            errors.append(f'D{d:03d} authored voice foil {t!r} of « {w} » differs by more than one sound (review p5)')
         if take(t) and t not in _taken:
             GENERATED.add(t)
         AUTHORED_FOILS.append((t, d))
     seg = [(g, sk) for g, sk in segment(w) if g]
     sounded = [i for i, (g, sk) in enumerate(seg) if tile_ph(g, sk)]
-    def invent(gi, ok):
+    def invent(gi, ok, share=True):
         """An invented foil changing tile `gi`: the frozen one if it still fits, else a new one (frozen afterwards)."""
         # review p3: a frozen foil a reordered mission cannot read yet is replaced; in missions 1-30 an invented foil
         # never sounds like a real word (« mér » = mer, homophones.py)
-        fits = lambda f: ok(f) and not re.search(r'([aiouyéè])\1', f) and available_day(f) <= d and not (d <= 30 and sounds_like(f)) and not apart_clash(w, f, d)
+        fits = lambda f: ok(f) and not re.search(r'([aiouyéè])\1', f) and available_day(f) <= d and not (d <= 30 and sounds_like(f)) and not apart_clash(w, f, d) and (d > 30 or one_sound(toks(f), P))
         for f in [f for f in frozen if f not in chosen and fits(f)] or [f for f in substitute(w.rstrip('+'), gi, d, zf, _taken) if fits(f)]:
             if take(f):
-                GENERATED.add(f); _taken.add(f); _fbank.append((f, True)); foils_used.setdefault(key, []).append(f)
+                GENERATED.add(f); _taken.add(f); foils_used.setdefault(key, []).append(f)
+                if share:   # review p5: the extra voices of 1-30 (step 4) are not offered to later missions
+                    _fbank.append((f, True))
                 return True
         return False
     # 1. differs only at the new sound (blind reader)
@@ -240,6 +245,13 @@ def select_foils(m, w, pseudo):
         if len(chosen) >= 4:
             break
         take(t)
+    # 4. review p5 (missions 1-30): only one-sound foils are allowed, so a word read on several days gets more invented
+    # ones (one tile changed each), enough for a new pair of voices every time (vary_pair)
+    if d <= 30:
+        for gi in sounded * 2:
+            if len(chosen) >= 6:
+                break
+            invent(gi, lambda f: not weak_foil(w, f), share=False)
     return chosen
 
 # review p4: a word read again in missions 1-30 never comes back with the same two voices (« fini »: fifi, mini in
@@ -265,7 +277,7 @@ def vary_pair(m, w, chosen, pseudo=False):
     cands, keys = [], {hk}
     for t in list(chosen) + extra:
         k = sound_key(toks(t))
-        if k in keys or weak_foil(w, t) or apart_clash(w, t, d) or (t not in chosen and t in GENERATED and sounds_like(t)):
+        if k in keys or weak_foil(w, t) or apart_clash(w, t, d) or (t not in chosen and t in GENERATED and sounds_like(t)) or not one_sound(toks(t), P):
             continue
         cands.append(t); keys.add(k)
         if len(cands) >= 8:
@@ -362,7 +374,7 @@ for m in MISSIONS:
                 errors.append(f"D{m['day']:03d} « {tok} » is a held-out test word shown in writing ({t})")
 
 # ---- words a five-year-old knows (F9 « vrai mot »): every entry is a child-read word
-from content_known import KNOWN
+from content_known import KNOWN, SYLLABLES
 for k in sorted(KNOWN - all_words):
     errors.append(f'content_known.py: « {k} » is not a child-read word')
 
@@ -672,8 +684,9 @@ for m in MISSIONS:
             fillers.setdefault(d, []).extend(game[2][ny:])
         if game[0] == 'rime':
             fillers.setdefault(d, []).extend(game[2][2::2])
-            if len(game[2]) < 5:
-                errors.append(f'D{d:03d} rhymes: four items after the word heard first (not a coin toss)')
+            # review p5: three items are enough after the spoken example (one pair that rhymes, one that does not)
+            if len(game[2]) < (4 if m.get('demo') else 5):
+                errors.append(f'D{d:03d} rhymes: four items after the word heard first, or three after the example (not a coin toss)')
         if game[0] in ('premier son', 'dernier son', 'syllabes', 'rime'):
             for w in game[2]:
                 w = w.replace('-', '')
@@ -845,9 +858,42 @@ for noun, d in _intro.items():
     if _first_def.get(noun, 99) < d and noun in _ENTITY_PIC:
         errors.append(f"D{_first_def[noun]:03d} « {noun} » is named (« le / la », or heard) before mission {d}, whose story brings it")
 # 7. the same word read in two missions of 1-30 never has the same two voices (F5): memory, not reading
+# ---- review p5 (missions 1-30): the sentences read are true in the day's story, and what they name is met first
+# A sentence read with voices or by scene (not a book page) says what today's story tells: each of its words (little
+# words apart) is in today's opening or narration (« Nina a lu. » when Lulu reads, « Nono a lu. » when he eats, M20).
+# The sentences are read BEFORE the story is told: a thing or a character in them is in today's title or opening, or
+# in an earlier story (« Le cheval a lavé le vélo. » before « un grand cheval » arrives, M26).
+VERB_FORMS = {'ri': ('rit', 'ri', 'rire', 'rient'), 'lu': ('lit', 'lu', 'lire', 'lisent'), 'relu': ('relu', 'relit'),
+              'dit': ('dit', 'dire')}
+_told_before = set()
+for m in MISSIONS[:30]:
+    d = m['day']
+    opening = ' '.join([m['title'], m['hook'], STORIES_V2.FRAMES.get(d, '')])
+    said = {_deacc(w) for t in tokens(opening + ' ' + m['narr']) for w in re.split(r"['’]", t) if w}
+    seen = _told_before | {_deacc(w) for t in tokens(opening) for w in re.split(r"['’]", t) if w}
+    if m['kind'] != 'BOOK':
+        for sent in m['story']:
+            for tok in tokens(sent):
+                w = _deacc(strip(tok.rstrip('+')))
+                if w in FUNCTION_WORDS or w in ('a', 'il', 'sur', 'le', 'la', 'et', 'est'):
+                    continue
+                forms = VERB_FORMS.get(w) or ((w,) if len(w) < 4 else ())
+                ok = any(f in said for f in forms) if forms else any(x.startswith(w[:-1] if w[-1] in 'eiu' else w) for x in said)
+                if not ok:
+                    errors.append(f"D{d:03d} « {sent} »: « {tok} » is not in today's story or opening (a sentence read says the story)")
+                noun = tok[0].isupper() or w in _ENTITY_PIC
+                if noun and w not in seen:
+                    errors.append(f"D{d:03d} « {sent} » is read before « {tok} » is met (title, opening or an earlier story)")
+    _told_before |= said
+# pieces of words (content_known.SYLLABLES) are child-read items of 1-30: blended and built, never read « as a word »
+_early = {strip(w.rstrip('+')).lower() for m in MISSIONS[:30] for w in m['words']}
+for x in sorted(SYLLABLES - _early):
+    errors.append(f'content_known.SYLLABLES: « {x} » is not read in missions 1-30')
+
 _vf = {}
 for m in MISSIONS[:30]:
     for w, fs in m['voice_foils'].items():
+        fs = [f for f in fs if not weak_foil(w, f)]   # review p5: the two voices the game really plays (weak ones are replaced)
         if fs[:2]:
             key = (w.lower(), tuple(sorted(f.lower() for f in fs[:2])))
             if key in _vf and _vf[key] != m['day']:

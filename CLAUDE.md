@@ -348,6 +348,24 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   a word is shown by picture once (`reviewPlan().early`), authored picture choices (`content_scenes.PIC_FOILS`),
   et / est shown with the gap (`gap`, prompt `f1_fw`); rhymes from mission 9. Test: no identical reading item
   (target and choices) in two missions of 1-30 over eight seeds.
+- **Review p5 rules (missions 1-30, `validate.py` + `review.test.mjs`).** Rhymes start in mission 8 (not on a letter
+  day): one block (`block`, kept together by `arrange`) after a spoken example (`demo` in the content, a MODEL step with
+  pictures, key `PRD:`); a novelty is counted per game, and sentences with voices (F8/READ) count as the three-voice game.
+  A « read the word » item (F5) is a word, a name or an announced invented word, never a piece of word
+  (`content_known.SYLLABLES`, flag `syl`: blended and built only). Every voice of F5/F7 differs from its target by ONE
+  sound or says its sounds in another order (`foils.one_sound`, `session.oneSound`; « al » for « il » allowed via
+  `homophones.NOT_CHILD_WORDS`); a voice is never another of the day's invented words. Extra F5 items of 1-30 come from
+  the day's words, its story or its new sound (`dayWords`), then the day's unused invented words (F7). Guided blending
+  (F3) is on words never read before (`readBefore`, from the build's `first`; checkpoints excepted); a mission with
+  nothing new blends its last two invented words. A word heard in the mission (listening game, blending item and its
+  pictures, an earlier voice) is never then read; the wake-up's listening games come from the mission before yesterday
+  without yesterday's words; « vrai mot ? » of 1-30 shows only the day's new invented words; « et »/« est » are chosen
+  in writing only (four gap sentences in M24). 22 steps at most, reading before the eleventh listening item. Sentences
+  read (not books) say today's story: each word is in today's opening or narration (`VERB_FORMS`), a character or thing
+  is met in the title, opening or an earlier story. Trainings may dictate earlier `build` words: the guard counts them.
+  Held glides: `glides-plan.json` carries `source: tts|assembled` per glide (owner's A/B choice, kept by the build;
+  default the Robin TTS take `RB:<spec>` unless `content_blend.TTS_HEARD_WRONG`); glides.py still assembles all of them.
+  The weak syllable blends have new texts (`content_blend.REDO_P5`, held vowels « laaa… paaain »): new takes.
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

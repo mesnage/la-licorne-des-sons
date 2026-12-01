@@ -101,6 +101,23 @@ def first_last(a, b):
     return bool(a) and bool(b) and a[0] == b[0] and a[-1] == b[-1]
 
 
+def one_sound(a, b):
+    """Review p5 (missions 1-30): a voice foil differs from its target by ONE sound (one phoneme changed, added or left
+    out: « cheval » / « chemal », « mur » / « mour »), or says the same sounds in another order (« il » / « li »).
+    « ilal » for « cheval » or « i » for « ra » could be rejected without reading the word. a, b: phoneme lists."""
+    a, b = list(a), list(b)
+    if a == b:
+        return False
+    if len(a) > 1 and sorted(a) == sorted(b):
+        return True
+    d = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, d[0] = d[0], i
+        for j, y in enumerate(b, 1):
+            prev, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, prev + (x != y))
+    return d[-1] == 1
+
+
 def substitute(word, index, day, zf, taken):
     """Foils of `word` with tile number `index` replaced by close sounds. Each candidate is re-read by the segmenter:
     it must say exactly the target's sounds before and after that tile, something else inside it, and be decodable

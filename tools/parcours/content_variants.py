@@ -11,12 +11,9 @@ Book pages are read aloud with an adult and have no variants.
 VARIANTS = {
     # review p1: sentences that tell the day's story
     'Lili a ri !': ['Lili a lu !', 'Lola a ri !'],
-    'Lola a ri !': ['Lola a lu !', 'Lili a ri !'],
     'Sami a ri.': ['Sami a lu.', 'Momo a ri.'],
     'Fifi a ri.': ['Fifi a lu.', 'Lili a ri.'],
     'Nono a ri !': ['Nono a lu !', 'Momo a ri !'],
-    'Nono a lu.': ['Nono a ri.', 'Nina a lu.'],
-    'Nina a lu.': ['Nina a ri.', 'Nono a lu.'],
     'Momo et Lulu !': ['Momo et Lili !', 'Nono et Lulu !'],
     'Le chou a roulé sur le sol.': ['Le loup a roulé sur le sol.', 'Le chou a roulé sur le seau.'],
     'Momo est sur le vélo.': ['Momo est sous le vélo.', 'Lulu est sur le vélo.'],
@@ -27,8 +24,13 @@ VARIANTS = {
     'Momo a mal.': ['Lulu a mal.', 'Momo a ri.'],
     'Lulu a lu.': ['Momo a lu.', 'Lulu a bu.'],
     'Lulu a ri.': ['Lili a ri.', 'Lulu a lu.'],   # review p4: Lulu laughs at the sneezing flower (he never rows)
-    'Lola a ramé.': ['Lola a raté.', 'Lili a ramé.'],
-    'Rémi a mal, il a ri.': ['Rémi a mal, il a lu.', 'Momo a mal, il a ri.'],
+    # review p5: sentences that say the day's story (M10 Lola bumps into a tree, M13 Momo falls, M19 Lulu reread, M20 Nono)
+    'Lola a mal !': ['Lola a ri !', 'Lili a mal !'],
+    'Momo a ri, il a mal.': ['Momo a ri, il a lu.', 'Lulu a ri, il a mal.'],
+    'Lili a lu, Momo a ri.': ['Lili a lu, Lola a ri.', 'Lili a ri, Momo a ri.'],
+    'Lulu a relu.': ['Lulu a lu.', 'Lili a relu.'],
+    'Nono a fini !': ['Nono a dit !', 'Nina a fini !'],
+    'Lulu a lu et Momo a ri.': ['Lulu a lu et Momo a lu.', 'Lili a lu et Momo a ri.'],
     'Momo a ramé.': ['Momo a raté.', 'Lulu a ramé.'],
     'Lili a lu.': ['Momo a lu.', 'Lili a bu.'],
     # World 2
@@ -38,7 +40,6 @@ VARIANTS = {
     'Le chou a roulé.': ['Le chou a coulé.', 'Le loup a roulé.'],
     'Le cheval a lavé le vélo.': ['Le cheval a volé le vélo.', 'Le cheval a lavé le veau.'],
     'Le chou est mou.': ['Le chou est fou.', 'Le loup est mou.'],
-    'Le chou est mou et Momo a ri.': ['Le chou est mou et Momo a lu.', 'Le chou est fou et Momo a ri.'],
     # World 3
     'Papa est sur le vélo.': ['Papi est sur le vélo.', 'Papa est sur le veau.'],
     'Momo a raté le pâté.': ['Momo a goûté le pâté.', 'Momo a raté le gâteau.'],

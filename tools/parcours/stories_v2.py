@@ -218,6 +218,13 @@ DRAWN = {
                           '<circle cx="21" cy="30" r="2.2" fill="#222"/><circle cx="17" cy="35" r="3" fill="#ff9aa2"/>'
                           '<path d="M60 12C40 14 30 32 34 60 52 58 64 40 60 12z" fill="#57b85a" stroke="#2f7d32" stroke-width="2"/>'
                           '<path d="M58 16C48 28 42 42 36 58" stroke="#2f7d32" stroke-width="2" fill="none"/>'),
+    # review p5: « masser »: a pink muzzle rubs a lama's leg, little rubbing marks and a heart (👐 read « applaudir »)
+    'masser': _SVG.format('<rect x="20" y="6" width="14" height="44" rx="7" fill="#f3e2c7" stroke="#a8875c" stroke-width="2"/>'
+                          '<path d="M18 50h18v8H18z" fill="#6b4f2c"/>'
+                          '<ellipse cx="45" cy="30" rx="11" ry="8" fill="#ffc6dd" stroke="#d1709c" stroke-width="2"/>'
+                          '<circle cx="50" cy="28" r="1.6" fill="#8a3d63"/><circle cx="50" cy="33" r="1.6" fill="#8a3d63"/>'
+                          '<path d="M37 18l-4 4M39 24l-4 2M39 38l-4-2M37 43l-4-4" stroke="#d1709c" stroke-width="2.5" stroke-linecap="round"/>'
+                          '<path d="M52 8c-3-4-9 0-5 5l5 5 5-5c4-5-2-9-5-5z" fill="#ef476f"/>'),
     # a ladle: long handle, round bowl full of soup
     'louche': _SVG.format('<path d="M50 6c5 1 6 6 3 9L36 38" fill="none" stroke="#8d939c" stroke-width="5" stroke-linecap="round"/>'
                           '<path d="M10 36h32c0 10-7 17-16 17S10 46 10 36z" fill="#b9c0c9" stroke="#6f757e" stroke-width="2.5"/>'
@@ -228,15 +235,15 @@ DRAWN = {
 # Lumi or to today's games, never the generic « Pour réveiller le Lumi… » after a hook about something else.
 FRAMES = {
     1: "Il dort si bien ! Tu aides Paillette à le réveiller ?",
-    2: "Momo rit si fort ! Tu aides Paillette à comprendre pourquoi ?",
+    2: "Tu aides Paillette à trouver ce qui le fait rire ?",
     3: "Lili la coccinelle tend un fil de lumière jusqu'à l'arbre. Au bout du fil, un Lumi dort. Tu aides Paillette ?",
     4: "Pour marcher sur le fil, il faut s'entraîner. Chaque bonne réponse aide Paillette à avancer !",
     5: "Momo et son ami Ali l'escargot veulent les faire sortir. Tu aides Paillette ?",
-    6: "C'est peut-être un Lumi qui ronronne. Tu aides Paillette à trouver son chant ?",
+    6: "Lara la libellule a peur de ce bruit. C'est peut-être un Lumi qui ronronne. Tu aides Paillette à trouver son chant ?",
     7: "Lola la vache, très sérieuse, trouve ce collier magnifique. Tu aides Paillette à comprendre ?",
     8: "Chaque bonne réponse fait briller une étoile. Tu aides Paillette à compter ?",
     9: "Paillette mène l'enquête. Tu l'aides à trouver le chant caché ?",
-    10: "Les mots de licorne se lisent comme les autres mots. Tu aides Paillette à les apprendre aux Lumis ?",
+    10: "Les mots de licorne se lisent comme les autres mots. Tu aides Paillette à les apprendre aux Lumis timides ?",
     11: "Pour ramener ce Lumi, il faut trouver son chant. Tu aides Paillette ?",
     12: "Un Lumi dort peut-être au cœur de la fleur. Tu aides Paillette à trouver son chant ?",
     13: "Pour lire la phrase, il faut regarder chaque mot, l'un après l'autre. Tu aides Paillette ?",
@@ -246,13 +253,13 @@ FRAMES = {
     17: "Pour savoir qui est passé, il faut bien observer. Tu aides Paillette ?",
     18: "Un Lumi pourrait rendre ce nid tout chaud. Tu aides Paillette à trouver son chant ?",
     19: "Un tout petit Lumi se cache peut-être dans la laine de Rémi. Tu aides Paillette à trouver son chant ?",
-    20: "Pour choisir le bon sentier, il faut bien écouter. Tu aides Paillette ?",
+    20: "Nono le hérisson a très faim. Pour choisir le bon sentier, il faut bien écouter. Tu aides Paillette ?",
     21: "Près du grand arbre, un Lumi dort. Tu aides Paillette à trouver son chant ?",
     22: "Un Lumi dort peut-être dans ce chou. Tu aides Paillette à trouver son chant ?",
     23: "Léon appelle Lulu… ou un loup ? Pour le savoir, il faut bien écouter. Tu aides Paillette ?",
     24: "Momo est ravi : il a une idée ! Tu aides Paillette à lire ce qu'il en fait ?",
     25: "Pour comprendre le message, il faut lire chaque mot. Tu aides Paillette ?",
-    26: "Sous la boue, un Lumi attend peut-être. Tu aides Paillette à trouver son chant ?",
+    26: "Un grand cheval arrive au galop. Sous la boue, un Lumi attend peut-être. Tu aides Paillette à trouver son chant ?",
     27: "Pour parler avec les grenouilles, il faut lire leurs mots. Tu aides Paillette ?",
     28: "Pour que la forêt retrouve sa chanson, il faut lire son livre. Tu aides Paillette ?",
     29: "Un Lumi dort peut-être sous la cascade. Tu aides Paillette à trouver son chant ?",
@@ -309,7 +316,7 @@ STORIES = {
     vocab=('briller', "faire de la lumière, comme une étoile dans la nuit", '✨'),  # review p2 (« scintiller » was hard); repris aux jours 14, 26, 28
     home="Jouez aux Lumis : l'enfant se roule en boule, vous soufflez doucement sur sa main, et elle se réveille en chantant « a », la bouche grande ouverte. Puis on échange les rôles. Tracez ensuite un grand « a » dans la farine ou sur une ardoise, en chantant son son."),
  2: dict(
-    hook="Momo le caneton n'arrête pas de rire : qui le chatouille sous l'aile ?",
+    hook="Momo le caneton n'arrête pas de rire, et personne ne sait pourquoi !",   # review p5: no answer in the hook
     narr=("Momo le caneton rit sans pouvoir s'arrêter. Paillette regarde sous l'aile de Momo : un petit Lumi est "
           "caché dans ses plumes, et il le chatouille ! Momo rit si fort qu'il tombe sur les fesses. Le Lumi "
           "s'étire, il brille, et il chante : /i/ !"),
@@ -358,7 +365,7 @@ STORIES = {
     home="Ronronnez ensemble comme deux chats, puis dites « ri », « ra » d'une voix de chat. Celui qui ronronne le plus longtemps a gagné. Tracez un « r » en ronronnant."),
  7: dict(
     hook='Momo porte un nouveau collier tout rond, mais pourquoi ce collier bâille-t-il ?',
-    narr=("Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier. Lola la "
+    narr=("Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier en or. Lola la "
           "vache, très sérieuse, le trouve magnifique. Mais le collier bâille, s'étire… C'est un Lumi roulé en "
           "rond, le cinquième ! Paillette rit. Le Lumi brille, ouvre une bouche toute ronde, et chante : /o/ !"),
     q="Qu'est-ce que c'était, le collier de Momo ?", a='un Lumi roulé en rond', foils=['un bijou en or', 'une pièce'],
@@ -377,18 +384,18 @@ STORIES = {
     home="Comptez les Lumis sur vos doigts avec l'enfant : un, deux, trois, quatre, cinq. Pour chaque doigt, elle dit un son qu'elle connaît : « a », « i », « l », « r », « o »."),
  9: dict(
     hook="Pourquoi le vieux moulin de la prairie s'est-il arrêté de tourner ?",
-    narr=('Le vieux moulin ne tourne plus. Momo court voir et se cogne contre la porte. Aïe ! Rémi le lama lui '
-          'fait un câlin. Paillette lève la tête : sur une aile dort le sixième Lumi. Elle le réveille d\'un bisou. Le '
+    narr=('Le moulin ne tourne plus. Momo court et se cogne contre la porte. Aïe, il a mal ! Rémi le lama lui '
+          'fait un câlin. Paillette lève la tête : sur une aile dort le sixième Lumi. Elle le réveille. Le '
           "moulin se remet à tourner, et le Lumi chante, comme quand c'est très bon : /m/ !"),
     q='Pourquoi le moulin ne tournait-il plus ?', a='un Lumi dormait dessus', foils=['Rémi le lama le tenait', "Momo l'avait cassé"],
     qtype='inference', pics={'a': '⭐', 'foils': ['🦙', '🔨']},
     vocab=('se cogner', 'se faire mal en touchant très fort quelque chose, sans le faire exprès', '🤕'),  # repris aux jours 5, 22
     home="Fermez la bouche et faites « m », comme quand c'est bon. Puis dites « ma », « mi » : l'enfant fait tourner ses bras comme les ailes du moulin à chaque syllabe. Tracez un « m » avec ses deux petites bosses."),
  10: dict(
-    hook='Les Lumis demandent à Paillette de leur apprendre la langue secrète des licornes !',
+    hook='Pour aider les Lumis timides, Paillette veut leur apprendre la langue secrète des licornes !',   # review p5
     narr=('Les Lumis veulent apprendre la langue secrète des licornes. Paillette leur montre : elle hennit, elle '
           'dit de drôles de mots. Ce sont des mots inventés, qui ne veulent rien '
-          "dire ! Les Lumis essaient à leur tour. Lola la vache croit que c'est une chanson : elle danse, et se cogne contre un arbre !"),
+          "dire ! Les Lumis essaient. Lola la vache croit que c'est une chanson : elle danse, se cogne contre un arbre, et elle a mal !"),
     q='Que croit Lola la vache ?', a="que c'est une chanson", foils=["que c'est la pluie", "que c'est un Lumi"],
     qtype='literal', pics={'a': '🎵', 'foils': ['🌧️', '⭐']},
     vocab=('hennir', 'pousser le cri du cheval', '🐴'),  # repris aux jours 14, 27
@@ -404,9 +411,9 @@ STORIES = {
     home='Ramez ensemble, assis par terre, en disant à chaque coup de rame : « ra-mé, ra-mé ». Puis faites trouver le son « é » à la fin. Tracez un « é » sans oublier son petit accent.'),
  12: dict(
     hook="Lulu lit une histoire aux fleurs, mais une fleur éternue sans arrêt !",
-    narr=("Lulu l'ourson en peluche lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle éternue "
+    narr=("Lulu l'ourson lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle éternue "
           "sans arrêt ! Paillette la renifle : elle est toute couverte de pollen jaune. Atchoum ! Paillette éternue "
-          "aussi, et le huitième Lumi sort de la fleur. Il avance les lèvres, la langue tout devant, et il chante : /u/ !"),
+          "aussi, Lulu rit, et le huitième Lumi sort de la fleur. Il avance les lèvres, la langue tout devant, et il chante : /u/ !"),
     q='Pourquoi Paillette fait-elle atchoum ?', a='à cause du pollen', foils=['à cause du froid', "à cause d'une mouche"],
     qtype='inference', pics={'a': '🌸', 'foils': ['❄️', '🪰']},
     vocab=('le pollen', 'la poudre jaune au cœur des fleurs, que les abeilles adorent', '🌼'),  # repris aux jours 61, 88
@@ -414,8 +421,8 @@ STORIES = {
  13: dict(
     hook="Pour chanter ensemble, les Lumis ont besoin d'une phrase : qui va la lire ?",
     narr=("Pour chanter ensemble, les Lumis ont besoin d'une phrase. Lili la coccinelle la lit tout haut, de "
-          'gauche à droite, mot après mot. Paillette suit chaque mot du bout de sa corne. Momo, lui, rit si fort '
-          "qu'il tombe à la renverse, les pattes en l'air. Les Lumis, un peu moins timides, répètent la phrase."),
+          'gauche à droite, mot après mot. Paillette suit chaque mot. Momo, lui, rit si fort '
+          "qu'il tombe à la renverse, les pattes en l'air. Aïe, il a mal ! Les Lumis, un peu moins timides, répètent la phrase."),
     q='Que fait Momo pendant que Lili lit ?', a='il tombe à la renverse', foils=["il dort dans l'herbe", 'il mange une fleur'],
     qtype='literal', pics={'a': DRAWN['renverse'], 'foils': ['😴', '🌼']},
     vocab=('tomber à la renverse', 'tomber en arrière, sur le dos', DRAWN['renverse']),  # repris aux jours 17, 26
@@ -432,8 +439,8 @@ STORIES = {
  # ─────────────────────────────── Monde 2 : La Forêt ───────────────────────────────
  15: dict(
     hook="À l'entrée de la forêt, toutes les lanternes sont éteintes : par où passer ?",
-    narr=("À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Soudain, une "
-          "petite voix siffle dans les feuilles : c'est Sami, un serpent tout gentil. Il glisse sur le sol et lui "
+    narr=("À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Une "
+          "petite voix siffle dans les feuilles : c'est Sami, un serpent gentil. Il rit, glisse sur le sol et lui "
           "montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle : /s/ !"),
     q="Pourquoi Paillette n'ose-t-elle pas entrer ?", a='il fait tout noir', foils=['il pleut très fort', 'il y a du vent'],
     qtype='inference', pics={'a': '🌃', 'foils': ['🌧️', '🌬️']},
@@ -466,10 +473,10 @@ STORIES = {
     home="Bouchez-vous le nez en disant « n » : le son s'arrête ! Puis dites « ni », « na » le nez bouché, et riez de la drôle de voix. Tracez un « n » avec une seule bosse."),
  19: dict(
     hook='Rémi le lama est venu de la prairie, mais il a mal aux pattes !',
-    narr=("Rémi le lama a suivi Paillette dans la forêt. Il a tant marché qu'il a mal aux pattes. Paillette lui masse les pattes avec son museau. Rémi soupire de plaisir. Dans sa laine, un tout petit Lumi se réveille, et la quatrième lanterne s'allume. Il chante si bas qu'on l'entend à peine : /e/ !"),
+    narr=("Rémi le lama a suivi Paillette dans la forêt, avec Lulu, qui a relu son livre en chemin. Rémi a mal aux pattes. Paillette lui masse les pattes avec son museau. Dans sa laine, un tout petit Lumi se réveille, et la quatrième lanterne s'allume. Il chante si bas qu'on l'entend à peine : /e/ !"),
     q='Que fait Paillette pour aider Rémi ?', a='elle lui masse les pattes', foils=['elle lui chante une chanson', 'elle lui donne du lait'],
     qtype='literal', pics={'a': '🦶', 'foils': ['🎶', '🥛']},
-    vocab=('masser', "appuyer et frotter doucement sur le corps de quelqu'un, pour lui faire du bien", '👐'),  # repris aux jours 55, 93
+    vocab=('masser', "appuyer et frotter doucement sur le corps de quelqu'un, pour lui faire du bien", DRAWN['masser']),   # review p5: 👐 was not « masser »  # repris aux jours 55, 93
     home="Jeu du tout petit son : dites « le chat, le loup, le lit » en chuchotant le petit mot « le ». L'enfant répète avec un son tout petit, puis invente sa propre liste. Tracez un « e » en boucle."),
  20: dict(
     hook='Au carrefour, Nina la chouette attend Paillette : quel sentier mène au lac ?',
@@ -508,7 +515,7 @@ STORIES = {
     vocab=('une cachette', "un endroit où l'on se cache, pour ne pas être vu", '🙈'),  # repris aux jours 36, 64, 95
     home="Jeu des bouches : vous dites « lu » ou « lou ». Pour « u », la langue reste tout devant (on dit « i » et on avance les lèvres) ; pour « ou », le son vient du fond de la bouche, comme le loup. L'enfant montre devant ou derrière avec son doigt. Puis inversez les rôles."),
  24: dict(
-    hook="Le gros chou s'est enfin arrêté : que vont en faire les amis ?",
+    hook="Le gros chou est tout cabossé d'avoir tant roulé : que vont en faire les amis ?",   # review p5
     narr=('Le gros chou est tout mou. Momo et Lulu en font un oreiller pour la sieste. Momo est ravi. Paillette '
           "s'allonge à côté et s'endort la première. Elle ronfle si fort que le chou tremble ! Momo et Lulu "
           "ouvrent un œil, se regardent… et éclatent de rire."),
@@ -518,7 +525,7 @@ STORIES = {
     home="Jeu du « et » : l'enfant dit deux choses qu'elle aime, reliées par « et » (« le chocolat et les câlins »). Puis dites « Le chou est mou » : elle tape dans ses mains sur le petit mot « est »."),
  25: dict(
     hook="Un message de Nina pend au bout d'une branche : qui saura le lire ?",
-    narr=("Au carrefour des fougères, un message de Nina pend au bout d'une branche. Paillette le regarde… mais "
+    narr=("Au carrefour, un message de Nina pend au bout d'une branche. Paillette le regarde… mais "
           "elle le tient à l'envers ! Lulu l'ourson, qui adore les livres, le retourne et le lit : « Au lac, "
           "cherchez les grenouilles ! » Lulu est ravi, Momo rit, et Paillette saute de joie jusqu'au sentier."),
     # review p4: Lulu reads the message (the horse is only met in mission 26, « un grand cheval »)
@@ -528,7 +535,7 @@ STORIES = {
     home="Jeu du message : chuchotez une phrase courte (« Nina a un message. »). L'enfant la répète, puis compte les mots sur ses doigts."),
  26: dict(
     hook='Un vieux vélo est caché sous la boue : qui va le nettoyer ?',
-    narr=('Sous les fougères, Paillette trouve un vieux vélo couvert de boue. Un grand cheval le lave avec sa '
+    narr=('Sous les fougères, Paillette trouve un vieux vélo couvert de boue. Le grand cheval le lave avec sa '
           "langue. Beurk ! Le vélo brille. Paillette l'essaie : ça zigzague, ça vacille… Elle tombe à la renverse "
           "dans un buisson, toute étourdie. La septième lanterne s'allume, et un Lumi vibre de rire : /v/ !"),
     q='Avec quoi le cheval lave-t-il le vélo ?', a='avec sa langue', foils=['avec un seau', 'avec une éponge'],
@@ -539,7 +546,7 @@ STORIES = {
     hook='Au bord du lac, on entend des mots de licorne : qui parle ainsi ?',
     narr=('Momo arrive au lac en zigzaguant sur le vieux vélo. Au bord de l\'eau, Paillette entend des mots de licorne ! Ce sont '
           'les grenouilles, qui coassent dans la langue secrète. Paillette hennit pour leur répondre. Une '
-          'grenouille saute de surprise et éclabousse Momo, qui tombe du vélo, tout étourdi.'),
+          'grenouille saute de surprise et éclabousse Momo, qui éternue « Atchoum ! » et zigzague, tout étourdi, jusqu\'au bord.'),
     q='Pourquoi la grenouille saute-t-elle ?', a="Paillette l'a surprise", foils=['elle a très froid', 'elle voit un serpent'],
     qtype='inference', pics={'a': '😮', 'foils': ['❄️', '🐍']},
     vocab=('coasser', 'pousser le cri de la grenouille', '🐸'),  # repris aux jours 28, 89
@@ -557,9 +564,9 @@ STORIES = {
  # ─────────────────────── Monde 3 : La Rivière de la jungle ───────────────────────
  29: dict(
     hook='Dans la jungle, la grande cascade ne fait plus aucun bruit : que se passe-t-il ?',
-    narr=('Dans la jungle, la grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la '
-          "rive, Papa Ours zigzague sur son vélo. Il lâche son guidon pour faire coucou… loupé ! Plouf, "
-          "dans l'eau ! La cascade se remet à chanter, et un Lumi remonte avec lui en faisant des bulles : {pa} {pa} {pa} !"),
+    narr=('La grande cascade ne chante plus. Julie la loutre emmène Paillette en pirogue. Sur la '
+          "rive, Papa Ours zigzague sur son vélo. Il lâche son guidon… loupé ! Plouf, "
+          "dans l'eau ! Papa Ours rit. La cascade se remet à chanter, et un Lumi remonte avec lui en faisant des bulles : {pa} {pa} {pa} !"),
     q="Pourquoi Papa Ours tombe-t-il dans l'eau ?", a='il lâche son guidon', foils=['il veut nager', 'Julie le pousse'],
     qtype='inference', pics={'a': '🙌', 'foils': ['🏊', '🦦']},
     vocab=('une pirogue', "un bateau long et étroit, souvent creusé dans un tronc d'arbre", '🛶'),  # repris aux jours 40, 41
@@ -567,7 +574,7 @@ STORIES = {
  30: dict(
     # review p4: Papi's glasses are told (the scenes show 🐻👓), and the words read are the story's (pou, loupé)
     hook='Papi Ours, avec ses grosses lunettes, ramasse des galets : pourquoi sont-ils si doux ?',
-    narr=("Papi Ours ramasse des galets au bord de la rivière. Ils sont lisses et ronds, comme des bonbons. Paillette, "
+    narr=("Papi Ours a lu, puis il ramasse des galets. Ils sont lisses et ronds, comme des bonbons. Paillette, "
           "gourmande, en lèche un. Loupé : il a le goût de la rivière ! Papi se gratte la tête : un pou ? Non, du sable ! "
           "Il rit : l'eau a frotté les galets, et ils sont devenus tout doux."),
     q='Pourquoi Paillette lèche-t-elle le galet ?', a='il ressemble à un bonbon', foils=['elle a très soif', 'elle aime les cailloux'],

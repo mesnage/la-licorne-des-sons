@@ -24,6 +24,9 @@ GLIDE_SOUND = {'l': 'l', 'r': 'r', 'm': 'm', 'n': 'n', 's': 's', 'f': 'f', 'v': 
                'a': 'a', 'i': 'i', 'o': 'o', 'u': 'u', 'ou': 'ou', 'é': 'e', 'è': 'e-open'}
 GLIDE_PH = {'l': 'l', 'r': 'R', 'm': 'm', 'n': 'n', 's': 's', 'f': 'f', 'v': 'v', 'ch': 'S', 'j': 'Z', 'z': 'z',
             'a': 'a', 'i': 'i', 'o': 'o', 'u': 'y', 'ou': 'u', 'é': 'e', 'è': 'E'}
+# Review p5: the older Robin TTS glides the speech check heard wrongly (« LÔR », « RRRAAAAAN », « Rê », a sigh, « Mme »,
+# « Neee… », « Mouh » and « Va » without their ch): never the default version of their glide (build_runtime.glide_source)
+TTS_HEARD_WRONG = {'l~o', 'r~a', 'r~é', 'f~é', 'm~é-m~é', 'n~é', 'm~ou~ch', 'v~a~ch'}
 HEARD_ONLY = {'è'}   # sounds a glide may hold before they are taught (an oral game: the child hears, never reads it)
 
 
@@ -40,9 +43,16 @@ def glide_sounds(spec):
 BLEND_TEXT = {
     'la-pin': 'la… pain', 'sa-pin': 'sa… pain', 'pou-ssin': 'pou… sin', 'ca-deau': 'ca… do',
     'ca-nard': 'ca… nar', 'ba-nane': 'ba… nane !', 'me-lon': 'meu… lon', 'che-val': 'cheu… val',
+    # review p5: the takes still heard wrongly (« La… Tain », « sa… tam », « Bah… tu… », « Camille », « FU C », « et les
+    # fentes », « Poux, cin », « T'arras pluie »): new texts with the vowels held, so each piece is one clear syllable
+    'la-pin': 'laaa… paaain', 'sa-pin': 'saaa… paaain', 'ba-teau': 'baaa… tôôô', 'ca-mion': 'caaa… miôôon',
+    'fu-sée': 'fuuu… zéééé', 'é-lé-phant': 'ééé… lééé… faaan', 'pou-ssin': 'pouuu… sssain', 'pa-ra-pluie': 'paaa… raaa… pluuuie',
 }
 # keys of the syllable blends recorded again for review p4 (voice_build.py records them: their texts changed)
 REDO_P4 = ['RB:ca-nard', 'RB:ba-nane', 'RB:me-lon']
+# review p5: the eight weak syllable blends get new texts (above), hence new takes; listen to them before the pilot
+# (« ca… mion » is no longer played in 1-30: lama is blended in mission 10 instead)
+REDO_P5 = ['RB:la-pin', 'RB:sa-pin', 'RB:ba-teau', 'RB:ca-mion', 'RB:fu-sée', 'RB:é-lé-phant', 'RB:pou-ssin', 'RB:pa-ra-pluie']
 
 BLENDS = {
     # review p3: on the day of a new letter one item uses that letter (M7 moto, M12 mur, M26 vélo); a word blended
@@ -52,14 +62,17 @@ BLENDS = {
     # that letter (fée/fraise, vélo/voiture, poussin/pomme, chocolat/chaussure); scie (rare) is gone
     1: [('la-pin', 'lapin', ['vache', 'fleur']), ('ba-teau', 'bateau', ['singe', 'tomate'])],
     2: [('pi-zza', 'pizza', ['vélo', 'fraise']), ('ca-nard', 'canard', ['pomme', 'étoile'])],
-    3: [('so-leil', 'soleil', ['banane', 'dauphin']), ('mai-son', 'maison', ['tortue', 'requin'])],
+    # review p5: the day of l blends a word with l (« li… corne »: Paillette is one), still in syllables (CSEN stages)
+    3: [('li-corne', 'licorne', ['banane', 'dauphin']), ('mai-son', 'maison', ['tortue', 'requin'])],
     4: [('gâ-teau', 'gâteau', ['nuage', 'crayon']), ('é-lé-phant', 'éléphant', ['souris', 'bonbon'])],
     5: [('l~i', 'lit', ['vache', 'robot']), ('ca-rotte', 'carotte', ['bébé', 'pomme'])],
     6: [('r~a', 'rat', ['lune', 'moto']), ('pou-ssin', 'poussin', ['ballon', 'avion'])],
     7: [('mo-to', 'moto', ['sapin', 'fraise']), ('ro-bot', 'robot', ['chat', 'tulipe'])],
     8: [('l~è', 'lait', ['singe', 'bateau']), ('to-mate', 'tomate', ['nuage', 'vache'])],
-    9: [('l~a-m~a', 'lama', ['tigre', 'étoile']), ('mou-ton', 'mouton', ['fleur', 'cadeau'])],
-    10: [('ca-mion', 'camion', ['pomme', 'tulipe']), ('dra-gon', 'dragon', ['crayon', 'sapin'])],
+    # review p5: lama is read with voices on the day of m (heard blended, it would be read from memory): its glide moves
+    # to mission 10, in place of « ca… mion » (heard « Camille »)
+    9: [('mai-son', 'maison', ['tigre', 'étoile']), ('mou-ton', 'mouton', ['fleur', 'cadeau'])],
+    10: [('l~a-m~a', 'lama', ['pomme', 'tulipe']), ('dra-gon', 'dragon', ['crayon', 'sapin'])],
     11: [('m~é-m~é', 'mémé', ['chat', 'vache']), ('ba-lon', 'ballon', ['bateau', 'avion'])],
     12: [('m~u~r', 'mur', ['poule', 'tomate']), ('tam-bour', 'tambour', ['fraise', 'dauphin'])],
     13: [('r~a', 'rat', ['moto', 'singe']), ('ba-nane', 'banane', ['bonbon', 'pomme'])],
@@ -76,8 +89,9 @@ BLENDS = {
     24: [('s~ou~r~i', 'souris', ['sapin', 'serpent']), ('ca-deau', 'cadeau', ['carotte', 'ballon'])],
     25: [('cha-peau', 'chapeau', ['chat', 'gâteau']), ('fro-mage', 'fromage', ['fraise', 'fusée'])],
     26: [('v~é-l~o', 'vélo', ['lune', 'tomate']), ('vio-lon', 'violon', ['chameau', 'robot'])],
-    27: [('f~é', 'fée', ['moto', 'sac']), ('ca-nard', 'canard', ['camion', 'singe'])],
-    28: [('v~a~ch', 'vache', ['chat', 'valise']), ('é-toile', 'étoile', ['école', 'éléphant'])],
+    # review p5: no fée and canard again (M16, M2): radio, and vache from the glide; M28 salade, étoile among avion, gâteau (not école, éléphant)
+    27: [('ra-dio', 'radio', ['moto', 'sac']), ('v~a~ch', 'vache', ['girafe', 'valise'])],
+    28: [('sa-lade', 'salade', ['singe', 'ballon']), ('é-toile', 'étoile', ['avion', 'gâteau'])],
     29: [('pou-ssin', 'poussin', ['lune', 'tomate']), ('pi-zza', 'pizza', ['fleur', 'tortue'])],
     30: [('pa-ra-pluie', 'parapluie', ['poisson', 'vache']), ('pi-rate', 'pirate', ['panda', 'lapin'])],
 }

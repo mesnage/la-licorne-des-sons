@@ -71,6 +71,10 @@ def needs(day):
                 keys_in(t.get('s'), keys)
             for f in w.get('foils', []):
                 keys_in(f.get('a'), keys)
+        for b in x.get('build', []):   # review p5: a training dictates earlier words (mémé, built in mission 14 only)
+            keys_in(b.get('a'), keys)
+            for t in b.get('tiles', []):
+                keys_in(t.get('s'), keys)
         keys_in(x.get('vocab'), keys)
         keys_in(x.get('oral'), keys)  # earlier listening games come back in the wake-up of worlds 1-2
         if x['day'] > 14:   # from world 3 an earlier sentence with a picture is read again

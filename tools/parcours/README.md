@@ -65,3 +65,14 @@ python3 tools/parcours/voice_build.py --generate --missions 1-30   # the TTS lin
 Held glides are never sent to the TTS any more: until `glides.py` has run, the missions that need one stay locked for
 the child (voice gate). Listen once to `audio/phonemes-robin/long/` (a, i, o, u, r first) and to the glides with é
 (`r~é`, `f~é`, `n~é`, `m~é-m~é`) and `l~o` before the pilot.
+
+## Review p5: glide versions (A/B) and blends to record again
+
+Each held glide of `glides-plan.json` has `source`: `assembled` (glides.py, from the approved sounds) or `tts` (the older
+Robin take `RB:<spec>`, kept). The owner listens to both and edits `source`; `build_runtime.py` keeps the choice and
+plays that version (default: the TTS take where one exists and was heard right, see `content_blend.TTS_HEARD_WRONG`).
+`glides.py` assembles every glide whatever its source, so the A/B page always has both. Nothing is deleted.
+
+The eight syllable blends still heard wrongly have new texts with held vowels (`content_blend.REDO_P5`: la-pin, sa-pin,
+ba-teau, ca-mion, fu-sée, é-lé-phant, pou-ssin, pa-ra-pluie); `voice_build.py --generate --missions 1-30` records them
+with the other new lines (one-sound voices, Lara, or, relu, new sentences). Listen to them before the pilot.

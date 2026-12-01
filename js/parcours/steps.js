@@ -154,6 +154,9 @@ export function createRenderer(ctx) {
         // tapping the letter repeats its sound, but never cuts the teacher's explanation
         big.addEventListener('click', () => { if (!modelDone) return; big.classList.add('pulse'); speak([snd]).then(() => big.classList.remove('pulse')); });
         stim.append(big);
+      } else if (step.model?.pics?.length) {
+        // review p5: a spoken example (the rhyme game's) shows the pictures of its words
+        stim.append(el('div', 'p-oral', step.model.pics.map(p => `<span class="p-emoji huge" aria-hidden="true">${p}</span>`).join('')));
       }
       // a short line from the story leads to the letter (review p2): the letter appears when the line is said
       const bridge = step.model?.bridge?.a;

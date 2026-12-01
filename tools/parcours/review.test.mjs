@@ -10,6 +10,10 @@ import { buildMission, FORMAT_FROM } from '../../js/parcours/session.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/parcours/parcours-v3.json')));
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
+// review p5: the version of each held glide the game plays (glides-plan.json `source`: assembled file or Robin's TTS take)
+const GPLAN = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/parcours/glides-plan.json')));
+const GLIDE_SRC = Object.fromEntries(GPLAN.glides.map(g => [g.spec, g.source]));
+const glideKey = spec => (GLIDE_SRC[spec] === 'tts' ? 'RB:' : 'P:robin:glide:') + spec;
 // teaching steps and the story ritual are part of every mission, not exercise formats
 const RITUAL = new Set(['HOOK', 'MODEL', 'F3', 'STORY', 'VOCAB', 'VOCABR', 'BOOK', 'HELDOUT']);
 
@@ -17,7 +21,9 @@ const RITUAL = new Set(['HOOK', 'MODEL', 'F3', 'STORY', 'VOCAB', 'VOCABR', 'BOOK
 // format; on the day of a new letter only a listening game (no reading) may be new
 // review p3: held glides and syllables are one blending game (one instruction); invented words (F7) are the
 // three-voice game (F5) on words that do not exist; et / est chosen in writing is a letter-card question (F1)
-const novelty = s => (s.fmt === 'READ' ? 'F8' : s.fmt === 'F7' ? 'F5' : s.fmt === 'F2' ? 'F2:' + s.kind : s.fmt);
+// review p5: a sentence read with three voices (F8, or read alone, READ) is the same game too (read, hear three voices,
+// choose): the rhymes, a listening game, are what mission 8 brings (one block after a spoken example)
+const novelty = s => (['READ', 'F8', 'F7'].includes(s.fmt) ? 'F5' : s.fmt === 'F2' ? 'F2:' + s.kind : s.fmt);
 test('one new exercise format a mission at most; on a new letter day only a listening game may be new', () => {
   const first = new Map();
   for (let d = 1; d <= 30; d++) for (const seed of SEEDS)
@@ -68,7 +74,9 @@ test('missions 1-30: scenes change one word of the sentence; two or three curate
       assert.deepEqual(b.parts, it.parts);
       assert.equal(it.parts.length, 1);
       // review p4: syllables are Robin's recordings (RB:), held glides are assembled from the approved sounds
-      assert.ok(it.syll ? /^RB:/.test(it.parts[0]) : it.parts[0] === 'P:robin:glide:' + it.spec, it.parts[0]);
+      // review p5: a glide plays the version chosen in glides-plan.json (assembled file or the Robin TTS take)
+      const src = GLIDE_SRC[it.spec];
+      assert.ok(it.syll ? /^RB:/.test(it.parts[0]) : it.parts[0] === (src === 'tts' ? 'RB:' : 'P:robin:glide:') + it.spec, it.parts[0]);
       assert.equal(b.prompt, 'f2_fusion');   // one instruction for syllables and glides (review p3)
       assert.ok(!models.has(it.parts[0]), `D${d} blending replays the model's clip ${it.parts[0]}`);
       // a held glide: continuous sounds only (never p, t, k, b, d, g), never a schwa
@@ -208,8 +216,8 @@ test('review p3: every new letter of 1-30 is blended on its day; the u and ou mo
     const ok = m.blend.items.some(it => it.spec.replace(/[~-]/g, ' ').split(' ').some(p => p.includes(PH[m.new])) || it.t.includes(PH[m.new]));
     assert.ok(ok, `D${m.day} blends nothing with ${m.new}`);
   }
-  assert.ok(content.missions[11].model.a.flat().includes('P:robin:glide:l~u~n'), 'u: the glide « lune »');
-  assert.ok(content.missions[21].model.a.flat().includes('P:robin:glide:ch~ou'), 'ou: the glide « chou »');
+  assert.ok(content.missions[11].model.a.flat().includes(glideKey('l~u~n')), 'u: the glide « lune »');
+  assert.ok(content.missions[21].model.a.flat().includes(glideKey('ch~ou')), 'ou: the glide « chou »');
 });
 
 test('review p3: et and est are told apart in writing in mission 24, by the meaning of the phrase', () => {
@@ -283,15 +291,96 @@ test('review p4: contrast days read where the contrast decides; et / est with th
   assert.ok(!/dedans/.test(content.captions[content.prompts.f1_fw]), 'the et / est instruction points at the gap');
 });
 
-test('review p4: held glides are assembled from the approved sounds (glides-plan.json), never a TTS take', () => {
-  const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/parcours/glides-plan.json')));
-  const planned = new Set(plan.glides.map(g => 'P:robin:glide:' + g.spec));
+test('review p4/p5: every held glide is assembled (glides.py); the game plays the version chosen in glides-plan.json', () => {
+  const plan = GPLAN;
+  const want = new Set(plan.glides.map(g => glideKey(g.spec)));
   const used = new Set();
-  const walk = v => { if (typeof v === 'string') { if (v.startsWith('P:robin:glide:')) used.add(v); } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+  const isGlide = v => v.startsWith('P:robin:glide:') || (v.startsWith('RB:') && v.includes('~'));
+  const walk = v => { if (typeof v === 'string') { if (isGlide(v)) used.add(v); } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
   content.missions.forEach(walk);
-  assert.deepEqual([...used].sort(), [...planned].sort());
-  for (const g of plan.glides) for (const id of g.sounds.flat()) assert.ok(fs.existsSync(path.join(ROOT, 'audio/phonemes-robin', id + '.mp3')), id);
-  assert.ok(!Object.keys(content.captions).some(k => k.startsWith('RB:') && k.includes('~')), 'no held glide left to the TTS');
-  // M8: « lait » is l + è, not the « llllaaaa » of mission 3
+  assert.deepEqual([...used].sort(), [...want].sort());
+  for (const g of plan.glides) {
+    for (const id of g.sounds.flat()) assert.ok(fs.existsSync(path.join(ROOT, 'audio/phonemes-robin', id + '.mp3')), id);
+    assert.ok(['tts', 'assembled'].includes(g.source), g.spec);
+    if (g.source === 'tts') assert.ok(g.tts === 'RB:' + g.spec, g.spec + ': a TTS version only where Robin recorded it');
+  }
+  // a TTS take the speech check heard wrongly is never the default (lait = l + è is assembled: there is no TTS take)
+  for (const s of ['l~o', 'r~é', 'f~é', 'm~é-m~é']) assert.notEqual(GLIDE_SRC[s], 'tts', s);
   assert.ok(content.missions[7].blend.items.some(it => it.t === 'lait' && it.parts[0] === 'P:robin:glide:l~è'));
+});
+
+// ---- review p5 (missions 1-30): reports in reviews/p5, plan items 1-7
+import { oneSound, readBefore } from '../../js/parcours/session.js';
+const P5 = [];
+for (const seed of SEEDS) for (let d = 1; d <= 30; d++) P5.push({ d, seed, m: content.missions[d - 1], st: buildMission(content, d, {}, { seed }).steps });
+const PH = new Map();
+for (const m of content.missions) for (const w of [...m.words, ...m.pseudo]) { PH.set(w.t.toLowerCase(), w); for (const f of w.foils || []) PH.set(f.t.toLowerCase(), f); }
+
+test('review p5: rhymes start in mission 8, one block after a spoken example; never on a new letter day of 1-30', () => {
+  for (const { d, m, st } of P5) {
+    const at = st.map((s, i) => (s.kind === 'rime' ? i : -1)).filter(i => i >= 0);
+    if (!at.length) continue;
+    assert.ok(d >= 8 && m.kind !== 'NEW', `D${d}: rhymes on a ${m.kind} day`);
+    if (d === 8) {
+      assert.equal(st[at[0] - 1].fmt, 'MODEL', 'the example comes right before the rhymes');
+      assert.ok(st[at[0] - 1].model.pics.length >= 2, 'the example shows its words');
+      assert.deepEqual(at, at.map((_, i) => at[0] + i), 'one block');
+    }
+  }
+  assert.ok(!P5.some(x => x.d < 8 && x.st.some(s => s.kind === 'rime')));
+});
+
+test('review p5: ≤ 22 steps in 1-30; reading starts before the eleventh listening item', () => {
+  for (const { d, seed, st } of P5) {
+    assert.ok(st.length <= 22, `D${d} seed ${seed}: ${st.length} steps`);
+    const first = st.findIndex(s => ['F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F8P', 'F9'].includes(s.fmt) || s.fw);
+    if (first >= 0) assert.ok(st.slice(0, first).filter(s => s.fmt === 'F2').length <= 10, `D${d}: listening items before reading`);
+  }
+});
+
+test('review p5: a « read the word » item is a word (never « ar », « po »), its voices one sound away; no memory items', () => {
+  for (const { d, seed, m, st } of P5) {
+    const heard = new Set();
+    for (const s of st) {
+      if (s.fmt === 'F5' || s.fmt === 'F7') {
+        if (s.fmt === 'F5') assert.ok(!s.word.syl, `D${d}: « ${s.word.t} » is a piece of word read « as a word »`);
+        for (const o of s.options) if (o.id !== s.answer) assert.ok(oneSound(s.word, PH.get(o.id)), `D${d} seed ${seed}: « ${o.id} » for « ${s.answer} »`);
+      }
+      // a word heard in the mission (a listening game, a blending item or its pictures, a voice) is not then read
+      if (['F5', 'F7', 'F9'].includes(s.fmt)) assert.ok(!heard.has(s.word.t.toLowerCase()), `D${d} seed ${seed}: « ${s.word.t} » was just heard`);
+      if (s.fmt === 'F2') [s.item?.t, s.ref?.t, ...(s.kind === 'fusion' ? s.options.map(o => o.id) : [])].forEach(x => x && heard.add(String(x).toLowerCase()));
+      if (s.fmt === 'F5' || s.fmt === 'F7') s.options.forEach(o => heard.add(o.id));
+      // guided blending is on a word never read before (a checkpoint may blend old words)
+      if (s.fmt === 'F3' && m.kind !== 'CHECKPOINT') assert.ok(!readBefore(s.word, d), `D${d}: « ${s.word.t} » blended again`);
+      // « vrai mot ? » of 1-30 never shows an invented word met before
+      if (s.fmt === 'F9' && s.answer !== 'vrai') assert.ok(m.pseudo.some(p => p.t === s.word.t), `D${d}: « ${s.word.t} » met before`);
+    }
+    // the read-stop items say the day: its words, its story, or its new sound (no « ami » to fill in)
+    const told = new Set([m.hook, m.narr?.t, ...m.story.map(x => x.t)].join(' ').toLowerCase().split(/[^\p{L}]+/u));
+    for (const s of st.filter(x => x.fmt === 'F5' && x.stop === 'read'))
+      assert.ok(m.words.some(w => w.t === s.word.t) || told.has(s.word.t.toLowerCase()) || (m.kind === 'NEW' && s.word.skills.includes(m.new)), `D${d}: filler « ${s.word.t} »`);
+  }
+});
+
+test('review p5: the wake-up never replays a listening item of the mission before', () => {
+  for (const { d, st } of P5) {
+    const y = content.missions[d - 2];
+    if (!y) continue;
+    const before = new Set([y.oral, y.oral2, y.blend].flatMap(g => (g?.items || []).map(it => it.t)));
+    for (const s of st.filter(x => x.stop === 'warm' && x.fmt === 'F2' && x.kind !== 'fusion' && x.kind !== content.missions[d - 1].oral?.kind)) assert.ok(!before.has(s.item?.t), `D${d}: « ${s.item?.t} » again`);
+  }
+});
+
+test('review p5: sentences true to the day, items the reviewers asked for', () => {
+  const story = d => content.missions[d - 1].story.map(x => x.t);
+  assert.ok(story(25).includes('Lulu a lu.') && !story(25).includes('Nina a lu.'));
+  assert.ok(story(13).includes('Momo a ri, il a mal.'));
+  assert.ok(story(20).includes('Nono a fini !'));
+  assert.ok(story(19).includes('Lulu a relu.'));
+  for (const d of [6, 9, 14, 19]) assert.ok(!content.missions[d - 1].words.some(w => w.t === 'ar'), `D${d}: « ar »`);
+  const papa = P5.filter(x => x.d === 29).flatMap(x => x.st).find(s => s.fmt === 'F4' && s.answer === 'papa');
+  if (papa) assert.ok(!papa.options.some(o => o.id === 'panda'), 'no panda beside papa');
+  assert.equal(content.missions[23].fw.length, 4, 'M24: four sentences with a gap');
+  const m7 = P5.filter(x => x.d === 7);
+  for (const { st } of m7) assert.ok(st.filter(s => s.scored && ['F4', 'F5', 'F7', 'F8', 'F8P', 'F9'].includes(s.fmt)).length >= 2, 'M7: two scored reading items');
 });

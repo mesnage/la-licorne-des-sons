@@ -29,3 +29,10 @@ chaussette chaussure citrouille coccinelle poule poussin zèbre dragon fantôme 
 tracteur avion fraise framboise biscuit pizza soupe miel igloo ananas oncle ongle ange tablier lapins ours zoo
 kangourou koala hibou chouette crayon stylo cuillère couteau bouteille bouton papillon perroquet pingouin escargot
 '''.split())
+
+# Review p5: pieces of words read in missions 1-30 that are not words (« ri », « ar », « po »). They are blended (F3)
+# and built (F6) only: a « Lis le mot » with three voices (F5) is about a word, a name or an announced « mot de
+# licorne » (validate.py: every one- or two-letter-sound item of 1-30 is a word or listed here; session.js `syl`).
+SYLLABLES = set('''
+li ri ra lo ro ma mi ré re sa si fa fi ni na cha chi va vi pa pi po
+'''.split())

@@ -3,10 +3,11 @@
 # review p2: `bridge` (a line from the story to the letter, said before it appears), `oral2` (a second listening
 # game), `build` (the dictation words, when they are not the first words read), `vfoils` (authored voice foils of
 # « read, then choose the voice »: {word: [foil, foil]}); review p3: `fw` (a little word chosen in writing: she hears
-# « Momo et Lulu » and touches « et », not « est »: [(phrase heard, word, [written foils])])
+# « Momo et Lulu » and touches « et », not « est »: [(phrase heard, word, [written foils])]); review p5: `demo` (the
+# spoken example said once before a rhyme game, with its pictures: (text, [word, …])
 def M(day, kind, title, new=None, model=None, oral=None, words=(), story=(), narr='', q='', a='', foils=(),
-      vocab=None, home='', pseudo=None, bridge=None, oral2=None, build=None, vfoils=None, fw=None):
+      vocab=None, home='', pseudo=None, bridge=None, oral2=None, build=None, vfoils=None, fw=None, demo=None):
     return dict(day=day, kind=kind, title=title, new=new, model=model, oral=oral, words=list(words),
                 story=list(story), narr=narr, q=q, a=a, foils=list(foils), vocab=vocab, home=home, pseudo=pseudo,
-                bridge=bridge, oral2=oral2, build_words=build, vfoils=vfoils or {},
+                bridge=bridge, oral2=oral2, build_words=build, vfoils=vfoils or {}, demo=demo,
                 fw=[dict(t=t, answer=ans, options=[ans, *others]) for t, ans, others in (fw or [])])
