@@ -2,6 +2,7 @@
  * and progression live in app.js / session.js. */
 import { speak as voice, stop, sfx } from './voice.js';
 import { adultGate } from './gate.js';
+import { clapArt } from './art.js';
 
 /* What a step says when it opens and when 👂 is touched, kept for the automated crawl (voice matches screen). */
 let heardKeys = null;
@@ -69,10 +70,13 @@ export function createRenderer(ctx) {
   function makeChoices(step, { listenFirst = false, big = false, lead = null } = {}) {
     if (listenFirst) return voiceChoices(step, lead);
     const buttons = step.options.map(o => {
-      const count = !o.pic && /^(.)\1*$/u.test(o.label || '') && [...(o.label || '')].length > 2;
-      const b = el('button', 'p-choice' + (o.pic ? ' p-pic' : '') + (big ? ' p-big' : '') + (count ? ' p-count' : ''));
+      // syllable claps (F2): drawn pairs of hands on a cream stone, the number small for the adult (UX r5 plan, item 13)
+      const claps = !o.pic && /^(\u{1F44F})+$/u.test(o.label || '') ? [...o.label].length : 0;
+      const count = !claps && !o.pic && /^(.)\1*$/u.test(o.label || '') && [...(o.label || '')].length > 2;
+      const b = el('button', 'p-choice' + (o.pic ? ' p-pic' : '') + (big ? ' p-big' : '') + (count ? ' p-count' : '') + (claps ? ' p-clapcard' : ''));
       b.type = 'button'; b.dataset.id = o.id;
-      b.innerHTML = MARK + (o.pic ? `<span class="p-emoji">${o.pic}</span>` : `<span class="p-label">${esc(o.label)}</span>`) + (o.caption ? `<small class="p-cap">${esc(o.caption)}</small>` : '');
+      const face = o.pic ? `<span class="p-emoji">${o.pic}</span>` : claps ? `<span class="p-claps" data-n="${claps}">${clapArt().repeat(claps)}</span>` : `<span class="p-label">${esc(o.label)}</span>`;
+      b.innerHTML = MARK + face + (o.caption ? `<small class="p-cap">${esc(o.caption)}</small>` : '');
       if (o.caption) b.classList.add('p-captioned');
       b.setAttribute('aria-label', o.caption || o.label || 'image');
       b.addEventListener('click', () => { if (!b.disabled) ctx.answer(o.id, b); });

@@ -299,6 +299,13 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   really loads: rerun it whenever such a file is added, removed or changed (`offline.test.mjs` fails when stale).
   `sw.js` keeps it in its own versioned cache and reuses unchanged files by hash; voices are kept on first need
   (`js/parcours/offline.js`), never at install. Never add parcours files to `js/pwa-files.js` by hand.
+  One app, one worker (UX r5): index.html (`js/pwa.js`) and parcours.html (`offline.js`) register the same `sw.js`
+  on scope `./`; it keeps both lists and never empties one page's cache for the other (`tools/parcours/sw-single-browser.py`).
+- **Look of the path (UX r5).** Drawn rewards live in `js/parcours/art.js` (20 plushes, 20 costumes, the wheel's
+  prizes, clapping hands: flat original SVG, no emoji, no licensed character). A mission opens on a poster (`#pPoster`:
+  painting, painted Paillette, title) until the live scene of its world is in place; the scene pauses 1.2 s after a
+  card step starts (camera settled). The live world is released for Livres/Chambre/Parents and after 5 min away from
+  the missions (`tools/parcours/world-memory-browser.py`). The wheel's prize is said by optional `RI:prize_*` lines.
 - **Review p1 rules (missions 1-30, `validate.py` + `review.test.mjs`).** Spoken texts: a sound (`/a/`) or a Robin clip
   (`{la}` syllable/word, `{l~a}` one continuous glide « llllaaaa », kind `blend`, key `RB:`) always comes after a full
   sentence ending in « : », and no narrator part starts mid-sentence. Every NEW story ends on the Lumi's sound; titles

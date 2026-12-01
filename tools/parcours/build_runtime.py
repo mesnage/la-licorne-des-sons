@@ -410,6 +410,13 @@ PROMPTS = {k: need('PI:' + k, t, 'prompt', optional=k in OPTIONAL) for k, t in A
 # optional clip key -> the clip said instead until it is recorded (None: nothing)
 VOICE_OPTIONAL = {PROMPTS[k]: (PROMPTS[f] if f else None) for k, f in sorted(OPTIONAL.items())}
 POSITIVE = [PROMPTS['praise%d' % i] for i in range(1, 7)]  # same voice as the instructions
+# UX r5 plan, item 6: the family wheel's prize said aloud (she cannot read « Une pièce pour la tirelire »), one line per
+# prize of js/reward-store.js (ids candies, chocolate, tv, coin), in Robin's voice (R keys). Optional: until recorded
+# the wheel shows the drawn prize with its own little sound and says nothing.
+PRIZE_PROMPTS = {'prize_coin': "Une pièce pour ta tirelire !", 'prize_chocolate': "Un morceau de chocolat !",
+                 'prize_candies': "Des bonbons !", 'prize_tv': "Dix minutes de télé !"}
+PROMPTS.update({k: need('RI:' + k, t, 'prompt', optional=True) for k, t in PRIZE_PROMPTS.items()})
+VOICE_OPTIONAL.update({PROMPTS[k]: None for k in PRIZE_PROMPTS})
 
 missions_out = []
 bank = set()          # real words decodable so far (lowercase)

@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2718,
- "characters": 99293,
+ "count": 2722,
+ "characters": 99379,
  "clips": [
   {
    "key": "PA:029",
@@ -7653,6 +7653,34 @@
    "text": "é… toile",
    "kind": "blend",
    "day": 28
+  },
+  {
+   "key": "RI:prize_candies",
+   "text": "Des bonbons !",
+   "kind": "prompt",
+   "day": 0,
+   "optional": true
+  },
+  {
+   "key": "RI:prize_chocolate",
+   "text": "Un morceau de chocolat !",
+   "kind": "prompt",
+   "day": 0,
+   "optional": true
+  },
+  {
+   "key": "RI:prize_coin",
+   "text": "Une pièce pour ta tirelire !",
+   "kind": "prompt",
+   "day": 0,
+   "optional": true
+  },
+  {
+   "key": "RI:prize_tv",
+   "text": "Dix minutes de télé !",
+   "kind": "prompt",
+   "day": 0,
+   "optional": true
   },
   {
    "key": "RP:oi",

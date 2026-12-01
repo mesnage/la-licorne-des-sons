@@ -5,7 +5,7 @@ import { createStore, dayKey, STORE_KEY } from './store.js';
 import { gateOpen, status } from './mastery.js';
 import { newSeed } from './rng.js';
 import { createRenderer } from './steps.js';
-import { doorsFit, onDoors } from './layout.js';
+import { doorsFit, doorsFor, trayCards } from './layout.js';
 import { adultGate } from './gate.js';
 import { initVoice, speak, warm, stop, sfx, setTestMode, setFast, coverage, isTalking, clipFiles, voiceInfo, usableFiles, resetFailures, canPlay } from './voice.js';
 import { keysIn, missionNeeds, firstLocked, sessionNeeds } from './voicecheck.js';
@@ -16,6 +16,7 @@ import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
 import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
 import { worldModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, thumb, panorama } from './map.js';
+import { plushArt, costumeArt, prizeArt } from './art.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -143,7 +144,8 @@ function show(id) {
   document.querySelectorAll('[data-screen]').forEach(s => { s.hidden = s.id !== id; });
   const was = document.body.dataset.pscreen;
   document.body.dataset.pscreen = id;
-  if (id !== 'screenMission') { world?.setPaused(true); $('#caption').hidden = true; ambience.leave(); }
+  if (id !== 'screenMission') { world?.setPaused(true); $('#caption').hidden = true; ambience.leave(); armRelease(); }
+  else clearTimeout(releaseTimer);
   // the painted screens open at their top (the map scrolls to today's stone itself)
   if (was !== id && id !== 'screenMission') window.scrollTo(0, 0);
   $('#testBadge').hidden = !testOn;
@@ -224,6 +226,9 @@ function wire() {
   $('#endSpin .p-spin-ico').innerHTML = WHEEL_ICON;
   $('#wheelClose').innerHTML = icon('play');
   $('#wheelClose').addEventListener('click', () => $('#wheelDialog').close());
+  // UX r5 plan, item 6: the wheel comes first; the way on (▶ or moon) appears once the wheel is closed
+  $('#wheelDialog').addEventListener('close', () => afterSpin());
+  $('#wheelDialog').addEventListener('cancel', e => { if ($('#wheelClose').hidden) e.preventDefault(); });
   $('#parentClose').innerHTML = icon('back');
   $('#btnAdventure').addEventListener('click', once(() => openMap()));
   $('#btnWorlds').addEventListener('click', once(() => openWorlds()));
@@ -231,9 +236,9 @@ function wire() {
   $('#worldsContinue').addEventListener('click', once(() => openMap()));
   // the ending's big ▶ goes back to the path, where Paillette walks to her new stone (a workshop's goes home)
   $('#endNext').addEventListener('click', once(() => (endTarget === 'home' ? home() : openMap(null, { hopFrom: endTarget }))));
-  $('#btnParent').addEventListener('click', () => { parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }) }); });
-  $('#btnBooks').addEventListener('click', () => books());
-  $('#btnRoom').addEventListener('click', () => room());
+  $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }) }); });
+  $('#btnBooks').addEventListener('click', () => { releaseWorld(); books(); });
+  $('#btnRoom').addEventListener('click', () => { releaseWorld(); room(); });
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
   $('#screenHome .p-hero-art').addEventListener('load', () => placeZz());
   $('#btnPause').addEventListener('click', () => openPause());
@@ -371,7 +376,11 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false } = 
   $('#mapTitle').textContent = w.name || w.title;
   $('#mapLumis').innerHTML = lumiStars(w) + `<small class="pm-lumis-n">${w.lumis.on} / ${w.lumis.total} Lumis · ${w.done} / ${w.total} missions</small>`;
   const half = p.current && !p.current.finished && p.current.session?.day && p.current.session.day !== store.nextDay();
-  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, selected: half ? null : mapSelected, hopFrom, ceremony, headHeight: innerHeight < 500 ? 68 : 76 }, {
+  // the chests she opened, in order, on the chest stones she finished: each plush sits beside its stone (item 7)
+  const chestDays = model.flatMap(x => x.stones).filter(st => st.day % 5 === 0 && st.kind !== 'BOOK' && st.status === 'done').map(st => st.day);
+  const plushAt = new Map(chestDays.slice(0, p.chests.length).map((d, k) => [d, p.chests[k]]));
+  const plushNewest = p.chests.length && !p.roomSeen?.includes(p.chests[p.chests.length - 1]) ? chestDays[p.chests.length - 1] : null;
+  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, selected: half ? null : mapSelected, hopFrom, ceremony, plushAt, plushNewest, headHeight: innerHeight < 500 ? 68 : 76 }, {
     onPlay: once(day => {
       const cur = model.find(x => x.n === w.n).stones.find(s => s.day === day);
       if (cur?.status === 'current') { if (continueBlocked()) return speak([content.prompts.sleep]); return startNext(); }
@@ -409,11 +418,21 @@ function openMap(n = null, { hopFrom = null } = {}) {
   const w = drawMap(n ?? currentWorld(model).n, model, { ceremony });
   show('screenMap');
   stickHead();
+  clearTimeout(arrive.t);
   requestAnimationFrame(() => {
     if (ceremony) { mapView?.ceremony(); setTimeout(() => sfx.fanfare(), 500); return; }
-    mapView?.centre(); if (hopFrom) mapView?.hop(hopFrom);
+    // UX r5 plan, item 1: the open header (world, Lumis) is seen first, then the path rolls to today's stone
+    const view = mapView;
+    arrive(() => { if (view !== mapView) return; view.centre(null, { smooth: true, ifHidden: true }); if (hopFrom) setTimeout(() => view.hop(hopFrom), FAST ? 0 : 450); });
   });
   return w;
+}
+/** Runs `go` after the header has been seen open (1.5 s); a tap or a scroll of her own first cancels it. */
+function arrive(go) {
+  const cancel = () => { clearTimeout(arrive.t); off(); };
+  const off = () => ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(e => window.removeEventListener(e, cancel, true));
+  ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(e => window.addEventListener(e, cancel, { capture: true, passive: true }));
+  arrive.t = setTimeout(() => { off(); if (document.body.dataset.pscreen === 'screenMap') go(); }, FAST ? 0 : 1500);
 }
 /** The map's header stays on top (sticky) and turns compact once the path scrolls (UX r3 plan, item 1). Its lost
  * height goes into its bottom margin, so the path does not jump while it shrinks. */
@@ -496,14 +515,18 @@ function welcome() {
   store.update(p => { p.welcomed = true; });
 }
 
+/** Her stars of two weeks, Monday to Sunday (UX r5 plan, item 9): a drawn star on each day a mission was won, a
+ * small dot on the days to come, today ringed. No number, no text for her. */
 function calendar(box, p) {
   box.replaceChildren();
-  const today = new Date();
-  for (let i = 13; i >= 0; i--) {
-    const day = new Date(today); day.setDate(today.getDate() - i);
-    const k = dayKey(day);
-    const played = (p.minutes[k] || 0) > 0;
-    const c = el('span', 'cal' + (played ? ' on' : '') + (i === 0 ? ' today' : ''), played ? '⭐' : '');
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const won = new Set(Object.values(p.done).filter(x => x && !x.placed && x.at).map(x => dayKey(new Date(x.at))));
+  const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7) - 7);
+  const tk = dayKey(today);
+  for (let i = 0; i < 14; i++) {
+    const day = new Date(monday); day.setDate(monday.getDate() + i);
+    const k = dayKey(day), future = k > tk, star = won.has(k), played = (p.minutes[k] || 0) > 0;
+    const c = el('span', 'cal' + (star ? ' on' : played ? ' played' : '') + (k === tk ? ' today' : '') + (future ? ' future' : ''), star ? icon('star') : future ? '<i class="cal-dot"></i>' : '');
     c.title = k; box.append(c);
   }
 }
@@ -577,6 +600,9 @@ function enterMission(cur, notice) {
   const ws = WORKSHOPS.find(w => w.id === cur.session.workshop);
   renderer.reset();
   hud();
+  // the scene stays alive during the opening: its camera settles on Paillette before anything stands still
+  calm = false;
+  $('#posterTitle').textContent = m && cur.session.kind !== 'REMEDIAL' ? m.title : ws ? ws.title : '';
   mountWorld(worldOf(d || Math.min(100, store.nextDay() || 1)).habitat);
   ambience.mission(run, worldOf(d || Math.min(100, store.nextDay() || 1)));
   const title = cur.session.kind === 'REMEDIAL' ? null : m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null);
@@ -595,7 +621,7 @@ async function opening(token, title) {
   run.walking = true;
   const t0 = Date.now();
   const said = title ? speak([title]) : Promise.resolve(true);
-  while (!FAST && !worldReady && !$('#pWorld').classList.contains('pilot-world-static') && Date.now() - t0 < OPENING_WORLD_WAIT) await wait(100);
+  while (!FAST && !sceneHere() && Date.now() - t0 < OPENING_WORLD_WAIT) await wait(100);
   await Promise.race([said, wait(FAST ? 0 : Math.max(0, OPENING_TITLE_WAIT - (Date.now() - t0)))]);
   await whenRunning();
   if (!alive(token)) return;
@@ -609,37 +635,89 @@ const WHEEL_ICON = '<svg viewBox="0 0 64 64" class="p-ico"><g class="p-spin-disc
   + ['#f59ab8', '#ffd25e', '#8cc0e8', '#a6dcb6', '#c9a2ef', '#f7b27a'].map((c, i) => { const a = i * Math.PI / 3, b = (i + 1) * Math.PI / 3; return `<path d="M32 32L${(32 + 24 * Math.sin(a)).toFixed(1)} ${(32 - 24 * Math.cos(a)).toFixed(1)}A24 24 0 0 1 ${(32 + 24 * Math.sin(b)).toFixed(1)} ${(32 - 24 * Math.cos(b)).toFixed(1)}Z" fill="${c}"/>`; }).join('')
   + '<circle cx="32" cy="32" r="5" fill="#fff" stroke="#c96b80" stroke-width="2"/></g><path d="M32 2l6 9h-12Z" fill="#5b3f73"/></svg>';
 const STORYBOOK = { meadow: 'meadow.jpg', forest: 'forest.webp', jungle: 'jungle.webp', beach: 'beach.webp', ice: 'ice.webp', peluches: 'peluches.webp', fairy: 'fairy.webp' };
+/* UX r5 plan, item 4: while a world loads, the child never sees the previous world (nor a white veil): the poster
+ * shows the new world's painting, the painted Paillette and duckling and the mission's title; it fades out (300 ms)
+ * once the live scene of that world is in place. */
+let sceneHabitat = null, wantHabitat = null;
+const sceneHere = () => $('#pWorld').classList.contains('pilot-world-static') || (worldReady && sceneHabitat === wantHabitat);
+function poster(on) {
+  const box = $('#pPoster'); clearTimeout(poster.t);
+  if (on) { box.hidden = false; box.classList.remove('gone'); return; }
+  if (box.hidden) return;
+  box.classList.add('gone'); poster.t = setTimeout(() => { box.hidden = true; box.classList.remove('gone'); }, 320);
+}
 function mountWorld(habitat) {
+  const painting = `url("${new URL(`assets/storybook/${STORYBOOK[habitat] || 'meadow.jpg'}`, location.href).href}")`;
   // the world's painting shows at once and stays if the live scene cannot load; the scene covers it when painted
-  $('#pWorld').style.background = `#cfe3d6 url(assets/storybook/${STORYBOOK[habitat] || 'meadow.jpg'}) center/cover no-repeat`;
-  if (NOWORLD) { $('#pWorld').classList.add('pilot-world-static'); return; }
+  $('#pWorld').style.background = `#cfe3d6 ${painting} center/cover no-repeat`;
+  $('#pPoster').style.setProperty('--poster', painting);
+  wantHabitat = habitat;
+  poster(!sceneHere());
+  if (NOWORLD) { $('#pWorld').classList.add('pilot-world-static'); poster(false); return; }
   const target = HABITAT_ID[habitat] ?? 0;
   const at = STOPS.indexOf(run.session.steps[run.index]?.stop ?? 'warm');
-  if (world) { world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(calm); return; }
+  if (world) { world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(false); if (sceneHere()) poster(false); return; }
+  const host = $('#pWorld');
   import('../meadow/world.js?v=monde-21').then(({ createWorld }) => {
-    world = createWorld($('#pWorld'), {
+    if (world) return;
+    world = createWorld(host, {
       initial: target,
-      onReady() { worldReady = true; world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(calm); },
-      onError() { $('#pWorld').classList.add('pilot-world-static'); }
+      onReady() { worldReady = true; world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(paused); if (sceneHabitat === wantHabitat) sceneArrived(); },
+      onBiome(b) { sceneHabitat = b.habitat; if (worldReady && b.habitat === wantHabitat) sceneArrived(); },
+      onError() { host.classList.add('pilot-world-static'); poster(false); }
     });
-  }).catch(() => $('#pWorld').classList.add('pilot-world-static'));
+  }).catch(() => { host.classList.add('pilot-world-static'); poster(false); });
+}
+/** The live scene of today's world is in place: the poster fades, and a question already on cards (the scene was
+ * not there to hold doors) moves onto the doors. */
+function sceneArrived() {
+  // the scene's own loading veil (« Paillette prépare ses pinceaux… ») is never shown here: the poster stands for it
+  try { $('#pWorld').querySelectorAll('iframe').forEach(f => { const v = f.contentDocument?.getElementById('load'); if (v) v.style.display = 'none'; }); } catch (e) { /* not reachable */ }
+  poster(false);
+  if (!run || document.body.dataset.pscreen !== 'screenMission') return;
+  if (!paused) world?.setPaused(false);
+  if (run.walking || run.locked) return;
+  const cards = [...document.querySelectorAll('#pChoices .p-choice')];
+  if (cards.length && !world.forked) offerDoors(cards); else sceneCalm(calm);
+}
+/** UX r5 plan, item 14: the live world (≈ 38 000 nodes and its textures) is let go when she opens the books, the
+ * bedroom or the parents' area, or after five minutes away from the missions; the next mission builds it again. */
+let releaseTimer = 0;
+const RELEASE_AFTER = QS.has('debug') && Number(QS.get('release')) > 0 ? Number(QS.get('release')) : 5 * 60 * 1000;  // ?debug&release=ms: tests only
+function armRelease() { clearTimeout(releaseTimer); if (world) releaseTimer = setTimeout(releaseWorld, RELEASE_AFTER); }
+function releaseWorld() {
+  clearTimeout(releaseTimer);
+  if (!world || document.body.dataset.pscreen === 'screenMission') return;
+  try { world.destroy(); } catch (e) { logDiag('monde libéré : ' + (e.message || e), where()); }
+  world = null; worldReady = false; sceneHabitat = null;
 }
 
 /** The painted world stands still while an item is answered in the panel (building, reading, cards): its animation
- * only runs for walks and door questions, so a slow tablet spends its frames on her taps. */
-let calm = false;
-function sceneCalm(on) { calm = !!on; if (world && worldReady && !paused) world.setPaused(calm); }
+ * only runs for walks and door questions, so a slow tablet spends its frames on her taps. It stops 1.2 s later, once
+ * the camera has settled (a scene frozen mid-move kept Paillette half out of the frame on phones: UX r5, item 4). */
+let calm = false, calmTimer = 0;
+function sceneCalm(on) {
+  calm = !!on; clearTimeout(calmTimer);
+  if (!world || !worldReady || paused) return;
+  if (!calm) { world.setPaused(false); return; }
+  calmTimer = setTimeout(() => { if (calm && !paused && world && document.body.dataset.pscreen === 'screenMission') world.setPaused(true); }, FAST ? 0 : 1200);
+}
 function offerDoors(buttons) {
-  document.body.classList.toggle('p-has-cards', buttons.length > 0);
-  if (!worldReady || !world) { if (!run?.walking) calm = true; return false; }
-  const doors = doorsFit(innerWidth, innerHeight) && buttons.length > 0 && onDoors(run?.session.steps[run.index]);
+  const step = run?.session.steps[run.index];
+  // under 600 px a rebus (F8P) is three stacked cards at the top, where the signs would hang (item 11)
+  const top = buttons.length > 0 && trayCards(step, innerWidth);
+  document.body.classList.toggle('p-top-cards', top);
+  document.body.classList.toggle('p-has-cards', buttons.length > 0 && !top);
+  if (!worldReady || !world || !sceneHere()) { if (!run?.walking) calm = true; return false; }
+  const doors = doorsFor(step, innerWidth, innerHeight) && buttons.length > 0;
   if (doors) signSizes(buttons);
-  // pictures on the door leaves (the story's answers): Paillette's « ? » moves to the left of her head (item 13)
-  document.body.dataset.forkBubble = doors && buttons.some(b => b.classList.contains('p-voice') && b.querySelector('.p-emoji')) ? 'left' : '';
+  // pictures on the door leaves (the story's answers): Paillette's « ? » moves to the left of her head (item 13);
+  // on portrait phones it sits a little lower and to the left, clear of the third door (UX r5 plan, item 5)
+  document.body.dataset.forkBubble = doors && buttons.some(b => b.classList.contains('p-voice') && b.querySelector('.p-emoji')) ? 'left' : doors && innerWidth < 600 && innerHeight > innerWidth ? 'low' : '';
   const placed = world.placeChoices(doors ? buttons : []);
-  document.body.classList.toggle('p-has-cards', buttons.length > 0 && !placed);
+  document.body.classList.toggle('p-has-cards', buttons.length > 0 && !placed && !top);
   // the hook keeps the world alive: its camera settles on Paillette (a still scene keeps the framing of its first frame)
-  if (!run?.walking) sceneCalm(!placed && run?.session.steps[run.index]?.fmt !== 'HOOK');
+  if (!run?.walking) sceneCalm(!placed && step?.fmt !== 'HOOK');
   requestAnimationFrame(panelState);
   return placed;
 }
@@ -995,20 +1073,28 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   const chestBox = $('#endChest');
   chestBox.hidden = chest === null; chestBox.classList.remove('open');
   if (chest !== null) {
-    const plush = PLUSH[chest % PLUSH.length].split(' ')[0], costume = COSTUMES[chest % COSTUMES.length].split(' ')[0];
-    $('#endChestText').innerHTML = `<b class="p-prize-plush">${plush === '🧸' ? icon('teddy') : plush}</b><b class="p-prize-costume">${costume}</b>`;
-    setTimeout(() => chestBox.classList.add('open'), 2000);
+    // drawn plush and costume (UX r5 plan, item 7): the plush rises out of the chest, the costume lands beside it
+    $('#endPlush').innerHTML = plushArt(chest);
+    $('#endCostume').innerHTML = costumeArt(chest);
+    chestBox.setAttribute('aria-label', `Dans le coffre : ${PLUSH[chest % PLUSH.length].replace(/^\S+ /, '')} et ${COSTUMES[chest % COSTUMES.length].replace(/^\S+ /, '')}`);
+    setTimeout(() => chestBox.classList.add('open'), FAST ? 0 : 2000);
   }
+  // UX r5 plan, item 6: a spin won makes the wheel the big gold button; ▶ (or the moon) comes once it has turned
   $('#endSpin').hidden = !spin;
   $('#endWheel').hidden = true;
   $('#endSpin').onclick = once(() => spinWheel());
   const tired = !ALL && store.resting();
   endTarget = workshop ? 'home' : (sticker ? day : null);
   const next = $('#endNext');
+  // the way on stays gold; when today is done it is a gold disc with a drawn moon (item 8)
   next.innerHTML = icon(workshop ? 'house' : tired ? 'moon' : 'play');
   next.setAttribute('aria-label', workshop ? 'Retour à la maison' : tired ? 'À demain' : 'Au chemin');
   next.classList.toggle('p-tomorrow-night', tired && !workshop);
   next.classList.toggle('p-end-workshop', workshop);
+  next.classList.remove('p-after-spin');
+  next.hidden = spin;
+  $('#screenEnd').classList.toggle('p-spin-first', spin);
+  $('#screenEnd').classList.toggle('p-has-chest', chest !== null);
   $('#endHouse').hidden = workshop;
   speak([tired ? content.prompts.sleep : content.prompts.end]);
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
@@ -1017,26 +1103,38 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
 function spinWheel() {
   const r = rewards.spin();
   $('#endSpin').hidden = true;
-  if (!r) return;
+  if (!r) return afterSpin();
   const box = $('#endWheel'), n = SEGMENTS.length, slice = 360 / n;
   box.hidden = false; $('#wheelClose').hidden = true;
   openDialog($('#wheelDialog'));
   const grad = SEGMENTS.map((pz, i) => `${PRIZES[pz].color} ${i * slice}deg ${(i + 1) * slice}deg`).join(',');
+  // drawn prizes on the ten segments (UX r5 plan, item 6), no emoji
   const icons = SEGMENTS.map((pz, i) => {
     const a = (i * slice + slice / 2) * Math.PI / 180;
-    return `<span style="left:${(50 + 36 * Math.sin(a)).toFixed(1)}%;top:${(50 - 36 * Math.cos(a)).toFixed(1)}%;transform:rotate(${i * slice + slice / 2}deg)">${PRIZES[pz].icon}</span>`;
+    return `<span style="left:${(50 + 35 * Math.sin(a)).toFixed(1)}%;top:${(50 - 35 * Math.cos(a)).toFixed(1)}%;transform:rotate(${i * slice + slice / 2}deg)">${prizeArt(PRIZES[pz].id)}</span>`;
   }).join('');
-  box.innerHTML = `<div class="wheel-wrap"><b class="wheel-pointer" aria-hidden="true">▼</b><div class="wheel-disc" style="background:conic-gradient(${grad})">${icons}</div></div><p class="prize" hidden></p>`;
+  box.innerHTML = `<div class="wheel-wrap"><b class="wheel-pointer" aria-hidden="true"></b><div class="wheel-disc" style="background:conic-gradient(${grad})">${icons}</div></div><p class="prize" hidden></p>`;
   const disc = box.querySelector('.wheel-disc');
   // land the middle of the drawn segment under the pointer, after a few turns
   const target = 360 * 5 + (360 - (r.segment * slice + slice / 2));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(() => { disc.style.transition = reduce ? 'none' : 'transform 3.2s cubic-bezier(.15,.85,.25,1)'; disc.style.transform = `rotate(${target}deg)`; });
   setTimeout(() => {
-    // the prize in big, then the gold ▶ closes the wheel (the ending's buttons are under it)
-    const pr = box.querySelector('.prize'); pr.innerHTML = `<b class="prize-ico">${r.prize.icon}</b><span>${esc(r.prize.label)} !</span>`; pr.hidden = false; sfx.fanfare();
+    // the prize drawn big and bouncing, its own little sound, then said aloud (she cannot read the label)
+    const pr = box.querySelector('.prize'); pr.innerHTML = `<b class="prize-ico">${prizeArt(r.prize.id)}</b><span>${esc(r.prize.label)} !</span>`; pr.hidden = false;
+    pr.dataset.prize = r.prize.id;
+    ({ coin: () => sfx.ding(), chocolate: () => sfx.gem(), candies: () => sfx.sparkle(), tv: () => sfx.hop() }[r.prize.id] || sfx.ding)();
+    setTimeout(() => { if ($('#wheelDialog').open) speak([content.prompts['prize_' + r.prize.id]]); }, 450);
     $('#wheelClose').hidden = false;
   }, reduce ? 200 : 3400);
+}
+/** The wheel has turned (or there was no spin left): the way on appears where the wheel was. */
+function afterSpin() {
+  stop();
+  const next = $('#endNext');
+  if (!next.hidden || document.body.dataset.pscreen !== 'screenEnd') return;
+  $('#screenEnd').classList.remove('p-spin-first');
+  next.hidden = false; next.classList.add('p-after-spin');
 }
 
 /* ---------- reading aloud with an adult (F10) ---------- */
@@ -1089,16 +1187,19 @@ function room() {
   const p = store.profile, newest = p.chests[p.chests.length - 1];
   // her stars of the last two weeks (moved here from the home and the ending: the path shows her progress)
   calendar($('#homeCalendar'), p);
-  const item = (list, i) => {
-    const on = p.chests.includes(i), [icon, ...name] = list[i].split(' ');
-    const n = el('span', 'plush' + (on ? ' on' : '') + (on && i === newest && !p.roomSeen?.includes(i) ? ' new' : ''), `<b>${icon}</b>${on ? `<small>${esc(name.join(' '))}</small>` : ''}`);
-    n.title = on ? list[i] : 'Encore caché'; return n;
+  const item = (art, names, i) => {
+    const on = p.chests.includes(i), name = names[i].replace(/^\S+ /, '');
+    const n = el('span', 'plush' + (on ? ' on' : '') + (on && i === newest && !p.roomSeen?.includes(i) ? ' new' : ''), `<b>${art(i)}</b>`);
+    n.title = on ? name : 'Encore caché'; n.setAttribute('aria-label', on ? name : 'Encore caché'); return n;
   };
-  // four shelves of five, like the plush bedroom world
-  $('#roomPlush').replaceChildren(...PLUSH.map((_, i) => item(PLUSH, i)));
-  $('#roomCostumes').replaceChildren(...COSTUMES.map((_, i) => item(COSTUMES, i)));
-  const left = 5 - (Object.values(p.done).filter(x => !x.placed).length % 5);
-  $('#roomStickers').textContent = `⭐ ${p.stickers.length} autocollants · 🎁 prochain coffre dans ${left} mission${left > 1 ? 's' : ''}`;
+  // four shelves of five, like the plush bedroom world; drawn plushes and costumes (UX r5 plan, item 9)
+  $('#roomPlush').replaceChildren(...PLUSH.map((_, i) => item(plushArt, PLUSH, i)));
+  $('#roomCostumes').replaceChildren(...COSTUMES.map((_, i) => item(costumeArt, COSTUMES, i)));
+  // the next chest as a drawn gauge of five notches (no sentence for her; the adult reads the label)
+  const count = Object.values(p.done).filter(x => !x.placed).length % 5, left = 5 - count;
+  const gauge = $('#roomChest');
+  gauge.innerHTML = `<span class="room-chest-ico">${icon('chest')}</span><span class="room-notches">${Array.from({ length: 5 }, (_, i) => `<i class="${i < count ? 'on' : ''}"></i>`).join('')}</span>`;
+  gauge.setAttribute('aria-label', `${p.stickers.length} autocollant${p.stickers.length > 1 ? 's' : ''} · prochain coffre dans ${left} mission${left > 1 ? 's' : ''}`);
   if (newest !== undefined) store.update(q => { q.roomSeen = [...new Set([...(q.roomSeen || []), newest])]; });
 }
 
@@ -1109,7 +1210,7 @@ export { status };
 if (new URLSearchParams(location.search).has('debug')) {
   window.__parcours = {
     get run() { return run; }, get store() { return store; }, get content() { return content; }, get paused() { return paused; },
-    get world() { return world; }, get worldReady() { return worldReady; }, get begins() { return begins; }, get talking() { return isTalking(); },
+    get world() { return world; }, get worldReady() { return worldReady; }, get sceneHere() { return sceneHere(); }, get poster() { return !$('#pPoster').hidden; }, get begins() { return begins; }, get talking() { return isTalking(); },
     get noSound() { return noSound; }, get keeping() { return keeping; }, get testOn() { return testOn; }, voice() { return voiceState(); },
     usable(key) { return usableFiles().has(key); }, grown(day) { withGrown(mission(day)); }, playable(d) { return playable(d); },
     get ambience() { return ambience; },

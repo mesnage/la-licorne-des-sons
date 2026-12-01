@@ -5,6 +5,7 @@
  * parcours' own content. DOM and one small SVG per row only: no scene, no canvas.
  * worldModel() is pure (tools/parcours/map.test.mjs); the two views only draw a model and report taps. */
 import { icon, KIND_PICTURES } from './icons.js';
+import { plushArt, raysArt } from './art.js';
 
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -102,7 +103,8 @@ export function renderPath(host, world, model, opts, handlers) {
   const stopAt = i => stops[i % stops.length];
   const list = el('ol', 'pm-stones');
   list.setAttribute('aria-label', `Les missions du monde ${world.n}`);
-  const traveler = el('button', 'pm-traveler' + (opts.tired ? ' p-asleep' : ''), '<span class="pm-zz" aria-hidden="true">z<b>z</b></span>');
+  // never asleep during the end-of-world celebration: she falls asleep only after it (UX r5 plan, item 2)
+  const traveler = el('button', 'pm-traveler' + (opts.tired && !opts.ceremony ? ' p-asleep' : ''), '<span class="pm-zz" aria-hidden="true">z<b>z</b></span>');
   traveler.type = 'button'; traveler.setAttribute('aria-label', 'Paillette');
   traveler.addEventListener('click', () => handlers.onTraveler());
   const current = world.stones.find(s => s.status === 'current');
@@ -122,6 +124,9 @@ export function renderPath(host, world, model, opts, handlers) {
     }
     const chest = s.day % 5 === 0 && s.kind !== 'BOOK' ? `<i class="pm-chest${s.status === 'done' ? ' open' : ''}" aria-hidden="true">${icon(s.status === 'done' ? 'chest-open' : 'chest')}</i>` : '';
     const stone = el('button', `pm-stone k-${s.kind.toLowerCase()} ${s.status}${s.kind === 'NEW' ? ' new' : ''}`, stoneFace(s) + `<small class="pm-num">${s.day}</small>` + chest);
+    // the plush won in this chest sits beside its stone: « I won the bear here » (UX r5 plan, item 7)
+    if (opts.plushAt?.has(s.day)) li.insertAdjacentHTML('beforeend', `<i class="pm-plush${opts.plushNewest === s.day ? ' new' : ''}" aria-hidden="true">${plushArt(opts.plushAt.get(s.day))}</i>`);
+    if (last && opts.ceremony) li.insertAdjacentHTML('beforeend', `<i class="pm-rays" aria-hidden="true">${raysArt()}</i>`);
     stone.type = 'button'; stone.dataset.day = s.day;
     stone.setAttribute('aria-label', `Mission ${s.day} : ${s.title} · ${opts.open && s.status === 'future' ? 'À tester' : STATUS[s.status]}`);
     stone.addEventListener('click', () => {
@@ -158,26 +163,53 @@ export function renderPath(host, world, model, opts, handlers) {
     li.append(go); list.append(li);
   }
   host.replaceChildren(list);
-  if (travelerRow) travelerRow.append(traveler);
+  if (travelerRow) {
+    travelerRow.append(traveler);
+    // the zZ floats on the side away from the stone before hers, never over its letter (UX r5 plan, item 2)
+    const prev = travelerRow.previousElementSibling, stopOf = r => parseFloat(r?.style.getPropertyValue('--stop')) || 0;
+    traveler.classList.toggle('zz-left', !!prev && stopOf(prev) > stopOf(travelerRow));
+  }
   return {
     traveler,
     /** Brings today's stone into the middle of the screen (no animation: the map opens on it). */
-    centre(target = null) {
+    centre(target = null, { smooth = false, ifHidden = false } = {}) {
       const row = target || travelerRow || list.querySelector('.pm-row.current');
       if (!row) return;
       // the middle of what the sticky header leaves free (its compact height), a little low for Paillette's head
       const head = opts.headHeight || 72;
       const r = row.getBoundingClientRect();
+      // already in view under the open header (the first stones of a world): nothing to move
+      if (ifHidden && r.top - 96 > (document.querySelector('.pm-head')?.getBoundingClientRect().bottom || head) && r.bottom + 12 < window.innerHeight) return;
       const y = window.scrollY + r.top + r.height / 2 - (head + (window.innerHeight - head) * 0.56);
-      window.scrollTo(0, Math.max(0, y));
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth && !reduce ? 'smooth' : 'auto' });
     },
     /** End of a world (UX r3 plan, item 15): the path scrolls to the book, Paillette hops, the next world wakes up. */
     ceremony() {
-      const arrival = list.querySelector('.pm-arrival');
+      const arrival = list.querySelector('.pm-arrival'), book = list.querySelector('.pm-row.book');
       if (!arrival) return;
       this.centre(arrival);
-      traveler.classList.remove('hello'); void traveler.offsetWidth; traveler.classList.add('hello', 'cheer');
-      setTimeout(() => traveler.classList.remove('cheer'), 1800);
+      // ≈ 4 s, CSS (UX r5 plan, item 10): the book grows in its gold rays (0 s), the world's Lumis fly to the header
+      // (0.4 s), Paillette hops twice (1.2 s), « Monde suivant » grows and its picture wakes from grey (1.8 s)
+      book?.classList.add('celebrate');
+      traveler.classList.remove('hello', 'cheer'); void traveler.offsetWidth; traveler.classList.add('cheer');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const from = book?.querySelector('.pm-stone')?.getBoundingClientRect();
+      if (!reduce && from) {
+        [...document.querySelectorAll('.pm-head .pm-lumis i.on')].forEach((to, i) => {
+          const t = to.getBoundingClientRect(), fly = el('i', 'pm-fly', icon('star'));
+          fly.style.left = (from.left + from.width / 2 - 14) + 'px'; fly.style.top = (from.top + from.height / 2 - 14) + 'px';
+          document.body.append(fly);
+          const a = fly.animate([{ transform: 'translate(0,0) scale(1.3)', opacity: 0 }, { opacity: 1, offset: .15 },
+            { transform: `translate(${t.left + t.width / 2 - from.left - from.width / 2}px,${t.top + t.height / 2 - from.top - from.height / 2}px) scale(.5)`, opacity: 1 }],
+          { duration: 900, delay: 400 + i * 120, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'backwards' });
+          const end = () => { fly.remove(); to.classList.remove('landed'); void to.offsetWidth; to.classList.add('landed'); };
+          a.finished.then(end, end);
+        });
+      }
+      setTimeout(() => { traveler.classList.remove('cheer'); book?.classList.remove('celebrate'); book?.querySelector('.pm-rays')?.remove(); }, reduce ? 0 : 4200);
+      // she falls asleep only once the celebration is over (6 s), when today's time is used up
+      if (opts.tired) setTimeout(() => { if (traveler.isConnected) traveler.classList.add('p-asleep'); }, reduce ? 0 : 6000);
     },
     /** Paillette walks from yesterday's stone to today's (transform only, ≤ 1.4 s; nothing in reduced motion). */
     hop(fromDay) {

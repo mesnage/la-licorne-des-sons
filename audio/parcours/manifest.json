@@ -3112,5 +3112,9 @@
  "RW:géant": "parcours/2328d814583c53d8ff2d.mp3",
  "RS3:c57c0ee322": "parcours/c9f3a5c4f1d22f09e419.mp3",
  "RS3:4e9c8882c8": "parcours/9a5245a5c9914aa7dfc9.mp3",
- "RS3:6dfc0e46aa": "parcours/8b1255cdaa9342d10479.mp3"
+ "RS3:6dfc0e46aa": "parcours/8b1255cdaa9342d10479.mp3",
+ "RI:prize_candies": "parcours/773f7824ef8d022c4087.mp3",
+ "RI:prize_coin": "parcours/fedd1eff15a0170fd853.mp3",
+ "RI:prize_chocolate": "parcours/15618bfaa0678d868f83.mp3",
+ "RI:prize_tv": "parcours/647c22af9c6d208263e3.mp3"
 }

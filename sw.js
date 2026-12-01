@@ -4,11 +4,11 @@
    Paillette 100 jours (parcours.html) : sa propre liste (js/parcours/offline-files.js, générée par
    tools/parcours/offline_files.mjs) est gardée dans son propre cache, versionné ; un fichier inchangé (même empreinte)
    est recopié de l'ancien cache au lieu d'être retéléchargé.
-   Enregistré par parcours.html sous le nom sw.js?app=parcours : il ne garde alors QUE la liste du parcours (≈ 5 Mo,
-   jamais les ≈ 92 Mo des anciens jeux) ; un fichier manquant est sauté (signalé aux parents), il n'empêche pas
-   l'installation. */
-const PARCOURS_ONLY = new URL(self.location.href).searchParams.get('app') === 'parcours';
-if (!PARCOURS_ONLY) importScripts('js/pwa-files.js');
+   Une seule application (1er déc.) : index.html et parcours.html enregistrent la MÊME adresse, sw.js, sur la même
+   portée ; passer de l'un à l'autre ne remplace donc jamais le travailleur. Il garde les deux listes ; un fichier du
+   parcours manquant est sauté (signalé aux parents), il n'empêche pas l'installation. Aucun cache d'un jeu n'est
+   vidé pour l'autre. (L'ancienne adresse sw.js?app=parcours est remplacée par celle-ci à la première visite.) */
+importScripts('js/pwa-files.js');
 try { importScripts('js/parcours/offline-files.js'); } catch (error) { /* liste absente : le parcours reste en ligne */ }
 
 const SHELL = 'licorne-shell-v2-' + (self.LICORNE_PWA?.version || 'none');
@@ -95,16 +95,14 @@ async function precacheParcours() {
 let parcoursMissing = [];
 async function prune() {
   const wanted = new Set(files.map(file => keyFor(new URL(file, scope).href)));
-  if (!PARCOURS_ONLY) {
-    const cache = await caches.open(SHELL);
-    for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request);
-  }
-  // en mode parcours, le cache des anciens jeux (≈ 92 Mo) est libéré ; les anciens jeux restent jouables en ligne
-  for (const name of await caches.keys()) if (name.startsWith('licorne-') && (PARCOURS_ONLY ? name !== MEDIA && name !== PARCOURS : name !== SHELL && name !== MEDIA && name !== PARCOURS)) await caches.delete(name);
+  const cache = await caches.open(SHELL);
+  for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request);
+  // seules les versions périmées des trois caches partent (jamais un cache « -none » : la liste est toujours chargée)
+  for (const name of await caches.keys()) if (name.startsWith('licorne-') && name !== SHELL && name !== MEDIA && name !== PARCOURS) await caches.delete(name);
 }
 
 self.addEventListener('install', event => {
-  event.waitUntil((PARCOURS_ONLY ? Promise.resolve() : precache(true)).then(precacheParcours).then(async () => {
+  event.waitUntil(precache(true).then(precacheParcours).then(async () => {
     await (await caches.open(MEDIA)).put(STAMP, new Response(String(Date.now())));
     return self.skipWaiting();
   }));
@@ -158,7 +156,7 @@ async function refresh() {
   const media = await caches.open(MEDIA);
   const last = Number(await (await media.match(STAMP))?.text() || 0);
   if (Date.now() - last < 20 * 3600 * 1000) return false;
-  if (!PARCOURS_ONLY) await precache();
+  await precache();
   await precacheParcours().catch(() => {});  // a file skipped at install is fetched again
   await media.put(STAMP, new Response(String(Date.now())));
   return true;
@@ -166,5 +164,5 @@ async function refresh() {
 
 self.addEventListener('message', event => {
   if (event.data === 'licorne:refresh') event.waitUntil(refresh().catch(() => {}));
-  if (event.data === 'licorne:version') event.source?.postMessage({ type: 'licorne:version', version, files: files.length, parcours: PARCOURS_LIST.version, missing: parcoursMissing.length, only: PARCOURS_ONLY });
+  if (event.data === 'licorne:version') event.source?.postMessage({ type: 'licorne:version', version, files: files.length, parcours: PARCOURS_LIST.version, missing: parcoursMissing.length });
 });

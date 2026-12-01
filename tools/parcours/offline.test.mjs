@@ -49,16 +49,17 @@ test('sw.js reads the list, keeps it in its own versioned cache and never prunes
   assert.match(sw, /importScripts\('js\/parcours\/offline-files\.js'\)/);
   assert.match(sw, /const PARCOURS = 'licorne-parcours-v1-' \+ PARCOURS_LIST\.version/);
   assert.match(sw, /name !== PARCOURS\)\)? await caches\.delete/);
-  assert.match(sw, /precache\(true\)\)\.then\(precacheParcours\)/);
+  assert.match(sw, /precache\(true\)\)?\.then\(precacheParcours\)/);
   // the main game's list is never touched by the parcours tooling
   assert.ok(!readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').includes('parcours-files'));
 });
 
-/* Round 2 (L2): the parcours registers sw.js?app=parcours. Run the real worker in a sandbox (fake caches, fetch,
- * clients): it never imports the old games' list, keeps only its own files, and one missing file does not stop it. */
+/* UX r5 plan, item 3 (one app, one worker): index.html and parcours.html register the same sw.js on scope ./. Run the
+ * real worker in a sandbox (fake caches, fetch, clients): it reads both lists, keeps the parcours' files (a missing one is
+ * skipped), and on activation removes only out-of-date versions, never the other page's cache. */
 import vm from 'node:vm';
 const { Headers, Response } = globalThis;
-function runWorker({ query = '?app=parcours', missing = new Set(), offline = false } = {}) {
+function runWorker({ query = '', missing = new Set(), offline = false } = {}) {
   const stores = new Map(), imported = [], fetched = [], listeners = {};
   const cacheFor = name => {
     if (!stores.has(name)) {
@@ -92,40 +93,52 @@ function runWorker({ query = '?app=parcours', missing = new Set(), offline = fal
   const ctx = vm.createContext(sandbox);
   vm.runInContext(readFileSync(join(ROOT, 'sw.js'), 'utf8'), ctx);
   const install = () => new Promise((resolve, reject) => listeners.install({ waitUntil: p => p.then(resolve, reject) }));
-  return { install, stores, imported, fetched, listeners };
+  const activate = () => new Promise((resolve, reject) => listeners.activate({ waitUntil: p => p.then(resolve, reject) }));
+  return { install, activate, stores, cacheFor, imported, fetched, listeners };
 }
 
-test('the parcours worker keeps only its own list, never the old games (≈ 92 MB)', async () => {
+test('the one worker keeps the parcours list next to the game shell, never a voice at install', async () => {
   const w = runWorker();
   await w.install();
-  assert.ok(!w.imported.includes('js/pwa-files.js'), 'js/pwa-files.js is not read');
-  assert.ok(!w.fetched.some(f => f.endsWith('.mp3')), 'no voice at install');
+  assert.ok(w.imported.includes('js/pwa-files.js') && w.imported.includes('js/parcours/offline-files.js'), 'both lists are read');
+  const shell = new Set(JSON.parse(readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').split('self.LICORNE_PWA = ')[1].trim().replace(/;$/, '')).files);
+  assert.ok(!w.fetched.some(f => f.endsWith('.mp3') && !shell.has(f)), 'no parcours voice at install');
   const { files } = listed();
-  assert.deepEqual([...w.stores.keys()].filter(n => n.startsWith('licorne-shell')), []);
   const own = [...w.stores.entries()].find(([n]) => n.startsWith('licorne-parcours-v1-'))[1];
   assert.equal(own.map.size, files.length);
-  assert.ok(w.fetched.every(f => files.some(([x]) => x === f)), 'only listed files are fetched');
+  assert.ok(![...w.stores.keys()].some(n => n.endsWith('-none')), 'no stray « -none » cache');
   // the list's real size on disk stays lean (≤ 6 MB without voices)
   const bytes = files.reduce((a, [f]) => a + readFileSync(join(ROOT, f)).length, 0);
   assert.ok(bytes <= 6e6, `${(bytes / 1e6).toFixed(1)} MB`);
 });
 
-test('one missing file is skipped and the worker still installs; nothing reachable fails the install', async () => {
+test('one missing parcours file is skipped and the worker still installs; nothing reachable fails the install', async () => {
   const { files } = listed();
-  const w = runWorker({ missing: new Set([files[3][0]]) });
+  const shell = JSON.parse(readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').split('self.LICORNE_PWA = ')[1].trim().replace(/;$/, '')).files;
+  const gone = files.map(([f]) => f).find(f => !shell.includes(f));   // a parcours-only file (the game shell must be complete)
+  const w = runWorker({ missing: new Set([gone]) });
   await w.install();
   const own = [...w.stores.entries()].find(([n]) => n.startsWith('licorne-parcours-v1-'))[1];
   assert.equal(own.map.size, files.length - 1);
   await assert.rejects(runWorker({ offline: true }).install());
 });
 
-test('the old games keep their own worker list when registered as sw.js (index.html)', async () => {
-  const w = runWorker({ query: '' });
-  assert.ok(w.imported.includes('js/pwa-files.js'));
+test('activation removes only out-of-date versions: the game shell, the voices and the parcours stay', async () => {
+  const w = runWorker();
+  await w.install();
+  const keep = [...w.stores.keys()];
+  for (const old of ['licorne-shell-v2-none', 'licorne-shell-v2-0ld', 'licorne-parcours-v1-0ld']) w.cacheFor(old);
+  w.cacheFor('licorne-media-v1');
+  await w.activate();
+  const left = [...w.stores.keys()];
+  for (const k of [...keep, 'licorne-media-v1']) assert.ok(left.includes(k), k + ' kept');
+  for (const k of ['licorne-shell-v2-none', 'licorne-shell-v2-0ld', 'licorne-parcours-v1-0ld']) assert.ok(!left.includes(k), k + ' removed');
 });
 
-test('the parcours page registers the parcours-only worker', () => {
+test('index.html and parcours.html register the same worker address (no ping-pong between two scripts)', () => {
   const off = readFileSync(join(ROOT, 'js/parcours/offline.js'), 'utf8');
-  assert.match(off, /WORKER_URL = 'sw\.js\?app=parcours'/);
+  assert.match(off, /WORKER_URL = 'sw\.js'/);
   assert.match(off, /register\(WORKER_URL/);
+  assert.match(readFileSync(join(ROOT, 'js/pwa.js'), 'utf8'), /register\('sw\.js'/);
+  assert.doesNotMatch(readFileSync(join(ROOT, 'sw.js'), 'utf8'), /app=parcours'|PARCOURS_ONLY/);
 });

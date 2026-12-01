@@ -45516,5 +45516,45 @@
   "heard": "Lului animé",
   "similarity": 0.82,
   "problems": []
+ },
+ "RI:prize_candies": {
+  "file": "parcours/773f7824ef8d022c4087.mp3",
+  "text": "Des bonbons !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 1.15,
+  "heard": "des bonbons",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RI:prize_coin": {
+  "file": "parcours/fedd1eff15a0170fd853.mp3",
+  "text": "Une pièce pour ta tirelire !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 1.65,
+  "heard": "Une pièce pour t'attir lire.",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "RI:prize_chocolate": {
+  "file": "parcours/15618bfaa0678d868f83.mp3",
+  "text": "Un morceau de chocolat !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 1.72,
+  "heard": "Un morceau de chocolat",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RI:prize_tv": {
+  "file": "parcours/647c22af9c6d208263e3.mp3",
+  "text": "Dix minutes de télé !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 1.65,
+  "heard": "10 minutes de télé",
+  "similarity": 1.0,
+  "problems": []
  }
 }

@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Paillette">
 <link rel="preload" href="assets/fonts/Andika-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/parcours.css?v=r3-1">
-<link rel="stylesheet" href="css/parcours-parent.css?v=r3-1">
-<link rel="stylesheet" href="css/parcours-map.css?v=r3-1">
+<link rel="stylesheet" href="css/parcours.css?v=r5-1">
+<link rel="stylesheet" href="css/parcours-parent.css?v=r5-1">
+<link rel="stylesheet" href="css/parcours-map.css?v=r5-1">
 <script src="js/parcours/support.js?v=e1"></script>
 </head>
 <body class="painted-game parcours">
@@ -98,6 +98,8 @@
     <span class="p-sr" aria-live="off">Cristaux : <span id="mGems">0</span></span>
   </div>
   <div id="pWorld" class="pilot-world" aria-hidden="true"></div>
+  <!-- while a world loads: its painting, the painted Paillette and duckling, the mission's title (UX r5 plan, item 4) -->
+  <div id="pPoster" class="p-poster" aria-hidden="true" hidden><img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-poster-art"><p id="posterTitle" class="p-poster-title"></p><span class="p-poster-dots"><i></i><i></i><i></i></span></div>
   <p id="mNote" class="p-note" role="status" hidden></p>
   <button id="btnHelp" class="p-help" type="button" aria-label="Aide" hidden></button>
   <section id="pPanel" class="pilot-panel p-panel" aria-live="polite">
@@ -114,7 +116,7 @@
     <h1 id="endTitle"></h1>
     <div id="endCrystals" class="p-end-gems" aria-hidden="true"></div>
     <div id="endStrip" class="p-end-stones" hidden></div>
-    <div id="endChest" class="p-chest" hidden><span class="p-chest-icon"><i class="p-chest-box"></i><i class="p-chest-lid"></i></span><span id="endChestText" class="p-chest-prize"></span></div>
+    <div id="endChest" class="p-chest" role="img" hidden><span class="p-chest-stage"><b id="endPlush" class="p-prize-plush"></b><span class="p-chest-icon"><i class="p-chest-lid"></i><i class="p-chest-box"></i></span><b id="endCostume" class="p-prize-costume"></b></span></div>
     <div class="p-end-actions">
       <button id="endSpin" class="p-spin-btn" type="button" hidden aria-label="Tourner la roue des cadeaux"><span class="p-spin-ico" aria-hidden="true"></span></button>
       <button id="endHouse" class="p-icon-btn p-end-house" type="button" data-home aria-label="Retour à la maison"></button>
@@ -138,7 +140,7 @@
     <h1 class="p-title p-title-ico" id="roomTitle">Ma chambre</h1>
     <h2 class="p-section">Mes étoiles</h2>
     <div id="homeCalendar" class="calendar"></div>
-    <p id="roomStickers"></p>
+    <p id="roomChest" class="room-chest" role="img"></p>
     <h2 class="p-section">Mes peluches</h2><div id="roomPlush" class="plushes"></div>
     <h2 class="p-section">Les costumes de Paillette</h2><div id="roomCostumes" class="plushes"></div>
   </section>
@@ -179,6 +181,6 @@
 <dialog id="grownDialog" class="p-dialog"><div class="grown-gate"></div><div class="grown-body" hidden><h2>Avec un grand</h2><p>Votre enfant lit chaque mot à voix haute. Touchez ✓ quand un mot est bien lu. S’il bloque, lisez-le ensemble : ce n’est pas un test.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></div></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=r3-1"></script>
+<script type="module" src="js/parcours/app.js?v=r5-1"></script>
 </body>
 </html>

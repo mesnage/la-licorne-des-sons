@@ -86,6 +86,16 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       rows.append(el('div', 'p-pathmap-row', `<span>${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
     }
     box.append(rows);
+    // every stone's title, world by world (on a phone the child's path shows only today's card: UX r5 plan, item 15)
+    const titles = el('div', 'p-pathmap-titles');
+    for (const w of model) {
+      const d = el('details', 'p-pathmap-world', `<summary>Monde ${w.n} · ${esc(w.title)} <small>${w.done} / ${w.total}</small></summary><ol>${w.stones.map(s => `<li class="${s.status}"><b>${s.day}</b> ${esc(s.title)}<span>${s.status === 'done' ? '✓' : s.status === 'current' ? '← aujourd’hui' : ''}</span></li>`).join('')}</ol>`);
+      if (w === cur) d.open = true;
+      titles.append(d);
+    }
+    box.append(titles);
+    // the first curriculum's progress is not carried over (UX r5 plan, item 15)
+    box.append(el('p', 'p-small p-oldpath', 'L’ancien parcours de lecture a été remplacé par ces 100 missions : sa progression n’est pas reprise, le chemin commence à la mission 1 (les sons déjà vus à l’école se règlent dans Réglages).'));
     box.append(el('p', 'p-small', 'Les ateliers de révision s’ouvrent au fil des missions : ' + WORKSHOPS.map(w => `${w.title.toLowerCase()} ${w.after ? `après la mission ${w.after}` : 'dès le début'}`).join(', ') + '.'));
     return box;
   }

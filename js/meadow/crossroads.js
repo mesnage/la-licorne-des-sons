@@ -342,7 +342,9 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     h.ears.forEach((e,i)=>e.setAttribute('transform',`rotate(${r1((i?1:-1)*(fl*(i?1:.4)+look*6*(i?-1:1))+(h.no>0?(i?1:-1)*16:0)+(i?1:-1)*rear)} ${i?24:-24} -196)`));
     // thought bubble pops in, bobs, and goes once she has decided
     const bs=chosen?Math.max(0,1-chosen.t*5):ease(clamp(shown*1.4-.3));
-    bubble.setAttribute('transform',`translate(${r1(x+(insets.bubbleLeft?-34:34)*s)} ${r1(y-228*s+(reduced?0:Math.sin(T*2.2)*3))}) scale(${(bs*Math.max(.8,s)).toFixed(3)})`);
+    // a host may ask for it lower, beside her head, clear of the doors' leaves (the parcours on portrait phones)
+    const lowB=insets.bubbleLow&&!insets.bubbleLeft;
+    bubble.setAttribute('transform',`translate(${r1(x+(insets.bubbleLeft?-34:lowB?52:34)*s)} ${r1(y-(lowB?176:228)*s+(reduced?0:Math.sin(T*2.2)*3))}) scale(${(bs*Math.max(.8,s)*(lowB?.82:1)).toFixed(3)})`);
     // duckling looks up at her and bounces along
     const dk=duck,dj=dk.hop>=0?Math.sin(Math.PI*dk.hop)*26:0;if(dk.hop>=0){dk.hop+=dt/.45;if(dk.hop>=1)dk.hop=-1;}
     const side=dk.x<h.x?1:-1;
@@ -362,7 +364,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
   }
   return {
     get visible(){return visible;},life,
-    setInsets(next){const same=next.top===insets.top&&next.hud===insets.hud&&next.bottom===insets.bottom&&next.low===insets.low&&(next.hero||0)===(insets.hero||0)&&!!next.bubbleLeft===!!insets.bubbleLeft;insets={...next};if(!same&&visible&&!chosen)build(true);},
+    setInsets(next){const same=next.top===insets.top&&next.hud===insets.hud&&next.bottom===insets.bottom&&next.low===insets.low&&(next.hero||0)===(insets.hero||0)&&!!next.bubbleLeft===!!insets.bubbleLeft&&!!next.bubbleLow===!!insets.bubbleLow;insets={...next};if(!same&&visible&&!chosen)build(true);},
     setGuests(list){guests=list;},
     /** The stop's lantern post: `total` lanterns, `lit` already lit (no animation). */
     lanterns(total,lit=0){lamp={total,lit};post?.setup(total,lit);},
