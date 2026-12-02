@@ -1,6 +1,6 @@
 {
  "voice": "Guillaume - Narrator (ElevenLabs ohItIVrXTBI80RrUECOD, eleven_v4)",
- "approved": "Owner listening 2026-12-01 (batch guillaume-sounds-dec01, his notes applied); gn pending",
+ "approved": "Owner listening 2026-12-01 (batch guillaume-sounds-dec01) and 2026-12-02 (batch guillaume-sounds-dec01b: all 36 OK, gn = take B « gnieu »)",
  "files": [
   {
    "id": "a",
@@ -179,8 +179,8 @@
   },
   {
    "id": "gn",
-   "how": "provisoire : prise « nieu » A (0.35 s), en attente d’écoute",
-   "sha256": "34c6ba5b1d7fe96e17ba709166af3bb3242cd733ad74ba8dd47ab8ae6815f941"
+   "how": "prise B « gnieu » (0.35 s), choisie à l’écoute",
+   "sha256": "551767692ae4002c29b93c824e522f20a35796a6a86b21fab2ca50d82ab009ed"
   }
  ]
 }
