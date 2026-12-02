@@ -66,8 +66,9 @@ test('every sentence read in a mission (not a book page) has two real wrong vers
     }
   }
   // a sentence is read alone (then heard to check) only when it has no picture and the mission's voices are used up
+  // review E1 (B9): from mission 31 a sentence is shown with pictures only as a scene; one without a scene may be read alone
   for (const m of content.missions) for (const s of buildMission(content, m.day, {}, { seed: 1 }).steps.filter(x => x.fmt === 'READ'))
-    assert.ok(!s.sentence.pic || m.day < 15, 'READ with a picture in ' + m.day);
+    assert.ok(!s.sentence.pic || m.day < 15 || (m.day > 30 && !s.sentence.scene), 'READ with a picture in ' + m.day);
 });
 
 test('real or invented: a known real word and an invented word, neither met earlier in the session', () => {
@@ -195,6 +196,8 @@ test('tiles: every word plays sounds that add up to its pronunciation, silent le
   assert.equal(say('les').ph, 'l e');
   assert.equal(say('soleil').ph, 's o l E j');
   assert.equal(say('paille').ph, 'p a j');
-  assert.equal(say('parfum').ph, 'p a R f E~');
+  // review E1 (A2, A3): « parfum » is no longer read (um is never taught); « fille » is one « ille » stone
+  assert.equal(say('fille').tiles.map(t => t.g + '=' + t.p).join(' '), 'f=f ille=i j');
+  assert.equal(say('feuille').tiles.map(t => t.g).join('/'), 'f/euill/e');
   assert.equal(say('chats').ph, 'S a');
 });

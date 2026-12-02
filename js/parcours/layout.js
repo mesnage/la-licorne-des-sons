@@ -15,7 +15,7 @@ export const onDoors = step => !!step && DOOR_FORMATS.has(step.fmt) && (step.opt
 
 /** Steps with nothing to answer (an explanation, the word of the day, a page read alone, the adult's check): they
  * show the compact panel of a door question with the arrow in its usual place, so they have no answer area. */
-export const NO_ANSWER = new Set(['HOOK', 'MODEL', 'VOCAB', 'READ', 'BOOK', 'HELDOUT']);
+export const NO_ANSWER = new Set(['HOOK', 'MODEL', 'VOCAB', 'READ', 'BOOK', 'HELDOUT', 'REREAD']);   // review E1: « Je relis »
 
 /** UX r5 plan, item 11: under 600 px a rebus of three pictures (F8P) becomes three stacked cards in a tray at the top
  * of the screen, where the doors' signs hang, instead of signs too small to tell apart. The answers stay in the

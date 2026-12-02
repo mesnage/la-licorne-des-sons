@@ -38,6 +38,8 @@ export function stepSeconds(content, step) {
   if (step.fmt === 'VOCAB') own += c(step.vocab.a);
   if (step.fmt === 'VOCABR') own += c(step.vocab.ra) + c(step.vocab.wa);
   if (step.fmt === 'BOOK') own = step.pages.reduce((t, p) => t + words(p) * 1.5 + 3 + TAP, 0);
+  // review E1 (B10): « Je relis » — heard, said again line by line, then read alone (an arrow between readings)
+  if (step.fmt === 'REREAD') own = step.phases.reduce((t, k) => t + TAP + step.pages.reduce((u, p) => u + (k === 'alone' ? words(p) * 1.5 : c(p.a) + 0.35 + (k === 'together' ? 0.6 + words(p) * 0.55 : 0)), 0), 0);
   if (ARROW.has(step.fmt)) own += TAP;
   const feedback = step.scored ? 2 : 0;
   return prompt + listened + own + feedback;

@@ -9,7 +9,7 @@ const GRAPHEME_NAMES = {
   silent_final: 'lettre muette en fin de mot (loup)', double: 'lettres doubles (pomme, balle)', s_z: '« s » qui se dit « z » (rose)',
   ss: '« ss » (poisson)', c_soft: '« c » qui se dit « s » (ciel)', 'ç': '« ç » (garçon)', g_soft: '« g » qui se dit « j » (girafe)',
   er_final: '« er » en fin de mot (rocher)', ez_final: '« ez » en fin de mot (nez)', m_nasal: '« am, em, om, im » (jambe, pompe)',
-  ent_verb: '« ent » muet des verbes (ils chantent)', ill: '« ill » (fille)', ien: '« ien » (chien)', oin: '« oin » (coin)'
+  ent_verb: '« ent » muet des verbes (ils chantent)', ill: '« ill » (fille)', ille: '« ille » (fille)', ail: '« ail » (paille)', eil: '« eil » (soleil)', euil: '« euil » (feuille)', ouil: '« ouil » (grenouille)', ien: '« ien » (chien)', oin: '« oin » (coin)'
 };
 const OTHER_NAMES = { PA: 'écouter les sons des mots', ENCODE: 'écrire des mots', SENT: 'lire des phrases', VOCAB: 'mots du jour',
   ORAL: 'comprendre une histoire écoutée', UNKNOWN: 'autres lettres' };

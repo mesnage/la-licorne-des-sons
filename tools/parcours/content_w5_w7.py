@@ -52,12 +52,13 @@ W5 = [
    q="Où retombe la crêpe ?", a='sur la tête de Papa Canard', foils=['dans la poêle', 'par terre'],
    vocab=('une crêpe', 'une galette très fine qu’on fait dans une poêle', '🥞'),
    home="Faites des crêpes et lisez « crêpe » sur la boîte de farine."),
- M(63, 'NEW', "La belle pomme", new='e_closed',
-   # one rule (round 2): the e before two consonants, shown on three words; -er and doubled letters come with the words
-   model='Le e sans accent fait aussi /è/ : « belle », « perle », « veste ».',
+ M(63, 'NEW', "La belle perle", new='e_closed',
+   # review E1 (A1): the rule is said (e before a double letter or two consonants), double letters read as one, six
+   # words that all say è, and the sentence of the title (the pearl, not the apple)
+   model='Le e sans accent peut faire /è/. C\'est quand il est suivi de deux lettres pareilles, comme dans belle, ou de deux consonnes, des lettres comme r et s, comme dans perle et veste. Et deux lettres pareilles se lisent comme une seule : balle, pomme.',
    oral=('rime', None, ['pelle', 'coccinelle', 'lune']),   # review p9: not a word the model or the opening names
-   words=['elle', 'belle', 'mer', 'perle', 'terre', 'pomme', 'balle', 'patte', 'carotte', 'lunette', 'veste', 'pelle'],
-   story=['Elle a une belle pomme.'],
+   words=['elle', 'belle', 'pelle', 'perle', 'veste', 'terre'],
+   story=['Elle a une belle perle.'],
    narr="La fermière du village cueille la plus belle pomme de l'arbre. Elle la garde pour le goûter des enfants.",
    q="Pour qui est la pomme ?", a='pour les enfants', foils=['pour le roi', 'pour la chèvre'],
    vocab=('cueillir', 'prendre un fruit sur l’arbre ou une fleur dans le jardin', '🍎'),
@@ -153,7 +154,7 @@ W6 = [
    home="Faites flotter un petit bateau de papier et écrivez « bateau » dessus."),
  M(75, 'NEW', "Le s qui bourdonne", new='s_z',
    model='Quand un s est tout seul entre deux voyelles, des lettres comme a, i, o, il bourdonne comme une abeille : /z/. « rose », « maison ». Deux s, eux, sifflent : « poisson ».',
-   oral=('paires', None, ['poison-poisson', 'case-casse']),
+   oral=('paires', None, ['cousin-coussin', 'rose=rose']),
    words=['maison', 'rose', 'oiseau', 'chose', 'cousin', 'valise', 'poisson', 'tasse', 'brosse', 'dessin'],
    story=['Un oiseau est sur la maison.'],
    narr="Un oiseau s'envole d'un dessin et se pose sur le toit d'une maison de papier. Il chante très fort.",
@@ -161,8 +162,9 @@ W6 = [
    vocab=('le toit', 'le dessus d’une maison', '🏠'),
    home="Bourdonnez /z/ comme une abeille, sifflez /s/ comme un serpent."),
  M(76, 'CONTRAST', "Un s ou deux s ?", words=['poisson', 'casserole', 'rose', 'tasse', 'cousin', 'brosse', 'valise'],
-   model="Écoute : « poison »… « poisson ». Un s tout seul entre deux voyelles, des lettres comme a, i, o, fait /z/. Deux s font /s/.",
-   oral=('paires', None, ['cousin-coussin', 'désert-dessert']),
+   # review E1 (A7): « coussin / cousin », two words of the world, instead of « poison » (unknown, frightening)
+   model="Écoute : coussin… cousin. Un s tout seul entre deux voyelles, des lettres comme a, i, o, fait /z/. Deux s font /s/.",
+   oral=('paires', None, ['désert-dessert', 'case-casse']),
    story=['Le poisson est dans la casserole !'],
    narr="Dans un livre de cuisine, un poisson saute hors de la casserole et plonge dans une tasse de thé.",
    q="Où plonge le poisson ?", a='dans une tasse', foils=['dans la mer', 'dans un bol'],
@@ -201,25 +203,29 @@ W6 = [
    vocab=('un bonhomme de neige', 'un personnage fait avec des boules de neige', '☃️'),
    home="Pas de nouveau son : jeu du mot mystère avec les sons de la semaine."),
  M(81, 'NEW', "Le feu bleu", new='eu',
-   model='Voici e et u, collés ensemble : eu. Ils font /eu/, les lèvres en avant : « feu », « bleu », « fleur ».',
+   # review E1 (B11, minimum of the science report): eu before r opens a little; « deux » (silent x, never taught) is
+   # no longer read
+   model="Voici e et u, collés ensemble : eu. Ils font /eu/, les lèvres en avant : « feu », « bleu ». Devant r, eu s'ouvre un peu : fleur, peur.",
    oral=('rime', None, ['jeu', 'deux', 'loup']),   # review p9: not a word the model or the opening names
-   words=['feu', 'jeu', 'bleu', 'deux', 'cheveu', 'peur', 'fleur', 'jeudi', 'neuf', 'veut'],
-   story=['Le loup a peur du feu.'],
+   words=['feu', 'jeu', 'bleu', 'cheveu', 'peur', 'fleur', 'jeudi', 'neuf', 'veut'],
+   story=['Le feu est dans le livre.', 'Il ne fait pas peur !'],   # review E1 (A7): no wolf in the story, nobody afraid
    narr="Un feu bleu danse dans la cheminée de la bibliothèque. Il ne brûle pas : il raconte des histoires.",
    q="Que fait ce feu ?", a='il raconte des histoires', foils=['il brûle les livres', 'il dort'],
    vocab=('une cheminée', 'l’endroit de la maison où l’on fait du feu', '🔥'),
    home="Soufflez « eu » et « ou » : quelle bouche est la plus ronde ?"),
  M(82, 'NEW', "Chez le boulanger", new='er_final',
-   model="À la fin d'un mot, er et ez se lisent souvent /é/ : « laver », « nez », « chez ».",
+   # review E1 (A5): the r is heard in mer and fier (63, 69): said before the rule, and « fier » read with « fié »
+   model="Attention à la fin des mots ! Dans mer et dans fier, on entend le r. Mais souvent, er et ez se lisent /é/ : « laver », « nez », « chez ».",
    oral=('dernier son', 'é', ['boulanger', 'rocher', 'lapin']),
-   words=['laver', 'jouer', 'manger', 'nez', 'chez', 'assez', 'rocher', 'panier', 'boulanger', 'goûter'],
+   words=['laver', 'jouer', 'fier', 'manger', 'nez', 'chez', 'assez', 'rocher', 'panier', 'boulanger', 'goûter'],
+   vfoils={'fier': ['fié', 'fiar']},
    story=['Momo va chez le boulanger.', 'Il veut un gâteau.'],
    narr="Momo sort d'un livre de recettes et entre chez le boulanger. Ça sent le pain chaud et les gâteaux.",
    q="Qu'est-ce que ça sent, chez le boulanger ?", a='le pain chaud et les gâteaux', foils=['la mer', 'les fleurs'],
    vocab=('un boulanger', 'celui qui fait le pain', '🥖'),
    home="Lisez « chez » sur une enseigne de magasin."),
  M(83, 'TRANSFER', "Le nez du boulanger", words=['boulanger', 'nez', 'rouge', 'jouer', 'enfants', 'gros'],
-   story=['Le boulanger a un gros nez rouge.', 'Il aime jouer avec les enfants.'],
+   story=['Le boulanger a un gros nez rouge.', 'Il aime jouer avec les peluches.'],   # review E1 (A7): peluches, as in the story
    oral=('syllabes', None, ['ca-na-pé', 'four', 'ba-teau']),   # review p9: not a word the model or the opening names
    narr="Le boulanger met un nez de clown pour faire rire les enfants qui attendent leur pain.",
    q="Pourquoi met-il un nez de clown ?", a='pour faire rire les enfants', foils=['parce qu’il est malade', 'pour cuire le pain'],
@@ -237,11 +243,12 @@ W6 = [
 ]
 
 W7 = [
- M(85, 'NEW', "Un ours brun", new='un',
+ M(85, 'NEW', "Le chat brun du château", new='un',
+   # review E1 (A2): no « parfum » (um never taught) nor « ours » (its s is said): only what the rules read
    model='Voici u et n, collés ensemble : un. Pour beaucoup de gens, il sonne comme in : « brun », « lundi ». Les deux sont justes.',
    oral=('syllabes', None, ['ma-man', 'par-fum', 'jus']),   # review p9: not a word the model or the opening names
-   words=['un', 'brun', 'lundi', 'parfum', 'chacun', 'aucun'],
-   story=['Lundi, un ours brun a mis du parfum.'],
+   words=['un', 'brun', 'lundi', 'chacun', 'aucun'],
+   story=['Lundi, un chat brun a dormi.'],
    narr="Au château des livres, un ours brun se prépare pour le grand bal. Il met tellement de parfum que tout le monde éternue !",
    q="Pourquoi tout le monde éternue-t-il ?", a='à cause du parfum', foils=['à cause du froid', 'à cause de la poussière'],
    vocab=('éternuer', 'faire « atchoum »', '🤧'),
@@ -262,17 +269,21 @@ W7 = [
    q="Combien de pattes a l'araignée ?", a='huit', foils=['quatre', 'deux'],
    vocab=('une araignée', 'un petit animal à huit pattes qui fait une toile', '🕷️'),
    home="Faites une course de doigts sur la table, comme l'araignée."),
- M(88, 'NEW', "La famille abeille", new='ill',
-   # only words written with i, l, l (soleil and travail have one l: eil, ail)
-   model='Voici trois lettres collées : i, l, l. Elles font /ill/ : « fille », « bille », « paille ».',
+ M(88, 'NEW', "La chenille et la quille", new='ille',
+   # review E1 (A3): one unit a day. « ille » after a consonant (i, then a soft [j]): card, model and stones all show
+   # « ille »; ail, eil, euil, ouil come the next day
+   model="Voici quatre lettres qui vont ensemble : i, l, l, e. On entend i, puis un petit son mouillé : /ill/. Écoute : fille, bille, famille.",
    oral=('rime', None, ['abeille', 'oreille', 'chat']),   # review p9: not a word the model or the opening names
-   words=['fille', 'bille', 'famille', 'abeille', 'paille', 'oreille', 'grenouille', 'feuille'],
-   story=['Une abeille est sur la feuille.'],
+   words=['fille', 'bille', 'famille', 'quille', 'chenille', 'gorille'],
+   story=['La chenille est sur la quille.'],
    narr="Une famille d'abeilles a construit sa ruche dans le jardin du château. Elles font le miel du roi.",
    q="Que font les abeilles ?", a='le miel du roi', foils=['des confitures', 'des bonbons'],
    vocab=('une ruche', 'la maison des abeilles', '🐝'),
    home="Bourdonnez comme les abeilles et lisez « abeille »."),
- M(89, 'PRACTICE', "La grenouille au soleil", words=['grenouille', 'famille', 'soleil', 'paille', 'oreille', 'bille'],
+ M(89, 'CONTRAST', "La grenouille au soleil", new='eil',
+   # review E1 (A3): ail, eil, euil, ouil, one stone each (paille, soleil, feuille, grenouille), told apart from « ille »
+   model="Après a, e, eu ou ou, le i et le l font aussi un petit son mouillé : /ill/. Écoute : paille, feuille, grenouille. On l'écrit avec un l, comme dans orteil, ou avec deux, comme dans abeille : le son ne change pas.",
+   words=['soleil', 'abeille', 'paille', 'oreille', 'feuille', 'grenouille', 'famille'],
    story=['La famille de la grenouille dort au soleil.'],
    oral=('syllabes', None, ['so-leil', 'ré-veil', 'pain']),
    narr="Sur le bord du bassin du château, une famille de grenouilles fait la sieste au soleil.",
@@ -296,7 +307,8 @@ W7 = [
    vocab=('un cuisinier', 'celui qui prépare les repas', '🧑\u200d🍳'),
    home="in, ain, ein : trois écritures. Trouvez-les sur des emballages."),
  M(92, 'NEW', "Le tambour de la chambre", new='m_nasal',
-   model="Devant p et b, on n'écrit pas n mais m : « lampe », « jambe », « tambour ». Le son ne change pas.",
+   # review E1 (A5): what am and om are read
+   model="Regarde : dans lampe, a et m se lisent /an/. Dans pompier, o et m se lisent /on/. Devant p et b, on écrit m au lieu de n, mais le son reste le même : « jambe », « tambour ».",
    oral=('syllabes', None, ['jam-bon', 'pan-ta-lon', 'ca-na-pé']),   # review p9: not a word the model or the opening names
    words=['lampe', 'jambe', 'tambour', 'pompier', 'ombre', 'chambre', 'trompette', 'ensemble'],
    story=['Le pompier joue du tambour dans la chambre.'],
@@ -330,10 +342,13 @@ W7 = [
    vocab=('le foin', 'de l’herbe séchée que mangent les vaches et les chevaux', '🌾'),
    home="Cachez un doudou « dans un coin » et lisez « coin »."),
  M(96, 'NEW', "Ils chantent", new='ent_verb',
+   # review E1 (A4): -ent is really tested: one cat or several (scenes), « chantent » read with the voice that says its
+   # ending (« chantène »), the letters of the wake-up only (no oin / ien in the lesson)
    model="Il chante. Ils chantent. Quand ils sont plusieurs, on écrit e, n, t à la fin… mais on ne l'entend pas !",
    oral=('phrase', None, ['Les filles chantent.', 'Le roi tape dans ses mains.']),
-   words=['chante', 'chantent+', 'dansent+', 'mangent+', 'jouent+', 'sautent+'],
-   story=['Les enfants chantent+.', 'Les chiens dansent+ et les chats mangent+.'],
+   words=['chante', 'dansent+', 'chantent+', 'mangent+', 'jouent+', 'sautent+', 'danse'],
+   vfoils={'chantent': ['chantène', 'chanta']}, build=['chante', 'danse'],
+   story=['Les chats mangent+.', 'Le chat mange.', 'Les enfants chantent+.'],
    narr="Dans la grande salle du château, les enfants chantent et les animaux dansent. Le roi tape dans ses mains.",
    q="Que fait le roi ?", a='il tape dans ses mains', foils=['il chante', 'il dort'],
    vocab=('danser', 'bouger en rythme avec la musique', '💃'),
@@ -348,7 +363,7 @@ W7 = [
    home="Faites relire l'histoire deux fois à votre enfant, la deuxième fois un peu plus vite."),
  M(98, 'FLUENCY', "Les pages envolées", words=['pages', 'vent', 'montagne', 'rivière', 'prairie'],
    story=['Le vent a pris les pages.', 'Une page est dans la prairie.', 'Une page est dans la rivière.',
-          'Une page est sur la montagne.', 'Les amis de Momo partent+ les chercher.', 'Ils marchent+ très loin.',
+          'Une page est sur la montagne.', 'Les amis de Paillette partent+ les chercher.', 'Ils marchent+ très loin.',
           'Le soir, ils ont toutes les pages.'],
    oral=('raconter', None, []),
    narr="Les amis de Momo traversent à nouveau tous les mondes pour rapporter les pages au château.",
@@ -371,3 +386,15 @@ W7 = [
    vocab=('un royaume', 'le pays d’un roi et d’une reine', '🏰'),
    home="Fête de fin : l'enfant lit le livre 7 à toute la famille."),
 ]
+
+# Review E1 (B13): accents and the apostrophe, said once where they are first read (the word is shown in big letters
+# while the narrator speaks: a MODEL step before the day's reading). â 31, û 38, ô 51, î 56, à 59, l' 65 (c' is
+# explained by the model of mission 55, ç by the model of 77).
+NOTES = {
+    31: ('pâté', "Regarde ce mot. Le petit chapeau sur le a ne change pas son chant : on lit pâté. Ce petit chapeau se pose aussi sur d'autres lettres, et il ne change jamais leur son."),
+    38: ('flûte', "Regarde : le petit chapeau est sur le u. Il ne change pas son chant : on lit flûte."),
+    51: ('drôle', "Regarde : le petit chapeau est sur le o. On le lit comme un o : drôle."),
+    56: ('dîné', "Regarde : le petit chapeau est sur le i. On le lit comme un i : dîné."),
+    59: ('voilà', "Regarde la fin de ce mot : sur le a, il y a un petit accent. Il ne change pas son chant : on lit voilà."),
+    65: ("l'autruche", "Regarde : la petite virgule en haut remplace une lettre. On ne dit pas la autruche, on dit l'autruche."),
+}

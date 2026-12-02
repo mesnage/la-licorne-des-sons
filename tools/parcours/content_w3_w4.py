@@ -71,7 +71,8 @@ W3 = [
    vocab=('un chaton', 'un bébé chat', '🐱'),
    home="Pincez le nez en disant « on » : ça change le son !"),
  M(36, 'FUNC', "Le petit mot un", new='FW:un',
-   model="Voici un petit mot très utile : « un ». Un mouton, un lion. On le lit d'un coup, comme un ami qu'on reconnaît.",
+   # review E1 (A5): the little word is analysed, never read « d'un coup » as a whole picture
+   model="Voici un petit mot très utile. Il s'écrit avec u et n, collés ensemble, et on le lit « un » : un mouton, un lion. Tu le reverras souvent.",
    oral=('syllabes', None, ['la-pin', 'cha-ton', 'pan-ta-lon']),   # review p9: not a word the model or the opening names
    words=['un', 'mouton', 'lion', 'melon', 'savon'], story=['Un lion a vu un mouton.'],
    narr="Un lion très timide voit un mouton. Il se cache derrière un rocher, car c'est lui qui a peur !",
@@ -222,16 +223,19 @@ W4 = [
    q="Combien de souris passent ?", a='trois', foils=['une', 'dix'],
    vocab=('sur la pointe des pieds', '=Marcher sur la pointe des pieds, c’est marcher tout doucement, sur le bout des pieds.', '🩰'),
    home="Montrez « chat » et « chats » : on entend pareil, mais le s dit « plusieurs »."),
- M(54, 'FUNC', "Les petits mots les, des, dans, c'est", new='FW:les/des/dans/c\'est',
-   model="Voici quatre petits mots. « les » et « des » veulent dire qu'il y en a plusieurs. « dans », c'est à l'intérieur. « c'est » sert à montrer : c'est un loup !",
+ # review E1 (A5): four little words were one too many: les and des (explained), dans (already decodable) on 54, c'est
+ # (the apostrophe, c before e) on 55
+ M(54, 'FUNC', "Les petits mots les, des et dans", new='FW:les/des/dans',
+   model="Voici deux petits mots : les et des. Ils veulent dire qu'il y en a plusieurs. À la fin, le e et le s se lisent ensemble /é/. Et voici dans : tu sais déjà le lire ! Il veut dire à l'intérieur.",
    oral=('phrase', None, ['Un loup arrive !', 'Les lapins sont dans le jardin.']),
-   words=['les', 'des', 'dans', "c'est", 'lapins', 'jardin', 'cabane', 'amis'],
-   story=["C'est un loup !", 'Les lapins sont dans la cabane.'],
+   words=['les', 'des', 'dans', 'lapins', 'jardin', 'cabane', 'amis'],
+   story=['Les lapins sont dans la cabane.', 'Des lapins sont sous les lits.'],
    narr="Un loup frappe à la porte de la cabane. Les lapins tremblent… mais le loup vient seulement emprunter du sucre.",
    q="Pourquoi le loup est-il venu ?", a='pour emprunter du sucre', foils=['pour manger les lapins', 'pour dormir'],
    vocab=('emprunter', 'prendre quelque chose pour un moment, puis le rendre', '📚'),
    home="Cherchez « les » et « dans » sur une boîte de céréales."),
- M(55, 'TRANSFER', "Les souris du grenier", words=['souris', 'canapé', 'petit', 'tapis', 'lapins', 'drôle'],
+ M(55, 'TRANSFER', "Les souris du grenier", words=["c'est", 'souris', 'canapé', 'petit', 'tapis', 'lapins', 'drôle'],
+   model="Voici le petit mot c'est. La petite virgule en haut remplace une lettre. Et devant e, le c se lit /s/ : « c'est ». On dit : c'est drôle !",
    story=['Les souris sont sur le canapé.', "C'est drôle !"],
    oral=('syllabes', None, ['gâ-teau', 'mou-ton', 'ca-na-pé']),   # review p9: not a word the model or the opening names
    narr="Les souris ont fabriqué un toboggan avec un vieux livre. Elles glissent jusqu'au canapé.",

@@ -37,6 +37,7 @@ if command -v eslint >/dev/null 2>&1; then
 else
   echo "== eslint not installed: skipped"
 fi
+run "review E1 formats (sentence in order, Je relis, accent notes)" python3 tools/parcours/e1-browser.py --url "$URL" --browser-path "$BROWSER" --shots /tmp/parcours-e1
 run "play3 (missions 1, 30, 70: first item ≤ 6 s, walks ≤ 3 s, retry, end)" python3 tools/parcours/play3-browser.py --url "$URL" --browser-path "$BROWSER" --days 1,30,70
 run "smoke (missions 1, 12, 45)" python3 tools/parcours/smoke-browser.py --url "$URL" --browser-path "$BROWSER" --days 1,12,45 --shots /tmp/parcours-shots
 run "extras (workshops, wheel, bedroom)" python3 tools/parcours/smoke-extra.py --url "$URL" --browser-path "$BROWSER"

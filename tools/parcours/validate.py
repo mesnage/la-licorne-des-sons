@@ -100,6 +100,28 @@ for sk, d in SKILL_DAY.items():
     if not m or m['kind'] not in ('NEW', 'FUNC', 'CONTRAST', 'CHECKPOINT'):
         warnings.append(f'skill {sk} (D{d}) has no introducing mission ({m and m["kind"]})')
 
+# review E1 (C17): the revisions' own gap sentences (content_w1_w2.FW_REV) are decodable on their day and differ from
+# the mission's
+from content_w1_w2 import FW_REV
+for _d, _items in FW_REV.items():
+    _own = {x['t'] for x in day_of[_d].get('fw') or []}
+    for _t, _ans, _others in _items:
+        if _t in _own:
+            errors.append(f"D{_d:03d} revision gap sentence « {_t} » is already a mission item")
+        if _ans not in _t.split():
+            errors.append(f"D{_d:03d} revision gap sentence « {_t} » does not contain « {_ans} »")
+        for _tok in tokens(_t):
+            if available_day(_tok) > _d:
+                errors.append(f"D{_d:03d} revision gap sentence « {_t} »: « {_tok} » needs day {available_day(_tok)}")
+
+# review E1 (B13): the word an accent note shows is read on that day (or before), and the note says no sound notation
+from content_w5_w7 import NOTES
+for _d, (_w, _t) in NOTES.items():
+    if available_day(_w) > _d:
+        errors.append(f"D{_d:03d} note: « {_w} » is not decodable yet")
+    if re.search(r'/[^/\s]{1,5}/', _t):
+        errors.append(f"D{_d:03d} note: sound notation in « {_t} »")
+
 # ---- invented words (mots de licorne): authored once, frozen, reviewed later
 ONSETS = ['l', 'r', 'm', 's', 'f', 'n', 'ch', 'v', 'p', 't', 'j', 'd', 'c', 'b', 'g', 'qu', 'gn', 'ph']
 NUCLEI = ['a', 'i', 'o', 'u', 'é', 'ou', 'on', 'an', 'in', 'oi', 'è', 'au', 'en', 'eau', 'ai', 'eu', 'un', 'oin', 'ain']
@@ -148,6 +170,17 @@ for m in MISSIONS:
     for p in m['pseudo']:
         if zf(p, 'fr') >= 1.0: errors.append(f"D{m['day']:03d} pseudo '{p}' is a French word")
         if available_day(p) > m['day']: errors.append(f"D{m['day']:03d} pseudo '{p}' not decodable")
+
+# review E1 (A2, A6): only taught spellings are read (« parfum »: um is never taught); the game never tells the child
+# « Tu sais lire » for finishing (cahier § 6)
+for m in MISSIONS:
+    for w in m['words'] + m['pseudo'] + [x for x in m['story']]:
+        for _tok in tokens(w):
+            if any(g == 'um' for g, _ in segment(_tok)):
+                errors.append(f"D{m['day']:03d} « {_tok} »: « um » is never taught")
+    for _txt in (m['narr'], m['hook'], m['model'] or ''):
+        if re.search(r'tu sais lire', _txt, re.I):
+            errors.append(f"D{m['day']:03d} « Tu sais lire » (cahier § 6: never for finishing)")
 
 # ---- invented words follow French spelling (no « n » before p/b/m, no ambiguous final « il »)
 from foils import phonotactic_errors, blind_pattern, matches, first_last, substitute, toks, skill_tiles, RUDE, IRREGULAR, one_sound
@@ -323,6 +356,10 @@ if HAVE_WF and foils_used != FOILS_FROZEN:
 from content_variants import VARIANTS
 from segment import phonemes as _phon
 def _sound(tok):
+    # review E1 (A4): a verb in -ent is heard without its ending (« chantent » sounds like « chante »)
+    _b = strip(tok.rstrip('+')).lower()
+    if not tok.endswith('+') and _b.endswith('ent') and len(_b) > 4 and _b not in ENT_NOUNS:
+        tok = tok + '+'
     p = _phon(tok.lower())
     return sound_key(p) if p is not None else tok.lower()
 _used_variants = set()

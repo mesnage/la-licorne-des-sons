@@ -25,6 +25,7 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `crawl-browser.py` | Child steps at five sizes: target sizes, nothing off-screen or covered, words fit, voice matches the screen, one answer place per format. By default 25 missions spread over the seven worlds and the four workshops (about a quarter of the time); `CRAWL=full` (or `--days 1-100`) crawls all 100 missions |
 | `path-browser.py` | UX r2: home → today's world path → the seven worlds → mission → ending → the path (Paillette walks to her new stone), the adults' test mode in its own progress, at 1024×768, 390×844 and 844×390 |
 | `revision.test.mjs` | Revisions (2 Dec): two per mission for all 100, 15-20 questions in three groups, no item twice, varied formats, centred and spaced, only taught letters/words/formats, deterministic, every clip recorded and played by a mission up to that day, yellow/green stones, chests on five green stones, the version 2 → 3 save |
+| `e1-browser.py` | Review E1: the sentence put in order, « Je relis » (three readings, the previous book) and the accent notes in a real browser at two sizes |
 | `map.test.mjs` | UX r2: the seven worlds and their stones (`js/parcours/map.js` worldModel), pictures present |
 | `offline-browser.py` | Offline: install, no network (missions 1 and 58), a deployment; starts and stops its own server |
 | `session_check.mjs` | Review p6: rules only the built sessions of 1-30 show (three real reading items from mission 4, nothing read the day before from 7, no sentence again within three missions, one-sound voices); run by `build_runtime.py` (exit 1) and `review.test.mjs` |
@@ -80,3 +81,19 @@ plays that version (default: the TTS take where one exists and was heard right, 
 The eight syllable blends still heard wrongly have new texts with held vowels (`content_blend.REDO_P5`: la-pin, sa-pin,
 ba-teau, ca-mion, fu-sée, é-lé-phant, pou-ssin, pa-ra-pluie); `voice_build.py --generate --missions 1-30` records them
 with the other new lines (one-sound voices, Lara, or, relu, new sentences). Listen to them before the pilot.
+
+## Review E1 (2 Dec, /home/claude/final/EDU-PLAN.md): education corrections
+
+- Content: M63 says when e reads è (and double letters), M85 without « parfum »/« ours », « ille » on 88 and
+  ail/eil/euil/ouil on 89 (one stone each, the same as the card), -ent tested by one cat or several (96), c'est on 55,
+  accent notes (`content_w5_w7.NOTES`), golden pages at the end of each book, the queen as the guardian (99-100).
+- Scenes (`content_scenes.py`): from mission 31 a sentence read with pictures is always a scene, never single-word pictures.
+- New steps (session.js): `REREAD` « Je relis » (listen, read together, read alone; never timed) in the sentence (from
+  25), fluency and book missions (a book first rereads the previous one); a sentence put in order (`F6` with `order`)
+  in 13, 25, 32, 48, 68 and in the revisions; 22 steps at most from world 3.
+- Revisions (revision.js): an opening and an ending in the world's story (`rev_w1-7`, `rev_one/two`, `rev_end1/2`), a
+  neutral word recall (`rev_vocab`, one at most), a story question already heard in R2, two read-aloud moments, R1 of
+  worlds 3-7 with ≤ 4 letters, ≤ 3 short dictations and words read, R2 spaced over missions d-3..d-10, eleven et/est gap
+  sentences (`content_w1_w2.FW_REV`), stops heard with o, i, u from world 3.
+- New lines are optional where the game can do without them (`OPTIONAL` in build_runtime.py); the dry run of
+  `voice_build.py` lists them all. Notes: /home/claude/final/edu2/DEV-NOTES.md.

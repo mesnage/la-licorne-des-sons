@@ -656,12 +656,12 @@
   "problems": []
  },
  "PM:001b": {
-  "file": "parcours/94cd7177c0024bbf3ee4.mp3",
-  "text": "Ouvre grand la bouche et chante avec elle :",
+  "file": "parcours/062218251e68706e4051.mp3",
+  "text": "Ouvre grand la bouche et redis-la avec elle :",
   "kind": "model",
   "day": 1,
-  "seconds": 2.59,
-  "heard": "Ouvre grand la bouche et chante avec elle.",
+  "seconds": 2.69,
+  "heard": "Ouvre grand la bouche et redis-la avec elle.",
   "similarity": 1.0,
   "problems": []
  },
@@ -766,12 +766,12 @@
   "problems": []
  },
  "PM:002b": {
-  "file": "parcours/98ea222cfa35a9c6f075.mp3",
-  "text": "Fais un grand sourire et chante avec elle :",
+  "file": "parcours/a93eba102cbfdcc5edf7.mp3",
+  "text": "Fais un grand sourire et redis-la avec elle :",
   "kind": "model",
   "day": 2,
-  "seconds": 2.51,
-  "heard": "Fais un grand sourire et chante avec elle.",
+  "seconds": 2.93,
+  "heard": "Fais un grand sourire et redis-la avec elle.",
   "similarity": 1.0,
   "problems": []
  },
@@ -900,12 +900,12 @@
   "problems": []
  },
  "PM:003": {
-  "file": "parcours/8a4b9c7967b9e10914b8.mp3",
-  "text": "Voici la lettre l. Elle chante sans s'arrêter : la pointe de ta langue touche le haut, derrière tes dents. Écoute :",
+  "file": "parcours/500e7be4046d271088a4.mp3",
+  "text": "Voici la lettre l. Elle chante : la pointe de ta langue touche le haut, derrière tes dents. Écoute :",
   "kind": "model",
   "day": 3,
-  "seconds": 7.39,
-  "heard": "Voici la lettre L. Elle chante sans s'arrêter. La pointe de ta langue touche le haut derrière tes dents. Écoute.",
+  "seconds": 6.92,
+  "heard": "Voici la lettre L. Elle chante. La pointe de ta langue touche le haut derrière tes dents. Écoute.",
   "similarity": 1.0,
   "problems": []
  },
@@ -5322,13 +5322,13 @@
   "problems": []
  },
  "PN:028": {
-  "file": "parcours/e2faef3409c2d2828feb.mp3",
-  "text": "Les sept Lumis chantent, les lanternes brillent. Les grenouilles coassent, Nono danse avec ses piquants. Lulu lit le livre de la forêt : toutes leurs aventures sont dedans ! Le gros chou, tout mou, finit en soupe salée, servie à la louche. Paillette en reprend trois fois : miam ! Le chou est vite fini ! Nina montre la rivière.",
+  "file": "parcours/11997bf265ab45a971af.mp3",
+  "text": "Les sept Lumis chantent, les lanternes brillent. Les grenouilles coassent, Nono danse avec ses piquants. Lulu lit le livre de la forêt : toutes leurs aventures sont dedans ! Le gros chou, tout mou, finit en soupe salée, servie à la louche. Paillette en reprend trois fois : miam ! Nina trouve une page dorée : elle montre la rivière.",
   "kind": "narration",
   "day": 28,
-  "seconds": 20.35,
-  "heard": "Les sept lumi's chantent, les lanternes brillent, les grenouilles coassent, nono danse avec ses picants. Lulu lit le livre de la forêt. Toutes leurs aventures sont dedans. Le gros chou, tout mou, finit en soupes salées, servit à la louche. Payette en reprend trois fois. \"Miam, le chou est vite fini !\" Nina montre la rivière.",
-  "similarity": 0.96,
+  "seconds": 20.43,
+  "heard": "Les sept l'humis chantent, les lanternes brillent, les grenouilles coassent, nos nos dansent avec ses picants. Lulu lit le livre de la forêt. Toutes leurs aventures sont dedans. Le gros chou, tout mou, finit en soupes salées, servi à la louche. Payette en reprend trois fois. Miam ! Nina trouve une page dorée. Elle montre la rivière.",
+  "similarity": 0.87,
   "problems": []
  },
  "PS3:10a38ee18f": {
@@ -7004,13 +7004,13 @@
   "problems": []
  },
  "PM:036": {
-  "file": "parcours/55aa8a4942aa9103b463.mp3",
-  "text": "Voici un petit mot très utile : « un ». Un mouton, un lion. On le lit d'un coup, comme un ami qu'on reconnaît.",
+  "file": "parcours/1bcd611c51668d443e9f.mp3",
+  "text": "Voici un petit mot très utile. Il s'écrit avec u et n, collés ensemble, et on le lit « un » : un mouton, un lion. Tu le reverras souvent.",
   "kind": "model",
   "day": 36,
-  "seconds": 7.24,
-  "heard": "Voici un petit mot très utile. On le lit d'un coup, comme un ami qu'on reconnaît.",
-  "similarity": 0.88,
+  "seconds": 9.72,
+  "heard": "Voici un petit mot très utile. Il s'écrit avec U et N, coller ensemble, et on le lit 1. Un mouton, un lion. Tu le reverras souvent.",
+  "similarity": 0.98,
   "problems": []
  },
  "PO:e4b4f36e4f": {
@@ -8046,14 +8046,16 @@
   "problems": []
  },
  "PN:042": {
-  "file": "parcours/d4b2a9e29ba43d0b2bd0.mp3",
-  "text": "Pompon le mouton a un gros rhume. Julie lui sert une soupe bien chaude avec sa louche, le lion lui apporte une prune, et Paillette lui chante une berceuse de licorne. Le lendemain, Pompon est guéri et ravi ! Les sept Lumis rejoignent la cascade, qui chante à pleine voix. Un arc-en-ciel montre les montagnes.",
+  "file": "parcours/b7beeb71fe3d9c414ee0.mp3",
+  "text": "Pompon le mouton a un gros rhume. Julie lui sert une soupe chaude avec sa louche, le lion lui apporte une prune, et Paillette lui chante une berceuse. Le lendemain, Pompon est guéri et ravi ! Les sept Lumis rejoignent la cascade. À ses pieds, une page dorée montre les montagnes.",
   "kind": "narration",
   "day": 42,
-  "seconds": 18.44,
-  "heard": "Pompon le mouton a un gros rhum. Julie lui sert une soupe bien chaude avec sa louche, le lion lui apporte une prune et Payette lui chante une berceuse de licorne. Le lendemain, Pompon est guéri et ravi. Les sept lumi rejoignent la cascade qui chante à pleine voix. Un arc en ciel montre les montagnes.",
-  "similarity": 0.99,
-  "problems": []
+  "seconds": 17.4,
+  "heard": "Pompon le mouton a un gros rume. Julie lui sert une soupe chaude avec sa louche, le lion lui apporte une prune, et Payette lui chante une berceuse. Le lendemain, Pompon est guéri et ravi. Les sept lumi rejoignent la cascade. À ses pieds, une page dorée montre les montagnes.",
+  "similarity": 0.12,
+  "problems": [
+   "heard « Pompon le mouton a un gros rume. Julie lui sert une soupe chaude avec sa louche, le lion lui apporte une prune, et Payette lui chante une berceuse. Le lendemain, Pompon est guéri et ravi. Les sept lumi rejoignent la cascade. À ses pieds, une page dorée montre les montagnes. »"
+  ]
  },
  "PS3:249cbea103": {
   "file": "parcours/3cf38c0ef2b84908d3da.mp3",
@@ -8552,12 +8554,12 @@
   "problems": []
  },
  "PN:044": {
-  "file": "parcours/28950ef669f0e2e67fc6.mp3",
-  "text": "Maman Marmotte a étendu son linge après l'averse. Un coup de vent emporte tout ! Paillette court après les chaussettes et attrape un bonnet avec sa corne. Le pantalon, lui, atterrit sur le dos de Pompon le mouton. Pompon se regarde et prend la pose : il se trouve très élégant. Tout le monde rit, même l'écho.",
+  "file": "parcours/c9fb1952740b98d9ab95.mp3",
+  "text": "Maman Marmotte a étendu son linge au soleil. Un coup de vent emporte tout ! Paillette court après les chaussettes et attrape un bonnet avec sa corne. Le pantalon, lui, atterrit sur le dos de Pompon le mouton. Pompon se regarde et prend la pose : il se trouve très élégant. Tout le monde rit, même l'écho.",
   "kind": "narration",
   "day": 44,
-  "seconds": 17.79,
-  "heard": "Maman Marmot a étendu son linge après l'averse. Un coup de vent emporte tout ! Payette court après les chaussettes et attrape un bonnet avec sa corne. Le pantalon lui atterrit sur le dos de Pompon le mouton. Pompon se regarde et prend la pause. Il se trouve très élégant. Tout le monde rit, même l'écho.",
+  "seconds": 17.4,
+  "heard": "Maman Marmot a étendu son linge au soleil. Un coup de vent emporte tout ! Payette court après les chaussettes et attrape un bonnet avec sa corne. Le pantalon lui atterrit sur le dos de Pompon le mouton. Pompon se regarde et prend la pause. Il se trouve très élégant. Tout le monde rit, même l'écho.",
   "similarity": 0.98,
   "problems": []
  },
@@ -10412,13 +10414,13 @@
   "problems": []
  },
  "PM:054": {
-  "file": "parcours/b806f3a8b8e81f9e7866.mp3",
-  "text": "Voici quatre petits mots. « les » et « des » veulent dire qu'il y en a plusieurs. « dans », c'est à l'intérieur. « c'est » sert à montrer : c'est un loup !",
+  "file": "parcours/0559c04fe618eba5e751.mp3",
+  "text": "Voici deux petits mots : les et des. Ils veulent dire qu'il y en a plusieurs. À la fin, le e et le s se lisent ensemble",
   "kind": "model",
   "day": 54,
-  "seconds": 9.8,
-  "heard": "Voici quatre petits mots. L'es et d'es veulent dire qu'il y en a plusieurs. Dans, c'est à l'intérieur. C'est, sert à montrer. C'est un loup !",
-  "similarity": 0.99,
+  "seconds": 8.52,
+  "heard": "Voici deux petits mots, les et des. Ils veulent dire qu'il y en a plusieurs. À la fin, le E et le S se lisent ensemble.",
+  "similarity": 1.0,
   "problems": []
  },
  "PS3:0042689b04": {
@@ -10492,13 +10494,13 @@
   "problems": []
  },
  "PT:054": {
-  "file": "parcours/b5de2226f1f09a8bd5f0.mp3",
-  "text": "Les petits mots les, des, dans, c'est",
+  "file": "parcours/d760f94971a1b4c48f8a.mp3",
+  "text": "Les petits mots les, des et dans",
   "kind": "title",
   "day": 54,
-  "seconds": 3.63,
-  "heard": "les petits mots les dès dansaient",
-  "similarity": 0.87,
+  "seconds": 3.08,
+  "heard": "les petits mots les dés et dans",
+  "similarity": 0.97,
   "problems": []
  },
  "PVW:054": {
@@ -10774,13 +10776,13 @@
   "problems": []
  },
  "PN:056": {
-  "file": "parcours/13facfd3effab4a1c14f.mp3",
-  "text": "Léon le loup a fait un énorme gâteau avec le sucre des lapins. Pour les remercier, il les invite à un festin dans la cabane. Paillette a du gâteau jusque sur la corne ! Soudain, ding, dong ! Les six Lumis ont réchauffé toutes les cloches, qui sonnent ensemble. Leur écho annonce le village de la plage.",
+  "file": "parcours/c156c504869c43550a6e.mp3",
+  "text": "Léon le loup a fait un énorme gâteau avec le sucre des lapins. Il les invite à un festin dans la cabane. Paillette a du gâteau jusque sur la corne ! Ding, dong ! Les six Lumis ont réchauffé les cloches, qui sonnent ensemble. Dans la neige, une page dorée montre le village de la plage.",
   "kind": "narration",
   "day": 56,
-  "seconds": 18.6,
-  "heard": "Léon Lelou a fait un énorme gâteau avec le sucre des lapins. Pour les remercier, il les invite à un festin dans la cabane. Payette a du gâteau jusque sur la corne. Soudain, ding-dong ! Les six lumi ont réchauffé toutes les cloches qui sonnent ensemble. Le récord annonce le village de la plage.",
-  "similarity": 0.95,
+  "seconds": 18.05,
+  "heard": "Léon Lelou a fait un énorme gâteau avec le sucre des lapins. Il les invite à un festin dans la cabane. Payette a du gâteau jusque sur la corne. Ding dong ! Les six lumi ont réchauffé les cloches qui sonnent ensemble. Dans la neige, une page dorée montre le village de la plage.",
+  "similarity": 0.98,
   "problems": []
  },
  "PO:ea102ab151": {
@@ -11250,14 +11252,16 @@
   "problems": []
  },
  "PN:058": {
-  "file": "parcours/18cec2a1c2f7082be333.mp3",
-  "text": "Au marché, le masque de carnaval de Margot a disparu, entre les mangues et les melons. Paillette mène l'enquête. Premier indice : le voleur bourdonne. Deuxième indice : il a des ailes. Troisième indice : il pique ! Paillette lève la tête : le masque vole tout seul ! Dessous, un tout petit voleur le porte, avec un Lumi.",
+  "file": "parcours/3cbef7a38ab988e9d118.mp3",
+  "text": "Au marché, le masque de carnaval de Margot a disparu, entre les mangues et les melons. Paillette mène l'enquête. Premier indice : le voleur bourdonne. Deuxième indice : il a des ailes. Troisième indice : il pique ! Paillette lève la tête : le masque vole tout seul ! Dessous, un tout petit moustique le porte, bzzz, avec un Lumi.",
   "kind": "narration",
   "day": 58,
-  "seconds": 20.61,
-  "heard": "Au marché, le masque de carnaval de Margot a disparu entre les mangs et les melons. Payette mène l'enquête. Premier indice, le voleur bourdonne. Deuxième indice, il a des ailes. Troisième indice, il pique ! Payette lève la tête. Le masque vole tout seul ! De-sous, un tout petit voleur le porte avec un lumi.",
-  "similarity": 0.76,
-  "problems": []
+  "seconds": 21.97,
+  "heard": "Au marché, le masque de carnaval de Margot a disparu entre les mangs et les melons. Payet mène l'enquête. Premier indice, le voleur bourdonne. Deuxième indice, il a des ailes. Troisième indice, il pique ! Payet lève la tête. Le masque vole tout seul ! De-sous, un tout petit moustique le porte. Dsssss... avec un lumis.",
+  "similarity": 0.71,
+  "problems": [
+   "heard « Au marché, le masque de carnaval de Margot a disparu entre les mangs et les melons. Payet mène l'enquête. Premier indice, le voleur bourdonne. Deuxième indice, il a des ailes. Troisième indice, il pique ! Payet lève la tête. Le masque vole tout seul ! De-sous, un tout petit moustique le porte. Dsssss... avec un lumis. »"
+  ]
  },
  "PO:958d041f47": {
   "file": "parcours/601fd589fef647db3bec.mp3",
@@ -16202,13 +16206,13 @@
   "problems": []
  },
  "PN:060": {
-  "file": "parcours/e9045a15394f69ea5843.mp3",
-  "text": "Au carrefour du village, trois rois arrivent dans la même voiture, serrés comme des sardines, en klaxonnant. Ils ont reçu une invitation pour la fête de la lumière. Margot la mouette s'inquiète : sans le phare, pas de fête ! Paillette compte les Lumis réveillés : trois. Elle promet à Margot de trouver les autres.",
+  "file": "parcours/bda7888ee40af95c8730.mp3",
+  "text": "Au carrefour, le roi Hibou et deux rois voisins arrivent dans la même voiture, serrés comme des sardines, en klaxonnant. Ils ont reçu une invitation pour la fête de la lumière. Margot la mouette s'inquiète : sans le phare, pas de fête ! Paillette compte les Lumis réveillés : trois. Elle promet à Margot de trouver les autres.",
   "kind": "narration",
   "day": 60,
-  "seconds": 17.87,
-  "heard": "Au carrefort du village, trois rois arrivent dans la même voiture, serrées comme des sardines en klaxonnant. Ils ont reçu une invitation pour la fête de la lumière. Margot la moette s'inquiète. Sans le phare, pas de fête ! Payette compte les lumières éveillées. Trois. Elle promet à Margot de trouver les autres.",
-  "similarity": 0.97,
+  "seconds": 18.29,
+  "heard": "Au carrefour, le roi Ibou et deux rois voisins arrivent dans la même voiture, serrées comme des sardines en claxonnant. Ils ont reçu une invitation pour la fête de la lumière. Margot la moette s'inquiète. Sans le phare, pas de fête ! Payette compte les lumiens réveillés. Trois. Elle promet à Margot de trouver les autres.",
+  "similarity": 0.98,
   "problems": []
  },
  "PS3:c86c48c7bf": {
@@ -16742,12 +16746,12 @@
   "problems": []
  },
  "PM:063": {
-  "file": "parcours/7fda2fd7bd4c22e3f7f1.mp3",
-  "text": "Le e sans accent fait aussi",
+  "file": "parcours/a566405f52cf1a1ab834.mp3",
+  "text": "Le e sans accent peut faire",
   "kind": "model",
   "day": 63,
-  "seconds": 2.35,
-  "heard": "Le \"i\" sans accent fait aussi.",
+  "seconds": 2.04,
+  "heard": "Le \"i\" sans accent peut faire.",
   "similarity": 0.96,
   "problems": []
  },
@@ -16772,12 +16776,12 @@
   "problems": []
  },
  "PM:063b": {
-  "file": "parcours/c63598faa6fae418d6cc.mp3",
-  "text": "quand il est suivi de deux consonnes, des lettres comme l, r, s ou t : « belle », « perle », « veste ». Dans « mer », on entend le r à la fin : le e fait",
+  "file": "parcours/107fe681c8bce7df7db1.mp3",
+  "text": "C'est quand il est suivi de deux lettres pareilles, comme dans belle, ou de deux consonnes, des lettres comme r et s, comme dans perle et veste. Et deux lettres pareilles se lisent comme une seule : balle, pomme.",
   "kind": "model",
   "day": 63,
-  "seconds": 11.96,
-  "heard": "Quand il est suivi de deux consones, des lettres comme L, R, S ou T, Belle, Perle, Veste, dans « mer », on entend le R à la fin, le E fait.",
+  "seconds": 13.17,
+  "heard": "C'est quand il est suivi de deux lettres pareilles, comme dans \"bell\" ou de deux consonnes, des lettres comme \"r\" et \"s\", comme dans \"perle\" et \"veste\". Et deux lettres pareilles se lisent comme une seule, \"balle\", \"pomme\".",
   "similarity": 1.0,
   "problems": []
  },
@@ -16792,13 +16796,13 @@
   "problems": []
  },
  "PQ:063": {
-  "file": "parcours/a3cfc5af6494ca64c3d9.mp3",
-  "text": "Qui a mangé la belle pomme ?",
+  "file": "parcours/b17de914aa92e2f22a13.mp3",
+  "text": "Qui avait la belle perle ?",
   "kind": "question",
   "day": 63,
-  "seconds": 1.65,
-  "heard": "Qui a mangé la belle pomme ?",
-  "similarity": 1.0,
+  "seconds": 1.57,
+  "heard": "Qui avait la belle perne ?",
+  "similarity": 0.96,
   "problems": []
  },
  "PS3:5ff380cec8": {
@@ -16822,22 +16826,24 @@
   "problems": []
  },
  "PN:063": {
-  "file": "parcours/91c9f6747e93275a4d58.mp3",
-  "text": "Au marché, Rose la marchande vend des pommes, des mangues et des carottes. Mais sa plus belle pomme a disparu ! Paillette mène l'enquête sous les paniers. Elle entend croquer : c'est Momo, caché sous la table, les joues pleines ! Rose rit et lui en donne une autre. Dans le trognon, un Lumi s'étire.",
+  "file": "parcours/3b476d9bb745c69db1b3.mp3",
+  "text": "Au marché, Rose la marchande vend des pommes, des mangues et des colliers. Mais la plus belle perle de son collier a disparu ! Paillette mène l'enquête sous les paniers. Elle entend croquer : c'est Momo, caché sous la table, qui croque une pomme, la perle collée sur le bec ! Dans la perle, un Lumi s'étire.",
   "kind": "narration",
   "day": 63,
-  "seconds": 18.13,
-  "heard": "Au marché, Rose la marchande vend des pommes, des mangs et des carottes. Mais sa plus belle pomme a disparu ! Payette mène l'enquête sous les paniers. Elle entend croquer. \"C'est Momo, cachée sous la table, les joues pleines !\" Rose rit et lui en donne une autre. Dans le tronion, un lumi s'étire.",
-  "similarity": 0.98,
-  "problems": []
+  "seconds": 18.21,
+  "heard": "Au marché, Rose-la-Marchande vend des pommes, des mangs et des colliers. Mais la plus belle perle de son collier a disparu. Payette mène une enquête sous les paniers. Elle entend croquer. C'est Momo cachée sous la table qui croque une pomme, la perle collée sur le bec. Dans la perle, un lumi s'étire.",
+  "similarity": 0.46,
+  "problems": [
+   "heard « Au marché, Rose-la-Marchande vend des pommes, des mangs et des colliers. Mais la plus belle perle de son collier a disparu. Payette mène une enquête sous les paniers. Elle entend croquer. C'est Momo cachée sous la table qui croque une pomme, la perle collée sur le bec. Dans la perle, un lumi s'étire. »"
+  ]
  },
  "PT:063": {
-  "file": "parcours/7b468e1e7a7466fca4bd.mp3",
-  "text": "La belle pomme",
+  "file": "parcours/24c05d9aa079e912eae1.mp3",
+  "text": "La belle perle",
   "kind": "title",
   "day": 63,
   "seconds": 1.31,
-  "heard": "La belle pomme.",
+  "heard": "La belle perle",
   "similarity": 1.0,
   "problems": []
  },
@@ -17076,12 +17082,12 @@
   "problems": []
  },
  "PN:064": {
-  "file": "parcours/646bbf102246c5f9753f.mp3",
-  "text": "Lina la tortue part en vacances à la mer. Dans son sac, elle met une pelle, une balle et une carotte. Mais Paillette a choisi le sac comme cachette, pour faire une blague ! Le sac est si lourd que Lina avance encore plus lentement que d'habitude. Elle arrive à la plage le lendemain matin !",
+  "file": "parcours/3e0885f2890a80da9300.mp3",
+  "text": "Lina la tortue va à la plage du phare. Dans son sac, elle met une pelle, une balle et une carotte. Mais Paillette a choisi le sac comme cachette, pour faire une blague ! Le sac est si lourd que Lina avance encore plus lentement que d'habitude. Elle arrive à la plage le lendemain matin !",
   "kind": "narration",
   "day": 64,
-  "seconds": 16.77,
-  "heard": "Lina la tortue part en vacances à la mer. Dans son sac, elle met une pelle, une balle et une carotte. Mais Payette a choisi le sac comme cachette pour faire une blague ! Le sac est si lourd que Lina avance encore plus lentement que d'habitude. Elle arrive à la plage le lendemain matin.",
+  "seconds": 16.59,
+  "heard": "Lina la tortue va à la plage du phare. Dans son sac, elle met une pelle, une balle et une carotte. Mais Payette a choisi le sac comme cachette pour faire une blague ! Le sac est si lourd que Lina avance encore plus lentement que d'habitude. Elle arrive à la plage le lendemain matin.",
   "similarity": 0.99,
   "problems": []
  },
@@ -17200,14 +17206,16 @@
   "problems": []
  },
  "PN:065": {
-  "file": "parcours/e2d758616048c5869cd8.mp3",
-  "text": "Zaza l'autruche court plus vite que les voitures, qui klaxonnent. Elle saute sur le toit d'une auto jaune ! Paillette essaie de la suivre au galop. Elle galope, galope, mais Zaza est trop rapide. Paillette s'arrête, toute essoufflée, la langue pendante. Zaza revient en riant : elle portait un Lumi au phare, caché sous son aile.",
+  "file": "parcours/807573002eb3aad94c00.mp3",
+  "text": "Zaza l'autruche court plus vite que les voitures, qui klaxonnent. Elle saute sur le toit d'une auto jaune ! Paillette essaie de la suivre au galop. Elle galope, galope, mais Zaza est trop rapide. Paillette s'arrête, toute essoufflée, la langue pendante. Zaza revient en riant : elle cachait un Lumi sous son aile.",
   "kind": "narration",
   "day": 65,
-  "seconds": 18.68,
-  "heard": "Zaza l'autruche court plus vite que les voitures, qui claque sonne, elle saute sur le toit d'une auto jaune ! Payet essaie de la suivre au galop. Elle galop, galop, mais Zaza est trop rapide. Payet s'arrête, tout est soufflé, la langue pendante. Zaza revient en riant, elle portait un lumis au phare, caché sous son aile.",
-  "similarity": 0.91,
-  "problems": []
+  "seconds": 17.87,
+  "heard": "Zaza l'autruche court plus vite que les voitures, qui claque sonne, elle saute sur le toit d'une auto jaune ! Payet essaie de la suivre au galop, elle galop, galop, mais Zaza est trop rapide. Payet s'arrête, tout est soufflé, la langue pendante. Zaza revient en riant, elle cachait un lumis sous son aile.",
+  "similarity": 0.7,
+  "problems": [
+   "heard « Zaza l'autruche court plus vite que les voitures, qui claque sonne, elle saute sur le toit d'une auto jaune ! Payet essaie de la suivre au galop, elle galop, galop, mais Zaza est trop rapide. Payet s'arrête, tout est soufflé, la langue pendante. Zaza revient en riant, elle cachait un lumis sous son aile. »"
+  ]
  },
  "PO:94dab75180": {
   "file": "parcours/ca8fd1753c5650bc2ca1.mp3",
@@ -18480,16 +18488,14 @@
   "problems": []
  },
  "PN:070": {
-  "file": "parcours/50146f85fcf2000ff1c1.mp3",
-  "text": "C'est la fête ! Le roi Hibou arrive en voiture, Biquette bêle de joie, et Margot est la cheffe d'orchestre. Paillette monte dans le phare. Les sept Lumis volent comme des étoiles filantes jusqu'à la grande lampe, et sa lumière balaie la mer. Les bateaux à voile rentrent au port, et le festin dure jusqu'au matin.",
+  "file": "parcours/63d5b180a4a9ace07c4f.mp3",
+  "text": "C'est la fête ! Le roi Hibou arrive, et Biquette bêle de joie. Les sept Lumis volent comme des étoiles filantes jusqu'à la lampe du phare, qui balaie la mer. Les bateaux à voile rentrent au port pour le festin. Au matin, Margot trouve une page dorée : elle montre une chambre pleine de peluches.",
   "kind": "narration",
   "day": 70,
-  "seconds": 18.13,
-  "heard": "C'est la fête ! Le Roybou arrive en voiture, biquette belle de joie, et Margaux est la chef d'orchestre. Payet monte dans le phare. Les sept lumi volent comme des étoiles filantes jusqu'à la grande lampe et sa lumière balait la mer. Les bateaux avouales rentrent au port et le festin dure jusqu'au matin.",
-  "similarity": 0.1,
-  "problems": [
-   "heard « C'est la fête ! Le Roybou arrive en voiture, biquette belle de joie, et Margaux est la chef d'orchestre. Payet monte dans le phare. Les sept lumi volent comme des étoiles filantes jusqu'à la grande lampe et sa lumière balait la mer. Les bateaux avouales rentrent au port et le festin dure jusqu'au matin. »"
-  ]
+  "seconds": 17.95,
+  "heard": "C'est la fête ! Le roi Ibou arrive et biquette belle de joie. Les secs-lumis volent comme des étoiles filantes jusqu'à la lampe du phare qui balait la mer. Les bateaux à voile rentrent au port pour le festin. Au matin, Margaux trouve une page dorée. Elle montre une chambre pleine de peluche.",
+  "similarity": 0.97,
+  "problems": []
  },
  "PS3:8dae455f53": {
   "file": "parcours/78520d40b1405a09dfea.mp3",
@@ -19846,13 +19852,13 @@
   "problems": []
  },
  "PM:076": {
-  "file": "parcours/273e5d433a6deb24110a.mp3",
-  "text": "Écoute : « poison »… « poisson ». Un s tout seul entre deux voyelles, des lettres comme a, i, o, fait",
+  "file": "parcours/3880cb939d01332ea2b2.mp3",
+  "text": "Écoute : coussin… cousin. Un s tout seul entre deux voyelles, des lettres comme a, i, o, fait",
   "kind": "model",
   "day": 76,
   "seconds": 8.2,
-  "heard": "Écoute, poisson, poisson, un S tout seul entre deux voyelles, des lettres comme A, I, O, FAIT.",
-  "similarity": 0.99,
+  "heard": "Écoute, coussin, cousin, un S tout seul entre deux voyelles des lettres comme A, I, O, F, E.",
+  "similarity": 0.97,
   "problems": []
  },
  "PO:88feec45b6": {
@@ -20918,13 +20924,13 @@
   "problems": []
  },
  "PM:081b": {
-  "file": "parcours/4280e4307434012c0187.mp3",
-  "text": "les lèvres en avant : « feu », « bleu », « fleur ».",
+  "file": "parcours/b099174a68462cd99915.mp3",
+  "text": "les lèvres en avant : « feu », « bleu ». Devant r, eu s'ouvre un peu : fleur, peur.",
   "kind": "model",
   "day": 81,
-  "seconds": 3.71,
-  "heard": "Les lèvres en avant. Feu, bleu, fleur.",
-  "similarity": 1.0,
+  "seconds": 7.31,
+  "heard": "Les lèvres en avant, \"feu\", \"bleu\", devant \"r\", \"e\" s'ouvre un peu, \"fleur\", \"peur\".",
+  "similarity": 0.99,
   "problems": []
  },
  "PO:18a447097d": {
@@ -21158,13 +21164,13 @@
   "problems": []
  },
  "PM:082": {
-  "file": "parcours/9772986082c0c9fcbb11.mp3",
-  "text": "À la fin d'un mot, er et ez se lisent souvent",
+  "file": "parcours/e5f0df6955e37a5fef45.mp3",
+  "text": "Attention à la fin des mots ! Dans mer et dans fier, on entend le r. Mais souvent, er et ez se lisent",
   "kind": "model",
   "day": 82,
-  "seconds": 3.47,
-  "heard": "A la fin d'un mot, heure et oeuse se lisent souvent.",
-  "similarity": 0.89,
+  "seconds": 8.36,
+  "heard": "Attention à la fin des mots. Dans \"mer\" et dans \"fierre\", on entend le R. Mais souvent, E-R et E-Z se lisent.",
+  "similarity": 0.98,
   "problems": []
  },
  "PO:17ac81d61a": {
@@ -21188,12 +21194,12 @@
   "problems": []
  },
  "PN:082": {
-  "file": "parcours/34e8b48034b1cb13075b.mp3",
-  "text": "Momo a sauté dans un livre de recettes, au chapitre des gâteaux ! Paillette plonge derrière lui et se retrouve chez le boulanger. Ça sent le pain chaud. Momo est assis sur le comptoir, du sucre plein le bec. Il veut un gâteau au citron, bien acide. Du four sort un Lumi tout doré.",
+  "file": "parcours/592beb7be8e33cf9eabc.mp3",
+  "text": "Momo a sauté dans un livre de recettes, au chapitre des gâteaux ! Paillette plonge derrière lui et se retrouve chez le boulanger. Ça sent le pain chaud. Momo est assis sur le comptoir, du sucre plein le bec. Il veut un gâteau au chocolat, pas un gâteau acide ! Du four sort un Lumi tout doré.",
   "kind": "narration",
   "day": 82,
-  "seconds": 16.85,
-  "heard": "Momo a sauté dans un livre de recettes au chapitre des gâteaux. Payette plonge derrière lui et se retrouve chez le boulanger. Ça sent le pain chaud. Momo est assis sur le comptoir, du sucre plein le bec. Il veut un gâteau au citron, bien acide. Du four sort un lumis tout doré.",
+  "seconds": 17.32,
+  "heard": "Momo a sauté dans un livre de recettes au chapitre des gâteaux. Payette plonge derrière lui et se retrouve chez le boulanger. Ça sent le pain chaud. Momo est assis sur le comptoir, du sucre plein le bec. Il veut un gâteau au chocolat, pas un gâteau acide. Du four sort un lumis tout doré.",
   "similarity": 0.99,
   "problems": []
  },
@@ -21654,13 +21660,13 @@
   "problems": []
  },
  "PN:084": {
-  "file": "parcours/d67b6cbefa1e10f1fc14.mp3",
-  "text": "Grâce à son long cou, Gigi la girafe devient la gardienne des livres trop hauts. Le boulanger apporte une échelle, Capucine colle les étiquettes, et Paillette tend chaque livre. Les sept Lumis s'installent sur l'étagère, et tous les contes se remettent à raconter. Le dernier livre montre le château des licornes !",
+  "file": "parcours/df35de69cdd020f8f2ed.mp3",
+  "text": "Grâce à son long cou, Gigi la girafe devient la gardienne des livres trop hauts. Le boulanger apporte une échelle, Capucine colle les étiquettes, et Paillette tend chaque livre. Les sept Lumis s'installent sur l'étagère, et les contes racontent. Dans le dernier livre, une page dorée montre le château des licornes !",
   "kind": "narration",
   "day": 84,
-  "seconds": 17.95,
-  "heard": "Grâce à son long coup, Gigi la Girafe devient la gardienne des livres trop hauts. Le boulanger apporte une échelle, Capucine colle les étiquettes et paillette tant chaque livre. Les sept lumi s'installent sur l'étagère et tous les contes se remettent à raconter. Le dernier livre montre le château des licornes !",
-  "similarity": 0.99,
+  "seconds": 18.44,
+  "heard": "Grâce à son long coup, J.J. la Giraffe devient la gardienne des livres trop hauts. Le boulanger apporte une échelle, Capucine colle les étiquettes et paillettes tant chaque livre. Les sept lumi s'installent sur l'étagère et les comptes racontent. Dans le dernier livre, une page dorée montre le château d'hélicorne.",
+  "similarity": 0.92,
   "problems": []
  },
  "PS3:b87d27ab91": {
@@ -21774,13 +21780,13 @@
   "problems": []
  },
  "PN:085": {
-  "file": "parcours/a45dee6528ca7d34b20d.mp3",
-  "text": "Au château des licornes, les fenêtres sont noires. La reine accueille Paillette, et chacun reçoit son invitation pour le bal : on y dansera ! Un ours brun se prépare, très élégant dans sa cape. Mais il met trop de parfum : tout le monde éternue, même Paillette ! Un Lumi s'envole du flacon et allume une fenêtre.",
+  "file": "parcours/a8dfbd0bee0709bdd958.mp3",
+  "text": "Au château des licornes, les fenêtres sont noires. Le roi et la reine accueillent Paillette avec une invitation au grand bal, où l'on dansera ! Léon le loup, très élégant, a mis sa cape à l'envers. Lundi, un chat brun a dormi dessus : elle est pleine de poils ! Un Lumi s'en échappe et allume une fenêtre.",
   "kind": "narration",
   "day": 85,
-  "seconds": 19.15,
-  "heard": "Au château des licornes, les fenêtres sont noires. L'arène accueille Payette et chacun reçoit son invitation pour le bal. On y dansera ! Un ours brun se prépare, très élégant dans sa cape. Mais il met trop de parfum. Tout le monde éternu, même Payette ! Un lumis s'envole du flacon et allume une fenêtre.",
-  "similarity": 0.88,
+  "seconds": 17.95,
+  "heard": "Au château des licornes, les fenêtres sont noires. Le roi et la reine accueillent Payette avec une invitation au grand balle, où l'on dansera ! Léon Lelou, très élégant, a mis sa cape à l'envers. Lundi, un châbrein a dormi dessus. Elle est pleine de poils ! Un lumi s'en échappe et allume une fenêtre.",
+  "similarity": 0.96,
   "problems": []
  },
  "PS3:8b0a790ce1": {
@@ -21794,13 +21800,13 @@
   "problems": []
  },
  "PT:085": {
-  "file": "parcours/9fe2de37538223df3fba.mp3",
-  "text": "Un ours brun",
+  "file": "parcours/2818cda929672b1f7239.mp3",
+  "text": "Le chat brun du château",
   "kind": "title",
   "day": 85,
-  "seconds": 1.41,
-  "heard": "Un ours brun.",
-  "similarity": 1.0,
+  "seconds": 1.57,
+  "heard": "Le Chabrin du Château",
+  "similarity": 0.91,
   "problems": []
  },
  "PS3:db0cb7f751": {
@@ -22278,15 +22284,15 @@
   "problems": []
  },
  "PN:087": {
-  "file": "parcours/8803a2395c982e882802.mp3",
-  "text": "Dans la cour du château, les animaux font une course. Paillette galope très vite… mais à l'envers ! L'ours brun s'ennuie et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'araignée court sur ses huit pattes et arrive la première. La reine lui donne une médaille, que Ninon porte comme une couronne.",
+  "file": "parcours/acf7a100aa02ac4efbc1.mp3",
+  "text": "Dans la cour du château, les animaux font une course. Paillette galope très vite… mais dans le mauvais sens ! Léon le loup s'ennuie et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'araignée court sur ses huit pattes et arrive la première. La reine lui donne une médaille, que Ninon porte comme une couronne.",
   "kind": "narration",
   "day": 87,
-  "seconds": 17.79,
-  "heard": "Dans la cour du château, les animaux font une course. Payet galope très vite, mais à l'envers ! L'ours brin s'ennuie et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'a régner court sur ses huit pattes et arrive la première. L'arène lui donne une médaille que Ninon porte comme une couronne.",
-  "similarity": 0.72,
+  "seconds": 18.36,
+  "heard": "Dans la cour du château, les animaux font une course. Payet galopte très vite, mais elle est dans le mauvais sens. Léon le loue sans nuit et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'a régner court sur ses huit pattes et arrive la première. L'arène lui donne une médaille que Ninon porte comme une couronne.",
+  "similarity": 0.51,
   "problems": [
-   "heard « Dans la cour du château, les animaux font une course. Payet galope très vite, mais à l'envers ! L'ours brin s'ennuie et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'a régner court sur ses huit pattes et arrive la première. L'arène lui donne une médaille que Ninon porte comme une couronne. »"
+   "heard « Dans la cour du château, les animaux font une course. Payet galopte très vite, mais elle est dans le mauvais sens. Léon le loue sans nuit et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'a régner court sur ses huit pattes et arrive la première. L'arène lui donne une médaille que Ninon porte comme une couronne. »"
   ]
  },
  "PVW:087": {
@@ -22362,22 +22368,24 @@
   "problems": []
  },
  "PM:088b": {
-  "file": "parcours/8de87dc1df28eca50099.mp3",
-  "text": "comme dans « fille ». Avec e devant, on entend",
+  "file": "parcours/6b4cb00cca1e796b0d10.mp3",
+  "text": "Écoute : fille, bille, famille.",
   "kind": "model",
   "day": 88,
-  "seconds": 3.97,
-  "heard": "comme dans « fille » avec « eux » devant, on entend.",
-  "similarity": 0.98,
-  "problems": []
+  "seconds": 3.55,
+  "heard": "Ecoute, Phi, B, Famille",
+  "similarity": 0.74,
+  "problems": [
+   "heard « Ecoute, Phi, B, Famille »"
+  ]
  },
  "PM:088": {
-  "file": "parcours/479a95c7806348d2c845.mp3",
-  "text": "Voici trois lettres collées : i, l, l. Elles font",
+  "file": "parcours/6027ad6ce5522d2277f3.mp3",
+  "text": "Voici quatre lettres qui vont ensemble : i, l, l, e. On entend i, puis un petit son mouillé :",
   "kind": "model",
   "day": 88,
-  "seconds": 4.75,
-  "heard": "Voici trois lettres collées. I, L, L, L font.",
+  "seconds": 7.97,
+  "heard": "Voici quatre lettres qui vont ensemble. On entend \"i\" puis un petit son mouillé.",
   "similarity": 0.95,
   "problems": []
  },
@@ -22412,13 +22420,13 @@
   "problems": []
  },
  "PQ:088": {
-  "file": "parcours/07e81cebc56b49674cd5.mp3",
-  "text": "Pourquoi les abeilles ne bourdonnaient-elles plus ?",
+  "file": "parcours/f59fad9af704c1afd175.mp3",
+  "text": "Où la chenille grimpe-t-elle ?",
   "kind": "question",
   "day": 88,
-  "seconds": 2.19,
-  "heard": "Pourquoi les abeilles ne vous redonnaient-elles",
-  "similarity": 0.9,
+  "seconds": 1.49,
+  "heard": "ou la chenille grimptelle,",
+  "similarity": 0.91,
   "problems": []
  },
  "PS3:14c59974d2": {
@@ -22442,12 +22450,12 @@
   "problems": []
  },
  "PT:088": {
-  "file": "parcours/bd5e3ca7a573a49f13ed.mp3",
-  "text": "La famille abeille",
+  "file": "parcours/4e670115c722750c5374.mp3",
+  "text": "La chenille et la quille",
   "kind": "title",
   "day": 88,
-  "seconds": 1.49,
-  "heard": "La famille abeille",
+  "seconds": 1.96,
+  "heard": "La chenille et la quille.",
   "similarity": 1.0,
   "problems": []
  },
@@ -22472,14 +22480,16 @@
   "problems": []
  },
  "PN:088": {
-  "file": "parcours/62296878a1ee0d7bec63.mp3",
-  "text": "Dans le jardin du château, les abeilles ne bourdonnent plus autour de la ruche, et leurs pattes n'ont plus de pollen. Paillette tend l'oreille, tout près de la ruche : ça ronfle ! Elle glisse une goutte de miel par la porte. Un Lumi gourmand se réveille, et les abeilles repartent au travail.",
+  "file": "parcours/f06631a9ba44ddd179b2.mp3",
+  "text": "Près de la ruche, où bourdonnent les abeilles pleines de pollen, Lou, la fille de la jardinière, joue aux quilles avec une bille. Une chenille grimpe sur une quille pour mieux voir. Paillette lance la bille… et c'est elle qui tombe, comme une quille ! Dans la ruche, un Lumi gourmand se réveille.",
   "kind": "narration",
   "day": 88,
-  "seconds": 15.88,
-  "heard": "Dans le jardin du château, les abeilles ne bourdonnent plus autour de la ruche, et leurs pattes n'ont plus de pollen. Paillettes tend l'oreille, tout près de la ruche. Ça ronfle ! Elles glissent une goutte de miel par la porte. Un lumi gourmand se réveille, et les abeilles repartent au travail.",
-  "similarity": 0.99,
-  "problems": []
+  "seconds": 17.32,
+  "heard": "Près de la ruche où bourdonnent les abeilles pleines de pollen, Lou, la fille de la jardinière, joue au quill avec une bille. Une chenille grimpe sur une quille pour mieux voir. Payette lance la bille et c'est elle qui tombe, comme une quille. Dans la ruche, un lumi gourmand se réveille.",
+  "similarity": 0.73,
+  "problems": [
+   "heard « Près de la ruche où bourdonnent les abeilles pleines de pollen, Lou, la fille de la jardinière, joue au quill avec une bille. Une chenille grimpe sur une quille pour mieux voir. Payette lance la bille et c'est elle qui tombe, comme une quille. Dans la ruche, un lumi gourmand se réveille. »"
+  ]
  },
  "PW:paille": {
   "file": "parcours/3d1c4eaea578d15a1046.mp3",
@@ -22738,16 +22748,14 @@
   "problems": []
  },
  "PN:089": {
-  "file": "parcours/80a922ecf39bcc53b2b6.mp3",
-  "text": "Au bord du bassin du château, une famille de grenouilles fait la sieste au soleil, près de la ruche qui bourdonne. Paillette veut se rafraîchir au jet d'eau, sur la pointe des pieds. Mais le jet d'eau lui arrose le museau ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent, puis se rendorment.",
+  "file": "parcours/6acc53047136defae852.mp3",
+  "text": "Au bord du bassin, une famille de grenouilles fait la sieste au soleil, près de la ruche qui bourdonne. Paillette veut se rafraîchir au jet d'eau, sur la pointe des pieds. Mais le jet d'eau lui arrose le museau, comme une averse ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent.",
   "kind": "narration",
   "day": 89,
-  "seconds": 16.77,
-  "heard": "Au bord du bassin du château, une famille de grenouilles fait la sieste au soleil, près de la ruche qui bourdonne. Paillettes veut se rafraîchir au gédot, sur la pointe des pieds. Mais le gédot lui arrose le museau ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent, puis se rendorme.",
-  "similarity": 0.47,
-  "problems": [
-   "heard « Au bord du bassin du château, une famille de grenouilles fait la sieste au soleil, près de la ruche qui bourdonne. Paillettes veut se rafraîchir au gédot, sur la pointe des pieds. Mais le gédot lui arrose le museau ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent, puis se rendorme. »"
-  ]
+  "seconds": 16.27,
+  "heard": "Au bord du bassin, une famille de grenouilles fait la sieste au soleil près de la ruche qui bourdonne. Payet veut se rafraîchir au gédot, sur la pointe des pieds. Mais le gédot lui arrose le museau comme une averse ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent.",
+  "similarity": 0.82,
+  "problems": []
  },
  "PVW:089": {
   "file": "parcours/51f8a173b4767780862e.mp3",
@@ -22868,12 +22876,12 @@
   "problems": []
  },
  "PN:091": {
-  "file": "parcours/8c70ff66e87df265b8f3.mp3",
-  "text": "Dans la cuisine du château, la cuisinière prépare une tarte au citron, très acide. Son copain Martin suit la recette et fabrique une grosse boule de pâte à pain. Paillette veut aider : elle pose ses sabots dans la pâte… et reste collée ! Martin tire, la cuisinière rit, et Paillette sort, un Lumi sur le nez.",
+  "file": "parcours/4ecb83e78e2afa208abf.mp3",
+  "text": "Dans la cuisine du château, la cuisinière prépare une tarte au citron, très acide. Son copain Momo suit la recette et fabrique une grosse boule de pâte à pain. Paillette veut aider : elle pose ses sabots dans la pâte… et reste collée ! Momo tire, la cuisinière rit, et Paillette sort, un Lumi sur le nez.",
   "kind": "narration",
   "day": 91,
-  "seconds": 18.52,
-  "heard": "Dans la cuisine du château, la cuisinière prépare une tarte au citron, très acide. Son copain Martin suit la recette et fabrique une grosse boule de pâte à pain. Payette veut aider. Elle pose ses sabots dans la pâte et reste collée. Martin tire, la cuisinière rit et Payette sort un lumi sur le nez.",
+  "seconds": 18.76,
+  "heard": "Dans la cuisine du château, la cuisinière prépare une tarte au citron, très acide. Son copain Momo suit la recette et fabrique une grosse boule de pâte à pain. Payette veut aider, elle pose ses sabots dans la pâte et reste collée. Momo tire, la cuisinière rit et Payette sort, un lumi sur le nez.",
   "similarity": 0.99,
   "problems": []
  },
@@ -22972,13 +22980,13 @@
   "problems": []
  },
  "PM:092": {
-  "file": "parcours/b25dcc8e60ca1a4e1667.mp3",
-  "text": "Devant p et b, on n'écrit pas n mais m : « lampe », « jambe », « tambour ». Le son ne change pas.",
+  "file": "parcours/bf3ce15c0a332206d054.mp3",
+  "text": "Regarde : dans lampe, a et m se lisent",
   "kind": "model",
   "day": 92,
-  "seconds": 7.89,
-  "heard": "Devant P et B, on écrit pas N mais M. L'ampe, jambe, tambour, le son ne change pas.",
-  "similarity": 0.98,
+  "seconds": 3.79,
+  "heard": "Regarde, dans lampe, A et M se lisent.",
+  "similarity": 1.0,
   "problems": []
  },
  "PQ:092": {
@@ -23914,13 +23922,13 @@
   "problems": []
  },
  "PN:096": {
-  "file": "parcours/b0cd7cfa1ce2fd48a6d6.mp3",
-  "text": "Dans la grande salle, le bal est magnifique ! Les enfants chantent, Ninon danse avec sa médaille, et la cuisinière apporte le festin de sa recette secrète. Lison, en cape, est la cheffe d'orchestre. Paillette tourbillonne si vite qu'elle manque de renverser la reine. Le dernier Lumi allume la dernière fenêtre !",
+  "file": "parcours/6d72ac21b59be669a83c.mp3",
+  "text": "Le bal est magnifique ! Les enfants chantent, Ninon danse avec sa médaille, et la cuisinière apporte le festin de sa recette secrète. Les chats mangent les miettes, et le petit chat mange tout seul. Lison, en cape, dirige l'orchestre. Paillette tourbillonne et manque de renverser la reine. Le dernier Lumi allume la dernière fenêtre !",
   "kind": "narration",
   "day": 96,
-  "seconds": 18.05,
-  "heard": "Dans la grande salle, le bal est magnifique ! Les enfants chantent, ni n'ont d'ense avec sa médaille, et la cuisinière apporte le festin de sa recette secrète. Lisons, en cape, et la chef d'orchestre. Payette tourbillonne si vite qu'elle manque de renverser l'arène. Le dernier lumi allume la dernière fenêtre.",
-  "similarity": 0.91,
+  "seconds": 19.33,
+  "heard": "Le bal est magnifique ! Les enfants chantent, ni non dansent avec sa médaille, et la cuisinière apporte le festin de sa recette secrète. Les chats mangent les miettes, et le petit chat mange tout seul. Lisons, en cap, dirige l'orchestre. Paillettes tourbillonnent et manquent de renverser l'arène. Le dernier lit allume la dernière fenêtre !",
+  "similarity": 0.82,
   "problems": []
  },
  "PS3:365fc44811": {
@@ -25006,13 +25014,13 @@
   "problems": []
  },
  "PN:099": {
-  "file": "parcours/cb80ca3131dc81080836.mp3",
-  "text": "Le lendemain, la gardienne du château accueille Paillette avec un clin d'œil. Immobile devant le Grand Livre, elle lance un défi : pour y ranger les pages rapportées, il faut lire des mots tout neufs. Paillette fait semblant de lire, mais elle ne sait dire que des mots de licorne ! Alors elle se tourne vers toi.",
+  "file": "parcours/2afdb06c605d7c8d82ce.mp3",
+  "text": "Le lendemain, la reine, gardienne du Grand Livre, accueille Paillette avec un clin d'œil. Elle lance un défi : pour y ranger les pages rapportées, il faut lire des mots tout neufs. Paillette, immobile, fait semblant de réfléchir… mais elle a lu tant de mots de licorne qu'elle les mélange tous ! Elle se tourne vers toi.",
   "kind": "narration",
   "day": 99,
-  "seconds": 17.01,
-  "heard": "Le lendemain, la gardienne du château accueille Payette avec un clin d'œil. Immobile devant le grand livre, elle lance un défi. Pour y ranger les pages rapportées, il faut lire des mots tout neuf. Payette fait semblant de lire, mais elle ne sait dire que des mots de l'icorne, alors elle se tourne vers toi.",
-  "similarity": 0.85,
+  "seconds": 18.36,
+  "heard": "Le lendemain, la reine, gardienne du grand livre, accueille Payette avec un clin d'œil. Elle lance un défi. Pour y ranger les pages rapportées, il faut lire des mots tout neufs. Payette, immobile, fait semblant de réfléchir, mais elle a lu tant de mots de licorne qu'elle les mélange tous, elle se tourne vers toi.",
+  "similarity": 0.99,
   "problems": []
  },
  "PV:099": {
@@ -25096,13 +25104,13 @@
   "problems": []
  },
  "PN:100": {
-  "file": "parcours/15e97bac51906b9b6a30.mp3",
-  "text": "La gardienne ouvre la porte. Paillette sort de l'enveloppe les pages rapportées, et Momo les place dans le Grand Livre. Une lumière jaillit, pleine d'étincelles ! Les Lumis des sept mondes tourbillonnent autour du château, et tous les contes peuvent de nouveau être lus. C'est toi qui as relevé le défi. Tu sais lire !",
+  "file": "parcours/ea427c718f14ea9db4eb.mp3",
+  "text": "La reine, gardienne du Grand Livre, ouvre la salle. Momo place les pages rapportées de l'enveloppe dans le livre. Une lumière jaillit, pleine d'étincelles ! Les Lumis tourbillonnent, tous les contes racontent, et l'arbre aux étoiles brille de nouveau. C'est toi qui as relevé le défi : tu as lu le Grand Livre avec Paillette !",
   "kind": "narration",
   "day": 100,
-  "seconds": 17.48,
-  "heard": "La gardienne ouvre la porte. Payette sort de l'enveloppe les pages rapportées et Momo les place dans le grand livre. Une lumière jaillie, pleine d'étincelles. Les lumi des sept mondes tourbillones autour du château et tous les comptes peuvent de nouveau être elues. C'est toi qui a relevé le défi. Tu sais lire ?",
-  "similarity": 0.96,
+  "seconds": 18.44,
+  "heard": "L'Aren, gardienne du Grand Livre, ouvre la salle. Momo place les pages rapportées de l'enveloppe dans le Livre. Une lumière jaillie, pleine d'étincelles. Les lumi tourbillonnent, tous les contres à compte, et l'arbre aux étoiles brillent de nouveau. C'est toi qui a relevé le défi. Tu as lu le Grand Livre avec paillette.",
+  "similarity": 0.84,
   "problems": []
  },
  "PS3:793c278dc2": {
@@ -41206,13 +41214,13 @@
   "problems": []
  },
  "PK:063": {
-  "file": "parcours/350568ca4794adb43d40.mp3",
-  "text": "Au marché, la plus belle pomme de Rose la marchande a disparu !",
+  "file": "parcours/834806cd20b2b0cb941b.mp3",
+  "text": "Au marché, la plus belle perle de Rose la marchande a disparu !",
   "kind": "hook",
   "day": 63,
-  "seconds": 3.97,
-  "heard": "Au marché, la plus belle pomme de Rose-la-Marchande a disparu.",
-  "similarity": 1.0,
+  "seconds": 3.87,
+  "heard": "Au marché, la plus belle perle de Roselamarchande a disparu.",
+  "similarity": 0.98,
   "problems": []
  },
  "PK:061": {
@@ -41236,13 +41244,13 @@
   "problems": []
  },
  "PK:064": {
-  "file": "parcours/ff65f4b6a8e11ab2005f.mp3",
-  "text": "Lina la tortue part en vacances à la mer : qu'a-t-elle mis dans son sac ?",
+  "file": "parcours/ef385b8298006ab32c8e.mp3",
+  "text": "Lina la tortue va à la plage du phare : qu'a-t-elle mis dans son sac ?",
   "kind": "hook",
   "day": 64,
   "seconds": 4.05,
-  "heard": "Lina la tortue part en vacances à la mer. Qu'est-elle mis dans son sac ?",
-  "similarity": 0.97,
+  "heard": "Lina la tortue va à la plage du phare. Qu'a-t-elle mis dans son sac ?",
+  "similarity": 1.0,
   "problems": []
  },
  "PK:066": {
@@ -41472,13 +41480,13 @@
   "problems": []
  },
  "PK:088": {
-  "file": "parcours/9cab6911cd5f23071dcf.mp3",
-  "text": "Les abeilles du château ne bourdonnent plus : que leur arrive-t-il ?",
+  "file": "parcours/17278531f1c4fe86908c.mp3",
+  "text": "Près de la ruche, Lou joue aux quilles : Paillette peut-elle jouer aussi ?",
   "kind": "hook",
   "day": 88,
-  "seconds": 3.47,
-  "heard": "Les abeilles du château ne bourdonnent plus. Que leur arrive-t-il ?",
-  "similarity": 1.0,
+  "seconds": 4.13,
+  "heard": "Près de la ruche, Lou joue au Kii. Payet peut-elle jouer aussi ?",
+  "similarity": 0.88,
   "problems": []
  },
  "PK:087": {
@@ -45520,6 +45528,790 @@
   "day": 0,
   "seconds": 1.57,
   "heard": "10 minutes de télé",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:reread_alone": {
+  "file": "parcours/860032e456d4e2175185.mp3",
+  "text": "À toi de la relire toute seule, sans te presser. Puis touche la flèche.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 4.05,
+  "heard": "A toi de la relire toute seule, sans te presser. Puis touche la flèche.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PI:f6_order": {
+  "file": "parcours/4bd4415d67d466df6ab4.mp3",
+  "text": "Écoute la phrase. Range les mots dans l'ordre, avec les pierres.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 3.97,
+  "heard": "Écoute la phrase \"Range les mots dans l'ordre avec les pierres\".",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:reread_book": {
+  "file": "parcours/73336ee744d3dfce2bfc.mp3",
+  "text": "Tu te souviens du livre d'avant ? Relis-le toute seule, sans te presser. Puis touche la flèche.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 5.33,
+  "heard": "Tu te souviens du livre d'avant ? Relis-le toute seule, sans te presser, puis touche la flèche.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:reread_listen": {
+  "file": "parcours/034f85225070c27cb784.mp3",
+  "text": "Écoute bien l'histoire, et suis les mots des yeux.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.93,
+  "heard": "Écoute bien l'histoire et suie les mots des yeux.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PI:reread_together": {
+  "file": "parcours/3791688baa02fe561d45.mp3",
+  "text": "Maintenant, on lit ensemble : répète chaque phrase.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 3.08,
+  "heard": "Maintenant, on lit ensemble. Répète chaque phrase.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:rev_end1": {
+  "file": "parcours/4d416100b867c75864f5.mp3",
+  "text": "Bravo ! Encore un tour avec les Lumis, et ta pierre sera verte.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 3.79,
+  "heard": "Bravo encore un tour avec les lumi et ta pierre sera verte",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PI:rev_end2": {
+  "file": "parcours/c8fbebf0ed1935e619e3.mp3",
+  "text": "Ta pierre est verte ! Les Lumis te disent merci.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 3.16,
+  "heard": "Ta pierre est verte, les lumi te disent merci.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PI:rev_one": {
+  "file": "parcours/3c367fe0af1f325ac4e8.mp3",
+  "text": "Encore un petit tour, et ta pierre devient verte.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.85,
+  "heard": "Encore un petit tour et ta pierre devient verte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:rev_two": {
+  "file": "parcours/1f570bdd1cbc2eb9550f.mp3",
+  "text": "Deux petits tours avec eux, et ta pierre devient verte.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.93,
+  "heard": "Deux petits tours avec eux et ta pierre devient verte.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:rev_vocab": {
+  "file": "parcours/1f99351e7f87e4e2804d.mp3",
+  "text": "Tu te souviens de ce mot ? Écoute-le, puis touche son image.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 3.63,
+  "heard": "Tu te souviens de ce mot ? Écoute-le, puis touche son image.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:rev_w1": {
+  "file": "parcours/0dadcfda4d62b7fd87db.mp3",
+  "text": "Les Lumis de la prairie veulent rejouer avec toi !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.51,
+  "heard": "Les Lumi de la Prairie veulent rejouer avec toi.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PI:rev_w2": {
+  "file": "parcours/c982ec5e9c1c87df4452.mp3",
+  "text": "Les Lumis de la forêt veulent rejouer avec toi !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.43,
+  "heard": "Les lumi de la forêt veulent rejouer avec toi.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PI:rev_w3": {
+  "file": "parcours/c3ec0de766675138a730.mp3",
+  "text": "Les Lumis de la rivière veulent rejouer avec toi !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.59,
+  "heard": "Les lumis de la rivière veulent rejouer avec toi.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:rev_w4": {
+  "file": "parcours/248ba2f547c5d36123a6.mp3",
+  "text": "Les Lumis des montagnes veulent rejouer avec toi !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.69,
+  "heard": "Les Lumi des Montagnes veulent rejouer avec toi.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PI:rev_w5": {
+  "file": "parcours/0f062a3e8895e0e56f46.mp3",
+  "text": "Les Lumis du village veulent rejouer avec toi !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.35,
+  "heard": "Les lumi du village veulent rejouer avec toi.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PI:rev_w6": {
+  "file": "parcours/9a1b6bfa777b8d6a343a.mp3",
+  "text": "Les Lumis de la bibliothèque veulent rejouer avec toi !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.69,
+  "heard": "Les lunis de la bibliothèque veulent rejouer avec toi.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PI:rev_w7": {
+  "file": "parcours/74a1c4f6fa510e07b3e8.mp3",
+  "text": "Les Lumis du château veulent rejouer avec toi !",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 2.35,
+  "heard": "Les lumis du château veulent rejouer avec toi.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:5e56646c24": {
+  "file": "parcours/5a579878763db97596d4.mp3",
+  "text": "Sami et Fifi",
+  "kind": "oral",
+  "day": 24,
+  "seconds": 1.65,
+  "heard": "Sami et Fifi",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a0fdc81193": {
+  "file": "parcours/d10e32966a46f19d52b5.mp3",
+  "text": "Fifi est sur le chou",
+  "kind": "oral",
+  "day": 24,
+  "seconds": 1.72,
+  "heard": "Fifi est sur le chou.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:88a4bb0332": {
+  "file": "parcours/a839d6d136996a08c33a.mp3",
+  "text": "Rémi et Lulu",
+  "kind": "oral",
+  "day": 24,
+  "seconds": 1.41,
+  "heard": "Rémi et Lulu",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:b0d82f11da": {
+  "file": "parcours/b2133b3381490c9e5cc8.mp3",
+  "text": "Le lama et Lili",
+  "kind": "oral",
+  "day": 24,
+  "seconds": 1.72,
+  "heard": "Le Lama est Lili",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:c66ae74472": {
+  "file": "parcours/1982a47149d52184b9c9.mp3",
+  "text": "Nono est sur le fil",
+  "kind": "oral",
+  "day": 24,
+  "seconds": 1.49,
+  "heard": "Nono est sur le fil.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d1f1c03f6a": {
+  "file": "parcours/ad555227287c8369adf6.mp3",
+  "text": "Lulu est sur le mur",
+  "kind": "oral",
+  "day": 24,
+  "seconds": 1.65,
+  "heard": "Lulu est sur le mur.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:fe41167b98": {
+  "file": "parcours/d9ad12613bd5d0c9eb76.mp3",
+  "text": "Nina et Nono",
+  "kind": "oral",
+  "day": 24,
+  "seconds": 1.41,
+  "heard": "Nina enono",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "PMN:031": {
+  "file": "parcours/632c2789fbbb8a93865d.mp3",
+  "text": "Regarde ce mot. Le petit chapeau sur le a ne change pas son chant : on lit pâté. Ce petit chapeau se pose aussi sur d'autres lettres, et il ne change jamais leur son.",
+  "kind": "model",
+  "day": 31,
+  "seconds": 10.03,
+  "heard": "Regarde ce mot. Le petit chapeau sur le A ne change pas son chant. On lit \"pâté\". Ce petit chapeau se pose aussi sur d'autres lettres et ils ne changent jamais leur son.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PMN:038": {
+  "file": "parcours/63fd5f0eeecce566ccf1.mp3",
+  "text": "Regarde : le petit chapeau est sur le u. Il ne change pas son chant : on lit flûte.",
+  "kind": "model",
+  "day": 38,
+  "seconds": 5.56,
+  "heard": "Regarde, le petit chapeau est sur le U. Il ne change pas son champ. On lit Flut.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PMN:051": {
+  "file": "parcours/b12175a3d02482ec7b65.mp3",
+  "text": "Regarde : le petit chapeau est sur le o. On le lit comme un o : drôle.",
+  "kind": "model",
+  "day": 51,
+  "seconds": 5.25,
+  "heard": "Regarde, le petit chapeau est sur le haut. On le lit comme un haut. Drôle.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PM:054b": {
+  "file": "parcours/d2e2fdc4919a2b926629.mp3",
+  "text": "Et voici dans : tu sais déjà le lire ! Il veut dire à l'intérieur.",
+  "kind": "model",
+  "day": 54,
+  "seconds": 4.44,
+  "heard": "Et voici dans \"tu sais déjà le lire\", il veut dire à l'intérieur.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:89be968928": {
+  "file": "parcours/591e71f6ef7fd8e8f926.mp3",
+  "text": "Des lapins sont sur les lits.",
+  "kind": "variant",
+  "day": 54,
+  "seconds": 1.8,
+  "heard": "Des lapins sont sur les lits.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bbaad74801": {
+  "file": "parcours/13c211167fe35925f7c0.mp3",
+  "text": "Des lapins sont sous les lits.",
+  "kind": "sentence",
+  "day": 54,
+  "seconds": 1.72,
+  "heard": "Des lapins sont sous les lits.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:f67203ec3c": {
+  "file": "parcours/7150494ca946628c45ea.mp3",
+  "text": "Des lutins sont sous les lits.",
+  "kind": "variant",
+  "day": 54,
+  "seconds": 1.88,
+  "heard": "Des lutins sont sous les lits.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PM:055b": {
+  "file": "parcours/2ff0fcebde4c487b3312.mp3",
+  "text": "« c'est ». On dit : c'est drôle !",
+  "kind": "model",
+  "day": 55,
+  "seconds": 2.51,
+  "heard": "C'est, on dit, c'est drôle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PM:055": {
+  "file": "parcours/0b932973600b9feb3c5c.mp3",
+  "text": "Voici le petit mot c'est. La petite virgule en haut remplace une lettre. Et devant e, le c se lit",
+  "kind": "model",
+  "day": 55,
+  "seconds": 7.08,
+  "heard": "Voici le petit mot \"sais\". La petite virgule en haut remplace une lettre et devant \"e\", le \"sais\" se lit.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "PMN:056": {
+  "file": "parcours/e1da776701291d21967e.mp3",
+  "text": "Regarde : le petit chapeau est sur le i. On le lit comme un i : dîné.",
+  "kind": "model",
+  "day": 56,
+  "seconds": 5.15,
+  "heard": "Regarde, le petit chapeau est sur le I. On le lit comme un I, dîner.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PMN:059": {
+  "file": "parcours/b482f35521229262f6bd.mp3",
+  "text": "Regarde la fin de ce mot : sur le a, il y a un petit accent. Il ne change pas son chant : on lit voilà.",
+  "kind": "model",
+  "day": 59,
+  "seconds": 6.69,
+  "heard": "Regarde la fin de ce mot. Sur le A, il y a un petit accent. Il ne change pas son chant. On lit \"voilà\".",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:6fef63a74a": {
+  "file": "parcours/67138ae35aea1d4cd0dd.mp3",
+  "text": "Elle a une belle perle.",
+  "kind": "sentence",
+  "day": 63,
+  "seconds": 1.49,
+  "heard": "Elle a une belle perle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PMN:065": {
+  "file": "parcours/6fd74c3f2c7659547c74.mp3",
+  "text": "Regarde : la petite virgule en haut remplace une lettre. On ne dit pas la autruche, on dit l'autruche.",
+  "kind": "model",
+  "day": 65,
+  "seconds": 6.84,
+  "heard": "Regarde, la petite virgule en haut remplace une lettre. On ne dit pas \"la autruche\", on dit \"l'autruche\".",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RW:rose=rose": {
+  "file": "parcours/6fb0e5c44c2b1a477262.mp3",
+  "text": "rose=rose",
+  "kind": "word",
+  "day": 75,
+  "seconds": 1.8,
+  "heard": "rose = rose",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:1509fea698": {
+  "file": "parcours/318d14a70533f3b2c26c.mp3",
+  "text": "Il ne fait pas peur !",
+  "kind": "sentence",
+  "day": 81,
+  "seconds": 1.41,
+  "heard": "Il ne fait pas peur.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:266e069db5": {
+  "file": "parcours/3d7423058dee68b25890.mp3",
+  "text": "Il ne fait pas mal !",
+  "kind": "variant",
+  "day": 81,
+  "seconds": 1.31,
+  "heard": "Il ne fait pas mal.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:70c3a69116": {
+  "file": "parcours/57c73d6871c4595e9228.mp3",
+  "text": "Le feu est dans le livre.",
+  "kind": "sentence",
+  "day": 81,
+  "seconds": 1.72,
+  "heard": "Le feu est dans le livre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9ea7fae162": {
+  "file": "parcours/502f39ac29c2978b13ab.mp3",
+  "text": "Le jeu est dans le livre.",
+  "kind": "variant",
+  "day": 81,
+  "seconds": 1.72,
+  "heard": "Le jeu est dans le livre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a28b07f7f2": {
+  "file": "parcours/3f5020ce488b0f4e8793.mp3",
+  "text": "Il ne fait pas chaud !",
+  "kind": "variant",
+  "day": 81,
+  "seconds": 1.41,
+  "heard": "Il ne fait pas chaud.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:bf4d7f5800": {
+  "file": "parcours/3b5518660ecbbde5bf3b.mp3",
+  "text": "Le feu est dans le lit.",
+  "kind": "variant",
+  "day": 81,
+  "seconds": 1.72,
+  "heard": "Le feu est dans le lit.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RX:fiar": {
+  "file": "parcours/d3fad0d91b6d749d7a3e.mp3",
+  "text": "fiar",
+  "kind": "foil",
+  "day": 82,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RX:fié": {
+  "file": "parcours/f07086a2efee2f7b5f26.mp3",
+  "text": "fié",
+  "kind": "foil",
+  "day": 82,
+  "seconds": 0.84,
+  "problems": []
+ },
+ "RS3:01752b34df": {
+  "file": "parcours/ace51d3f1a94ecd829ae.mp3",
+  "text": "Il aime manger avec les peluches.",
+  "kind": "variant",
+  "day": 83,
+  "seconds": 2.04,
+  "heard": "Il l'aime manger avec les peluches.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "RS3:eec725b8b5": {
+  "file": "parcours/4484c5e5921e7d69aff8.mp3",
+  "text": "Il aime jouer avec les peluches.",
+  "kind": "sentence",
+  "day": 83,
+  "seconds": 1.8,
+  "heard": "Il aime jouer avec les peluches.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:2ec3cb5cb5": {
+  "file": "parcours/f157cc928fa4a2a1e18c.mp3",
+  "text": "Lundi, un chat brun a dormi.",
+  "kind": "sentence",
+  "day": 85,
+  "seconds": 2.51,
+  "heard": "Lundi, un chabrin a dormi.",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "RS3:34b2c72f19": {
+  "file": "parcours/ce6a2073869817e6dddb.mp3",
+  "text": "Mardi, un chat brun a dormi.",
+  "kind": "variant",
+  "day": 85,
+  "seconds": 2.51,
+  "heard": "Mardi, un chabrin a dormi.",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "RS3:858d8f2648": {
+  "file": "parcours/04f7838f98a4ff23f35f.mp3",
+  "text": "Lundi, un chat brun a joué.",
+  "kind": "variant",
+  "day": 85,
+  "seconds": 2.35,
+  "heard": "Lundi, un chabrin a joué.",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PO:3e91170cfd": {
+  "file": "parcours/4e39352f97095b5c8e4a.mp3",
+  "text": "sur la ruche",
+  "kind": "option",
+  "day": 88,
+  "seconds": 1.15,
+  "heard": "Sur la Ruche",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:b4592d65e9": {
+  "file": "parcours/c470e35c7edb911c0bc7.mp3",
+  "text": "sur une quille",
+  "kind": "option",
+  "day": 88,
+  "seconds": 1.23,
+  "heard": "sur une quille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:bcf085fdf8": {
+  "file": "parcours/a5bd6e3e15c7133c5f96.mp3",
+  "text": "sur Paillette",
+  "kind": "option",
+  "day": 88,
+  "seconds": 1.23,
+  "heard": "Sur Payette",
+  "similarity": 0.83,
+  "problems": []
+ },
+ "RS3:4723903308": {
+  "file": "parcours/04b3d300e67754ba2920.mp3",
+  "text": "La chenille est sur la quille.",
+  "kind": "sentence",
+  "day": 88,
+  "seconds": 1.96,
+  "heard": "La chenille est sur la quille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:a8a0f3d00e": {
+  "file": "parcours/41a04e75564317f09719.mp3",
+  "text": "La fille est sur la quille.",
+  "kind": "variant",
+  "day": 88,
+  "seconds": 1.72,
+  "heard": "La fille est sur la quille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d3e1a03472": {
+  "file": "parcours/5a0c811f4cce8b50b8c4.mp3",
+  "text": "La chenille est sous la quille.",
+  "kind": "variant",
+  "day": 88,
+  "seconds": 2.04,
+  "heard": "La chenille est sous la quille.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RX:chanille": {
+  "file": "parcours/6b8c0ae8bb386885c04a.mp3",
+  "text": "chanille",
+  "kind": "foil",
+  "day": 88,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "RX:gorile": {
+  "file": "parcours/ac7d50ff0f4eba9d6563.mp3",
+  "text": "gorile",
+  "kind": "foil",
+  "day": 88,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "RX:soubile": {
+  "file": "parcours/8ee2112b74809fbcdd6b.mp3",
+  "text": "soubile",
+  "kind": "foil",
+  "day": 88,
+  "seconds": 0.99,
+  "problems": []
+ },
+ "RX:soubille": {
+  "file": "parcours/ae711493479b4db7ff79.mp3",
+  "text": "soubille",
+  "kind": "invented",
+  "day": 88,
+  "seconds": 0.99,
+  "problems": []
+ },
+ "RX:gourille": {
+  "file": "parcours/d262e785952013b001c2.mp3",
+  "text": "gourille",
+  "kind": "foil",
+  "day": 88,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "RX:soudille": {
+  "file": "parcours/c7364b6206ce8ce38a6f.mp3",
+  "text": "soudille",
+  "kind": "foil",
+  "day": 88,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "RX:vorile": {
+  "file": "parcours/7ea27fe2023127d1ca97.mp3",
+  "text": "vorile",
+  "kind": "foil",
+  "day": 88,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "RX:vorille": {
+  "file": "parcours/f731875161e0eb67b738.mp3",
+  "text": "vorille",
+  "kind": "invented",
+  "day": 88,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "RX:vourille": {
+  "file": "parcours/2494816ebca4aa8deade.mp3",
+  "text": "vourille",
+  "kind": "foil",
+  "day": 88,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "PM:089": {
+  "file": "parcours/6b90b25796584b84a9fe.mp3",
+  "text": "Après a, e, eu ou ou, le i et le l font aussi un petit son mouillé :",
+  "kind": "model",
+  "day": 89,
+  "seconds": 6.11,
+  "heard": "Après A, E, U ou O, le I et le L font aussi un petit son mouillé.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PM:089b": {
+  "file": "parcours/30a5fa61ebe213ed5284.mp3",
+  "text": "Écoute : paille, feuille, grenouille. On l'écrit avec un l, comme dans orteil, ou avec deux, comme dans abeille : le son ne change pas.",
+  "kind": "model",
+  "day": 89,
+  "seconds": 9.64,
+  "heard": "Écoute, paille, feuilles, grenouille. On l'écrit avec un L comme dans orteils ou avec deux comme dans abeilles. Le son ne change pas.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PM:092b": {
+  "file": "parcours/e929e849bbeb35f6c9d2.mp3",
+  "text": "Dans pompier, o et m se lisent",
+  "kind": "model",
+  "day": 92,
+  "seconds": 3.16,
+  "heard": "Dans \"Pompier\", \"O\" et \"M\" se lisent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PM:092c": {
+  "file": "parcours/d2abeace7d53cd5a394d.mp3",
+  "text": "Devant p et b, on écrit m au lieu de n, mais le son reste le même : « jambe », « tambour ».",
+  "kind": "model",
+  "day": 92,
+  "seconds": 7.16,
+  "heard": "Devant P et B, on écrit M au lieu de N, mais le son reste le même. Jambes, tambours.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "RS3:018eba8996": {
+  "file": "parcours/5482c44dcd2af43a9524.mp3",
+  "text": "Les chats mangent.",
+  "kind": "sentence",
+  "day": 96,
+  "seconds": 1.49,
+  "heard": "Les chats mangent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:7d65a2a8a9": {
+  "file": "parcours/02d1cde8733451eef51f.mp3",
+  "text": "Le chat danse.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 1.57,
+  "heard": "Le chat danse.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:9ec4ba6368": {
+  "file": "parcours/31375a73af5a9e9509fe.mp3",
+  "text": "Les chats chantent.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 1.31,
+  "heard": "Les chats chantent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d9cd4d6f2a": {
+  "file": "parcours/058c983b76b71350f7dd.mp3",
+  "text": "Le chat chante.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 1.41,
+  "heard": "Le chat chante.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RS3:d7e8d95577": {
+  "file": "parcours/13a3fdb7c4eca9c9044c.mp3",
+  "text": "Les chats dansent.",
+  "kind": "variant",
+  "day": 96,
+  "seconds": 1.49,
+  "heard": "Les chats dansent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RX:chanta": {
+  "file": "parcours/ecf427b1441952d42408.mp3",
+  "text": "chanta",
+  "kind": "foil",
+  "day": 96,
+  "seconds": 0.91,
+  "problems": []
+ },
+ "RS3:dd16e41609": {
+  "file": "parcours/cfd42e257ec1b18c732c.mp3",
+  "text": "Le chat mange.",
+  "kind": "sentence",
+  "day": 96,
+  "seconds": 1.49,
+  "heard": "Le chat mange.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "RX:chantène": {
+  "file": "parcours/9f6f0a421592422afb8d.mp3",
+  "text": "chantène",
+  "kind": "foil",
+  "day": 96,
+  "seconds": 1.07,
+  "problems": []
+ },
+ "RS3:c1e52faefc": {
+  "file": "parcours/44b0b1a3b9cb0c67acea.mp3",
+  "text": "Les amis de Paillette vont les chercher.",
+  "kind": "variant",
+  "day": 98,
+  "seconds": 2.04,
+  "heard": "Les amis de paillettes vont les chercher.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "RS3:d5d0c7e6c3": {
+  "file": "parcours/003384a8ffa7e5447bbb.mp3",
+  "text": "Les amis de Paillette partent les chercher.",
+  "kind": "sentence",
+  "day": 98,
+  "seconds": 2.19,
+  "heard": "Les amis de paillettes partent les chercher.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PO:1c5fc804a4": {
+  "file": "parcours/e65e6f33f83bd2ffe6b8.mp3",
+  "text": "elle mélange les mots",
+  "kind": "option",
+  "day": 99,
+  "seconds": 1.31,
+  "heard": "Elle mélange les mots.",
   "similarity": 1.0,
   "problems": []
  }

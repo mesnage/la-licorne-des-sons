@@ -13,11 +13,11 @@ pluie propre trou dodo domino salade malade midi radio maman pantalon danse tant
 cochon lapin sapin matin moulin jardin lutin patin chemin bébé banane bol robe cabane bonbon bouche table arbre crabe
 cravate clé cloche drôle crocodile sable chat lit nid petit pot souris tapis radis loup gare légume grand gros grue
 tigre gant quatre masque moustique roi noir poire voiture étoile bois trois armoire mère père frère chèvre rivière
-fête tête forêt crêpe fenêtre belle mer terre pomme balle patte carotte veste pelle tortue auto jaune chaud autruche
+fête tête forêt crêpe fenêtre belle mer terre balle carotte veste pelle tortue auto jaune chaud autruche
 taupe dent vent menton tente enfant serpent ventre froid lait balai laine reine baleine semaine fontaine grande eau
 beau bateau gâteau chapeau manteau cadeau château maison rose oiseau cousin valise poisson tasse brosse dessin
 casserole cerise citron glace garçon pouce police girafe orange page neige rouge manège nuage plage fromage genou feu
-jeu bleu deux peur fleur jeudi neuf nez panier boulanger goûter lundi parfum montagne agneau peigne araignée course
+jeu bleu peur fleur jeudi neuf nez panier boulanger goûter lundi montagne agneau peigne araignée course
 fille bille famille soleil abeille paille oreille grenouille feuille pain main train bain copain lampe jambe tambour
 pompier chambre trompette photo éléphant dauphin téléphone chien lettre
 '''.split())

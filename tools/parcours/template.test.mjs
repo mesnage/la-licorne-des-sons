@@ -102,15 +102,21 @@ test('real or invented: how many real words varies, the first answer never gives
   assert.ok(firstReal > 0.2 && firstReal < 0.8, 'first is real ' + firstReal);
 });
 
-test('models: day 63 teaches one rule, day 88 shows only words written with i, l, l', () => {
-  const m63 = content.missions[62].model, m88 = content.missions[87];
-  assert.equal(m63.a.filter(k => k.startsWith('PM:')).length, 1, 'one spoken sentence');
-  assert.doesNotMatch(m63.t, /consonne|mer|pareilles/);
-  assert.doesNotMatch(m88.model.t, /soleil/);
-  for (const w of m88.words) assert.match(w.t, /ill/, w.t);
-  // no new spoken line: every model clip is an existing one
-  // the sound is the approved clip, or its long copy once tools/parcours/stretch_sounds.py has run (review p2)
-  assert.deepEqual(m63.a.map(k => k.replace('P:robin:long:', 'P:robin:')), ['PM:063', 'P:robin:e-open', 'RW:belle', 'RW:perle', 'w:veste']);
+test('models: day 63 says when e reads è (and double letters), day 88 shows only « ille », day 89 ail / eil / euil / ouil', () => {
+  // review E1 (A1, A3): the rule is said (« suivi de deux lettres pareilles … ou de deux consonnes »), six words that all
+  // say è; « ille » after a consonant on 88 (card, model and stones), the units with a, e, eu, ou on 89
+  const m63 = content.missions[62], m88 = content.missions[87], m89 = content.missions[88];
+  assert.match(m63.model.t, /deux lettres pareilles/);
+  assert.match(m63.model.t, /deux consonnes, des lettres comme/);
+  assert.match(m63.model.t, /se lisent comme une seule/);
+  assert.ok(m63.words.length <= 6, 'six words at most');
+  for (const w of m63.words) assert.ok(w.ph.split(' ').includes('E'), `${w.t} says è`);
+  assert.equal(m63.title, 'La belle perle');
+  assert.doesNotMatch(m88.model.t, /soleil|paille|abeille/);
+  for (const w of m88.words) assert.ok(w.tiles.some(t => t.g === 'ille'), w.t);
+  assert.ok(content.graphemes.ille && content.graphemes.ille.day === 88);
+  for (const g of ['ail', 'eil', 'euil', 'ouil']) assert.equal(content.graphemes[g]?.day, 89, g);
+  for (const w of m89.words.filter(x => x.t !== 'famille')) assert.ok(w.tiles.some(t => ['ail', 'eil', 'euil', 'ouil'].includes(t.k)), w.t);
 });
 
 test('« vrai mot ? » ≤ 10 % of scored items (days 29–98), random answers in every stop, ≤ 3 equal answers in a row', async () => {
@@ -142,4 +148,97 @@ test('no scored word twice in a mission', () => {
     const words = s.steps.filter(y => y.scored && y.word && y.fmt !== 'F6').map(y => y.word.t.toLowerCase());
     assert.equal(new Set(words).size, words.length, `D${m.day}/${s.seed}: ${words}`);
   }
+});
+
+// ---------- review E1 (/home/claude/final/EDU-PLAN.md): corrections, scenes, rereading, sentences in order ----------
+const E1 = [];
+for (let seed = 1; seed <= 8; seed++) for (const m of content.missions) E1.push({ m, seed, s: buildMission(content, m.day, {}, { seed }) });
+
+test('review E1 (B14): from world 3, 22 steps at most and never the same letter question twice in a row', () => {
+  for (const { m, seed, s } of E1) {
+    if (m.day <= 30) continue;
+    assert.ok(s.steps.length <= 22, `D${m.day} seed ${seed}: ${s.steps.length} steps`);
+    s.steps.forEach((x, i) => {
+      const p = s.steps[i - 1];
+      assert.ok(!(p && x.fmt === 'F1' && p.fmt === 'F1' && !x.fw && !p.fw && x.answer === p.answer), `D${m.day} seed ${seed}: « ${x.answer} » twice`);
+    });
+  }
+});
+
+test('review E1 (A1): from mission 63 « e » is never a wrong card for the sound è (nor è for e)', () => {
+  const open = o => /e-open/.test([o.audio].flat().join(' '));
+  for (const { m, seed, s } of E1) for (const x of s.steps.filter(y => y.fmt === 'F1' && !y.fw)) {
+    const day = x.stop === 'warm' ? m.day - 1 : m.day;
+    if (day < 63) continue;
+    const ans = x.options.find(o => o.id === x.answer), ids = x.options.map(o => o.id);
+    if (open(ans)) assert.ok(!ids.includes('e'), `D${m.day} seed ${seed}: ${ids}`);
+    if (x.answer === 'e') assert.ok(!x.options.some(open), `D${m.day} seed ${seed}: ${ids}`);
+  }
+});
+
+test('review E1 (B9): from world 3 a sentence with pictures is always a scene (one element changed), never single-word pictures', () => {
+  let scenes = 0;
+  for (const { m, s } of E1) for (const x of s.steps.filter(y => y.fmt === 'F8P')) {
+    if (m.day <= 30) continue;
+    assert.ok(x.sentence.scene, `D${m.day}: « ${x.sentence.t} » without a scene`);
+    assert.equal(x.options.length, 3);
+    scenes++;
+  }
+  assert.ok(scenes > 500, `${scenes} scenes`);
+  // M97 #20 and M98: the letter is IN the book, the page AND its place on every option
+  const sc = t => content.missions.flatMap(x => x.story).find(y => y.t === t).scene;
+  assert.ok(sc('Elle est dans un livre ?').ok.includes('✉️') && sc('Elle est dans un livre ?').ok.includes('📖'));
+  for (const t of ['Une page est dans la prairie.', 'Une page est dans la rivière.']) for (const p of [sc(t).ok, ...sc(t).foils]) assert.ok(p.includes('📄'), t);
+});
+
+test('review E1 (A4): -ent is tested by one or several, and « il chante » / « ils chantent » sound the same (hk)', () => {
+  const m96 = content.missions[95];
+  const t = s => m96.story.find(x => x.t === s);
+  assert.ok(t('Les chats mangent.')?.scene && t('Le chat mange.')?.scene);
+  assert.equal(t('Les chats mangent.').hk.split(' | ').pop(), t('Le chat mange.').hk.split(' | ').pop(), 'mangent = mange');
+  for (const x of content.missions.flatMap(y => y.words).filter(w => /ent$/.test(w.t) && w.skills.includes('ent_verb'))) assert.ok(!/A~$/.test(x.hk), `${x.t}: ${x.hk}`);
+  for (const { s } of E1.filter(x => x.m.day === 96)) assert.ok(!s.steps.some(x => x.fmt === 'F1' && x.stop === 'new'), 'no oin / ien in the -ent lesson');
+});
+
+test('review E1 (B10, B12): « Je relis » in the sentence, fluency and book missions; a sentence put in order in 13, 25, 32, 48, 68', () => {
+  for (const { m, seed, s } of E1) {
+    const re = s.steps.filter(x => x.fmt === 'REREAD');
+    if (m.kind === 'FLUENCY' || (m.kind === 'SENTENCE' && m.day >= 25)) {
+      assert.equal(re.length, 1, `D${m.day}`);
+      assert.deepEqual(re[0].phases, ['listen', 'together', 'alone']);
+      assert.deepEqual(re[0].pages.map(p => p.t), m.story.map(p => p.t), `D${m.day}: its whole text`);
+    }
+    if (m.kind === 'BOOK' && m.day > 14) {
+      const prev = content.missions.filter(x => x.kind === 'BOOK' && x.day < m.day).pop();
+      assert.equal(re[0]?.book, prev.day, `D${m.day} rereads book ${prev.day}`);
+      assert.ok(s.steps.indexOf(re[0]) < s.steps.findIndex(x => x.fmt === 'BOOK'), 'before the new book');
+    }
+    for (const x of re) assert.ok(!x.scored && x.pages.every(p => p.a), `D${m.day}`);
+    const order = s.steps.filter(x => x.order);
+    assert.equal(order.length, [13, 25, 32, 48, 68].includes(m.day) ? 1 : 0, `D${m.day} seed ${seed}: sentence in order`);
+    for (const x of order) {
+      assert.ok(!s.steps.some(y => y !== x && y.sentence?.t === x.sentence.t && y.fmt !== 'REREAD'), `D${m.day}: the ordered sentence is not read again`);
+      assert.ok(x.answer.length >= 3 && x.answer.length <= 6);
+      assert.ok(x.answer.every(w => !/[.!?]/.test(w)), 'no punctuation on the stones');
+    }
+  }
+});
+
+test('review E1 (A2, A5, A6, B13): decodable M85, analysed little words, no « Tu sais lire », accents explained once', () => {
+  const all = content.missions.flatMap(m => [...m.words, ...m.pseudo]);
+  assert.ok(!all.some(w => w.tiles.some(t => t.g === 'um')), 'um is never taught');
+  assert.ok(!content.missions[84].story.some(s => /parfum|ours/.test(s.t)));
+  assert.doesNotMatch(content.missions[35].model.t, /d'un coup|reconnaît/);
+  assert.match(content.missions[53].model.t, /tu sais déjà le lire/);
+  assert.ok(!content.missions[53].words.some(w => w.t === "c'est") && content.missions[54].words.some(w => w.t === "c'est"), "c'est on 55");
+  for (const m of content.missions) assert.doesNotMatch(m.narr.t, /Tu sais lire/, `D${m.day}`);
+  assert.match(content.missions[99].narr.t, /tu as lu le Grand Livre avec Paillette/);
+  assert.match(content.missions[81].model.t, /Dans mer et dans fier, on entend le r/);
+  assert.match(content.missions[91].model.t, /se lisent \/an\/.*se lisent \/on\//);
+  for (const [d, g] of [[31, 'pâté'], [38, 'flûte'], [51, 'drôle'], [56, 'dîné'], [59, 'voilà'], [65, "l'autruche"]]) {
+    assert.equal(content.missions[d - 1].note?.show, g, `D${d}`);
+    for (const { s } of E1.filter(x => x.m.day === d && x.seed === 1)) assert.ok(s.steps.some(x => x.fmt === 'MODEL' && x.note), `D${d} explains ${g}`);
+  }
+  // models of 1-3: the isolated sound is short (0.3 s): no « chante avec elle », no « sans s'arrêter »
+  for (const d of [1, 2, 3]) assert.doesNotMatch(content.missions[d - 1].model.t, /chante avec elle|sans s'arrêter/);
 });

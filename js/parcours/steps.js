@@ -178,6 +178,9 @@ export function createRenderer(ctx) {
         // tapping the letter repeats its sound, but never cuts the teacher's explanation
         big.addEventListener('click', () => { if (!modelDone) return; big.classList.add('pulse'); speak([snd]).then(() => big.classList.remove('pulse')); });
         stim.append(big);
+      } else if (step.model?.show) {
+        // review E1 (B13): the word whose accent or apostrophe is explained, in the reading font
+        stim.append(el('div', 'p-read', `<span class="p-word p-fit">${esc(step.model.show)}</span>`));
       } else if (step.model?.pics?.length) {
         // review p5: a spoken example (the rhyme game's) shows the pictures of its words
         stim.append(el('div', 'p-oral', step.model.pics.map(p => `<span class="p-emoji huge" aria-hidden="true">${p}</span>`).join('')));
@@ -291,6 +294,13 @@ export function createRenderer(ctx) {
       const n = step.answer.length;
       const slots = el('div', 'p-slots'); slots.style.setProperty('--n', n);
       step.answer.forEach(() => slots.append(el('span', 'p-slot')));
+      // review E1 (B12): a sentence put in order — word stones: the boxes and stones take the width of their word
+      // (inline sizes, so the dictation's stylesheet is unchanged); the lines may wrap on a phone
+      const wordy = !!step.order;
+      if (wordy) {
+        slots.classList.add('p-order'); slots.style.flexWrap = 'wrap'; slots.style.rowGap = '6px';
+        [...slots.children].forEach(x => Object.assign(x.style, { width: 'auto', minWidth: '2.4em', padding: '0 .3em', fontSize: 'clamp(18px, 5.2vw, 30px)' }));
+      }
       const pool = el('div', 'p-pool');
       const placed = [];
       let wipe = 0;
@@ -306,7 +316,7 @@ export function createRenderer(ctx) {
       const row = el('div', 'p-build-row'); row.append(slots, undo);
       stim.append(top, row);
       choices.append(pool);
-      const show = list => [...slots.children].forEach((s, i) => { s.textContent = list[i] || ''; s.classList.toggle('filled', !!list[i]); s.classList.toggle('p-multi', (list[i] || '').length > 1); });
+      const show = list => [...slots.children].forEach((s, i) => { s.textContent = list[i] || ''; s.classList.toggle('filled', !!list[i]); s.classList.toggle('p-multi', !wordy && (list[i] || '').length > 1); });
       const refresh = () => {
         show(placed.map(p => p.g));
         pool.querySelectorAll('button').forEach(b => { b.disabled = placed.some(p => p.id === Number(b.dataset.id)); });
@@ -314,6 +324,7 @@ export function createRenderer(ctx) {
       };
       step.tiles.forEach(t => {
         const b = el('button', 'p-stone', esc(t.g)); b.type = 'button'; b.dataset.id = t.id;
+        if (wordy) Object.assign(b.style, { minWidth: 'auto', maxWidth: 'none', flex: '0 0 auto', padding: '0 .4em', fontSize: 'clamp(20px, 5.6vw, 30px)' });
         b.addEventListener('click', () => {
           if (placed.length >= step.answer.length || slots.classList.contains('shown')) return;
           placed.push(t); refresh(); if (t.s) speak([t.s]);
@@ -369,6 +380,45 @@ export function createRenderer(ctx) {
       enableLater(check, 3000); enableLater(go, 3000);
       speak([prompts.ui_read]);
       return { replay: () => speak([prompts.ui_read]) };
+    },
+    /** Review E1 (B10): « Je relis ». The whole short text is on the screen; three readings, never timed: the voice
+     * reads it (each line lit while it is said), then line by line with a pause to say it again together, then she
+     * reads it alone (no voice: « J'ai essayé »). A book's previous book is only reread alone. */
+    REREAD(step) {
+      const box = el('div', 'p-book p-reread');
+      box.innerHTML = step.pages.map((p, i) => `<p class="p-book-page p-reread-line" data-i="${i}">${esc(p.t)}</p>`).join('');
+      stim.append(box);
+      const lines = [...box.querySelectorAll('.p-reread-line')];
+      const size = step.pages.length > 5 ? 'clamp(17px, 4.4vw, 26px)' : step.pages.length > 2 ? 'clamp(19px, 5vw, 30px)' : 'clamp(22px, 6vw, 34px)';
+      lines.forEach(n => Object.assign(n.style, { fontSize: size, margin: '.12em 0', padding: '.05em .35em', borderRadius: '.4em', transition: 'background .2s' }));
+      const light = i => lines.forEach((n, k) => { n.style.background = k === i ? 'rgba(255, 214, 102, .6)' : ''; });
+      const say = { listen: prompts.reread_listen, together: prompts.reread_together, alone: step.book ? prompts.reread_book : prompts.reread_alone };
+      const words = p => p.t.split(/\s+/).length;
+      let phase = 0, turn = 0;
+      const play = async () => {
+        const my = ++turn, kind = step.phases[phase], last = phase === step.phases.length - 1;
+        actions.replaceChildren(); light(-1);
+        const go = continueButton(kind === 'alone' ? 'J’ai essayé' : last ? 'On continue' : 'On relit', () => { phase++; if (phase < step.phases.length) play(); else ctx.next(); });
+        go.disabled = true;
+        const live = () => my === turn && current === step && stim.isConnected;
+        if (kind === 'alone') {
+          // her own reading: the voice is quiet; the arrow wakes up after about a second a word
+          enableLater(go, Math.min(12000, 2500 + step.pages.reduce((t, p) => t + words(p), 0) * 700));
+          speak([say.alone]);
+          return;
+        }
+        if (!await speak([say[kind], 400]) || !live()) return;
+        for (const [i, p] of step.pages.entries()) {
+          light(i);
+          if (!await speak([p.a]) || !live()) return;
+          // together: a pause to say the line again with the voice still in her ears
+          if (kind === 'together') { await speak([600 + words(p) * 550]); if (!live()) return; }
+          else await speak([350]);
+        }
+        light(-1); go.disabled = false; go.classList.add('p-ready');
+      };
+      play();
+      return { replay: () => play() };
     },
     BOOK(step) {
       let page = 0;

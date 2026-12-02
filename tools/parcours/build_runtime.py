@@ -264,7 +264,9 @@ from collections import Counter
 _pic_count = Counter(EMOJI.values())
 # pictures that name one thing only (🐮 is « vache » and « veau »: never a foil)
 # never a foil picture: words a five-year-old does not name that way (🫏 is « un âne », 👾 an alien) or rare (review p1)
-NOT_FOILS = {'mule', 'monstre', 'tablier', 'peigne', 'araignée', 'radis', 'opération', 'mouchoir', 'marin'}
+NOT_FOILS = {'mule', 'monstre', 'tablier', 'peigne', 'araignée', 'radis', 'opération', 'mouchoir', 'marin',
+             # review E1 (B14): pictures a five-year-old cannot name (a verb, an adjective, a colour, a rail, a table cloth)
+             'briller', 'pareil', 'rail', 'nappe', 'brun'}
 PIC_POOL = sorted(w for w in EMOJI if _pic_count[EMOJI[w]] == 1 and phonemes(w) and ' ' not in w and '-' not in w and w not in NOT_FOILS)
 
 def pic_foils(w, skill):
@@ -308,11 +310,19 @@ def say_sentence(text, kind='sentence'):
     return need('PS3:' + h(text), text, kind)
 
 from content_variants import VARIANTS
+from content_w1_w2 import FW_REV
+from content_w5_w7 import NOTES
 from content_scenes import SCENES, PIC_FOILS
 
 def sentence_key(text):
-    """What a sentence sounds like, word by word (two options with the same key would sound the same)."""
-    return ' | '.join(V._sound(t) for t in V.tokens(text.replace('+', '')))
+    """What a sentence sounds like, word by word (two options with the same key would sound the same).
+    Review E1 (A4): a verb in -ent is heard without its ending (« chantent » = « chante »: S A~ t, not S A~ t A~), so
+    « Il chante. » and « Ils chantent. » have the same key; a written « + » or any -ent word that is not in
+    validate.ENT_NOUNS (dent, vent, lentement…) is such a verb (validate.py makes every story sentence say which)."""
+    def verb(t):
+        b = strip(t.rstrip('+')).lower()
+        return t.endswith('+') or (b.endswith('ent') and len(b) > 4 and b not in V.ENT_NOUNS)
+    return ' | '.join(V._sound(t.rstrip('+') + '+' if verb(t) else t) for t in V.tokens(text))
 
 
 
@@ -341,6 +351,22 @@ prompts = {
  'f3_morceau': "Touche chaque son et dis-le. Puis dis le petit morceau entier, et écoute pour vérifier.",
  'f3_syl_morceau': "Lis ce petit morceau de mot. Un de ses sons ne chante pas tout seul : on le lit d'un coup. Touche-le, dis-le, puis écoute pour vérifier.",
  'f6_morceau': "Écoute ce petit morceau de mot. Construis-le avec les pierres, dans l'ordre.",
+ # review E1 (B12): a sentence heard, its written words put in order (sentence-level encoding, M13, 25, 32, 48, 68)
+ 'f6_order': "Écoute la phrase. Range les mots dans l'ordre, avec les pierres.",
+ # review E1 (B10): « Je relis » (never timed): listen, read together, then alone; a book first rereads the last one
+ 'reread_listen': "Écoute bien l'histoire, et suis les mots des yeux.",
+ 'reread_together': "Maintenant, on lit ensemble : répète chaque phrase.",
+ 'reread_alone': "À toi de la relire toute seule, sans te presser. Puis touche la flèche.",
+ 'reread_book': "Tu te souviens du livre d'avant ? Relis-le toute seule, sans te presser. Puis touche la flèche.",
+ # review E1 (C15): the revisions are a moment of the story (never « atelier » nor « réviser » to the child): the Lumis
+ # of her world want to play again; how many turns are left; the ending; a neutral recall of a word of the day
+ 'rev_w1': "Les Lumis de la prairie veulent rejouer avec toi !", 'rev_w2': "Les Lumis de la forêt veulent rejouer avec toi !",
+ 'rev_w3': "Les Lumis de la rivière veulent rejouer avec toi !", 'rev_w4': "Les Lumis des montagnes veulent rejouer avec toi !",
+ 'rev_w5': "Les Lumis du village veulent rejouer avec toi !", 'rev_w6': "Les Lumis de la bibliothèque veulent rejouer avec toi !",
+ 'rev_w7': "Les Lumis du château veulent rejouer avec toi !",
+ 'rev_two': "Deux petits tours avec eux, et ta pierre devient verte.", 'rev_one': "Encore un petit tour, et ta pierre devient verte.",
+ 'rev_end1': "Bravo ! Encore un tour avec les Lumis, et ta pierre sera verte.", 'rev_end2': "Ta pierre est verte ! Les Lumis te disent merci.",
+ 'rev_vocab': "Tu te souviens de ce mot ? Écoute-le, puis touche son image.",
  'f4': "Lis le mot. Puis touche l'image qui va avec.",
  'f5': "Lis le mot. Puis écoute les trois boutons, et touche celui qui dit ce mot.",
  'f6': "Écoute le mot. Construis-le avec les pierres, dans l'ordre.",
@@ -391,6 +417,9 @@ UI_PROMPTS = {
 # strategies, openings) belong here with a fallback to an existing line.
 OPTIONAL = {
  'nosound': None,      # played only when the sound fails (« pas de son » screen)
+ # review E1: new instructions never lock a mission before the Mac records them (the dictation's line until then)
+ 'f6_order': 'f6', 'reread_listen': 'story', 'reread_together': None, 'reread_alone': None, 'reread_book': None,
+ **{f'rev_w{i}': None for i in range(1, 8)}, 'rev_two': None, 'rev_one': None, 'rev_end1': 'praise1', 'rev_end2': 'praise5', 'rev_vocab': None,
  **{k: None for k in UI_PROMPTS},
 }
 _dup = set(prompts) & set(UI_PROMPTS)
@@ -453,7 +482,7 @@ for m in V.MISSIONS:
         key = next((t for t in reversed(toks) if strip(t).lower() in bank and EMOJI.get(strip(t).lower())), None)
         # book pages are read with an adult: no wrong versions; the others have two (content_variants.py)
         vs = [] if m['kind'] == 'BOOK' else VARIANTS[clean]
-        story.append({'t': clean, 'a': say_sentence(clean), 'tokens': toks, 'hk': sentence_key(clean),
+        story.append({'t': clean, 'a': say_sentence(clean), 'tokens': toks, 'hk': sentence_key(s),
                       'pic': EMOJI.get(strip(key).lower()) if key else None, 'picWord': strip(key).lower() if key else None,
                       # « read the sentence, touch the scene »: authored pictures where the foils change one word
                       'scene': ({'ok': SCENES[clean][0], 'foils': list(SCENES[clean][1])} if clean in SCENES else None),
@@ -559,7 +588,13 @@ for m in V.MISSIONS:
         # review p10: authored « vrai mot ? » items (M30), the same on every seed (session.js f9Plan)
         **({'f9': [{'t': x, 'real': x not in m['pseudo']} for x in m['f9']]} if m.get('f9') else {}),
         'fw': [{'t': x['t'], 'a': say_sentence(x['t'], 'oral'), 'gap': re.sub(r'(?<![\w])' + re.escape(x['answer']) + r'(?![\w])', '___', x['t'], count=1),
-                'answer': x['answer'], 'options': x['options']} for x in m.get('fw') or []], 'narr': narr, 'q': q, 'options': options,
+                'answer': x['answer'], 'options': x['options']} for x in m.get('fw') or []],
+        # review E1 (B13): an accent or the apostrophe explained where first read (content_w5_w7.NOTES)
+        **({'note': {'show': NOTES[d][0], 't': NOTES[d][1], 'a': spoken(NOTES[d][1], 'PMN:%03d' % d, 'model')}} if d in NOTES else {}),
+        # review E1 (C17): gap sentences for the revisions only (content_w1_w2.FW_REV)
+        **({'fwRev': [{'t': t, 'a': say_sentence(t, 'oral'), 'gap': re.sub(r'(?<![\w])' + re.escape(ans) + r'(?![\w])', '___', t, count=1),
+                       'answer': ans, 'options': [ans, *others]} for t, ans, others in FW_REV[d]]} if d in FW_REV else {}),
+        'narr': narr, 'q': q, 'options': options,
         # hook: today's problem in one sentence (for the opening ritual; text only, no clip yet); qtype: literal,
         # inference or vocabulary (what the story question checks)
         'hook': m['hook'], 'qtype': m['qtype'], 'hookAudio': spoken(m['hook'], 'PK:%03d' % d, 'hook'),
@@ -604,6 +639,11 @@ for sk, day in SKILL_DAY.items():
             # the consonant inside a syllable (« pa »): a stop is never heard alone (F1, the model, the letter's button)
             GRAPHEMES[shown]['syl'] = 'SY:' + shown + 'a'
             GRAPHEMES[shown]['stop'] = shown in STOPS
+            # review E1 (C17): from world 3 a stop is also heard with o, i, u (« bo », « di », « pu »: « ba » among da / pa
+            # came back 26 times): the recorded syllables of the main game
+            alt = {v: 'SY:' + shown + v for v in 'oiu' if 'SY:' + shown + v in MANIFEST}
+            if alt and shown in STOPS:
+                GRAPHEMES[shown]['sylAlt'] = alt
 
 SWORLDS = V.STORIES_V2.WORLDS
 if [SWORLDS[i + 1]['habitat'] for i in range(len(V.WORLDS))] != ['meadow', 'forest', 'jungle', 'ice', 'beach', 'peluches', 'fairy']:

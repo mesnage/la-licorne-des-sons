@@ -27,7 +27,7 @@ VOWELS = {'a', 'i', 'o', 'y', 'u', 'e', 'E', '@', '2', 'O~', 'A~', 'E~'}
 ANY_VOWEL = ['a', 'i', 'o', 'u', 'é', 'ou', 'on', 'an', 'in', 'eu', 'oi', 'è']
 ANY_CONS = ['l', 'r', 'm', 'n', 's', 'f', 'ch', 'v', 'p', 't', 'j', 'd', 'c', 'b', 'g']
 # tiles that say two sounds: the classic misreading (« travail » read « traval », « roi » read « ro »)
-MULTI_SUBS = {'ail': ['al', 'a', 'ol'], 'aill': ['all', 'a'], 'eil': ['el', 'é', 'eul'], 'eill': ['ell', 'é'], 'ill': ['l', 'i'],
+MULTI_SUBS = {'ail': ['al', 'a', 'ol'], 'aill': ['all', 'a'], 'eil': ['el', 'é', 'eul'], 'eill': ['ell', 'é'], 'ill': ['l', 'i'], 'ille': ['ile', 'ie'], 'ouill': ['oull', 'ou'], 'euill': ['eull', 'eu'], 'ouil': ['oul', 'ou'], 'euil': ['eul', 'eu'],
               'll': ['l'], 'oi': ['a', 'o', 'ou'], 'oin': ['on', 'in', 'oi'], 'ien': ['in', 'on', 'i']}
 RUDE = {'cul', 'con', 'caca', 'pipi', 'pute', 'merde', 'bite', 'zizi', 'nul', 'pet', 'pue', 'chier', 'cucul', 'pine',
         'conne', 'zob', 'nichon', 'teub', 'foutre', 'salope', 'pédé', 'gouine', 'nègre', 'chatte', 'pisse', 'pipe',

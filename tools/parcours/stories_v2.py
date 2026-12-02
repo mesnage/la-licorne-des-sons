@@ -171,22 +171,20 @@ WORLDS = {
     spine=("Au château des licornes, toutes les fenêtres sont noires, le grand bal approche, et le Grand Livre des "
            "licornes, posé dans la grande salle, attend ses dernières pages. La reine accueille Paillette ; chaque Lumi "
            "réveillé allume une fenêtre. Paillette prépare le bal avec Ninon l'araignée championne de course, la "
-           "cuisinière et son copain Martin, la princesse Lison et son tambour, Fanny l'éléphante photographe et le chien "
+           "cuisinière et son copain Momo, la princesse Lison et son tambour, Fanny l'éléphante photographe et le chien "
            "du château. Une lettre retrouvée sous le tapis révèle que le vent a emporté le dernier chapitre du Grand "
            "Livre dans tous les mondes : Lili, Julie, Mimi, Margot et tous les amis en rapportent les pages. À la mission "
-           "99, la gardienne du château lance son défi : pour ranger les pages, il faut lire des mots tout neufs, et "
+           "99, la reine, gardienne du Grand Livre, lance son défi : pour ranger les pages, il faut lire des mots tout neufs, et "
            "c'est l'enfant qui lit, car Paillette ne parle que licorne. "
            "À la mission 100, Momo et Paillette remettent les pages, une lumière jaillit, les Lumis des sept mondes "
-           "tourbillonnent autour du château, et l'enfant entend qu'elle sait lire."),
-    characters=[('la reine', 'F', "la reine des licornes, qui accueille Paillette"),
+           "tourbillonnent autour du château, l'arbre aux étoiles de la prairie brille de nouveau, et l'enfant entend qu'elle a lu le Grand Livre avec Paillette."),
+    characters=[('la reine', 'F', "la reine des licornes, qui accueille Paillette avec le roi, gardienne du Grand Livre et du grand défi"),
                 ('Lison', 'F', "la petite princesse batteuse, cheffe d'orchestre du bal"),
                 ('Ninon', 'F', "l'araignée championne de course"),
                 ('Fanny', 'F', "l'éléphante photographe"),
-                ('la gardienne', 'F', "la gardienne du château, qui lance le grand défi"),
                 ('la cuisinière', 'F', "qui prépare le festin du bal"),
                 ('le roi', 'M', "qui perd ses lettres"),
                 ('le chien du château', 'M', "champion de cache-cache"),
-                ('Martin', 'M', "le copain de la cuisinière"),
                 ('le pompier en peluche', 'M', "le joueur de tambour")]),
 }
 
@@ -542,7 +540,7 @@ STORIES = {
     home="Inventez chacun un mot de licorne (« fouvani », « lumora ») et dites-le comme une grenouille qui coasse. L'autre doit le répéter exactement."),
  28: dict(
     hook="Aujourd'hui, toutes les lanternes de la forêt vont-elles enfin s'allumer ?",
-    narr='Les sept Lumis chantent, les lanternes brillent. Les grenouilles coassent, Nono danse avec ses piquants. Lulu lit le livre de la forêt : toutes leurs aventures sont dedans ! Le gros chou, tout mou, finit en soupe salée, servie à la louche. Paillette en reprend trois fois : miam ! Le chou est vite fini ! Nina montre la rivière.',   # review p8: the fact the question asks about is told again
+    narr='Les sept Lumis chantent, les lanternes brillent. Les grenouilles coassent, Nono danse avec ses piquants. Lulu lit le livre de la forêt : toutes leurs aventures sont dedans ! Le gros chou, tout mou, finit en soupe salée, servie à la louche. Paillette en reprend trois fois : miam ! Nina trouve une page dorée : elle montre la rivière.',   # review E1 (D19): the golden page; review p8: the fact the question asks about is told again
     q='Pourquoi Paillette reprend-elle trois fois de la soupe ?', a='elle la trouve délicieuse', foils=["elle n'aime pas la soupe", 'elle veut faire rire'],
     qtype='inference', pics={'a': '🥣', 'foils': ['🤢', '🤡']},
     vocab=('une louche', 'une très grande cuillère, pour servir la soupe', DRAWN['louche']),  # repris aux jours 42, 62
@@ -669,10 +667,9 @@ STORIES = {
     home="Choisissez un objet de la pièce et donnez un indice (« il est rond », « il est près de la fenêtre ») ; l'enfant devine. Puis c'est elle qui donne les indices."),
  42: dict(
     hook='Pompon le mouton est malade : pourra-t-il venir à la fête de la cascade ?',
-    narr=('Pompon le mouton a un gros rhume. Julie lui sert une soupe bien chaude avec sa louche, le lion lui '
-          'apporte une prune, et Paillette lui chante une berceuse de licorne. Le lendemain, Pompon est guéri et '
-          'ravi ! Les sept Lumis rejoignent la cascade, qui chante à pleine voix. Un arc-en-ciel montre les '
-          'montagnes.'),
+    narr=('Pompon le mouton a un gros rhume. Julie lui sert une soupe chaude avec sa louche, le lion lui apporte '
+          'une prune, et Paillette lui chante une berceuse. Le lendemain, Pompon est guéri et ravi ! Les sept Lumis '
+          'rejoignent la cascade. À ses pieds, une page dorée montre les montagnes.'),   # review E1 (D19): a golden page ends each book   # review E1 (D19): a golden page ends each world's book
     q='Pourquoi Pompon va-t-il mieux ?', a="ses amis l'ont soigné", foils=['il a beaucoup couru', 'il a dormi dehors'],
     qtype='inference', pics=None,
     vocab=('une berceuse', "une chanson douce, pour s'endormir", '🎶'),  # repris aux jours 67, 68
@@ -689,7 +686,7 @@ STORIES = {
     home="Faites l'écho : vous dites « maman », l'enfant répète tout doucement, comme un écho lointain. Puis « chanter », « enfant », « manger » : on entend « an »."),
  44: dict(
     hook='Le vent a emporté le linge de Maman Marmotte : où est passé le pantalon ?',
-    narr=("Maman Marmotte a étendu son linge après l'averse. Un coup de vent emporte tout ! Paillette court après "
+    narr=("Maman Marmotte a étendu son linge au soleil. Un coup de vent emporte tout ! Paillette court après "
           'les chaussettes et attrape un bonnet avec sa corne. Le pantalon, lui, atterrit sur le dos de Pompon le '
           'mouton. Pompon se regarde et prend la pose : il se trouve très élégant. Tout le monde rit, même '
           "l'écho."),
@@ -790,7 +787,7 @@ STORIES = {
     q="Pourquoi les lapins n'ont-ils plus peur ?", a="c'est Léon, le loup gentil", foils=['le loup est parti', 'Paillette a crié'],
     qtype='inference', pics=None,
     vocab=('emprunter', 'prendre une chose pour un moment, puis la rendre', '🤲'),  # repris aux jours 73, 79
-    home="Jeu du « dans » : l'enfant cache un doudou, vous demandez « Il est dans le placard ? ». Puis c'est elle qui pose les questions. Écoutez les petits mots les, des, dans, c'est."),
+    home="Jeu du « dans » : l'enfant cache un doudou, vous demandez « Il est dans le placard ? ». Puis c'est elle qui pose les questions. Écoutez les petits mots les, des, dans."),
  55: dict(
     hook='Les trois souris ont inventé un nouveau jeu dans le grenier : lequel ?',
     narr=('Dans le grenier, les souris ont fait un toboggan avec un vieux livre. Elles font une partie de '
@@ -803,9 +800,9 @@ STORIES = {
     home="Lisez ou dites un mot de licorne avec une voix de souris toute fine, puis avec une voix de géant. L'enfant choisit la voix la plus drôle."),
  56: dict(
     hook='Ce soir, Léon le loup prépare une surprise pour les amis de la montagne.',
-    narr=('Léon le loup a fait un énorme gâteau avec le sucre des lapins. Pour les remercier, il les invite à un '
-          'festin dans la cabane. Paillette a du gâteau jusque sur la corne ! Soudain, ding, dong ! Les six Lumis '
-          'ont réchauffé toutes les cloches, qui sonnent ensemble. Leur écho annonce le village de la plage.'),
+    narr=('Léon le loup a fait un énorme gâteau avec le sucre des lapins. Il les invite à un festin dans la '
+          'cabane. Paillette a du gâteau jusque sur la corne ! Ding, dong ! Les six Lumis ont réchauffé les '
+          'cloches, qui sonnent ensemble. Dans la neige, une page dorée montre le village de la plage.'),
     q="Qu'a fait Léon avec le sucre ?", a='un énorme gâteau', foils=['une soupe', 'des crêpes'],
     qtype='literal', pics=None,
     vocab=('un festin', 'un très bon et très grand repas, pour faire la fête', '🍽️'),  # repris aux jours 70, 96
@@ -825,8 +822,8 @@ STORIES = {
     hook="Au marché du village, le masque de Margot a disparu : qui l'a pris ?",
     narr=('Au marché, le masque de carnaval de Margot a disparu, entre les mangues et les melons. Paillette mène '
           "l'enquête. Premier indice : le voleur bourdonne. Deuxième indice : il a des ailes. Troisième indice : "
-          'il pique ! Paillette lève la tête : le masque vole tout seul ! Dessous, un tout petit voleur le porte, '
-          'avec un Lumi.'),
+          'il pique ! Paillette lève la tête : le masque vole tout seul ! Dessous, un tout petit moustique le '
+          'porte, bzzz, avec un Lumi.'),
     q='Qui a pris le masque ?', a='un moustique', foils=['le tigre', 'un chat'],
     qtype='inference', pics=None,
     vocab=('une enquête', "une recherche d'indices, pour trouver qui a fait quelque chose", '🕵️'),  # repris aux jours 63, 90, 97
@@ -840,7 +837,7 @@ STORIES = {
     home="Dites « moi », « toi », « roi » : ça rime ! Puis faites le roi Hibou qui voit mal : l'enfant décrit un objet, vous devinez de travers, et elle vous corrige."),
  60: dict(
     hook='La fête de la lumière approche, mais le phare est toujours éteint : que faire ?',
-    narr=('Au carrefour du village, trois rois arrivent dans la même voiture, serrés comme des sardines, en '
+    narr=('Au carrefour, le roi Hibou et deux rois voisins arrivent dans la même voiture, serrés comme des sardines, en '
           "klaxonnant. Ils ont reçu une invitation pour la fête de la lumière. Margot la mouette s'inquiète : "
           'sans le phare, pas de fête ! Paillette compte les Lumis réveillés : trois. Elle promet à Margot de '
           'trouver les autres.'),
@@ -868,17 +865,18 @@ STORIES = {
     vocab=('une cape', 'un grand manteau sans manches, qui vole dans le dos', '🦸'),  # repris aux jours 85, 96
     home="Faites sauter des crêpes imaginaires : à chaque crêpe, l'enfant dit un mot avec « é » ou « è », et vous dites si la crêpe est bien retombée."),
  63: dict(
-    hook='Au marché, la plus belle pomme de Rose la marchande a disparu !',
-    narr=('Au marché, Rose la marchande vend des pommes, des mangues et des carottes. Mais sa plus belle pomme a '
+    # review E1 (A1): the pearl of the title and of the sentence read (« Elle a une belle perle. »)
+    hook='Au marché, la plus belle perle de Rose la marchande a disparu !',
+    narr=('Au marché, Rose la marchande vend des pommes, des mangues et des colliers. Mais la plus belle perle de son collier a '
           "disparu ! Paillette mène l'enquête sous les paniers. Elle entend croquer : c'est Momo, caché sous la "
-          "table, les joues pleines ! Rose rit et lui en donne une autre. Dans le trognon, un Lumi s'étire."),
-    q='Qui a mangé la belle pomme ?', a='Momo le caneton', foils=['Rose la marchande', 'un moustique'],
+          'table, qui croque une pomme, la perle collée sur le bec ! Dans la perle, un Lumi s\'étire.'),
+    q='Qui avait la belle perle ?', a='Momo le caneton', foils=['Rose la marchande', 'un moustique'],
     qtype='inference', pics=None,
     vocab=('croquer', 'mordre dans une chose dure, qui fait crac', '🍏'),  # repris aux jours 78, 83
-    home='Dites « belle », « mer », « perle », « veste » : on entend « è », et pourtant on écrit un e sans accent. Pour chaque mot, croquez dans une pomme imaginaire.'),
+    home='Dites « belle », « perle », « veste », « terre » : on entend « è », et pourtant on écrit un e sans accent, suivi de deux lettres. Cherchez aussi les lettres doubles qui se lisent comme une seule : pomme, balle.'),
  64: dict(
-    hook="Lina la tortue part en vacances à la mer : qu'a-t-elle mis dans son sac ?",
-    narr=('Lina la tortue part en vacances à la mer. Dans son sac, elle met une pelle, une balle et une carotte. '
+    hook="Lina la tortue va à la plage du phare : qu'a-t-elle mis dans son sac ?",
+    narr=("Lina la tortue va à la plage du phare. Dans son sac, elle met une pelle, une balle et une carotte. "
           'Mais Paillette a choisi le sac comme cachette, pour faire une blague ! Le sac est si lourd que Lina '
           "avance encore plus lentement que d'habitude. Elle arrive à la plage le lendemain matin !"),
     q='Pourquoi le sac de Lina est-il si lourd ?', a='Paillette est cachée dedans', foils=['il y a des cailloux', 'la pelle est énorme'],
@@ -889,8 +887,8 @@ STORIES = {
     hook='Une autruche traverse le village plus vite que les voitures : où va-t-elle ?',
     narr=("Zaza l'autruche court plus vite que les voitures, qui klaxonnent. Elle saute sur le toit d'une auto "
           'jaune ! Paillette essaie de la suivre au galop. Elle galope, galope, mais Zaza est trop rapide. '
-          "Paillette s'arrête, toute essoufflée, la langue pendante. Zaza revient en riant : elle portait un Lumi "
-          'au phare, caché sous son aile.'),
+          "Paillette s'arrête, toute essoufflée, la langue pendante. Zaza revient en riant : elle cachait un Lumi "
+          'sous son aile.'),
     q="Pourquoi Paillette s'arrête-t-elle ?", a='elle est fatiguée de courir', foils=['elle a vu un Lumi', 'elle a peur des voitures'],
     qtype='inference', pics=None,
     vocab=('galoper', 'courir très vite, comme un cheval', '🏇'),  # repris aux jours 87, 95
@@ -935,10 +933,9 @@ STORIES = {
     home="Faites semblant de dormir, un œil ouvert : l'enfant passe sur la pointe des pieds et vous chuchote à l'oreille un mot avec « en » (dent, vent, enfant)."),
  70: dict(
     hook="C'est le soir de la fête de la lumière : le phare va-t-il enfin s'allumer ?",
-    narr=("C'est la fête ! Le roi Hibou arrive en voiture, Biquette bêle de joie, et Margot est la cheffe "
-          "d'orchestre. Paillette monte dans le phare. Les sept Lumis volent comme des étoiles filantes jusqu'à "
-          'la grande lampe, et sa lumière balaie la mer. Les bateaux à voile rentrent au port, et le festin dure '
-          "jusqu'au matin."),
+    narr=("C'est la fête ! Le roi Hibou arrive, et Biquette bêle de joie. Les sept Lumis volent comme des étoiles "
+          "filantes jusqu'à la lampe du phare, qui balaie la mer. Les bateaux à voile rentrent au port pour le "
+          "festin. Au matin, Margot trouve une page dorée : elle montre une chambre pleine de peluches."),   # review E1 (D19)
     q='Pourquoi les bateaux peuvent-ils rentrer au port ?', a='le phare brille de nouveau', foils=['Momo les pousse', 'le roi les appelle'],
     qtype='inference', pics=None,
     vocab=('une voile', 'un grand tissu accroché au bateau, que le vent pousse pour le faire avancer', '⛵'),  # repris aux jours 74, 98
@@ -1000,7 +997,7 @@ STORIES = {
     q='Pourquoi le poisson saute-t-il hors de la casserole ?', a='il ne veut pas cuire', foils=['il veut voler', 'il a froid'],
     qtype='inference', pics=None,
     vocab=('un chapitre', "une partie d'un livre, avec son titre", '📑'),  # repris aux jours 82, 97
-    home="Dites « poisson », puis « poison » : avec deux s, ça siffle ; avec un s entre deux voyelles, ça bourdonne. Faites deviner d'autres paires (coussin, cousin)."),
+    home="Dites « coussin », puis « cousin » : avec deux s, ça siffle ; avec un s entre deux voyelles, ça bourdonne. Faites deviner d'autres paires (dessert, désert)."),
  77: dict(
     hook='Un garçon dessiné offre une glace à Paillette, mais vite, elle coule !',
     narr=('Léo, un garçon dessiné dans un album, tend sa glace à la cerise hors de la page. Mais dans la chambre, '
@@ -1053,7 +1050,7 @@ STORIES = {
     hook='Momo a sauté dans un livre de recettes : Paillette va-t-elle le retrouver ?',
     narr=('Momo a sauté dans un livre de recettes, au chapitre des gâteaux ! Paillette plonge derrière lui et se '
           'retrouve chez le boulanger. Ça sent le pain chaud. Momo est assis sur le comptoir, du sucre plein le '
-          'bec. Il veut un gâteau au citron, bien acide. Du four sort un Lumi tout doré.'),
+          'bec. Il veut un gâteau au chocolat, pas un gâteau acide ! Du four sort un Lumi tout doré.'),
     q='Comment sait-on que Momo a mangé du sucre ?', a='son bec est tout sucré', foils=['il a mal au ventre', 'il le dit tout haut'],
     qtype='inference', pics=None,
     vocab=('une recette', "l'explication pour préparer un plat, étape par étape", '📝'),  # repris aux jours 91, 96
@@ -1071,7 +1068,7 @@ STORIES = {
     hook="Il reste une dernière place vide sur l'étagère : quel livre va la remplir ?",
     narr=('Grâce à son long cou, Gigi la girafe devient la gardienne des livres trop hauts. Le boulanger apporte '
           'une échelle, Capucine colle les étiquettes, et Paillette tend chaque livre. Les sept Lumis '
-          "s'installent sur l'étagère, et tous les contes se remettent à raconter. Le dernier livre montre le "
+          "s'installent sur l'étagère, et les contes racontent. Dans le dernier livre, une page dorée montre le "
           'château des licornes !'),
     q='Où Paillette va-t-elle aller maintenant ?', a='au château des licornes', foils=['à la plage', 'dans la forêt'],
     qtype='inference', pics=None,
@@ -1079,15 +1076,16 @@ STORIES = {
     home="Faites la girafe : l'enfant tend le cou pour attraper des livres imaginaires tout en haut ; pour chaque livre, elle dit un mot qu'elle sait lire."),
  # ─────────────────────── Monde 7 : Le Château des licornes ───────────────────────
  85: dict(
+    # review E1 (A2, D19): the king and the queen are introduced; Léon (world 2) comes back instead of a new bear; the
+    # sentence read is true in the story (« Lundi, un chat brun a dormi. »)
     hook='Au château des licornes, toutes les fenêtres sont noires : où sont les Lumis ?',
-    narr=('Au château des licornes, les fenêtres sont noires. La reine accueille Paillette, et chacun reçoit son '
-          'invitation pour le bal : on y dansera ! Un ours brun se prépare, très élégant dans sa cape. Mais il '
-          "met trop de parfum : tout le monde éternue, même Paillette ! Un Lumi s'envole du flacon et allume une "
-          'fenêtre.'),
+    narr=('Au château des licornes, les fenêtres sont noires. Le roi et la reine accueillent Paillette avec une '
+          "invitation au grand bal, où l'on dansera ! Léon le loup, très élégant, a mis sa cape à l'envers. Lundi, "
+          "un chat brun a dormi dessus : elle est pleine de poils ! Un Lumi s'en échappe et allume une fenêtre."),
     q="Qu'est-ce qu'un bal ?", a="une fête où l'on danse", foils=['un très grand repas', "une course d'animaux"],
     qtype='vocabulary', pics=None,
     vocab=('un bal', "une grande fête où l'on danse", '💃'),  # repris aux jours 95, 96
-    home="Lisez ou dites les jours de la semaine en commençant par lundi, avec une voix d'ours. L'enfant lève la main quand elle entend « un » (lundi, brun, parfum)."),
+    home="Lisez ou dites les jours de la semaine en commençant par lundi, avec une voix de loup. L'enfant lève la main quand elle entend « un » (lundi, brun, chacun)."),
  86: dict(
     hook='Du haut de la tour, Paillette aperçoit un agneau tout seul sur la montagne !',
     narr=('Du haut de la tour du château, Paillette voit une montagne magnifique et un lac, où navigue une '
@@ -1100,8 +1098,8 @@ STORIES = {
     home="Cherchez « gn » dans des mots que vous dites ensemble : montagne, peigne, agneau, champignon. L'enfant dit « gn » en plissant le nez."),
  87: dict(
     hook="Dans la cour du château, c'est la grande course des animaux : qui va gagner ?",
-    narr=("Dans la cour du château, les animaux font une course. Paillette galope très vite… mais à l'envers ! "
-          "L'ours brun s'ennuie et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'araignée court sur "
+    narr=("Dans la cour du château, les animaux font une course. Paillette galope très vite… mais dans le mauvais sens ! "
+          "Léon le loup s'ennuie et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'araignée court sur "
           'ses huit pattes et arrive la première. La reine lui donne une médaille, que Ninon porte comme une '
           'couronne.'),
     q='Pourquoi Paillette ne gagne-t-elle pas ?', a='elle part du mauvais côté', foils=['elle est trop lente', "elle s'est endormie"],
@@ -1109,20 +1107,20 @@ STORIES = {
     vocab=('une médaille', "un petit rond de métal qu'on reçoit quand on a gagné", '🏅'),  # repris aux jours 93, 96
     home="Faites une course de doigts sur la table, comme Ninon l'araignée : à chaque pas de doigt, un morceau de mot (a-rai-gnée, cham-pi-gnon)."),
  88: dict(
-    hook='Les abeilles du château ne bourdonnent plus : que leur arrive-t-il ?',
-    narr=("Dans le jardin du château, les abeilles ne bourdonnent plus autour de la ruche, et leurs pattes n'ont "
-          "plus de pollen. Paillette tend l'oreille, tout près de la ruche : ça ronfle ! Elle glisse une goutte "
-          'de miel par la porte. Un Lumi gourmand se réveille, et les abeilles repartent au travail.'),
-    q='Pourquoi les abeilles ne bourdonnaient-elles plus ?', a='un Lumi ronflait dedans', foils=['elles étaient malades', 'il faisait trop froid'],
-    qtype='inference', pics=None,
+    # review E1 (A3): the day of « ille » (fille, bille, quille, chenille); Lou plays before she loses her marble (90)
+    hook='Près de la ruche, Lou joue aux quilles : Paillette peut-elle jouer aussi ?',
+    narr=('Près de la ruche, où bourdonnent les abeilles pleines de pollen, Lou, la fille de la jardinière, joue '
+          'aux quilles avec une bille. Une chenille grimpe sur une quille pour mieux voir. Paillette lance la '
+          'bille… et c\'est elle qui tombe, comme une quille ! Dans la ruche, un Lumi gourmand se réveille.'),
+    q='Où la chenille grimpe-t-elle ?', a='sur une quille', foils=['sur la ruche', 'sur Paillette'],
+    qtype='literal', pics=None,
     vocab=('une ruche', 'la maison des abeilles, où elles fabriquent le miel', '🍯'),  # repris aux jours 89, 90
-    home='Bourdonnez comme les abeilles, puis dites ensemble « abeille », « oreille », « soleil » : écoutez la même fin, « eil ».'),
+    home="Jouez aux quilles avec des bouteilles vides : à chaque quille tombée, l'enfant dit un mot avec « ille » (fille, bille, quille, chenille)."),
  89: dict(
     hook='Au bord du bassin, toute une famille de grenouilles fait la sieste : chut !',
-    narr=('Au bord du bassin du château, une famille de grenouilles fait la sieste au soleil, près de la ruche '
+    narr=('Au bord du bassin, une famille de grenouilles fait la sieste au soleil, près de la ruche '
           "qui bourdonne. Paillette veut se rafraîchir au jet d'eau, sur la pointe des pieds. Mais le jet d'eau "
-          'lui arrose le museau ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent, '
-          'puis se rendorment.'),
+          'lui arrose le museau, comme une averse ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent.'),
     q='Pourquoi Paillette sursaute-t-elle ?', a="le jet d'eau l'arrose", foils=['une grenouille saute', 'elle entend un loup'],
     qtype='literal', pics=None,
     vocab=('arroser', "verser de l'eau sur quelque chose, comme sur les fleurs", '🚿'),  # repris aux jours 94, 95
@@ -1139,11 +1137,11 @@ STORIES = {
     home="Cachez un petit objet sous un coussin et donnez deux indices. L'enfant mène l'enquête, puis dit un mot avec « ill » (bille, fille, famille)."),
  91: dict(
     hook='Dans les cuisines du château, il faut beaucoup de pain pour le festin du bal !',
-    narr=('Dans la cuisine du château, la cuisinière prépare une tarte au citron, très acide. Son copain Martin '
+    narr=('Dans la cuisine du château, la cuisinière prépare une tarte au citron, très acide. Son copain Momo '
           'suit la recette et fabrique une grosse boule de pâte à pain. Paillette veut aider : elle pose ses '
-          'sabots dans la pâte… et reste collée ! Martin tire, la cuisinière rit, et Paillette sort, un Lumi sur '
+          'sabots dans la pâte… et reste collée ! Momo tire, la cuisinière rit, et Paillette sort, un Lumi sur '
           'le nez.'),
-    q='Qui fabrique la boule de pâte à pain ?', a='Martin', foils=['la cuisinière', 'Paillette'],
+    q='Qui fabrique la boule de pâte à pain ?', a='Momo', foils=['la cuisinière', 'Paillette'],   # review E1 (D19): Momo comes back in world 7
     qtype='literal', pics=None,
     vocab=('une cuisinière', 'une femme qui prépare les repas', '👩\u200d🍳'),  # repris aux jours 96, 97
     home="Lisez ou dites « pain », « main », « train » : trois mots qui finissent par le même son. L'enfant pétrit une boule de pâte imaginaire à chaque mot en « in »."),
@@ -1187,10 +1185,11 @@ STORIES = {
     home='Cachez un doudou « dans un coin », « loin » ou « tout près », puis dites ensemble « coin », « loin », « chien », « bien ».'),
  96: dict(
     hook="Ce soir, c'est le grand bal du château : tout le monde est prêt ?",
-    narr=('Dans la grande salle, le bal est magnifique ! Les enfants chantent, Ninon danse avec sa médaille, et '
-          "la cuisinière apporte le festin de sa recette secrète. Lison, en cape, est la cheffe d'orchestre. "
-          "Paillette tourbillonne si vite qu'elle manque de renverser la reine. Le dernier Lumi allume la "
-          'dernière fenêtre !'),
+    # review E1 (A4): the cats of the sentences read (« Le chat mange. » / « Les chats mangent. »)
+    narr=('Le bal est magnifique ! Les enfants chantent, Ninon danse avec sa médaille, et '
+          "la cuisinière apporte le festin de sa recette secrète. Les chats mangent les miettes, et le petit chat "
+          "mange tout seul. Lison, en cape, dirige l'orchestre. Paillette tourbillonne et manque de renverser la "
+          'reine. Le dernier Lumi allume la dernière fenêtre !'),
     q='Combien de fenêtres du château sont allumées ?', a='toutes les fenêtres', foils=['une seule fenêtre', 'aucune fenêtre'],
     qtype='inference', pics=None,
     vocab=('tourbillonner', 'tourner sur soi-même, très vite, comme une toupie', '🌀'),  # repris aux jours 98, 100
@@ -1217,20 +1216,23 @@ STORIES = {
     home="Racontez ensemble le voyage de Paillette : chacun dit un monde à tour de rôle (la prairie, la forêt, la rivière…) et un ami qu'on y a rencontré."),
  99: dict(
     hook='Pour ouvrir le Grand Livre, il faut lire des mots tout neufs !',
-    narr=("Le lendemain, la gardienne du château accueille Paillette avec un clin d'œil. Immobile devant le Grand "
-          'Livre, elle lance un défi : pour y ranger les pages rapportées, il faut lire des mots tout neufs. '
-          'Paillette fait semblant de lire, mais elle ne sait dire que des mots de licorne ! Alors elle se tourne '
-          'vers toi.'),
-    q='Pourquoi Paillette a-t-elle besoin de toi ?', a='elle ne sait pas lire', foils=['elle a perdu la clé', 'elle a sommeil'],
+    # review E1 (D19): the queen is the guardian of the Grand Livre (no new « gardienne »); after 98 missions Paillette
+    # does not « only speak unicorn »: she mixes all the unicorn words she has read
+    narr=("Le lendemain, la reine, gardienne du Grand Livre, accueille Paillette avec un clin d'œil. Elle lance un "
+          'défi : pour y ranger les pages rapportées, il faut lire des mots tout neufs. Paillette, immobile, fait '
+          "semblant de réfléchir… mais elle a lu tant de mots de licorne qu'elle les mélange tous ! Elle se "
+          'tourne vers toi.'),
+    q='Pourquoi Paillette a-t-elle besoin de toi ?', a='elle mélange les mots', foils=['elle a perdu la clé', 'elle a sommeil'],
     qtype='inference', pics=None,
     vocab=('un défi', "une chose difficile qu'on essaie de réussir", '🏆'),  # repris aux jours 100 ; et dans LINES
     home="Jeu des mots tout neufs : dites un mot inventé en sons séparés (« ro… mi… la »), l'enfant les assemble. Applaudissez chaque essai, même raté, puis échangez les rôles."),
  100: dict(
     hook="Aujourd'hui, Paillette et Momo remettent les pages dans le Grand Livre !",
-    narr=("La gardienne ouvre la porte. Paillette sort de l'enveloppe les pages rapportées, et Momo les place "
-          "dans le Grand Livre. Une lumière jaillit, pleine d'étincelles ! Les Lumis des sept mondes "
-          "tourbillonnent autour du château, et tous les contes peuvent de nouveau être lus. C'est toi qui as "
-          'relevé le défi. Tu sais lire !'),
+    # review E1 (A6): never « Tu sais lire ! » (cahier § 6) ; (D19) the queen opens, the star tree of the meadow shines again
+    narr=("La reine, gardienne du Grand Livre, ouvre la salle. Momo place les pages rapportées de "
+          "l'enveloppe dans le livre. Une lumière jaillit, pleine d'étincelles ! Les Lumis tourbillonnent, tous les contes "
+          "racontent, et l'arbre aux étoiles brille de nouveau. C'est toi qui as relevé le défi : tu as "
+          'lu le Grand Livre avec Paillette !'),
     q='Qui a relevé le défi ?', a='toi', foils=['le roi', 'le vent'],
     qtype='literal', pics=None,
     vocab=('jaillir', "sortir d'un coup, très fort, comme de l'eau ou de la lumière", '💥'),  # derniers mots : repris aussi dans les phrases de la finale (LINES)
@@ -1269,7 +1271,7 @@ LINES = {
  # finale de la mission 100
  'final1':         ('finale.1', "Une lumière jaillit du Grand Livre. Toutes les fenêtres brillent, et les sept mondes chantent !"),
  'final2':         ('finale.2', "Regarde : tous tes amis sont venus faire la fête avec toi !"),
- 'final3':         ('finale.3', "Tu sais lire ! Paillette est si fière de toi."),
+ 'final3':         ('finale.3', "Tu as lu le Grand Livre avec Paillette ! Elle est si fière de toi."),
  'final4':         ('finale.4', "Voici ton diplôme de lectrice. Tu as relevé le grand défi !"),
  'final5':         ('finale.5', "Le voyage est fini. Tu peux retourner jouer dans tous les mondes !"),
  # Paillette se trompe
@@ -1321,7 +1323,7 @@ QUESTION_WORDS = {'mieux', 'peur', 'sent', 'dire', 'aller', 'ensuite', 'maintena
 Q_TOLD = {
     11: {'chercher': 'ramène'}, 19: {'aider': 'masse'}, 20: {'prendre': 'chemin'},
     22: {'tête': 'étourdi', 'tourne': 'étourdi'}, 47: {'tiré': 'tire'}, 49: {'trouve': 'attrape'},
-    50: {'perdu': 'gagne'}, 63: {'mangé': 'croquer'}, 82: {'mangé': 'sucre'}, 87: {'gagne': 'première'},
+    50: {'perdu': 'gagne'}, 63: {'avait': 'collée'}, 82: {'mangé': 'sucre'}, 87: {'gagne': 'première'},
     90: {'retrouve': 'trouve'}, 94: {'ratée': 'éternue'},
 }
 

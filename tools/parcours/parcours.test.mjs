@@ -24,7 +24,8 @@ test('every mission builds, deterministically, with a sensible number of scored 
     assert.deepEqual(a, b, 'deterministic ' + m.day);
     const scored = a.steps.filter(s => s.scored).length;
     if (m.kind === 'CHECK') continue;
-    assert.ok(scored >= (m.day <= 4 ? 6 : m.kind === 'BOOK' ? 9 : 14), `D${m.day} has ${scored} scored steps`);
+    // review E1 (B10): a fluency mission reads its whole text three times (« Je relis », not scored): 11 scored at least
+    assert.ok(scored >= (m.day <= 4 ? 6 : m.kind === 'BOOK' ? 9 : m.kind === 'FLUENCY' ? 11 : 14), `D${m.day} has ${scored} scored steps`);
     assert.ok(a.steps.length <= 48, `D${m.day} too long: ${a.steps.length}`);
     assert.ok(a.steps.some(s => s.fmt === 'STORY'), 'story question ' + m.day);
   }

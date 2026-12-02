@@ -27,21 +27,23 @@ from model import M
 # Ali); a sentence is not read or counted again within three missions; « a ri » in two missions per world at most; a
 # name in the opening acts in the story; a word given two voices here (`vfoils`) is read with them, not blended.
 W1 = [
+ # review E1 (A8): the isolated sounds now last 0.3 s (owner, 2 Dec): models of 1-3 no longer promise a held sound
+ # (« chante avec elle », « sans s'arrêter ») — « redis-la avec elle », « Elle chante : … »; the glides stay held
  M(1, 'NEW', "Le Lumi qui chante", new='a',
    bridge="Le Lumi chante un son. Ce son s'écrit avec une lettre.",
-   model="Regarde cette lettre : a. Elle chante au début du mot ananas. Écoute-la : /a/ Ouvre grand la bouche et chante avec elle : /a/",
+   model="Regarde cette lettre : a. Elle chante au début du mot ananas. Écoute-la : /a/ Ouvre grand la bouche et redis-la avec elle : /a/",
    oral=('premier son', 'a', ['abeille', 'avion', 'lune', 'moto']),   # review p8: not the model's word (ananas)
    # review p3: syllables are clapped on day 1 (the day of the first games), not on the day of i
    oral2=('syllabes', None, ['nid', 'ca-deau', 'cho-co-lat']),
    words=['a'], story=[]),
  M(2, 'NEW', "Momo rit : hi hi hi !", new='i',
    bridge="Le Lumi se réveille, et il chante un son. Il s'écrit avec une lettre.",
-   model="Voici la lettre i, avec son petit point. Elle chante au début du mot île. Écoute-la : /i/ Fais un grand sourire et chante avec elle : /i/",
+   model="Voici la lettre i, avec son petit point. Elle chante au début du mot île. Écoute-la : /i/ Fais un grand sourire et redis-la avec elle : /i/",
    oral=('premier son', 'i', ['hibou', 'image', 'poule', 'carotte']),   # review p8: not the model's word (île)
    words=['a', 'i'], story=[]),
  M(3, 'NEW', "Le fil de lumière", new='l',
    bridge="Au bout du fil de lumière, le Lumi chante un son. Il s'écrit avec une lettre.",
-   model="Voici la lettre l. Elle chante sans s'arrêter : la pointe de ta langue touche le haut, derrière tes dents. Écoute : /l/ Maintenant, elle glisse jusqu'au son a. Écoute : {l~a} {la} Son nom, c'est « èl », mais dans les mots, elle chante.",
+   model="Voici la lettre l. Elle chante : la pointe de ta langue touche le haut, derrière tes dents. Écoute : /l/ Maintenant, elle glisse jusqu'au son a. Écoute : {l~a} {la} Son nom, c'est « èl », mais dans les mots, elle chante.",
    oral=('premier son', 'l', ['lion', 'loup', 'sapin', 'girafe']),
    words=['la', 'Lili', 'il'], story=[]),
  # review p6: three words read with voices (la, Lili, il), li blended. With a, i and l alone a word has almost no
@@ -270,3 +272,11 @@ W2 = [
    vfoils={'Nono': ['mono', 'nano'], 'salé': ['solé', 'sulé'], 'chou': ['chu', 'cha']}, pseudo=['vémou'],
    oral=('raconter', None, [])),
 ]
+
+# Review E1 (C17): gap sentences for the revisions only (et / est chosen in writing): with the four of mission 24, eleven
+# different ones, so the same « Momo ___ sur le chou » does not come back in every revision (23 times before). Decodable
+# on day 24 (validate.py), recorded with the other new lines (build_runtime: content.missions[23].fwRev).
+FW_REV = {24: [('Nina et Nono', 'et', ['est', 'a']), ('Sami et Fifi', 'et', ['est', 'le']), ('Rémi et Lulu', 'et', ['est', 'la']),
+               ('Le lama et Lili', 'et', ['est', 'sur']), ('Lulu est sur le mur', 'est', ['et', 'a']),
+               ('Nono est sur le fil', 'est', ['et', 'il']), ('Fifi est sur le chou', 'est', ['et', 'le'])]}
+

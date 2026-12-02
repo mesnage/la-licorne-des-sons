@@ -42,7 +42,9 @@ export function missionNeeds(content, day) {
     if (x.oral) keysIn(x.oral, keys);    // earlier listening games come back in the wake-up of worlds 1–2
     if (x.day > 14) keysIn((x.story || []).filter(s => s.pic || s.scene), keys);   // from world 3 an earlier pictured sentence is read again
   }
-  for (const g of Object.values(content.graphemes || {})) if (g.s && g.day <= day) keysIn([g.s, g.syl], keys);  // one clip, or several (oin = w + in)
+  for (const g of Object.values(content.graphemes || {})) if (g.s && g.day <= day) keysIn([g.s, g.syl, g.sylAlt], keys);  // one clip, or several (oin = w + in); review E1: bo, di, pu
+  // review E1 (B10): a book first rereads the previous book (« Je relis »): its pages are said again
+  if (m.kind === 'BOOK') keysIn(content.missions.filter(x => x.kind === 'BOOK' && x.day < day).pop()?.story || [], keys);
   return required(content, keys);
 }
 

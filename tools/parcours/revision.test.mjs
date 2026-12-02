@@ -15,6 +15,9 @@ const content = JSON.parse(readFileSync(new URL('../../content/parcours/parcours
 const manifest = f => { const j = JSON.parse(readFileSync(new URL(f, import.meta.url))); return j.clips || j; };
 const clips = { ...manifest('../../audio/manifest.json'), ...manifest('../../audio/parcours/manifest.json') };
 const SEEDS = [1, 2, 3, 7, 11];
+// review E1: a line written for this review and waiting for the Mac (tools/parcours/voice-plan.json) counts as recorded:
+// the game keeps the mission locked until it is (voicecheck.js)
+const planned = new Set(JSON.parse(readFileSync(new URL('./voice-plan.json', import.meta.url))).clips.map(c => c.key));
 const lower = s => String(s || '').toLowerCase();
 const all = [];
 for (const m of content.missions) for (const n of [1, 2]) for (const seed of SEEDS) all.push({ day: m.day, n, seed, s: buildRevision(content, m.day, n, {}, { seed }) });
@@ -84,7 +87,9 @@ test('only what is taught up to the mission: its letters, its words, its formats
         assert.ok(gDay.get(x.answer) <= day, `${at}: answer ${x.answer}`);
       }
       if (['F3', 'F4', 'F5', 'F7', 'F9'].includes(x.fmt)) assert.ok(words.has(lower(x.word.t)), `${at}: word ${x.word.t}`);
-      if (x.fmt === 'F6') assert.ok(builds(day).has(lower(x.word.t)), `${at}: dictation ${x.word.t}`);
+      if (x.fmt === 'F6' && !x.order) assert.ok(builds(day).has(lower(x.word.t)), `${at}: dictation ${x.word.t}`);
+      // review E1 (B12): a sentence put in order is a sentence met up to the mission, from mission 13
+      if (x.fmt === 'F6' && x.order) assert.ok(sentences(day).has(x.sentence.t) && day >= 13, `${at}: sentence in order ${x.sentence.t}`);
       if (['F8', 'F8P', 'READ'].includes(x.fmt)) assert.ok(sentences(day).has(x.sentence.t), `${at}: sentence ${x.sentence.t}`);
       // listening games: listening missions (worlds 1-2) and contrasts only, never from a mission still to come
       if (x.fmt === 'F2') assert.ok(day <= 30 || content.missions[day - 1].kind === 'CONTRAST', `${at}: listening game in mission ${day}`);
@@ -120,7 +125,7 @@ test('voiced with existing recordings only: every clip is in a manifest and is o
   for (const m of content.missions) { acc = new Set([...acc, ...missionNeeds(content, m.day)]); upTo.set(m.day, acc); }
   for (const { day, n, seed, s } of all) {
     for (const k of keysIn(s.steps, new Set())) {
-      assert.ok(clips[k], `M${day} R${n} seed ${seed}: ${k} has no recording`);
+      assert.ok(clips[k] || planned.has(k), `M${day} R${n} seed ${seed}: ${k} has no recording`);
       assert.ok(upTo.get(day).has(k) || Object.hasOwn(content.voiceOptional, k), `M${day} R${n} seed ${seed}: ${k} is not a clip of missions 1-${day}`);
     }
   }
@@ -242,4 +247,64 @@ test('revisions stay open after today\'s mission but count in the daily minutes'
   assert.equal(store.revisionResting(), false, 'a parent granted more today');
   now += 864e5;
   assert.equal(store.revisionResting(), false, 'a new day');
+});
+
+// ---------- review E1 (/home/claude/final/EDU-PLAN.md, items C15-C18, B12) ----------
+test('review E1: a story frame, a neutral word recall (one at most), a story question already heard in R2', () => {
+  for (const i of [1, 2, 3, 4, 5, 6, 7]) assert.match(content.captions[content.prompts['rev_w' + i]], /Lumis .* veulent rejouer avec toi/);
+  for (const k of ['rev_two', 'rev_one', 'rev_end1', 'rev_end2', 'rev_vocab']) assert.ok(content.prompts[k], k);
+  // never « atelier » nor « réviser » in what a revision says
+  for (const k of ['rev_two', 'rev_one', 'rev_end1', 'rev_end2', 'rev_vocab', 'rev_w1']) assert.doesNotMatch(content.captions[content.prompts[k]], /atelier|révis/i);
+  for (const { day, n, seed, s } of all) {
+    const at = `M${day} R${n} seed ${seed}`;
+    const recalls = s.steps.filter(x => x.fmt === 'VOCABR');
+    assert.ok(recalls.length <= 1, `${at}: ${recalls.length} words of the day`);
+    // « le mot de la dernière fois » is never said in a revision (it can be played days later)
+    for (const x of recalls) assert.deepEqual([x.vocab.ra].flat(), [content.prompts.rev_vocab, 300, x.vocab.wa], at);
+    if (n === 2) {
+      const q = s.steps.filter(x => x.fmt === 'STORY');
+      assert.equal(q.length, 1, `${at}: one story question`);
+      const from = content.missions.find(m => m.q.a === q[0].q.a).day;
+      assert.ok(from <= Math.max(1, day - 2) && from >= day - 10, `${at}: story of mission ${from}`);
+    }
+  }
+});
+
+test('review E1: R1 of worlds 3-7 is varied (≤ 4 letters, ≤ 3 dictations of ≤ 5 stones, words read), a sentence in order from mission 13', () => {
+  for (const { day, n, seed, s } of all) {
+    const at = `M${day} R${n} seed ${seed}`, f = k => s.steps.filter(x => fmtKey(x) === k).length;
+    assert.ok(f('F2:syllabes') <= 4 || day === 1, `${at}: ${f('F2:syllabes')} claps`);
+    if (n === 1 && day > 30) {
+      assert.ok(f('F1') <= 4, `${at}: ${f('F1')} letters`);
+      assert.ok(f('F6') <= 3, `${at}: ${f('F6')} dictations`);
+      for (const x of s.steps.filter(y => fmtKey(y) === 'F6')) assert.ok(x.answer.length <= 5, `${at}: ${x.word.t}`);
+      assert.ok(f('F5') + f('F7') + f('F4') + f('F9') >= 2, `${at}: decoding items`);
+    }
+    if (n === 1 && day >= 13) assert.equal(f('F6:order'), 1, `${at}: one sentence in order`);
+    for (const x of s.steps.filter(y => y.order)) {
+      assert.deepEqual([...x.tiles.map(t => t.g)].sort(), [...x.answer].sort(), at);
+      assert.notDeepEqual(x.tiles.map(t => t.g), x.answer, `${at}: already in order`);
+    }
+  }
+});
+
+test('review E1: two read-aloud moments (read, then hear the model) from mission 3, R2 spaced inside its content', () => {
+  let spaced = 0, recent = 0;
+  for (const { day, n, seed, s } of all) {
+    const reads = s.steps.filter(x => x.fmt === 'READ' || x.fmt === 'F3');
+    assert.ok(reads.length >= (day <= 2 ? 0 : day <= 5 && n === 2 ? 1 : 2), `M${day} R${n} seed ${seed}: ${reads.length} read aloud`);
+    for (const x of reads) assert.equal(x.scored, false);
+    if (n === 2 && day > 20) for (const x of s.steps.filter(y => y.word && y.fmt !== 'F3')) {
+      const from = content.missions.findIndex(m => m.words.some(w => lower(w.t) === lower(x.word.t))) + 1;
+      if (from >= day - 10 && from <= day - 3) spaced++; else if (from >= day - 2 && from < day) recent++;
+    }
+  }
+  assert.ok(spaced > recent * 1.5, `R2 words: ${spaced} from d-3..d-10, ${recent} from d-1..d-2`);
+});
+
+test('review E1: ten different et / est sentences or more, stops heard with o, i, u from world 3', () => {
+  const fw = new Set(all.flatMap(({ s }) => s.steps.filter(x => x.fw).map(x => x.sound)));
+  assert.ok(fw.size >= 10, `${fw.size} gap sentences`);
+  const vowels = new Set(all.filter(x => x.day > 30).flatMap(({ s }) => s.steps.filter(x => x.prompt === 'f1_syl').map(x => x.options.find(o => o.id === x.answer).label.slice(-1))));
+  for (const v of ['a', 'o', 'i', 'u']) assert.ok(vowels.has(v), `syllables with ${v}`);
 });

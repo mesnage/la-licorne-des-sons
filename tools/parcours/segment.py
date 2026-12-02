@@ -24,7 +24,8 @@ SKILL_DAY = {
     'ai': 71, 'ei': 71, 'eau': 73, 's_z': 75, 'ss': 75, 'c_soft': 77, 'ç': 77, 'g_soft': 79, 'eu': 81,
     'er_final': 82, 'ez_final': 82,
     # World 7
-    'un': 85, 'gn': 86, 'ill': 88, 'ain': 91, 'ein': 91, 'm_nasal': 92,
+    # review E1 (A3): « ille » after a consonant (fille: i + [j]) on 88, then ail, eil, euil, ouil as single units on 89
+    'un': 85, 'gn': 86, 'ille': 88, 'ail': 89, 'eil': 89, 'euil': 89, 'ouil': 89, 'ain': 91, 'ein': 91, 'm_nasal': 92,
     'ph': 94, 'oin': 95, 'ien': 95, 'ent_verb': 96,
 }
 CL1 = {'pl', 'pr', 'tr', 'fl', 'fr', 'vr'}
@@ -32,7 +33,7 @@ CL2 = {'bl', 'br', 'cl', 'cr', 'dr'}
 CL3 = {'gl', 'gr'}
 
 # Function words taught as whole units (exceptions) before they are decodable.
-FUNCTION_WORDS = {'et': 24, 'est': 24, 'un': 36, 'les': 54, 'des': 54, "c'est": 54, 'dans': 54, 'avec': 45}
+FUNCTION_WORDS = {'et': 24, 'est': 24, 'un': 36, 'les': 54, 'des': 54, "c'est": 55, 'dans': 54, 'avec': 45}   # review E1: c'est on 55
 # words whose pronunciation the rules get wrong: explicit segmentation
 OVERRIDES = {
     'mer': [('m', 'm'), ('e', 'e_closed'), ('r', 'r')],
@@ -98,13 +99,17 @@ def segment(word):
         if took: continue
         if rest.startswith('ien') and nasal('ien', 'ien'):
             out.append(('ien', 'ien')); i += 3; continue
-        if rest.startswith(('ouill', 'euill')):
-            out.append((rest[:2], rest[:2])); out.append(('ill', 'ill')); i += 5; continue
+        # review E1 (A3): one tile for each unit, the same as the card and the model: « ouill » / « euill » (grenouille,
+        # feuille), « aill » / « eill » (paille, abeille), « ail » / « eil » at the end (travail, soleil); « ille » after a
+        # consonant (fille, bille: i + [j], one tile with its silent e)
+        if rest.startswith(('ouill', 'euill')) or rest in ('ouil', 'euil'):
+            g = rest[:5] if rest.startswith(('ouill', 'euill')) else rest
+            out.append((g, g[:2] + 'il')); i += len(g); continue
         if rest[:4] in ('aill', 'eill') or rest in ('ail', 'eil'):  # ail(le), eil(le) = one unit
             g = rest[:4] if rest[:4] in ('aill', 'eill') else rest
-            out.append((g, 'ill')); i += len(g); continue
-        if rest.startswith('ille') and prev and not is_v(prev):  # fille, bille
-            out.append(('i', 'i')); out.append(('ll', 'ill')); i += 3; continue
+            out.append((g, g[0] + 'il')); i += len(g); continue
+        if rest.startswith('ille') and prev and (not is_v(prev) or w[i - 2:i] == 'qu'):  # fille, bille, quille
+            out.append(('ille', 'ille')); i += 4; continue
         if rest[:2] in ('oû', 'où'):      # goûter, où: the accent sits on the u of « ou »
             out.append((rest[:2], 'ou')); i += 2; continue
         two = rest[:2]
@@ -223,6 +228,7 @@ PH = {
     'n': 'n', 'p': 'p', 'r': 'R', 's': 's', 'ss': 's', 'c_soft': 's', 'ç': 's', 's_z': 'z', 't': 't', 'v': 'v',
     'ch': 'S', 'gn': 'J', 'FW:et': 'e', 'FW:est': 'E', 'FW:les': 'e', 'FW:des': 'e',
 }
+ILL_PH = {'ille': ['i', 'j'], 'ail': ['a', 'j'], 'eil': ['E', 'j'], 'euil': ['2', 'j'], 'ouil': ['u', 'j']}
 MULTI = {'oi': ['w', 'a'], 'oin': ['w', 'E~'], 'ien': ['j', 'E~']}
 NASAL_M = {'am': 'A~', 'em': 'A~', 'om': 'O~', 'im': 'E~'}
 VOWEL_PH = {'a', 'i', 'o', 'y', 'u', 'e', 'E', '@', '2', 'O~', 'A~', 'E~'}
@@ -236,8 +242,8 @@ def tile_ph(g, sk):
         return [NASAL_M[g]]
     if sk == 'double':
         return [PH[g[0]]] if g[0] in PH else None
-    if sk == 'ill':          # « fille » i + ll = /j/; « ail(le) » = /a/ + /j/; « eil(le) » = /è/ + /j/
-        return {'a': ['a', 'j'], 'e': ['E', 'j']}.get(g[0], ['j'])
+    if sk in ILL_PH:          # review E1: « ille » = /i/ + /j/; « ail(le) » = /a/ + /j/; « eil(le) » = /è/ + /j/…
+        return list(ILL_PH[sk])
     if sk in MULTI:
         return list(MULTI[sk])
     return [PH[sk]] if sk in PH else None

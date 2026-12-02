@@ -81,7 +81,12 @@ def needs(day):
             keys_in([s for s in x.get('story', []) if s.get('pic') or s.get('scene')], keys)
     for g in content['graphemes'].values():
         if g.get('s') and g['day'] <= day:
-            keys_in([g['s'], g.get('syl')], keys)   # one clip, or several for a two-sound grapheme (oin = w + in)
+            keys_in([g['s'], g.get('syl'), g.get('sylAlt')], keys)   # one clip, or several for a two-sound grapheme (oin = w + in); review E1: bo, di, pu
+    m = content['missions'][day - 1]
+    if m['kind'] == 'BOOK':   # review E1 (B10): a book first rereads the previous book (« Je relis »)
+        books = [x for x in content['missions'][:day - 1] if x['kind'] == 'BOOK']
+        if books:
+            keys_in(books[-1].get('story', []), keys)
     return keys - set(OPTIONAL)
 
 

@@ -640,11 +640,19 @@ function enterMission(cur, notice) {
   $('#posterTitle').textContent = m && cur.session.kind !== 'REMEDIAL' ? m.title : ws ? ws.title : '';
   mountWorld(worldOf(d || Math.min(100, store.nextDay() || 1)).habitat);
   ambience.mission(run, worldOf(d || Math.min(100, store.nextDay() || 1)));
-  // a revision opens on the workshop's line (« Quelques petits jeux, et c'est fini ! »): no new recording
-  const title = cur.session.kind === 'REMEDIAL' ? null : cur.session.kind === 'REVISION' ? (cur.index === 0 ? content.prompts.workshop : null)
+  // review E1 (C15): a revision opens on its world's Lumis (« Les Lumis de la prairie veulent rejouer avec toi ! ») and
+  // how many turns are left before the stone is green; never « atelier » nor « réviser »
+  const title = cur.session.kind === 'REMEDIAL' ? null : cur.session.kind === 'REVISION' ? (cur.index === 0 ? revisionOpening(cur.session.day) : null)
     : m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null);
   const told = notice ? tell(notice) : null;
   opening(run, told ? [told, 300, title] : title);
+}
+
+/** Review E1 (C15): the opening lines of a revision: its world's Lumis, then the turns left (none once it is green). */
+function revisionOpening(day) {
+  const p = store.profile, w = worldOf(day)?.n || 1, done = revCount(p, day);
+  const left = isGreen(p, day) ? null : done === 0 ? content.prompts.rev_two : content.prompts.rev_one;
+  return left ? [content.prompts['rev_w' + w], 300, left] : [content.prompts['rev_w' + w]];
 }
 
 /** Every mission (and every resume) opens on the world: the title is heard (no stop card, no spoken stop label) while
@@ -1171,7 +1179,8 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   $('#endHouse').hidden = workshop;
   // a revision ends on a praise (no new line to record); a mission on its line, never « Paillette est fatiguée » while
   // its revisions are offered
-  if (revision) speak([content.positive[(revision.day + revision.n) % content.positive.length]]);
+  // review E1 (C15): a revision ends in the story (« Ta pierre est verte ! Les Lumis te disent merci. »)
+  if (revision) speak([revision.turned ? content.prompts.rev_end2 : revision.after < REVISIONS ? content.prompts.rev_end1 : content.positive[(revision.day + revision.n) % content.positive.length]]);
   else speak([tired && !endRevise ? content.prompts.sleep : content.prompts.end]);
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
 }

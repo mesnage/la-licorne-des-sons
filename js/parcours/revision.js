@@ -22,13 +22,17 @@
  * so earlier listening games and blends can come back); no new recording, never device speech.
  * Pure and deterministic for (mission, revision, seed), like the missions (tools/parcours/revision.test.mjs). */
 import { rng, shuffle } from './rng.js';
-import { bank, cardsUpTo, f1, f4, f5, f6, f8, f8p, f9, fwChoice, oralSteps, vocabRecall, intros, byPieces, SCORED, allowed, endsFoil, weakFoil, fmtKey } from './session.js';
+import { bank, cardsUpTo, f1, f4, f5, f6, f8, f8p, f9, fwChoice, oralSteps, vocabRecall, intros, byPieces, SCORED, allowed, endsFoil, weakFoil, fmtKey, orderStep, ORDER_FROM, storyStep } from './session.js';
 import { region } from './layout.js';
 import { keysIn, sharedKeys, isOptional } from './voicecheck.js';
 
 export const REVISIONS = 2;
 /** Scored items a revision aims at, and its bounds (owner, 2 Dec: 15-20 questions). */
 export const REV_ITEMS = 18, REV_MIN = 15, REV_MAX = 20;
+/** Review E1 (C16): the revisions of missions 1-5 aim at 15 questions (the lower bound), not 18; later ones at 16 (R1)
+ * and 15 (R2, which retells a story): the two read-aloud moments and the story keep a mission and its two revisions
+ * near 16 minutes (science report: « ne pas allonger »). */
+const revItems = (day, rev = 1) => (day <= 5 ? REV_MIN : rev === 2 ? REV_MIN : REV_ITEMS - 2);
 /** The three groups (HUD stops) of each revision: two breaks inside it. */
 export const REV_STOPS = { 1: ['warm', 'new', 'build'], 2: ['read', 'mystery', 'story'] };
 const RUN = 3, PANEL_PER_GROUP = 3, GROUPS = 3;
@@ -64,7 +68,7 @@ export function revisionAudio(content, day) {
   if (byDay.has(day)) return byDay.get(day);
   const keys = new Set(sharedKeys(content));
   for (const x of content.missions.slice(0, day)) keysIn(x, keys);
-  for (const g of Object.values(content.graphemes || {})) if (g.s && g.day <= day) keysIn([g.s, g.syl], keys);
+  for (const g of Object.values(content.graphemes || {})) if (g.s && g.day <= day) keysIn([g.s, g.syl, g.sylAlt], keys);
   for (const k of [...keys]) if (isOptional(content, k)) keys.delete(k);
   byDay.set(day, keys);
   return keys;
@@ -74,7 +78,8 @@ export function revisionAudio(content, day) {
 export function itemKey(s) {
   if (s.fmt === 'F1') return s.fw ? 'fw:' + s.sound : 'L:' + s.answer;
   if (s.fmt === 'F2') return s.kind + ':' + [s.ref?.a, s.item?.a, ...(s.pair || [])].filter(Boolean).join('/');
-  if (s.fmt === 'F6') return 'D:' + lower(s.word?.t);
+  if (s.fmt === 'F6') return (s.order ? 'O:' : 'D:') + lower(s.word?.t);
+  if (s.fmt === 'STORY') return 'Q:' + s.q?.a;
   if (s.word) return 'W:' + lower(s.word.t);
   if (s.sentence) return 'S:' + s.sentence.t;
   if (s.vocab) return 'V:' + s.vocab.w;
@@ -183,10 +188,13 @@ function listeningGames(content, day, b, R) {
 
 /* ---------- choosing: families, recency, spaced review ---------- */
 const tierOf = (from, day) => (from >= day ? 8 : from >= day - 3 ? 4 : from >= day - 10 ? 2 : 1);
+/** Review E1 (C17): the reading revision is spaced inside its content: after the mission itself, mostly what was
+ * met three to ten missions before (not yesterday's). */
+const spacedTier = (from, day) => (from >= day ? 8 : from >= day - 2 ? 2.5 : from >= day - 10 ? 6 : 1.5);
 /** The mission's own items first, then recent ones (with some mixing by the seed); one item older than ten missions
  * comes third in a long list (spaced review). */
-function ranked(list, day, R, bonus = () => 1) {
-  const out = list.map(c => ({ c, s: tierOf(c.from, day) * bonus(c) * (0.55 + 0.9 * R()) })).sort((a, b) => b.s - a.s).map(x => x.c);
+function ranked(list, day, R, bonus = () => 1, tier = tierOf) {
+  const out = list.map(c => ({ c, s: tier(c.from, day) * bonus(c) * (0.55 + 0.9 * R()) })).sort((a, b) => b.s - a.s).map(x => x.c);
   const old = out.findIndex(c => c.from < day - 10);
   if (old > 2) out.splice(2, 0, ...out.splice(old, 1));
   return out;
@@ -202,7 +210,7 @@ function alternate(list) {
  * Families of candidates -> the items of the revision. Each family has a share (how often it comes back) and a cap;
  * families with no share are used only when the others cannot reach REV_MIN. Never the same item twice.
  */
-function choose(families, pinned, target, R) {
+function choose(families, pinned, target, R, keepCaps = ['F6:order', 'VOCABR', 'STORY']) {
   const used = new Set(), picked = [];
   let panel = 0;
   const scored = () => picked.reduce((n, c) => n + (SCORED.has(c.step.fmt) ? 1 : 0), 0);
@@ -224,16 +232,18 @@ function choose(families, pinned, target, R) {
   };
   round(fams.filter(f => f.share > 0), target, f => f.share);
   if (scored() < REV_MIN) round(fams.filter(f => !f.share), REV_MIN + 1, () => 1);
+  // review E1: a family's cap (four claps…) gives way only when nothing else can reach the minimum (mission 1)
+  if (scored() < REV_MIN) { fams.forEach(f => { if (!keepCaps.includes(f.fam)) f.cap = 99; }); round(fams.filter(f => f.share > 0), REV_MIN, f => f.share); }
   return picked;
 }
 /** A candidate: its step, family (format), place of its answers, mission of origin. */
 const cand = (step, from, extra = {}) => (step ? { step, from, key: itemKey(step), fam: fmtKey(step), side: region(step), ...extra } : null);
 /** Candidates grouped by family (fmtKey), with a share and a cap for each. */
-function families(cands, day, R, shares, { caps = {}, bonus } = {}) {
+function families(cands, day, R, shares, { caps = {}, bonus, tier } = {}) {
   const by = new Map();
   for (const c of cands) if (c) (by.get(c.fam) || by.set(c.fam, []).get(c.fam)).push(c);
   return [...by.entries()].map(([fam, list]) => {
-    let l = ranked(list, day, R, bonus);
+    let l = ranked(list, day, R, bonus, tier);
     // a yes / no game: answers alternate, at most one more « non » than « oui »
     if (l[0]?.step.options?.[0]?.id === 'oui') l = alternate(l);
     return { fam, list: l, share: shares[fam] ?? shares[fam.split(':')[0]] ?? 0, cap: caps[fam] ?? 99, side: l[0]?.side };
@@ -335,6 +345,33 @@ function unitsOf(picked) {
   return units;
 }
 
+/* ---------- shared: read aloud, sentences in order, the words of the day ---------- */
+/** Review E1 (C18): two moments a revision where she reads aloud, then hears the model to check (not scored): a
+ * sentence already read (from mission 8, READ), or before that a word blended stone by stone (F3). */
+function readAloud(content, day, R, audio, taken = new Set()) {
+  const ok = st => [...keysIn(st)].every(k => audio.has(k) || isOptional(content, k));
+  const out = [];
+  if (allowed('READ', day)) {
+    // the last ten missions' sentences first, then any earlier one
+    const recent = content.missions.slice(Math.max(0, day - 10), day), older = content.missions.slice(0, Math.max(0, day - 10));
+    const pool = [recent, older].flatMap(ms => shuffle(ms.filter(x => x.day >= FORMAT_FROM_READ).flatMap(x => (x.story || []).map(t => ({ t, from: x.day }))), R)).filter(x => !taken.has('S:' + x.t.t));
+    out.push(...uniqueByText(pool).map(x => cand({ fmt: 'READ', prompt: 'ui_read', sentence: x.t, skills: [] }, x.from)).filter(c => ok(c.step)).slice(0, 2));
+  }
+  // before sentences (or when too few): a word of the last missions, blended stone by stone, then heard
+  const words = shuffle(content.missions.slice(Math.max(0, day - 5), day).flatMap(x => (x.words || []).map(w => ({ w, from: x.day }))), R)
+    .filter(x => (x.w.tiles || []).length >= 2 && !fwWord(x.w) && !isName(x.w) && !taken.has('W:' + lower(x.w.t)));
+  out.push(...uniqueByText(words.map(x => ({ t: x.w, from: x.from }))).map(x => cand({ fmt: 'F3', prompt: 'f3', word: x.t, skills: [] }, x.from)).filter(c => ok(c.step)));
+  return out.slice(0, 2);
+}
+const FORMAT_FROM_READ = 8;
+const uniqueByText = list => { const seen = new Set(); return list.filter(x => { const k = x.t.t; if (seen.has(k)) return false; seen.add(k); return true; }); };
+/** Review E1 (B12, C16): one sentence put in order (from mission 13): sentences met up to the mission, 3-6 words. */
+function orders(content, day, R, earlier = false) {
+  if (day < ORDER_FROM) return [];
+  // R2 orders a sentence of an earlier mission (R1 has the mission's own): never the same sentence in both
+  return content.missions.slice(0, earlier ? day - 1 : day).filter(x => x.day >= ORDER_FROM).flatMap(x => (x.story || []).map(t => cand(orderStep(t, R), x.day))).filter(Boolean);
+}
+
 /* ---------- R1: sounds and letters ---------- */
 function soundsAndLetters(content, day, R, audio) {
   const m = mission(content, day), b = bank(content, day), focus = focusCards(content, day);
@@ -345,35 +382,58 @@ function soundsAndLetters(content, day, R, audio) {
   const listen = day <= 30 || m.kind === 'CONTRAST';
   if (listen) cands.push(...listeningGames(content, day, b, R).map(x => cand(x.step, x.from)));
   // sound -> letters: dictations with the stones (from the dictation's day), the mission's own first
+  // review E1 (C16): from world 3 the dictations have five stones at most, whatever their day
   if (allowed('F6', day)) {
-    for (const x of content.missions.slice(0, day)) for (const y of x.build || []) if (x.day === day || (y.tiles || []).length <= 5) cands.push(cand(f6(y, R), x.day));
+    for (const x of content.missions.slice(0, day)) for (const y of x.build || []) if ((x.day === day && day <= 30) || (y.tiles || []).length <= 5) cands.push(cand(f6(y, R), x.day));
   }
-  // worlds 3-7 (no listening game): words read by picture, those with the mission's sound first (then the last ten
-  // missions' words), so letters, pictures and stones alternate
+  // worlds 3-7 (no listening game): the mission's own words read by picture (review E1, C17: the reading revision
+  // shows other words by picture, never the same picture set), and from world 3 words read with voices and invented
+  // words (decoding, not only letters)
   if (!listen && allowed('F4', day)) {
     const seen = new Set();
-    for (const w of b.words.filter(x => x.pic && !isName(x) && (hasFocus(x, focus) || x.day >= day - 10) && (x.tiles || []).length >= 2)) {
+    for (const w of b.words.filter(x => x.pic && !isName(x) && x.day === day && (x.tiles || []).length >= 2)) {
       if (seen.has(lower(w.t))) continue;
       seen.add(lower(w.t));
       cands.push(cand(f4(w, b, R, ['fl']), w.day));
     }
   }
-  const shares = { F1: 3, 'F2:premier son': 2, 'F2:dernier son': 1.5, 'F2:rime': 1.5, 'F2:paires': 1.5, 'F2:phrase': 1, 'F2:fusion': 1, 'F2:syllabes': 1, F6: 2, F4: 1.5 };
+  if (day > 30) {
+    const own = b.words.filter(w => !isName(w) && !fwWord(w) && (w.tiles || []).length >= 2 && !w.pic && hasFocus(w, focus) && w.day >= day - 10);
+    for (const w of own) { const st = f5(w, b, R); if (st && st.options.every(o => o.id === st.answer || !weakFoil(w, { t: o.id }))) cands.push(cand(st, w.day)); }
+    for (const p of b.pseudo.filter(w => w.day >= day - 6)) { const st = f5(p, b, R, 'F7'); if (st) cands.push(cand(st, p.day)); }
+    // « vrai mot ? » on the mission's words and invented words: decoding without three voices to hear (shorter)
+    for (const w of b.words.filter(x => x.known && x.day >= day - 6 && (x.sylTiles || x.tiles).length >= 2 && !isName(x))) cands.push(cand(f9(w, true), w.day));
+    for (const w of b.pseudo.filter(x => x.day >= day - 6 && (x.sylTiles || x.tiles || []).length >= 2)) cands.push(cand(f9(w, false), w.day));
+  }
+  cands.push(...orders(content, day, R));
+  const shares = day > 30
+    ? { F1: 2, F6: 2, F4: 2.5, F5: 1, F7: 0.7, F9: 1, 'F6:order': 4, 'F2:premier son': 1, 'F2:paires': 1.5, 'F2:rime': 1, 'F2:syllabes': 0.5 }
+    // review E1 (C16): worlds 1-2 tie the sounds to letters (letters, dictations); oral games come less, claps four at most
+    : { F1: 3, 'F2:premier son': 1.5, 'F2:dernier son': 1, 'F2:rime': 1, 'F2:paires': 1, 'F2:phrase': 0.7, 'F2:fusion': 1, 'F2:syllabes': 0.7, F6: 3, F4: 1.5, 'F6:order': 4 };
+  const caps = day > 30 ? { F1: 3, F6: 3, F4: 4, F5: 2, F7: 1, F9: 2, 'F6:order': 1 } : { F4: 4, 'F2:syllabes': 4, 'F6:order': 1 };
   // the mission's own letter weighs most, then the other letters it uses
   const about = (c, f) => (c.step.answer === f.g || c.step.target === f.g || (c.step.word && hasFocus(c.step.word, [f]))
     || (c.step.fmt === 'F6' && c.step.answer.includes(f.g)));
   const focusBonus = c => (about(c, focus[0]) ? 2 : focus.some(f => about(c, f)) ? 1.4 : 1);
-  const fams = families(cands.filter(ok), day, R, shares, { bonus: focusBonus, caps: { F4: 4 } });
-  // a revision may recall the words of the day (pictures) when nothing else is left (missions 1-2)
-  fams.push(...families(vocab(content, day, R).filter(ok), day, R, {}));
-  return choose(fams, [pinned], REV_ITEMS, R);
+  const fams = families(cands.filter(ok), day, R, shares, { bonus: focusBonus, caps });
+  const f9s = fams.find(f => f.fam === 'F9');
+  if (f9s) f9s.list = alternateVrai(f9s.list);
+  // a revision may recall the words of the day (pictures) when nothing else is left (missions 1-2): one at most
+  fams.push(...families(vocab(content, day, R).filter(ok), day, R, {}, { caps: { VOCABR: 1 } }));
+  const picked = choose(fams, [pinned], revItems(day), R, ['F6:order', 'VOCABR', 'STORY', ...(day > 30 ? ['F1', 'F6'] : [])]);
+  return [...picked, ...readAloud(content, day, R, audio, new Set(picked.map(c => c.key)))];
 }
 
-/** « Tu te souviens du mot… ? »: the words of the day of this mission and the six before it. */
+/** « Tu te souviens de ce mot ? »: the words of the day of this mission and the six before it. Review E1 (C15): a
+ * revision can be played days later, so it never says « le mot de la dernière fois »: a neutral line, then the word
+ * itself (its recording), and she touches its picture; one at most per revision. */
 function vocab(content, day, R) {
   const out = [];
-  for (let d = day; d >= Math.max(1, day - 6); d--) out.push(cand(vocabRecall(content, d + 1, R), d));
-  return out.filter(Boolean);
+  for (let d = day; d >= Math.max(1, day - 6); d--) {
+    const st = vocabRecall(content, d + 1, R);
+    if (st) out.push(cand({ ...st, vocab: { ...st.vocab, ra: [content.prompts.rev_vocab, 300, st.vocab.wa] } }, d));
+  }
+  return out;
 }
 
 /* ---------- R2: reading ---------- */
@@ -383,20 +443,27 @@ function reading(content, day, R, audio) {
   const cands = [], pinned = [];
   if (day <= 30) cands.push(...listeningGames(content, day, b, R).map(x => cand(x.step, x.from)));
   cands.push(...vocab(content, day, R));
+  // review E1 (C17): one story question already played (its narration and question, recorded), from three to ten
+  // missions before (the mission's own in the first missions): comprehension is retrieved too
+  const told = content.missions.slice(Math.max(0, day - 10), Math.max(1, day - 2)).filter(x => x.narr?.a && x.q?.a && x.options?.length);
+  const retold = told.length ? told[Math.floor(R() * told.length)] : null;
+  if (retold) cands.push(cand(storyStep(retold, R), retold.day));
   // before reading is taught (missions 1-3): a guided blend of the day's word opens it, then blending by ear, claps,
   // the words of the day and the listening games
   if (!allowed('F5', day)) {
     const lead = (m.words || []).find(w => (w.tiles || []).length >= 2 && !fwWord(w));
     if (lead) pinned.push({ ...cand({ fmt: 'F3', prompt: 'f3', word: lead, skills: [] }, day), pin: true });
     cands.push(...cardsUpTo(content, day).map(c => cand(f1(content, c, day, R), c.day)));
-    const shares = { 'F2:fusion': 2, 'F2:syllabes': 1.5, VOCABR: 1, 'F2:premier son': 1, F1: 0.5 };
-    return choose(families(cands.filter(ok), day, R, shares, { caps: { VOCABR: 3 } }), pinned, REV_ITEMS, R);
+    const shares = { 'F2:fusion': 2, 'F2:syllabes': 1.5, VOCABR: 1, 'F2:premier son': 1, F1: 1, STORY: 2 };
+    const picked = choose(families(cands.filter(ok), day, R, shares, { caps: { VOCABR: 1, STORY: 1, 'F2:syllabes': 4 } }), pinned, revItems(day, 2), R);
+    return [...picked, ...readAloud(content, day, R, audio, new Set(picked.map(c => c.key))).slice(0, 1)];
   }
   // words read: a word heard as a voice of an earlier item is never then read (the answer would come from memory)
   const heardNow = new Set();
   const asStep = (w, strict) => {
     if (heardNow.has(lower(w.t))) return null;
-    const pic = w.pic && allowed('F4', day) ? f4(w, b, R, m.kind === 'NEW' && w.gpc ? ['fl', 'new'] : ['fl']) : null;
+    // review E1 (C17): from world 3 the mission's own pictured words belong to R1 (never the same picture set twice)
+    const pic = w.pic && allowed('F4', day) && !(day > 30 && w.day === day) ? f4(w, b, R, m.kind === 'NEW' && w.gpc ? ['fl', 'new'] : ['fl']) : null;
     if (pic) return pic;
     if (strict && day <= 30 && !endsFoil(w)) return null;
     const s = f5(w, b, R);
@@ -426,8 +493,10 @@ function reading(content, day, R, audio) {
       }
     }
   }
-  // et / est chosen in writing (the gap sentences of the FUNC missions met so far)
-  for (const x of content.missions.slice(0, day)) if (x.kind === 'FUNC') (x.fw || []).forEach(y => cands.push(cand(fwChoice(y, R), x.day)));
+  // et / est chosen in writing (the gap sentences of the FUNC missions met so far; review E1, C17: and the revision's own
+  // gap sentences, `fwRev`, so that the same two do not come back every time)
+  for (const x of content.missions.slice(0, day)) if (x.kind === 'FUNC') [...(x.fw || []), ...(x.fwRev || [])].forEach(y => cands.push(cand(fwChoice(y, R), x.day)));
+  cands.push(...orders(content, day, R, true));
   // invented words read with voices (« mot de licorne ») once they are met (Momo's clown word on M5, as in the mission)
   if (allowed('F7', day) || m.pprompt) {
     const pool = allowed('F7', day) ? b.pseudo : (m.pseudo || []).map(p => ({ ...p, day }));
@@ -444,14 +513,15 @@ function reading(content, day, R, audio) {
     const fakes = b.pseudo.filter(w => (w.sylTiles || w.tiles || []).length >= 2).map(w => cand(f9(w, false), w.day));
     cands.push(...reals, ...fakes);
   }
-  const story = ['SENTENCE', 'FLUENCY', 'BOOK'].includes(m.kind) ? 2 : 1;
-  const shares = { F5: 3, F4: 3, F7: 1.5, F9: 1, F8: 1.5 * story, F8P: 1.5 * story, F1: m.kind === 'FUNC' ? 2 : 0.8, VOCABR: 0.7, 'F2:fusion': 1.2, 'F2:syllabes': 0.8 };
-  const caps = { F9: 2, F7: 3, VOCABR: 2, F1: 3 };
+  const sentences = ['SENTENCE', 'FLUENCY', 'BOOK'].includes(m.kind) ? 2 : 1;
+  const shares = { F5: 3, F4: 3, F7: 1.5, F9: 1, F8: 1.5 * sentences, F8P: 1.5 * sentences, F1: m.kind === 'FUNC' ? 2 : 0.8, VOCABR: 0.7, 'F2:fusion': 1.2, 'F2:syllabes': 0.8, STORY: 4, 'F6:order': 2 };
+  const caps = { F9: 2, F7: 3, VOCABR: 1, F1: 3, STORY: 1, 'F6:order': 1, 'F2:syllabes': 4 };
   // the F9 list alternates real and invented words
-  const fams = families(cands.filter(ok), day, R, shares, { caps, bonus: c => (c.from >= day ? 1.2 : 1) });
+  const fams = families(cands.filter(ok), day, R, shares, { caps, bonus: c => (c.from >= day ? 1.2 : 1), tier: spacedTier });
   const f9s = fams.find(f => f.fam === 'F9');
   if (f9s) f9s.list = alternateVrai(f9s.list);
-  return choose(fams, pinned, REV_ITEMS, R);
+  const picked = choose(fams, pinned, revItems(day, 2), R);
+  return [...picked, ...readAloud(content, day, R, audio, new Set(picked.map(c => c.key)))];
 }
 function alternateVrai(list) {
   const a = list.filter(c => c.step.answer === 'vrai'), z = list.filter(c => c.step.answer !== 'vrai'), out = [];
