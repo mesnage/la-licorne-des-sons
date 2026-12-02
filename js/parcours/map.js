@@ -67,8 +67,8 @@ export function lumiStars(world) {
   return `<span class="pm-lumis" aria-hidden="true">${Array.from({ length: world.lumis.total }, (_, i) => `<i class="${i < world.lumis.on ? 'on' : ''}">${icon('star')}</i>`).join('')}</span>`;
 }
 /** What a stone shows: its letter once a new sound is woken up, a picture for the other missions. */
-export function stoneFace(stone, { big = false } = {}) {
-  if (stone.kind === 'NEW' && stone.status === 'done' && stone.letter) return `<b class="pm-letter${stone.letter.length > 2 ? ' long' : ''}">${esc(stone.letter)}</b>`;
+export function stoneFace(stone, { big = false, open = false } = {}) {
+  if (stone.kind === 'NEW' && (stone.status === 'done' || (open && stone.status === 'future')) && stone.letter) return `<b class="pm-letter${stone.letter.length > 2 ? ' long' : ''}">${esc(stone.letter)}</b>`;
   // today's new sound: a drawn spark on the gold-pink stone (the grey « ? » stays for the sounds to come)
   if (stone.kind === 'NEW') return stone.status === 'done' || stone.status === 'current' ? icon('sparkle', 'pm-pic' + (stone.status === 'current' ? ' pm-spark' : '')) : `<b class="pm-mystery">?</b>`;
   return icon(stone.picture, 'pm-pic' + (big ? ' big' : ''));
@@ -147,15 +147,15 @@ export function renderPath(host, world, model, opts, handlers) {
     // the chest of these five missions opens when all five are green (owner, 2 Dec): closed with its leaves until then
     const chest = chestMark(s.chest);
     const greening = opts.greening === s.day && s.green;
-    const stone = el('button', `pm-stone k-${s.kind.toLowerCase()} ${s.status}${s.kind === 'NEW' ? ' new' : ''}${s.green ? ' green' : ''}${greening ? ' greening' : ''}`, stoneFace(s) + `<small class="pm-num">${s.day}</small>` + revMarks(s) + chest);
+    const stone = el('button', `pm-stone k-${s.kind.toLowerCase()} ${s.status}${s.kind === 'NEW' ? ' new' : ''}${s.green ? ' green' : ''}${greening ? ' greening' : ''}`, stoneFace(s, { open: opts.open }) + `<small class="pm-num">${s.day}</small>` + revMarks(s) + chest);
     // the plush won in this chest sits beside its stone: « I won the bear here » (UX r5 plan, item 7)
     if (opts.plushAt?.has(s.day)) li.insertAdjacentHTML('beforeend', `<i class="pm-plush${opts.plushNewest === s.day ? ' new' : ''}" aria-hidden="true">${plushArt(opts.plushAt.get(s.day))}</i>`);
     if (last && opts.ceremony) li.insertAdjacentHTML('beforeend', `<i class="pm-rays" aria-hidden="true">${raysArt()}</i>`);
     stone.type = 'button'; stone.dataset.day = s.day;
     stone.setAttribute('aria-label', `Mission ${s.day} : ${s.title} · ${opts.open && s.status === 'future' ? 'À tester' : stateOf(s)}`);
     stone.addEventListener('click', () => {
-      if (s.status === 'current') return handlers.onPlay(s.day);
-      if (s.status === 'done' || opts.open) return handlers.onSelect(s.day);
+      if (s.status === 'current' || opts.open) return handlers.onPlay(s.day);   // test mode (?tout): one tap plays any mission
+      if (s.status === 'done') return handlers.onSelect(s.day);
       stone.classList.remove('pm-nope'); void stone.offsetWidth; stone.classList.add('pm-nope');
       handlers.onFuture(s.day);
     });
@@ -163,7 +163,7 @@ export function renderPath(host, world, model, opts, handlers) {
     const card = el('div', `pm-card ${s.status}${s.green ? ' green' : ''}`);
     const state = s.status === 'current' ? (opts.tired ? 'Paillette dort · à demain' : 'Paillette est ici') : opts.open && s.status === 'future' ? 'À tester' : stateOf(s);
     card.innerHTML = `<span class="pm-card-copy"><strong>${esc(s.title)}</strong><small>${state}</small></span>`;
-    const chosen = s === selected || (opts.open && s.status === 'future' && s.day === opts.selected);
+    const chosen = s === selected || opts.open;   // test mode: every card is open (▶ and revision on each line)
     if (s === current || chosen) {
       const play = el('button', 'pm-play' + (s === current && opts.tired ? ' night' : '') + (s !== current ? ' again' : ''), s === current && opts.tired ? icon('moon') : icon('play'));
       play.type = 'button';

@@ -221,7 +221,9 @@ async function boot() {
   });
   ambience.attach({ world: () => world, talking: isTalking, paused: () => paused, store: () => store, content: () => content });
   wire();
-  if (!store.profile) setupScreen(); else home();
+  // ?tout (adults testing): no setup screen, a test child is created at once and the path opens on the worlds
+  if (!store.profile && ALL) { store.createProfile({ avatar: undefined, wheel: false, limit: 15, school: [] }); home(); }
+  else if (!store.profile) setupScreen(); else home();
 }
 
 function wire() {
