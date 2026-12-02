@@ -17,7 +17,7 @@ its plush and costume at full opacity, plushes beside their chest stones, the be
 celebration (book in rays, next world grown, Paillette awake), the world released for the books, the test badge bottom
 left, the stones row on the phone's gold tile, the parents' stone titles and the sentence about the old curriculum.
 Revisions (2 Dec): a mission's ending offers its two revisions (big green button, « plus tard »); each one plays on the
-mission's stage with one stop; after the second the stone turns green on the ending and on the path, and the chest of
+mission's stage with 15-20 questions in three crystal groups (two breaks); after the second the stone turns green on the ending and on the path, and the chest of
 five missions opens only once all five are green (closed with its green leaves until then); an older save keeps its
 missions done (yellow) and its chests; the parents' legend « jaune / vert ».
 
@@ -325,8 +325,10 @@ with sync_playwright() as pw:
         check(f'{size}.rev_no_chest_for_a_yellow_mission', pg.evaluate(f"() => document.querySelector('#endChest').hidden && {P}.store.profile.chests.join() === '0,1,2'"))
         for n in (1, 2):
             pg.click('#endRevise'); pg.wait_for_selector('#screenMission:not([hidden])'); pg.wait_for_timeout(200)
-            rv = pg.evaluate(f"() => ({{ kind: {P}.run?.session.kind, rev: {P}.run?.session.rev, day: {P}.run?.session.day, stops: document.querySelectorAll('#mStops .stop').length, slot: !!{P}.store.profile.revision, current: {P}.store.profile.current }})")
-            check(f'{size}.rev{n}_on_the_mission_stage', rv['kind'] == 'REVISION' and rv['rev'] == n and rv['day'] == 20 and rv['stops'] == 1 and rv['slot'] and rv['current'] is None, json.dumps(rv))
+            rv = pg.evaluate(f"""() => ({{ kind: {P}.run?.session.kind, rev: {P}.run?.session.rev, day: {P}.run?.session.day, stops: document.querySelectorAll('#mStops .stop').length, gems: document.querySelectorAll('#mStops .gem').length,
+              scored: {P}.run?.session.steps.filter(x => x.scored).length, slot: !!{P}.store.profile.revision, current: {P}.store.profile.current }})""")
+            check(f'{size}.rev{n}_on_the_mission_stage', rv['kind'] == 'REVISION' and rv['rev'] == n and rv['day'] == 20 and rv['stops'] == 3 and rv['slot'] and rv['current'] is None, json.dumps(rv))
+            check(f'{size}.rev{n}_15_to_20_questions_in_three_groups', 15 <= rv['scored'] <= 20 and rv['gems'] == rv['scored'], json.dumps(rv))
             check(f'{size}.rev{n}_reaches_end', play_to_end(pg))
             pg.wait_for_timeout(500)
             st = pg.evaluate(f"""() => {{ const s = document.querySelector('#endStrip .end-today'); return {{ green: s?.classList.contains('green'), turning: s?.classList.contains('turning'), leaf: !!s?.querySelector('.pm-leaf svg'),

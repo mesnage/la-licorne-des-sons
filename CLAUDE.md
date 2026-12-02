@@ -406,9 +406,14 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   apart). From M20 five scored reading items within 22 steps (the lesson's second letter question goes first). Yes / no
   games of 1-30 alternate. « po » is a fair voice for « pou » (weakFoil exception).
 - **Revisions (2 Dec, `js/parcours/revision.js`, `revision.test.mjs`).** A mission done is a yellow stone (it unlocks the
-  next one as before); its two revision exercises (R1 sounds/letters, R2 reading, 5-7 scored items each, one HUD stop)
-  turn it green. `buildRevision(content, day, n, learner, {seed})` uses only the session builders (exported at the end of
-  session.js), what missions ≤ day taught (`FORMAT_FROM`), and clips of `missionNeeds(day)`: no new recording. Saved
+  next one as before); its two revision exercises (R1 sounds/letters, R2 reading) turn it green. Each has 15-20 scored
+  items (`REV_MIN`/`REV_ITEMS`/`REV_MAX`, 18 aimed) in three HUD groups (`REV_STOPS`: the stop walk + cheer = two
+  breaks), doors then panel in each group, never four alike in a row, no item twice (`itemKey`), the mission's own
+  material weighted most then recent missions, one older item in long lists. `buildRevision(content, day, n, learner,
+  {seed})` uses only the session builders (exported at the end of session.js), what missions ≤ day taught
+  (`FORMAT_FROM`), and only clips some mission ≤ day plays (`revisionAudio` = union of `missionNeeds(d)`, d ≤ day; relaxed
+  from `missionNeeds(day)` for the 15-20 items): no new recording. M1-30 also ask first-sound and clap questions about
+  pictures already heard, from each word's confirmed `ph` (ambiguous counts left out). Saved
   as `profile.rev[day] = {1, 2}` (schema 3), played in their own slot `revision`. Chest g (plush g + costume g) sits on
   stone 5g+5 and opens when missions 5g+1…5g+5 are green (`openChest`); chests received before stay. Revisions add no
   wheel spin, count in the daily minutes (`store.revisionResting`), record answers with `rev` in the log and in the

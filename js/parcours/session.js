@@ -1079,4 +1079,4 @@ export function check(step, value) {
 
 /* The two revision exercises of a mission (js/parcours/revision.js) are made of the same items as the missions: the
  * builders are shared, never copied. */
-export { cardsUpTo, f1, f4, f5, f6, f8, f8p, f9, fwChoice, oralSteps, intros, byPieces, SCORED, allowed, metIn };
+export { cardsUpTo, f1, f4, f5, f6, f8, f8p, f9, fwChoice, oralSteps, vocabRecall, intros, byPieces, SCORED, allowed, metIn };

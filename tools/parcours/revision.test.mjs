@@ -1,9 +1,10 @@
-// node --test tools/parcours/revision.test.mjs — two revision exercises per mission (owner, 2 Dec): built only from what
-// the mission and those before it taught, deterministic, voiced with existing clips; yellow / green stones and chests.
+// node --test tools/parcours/revision.test.mjs — two revision exercises per mission (owner, 2 Dec): 15-20 questions in
+// three groups (two breaks), built only from what the mission and those before it taught, deterministic, every item
+// different, voiced with clips the missions up to it already play; yellow / green stones and chests.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildRevision, focusCards, completeRevision, openChest, isGreen, revCount, nextRevision, chestState, chestOf, chestDay, nextChest, REV_STOP } from '../../js/parcours/revision.js';
+import { buildRevision, focusCards, completeRevision, openChest, isGreen, revCount, nextRevision, chestState, chestOf, chestDay, nextChest, itemKey, revisionAudio, REV_STOPS, REV_MIN, REV_MAX } from '../../js/parcours/revision.js';
 import { FORMAT_FROM, fmtKey } from '../../js/parcours/session.js';
 import { missionNeeds, keysIn } from '../../js/parcours/voicecheck.js';
 import { region } from '../../js/parcours/layout.js';
@@ -18,19 +19,43 @@ const lower = s => String(s || '').toLowerCase();
 const all = [];
 for (const m of content.missions) for (const n of [1, 2]) for (const seed of SEEDS) all.push({ day: m.day, n, seed, s: buildRevision(content, m.day, n, {}, { seed }) });
 
-test('every one of the 100 missions has exactly two short revisions (5-7 scored items, one stop each)', () => {
-  for (const m of content.missions) {
-    for (const n of [1, 2]) {
-      const s = buildRevision(content, m.day, n, {}, { seed: 1 });
-      assert.equal(s.kind, 'REVISION'); assert.equal(s.rev, n); assert.equal(s.day, m.day);
-      const scored = s.steps.filter(x => x.scored).length;
-      assert.ok(scored >= 5 && scored <= 7, `M${m.day} R${n}: ${scored} scored items`);
-      assert.deepEqual([...new Set(s.steps.map(x => x.stop))], [REV_STOP[n]], `M${m.day} R${n}: one stop`);
-      assert.equal(new Set(s.steps.map(x => x.id)).size, s.steps.length, 'ids are unique');
+test('every one of the 100 missions has exactly two revisions of 15-20 questions in three groups (two breaks)', () => {
+  const counts = [];
+  for (const { day, n, seed, s } of all) {
+    const at = `M${day} R${n} seed ${seed}`;
+    assert.equal(s.kind, 'REVISION'); assert.equal(s.rev, n); assert.equal(s.day, day);
+    const scored = s.steps.filter(x => x.scored).length;
+    assert.ok(scored >= REV_MIN && scored <= REV_MAX, `${at}: ${scored} scored items`);
+    if (seed === 1) counts.push(scored);
+    // three groups in the HUD (its stops, in their order), each of 4-8 questions: a break every 5-7 questions
+    assert.deepEqual([...new Set(s.steps.map(x => x.stop))], REV_STOPS[n], `${at}: groups`);
+    for (const g of REV_STOPS[n]) {
+      const k = s.steps.filter(x => x.stop === g && x.scored).length;
+      assert.ok(k >= 4 && k <= 8, `${at}: ${k} questions in group ${g}`);
     }
+    // a group is one stretch (no going back to an earlier stop)
+    s.steps.forEach((x, i) => assert.ok(!i || REV_STOPS[n].indexOf(x.stop) >= REV_STOPS[n].indexOf(s.steps[i - 1].stop), `${at}: stop order`));
+    assert.equal(new Set(s.steps.map(x => x.id)).size, s.steps.length, 'ids are unique');
   }
+  assert.equal(counts.length, 200);
   // a third revision does not exist: anything else is the first one
   assert.equal(buildRevision(content, 5, 3).rev, 1);
+});
+
+test('no item is repeated inside a revision (same letter, word, sentence or listening item)', () => {
+  for (const { day, n, seed, s } of all) {
+    const keys = s.steps.map(itemKey);
+    assert.equal(new Set(keys).size, keys.length, `M${day} R${n} seed ${seed}: ${keys.filter((k, i) => keys.indexOf(k) !== i)}`);
+    const bodies = s.steps.map(x => { const y = { ...x }; delete y.id; delete y.intro; delete y.stop; return JSON.stringify(y); });
+    assert.equal(new Set(bodies).size, bodies.length, `M${day} R${n} seed ${seed}: identical steps`);
+  }
+});
+
+test('varied formats: at least three kinds of question in every revision, five from world 2', () => {
+  for (const { day, n, seed, s } of all) {
+    const kinds = new Set(s.steps.filter(x => x.scored).map(fmtKey)).size;
+    assert.ok(kinds >= (day > 10 && n === 2 ? 5 : 3), `M${day} R${n} seed ${seed}: ${kinds} kinds`);
+  }
 });
 
 test('deterministic for (mission, revision, seed); seeds vary the order and the items', () => {
@@ -74,6 +99,9 @@ test('centred on the mission: R1 opens on its new letter, R2 reads words with it
     assert.equal(focusCards(content, m.day)[0], card);
     const r1 = buildRevision(content, m.day, 1, {}, { seed: 1 });
     assert.equal(r1.steps[0].answer, card.g, `M${m.day} R1 starts with « ${card.g} »`);
+    // more than the opening letter is about it: its sound heard, its words dictated or read
+    const about = r1.steps.filter(x => x.scored && (x.answer === card.g || x.target === card.g || (x.word?.tiles || []).some(t => t.k === m.new) || (x.fmt === 'F6' && x.answer.includes(card.g))));
+    assert.ok(about.length >= 2 || m.day <= 2, `M${m.day} R1: ${about.length} items on « ${card.g} »`);
     const withIt = m.words.filter(w => w.tiles.length >= 2 && w.tiles.some(t => t.k === m.new));
     if (m.day >= FORMAT_FROM.F5 && withIt.length) {
       const r2 = buildRevision(content, m.day, 2, {}, { seed: 1 });
@@ -85,24 +113,44 @@ test('centred on the mission: R1 opens on its new letter, R2 reads words with it
   }
 });
 
-test('voiced with existing recordings only: every clip is in a manifest and is one the mission itself may play', () => {
+test('voiced with existing recordings only: every clip is in a manifest and is one a mission up to that day plays', () => {
+  // relaxed on 2 Dec (15-20 questions): a revision may say any clip of the missions up to it (missionNeeds(d), d ≤ day)
+  const upTo = new Map();
+  let acc = new Set();
+  for (const m of content.missions) { acc = new Set([...acc, ...missionNeeds(content, m.day)]); upTo.set(m.day, acc); }
   for (const { day, n, seed, s } of all) {
-    const need = missionNeeds(content, day);
     for (const k of keysIn(s.steps, new Set())) {
       assert.ok(clips[k], `M${day} R${n} seed ${seed}: ${k} has no recording`);
-      assert.ok(need.has(k) || Object.hasOwn(content.voiceOptional, k), `M${day} R${n} seed ${seed}: ${k} is not a clip of mission ${day}`);
+      assert.ok(upTo.get(day).has(k) || Object.hasOwn(content.voiceOptional, k), `M${day} R${n} seed ${seed}: ${k} is not a clip of missions 1-${day}`);
     }
   }
+  // the builder's own list is that same union
+  for (const d of [1, 9, 30, 64, 100]) for (const k of revisionAudio(content, d)) assert.ok(upTo.get(d).has(k), `revisionAudio(${d}): ${k}`);
 });
 
-test('like the missions: never four items alike in a row, the answers change place at most once', () => {
+test('like the missions: never four alike in a row, the answers change place at most once per group', () => {
   for (const { day, n, seed, s } of all) {
     let run = 1;
     s.steps.forEach((x, i) => { run = i && fmtKey(x) === fmtKey(s.steps[i - 1]) ? run + 1 : 1; assert.ok(run <= 3, `M${day} R${n} seed ${seed}: ${fmtKey(x)} ×${run}`); });
-    const places = s.steps.map(x => region(x)).filter(r => r !== 'none');
-    assert.ok(places.filter((r, i) => i && r !== places[i - 1]).length <= 1, `M${day} R${n} seed ${seed}: ${places}`);
+    for (const g of REV_STOPS[n]) {
+      const places = s.steps.filter(x => x.stop === g).map(x => region(x)).filter(r => r !== 'none');
+      assert.ok(places.filter((r, i) => i && r !== places[i - 1]).length <= 1, `M${day} R${n} seed ${seed} ${g}: ${places}`);
+    }
     // « mot de licorne ! » never said right before « vrai mot ? » (it would give the answer)
     s.steps.forEach((x, i) => assert.ok(!(x.fmt === 'F7' && s.steps[i + 1]?.fmt === 'F9'), `M${day} R${n}: F7 then F9`));
+    // yes / no thumbs: never three times the same answer in a row
+    s.steps.forEach((x, i) => assert.ok(!(i >= 2 && ['oui', 'non'].includes(x.answer) && s.steps[i - 1].answer === x.answer && s.steps[i - 2].answer === x.answer), `M${day} R${n} seed ${seed}: three « ${x.answer} »`));
+  }
+});
+
+test('spaced review: from mission 12 every revision also brings back something older than the three missions before', () => {
+  const firstDay = new Map();
+  for (const m of content.missions) for (const w of [...m.words, ...m.pseudo, ...(m.build || [])]) if (!firstDay.has(lower(w.t))) firstDay.set(lower(w.t), m.day);
+  const gDay = new Map(Object.values(content.graphemes).map(g => [g.g, g.day]));
+  for (const { day, n, seed, s } of all) {
+    if (day < 12) continue;
+    const from = x => (x.fmt === 'F1' && !x.fw ? gDay.get(x.answer) : x.word ? firstDay.get(lower(x.word.t)) : x.vocab ? content.missions.findIndex(m => m.vocab?.w === x.vocab.w) + 1 : null);
+    assert.ok(s.steps.some(x => from(x) != null && from(x) < day - 3), `M${day} R${n} seed ${seed}: nothing older`);
   }
 });
 
