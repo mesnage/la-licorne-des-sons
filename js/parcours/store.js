@@ -7,7 +7,7 @@ import { record, emptySkill } from './mastery.js';
 export const STORE_KEY = 'licorne.parcours.v3';
 export const BACKUP_KEY = 'licorne.parcours.v3.backups';
 /** Version of the saved data (not of the content). Raise it with a migration below. */
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 const AVATARS = ['🦄', '🐻', '🦊', '🐰', '🐼', '🐸'];
 export const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
@@ -17,12 +17,14 @@ export function emptyProfile(id, avatar) {
     done: {},            // day -> {at, firstOk, scored, placed?, replays?, last?}: the first play is kept, replays are counted
     current: null,       // the half-finished mission or training {session, index, results, sessionId, startedAt, v}
     workshop: null,      // the workshop being played: its own slot, so it never replaces a half-finished mission
+    revision: null,      // the revision exercise being played (its own slot: never replaces a half-finished mission)
     pendingEnd: null,    // ending ritual of a finished mission not shown yet (quit during the final walk, reload)
+    rev: {},             // day -> {1: time, 2: time}: the two revision exercises done (both = a green stone; revision.js)
     skills: {},          // skill -> mastery record (+ lastSession)
     sessions: 0,         // completed sessions (missions + reviews)
     remediations: 0,     // consecutive remedial sessions before the current new mission
     stickers: [],        // days with a sticker
-    chests: [],          // chest numbers opened
+    chests: [],          // chest numbers opened (chest g = missions 5g+1…5g+5 all green; one received earlier stays)
     adult: [],           // {day, at, items:[{t, ok}]} reading aloud scored by an adult
     minutes: {},         // dayKey -> minutes
     log: [],             // last 400 first answers {day, fmt, ok, assisted, at, skills, t?, c?, o?}
@@ -53,6 +55,17 @@ export const MIGRATIONS = {
       p.audio = p.audio || [];
     }
     state.version = 2;
+    return state;
+  },
+  /** Revisions (2 Dec): a mission done stays done (a yellow stone); its two revision exercises are new, so no stone is
+   * green yet. Chests already received are kept as they are (a reward is never taken away). */
+  2(state) {
+    for (const p of state.profiles) {
+      p.rev = p.rev && typeof p.rev === 'object' ? p.rev : {};
+      p.revision = null;
+      p.chests = Array.isArray(p.chests) ? p.chests : [];
+    }
+    state.version = 3;
     return state;
   }
 };
@@ -147,9 +160,10 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
     },
     update(fn) { const p = api.profile; if (!p) return; fn(p); save(); },
     /** First answer of a scored step: mastery evidence unless assisted. `chose` is the option chosen (confusions). */
-    answer(step, ok, { assisted = false, sessionId, day, ms = null, chose } = {}) {
+    answer(step, ok, { assisted = false, sessionId, day, ms = null, chose, rev } = {}) {
       api.update(p => {
         const entry = { day, fmt: step.fmt, ok, assisted, at: now(), skills: step.skills, ms: ms === null ? undefined : Math.round(ms) };
+        if (rev) entry.rev = rev;   // an answer of a revision exercise (1 or 2) of mission `day`
         if (typeof step.answer === 'string') entry.t = step.answer;
         if (typeof chose === 'string') entry.c = chose;
         if (step.fmt === 'F1' && step.options) entry.o = step.options.map(o => o.id);
@@ -172,6 +186,13 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
     minutesToday() { return api.profile?.minutes[dayKey(new Date(now()))] || 0; },
     /** One mission a day: after today's mission (or the time limit), Paillette sleeps until tomorrow, unless a parent
      * granted one more today (each grant opens one more mission and lifts the time limit). */
+    /** Revisions stay open after today's mission (they are short) but count in the daily minutes: none once the time
+     * is used up, unless a parent granted more today. */
+    revisionResting() {
+      const p = api.profile; if (!p) return false;
+      const today = dayKey(new Date(now()));
+      return !(p.extraToday || []).includes(today) && api.minutesToday() >= p.settings.limit;
+    },
     resting() {
       const p = api.profile; if (!p) return false;
       const today = dayKey(new Date(now()));

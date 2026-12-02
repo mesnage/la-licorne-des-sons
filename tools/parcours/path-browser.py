@@ -16,6 +16,10 @@ sideways HUD, the wheel first (96 px gold) then ▶, the full-screen opaque whee
 its plush and costume at full opacity, plushes beside their chest stones, the bedroom without text, the end-of-world
 celebration (book in rays, next world grown, Paillette awake), the world released for the books, the test badge bottom
 left, the stones row on the phone's gold tile, the parents' stone titles and the sentence about the old curriculum.
+Revisions (2 Dec): a mission's ending offers its two revisions (big green button, « plus tard »); each one plays on the
+mission's stage with one stop; after the second the stone turns green on the ending and on the path, and the chest of
+five missions opens only once all five are green (closed with its green leaves until then); an older save keeps its
+missions done (yellow) and its chests; the parents' legend « jaune / vert ».
 
 python3 tools/parcours/path-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME]
 """
@@ -300,6 +304,74 @@ with sync_playwright() as pw:
             world: window.__parcours.world === null }; }""")
         check(f'{size}.parents_stone_titles_and_old_path', pt['worlds'] == 7 and pt['titles'] == 14 and pt['visible'] and pt['today'] and pt['old'], json.dumps(pt))
         check(f'{size}.world_released_for_the_parents', pt['world'])
+        lg = pg.evaluate("() => document.querySelector('.p-rev-legend')?.textContent || ''")
+        check(f'{size}.parents_yellow_green_legend', 'jaune = mission faite (' in lg and 'vert = révisions faites (' in lg, lg)
+        pg.close()
+        # ---------- revisions (2 Dec): mission -> ending -> two revisions -> green stone, chest opened by five green stones
+        pg = page(ctx, 'debug&voiced&fast'); pg.wait_for_selector('#screenHome:not([hidden])')
+        pg.evaluate(f"""() => {P}.store.update(p => {{ p.done = {{}}; p.rev = {{}}; for (let d = 1; d < 20; d++) {{ p.done[d] = {{ at: Date.now() - 864e5 * (40 - d), firstOk: 4, scored: 5 }}; p.rev[d] = d >= 16 ? {{ 1: 1, 2: 1 }} : {{}}; }}
+          p.chests = [0, 1, 2]; p.roomSeen = [0, 1, 2]; p.welcomed = true; p.demoDone = true; p.helpHinted = true; p.current = null; p.revision = null; p.pendingEnd = null; p.settings.limit = 999; p.extraToday = []; p.minutes = {{}}; }})""")
+        pg.evaluate("() => document.querySelector('[data-home]').click()"); pg.wait_for_timeout(300)
+        pg.click('#btnAdventure'); pg.wait_for_selector('#screenMap:not([hidden])'); pg.wait_for_timeout(400)
+        pg.click('#btnContinue'); pg.wait_for_selector('#screenMission:not([hidden])')
+        check(f'{size}.rev_mission_reaches_end', play_to_end(pg))
+        pg.wait_for_timeout(600)
+        of = pg.evaluate("""() => { const r = document.querySelector('#endRevise'), b = r.getBoundingClientRect(), n = document.querySelector('#endNext').getBoundingClientRect();
+          return { shown: !r.hidden, w: Math.round(b.width), bigger: b.width > n.width, next: !document.querySelector('#endNext').hidden, leaf: !!r.querySelector('svg'),
+            dots: r.querySelectorAll('.p-revise-dots i').length, on: r.querySelectorAll('.p-revise-dots i.on').length, stoneDots: document.querySelectorAll('#endStrip .end-today .pm-revdots i').length,
+            label: r.getAttribute('aria-label') }; }""")
+        check(f'{size}.rev_end_offers_revisions', of['shown'] and of['w'] >= 88 and of['bigger'] and of['next'] and of['leaf'] and of['dots'] == 2 and of['on'] == 0 and of['stoneDots'] == 2 and of['label'] == 'Révision 1', json.dumps(of))
+        check(f'{size}.rev_offer_in_view', pg.evaluate(IN_VIEW, '#endRevise') and pg.evaluate(IN_VIEW, '#endNext'))
+        check(f'{size}.rev_no_chest_for_a_yellow_mission', pg.evaluate(f"() => document.querySelector('#endChest').hidden && {P}.store.profile.chests.join() === '0,1,2'"))
+        for n in (1, 2):
+            pg.click('#endRevise'); pg.wait_for_selector('#screenMission:not([hidden])'); pg.wait_for_timeout(200)
+            rv = pg.evaluate(f"() => ({{ kind: {P}.run?.session.kind, rev: {P}.run?.session.rev, day: {P}.run?.session.day, stops: document.querySelectorAll('#mStops .stop').length, slot: !!{P}.store.profile.revision, current: {P}.store.profile.current }})")
+            check(f'{size}.rev{n}_on_the_mission_stage', rv['kind'] == 'REVISION' and rv['rev'] == n and rv['day'] == 20 and rv['stops'] == 1 and rv['slot'] and rv['current'] is None, json.dumps(rv))
+            check(f'{size}.rev{n}_reaches_end', play_to_end(pg))
+            pg.wait_for_timeout(500)
+            st = pg.evaluate(f"""() => {{ const s = document.querySelector('#endStrip .end-today'); return {{ green: s?.classList.contains('green'), turning: s?.classList.contains('turning'), leaf: !!s?.querySelector('.pm-leaf svg'),
+              on: s ? s.querySelectorAll('.pm-revdots i.on').length : -1, revise: !document.querySelector('#endRevise').hidden, chest: !document.querySelector('#endChest').hidden,
+              chests: {P}.store.profile.chests.join(), saved: Object.keys({P}.store.profile.rev[20] || {{}}).join(), slot: {P}.store.profile.revision }}; }}""")
+            if n == 1:
+                check(f'{size}.rev1_end_one_dot_then_offers_rev2', not st['green'] and st['on'] == 1 and st['revise'] and not st['chest'] and st['chests'] == '0,1,2' and st['saved'] == '1' and st['slot'] is None, json.dumps(st))
+            else:
+                check(f'{size}.rev2_end_stone_turns_green_chest_opens', st['green'] and st['turning'] and st['leaf'] and not st['revise'] and st['chest'] and st['chests'] == '0,1,2,3' and st['saved'] == '1,2', json.dumps(st))
+                check(f'{size}.rev2_end_buttons_in_view', pg.evaluate(IN_VIEW, '#endNext'))
+        pg.click('#endNext'); pg.wait_for_selector('#screenMap:not([hidden])'); pg.wait_for_timeout(500)
+        gp = pg.evaluate("""() => { const s = document.querySelector('.pm-stone[data-day="20"]'), r = s.getBoundingClientRect(); return { green: s.classList.contains('green'), greening: s.classList.contains('greening'),
+          leaf: !!s.querySelector('.pm-leaf'), open: !!s.querySelector('.pm-chest.open'), plush: !!document.querySelector('.pm-row[data-day="20"] .pm-plush'), inView: r.top >= 0 && r.bottom <= innerHeight,
+          replay: !!document.querySelector('.pm-row[data-day="20"] .pm-play.again'), revise: !!document.querySelector('.pm-row[data-day="20"] .pm-rev') }; }""")
+        check(f'{size}.rev_path_stone_green_with_its_chest', gp['green'] and gp['greening'] and gp['leaf'] and gp['open'] and gp['plush'] and gp['inView'] and gp['replay'] and not gp['revise'], json.dumps(gp))
+        # a closed chest shows its green missions; a yellow stone offers « Révision » and « Rejouer »
+        pg.evaluate(f"""() => {P}.store.update(p => {{ for (let d = 20; d < 25; d++) p.done[d] = p.done[d] || {{ at: Date.now() - 864e5 }}; for (const d of [21, 22, 23]) p.rev[d] = {{ 1: 1, 2: 1 }}; p.rev[24] = {{ 1: 1 }}; }})""")
+        pg.evaluate(f"() => {P}.map(2)"); pg.wait_for_timeout(400)
+        ck = pg.evaluate("""() => { const c = document.querySelector('.pm-stone[data-day="25"] .pm-chest'); return { closed: !!c && !c.classList.contains('open'), leaves: c ? c.querySelectorAll('.pm-chest-leaves b').length : 0,
+          on: c ? c.querySelectorAll('.pm-chest-leaves b.on').length : 0, plush: !!document.querySelector('.pm-row[data-day="25"] .pm-plush'),
+          yellow: [...document.querySelectorAll('.pm-stone.done:not(.green)')].map(s => s.dataset.day), dots: document.querySelectorAll('.pm-stone[data-day="24"] .pm-revdots i.on').length }; }""")
+        check(f'{size}.rev_chest_closed_until_five_green', ck['closed'] and ck['leaves'] == 5 and ck['on'] == 3 and not ck['plush'] and ck['yellow'] == ['15', '24'] and ck['dots'] == 1, json.dumps(ck))
+        pg.evaluate("() => document.querySelector('.pm-stone[data-day=\"24\"]').click()"); pg.wait_for_timeout(250)
+        cd = pg.evaluate("""() => { const r = document.querySelector('.pm-row[data-day="24"]'), b = r.querySelector('#btnRevise'); return { rev: !!b, label: b?.getAttribute('aria-label'), on: b ? b.querySelectorAll('.pm-rev-dots i.on').length : -1, replay: !!r.querySelector('.pm-play.again') }; }""")
+        check(f'{size}.rev_yellow_stone_card_revision_and_replay', cd['rev'] and cd['label'] == 'Révision 2' and cd['on'] == 1 and cd['replay'], json.dumps(cd))
+        pg.evaluate("() => document.querySelector('.pm-row[data-day=\"24\"] .pm-card').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(200)
+        check(f'{size}.rev_card_buttons_in_view', pg.evaluate(IN_VIEW, '#btnRevise') and pg.evaluate(IN_VIEW, '.pm-row[data-day="24"] .pm-play.again'))
+        pg.click('#btnRevise'); pg.wait_for_selector('#screenMission:not([hidden])'); pg.wait_for_timeout(200)
+        check(f'{size}.rev_card_starts_next_revision', pg.evaluate(f"() => {P}.run?.session.kind === 'REVISION' && {P}.run.session.day === 24 && {P}.run.session.rev === 2"))
+        pg.evaluate("() => { document.querySelector('#btnPause').click(); }"); pg.wait_for_timeout(100); pg.evaluate("() => document.querySelector('#pauseQuit').click()"); pg.wait_for_timeout(300)
+        pg.click('#btnRoom'); pg.wait_for_timeout(300)
+        rg = pg.evaluate("() => ({ green: document.querySelectorAll('#roomChest .room-notches i.green').length, yellow: document.querySelectorAll('#roomChest .room-notches i.done').length, plush: document.querySelectorAll('#roomPlush .plush.on').length })")
+        check(f'{size}.rev_room_next_chest_green_notches', rg == {'green': 3, 'yellow': 1, 'plush': 4}, json.dumps(rg))
+        pg.close()
+        # an older save (version 2): its missions done stay done (yellow), its chests stay received
+        pg = page(ctx, 'debug&voiced&fast'); pg.wait_for_selector('#screenHome:not([hidden])')
+        pg.evaluate("""() => { const s = JSON.parse(localStorage.getItem('licorne.parcours.v3')); s.version = 2; const p = s.profiles[0];
+          p.done = {}; for (let d = 1; d < 8; d++) p.done[d] = { at: Date.now() - 864e5 * (20 - d) }; p.chests = [0]; p.roomSeen = [0]; delete p.rev; delete p.revision; p.current = null; p.pendingEnd = null;
+          localStorage.setItem('licorne.parcours.v3', JSON.stringify(s)); }""")
+        pg.reload(wait_until='networkidle'); pg.wait_for_selector('#screenHome:not([hidden])')
+        pg.click('#btnAdventure'); pg.wait_for_selector('#screenMap:not([hidden])'); pg.wait_for_timeout(400)
+        mg = pg.evaluate(f"""() => ({{ version: JSON.parse(localStorage.getItem('licorne.parcours.v3')).version, rev: JSON.stringify({P}.store.profile.rev), chests: {P}.store.profile.chests.join(),
+          yellow: document.querySelectorAll('.pm-stone.done:not(.green)').length, green: document.querySelectorAll('.pm-stone.green').length, dots: document.querySelectorAll('.pm-stone.done .pm-revdots').length,
+          plush5: !!document.querySelector('.pm-row[data-day="5"] .pm-plush'), open5: !!document.querySelector('.pm-stone[data-day="5"] .pm-chest.open'), closed10: !!document.querySelector('.pm-stone[data-day="10"] .pm-chest:not(.open)') }})""")
+        check(f'{size}.rev_old_save_yellow_chests_kept', mg == {'version': 3, 'rev': '{}', 'chests': '0', 'yellow': 7, 'green': 0, 'dots': 7, 'plush5': True, 'open5': True, 'closed10': True}, json.dumps(mg))
         pg.close()
         if size == 'tablet':
             # the parents' « Mode test » button reloads into the isolated profile (never a badge on the child's)

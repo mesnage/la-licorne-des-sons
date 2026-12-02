@@ -1,0 +1,112 @@
+/* Revisions (owner, 2 Dec): a mission done is a yellow stone with two small dots (its two revision exercises); both
+ * done, the stone turns green with a leaf and a tick. A chest opens on five green stones. Flat fills, no filters
+ * (performance pass 19); animations only transform / opacity, none in reduced motion. Loaded after parcours-map.css. */
+:root{--green-a:#dff5d8;--green-b:#8fd48a;--green-edge:#3f9a4c;--green-ink:#1f5b2b}
+
+/* ---------- stones on the path ---------- */
+.pm-stone.done.green{background:radial-gradient(120% 90% at 30% 10%,#f2fbe9,#8fd48a);border-bottom-color:var(--green-edge)}
+.pm-stone.new.done.green{box-shadow:0 0 0 5px #e4f7da,0 0 22px 8px #8fd48a8c,0 7px 8px -4px #2c3f2b66}
+.pm-stone.green .pm-letter{color:var(--green-ink)}
+.pm-stone.k-book.done.green{background:none}
+.pm-stone.k-book.done.green .pm-pic{filter:none}
+/* the two revision dots of a yellow stone (top-left corner, where the leaf grows once green) */
+.pm-revdots{position:absolute;left:-14px;top:-12px;display:flex;gap:4px;padding:4px 5px;border-radius:999px;background:#fffaf1;box-shadow:0 2px 0 #d9c9a8;pointer-events:none}
+.pm-revdots i{display:block;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #7cc184}
+.pm-revdots i.on{background:#4fb35c;box-shadow:inset 0 0 0 2px var(--green-edge)}
+.pm-leaf{position:absolute;left:-14px;top:-14px;width:32px;height:32px;padding:2px;border-radius:50%;background:#fffaf1;box-shadow:0 2px 0 #b9d8b0;pointer-events:none}
+.pm-leaf .p-ico{width:100%;height:100%}
+.pm-stone.k-book .pm-revdots,.pm-stone.k-book .pm-leaf{left:2px;top:0}
+/* the mini stones (home tile, world cards) and the parents' dots */
+.pm-mini i.done.green,.p-pathmap-dots i.done.green{background:#5fbf6a;box-shadow:inset 0 0 0 1.5px var(--green-edge)}
+.pm-card.done.green{background:#eef9e8}
+.p-rev-legend{line-height:1.5}
+.p-rev-legend .lg-dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:2px}
+.p-rev-legend .lg-dot.yellow{background:#f0bf4d;box-shadow:inset 0 0 0 1.5px #c9952b}
+.p-rev-legend .lg-dot.green{background:#5fbf6a;box-shadow:inset 0 0 0 1.5px var(--green-edge)}
+.p-pathmap-world li.green span{color:#2f7a3c}
+
+/* ---------- the chest of five stones: closed with five leaves until they are all green ---------- */
+.pm-chest.waiting{width:auto;height:auto;padding:3px 4px 5px;border-radius:14px;right:-30px;top:-24px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pm-chest.waiting .p-ico{width:32px;height:32px}
+.pm-chest-leaves{display:flex;gap:2px}
+.pm-chest-leaves b{display:block;width:7px;height:10px;border-radius:7px 0;background:#e6dcc8;box-shadow:inset 0 0 0 1px #cbbd9f}
+.pm-chest-leaves b.on{background:#4fb35c;box-shadow:inset 0 0 0 1px var(--green-edge)}
+.pm-stone.k-book .pm-chest{right:-6px;top:-8px}
+
+/* ---------- the stone card: « Révision » (green, leaf, two dots) beside « Rejouer » ---------- */
+.pm-rev{position:relative;display:grid;place-items:center;flex:none;margin-left:auto;width:86px;height:86px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:linear-gradient(var(--green-a),var(--green-b));box-shadow:0 6px 0 var(--green-edge),0 12px 22px #3f9a4c40}
+.pm-rev .p-ico{width:46px;height:46px;margin-top:-10px}
+.pm-rev-dots,.p-revise-dots{position:absolute;left:50%;bottom:11px;translate:-50% 0;display:flex;gap:6px}
+.pm-rev-dots i,.p-revise-dots i{display:block;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.5px var(--green-edge)}
+.pm-rev-dots i.on,.p-revise-dots i.on{background:#2f8a43}
+.pm-rev:active{transform:translateY(3px);box-shadow:0 3px 0 var(--green-edge)}
+.pm-rev.night{opacity:.55}
+.pm-card.has-rev .pm-play.again{margin-left:10px}
+@media (max-width:699px){
+  .pm-card.has-rev .pm-rev{margin:0;width:76px;height:76px}
+  .pm-card.has-rev .pm-rev .p-ico{width:38px;height:38px}
+  .pm-card.has-rev .pm-play.again{margin:0;width:56px;height:56px}
+  .pm-card.has-rev .pm-play.again svg{width:26px;height:26px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .pm-rev{width:68px;height:68px}.pm-rev .p-ico{width:36px;height:36px;margin-top:-8px}
+  .pm-rev-dots{bottom:8px}.pm-rev-dots i{width:11px;height:11px}
+}
+
+/* ---------- the ending: the big green button, ▶ / the moon becomes « plus tard » ---------- */
+.p-revise-btn{position:relative;display:grid;place-items:center;flex:none;order:2;width:112px;height:112px;margin:0;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:linear-gradient(var(--green-a),var(--green-b));box-shadow:0 7px 0 var(--green-edge),0 14px 26px #3f9a4c47}
+.p-revise-btn[hidden]{display:none}
+.p-revise-btn .p-ico{width:60px;height:60px;margin-top:-14px}
+.p-revise-btn .p-revise-dots{bottom:15px;gap:8px}
+.p-revise-btn .p-revise-dots i{width:16px;height:16px}
+.p-revise-btn:active{transform:translateY(3px);box-shadow:0 4px 0 var(--green-edge)}
+.p-end.p-offer .p-next.big.p-end-home{width:76px;height:76px;min-width:76px;min-height:76px}
+.p-end.p-offer .p-next.big.p-end-home svg{width:36px;height:36px}
+.p-end.p-offer .p-next.big.p-end-home.p-tomorrow-night svg{width:40px;height:40px}
+.p-end.p-offer .p-end-actions .p-end-home{order:3}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  .p-revise-btn{width:92px;height:92px}.p-revise-btn .p-ico{width:48px;height:48px;margin-top:-12px}
+  .p-revise-btn .p-revise-dots{bottom:12px}.p-revise-btn .p-revise-dots i{width:14px;height:14px}
+  .p-end.p-offer .p-next.big.p-end-home{width:68px;height:68px;min-width:68px;min-height:68px}
+}
+/* the stone of the ending: yellow with its dots, then green */
+.p-end-stones .end-today .pm-revdots{left:-18px;top:-14px;padding:5px 6px;gap:6px}
+.p-end-stones .end-today .pm-revdots i{width:16px;height:16px}
+.p-end-stones .end-today .pm-leaf{left:-20px;top:-20px;width:46px;height:46px}
+.p-end-stones .end-today.green{background:radial-gradient(120% 90% at 30% 10%,#f2fbe9,#8fd48a);border-bottom-color:var(--green-edge)}
+.p-end-stones .end-today.green.new{box-shadow:0 0 0 6px #e4f7da,0 0 34px 12px #8fd48a99,0 8px 10px -4px #2c3f2b66}
+.p-end.p-rev-end .end-today{animation:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .p-revise-btn:not([hidden]){animation:p-pop-in .5s cubic-bezier(.3,1.6,.5,1)}
+  .p-end.p-offer .p-revise-btn:not([hidden]){animation:p-pop-in .5s cubic-bezier(.3,1.6,.5,1),rev-call 1.8s ease-in-out 1.2s 3}
+  @keyframes rev-call{50%{scale:1.07}}
+  /* a dot fills (a revision done) */
+  .pm-revdots i.pop{animation:rev-dot .6s cubic-bezier(.3,1.6,.5,1) .5s backwards}
+  @keyframes rev-dot{from{scale:.2;background:#fff}}
+  /* the stone turns green: the yellow fades off it, it grows a little, the leaf pops in */
+  .end-today.turning::before,.pm-stone.greening::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 30% 10%,#fffbe6,#f1d27e);
+    animation:rev-unyellow .9s ease-in .5s forwards;pointer-events:none}
+  .pm-stone.k-book.greening::before{display:none}
+  .end-today.turning,.pm-stone.greening{animation:rev-grow .7s cubic-bezier(.3,1.6,.5,1) 1.1s backwards}
+  .end-today.turning .pm-leaf,.pm-stone.greening .pm-leaf{animation:rev-leaf .6s cubic-bezier(.3,1.6,.5,1) 1.3s backwards}
+  .end-today.turning>*:not(.pm-leaf),.pm-stone.greening>*:not(.pm-leaf){position:relative;z-index:1}
+  .pm-stone.greening>.pm-num,.pm-stone.greening>.pm-chest{position:absolute}
+  @keyframes rev-unyellow{to{opacity:0}}
+  @keyframes rev-grow{50%{scale:1.18}}
+  @keyframes rev-leaf{from{scale:0;rotate:-40deg}}
+}
+
+/* ---------- the bedroom: the next chest's five missions (yellow = done, green = revised) ---------- */
+.room-notches i.done{background:#f7dc8c;box-shadow:inset 0 0 0 2px #d9b04a}
+.room-notches i.on.green{background:#5fbf6a;box-shadow:inset 0 0 0 2px var(--green-edge)}
+.room-chest[hidden]{display:none}
+/* (the moon of « à demain » was drawn as an oval in the two-column ending: its disc keeps its circle) */
+.p-end .p-next.big.p-end-home.p-tomorrow-night svg{height:auto;aspect-ratio:1}
+/* a chest takes the right column in landscape: the stone under the crystals keeps room for its dots / leaf */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  .p-end.p-has-chest .p-end-stones{margin-top:18px!important}
+}
+.p-pathmap-world li.done:not(.green) span{color:#9a7414}

@@ -6,6 +6,7 @@
  * worldModel() is pure (tools/parcours/map.test.mjs); the two views only draw a model and report taps. */
 import { icon, KIND_PICTURES } from './icons.js';
 import { plushArt, raysArt } from './art.js';
+import { revCount, isGreen, chestOf, chestDay, chestState, REVISIONS } from './revision.js';
 
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -30,8 +31,9 @@ export function letterOf(content, m) {
 /**
  * The seven worlds and their stones for one child. `next` is the mission she plays next (store.nextDay());
  * `open`: every stone and world playable (adults' test mode). Pure.
- * Stone status: 'done', 'current' (today's stone, where Paillette stands) or 'future'.
- * World state: 'done' (every mission finished), 'current' (holds today's stone) or 'asleep' (later).
+ * Stone status: 'done', 'current' (today's stone, where Paillette stands) or 'future'. A done stone is yellow until
+ * its two revisions are done (`revs` 0-2), then `green`. The fifth stone of each five carries their chest (`chest`:
+ * {g, greens, done, open}). World state: 'done' (every mission finished), 'current' (holds today's stone) or 'asleep'.
  */
 export function worldModel(content, profile, { next = 1, open = false } = {}) {
   const done = profile?.done || {};
@@ -40,12 +42,14 @@ export function worldModel(content, profile, { next = 1, open = false } = {}) {
     const stones = w.missions.map(day => {
       const m = content.missions[day - 1];
       const status = done[day] ? 'done' : day === next && !finishedAll ? 'current' : 'future';
-      return { day, kind: m.kind, title: m.title, titleAudio: m.titleAudio, letter: letterOf(content, m), status, picture: KIND_PICTURES[m.kind] || 'star' };
+      const chest = day === chestDay(chestOf(day)) ? chestState(profile, chestOf(day)) : null;
+      return { day, kind: m.kind, title: m.title, titleAudio: m.titleAudio, letter: letterOf(content, m), status, picture: KIND_PICTURES[m.kind] || 'star',
+        revs: revCount(profile, day), green: isGreen(profile, day), chest };
     });
     const count = stones.filter(s => s.status === 'done').length;
     const lumis = stones.filter(s => s.kind === 'NEW');
     const state = count === stones.length ? 'done' : stones.some(s => s.status === 'current') ? 'current' : 'asleep';
-    return { n: w.n, title: w.title, name: w.name, habitat: w.habitat, landmark: w.landmark, stones, done: count, total: stones.length,
+    return { n: w.n, title: w.title, name: w.name, habitat: w.habitat, landmark: w.landmark, stones, done: count, total: stones.length, green: stones.filter(s => s.green).length,
       lumis: { on: lumis.filter(s => s.status === 'done').length, total: lumis.length }, state, open: open || state !== 'asleep' };
   });
 }
@@ -56,7 +60,7 @@ export const currentWorld = model => model.find(w => w.state === 'current') || [
 /* ---------- the little things drawn in several places ---------- */
 /** A row of small stones (filled = done), for the home tile and the world cards. */
 export function miniStones(world) {
-  return `<span class="pm-mini" aria-hidden="true">${world.stones.map(s => `<i class="${s.status}${s.kind === 'BOOK' ? ' book' : ''}"></i>`).join('')}</span>`;
+  return `<span class="pm-mini" aria-hidden="true">${world.stones.map(s => `<i class="${s.status}${s.green ? ' green' : ''}${s.kind === 'BOOK' ? ' book' : ''}"></i>`).join('')}</span>`;
 }
 /** The Lumis of a world: one small star per new sound, lit once woken up. */
 export function lumiStars(world) {
@@ -68,6 +72,21 @@ export function stoneFace(stone, { big = false } = {}) {
   // today's new sound: a drawn spark on the gold-pink stone (the grey « ? » stays for the sounds to come)
   if (stone.kind === 'NEW') return stone.status === 'done' || stone.status === 'current' ? icon('sparkle', 'pm-pic' + (stone.status === 'current' ? ' pm-spark' : '')) : `<b class="pm-mystery">?</b>`;
   return icon(stone.picture, 'pm-pic' + (big ? ' big' : ''));
+}
+
+/** A done stone's revisions: two small dots (filled as each one is done) under a yellow stone; a green leaf with a
+ * tick on a green one. Nothing on the other stones. */
+export function revMarks(stone) {
+  if (stone.status !== 'done') return '';
+  if (stone.green) return `<i class="pm-leaf" aria-hidden="true">${icon('leaf')}</i>`;
+  return `<span class="pm-revdots" aria-hidden="true">${Array.from({ length: REVISIONS }, (_, i) => `<i class="${i < stone.revs ? 'on' : ''}"></i>`).join('')}</span>`;
+}
+/** The chest marker of a fifth stone: open once received; closed with its five leaves (green = a green mission) until. */
+export function chestMark(chest, { big = false } = {}) {
+  if (!chest) return '';
+  if (chest.open) return `<i class="pm-chest open" aria-hidden="true">${icon('chest-open')}</i>`;
+  const leaves = chest.done ? `<span class="pm-chest-leaves">${Array.from({ length: 5 }, (_, i) => `<b class="${i < chest.greens ? 'on' : ''}"></b>`).join('')}</span>` : '';
+  return `<i class="pm-chest${chest.done ? ' waiting' : ''}${big ? ' big' : ''}" aria-hidden="true">${icon('chest')}${leaves}</i>`;
 }
 
 /* ---------- « Les 7 mondes » ---------- */
@@ -91,12 +110,15 @@ export function renderWorlds(host, model, { onWorld }) {
 const STOPS = [22, 32, 24, 15];          // as the first curriculum: the stones swing left and right
 const STOPS_PHONE = [26, 44, 34, 18];
 const STATUS = { done: 'Terminée', current: 'Paillette est ici', future: 'À venir' };
+/** The card's state line for the adult: a yellow stone says how many revisions are left. */
+const stateOf = s => (s.status !== 'done' ? STATUS[s.status] : s.green ? 'Terminée · révisions faites' : `Terminée · révisions\u00a0${s.revs}\u00a0/\u00a0${REVISIONS}`);
 
 /**
  * Draws the winding path of `world` into `host`. `opts`: {phone, open (test mode), tired, selected (day), hopFrom (day
  * she finished just before: Paillette walks from that stone)}. Handlers: onPlay(day) (today's stone or a replay),
- * onSelect(day) (a finished stone: its card and ▶ appear, its title is said), onFuture(day), onTraveler(),
- * onNextWorld(n). Returns {traveler, centre()}.
+ * onSelect(day) (a finished stone: its card and ▶ appear, its title is said), onRevise(day) (the card's « Révision »:
+ * a yellow stone's next revision; any stone in test mode), onFuture(day), onTraveler(), onNextWorld(n).
+ * `opts.greening` (day): that stone has just turned green (it grows green on screen). Returns {traveler, centre()}.
  */
 export function renderPath(host, world, model, opts, handlers) {
   const stops = opts.phone ? STOPS_PHONE : STOPS;
@@ -115,20 +137,22 @@ export function renderPath(host, world, model, opts, handlers) {
     const last = i === world.stones.length - 1;
     const end = opts.phone ? 34 : 24;   // the book sits in the middle of the stones' column
     const stop = last ? end : stopAt(i), nextStop = i >= world.stones.length - 2 ? end : stopAt(i + 1);
-    const li = el('li', `pm-row ${s.status}${s.kind === 'BOOK' ? ' book' : ''}${selected === s ? ' selected' : ''}`);
+    const li = el('li', `pm-row ${s.status}${s.green ? ' green' : ''}${s.kind === 'BOOK' ? ' book' : ''}${selected === s ? ' selected' : ''}`);
     li.style.setProperty('--stop', stop + '%');
     li.dataset.day = s.day;
     if (!last) {
       const shape = `M ${stop} 0 C ${stop} 52 ${nextStop} 48 ${nextStop} 100`;
       li.insertAdjacentHTML('beforeend', `<div class="pm-road${s.status === 'done' ? ' walked' : ''}" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${shape}"/><path d="${shape}"/></svg></div>`);
     }
-    const chest = s.day % 5 === 0 && s.kind !== 'BOOK' ? `<i class="pm-chest${s.status === 'done' ? ' open' : ''}" aria-hidden="true">${icon(s.status === 'done' ? 'chest-open' : 'chest')}</i>` : '';
-    const stone = el('button', `pm-stone k-${s.kind.toLowerCase()} ${s.status}${s.kind === 'NEW' ? ' new' : ''}`, stoneFace(s) + `<small class="pm-num">${s.day}</small>` + chest);
+    // the chest of these five missions opens when all five are green (owner, 2 Dec): closed with its leaves until then
+    const chest = chestMark(s.chest);
+    const greening = opts.greening === s.day && s.green;
+    const stone = el('button', `pm-stone k-${s.kind.toLowerCase()} ${s.status}${s.kind === 'NEW' ? ' new' : ''}${s.green ? ' green' : ''}${greening ? ' greening' : ''}`, stoneFace(s) + `<small class="pm-num">${s.day}</small>` + revMarks(s) + chest);
     // the plush won in this chest sits beside its stone: « I won the bear here » (UX r5 plan, item 7)
     if (opts.plushAt?.has(s.day)) li.insertAdjacentHTML('beforeend', `<i class="pm-plush${opts.plushNewest === s.day ? ' new' : ''}" aria-hidden="true">${plushArt(opts.plushAt.get(s.day))}</i>`);
     if (last && opts.ceremony) li.insertAdjacentHTML('beforeend', `<i class="pm-rays" aria-hidden="true">${raysArt()}</i>`);
     stone.type = 'button'; stone.dataset.day = s.day;
-    stone.setAttribute('aria-label', `Mission ${s.day} : ${s.title} · ${opts.open && s.status === 'future' ? 'À tester' : STATUS[s.status]}`);
+    stone.setAttribute('aria-label', `Mission ${s.day} : ${s.title} · ${opts.open && s.status === 'future' ? 'À tester' : stateOf(s)}`);
     stone.addEventListener('click', () => {
       if (s.status === 'current') return handlers.onPlay(s.day);
       if (s.status === 'done' || opts.open) return handlers.onSelect(s.day);
@@ -136,15 +160,25 @@ export function renderPath(host, world, model, opts, handlers) {
       handlers.onFuture(s.day);
     });
     // the card: the title for the adult, the state, and on today's (or the chosen) stone the big gold ▶
-    const card = el('div', `pm-card ${s.status}`);
-    const state = s.status === 'current' ? (opts.tired ? 'Paillette dort · à demain' : 'Paillette est ici') : opts.open && s.status === 'future' ? 'À tester' : STATUS[s.status];
+    const card = el('div', `pm-card ${s.status}${s.green ? ' green' : ''}`);
+    const state = s.status === 'current' ? (opts.tired ? 'Paillette dort · à demain' : 'Paillette est ici') : opts.open && s.status === 'future' ? 'À tester' : stateOf(s);
     card.innerHTML = `<span class="pm-card-copy"><strong>${esc(s.title)}</strong><small>${state}</small></span>`;
-    if (s === current || s === selected || (opts.open && s.status === 'future' && s.day === opts.selected)) {
+    const chosen = s === selected || (opts.open && s.status === 'future' && s.day === opts.selected);
+    if (s === current || chosen) {
       const play = el('button', 'pm-play' + (s === current && opts.tired ? ' night' : '') + (s !== current ? ' again' : ''), s === current && opts.tired ? icon('moon') : icon('play'));
       play.type = 'button';
       if (s === current) play.id = 'btnContinue';
       play.setAttribute('aria-label', s === current ? (opts.tired ? 'À demain' : 'Jouer') : 'Rejouer');
       play.addEventListener('click', () => handlers.onPlay(s.day));
+      // a yellow stone: « Révision » first (green, its two dots), then « Rejouer »; a green stone replays (test mode: both)
+      if (chosen && handlers.onRevise && ((s.status === 'done' && !s.green) || opts.open)) {
+        const rev = el('button', 'pm-rev' + (opts.revTired ? ' night' : ''), `${icon('leaf')}<span class="pm-rev-dots">${Array.from({ length: REVISIONS }, (_, i) => `<i class="${i < s.revs ? 'on' : ''}"></i>`).join('')}</span>`);
+        rev.type = 'button'; rev.id = 'btnRevise';
+        rev.setAttribute('aria-label', `Révision ${s.revs >= REVISIONS ? 1 : s.revs + 1}`);
+        rev.addEventListener('click', () => handlers.onRevise(s.day));
+        card.append(rev);
+        card.classList.add('has-rev');
+      }
       card.append(play);
       card.classList.add('open');
     }

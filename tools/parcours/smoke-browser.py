@@ -81,10 +81,11 @@ with sync_playwright() as p:
         time.sleep(0.8)
         shot(page, f'd{day:03d}-zz-end')
         end = page.evaluate("""() => ({ title: document.querySelector('#endTitle').textContent, sticker: !document.querySelector('#endStrip').hidden,
-          gems: window.__parcours.store.profile.done[%d]?.scored ?? null, text: [...document.querySelectorAll('#screenEnd p, #screenEnd small, #screenEnd details')].filter(x => x.getClientRects().length && x.textContent.trim()).length, buttons: [...document.querySelectorAll('#screenEnd button')].filter(x => x.getClientRects().length).length,
+          gems: window.__parcours.store.profile.done[%d]?.scored ?? null, text: [...document.querySelectorAll('#screenEnd p, #screenEnd small, #screenEnd details')].filter(x => x.getClientRects().length && x.textContent.trim()).length, buttons: [...document.querySelectorAll('#screenEnd button:not(#endRevise)')].filter(x => x.getClientRects().length).length, revise: !document.querySelector('#endRevise').hidden,
           done: window.__parcours.store.profile.done[%d], current: window.__parcours.store.profile.current, next: window.__parcours.store.nextDay() })""" % (day, day))
+        # revisions (2 Dec): the big green « Révision » button is offered next to the way on (not counted in the three)
         report[day] = {'steps': n, 'formats': list(seen), 'end': {k: end[k] for k in ('title', 'gems', 'next')}}
-        if not (end['title'] == 'Bravo !' and end['sticker'] and end['gems'] is not None and end['gems'] >= 1 and end['text'] == 0 and end['buttons'] <= 3 and end['done'] and end['done'].get('scored', 0) >= 1
+        if not (end['title'] == 'Bravo !' and end['sticker'] and end['gems'] is not None and end['gems'] >= 1 and end['text'] == 0 and end['buttons'] <= 3 and end['revise'] and end['done'] and end['done'].get('scored', 0) >= 1
                 and end['current'] is None and end['next'] == day + 1):
             failures.append(f'mission {day}: end screen or saved state wrong {json.dumps(end, ensure_ascii=False)[:200]}')
     page.evaluate("() => document.querySelector('[data-home]').click()")

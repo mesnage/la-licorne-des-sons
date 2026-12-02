@@ -22,6 +22,20 @@ test('a new profile starts without test mode and without the food/TV wheel', () 
   assert.equal(p.workshop, null);
 });
 
+test('version 2 saves migrate (revisions, 2 Dec): missions stay done (yellow), no revision yet, chests kept, a copy first', () => {
+  const v2 = { version: 2, active: 'a', profiles: [{ id: 'a', avatar: '🦄', done: { 1: { at: 5 }, 2: { at: 6 }, 3: { at: 7 }, 4: { at: 8 }, 5: { at: 9 } }, chests: [0], stickers: [1, 2, 3, 4, 5],
+    current: { session: { kind: 'NEW', day: 6, steps: [] }, index: 2, v: 5 }, settings: { limit: 15 } }] };
+  const mem = memory({ [STORE_KEY]: JSON.stringify(v2) });
+  const p = createStore(mem).profile;
+  assert.deepEqual(Object.keys(p.done), ['1', '2', '3', '4', '5']);
+  assert.deepEqual(p.rev, {});
+  assert.equal(p.revision, null);
+  assert.deepEqual(p.chests, [0], 'a chest received by the old rule is never taken away');
+  assert.equal(p.current.index, 2, 'a half-finished mission survives');
+  assert.equal(JSON.parse(mem.getItem(STORE_KEY)).version, 3);
+  assert.equal(JSON.parse(backups(mem)[0].raw).version, 2);
+});
+
 test('corrupt saved data is copied before anything overwrites it', () => {
   const mem = memory({ [STORE_KEY]: '{"version":1,"profiles":[{"id":"a","done":{"1":' });
   const store = createStore(mem);

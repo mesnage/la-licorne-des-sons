@@ -83,13 +83,16 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     box.append(el('h3', '', 'Son parcours'), el('p', 'p-week-line', `Mission ${next} / 100 · Monde ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
     const rows = el('div', 'p-pathmap-rows');
     for (const w of model) {
-      rows.append(el('div', 'p-pathmap-row', `<span>${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
+      rows.append(el('div', 'p-pathmap-row', `<span>${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.green ? ' green' : ''}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}${s.status === 'done' ? (s.green ? ' · révisions faites' : ` · révisions ${s.revs} / 2`) : ''}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
     }
     box.append(rows);
+    // revisions (2 Dec): yellow = mission done, green = its two revisions done too; a chest opens on five green stones
+    const stones = model.flatMap(w => w.stones), yellow = stones.filter(s => s.status === 'done' && !s.green).length, green = stones.filter(s => s.green).length;
+    box.append(el('p', 'p-small p-rev-legend', `<span class="lg-dot yellow"></span> jaune = mission faite (${yellow}) · <span class="lg-dot green"></span> vert = révisions faites (${green}). Chaque mission a deux petites révisions ; un coffre (peluche et costume) s’ouvre quand ses cinq missions sont vertes.`));
     // every stone's title, world by world (on a phone the child's path shows only today's card: UX r5 plan, item 15)
     const titles = el('div', 'p-pathmap-titles');
     for (const w of model) {
-      const d = el('details', 'p-pathmap-world', `<summary>Monde ${w.n} · ${esc(w.title)} <small>${w.done} / ${w.total}</small></summary><ol>${w.stones.map(s => `<li class="${s.status}"><b>${s.day}</b> ${esc(s.title)}<span>${s.status === 'done' ? '✓' : s.status === 'current' ? '← aujourd’hui' : ''}</span></li>`).join('')}</ol>`);
+      const d = el('details', 'p-pathmap-world', `<summary>Monde ${w.n} · ${esc(w.title)} <small>${w.done} / ${w.total}${w.green ? ` · ${w.green} vertes` : ''}</small></summary><ol>${w.stones.map(s => `<li class="${s.status}${s.green ? ' green' : ''}"><b>${s.day}</b> ${esc(s.title)}<span>${s.status === 'done' ? (s.green ? '✓ vert' : `✓ jaune · révisions ${s.revs} / 2`) : s.status === 'current' ? '← aujourd’hui' : ''}</span></li>`).join('')}</ol>`);
       if (w === cur) d.open = true;
       titles.append(d);
     }

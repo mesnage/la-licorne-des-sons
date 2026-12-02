@@ -405,6 +405,14 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   missions at most, only once read. A common noun of a sentence is not in the next day's sentences (the cabbage, `THREAD`,
   apart). From M20 five scored reading items within 22 steps (the lesson's second letter question goes first). Yes / no
   games of 1-30 alternate. « po » is a fair voice for « pou » (weakFoil exception).
+- **Revisions (2 Dec, `js/parcours/revision.js`, `revision.test.mjs`).** A mission done is a yellow stone (it unlocks the
+  next one as before); its two revision exercises (R1 sounds/letters, R2 reading, 5-7 scored items each, one HUD stop)
+  turn it green. `buildRevision(content, day, n, learner, {seed})` uses only the session builders (exported at the end of
+  session.js), what missions ≤ day taught (`FORMAT_FROM`), and clips of `missionNeeds(day)`: no new recording. Saved
+  as `profile.rev[day] = {1, 2}` (schema 3), played in their own slot `revision`. Chest g (plush g + costume g) sits on
+  stone 5g+5 and opens when missions 5g+1…5g+5 are green (`openChest`); chests received before stay. Revisions add no
+  wheel spin, count in the daily minutes (`store.revisionResting`), record answers with `rev` in the log and in the
+  parents' tracker as `parcours:rev` (not in the adults' isolated tests). Look: `css/parcours-rev.css`.
 - **Stories.** The narrated layer (hook, narration, story question and its type, options with pictures in worlds 1–2,
   word of the day, home activity) and the world spines come from `tools/parcours/stories_v2.py`, reviewed by a teacher;
   its `apply()` overrides those fields of the content files, which keep the child-read data. The narrator speaks of

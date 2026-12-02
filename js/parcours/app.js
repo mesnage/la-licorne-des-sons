@@ -15,8 +15,10 @@ import { registerOffline, keepVoices, persistStorage, onOfflineChange } from './
 import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
 import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
-import { worldModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, thumb, panorama } from './map.js';
+import { worldModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama } from './map.js';
 import { plushArt, costumeArt, prizeArt } from './art.js';
+import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
+import { createTracker } from '../learning/tracker.js?v=suivi-1';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -50,6 +52,11 @@ function safeStorage() {
   return { getItem: key => s.getItem(k(key)), setItem: (key, v) => s.setItem(k(key), v), removeItem: key => s.removeItem(k(key)) };
 }
 const rewards = createRewards(safeStorage());
+/** Parents' progress tracking (« Suivi des progrès », licorne.suivi.v1): revision answers under their own exercise,
+ * never in the adults' tests (their progress is isolated). */
+const REV_TRACK = { id: 'parcours:rev', info: { label: 'Parcours · révisions', category: 'path' } };
+const tracker = (() => { if (ISOLATED) return null; try { return createTracker(window.localStorage); } catch (e) { return null; } })();
+const track = (fn, ...a) => { try { tracker?.[fn](REV_TRACK.id, ...a); } catch (e) { /* tracking never blocks an answer */ } };
 
 /* ---------- diagnostics: the last errors, kept for the parents' area ---------- */
 const where = () => ({ step: run ? `${run.session.day}-${run.index}` : '' });
@@ -235,7 +242,10 @@ function wire() {
   // « Continuer mon aventure » does what the home's gold tile does: today's path, Paillette on her stone (item 5)
   $('#worldsContinue').addEventListener('click', once(() => openMap()));
   // the ending's big ▶ goes back to the path, where Paillette walks to her new stone (a workshop's goes home)
-  $('#endNext').addEventListener('click', once(() => (endTarget === 'home' ? home() : openMap(null, { hopFrom: endTarget }))));
+  // after a revision it opens on that mission's stone (green now: it grows green there)
+  $('#endNext').addEventListener('click', once(() => (endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
+  // the ending's green button: the next revision of the mission just played (UX: two green dots, a leaf)
+  $('#endRevise').addEventListener('click', once(() => { if (endRevise) startRevision(endRevise); }));
   $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }) }); });
   $('#btnBooks').addEventListener('click', () => { releaseWorld(); books(); });
   $('#btnRoom').addEventListener('click', () => { releaseWorld(); room(); });
@@ -366,9 +376,10 @@ const continueBlocked = () => { const s = dayState(); return s.tired || s.voicel
 let mapWorld = null, mapSelected = null, mapView = null;
 const isPhone = () => innerWidth < 700;
 /** Draws world n's path into the map screen (hidden or shown). */
-function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false } = {}) {
+function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false, greening = null, select = null } = {}) {
   const w = model.find(x => x.n === n) || currentWorld(model);
   if (mapWorld !== w.n) mapSelected = null;
+  if (select) mapSelected = select;
   mapWorld = w.n;
   const p = store.profile, { tired, voiceless } = dayState();
   paint('#screenMap', w.habitat);
@@ -377,10 +388,11 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false } = 
   $('#mapLumis').innerHTML = lumiStars(w) + `<small class="pm-lumis-n">${w.lumis.on} / ${w.lumis.total} Lumis · ${w.done} / ${w.total} missions</small>`;
   const half = p.current && !p.current.finished && p.current.session?.day && p.current.session.day !== store.nextDay();
   // the chests she opened, in order, on the chest stones she finished: each plush sits beside its stone (item 7)
-  const chestDays = model.flatMap(x => x.stones).filter(st => st.day % 5 === 0 && st.kind !== 'BOOK' && st.status === 'done').map(st => st.day);
-  const plushAt = new Map(chestDays.slice(0, p.chests.length).map((d, k) => [d, p.chests[k]]));
-  const plushNewest = p.chests.length && !p.roomSeen?.includes(p.chests[p.chests.length - 1]) ? chestDays[p.chests.length - 1] : null;
-  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, selected: half ? null : mapSelected, hopFrom, ceremony, plushAt, plushNewest, headHeight: innerHeight < 500 ? 68 : 76 }, {
+  // chest g sits on stone 5g+5 (revisions, 2 Dec: it opens when its five missions are green; older ones stay open)
+  const plushAt = new Map(p.chests.filter(g => g < 20).map(g => [chestDay(g), g]));
+  const newest = p.chests[p.chests.length - 1];
+  const plushNewest = p.chests.length && !p.roomSeen?.includes(newest) ? chestDay(newest) : null;
+  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, revTired: !ALL && store.revisionResting(), selected: half ? null : mapSelected, hopFrom, ceremony, greening, plushAt, plushNewest, headHeight: innerHeight < 500 ? 68 : 76 }, {
     onPlay: once(day => {
       const cur = model.find(x => x.n === w.n).stones.find(s => s.day === day);
       if (cur?.status === 'current') { if (continueBlocked()) return speak([content.prompts.sleep]); return startNext(); }
@@ -388,6 +400,7 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false } = 
       if (playable(day) || mapOpen()) startMission(day);
     }),
     onSelect: day => { mapSelected = mapSelected === day ? null : day; drawMap(w.n); const m = mission(day); if (m?.titleAudio) speak([m.titleAudio]); },
+    onRevise: once(day => startRevision(day)),
     onFuture: () => sfx.boing(),
     onTraveler: () => {
       const tr = mapView?.traveler; tr?.classList.remove('hello'); void tr?.offsetWidth; tr?.classList.add('hello');
@@ -405,9 +418,12 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false } = 
   return w;
 }
 /** Shows a world's path (today's world by default), centred on Paillette; after a mission she walks to her stone. */
-function openMap(n = null, { hopFrom = null } = {}) {
+function openMap(n = null, { hopFrom = null, focus = null, green = false } = {}) {
   run = null; stop();
   const model = pathModel();
+  // after a revision: the world of that mission, its stone chosen (its card shows the next revision), green if it turned
+  const fw = focus && model.find(x => x.stones.some(st => st.day === focus));
+  if (n === null && fw) n = fw.n;
   // UX r3 plan, item 15: the last mission of a world was just finished: its path opens on the book, Paillette hops
   // and the next world's picture wakes up from grey to colour, with « Monde suivant » to go on
   let ceremony = false;
@@ -415,7 +431,7 @@ function openMap(n = null, { hopFrom = null } = {}) {
     const fw = model.find(x => x.stones.some(st => st.day === hopFrom));
     if (fw && fw.state === 'done' && model[fw.n]) { n = fw.n; ceremony = true; }
   }
-  const w = drawMap(n ?? currentWorld(model).n, model, { ceremony });
+  const w = drawMap(n ?? currentWorld(model).n, model, { ceremony, greening: green ? focus : null, select: fw ? focus : null });
   show('screenMap');
   stickHead();
   clearTimeout(arrive.t);
@@ -423,6 +439,8 @@ function openMap(n = null, { hopFrom = null } = {}) {
     if (ceremony) { mapView?.ceremony(); setTimeout(() => sfx.fanfare(), 500); return; }
     // UX r5 plan, item 1: the open header (world, Lumis) is seen first, then the path rolls to today's stone
     const view = mapView;
+    const row = focus ? document.querySelector(`#mapTrail .pm-row[data-day="${focus}"]`) : null;
+    if (row) { view.centre(row); if (green) setTimeout(() => sfx.sparkle(), FAST ? 0 : 500); return; }
     arrive(() => { if (view !== mapView) return; view.centre(null, { smooth: true, ifHidden: true }); if (hopFrom) setTimeout(() => view.hop(hopFrom), FAST ? 0 : 450); });
   });
   return w;
@@ -567,7 +585,24 @@ function startMission(day) {
 
 
 /** Workshops have their own slot: opening one never replaces a half-finished mission. */
-const slotOf = session => (session.kind === 'WORKSHOP' ? 'workshop' : 'current');
+const slotOf = session => (session.kind === 'WORKSHOP' ? 'workshop' : session.kind === 'REVISION' ? 'revision' : 'current');
+
+/* ---------- revisions (owner, 2 Dec): two short exercises per mission turn its stone green ---------- */
+/** Can the revisions of mission d be played now: the mission done (any stone in test mode), its voices there, today's
+ * minutes not used up (revisions are short and stay open after today's mission, but they are play time). */
+function revisable(d) {
+  const p = store.profile;
+  return !!p && (ALL || mapOpen() || (!!p.done[d] && (testOn || dayVoiced(d))));
+}
+/** The next revision of mission `day` (or revision `n`): a half-done one of that mission is resumed where she left. */
+function startRevision(day, n = null) {
+  const p = store.profile;
+  if (!p || !revisable(day)) return sfx.boing();
+  if (!ALL && store.revisionResting()) return speak([content.prompts.sleep]);
+  const k = n || nextRevision(p, day), saved = p.revision;
+  if (saved && saved.v === SESSION_VERSION && saved.session?.day === day && saved.session.rev === k && !saved.finished) return enterMission(saved, 'ui_resume');
+  begin(buildRevision(content, day, k, p, { seed: newSeed() }));
+}
 
 /** `notice`: the name of a spoken prompt (« ui_resume »…), shown and said when the mission opens. */
 function begin(session, notice) {
@@ -605,7 +640,9 @@ function enterMission(cur, notice) {
   $('#posterTitle').textContent = m && cur.session.kind !== 'REMEDIAL' ? m.title : ws ? ws.title : '';
   mountWorld(worldOf(d || Math.min(100, store.nextDay() || 1)).habitat);
   ambience.mission(run, worldOf(d || Math.min(100, store.nextDay() || 1)));
-  const title = cur.session.kind === 'REMEDIAL' ? null : m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null);
+  // a revision opens on the workshop's line (« Quelques petits jeux, et c'est fini ! »): no new recording
+  const title = cur.session.kind === 'REMEDIAL' ? null : cur.session.kind === 'REVISION' ? (cur.index === 0 ? content.prompts.workshop : null)
+    : m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null);
   const told = notice ? tell(notice) : null;
   opening(run, told ? [told, 300, title] : title);
 }
@@ -873,7 +910,9 @@ function answer(value, button) {
   // first answer only, and never twice for the same item (e.g. after a reload in the middle of its praise)
   // a guess made while the item could not be heard is not practice: nothing is recorded (the item comes back with sound)
   if (run.tries === 1 && step.scored && !run.results[step.id] && !run.silent) {
-    store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined });
+    const rev = run.session.kind === 'REVISION' ? run.session.rev : undefined;
+    store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined, rev });
+    if (rev && !run.assisted) track('record', ok, REV_TRACK.info);
     run.results[step.id] = { ok, assisted: run.assisted, ms: Date.now() - run.shownAt };
     if (step.testout && ok) run.testOk = (run.testOk || 0) + 1;
     save();
@@ -1009,6 +1048,21 @@ async function finishMission() {
     run = null;
     return endScreen({ title: 'Bravo !', sticker: false, crystals, workshop: true });
   }
+  if (session.kind === 'REVISION') {
+    const d = session.day, n = session.rev;
+    let ending = null;
+    store.update(q => {
+      const r = completeRevision(q, d, n);
+      q.revision = null; q.sessions++;
+      ending = q.pendingEnd = { title: 'Bravo !', sticker: false, crystals: token.crystals, chest: r.chest, revision: { day: d, n, before: r.before, after: r.after, green: r.green, turned: r.turned } };
+    });
+    if (!ending) { run = null; return home(); }
+    track('complete', REV_TRACK.info);
+    await whenRunning();
+    if (!alive(token)) return;
+    run = null;
+    return endScreen(ending);
+  }
   if (session.kind === 'REMEDIAL') {
     store.update(q => { q.current = null; q.sessions++; });
     run = null;
@@ -1022,8 +1076,9 @@ async function finishMission() {
     let chest = null, spin = false;
     if (first) {
       q.stickers.push(d);
-      const count = Object.values(q.done).filter(x => !x.placed).length;
-      if (count % 5 === 0) { chest = q.chests.length; q.chests.push(chest); }
+      // revisions (2 Dec): a chest opens when its five missions are GREEN (revision.js), no longer every five missions
+      // done; only a mission whose revisions came first (adults' tests) can open one here
+      chest = openChest(q, d);
     }
     if (q.settings.wheel && q.wheelDay !== dayKey()) { q.wheelDay = dayKey(); spin = true; }
     // kept until it is shown: leaving during the walk or reloading still shows this ending once
@@ -1042,8 +1097,8 @@ async function finishMission() {
  * one by one, today's stone lighting up (with its letter for a new sound) next to tomorrow's mystery stone (tap: the
  * sound of tomorrow), the chest every five missions, the wheel if the parents chose it, and one big gold ▶ back to
  * the path (a moon when today's time is used up; a workshop goes home). The small house always goes home. */
-let endTarget = 'home';
-function endScreen({ title, sticker, chest = null, spin = false, day = null, crystals = 0, workshop = false }) {
+let endTarget = 'home', endRevise = null;
+function endScreen({ title, sticker, chest = null, spin = false, day = null, crystals = 0, workshop = false, revision = null }) {
   const p = store.profile;
   if (p.pendingEnd) store.update(q => { q.pendingEnd = null; });
   const model = pathModel();
@@ -1060,10 +1115,19 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   strip.hidden = !sticker;
   const nd = store.nextDay(), nm = nd && nd <= 100 && p.done[day] && nd !== day ? mission(nd) : null;
   const nextCard = sticker && nm && nm.kind === 'NEW' ? Object.values(content.graphemes).find(c => c.skill === nm.new) : null;
-  if (sticker) {
+  // revisions (2 Dec): after a mission its stone is yellow with two empty dots; after a revision the stone of that
+  // mission shows its dot filling, and after the second it turns green (a leaf with a tick grows on it)
+  if (revision) {
+    const st = model.flatMap(x => x.stones).find(x => x.day === revision.day) || { kind: 'PRACTICE', picture: 'star', day: revision.day };
+    const shown = { ...st, status: 'done', revs: revision.after, green: revision.green };
+    strip.hidden = false;
+    strip.innerHTML = `<span class="pm-stone end-today rev-today k-${st.kind.toLowerCase()} done${st.kind === 'NEW' ? ' new' : ''}${revision.green ? ' green' : ''}${revision.turned ? ' turning' : ''}" data-day="${revision.day}">${stoneFace(shown)}${revMarks(shown)}</span>`;
+    if (!revision.green) strip.querySelectorAll('.pm-revdots i')[revision.after - 1]?.classList.add('pop');
+    if (revision.turned) setTimeout(() => sfx.sparkle(), FAST ? 0 : 900);
+  } else if (sticker) {
     const today = w.stones.find(st => st.day === day) || { kind: 'PRACTICE', picture: 'star', status: 'done', day };
     const after = nm && model.flatMap(x => x.stones).find(st => st.day === nd);
-    strip.innerHTML = `<span class="pm-stone end-today k-${today.kind.toLowerCase()} done${today.kind === 'NEW' ? ' new' : ''}">${stoneFace({ ...today, status: 'done' })}</span>`
+    strip.innerHTML = `<span class="pm-stone end-today k-${today.kind.toLowerCase()} done${today.kind === 'NEW' ? ' new' : ''}${today.green ? ' green' : ''}">${stoneFace({ ...today, status: 'done' })}${revMarks({ ...today, status: 'done' })}</span>`
       + (after ? `<span class="p-end-road" aria-hidden="true"></span><span id="endTomorrow" class="p-end-next">${nextCard
         ? '<button type="button" class="pm-stone new future p-mystery" aria-label="Écouter le son de demain"><b class="pm-mystery">?</b></button>'
         : `<span class="pm-stone future k-${after.kind.toLowerCase()}">${stoneFace(after)}</span>`}</span>` : '');
@@ -1084,7 +1148,16 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   $('#endWheel').hidden = true;
   $('#endSpin').onclick = once(() => spinWheel());
   const tired = !ALL && store.resting();
-  endTarget = workshop ? 'home' : (sticker ? day : null);
+  endTarget = workshop ? 'home' : revision ? { focus: revision.day, green: revision.turned } : (sticker ? day : null);
+  // after the rewards, a big green button offers the mission's revisions (the next one); ▶ / the moon is « plus tard »
+  const offer = revision ? (revision.after < REVISIONS ? revision.day : null) : sticker && day && !isGreen(p, day) ? day : null;
+  endRevise = offer && revisable(offer) && (ALL || !store.revisionResting()) ? offer : null;
+  const reviseBtn = $('#endRevise'), k = endRevise ? nextRevision(store.profile, endRevise) : 1;
+  reviseBtn.innerHTML = `${icon('leaf')}<span class="p-revise-dots">${Array.from({ length: REVISIONS }, (_, i) => `<i class="${endRevise && i < revCount(store.profile, endRevise) ? 'on' : ''}"></i>`).join('')}</span>`;
+  reviseBtn.setAttribute('aria-label', `Révision ${k}`);
+  reviseBtn.hidden = !endRevise || spin;
+  $('#screenEnd').classList.toggle('p-offer', !!endRevise);
+  $('#screenEnd').classList.toggle('p-rev-end', !!revision);
   const next = $('#endNext');
   // the way on stays gold; when today is done it is a gold disc with a drawn moon (item 8)
   next.innerHTML = icon(workshop ? 'house' : tired ? 'moon' : 'play');
@@ -1096,7 +1169,10 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   $('#screenEnd').classList.toggle('p-spin-first', spin);
   $('#screenEnd').classList.toggle('p-has-chest', chest !== null);
   $('#endHouse').hidden = workshop;
-  speak([tired ? content.prompts.sleep : content.prompts.end]);
+  // a revision ends on a praise (no new line to record); a mission on its line, never « Paillette est fatiguée » while
+  // its revisions are offered
+  if (revision) speak([content.positive[(revision.day + revision.n) % content.positive.length]]);
+  else speak([tired && !endRevise ? content.prompts.sleep : content.prompts.end]);
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
 }
 
@@ -1135,6 +1211,7 @@ function afterSpin() {
   if (!next.hidden || document.body.dataset.pscreen !== 'screenEnd') return;
   $('#screenEnd').classList.remove('p-spin-first');
   next.hidden = false; next.classList.add('p-after-spin');
+  if (endRevise) $('#endRevise').hidden = false;
 }
 
 /* ---------- reading aloud with an adult (F10) ---------- */
@@ -1196,10 +1273,12 @@ function room() {
   $('#roomPlush').replaceChildren(...PLUSH.map((_, i) => item(plushArt, PLUSH, i)));
   $('#roomCostumes').replaceChildren(...COSTUMES.map((_, i) => item(costumeArt, COSTUMES, i)));
   // the next chest as a drawn gauge of five notches (no sentence for her; the adult reads the label)
-  const count = Object.values(p.done).filter(x => !x.placed).length % 5, left = 5 - count;
+  // revisions (2 Dec): the next chest's five notches are its five missions, green once revised (yellow when only done)
+  const nc = nextChest(p), days = nc ? Array.from({ length: 5 }, (_, i) => nc.g * 5 + i + 1) : [];
   const gauge = $('#roomChest');
-  gauge.innerHTML = `<span class="room-chest-ico">${icon('chest')}</span><span class="room-notches">${Array.from({ length: 5 }, (_, i) => `<i class="${i < count ? 'on' : ''}"></i>`).join('')}</span>`;
-  gauge.setAttribute('aria-label', `${p.stickers.length} autocollant${p.stickers.length > 1 ? 's' : ''} · prochain coffre dans ${left} mission${left > 1 ? 's' : ''}`);
+  gauge.hidden = !nc;
+  gauge.innerHTML = `<span class="room-chest-ico">${icon('chest')}</span><span class="room-notches">${days.map(d => `<i class="${isGreen(p, d) ? 'on green' : p.done[d] ? 'done' : ''}"></i>`).join('')}</span>`;
+  gauge.setAttribute('aria-label', nc ? `Prochain coffre : ${nc.greens} mission${nc.greens > 1 ? 's' : ''} verte${nc.greens > 1 ? 's' : ''} sur 5 (missions ${days[0]} à ${days[4]} ; vert = mission et ses deux révisions faites)` : 'Tous les coffres sont ouverts');
   if (newest !== undefined) store.update(q => { q.roomSeen = [...new Set([...(q.roomSeen || []), newest])]; });
 }
 
@@ -1221,6 +1300,8 @@ if (new URLSearchParams(location.search).has('debug')) {
     map(n, opts) { return openMap(n, opts); }, worlds() { openWorlds(); },
     room() { room(); },
     start(day) { store.update(p => { for (let d = 1; d < day; d++) if (!p.done[d]) p.done[d] = { at: Date.now(), placed: true }; p.current = null; p.settings.limit = 999; }); startMission(day); },
+    revise(day, n) { startRevision(day, n); }, revision(day, n, seed = 1) { return buildRevision(content, day, n, store.profile, { seed }); },
+    green(day) { return isGreen(store.profile, day); },
     correct() {
       const step = run?.session.steps[run.index];
       if (!step) return false;

@@ -1,0 +1,197 @@
+// node --test tools/parcours/revision.test.mjs — two revision exercises per mission (owner, 2 Dec): built only from what
+// the mission and those before it taught, deterministic, voiced with existing clips; yellow / green stones and chests.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildRevision, focusCards, completeRevision, openChest, isGreen, revCount, nextRevision, chestState, chestOf, chestDay, nextChest, REV_STOP } from '../../js/parcours/revision.js';
+import { FORMAT_FROM, fmtKey } from '../../js/parcours/session.js';
+import { missionNeeds, keysIn } from '../../js/parcours/voicecheck.js';
+import { region } from '../../js/parcours/layout.js';
+import { worldModel } from '../../js/parcours/map.js';
+import { createStore, STORE_KEY, SCHEMA } from '../../js/parcours/store.js';
+
+const content = JSON.parse(readFileSync(new URL('../../content/parcours/parcours-v3.json', import.meta.url)));
+const manifest = f => { const j = JSON.parse(readFileSync(new URL(f, import.meta.url))); return j.clips || j; };
+const clips = { ...manifest('../../audio/manifest.json'), ...manifest('../../audio/parcours/manifest.json') };
+const SEEDS = [1, 2, 3, 7, 11];
+const lower = s => String(s || '').toLowerCase();
+const all = [];
+for (const m of content.missions) for (const n of [1, 2]) for (const seed of SEEDS) all.push({ day: m.day, n, seed, s: buildRevision(content, m.day, n, {}, { seed }) });
+
+test('every one of the 100 missions has exactly two short revisions (5-7 scored items, one stop each)', () => {
+  for (const m of content.missions) {
+    for (const n of [1, 2]) {
+      const s = buildRevision(content, m.day, n, {}, { seed: 1 });
+      assert.equal(s.kind, 'REVISION'); assert.equal(s.rev, n); assert.equal(s.day, m.day);
+      const scored = s.steps.filter(x => x.scored).length;
+      assert.ok(scored >= 5 && scored <= 7, `M${m.day} R${n}: ${scored} scored items`);
+      assert.deepEqual([...new Set(s.steps.map(x => x.stop))], [REV_STOP[n]], `M${m.day} R${n}: one stop`);
+      assert.equal(new Set(s.steps.map(x => x.id)).size, s.steps.length, 'ids are unique');
+    }
+  }
+  // a third revision does not exist: anything else is the first one
+  assert.equal(buildRevision(content, 5, 3).rev, 1);
+});
+
+test('deterministic for (mission, revision, seed); seeds vary the order and the items', () => {
+  let differ = 0;
+  for (const d of [1, 3, 12, 40, 77, 99]) for (const n of [1, 2]) {
+    const a = JSON.stringify(buildRevision(content, d, n, {}, { seed: 5 }));
+    assert.equal(a, JSON.stringify(buildRevision(content, d, n, {}, { seed: 5 })), `M${d} R${n}`);
+    if (a !== JSON.stringify(buildRevision(content, d, n, {}, { seed: 6 }))) differ++;
+  }
+  assert.ok(differ >= 8, `${differ} of 12 revisions change with the seed`);
+});
+
+test('only what is taught up to the mission: its letters, its words, its formats', () => {
+  const gDay = new Map(Object.values(content.graphemes).map(g => [g.g, g.day]));
+  const known = d => new Set(content.missions.slice(0, d).flatMap(m => [...m.words, ...m.pseudo].map(w => lower(w.t))));
+  const sentences = d => new Set(content.missions.slice(0, d).flatMap(m => (m.story || []).map(x => x.t)));
+  const builds = d => new Set(content.missions.slice(0, d).flatMap(m => (m.build || []).map(x => lower(x.t))));
+  for (const { day, n, seed, s } of all) {
+    const at = `M${day} R${n} seed ${seed}`, words = known(day);
+    for (const x of s.steps) {
+      // (Momo's clown word of mission 5 is read with voices on its own day, as in the mission: `pprompt`)
+      if (FORMAT_FROM[x.fmt] && !(x.fmt === 'F7' && content.missions[day - 1].pprompt)) assert.ok(day >= FORMAT_FROM[x.fmt], `${at}: ${x.fmt} before mission ${FORMAT_FROM[x.fmt]}`);
+      if (x.fmt === 'F1' && !x.fw) {
+        // a written letter that can be heard is taught (the first two missions complete the choice with silent letters)
+        for (const o of x.options) if (o.audio) assert.ok(gDay.get(o.id.replace(/a$/, '')) <= day || gDay.get(o.id) <= day, `${at}: letter ${o.id}`);
+        assert.ok(gDay.get(x.answer) <= day, `${at}: answer ${x.answer}`);
+      }
+      if (['F3', 'F4', 'F5', 'F7', 'F9'].includes(x.fmt)) assert.ok(words.has(lower(x.word.t)), `${at}: word ${x.word.t}`);
+      if (x.fmt === 'F6') assert.ok(builds(day).has(lower(x.word.t)), `${at}: dictation ${x.word.t}`);
+      if (['F8', 'F8P', 'READ'].includes(x.fmt)) assert.ok(sentences(day).has(x.sentence.t), `${at}: sentence ${x.sentence.t}`);
+      // listening games: listening missions (worlds 1-2) and contrasts only, never from a mission still to come
+      if (x.fmt === 'F2') assert.ok(day <= 30 || content.missions[day - 1].kind === 'CONTRAST', `${at}: listening game in mission ${day}`);
+    }
+  }
+});
+
+test('centred on the mission: R1 opens on its new letter, R2 reads words with it (when it has some)', () => {
+  for (const m of content.missions.filter(x => x.kind === 'NEW')) {
+    const card = Object.values(content.graphemes).find(c => c.skill === m.new);
+    if (!card) continue;
+    assert.equal(focusCards(content, m.day)[0], card);
+    const r1 = buildRevision(content, m.day, 1, {}, { seed: 1 });
+    assert.equal(r1.steps[0].answer, card.g, `M${m.day} R1 starts with « ${card.g} »`);
+    const withIt = m.words.filter(w => w.tiles.length >= 2 && w.tiles.some(t => t.k === m.new));
+    if (m.day >= FORMAT_FROM.F5 && withIt.length) {
+      const r2 = buildRevision(content, m.day, 2, {}, { seed: 1 });
+      const read = r2.steps.filter(x => x.word).map(x => x.word);
+      assert.ok(read.some(w => (w.tiles || []).some(t => t.k === m.new)), `M${m.day} R2 reads a word with « ${card.g} »: ${read.map(w => w.t)}`);
+      // never only the model's word
+      assert.ok(new Set(read.map(w => lower(w.t))).size >= 2, `M${m.day} R2 reads more than one word`);
+    }
+  }
+});
+
+test('voiced with existing recordings only: every clip is in a manifest and is one the mission itself may play', () => {
+  for (const { day, n, seed, s } of all) {
+    const need = missionNeeds(content, day);
+    for (const k of keysIn(s.steps, new Set())) {
+      assert.ok(clips[k], `M${day} R${n} seed ${seed}: ${k} has no recording`);
+      assert.ok(need.has(k) || Object.hasOwn(content.voiceOptional, k), `M${day} R${n} seed ${seed}: ${k} is not a clip of mission ${day}`);
+    }
+  }
+});
+
+test('like the missions: never four items alike in a row, the answers change place at most once', () => {
+  for (const { day, n, seed, s } of all) {
+    let run = 1;
+    s.steps.forEach((x, i) => { run = i && fmtKey(x) === fmtKey(s.steps[i - 1]) ? run + 1 : 1; assert.ok(run <= 3, `M${day} R${n} seed ${seed}: ${fmtKey(x)} ×${run}`); });
+    const places = s.steps.map(x => region(x)).filter(r => r !== 'none');
+    assert.ok(places.filter((r, i) => i && r !== places[i - 1]).length <= 1, `M${day} R${n} seed ${seed}: ${places}`);
+    // « mot de licorne ! » never said right before « vrai mot ? » (it would give the answer)
+    s.steps.forEach((x, i) => assert.ok(!(x.fmt === 'F7' && s.steps[i + 1]?.fmt === 'F9'), `M${day} R${n}: F7 then F9`));
+  }
+});
+
+/* ---------- yellow, green, chests ---------- */
+const profile = (done = [], extra = {}) => ({ done: Object.fromEntries(done.map(d => [d, { at: 1 }])), rev: {}, chests: [], ...extra });
+
+test('a done mission is yellow; its two revisions make it green; replays change nothing', () => {
+  const p = profile([1, 2, 3]);
+  assert.equal(isGreen(p, 1), false); assert.equal(nextRevision(p, 1), 1);
+  let r = completeRevision(p, 1, 1, 10);
+  assert.deepEqual([r.before, r.after, r.green, r.turned, r.chest], [0, 1, false, false, null]);
+  assert.equal(nextRevision(p, 1), 2);
+  r = completeRevision(p, 1, 1, 11);   // R1 again
+  assert.equal(r.after, 1); assert.equal(p.rev[1][1], 10, 'the first time is kept');
+  r = completeRevision(p, 1, 2, 12);
+  assert.deepEqual([r.after, r.green, r.turned], [2, true, true]);
+  assert.equal(isGreen(p, 1), true); assert.equal(nextRevision(p, 1), 1, 'a green stone replays its first revision');
+  r = completeRevision(p, 1, 2, 13);
+  assert.equal(r.turned, false, 'already green');
+  // revisions played before the mission (adults' tests) do not make a stone green
+  const q = profile([]); completeRevision(q, 4, 1); completeRevision(q, 4, 2);
+  assert.equal(isGreen(q, 4), false); assert.equal(revCount(q, 4), 2);
+});
+
+test('a chest opens only when its five missions are green, once; one received earlier is never taken away', () => {
+  assert.deepEqual([chestOf(1), chestOf(5), chestOf(6), chestOf(100), chestDay(0), chestDay(19)], [0, 0, 1, 19, 5, 100]);
+  const p = profile([1, 2, 3, 4, 5, 6]);
+  for (const d of [1, 2, 3, 4]) { completeRevision(p, d, 1); assert.equal(completeRevision(p, d, 2).chest, null, `after M${d}`); }
+  assert.deepEqual(chestState(p, 0), { g: 0, greens: 4, done: 5, open: false });
+  completeRevision(p, 5, 1);
+  assert.equal(completeRevision(p, 5, 2).chest, 0, 'the fifth green stone opens chest 0');
+  assert.deepEqual(p.chests, [0]);
+  assert.equal(openChest(p, 3), null, 'never twice');
+  assert.deepEqual(nextChest(p), { g: 1, greens: 0, done: 1, open: false });
+  // an old save: three chests received by the old rule (five missions done), no stone green; they stay open
+  const old = profile([...Array(17).keys()].map(i => i + 1), { chests: [0, 1, 2] });
+  assert.ok([0, 1, 2].every(g => chestState(old, g).open));
+  assert.equal(nextChest(old).g, 3);
+  for (const d of [11, 12, 13, 14, 15]) { completeRevision(old, d, 1); assert.equal(completeRevision(old, d, 2).chest, null, 'chest 2 is already open'); }
+  assert.deepEqual(old.chests, [0, 1, 2]);
+  // a mission finished after its revisions (adults' tests) opens its chest at the end of the mission
+  const t = profile([6, 7, 8, 9]);
+  for (const d of [6, 7, 8, 9, 10]) { completeRevision(t, d, 1); completeRevision(t, d, 2); }
+  assert.deepEqual(t.chests, []);
+  t.done[10] = { at: 2 };
+  assert.equal(openChest(t, 10), 1);
+});
+
+test('the path shows yellow and green stones, the revisions done and each chest with its green missions', () => {
+  const p = profile([...Array(19).keys()].map(i => i + 1), { chests: [0, 1] });
+  for (const d of [16, 17, 18]) p.rev[d] = { 1: 1, 2: 1 };
+  p.rev[19] = { 1: 1 };
+  const m = worldModel(content, p, { next: 20 });
+  const st = d => m.flatMap(w => w.stones).find(s => s.day === d);
+  assert.deepEqual([st(16).status, st(16).green, st(19).status, st(19).green, st(19).revs, st(14).revs], ['done', true, 'done', false, 1, 0]);
+  assert.deepEqual(st(20).chest, { g: 3, greens: 3, done: 4, open: false });
+  assert.deepEqual(st(10).chest, { g: 1, greens: 0, done: 5, open: true }, 'chest 1 received earlier stays open');
+  assert.equal(st(7).chest, null);
+  assert.equal(st(70).chest.g, 13, 'the book of world 5 carries chest 13 (twenty chests, twenty plushes)');
+  assert.equal(m[1].green, 3);
+});
+
+test('saved progress: version 2 saves become version 3, missions stay done (yellow), chests stay received', () => {
+  const mem = new Map();
+  const storage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) };
+  mem.set(STORE_KEY, JSON.stringify({ version: 2, active: 'a', profiles: [{ id: 'a', avatar: '🦄', done: { 1: { at: 1 }, 2: { at: 2 }, 3: { at: 3 }, 4: { at: 4 }, 5: { at: 5 } }, chests: [0], settings: { limit: 15 } }] }));
+  const store = createStore(storage);
+  assert.equal(SCHEMA, 3);
+  const p = store.profile;
+  assert.deepEqual(Object.keys(p.done), ['1', '2', '3', '4', '5']);
+  assert.deepEqual(p.chests, [0]);
+  assert.deepEqual(p.rev, {}); assert.equal(p.revision, null);
+  assert.equal(JSON.parse(mem.get(STORE_KEY)).version, 3);
+  assert.equal(worldModel(content, p, { next: 6 })[0].stones.filter(s => s.status === 'done' && !s.green).length, 5, 'five yellow stones');
+});
+
+test('revisions stay open after today\'s mission but count in the daily minutes', () => {
+  const mem = new Map();
+  const storage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) };
+  let now = new Date(2026, 11, 2, 17).getTime();
+  const store = createStore(storage, { now: () => now });
+  store.createProfile({ limit: 15 });
+  store.update(p => { p.done[1] = { at: now }; });
+  assert.equal(store.resting(), true, 'today\'s mission is done');
+  assert.equal(store.revisionResting(), false, 'revisions are still open');
+  store.addMinutes(15);
+  assert.equal(store.revisionResting(), true, 'time used up');
+  store.update(p => { p.extraToday = [new Date(now).getFullYear() + '-12-02']; });
+  assert.equal(store.revisionResting(), false, 'a parent granted more today');
+  now += 864e5;
+  assert.equal(store.revisionResting(), false, 'a new day');
+});
