@@ -188,3 +188,66 @@ test('one mission a day: after it Paillette sleeps until tomorrow, unless a pare
   t += 86400000;
   assert.equal(store.resting(), false, 'a new day');
 });
+
+/* ---------- Bug fixes B1 (alpha testing, 2 Dec: /home/claude/final/alpha/limites.md) ---------- */
+test('B1: a partial save (null fields, null entries, a broken slot, an HTML avatar) gets safe defaults', () => {
+  const raw = { version: 3, active: 'pA', profiles: [{ id: 'pA', avatar: '<img src=x onerror="window.__xss=1">', done: { 1: { at: 5 }, 2: null }, minutes: null, rev: null, chests: null,
+    log: [null, { day: 1, ok: true }], skills: null, flags: null, settings: { limit: null, wheel: 'yes', school: null }, sessions: null,
+    current: { session: null, index: 2, v: 5 }, revision: { session: { kind: 'REVISION', steps: null } }, pendingEnd: 3 }] };
+  const store = createStore(memory({ [STORE_KEY]: JSON.stringify(raw) }));
+  const p = store.profile;
+  assert.equal(store.problem, null);
+  assert.deepEqual(Object.keys(p.done), ['1']);
+  assert.deepEqual(p.minutes, {}); assert.deepEqual(p.rev, {}); assert.deepEqual(p.chests, []); assert.deepEqual(p.skills, {}); assert.deepEqual(p.flags, []);
+  assert.equal(p.log.length, 1);
+  assert.equal(p.settings.limit, 15); assert.equal(p.settings.wheel, false); assert.deepEqual(p.settings.school, []);
+  assert.equal(p.sessions, 0);
+  assert.equal(p.current, null); assert.equal(p.revision, null); assert.equal(p.pendingEnd, null);
+  assert.equal(p.avatar, '🦄', 'an avatar is one of the game animals');
+  assert.equal(store.nextDay(), 2);
+  // the same file imported by a parent
+  const other = createStore(memory());
+  assert.equal(other.importText(JSON.stringify(raw)).ok, true);
+  assert.deepEqual(other.profile.minutes, {});
+});
+
+test('B1: an almost full storage never pushes the copy of unreadable data out for a daily copy', () => {
+  const m = new Map(); let limit = Infinity, t = Date.parse('2026-12-01T10:00:00');
+  const storage = { getItem: k => m.get(k) ?? null, removeItem: k => m.delete(k),
+    setItem: (k, v) => { const total = [...m].filter(([x]) => x !== k).reduce((a, [, x]) => a + x.length, 0) + v.length; if (total > limit) throw new Error('QuotaExceededError'); m.set(k, v); } };
+  m.set(STORE_KEY, '{"version":3,"profiles":[{"id":"x","pad":"' + 'y'.repeat(6000) + '"');
+  let store = createStore(storage, { now: () => t });
+  assert.equal(store.problem, 'corrupt');
+  store.createProfile({});
+  for (let i = 0; i < 30; i++) store.update(p => { p.log.push({ day: 1, ok: true, at: t, pad: 'x'.repeat(200) }); });
+  t += 864e5; limit = [...m].reduce((a, [, x]) => a + x.length, 0) + 5000;
+  store = createStore(storage, { now: () => t });
+  store.update(p => { p.welcomed = true; });
+  assert.deepEqual(JSON.parse(m.get(BACKUP_KEY)).map(b => b.reason), ['corrupt']);
+  // five copies already, none daily: the daily copy gives way, the others stay
+  limit = Infinity;
+  m.set(BACKUP_KEY, JSON.stringify(['corrupt', 'newer', 'migration', 'corrupt', 'newer'].map((reason, i) => ({ at: i, reason, raw: 'r' + i }))));
+  t += 864e5; store = createStore(storage, { now: () => t }); store.update(p => { p.welcomed = false; });
+  assert.deepEqual(JSON.parse(m.get(BACKUP_KEY)).map(b => b.reason), ['corrupt', 'newer', 'migration', 'corrupt', 'newer']);
+});
+
+test('B1: a mission begun before midnight and finished just after counts for the day it was begun', () => {
+  let t = new Date(2026, 11, 3, 23, 58).getTime();
+  const store = createStore(memory(), { now: () => t });
+  store.createProfile({});
+  const begun = dayKey(new Date(t));
+  t = new Date(2026, 11, 4, 0, 3).getTime();
+  store.update(p => { store.finishDay(p, 3, { firstOk: 5, scored: 6, played: begun }); });
+  assert.equal(store.resting(), false, 'the 4th is a new day: one mission is still open');
+  store.update(p => { store.finishDay(p, 4, { firstOk: 5, scored: 6 }); });
+  assert.equal(store.resting(), true);
+});
+
+test('B1: after mission 100 the path is finished', () => {
+  const store = createStore(memory());
+  store.createProfile({});
+  store.update(p => { for (let d = 1; d <= 99; d++) p.done[d] = { at: 1 }; });
+  assert.equal(store.finished(), false);
+  store.update(p => { p.done[100] = { at: 1 }; });
+  assert.equal(store.finished(), true);
+});

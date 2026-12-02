@@ -24,6 +24,9 @@ const MARK = '<i class="p-mark" aria-hidden="true"></i>';
 const ARROW = '<svg class="p-arrow-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 12.5c0-3 3.2-4.9 5.8-3.4l26 16.6c2.4 1.5 2.4 5 0 6.6l-26 16.6C25.2 50.4 22 48.5 22 45.5Z" fill="currentColor"/></svg>';
 /** After the last tile, time for her to say the word before she can hear it (ms). */
 export const BLEND_PAUSE = 2000;
+/** One « go on » per tap: a second tap within this time (a double tap) is ignored (B1, alpha testing). */
+const GO_GAP = 600;
+let lastGo = 0;
 
 /** Word shown for decoding: plain dark letters, multi-letter graphemes kept together (no colour clue to the answer). */
 function wordHTML(item, { tiles = false } = {}) {
@@ -56,7 +59,11 @@ export function createRenderer(ctx) {
   /** The child's « go on » button: a big arrow (she cannot read « On continue »; the adult hears the label). */
   function continueButton(label = 'On continue', onClick = () => ctx.next()) {
     const b = el('button', 'p-next p-arrow', ARROW);
-    b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', onClick); actions.append(b); return b;
+    // B1 (alpha): a double tap goes on once. The second tap of a double tap would land on the next step's ▶, which
+    // stands at the same place and works at once (the sound's model was skipped): ignored within 600 ms of the last go.
+    b.type = 'button'; b.setAttribute('aria-label', label);
+    b.addEventListener('click', e => { const t = Date.now(); if (t - lastGo < GO_GAP) return; lastGo = t; onClick(e); });
+    actions.append(b); return b;
   }
   /** A « listen to check » button (speaker only). */
   function checkButton(keys, label) {
@@ -126,14 +133,17 @@ export function createRenderer(ctx) {
       w.append(hear, pick); choices.append(w);
       return w;
     });
-    ctx.doors(wraps);
+    // B1 (alpha): « touche le haut-parleur, touche la porte » only when there are doors (cards: no speaker to touch);
+    // the next spoken-options item on doors explains it then
+    if (!ctx.doors(wraps) && lead) { lead = lead.filter(k => k !== prompts.ui_listen); if (!choices.querySelector('[data-road-door]')) explained = false; }
     // UX r3 plan, item 13: after the instruction the three answers are heard one after the other, each door lighting
     // up while its answer plays and keeping its « heard » mark; a tap (or any other speech) stops the sequence
     if (lead) {
       (async () => {
         if (!await speak(lead)) return;
         for (const [i, w] of wraps.entries()) {
-          if (current !== step || !w.isConnected) return;
+          // B1: the story passes a copy of its step (labels hidden): the same item is the same id
+          if (current?.id !== step.id || !w.isConnected) return;
           const o = step.options[i];
           heard.add(o.id); lit = o.id; w.classList.add('heard');
           wraps.forEach(x => { x.classList.toggle('playing', x === w); x.classList.toggle('lit', x === w); });
@@ -141,12 +151,14 @@ export function createRenderer(ctx) {
           w.classList.remove('playing');
           if (!done) return;
         }
-        if (current === step) wraps.forEach(x => x.classList.remove('lit'));
+        if (current?.id === step.id) wraps.forEach(x => x.classList.remove('lit'));
         lit = null;
       })();
     }
     return wraps;
   }
+  /** « Touche le haut-parleur… touche la porte »: only said while the answers are on the doors (B1). */
+  const listenLine = () => (choices.querySelector('[data-road-door]') ? prompts.ui_listen : null);
   /** The first spoken-options question of a session says how it works (listen with the speaker, choose a door). */
   function voiceIntro(step) {
     const first = !explained; explained = true;
@@ -270,13 +282,13 @@ export function createRenderer(ctx) {
     F5(step) {
       stim.append(el('div', 'p-read', wordHTML(step.word)));
       makeChoices(step, { listenFirst: true, lead: voiceIntro(step) });
-      return { replay: () => speak([prompts[step.prompt], 300, prompts.ui_listen]), help: () => blendHelp(step.word) };
+      return { replay: () => speak([prompts[step.prompt], 300, listenLine()]), help: () => blendHelp(step.word) };
     },
     F7(step) { const r = R.F5(step); stim.querySelector('.p-read')?.classList.add('p-invented'); return r; },
     F8(step) {
       stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(step.sentence.t)}</span>`));
       makeChoices(step, { listenFirst: true, lead: voiceIntro(step) });
-      return { replay: () => speak([prompts.f8, 300, prompts.ui_listen]) };
+      return { replay: () => speak([prompts.f8, 300, listenLine()]) };
     },
     F8P(step) {
       stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(step.sentence.t)}</span>`));

@@ -55,8 +55,12 @@ const rewards = createRewards(safeStorage());
 /** Parents' progress tracking (« Suivi des progrès », licorne.suivi.v1): revision answers under their own exercise,
  * never in the adults' tests (their progress is isolated). */
 const REV_TRACK = { id: 'parcours:rev', info: { label: 'Parcours · révisions', category: 'path' } };
+/** B1 (alpha): the 100 missions (and their short trainings) and the workshops are counted too, each under its own line. */
+const MISSION_TRACK = { id: 'parcours:mission', info: { label: 'Parcours · missions', category: 'path' } };
+const WORKSHOP_TRACK = { id: 'parcours:atelier', info: { label: 'Parcours · ateliers', category: 'path' } };
+const trackOf = session => (session?.kind === 'REVISION' ? REV_TRACK : session?.kind === 'WORKSHOP' ? WORKSHOP_TRACK : MISSION_TRACK);
 const tracker = (() => { if (ISOLATED) return null; try { return createTracker(window.localStorage); } catch (e) { return null; } })();
-const track = (fn, ...a) => { try { tracker?.[fn](REV_TRACK.id, ...a); } catch (e) { /* tracking never blocks an answer */ } };
+const track = (kind, fn, ...a) => { try { tracker?.[fn](kind.id, ...a, kind.info); } catch (e) { /* tracking never blocks an answer */ } };
 
 /* ---------- diagnostics: the last errors, kept for the parents' area ---------- */
 const where = () => ({ step: run ? `${run.session.day}-${run.index}` : '' });
@@ -143,6 +147,8 @@ window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; return; }
   const id = document.body.dataset.pscreen;
   if (id === 'screenMission') { try { history.pushState({ p: id }, ''); } catch (e) { /* ignore */ } openPause(); }
+  // B1 (alpha): Back while the wheel waits or turns keeps the ending (the spin, the revision offered): nothing happens
+  else if (id === 'screenEnd' && (spinWaiting() || $('#wheelDialog').open)) { try { history.pushState({ p: id }, ''); } catch (e) { /* ignore */ } }
   else if (id && id !== 'screenHome' && id !== 'screenSetup') home();
 });
 
@@ -154,7 +160,13 @@ function show(id) {
   if (id !== 'screenMission') { world?.setPaused(true); $('#caption').hidden = true; ambience.leave(); armRelease(); }
   else clearTimeout(releaseTimer);
   // the painted screens open at their top (the map scrolls to today's stone itself)
-  if (was !== id && id !== 'screenMission') window.scrollTo(0, 0);
+  // B1 (alpha): « instant » stops the map's smooth roll to today's stone (« Les mondes » opened already scrolled)
+  if (was !== id && id !== 'screenMission') {
+    const top = () => { try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } };
+    top();
+    // a smooth roll already under way can still move one frame after it was stopped: once more on the next frames
+    requestAnimationFrame(() => { if (document.body.dataset.pscreen === id && id !== 'screenMap' && window.scrollY) top(); requestAnimationFrame(() => { if (document.body.dataset.pscreen === id && id !== 'screenMap' && window.scrollY) top(); }); });
+  }
   $('#testBadge').hidden = !testOn;
   if (was !== id) syncHistory(id);
 }
@@ -264,12 +276,39 @@ function wire() {
   $('#btnHelp').addEventListener('click', () => help());
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', once(() => home())));
   // leaving the app (phone locked, another app) pauses; coming back shows the pause screen with one big Continuer
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (run) openPause(); else stop(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (run) openPause(); else stop(); } else newDay(); });
+  // B1 (alpha): left open overnight (an installed app, a tablet on its stand), the home wakes Paillette up in the morning
+  addEventListener('pageshow', newDay); addEventListener('focus', newDay);
+  setInterval(newDay, 60 * 1000);
+}
+/** The day changed since the screen was drawn: the home, the path and the worlds are drawn again (Paillette wakes up). */
+let drawnDay = dayKey();
+function newDay() {
+  if (document.hidden || dayKey() === drawnDay) return;
+  drawnDay = dayKey();
+  const id = document.body.dataset.pscreen;
+  if (!store?.profile) return;
+  if (id === 'screenHome') home();
+  else if (id === 'screenMap') openMap(mapWorld);
+  else if (id === 'screenWorlds') openWorlds();
 }
 
 /* ---------- first run (parent) ---------- */
 function setupScreen() {
   show('screenSetup');
+  // B1 (alpha): a save that could not be read (corrupt, or written by a newer version) is not a first launch: the
+  // parents are told before anyone creates a new profile, and can open their area (restore, export the copy)
+  const card = $('#setupStart').closest('section') || $('#screenSetup');
+  card.querySelector('.p-setup-problem')?.remove();
+  if (store.problem) {
+    const box = el('div', 'p-setup-problem', `⚠️ <b>Pour les parents :</b> ${store.problem === 'newer'
+      ? 'la progression de cet appareil a été enregistrée par une version plus récente du jeu. Rechargez la page avec une connexion pour mettre le jeu à jour.'
+      : 'la progression enregistrée sur cet appareil n’a pas pu être lue.'} Une copie a été gardée : ouvrez l’espace des parents (Réglages › Sauvegarde) avant de recommencer.`);
+    const b = el('button', 'p-next secondary', 'Espace des parents'); b.type = 'button';
+    b.addEventListener('click', () => { parentView = openParent({ content, store, onClose: home, show, voiceState, grown: null, path: null }); });
+    box.append(el('br'), b);
+    card.prepend(box);
+  }
   const avatars = $('#setupAvatars'); avatars.replaceChildren();
   let avatar = '🦄';
   ['🦄', '🐻', '🦊', '🐰', '🐼', '🐸'].forEach(a => {
@@ -312,6 +351,7 @@ function home() {
   // a mission finished while she left during the final walk (or a reload): its ending is shown once, now
   if (p.pendingEnd) return endScreen(p.pendingEnd);
   show('screenHome');
+  drawnDay = dayKey();
   // Paillette introduces herself the first time the home screen opens (always after a tap on the setup screen)
   if (!p.welcomed) welcome();
   const d = store.nextDay(), m = mission(d);
@@ -323,8 +363,10 @@ function home() {
   $('#homeAvatar').innerHTML = avatarPicture(p.avatar) || esc(p.avatar);
   // the gold tile: her world, its stones; « Monde 2 · La Forêt » and the mission's name are for the adult
   $('#homeThumb').src = thumb(w.habitat);
-  $('#homeWorld').textContent = `Monde ${w.n} · ${w.name || w.title}`;
-  $('#homeMission').textContent = `Mission ${d} · ${m.title}`;
+  // B1 (alpha): after mission 100 the tile says the path is finished (revisions and books stay open on the path)
+  const complete = store.finished();
+  $('#homeWorld').textContent = complete ? 'Les 100 missions sont finies !' : `Monde ${w.n} · ${w.name || w.title}`;
+  $('#homeMission').textContent = complete ? 'Parcours terminé : les révisions et les livres restent ouverts.' : `Mission ${d} · ${m.title}`;
   $('#homeStones').innerHTML = miniStones(w);
   $('#homeTired').hidden = !(tired || voiceless);
   $('#btnAdventure').classList.toggle('asleep', tired || voiceless);
@@ -392,35 +434,51 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false, gre
   const plushAt = new Map(p.chests.filter(g => g < 20).map(g => [chestDay(g), g]));
   const newest = p.chests[p.chests.length - 1];
   const plushNewest = p.chests.length && !p.roomSeen?.includes(newest) ? chestDay(newest) : null;
-  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, revTired: !ALL && store.revisionResting(), selected: half ? null : mapSelected, hopFrom, ceremony, greening, plushAt, plushNewest, headHeight: innerHeight < 500 ? 68 : 76 }, {
+  mapView = renderPath($('#mapTrail'), w, model, { phone: isPhone(), open: mapOpen(), tired: tired || voiceless, revTired: !ALL && store.revisionResting(), complete: store.finished(), selected: half ? null : mapSelected, hopFrom, ceremony, greening, plushAt, plushNewest, headHeight: innerHeight < 500 ? 68 : 76 }, {
     onPlay: once(day => {
       const cur = model.find(x => x.n === w.n).stones.find(s => s.day === day);
       if (cur?.status === 'current') { if (continueBlocked()) return speak([content.prompts.sleep]); return startNext(); }
       if (!ALL && store.resting()) return speak([content.prompts.sleep]);
       if (playable(day) || mapOpen()) startMission(day);
     }),
-    onSelect: day => { mapSelected = mapSelected === day ? null : day; drawMap(w.n); const m = mission(day); if (m?.titleAudio) speak([m.titleAudio]); },
+    onSelect: day => {
+      mapSelected = mapSelected === day ? null : day; drawMap(w.n); const m = mission(day); if (m?.titleAudio) speak([m.titleAudio]);
+      // B1 (alpha): the card opened under a low stone (« Révision », « Rejouer ») scrolls into view
+      if (mapSelected) requestAnimationFrame(() => showCard(document.querySelector(`#mapTrail .pm-row[data-day="${day}"] .pm-card.open`)));
+    },
+    // B1 (alpha): the stone's title card answers like its stone (a finished stone opens its card, today's says its
+    // title or why Paillette sleeps, a future one shakes)
+    onCard: (day, status) => {
+      if (status === 'current') { if (continueBlocked()) return speak([content.prompts.sleep]); const m = mission(day); if (m?.titleAudio) speak([m.titleAudio]); return; }
+      if (status === 'future' && !mapOpen()) return sfx.boing();
+      const m = mission(day); if (m?.titleAudio) speak([m.titleAudio]);
+    },
+    onBooks: () => { releaseWorld(); books(); },
     onRevise: once(day => startRevision(day)),
     onFuture: () => sfx.boing(),
     onTraveler: () => {
       const tr = mapView?.traveler; tr?.classList.remove('hello'); void tr?.offsetWidth; tr?.classList.add('hello');
+      if (store.finished()) return speak([content.prompts.end]);
       if (tired || voiceless) return speak([content.prompts.sleep]);
       const m = mission(store.nextDay()); if (m?.titleAudio) speak([m.titleAudio]);
     },
     onNextWorld: next => openMap(next)
   });
-  // the ▶ of today's stone: off while Paillette sleeps (a tap on the moon still says why: .pm-card listens)
+  // the ▶ of today's stone: off while Paillette sleeps (a tap on the moon still says why: the card listens, onCard)
   const go = $('#btnContinue');
-  if (go) {
-    go.disabled = tired || voiceless;
-    go.closest('.pm-card')?.addEventListener('click', e => { if (go.disabled && e.target !== go) speak([content.prompts.sleep]); });
-  }
+  if (go) go.disabled = tired || voiceless;
   return w;
 }
 /** Shows a world's path (today's world by default), centred on Paillette; after a mission she walks to her stone. */
 function openMap(n = null, { hopFrom = null, focus = null, green = false } = {}) {
   run = null; stop();
+  // B1 (alpha): a stone card opened on an earlier visit is closed (it overlapped today's card and a tap closed it)
+  mapSelected = null;
   const model = pathModel();
+  // B1 (alpha): the end-of-world celebration waits until it has been seen (after a book and its revisions, or the next day)
+  const due = store.profile?.ceremonyDue;
+  if (n === null && !hopFrom && due && store.profile.done[due]) { hopFrom = due; focus = null; green = false; }
+  else if (due && !store.profile?.done[due]) store.update(q => { q.ceremonyDue = null; });
   // after a revision: the world of that mission, its stone chosen (its card shows the next revision), green if it turned
   const fw = focus && model.find(x => x.stones.some(st => st.day === focus));
   if (n === null && fw) n = fw.n;
@@ -431,6 +489,7 @@ function openMap(n = null, { hopFrom = null, focus = null, green = false } = {})
     const fw = model.find(x => x.stones.some(st => st.day === hopFrom));
     if (fw && fw.state === 'done' && model[fw.n]) { n = fw.n; ceremony = true; }
   }
+  if (hopFrom && store.profile?.ceremonyDue === hopFrom) store.update(q => { q.ceremonyDue = null; });
   const w = drawMap(n ?? currentWorld(model).n, model, { ceremony, greening: green ? focus : null, select: fw ? focus : null });
   show('screenMap');
   stickHead();
@@ -444,6 +503,17 @@ function openMap(n = null, { hopFrom = null, focus = null, green = false } = {})
     arrive(() => { if (view !== mapView) return; view.centre(null, { smooth: true, ifHidden: true }); if (hopFrom) setTimeout(() => view.hop(hopFrom), FAST ? 0 : 450); });
   });
   return w;
+}
+/** B1 (alpha): an opened stone card is brought fully into view (below the sticky header), scrolling as little as possible. */
+function showCard(card) {
+  if (!card) return;
+  clearTimeout(arrive.t);
+  const r = card.getBoundingClientRect(), head = $('#screenMap .pm-head')?.getBoundingClientRect().bottom || 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dy = 0;
+  if (r.bottom > innerHeight - 8) dy = r.bottom - innerHeight + 16;
+  if (r.top + -dy < head + 8) dy = r.top - head - 12;
+  if (Math.abs(dy) > 1) window.scrollTo({ top: Math.max(0, window.scrollY + dy), behavior: reduce || FAST ? 'auto' : 'smooth' });
 }
 /** Runs `go` after the header has been seen open (1.5 s); a tap or a scroll of her own first cancels it. */
 function arrive(go) {
@@ -513,6 +583,8 @@ function workshops(p) {
 }
 
 function startWorkshop(w) {
+  // B1 (alpha): the parents' daily time covers the workshops too (as the revisions): none once today's minutes are used
+  if (!ALL && store.revisionResting()) return speak([content.prompts.sleep]);
   // a workshop may revise games a little ahead of the adventure: draw again (a few times) if one has no voice yet
   let session = null;
   for (let i = 0; i < 6; i++) {
@@ -538,7 +610,7 @@ function welcome() {
 function calendar(box, p) {
   box.replaceChildren();
   const today = new Date(); today.setHours(12, 0, 0, 0);
-  const won = new Set(Object.values(p.done).filter(x => x && !x.placed && x.at).map(x => dayKey(new Date(x.at))));
+  const won = new Set(Object.values(p.done).filter(x => x && !x.placed && x.at).map(x => x.played || dayKey(new Date(x.at))));
   const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7) - 7);
   const tk = dayKey(today);
   for (let i = 0; i < 14; i++) {
@@ -563,7 +635,8 @@ function previousNew(d) {
 
 function startNext() {
   const p = store.profile;
-  if (p.current && p.current.v !== SESSION_VERSION) store.update(q => { q.current = null; });
+  // B1 (alpha): an older engine's slot, or a broken one (no session, no steps), is started again instead of resumed
+  if (p.current && (p.current.v !== SESSION_VERSION || !playableSlot(p.current))) store.update(q => { q.current = null; });
   else if (p.current && !p.current.finished) return resume();
   startMission(store.nextDay());
 }
@@ -584,6 +657,8 @@ function startMission(day) {
 }
 
 
+/** A saved slot that can be resumed: a session with steps, its index inside them (B1: `session: null` threw at every ▶). */
+const playableSlot = c => !!(c && c.session && Array.isArray(c.session.steps) && c.session.steps.length && Number.isInteger(c.index) && c.index >= 0 && c.index <= c.session.steps.length);
 /** Workshops have their own slot: opening one never replaces a half-finished mission. */
 const slotOf = session => (session.kind === 'WORKSHOP' ? 'workshop' : session.kind === 'REVISION' ? 'revision' : 'current');
 
@@ -600,7 +675,7 @@ function startRevision(day, n = null) {
   if (!p || !revisable(day)) return sfx.boing();
   if (!ALL && store.revisionResting()) return speak([content.prompts.sleep]);
   const k = n || nextRevision(p, day), saved = p.revision;
-  if (saved && saved.v === SESSION_VERSION && saved.session?.day === day && saved.session.rev === k && !saved.finished) return enterMission(saved, 'ui_resume');
+  if (saved && saved.v === SESSION_VERSION && playableSlot(saved) && saved.session.day === day && saved.session.rev === k && !saved.finished) return enterMission(saved, 'ui_resume');
   begin(buildRevision(content, day, k, p, { seed: newSeed() }));
 }
 
@@ -920,16 +995,20 @@ function answer(value, button) {
   if (run.tries === 1 && step.scored && !run.results[step.id] && !run.silent) {
     const rev = run.session.kind === 'REVISION' ? run.session.rev : undefined;
     store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined, rev });
-    if (rev && !run.assisted) track('record', ok, REV_TRACK.info);
+    if (!run.assisted) track(trackOf(run.session), 'record', ok);
     run.results[step.id] = { ok, assisted: run.assisted, ms: Date.now() - run.shownAt };
     if (step.testout && ok) run.testOk = (run.testOk || 0) + 1;
     save();
   }
+  // B1 (alpha): a first answer given while the item could not be heard comes back later in the session (once), as
+  // the comment above promised; it earns no crystal (its diamond stays off: the counter and the bar agree)
+  if (run.tries === 1 && step.scored && run.silent && !run.results[step.id] && !step.retry)
+    run.session.steps.splice(Math.min(run.session.steps.length, run.index + 4), 0, { ...step, id: step.id + 's', scored: false, retry: true, intro: false });
   if (ok) {
     run.locked = true;
     button?.classList.add('ok');
     ambience.right(step, run);
-    if (run.tries === 1 && step.scored && !run.assisted) {
+    if (run.tries === 1 && step.scored && !run.assisted && !run.silent) {
       const n = ++run.crystals;
       setTimeout(() => { if (!alive(token)) return; $('#mGems').textContent = n; gemLanded(); }, 250);
     }
@@ -956,7 +1035,7 @@ function answer(value, button) {
     document.querySelectorAll('#pChoices .p-choice, [data-road-door]').forEach(b => { if (b.dataset.id === step.answer) b.classList.add('ok', 'shown'); });
     run.handlers?.reveal?.();  // built words: the right spelling appears in the slots
     // an item that was already brought back is not brought back again
-    if (!step.retry) run.session.steps.splice(Math.min(run.session.steps.length, run.index + 4), 0, { ...step, id: step.id + 'r', scored: false, retry: true, intro: false });
+    if (!step.retry && !run.session.steps.some(x => x.id === step.id + 's')) run.session.steps.splice(Math.min(run.session.steps.length, run.index + 4), 0, { ...step, id: step.id + 'r', scored: false, retry: true, intro: false });
     const target = step.word?.a || step.sound || step.sentence?.a || (step.fmt === 'VOCABR' ? step.vocab?.wa : null);
     speak([content.prompts.show, 300, target]).then(() => wait(FAST ? 0 : 600)).then(whenRunning).then(() => { if (!alive(token)) return; run.locked = false; advance(); });
   }
@@ -1015,8 +1094,14 @@ function soundFailed({ key, reason, streak }) {
 }
 /** A picture-only screen (Paillette, a crossed speaker, « try again » and the house). It pauses the mission like the
  * pause screen; a sound that needs no file plays, then the line itself if that one still works. */
+let noSoundReason = '', noSoundTries = 0;
+const NOSOUND_TEXT = {
+  load: 'Pour les parents : un fichier de voix n’a pas pu être chargé (pas de connexion, ou fichier absent : une mise à jour du jeu le corrigera). La mission attend ; après deux essais, ↻ passe cette question. Les réponses données sans le son ne comptent pas.',
+  other: 'Pour les parents : le son ne marche pas (volume, bouton silencieux, connexion ?). La mission attend ; les réponses données sans le son ne comptent pas.'
+};
 function openNoSound(reason) {
-  noSound = true;
+  noSound = true; noSoundReason = reason; noSoundTries = 0;
+  const adult = $('#noSoundDialog .p-nosound-adult'); if (adult) adult.textContent = NOSOUND_TEXT[reason === 'load' ? 'load' : 'other'];
   setPaused(true); pausedAt = Date.now(); tick(); run.tickAt = null; stop(); world?.setPaused(true);
   logDiag(`pas de son (${reason}) : la mission attend`, where());
   openDialog($('#noSoundDialog'));
@@ -1034,7 +1119,17 @@ async function retrySound() {
   const ok = await canPlay(keysIn(step || {}, new Set([content.prompts.again])));
   box.classList.remove('trying');
   if (!noSound || !run) return;
-  if (!ok) { sfx.boing(); logDiag('pas de son : nouvel essai sans succès', where()); return; }
+  if (!ok) {
+    noSoundTries++;
+    logDiag('pas de son : nouvel essai sans succès', where());
+    // B1 (alpha): a voice file that cannot be loaded (absent from the server) never blocks her: after two tries the
+    // question is passed (not scored); a muted or blocked device keeps waiting for the sound
+    if (noSoundReason !== 'load' || noSoundTries < 2 || run.locked || run.walking) { sfx.boing(); return; }
+    logDiag('pas de son : question passée (fichier de voix absent)', where());
+    closeNoSound(); resetFailures(); run.missed = 0;
+    setPaused(false); run.tickAt = Date.now(); world?.setPaused(calm);
+    return advance();
+  }
   closeNoSound(); resetFailures(); run.missed = 0;
   setPaused(false); run.tickAt = Date.now(); world?.setPaused(calm);
   if (run.shownAt) run.shownAt += Date.now() - pausedAt;
@@ -1053,6 +1148,7 @@ async function finishMission() {
   if (session.kind === 'WORKSHOP') {
     const crystals = run.crystals;
     store.update(q => { q.workshop = null; q.sessions++; q.workshops = (q.workshops || 0) + 1; });
+    track(WORKSHOP_TRACK, 'complete');
     run = null;
     return endScreen({ title: 'Bravo !', sticker: false, crystals, workshop: true });
   }
@@ -1065,7 +1161,7 @@ async function finishMission() {
       ending = q.pendingEnd = { title: 'Bravo !', sticker: false, crystals: token.crystals, chest: r.chest, revision: { day: d, n, before: r.before, after: r.after, green: r.green, turned: r.turned } };
     });
     if (!ending) { run = null; return home(); }
-    track('complete', REV_TRACK.info);
+    track(REV_TRACK, 'complete');
     await whenRunning();
     if (!alive(token)) return;
     run = null;
@@ -1073,13 +1169,16 @@ async function finishMission() {
   }
   if (session.kind === 'REMEDIAL') {
     store.update(q => { q.current = null; q.sessions++; });
+    track(MISSION_TRACK, 'complete');
     run = null;
     return endScreen({ title: 'Bravo !', sticker: false, crystals: token.crystals });
   }
   const d = session.day;
   let ending = null;
   store.update(q => {
-    const first = store.finishDay(q, d, { firstOk, scored: results.length });
+    // B1 (alpha): begun before midnight and finished just after, it is the mission of the day it was begun
+    const begun = token.startedAt && Date.now() - token.startedAt < 3 * 3600e3 ? dayKey(new Date(token.startedAt)) : null;
+    const first = store.finishDay(q, d, { firstOk, scored: results.length, ...(begun && begun !== dayKey() ? { played: begun } : {}) });
     q.current = null; q.sessions++; q.remediations = 0;
     let chest = null, spin = false;
     if (first) {
@@ -1087,12 +1186,15 @@ async function finishMission() {
       // revisions (2 Dec): a chest opens when its five missions are GREEN (revision.js), no longer every five missions
       // done; only a mission whose revisions came first (adults' tests) can open one here
       chest = openChest(q, d);
+      // B1 (alpha): the end of a world is celebrated on the path even if she plays the book's revisions first
+      if (mission(d)?.kind === 'BOOK' && d < 100) q.ceremonyDue = d;
     }
     if (q.settings.wheel && q.wheelDay !== dayKey()) { q.wheelDay = dayKey(); spin = true; }
     // kept until it is shown: leaving during the walk or reloading still shows this ending once
     ending = q.pendingEnd = { title: 'Bravo !', sticker: true, chest, spin, day: d, crystals: token.crystals };
   });
   if (!ending) { run = null; return home(); }
+  track(MISSION_TRACK, 'complete');
   if (ending.spin) rewards.earn();
   // no empty final walk: the ending comes at once, on Paillette (child-experience W7)
   await whenRunning();
@@ -1108,7 +1210,10 @@ async function finishMission() {
 let endTarget = 'home', endRevise = null;
 function endScreen({ title, sticker, chest = null, spin = false, day = null, crystals = 0, workshop = false, revision = null }) {
   const p = store.profile;
-  if (p.pendingEnd) store.update(q => { q.pendingEnd = null; });
+  // B1 (alpha): an ending with a spin stays pending until the wheel has turned (a reload shows it again with its spin;
+  // the house waits until then), so the spin she won is never lost
+  if (p.pendingEnd && !(spin && p.pendingEnd.spin)) store.update(q => { q.pendingEnd = null; });
+  else if (p.pendingEnd) store.update(q => { q.pendingEnd = { ...q.pendingEnd, chest: null }; });
   const model = pathModel();
   const w = (day && model.find(x => x.stones.some(st => st.day === day))) || currentWorld(model);
   paint('#screenEnd', w.habitat);
@@ -1176,7 +1281,7 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   next.hidden = spin;
   $('#screenEnd').classList.toggle('p-spin-first', spin);
   $('#screenEnd').classList.toggle('p-has-chest', chest !== null);
-  $('#endHouse').hidden = workshop;
+  $('#endHouse').hidden = workshop || spin;
   // a revision ends on a praise (no new line to record); a mission on its line, never « Paillette est fatiguée » while
   // its revisions are offered
   // review E1 (C15): a revision ends in the story (« Ta pierre est verte ! Les Lumis te disent merci. »)
@@ -1185,9 +1290,11 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
 }
 
+const spinWaiting = () => document.body.dataset.pscreen === 'screenEnd' && !$('#endSpin').hidden;
 function spinWheel() {
   const r = rewards.spin();
   $('#endSpin').hidden = true;
+  if (store.profile?.pendingEnd) store.update(q => { q.pendingEnd = null; });
   if (!r) return afterSpin();
   const box = $('#endWheel'), n = SEGMENTS.length, slice = 360 / n;
   box.hidden = false; $('#wheelClose').hidden = true;
@@ -1220,6 +1327,7 @@ function afterSpin() {
   if (!next.hidden || document.body.dataset.pscreen !== 'screenEnd') return;
   $('#screenEnd').classList.remove('p-spin-first');
   next.hidden = false; next.classList.add('p-after-spin');
+  $('#endHouse').hidden = next.classList.contains('p-end-workshop');
   if (endRevise) $('#endRevise').hidden = false;
 }
 

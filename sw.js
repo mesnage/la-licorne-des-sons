@@ -45,18 +45,27 @@ async function keep(cacheName, key, response) {
   } catch (error) { /* stockage plein ou refusé : le jeu continue en ligne */ }
 }
 
+/* B1 (tests alpha, 2 déc.) : un fichier qui ne répond pas 200 est sauté (repris en ligne, puis à la revalidation du
+   jour) au lieu de faire échouer toute l'installation ; le parcours est gardé AVANT le jeu principal.
+   Cause, à corriger à la source par le propriétaire : tools/pwa-files.mjs (l. 33, walk('audio', … .mp3)) met les
+   4 495 MP3 du jeu principal (85 Mo) dans js/pwa-files.js, donc l'installation les télécharge tous, alors que
+   CLAUDE.md dit « MP3s are stored on first listen, never at install ». */
 async function precache(reuse = false) {
   const cache = await caches.open(SHELL);
   const pending = files.map(file => new URL(file, scope).href);
+  let failed = 0;
   for (let i = 0; i < pending.length; i += 8) {
     await Promise.all(pending.slice(i, i + 8).map(async url => {
       if (reuse && await cache.match(keyFor(url))) return;
-      const response = await fetch(url, { cache: 'no-cache' });
-      if (response.status !== 200) throw new Error('Téléchargement incomplet');
+      let response = null;
+      try { response = await fetch(url, { cache: 'no-cache' }); } catch (error) { /* hors ligne pendant l'installation */ }
+      if (!response || response.status !== 200) { failed++; return; }
       await cache.put(keyFor(url), await storable(response));
     }));
-    for (const client of await self.clients.matchAll({includeUncontrolled:true})) client.postMessage({type:'licorne:offline',done:Math.min(i+8,pending.length),total:pending.length});
+    for (const client of await self.clients.matchAll({includeUncontrolled:true})) client.postMessage({type:'licorne:offline',done:Math.min(i+8,pending.length),total:pending.length,missing:parcoursMissing.length});
   }
+  // rien n'a pu être téléchargé (hors ligne, serveur en panne) : l'installation échoue et sera retentée
+  if (pending.length && failed === pending.length) throw new Error('Téléchargement impossible');
 }
 /* Le parcours : chaque fichier porte l'empreinte de son contenu ; une copie de même empreinte est reprise telle quelle. */
 async function digest(buffer) {
@@ -102,7 +111,8 @@ async function prune() {
 }
 
 self.addEventListener('install', event => {
-  event.waitUntil(precache(true).then(precacheParcours).then(async () => {
+  // le parcours d'abord (sa liste hors ligne n'attend plus les fichiers du jeu principal), puis le jeu principal
+  event.waitUntil(precacheParcours().then(() => precache(true)).then(async () => {
     await (await caches.open(MEDIA)).put(STAMP, new Response(String(Date.now())));
     return self.skipWaiting();
   }));

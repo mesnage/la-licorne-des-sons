@@ -7,6 +7,7 @@ import { diagnostics, soundLog } from './diag.js';
 import { keysIn, missionNeeds } from './voicecheck.js';
 import { confusions, soundRows, weekSummary, weeklyAction } from './insights.js';
 import { adultGate } from './gate.js';
+import { avatarPicture } from './icons.js';
 import { WORKSHOPS } from './session.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
 
@@ -21,6 +22,8 @@ const PROBLEM = {
   newer: 'La progression a été enregistrée par une version plus récente du jeu. Une copie a été gardée : mettez le jeu à jour (rechargez la page avec une connexion), puis restaurez-la.',
   'backup-failed': 'La progression enregistrée est illisible et l’appareil manque de place pour en garder une copie : elle n’est pas modifiée. Libérez de la place, puis rechargez la page.'
 };
+/** A child's animal, drawn as on the home screen; never raw text from a save (B1: an imported avatar ran HTML). */
+const kid = a => avatarPicture(a) || esc(a ?? '');
 const REASON = { corrupt: 'données illisibles', newer: 'version plus récente', migration: 'avant une mise à jour', import: 'avant un import', delete: 'avant un effacement', daily: 'copie du jour' };
 
 export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null, path = null }) {
@@ -39,7 +42,13 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     cleanup.forEach(f => f()); cleanup = [];
     document.querySelectorAll('[data-ptab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.ptab === name)));
     const box = $('#parentBody'); box.replaceChildren();
-    if (!store.profile) return;
+    // B1 (alpha): no child yet because the saved progress could not be read: the warning and the backups (restore,
+    // export the copy) are reachable before anyone creates a new profile
+    if (!store.profile) {
+      if (store.problem) box.append(el('p', 'p-flags', `⚠️ ${esc(PROBLEM[store.problem] || PROBLEM.corrupt)}`));
+      backup(box);
+      return;
+    }
     ({ week, settings })[name === 'settings' ? 'settings' : 'week'](box);
   }
 
@@ -47,6 +56,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
   function week(box) {
     const p = store.profile, now = Date.now();
     if (store.problem) box.append(el('p', 'p-flags', `⚠️ ${esc(PROBLEM[store.problem] || PROBLEM.corrupt)}`));
+    notices(box);
     // where she is on the 100 missions: the seven worlds, one dot per mission (UX r1 plan: the parent's map)
     if (path) box.append(pathMap(path(), store.nextDay()));
     const w = weekSummary(content, p, now);
@@ -54,7 +64,9 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     box.append(el('div', 'p-action', `<h3>À faire cette semaine</h3><p>${esc(action.text)}</p>`));
     const minutes = Math.round(Object.entries(p.minutes || {}).filter(([k]) => new Date(k + 'T12:00:00').getTime() >= now - 7 * 864e5).reduce((a, [, m]) => a + m, 0));
     const next = store.nextDay(), lock = voiceState().lockedFrom;
-    box.append(el('p', 'p-week-line', `Cette semaine : ${w.missions} mission${w.missions > 1 ? 's' : ''}, ${w.days} jour${w.days > 1 ? 's' : ''} de jeu, ${minutes} minutes. Prochaine mission : ${next} · ${esc(content.missions[next - 1].title)}${lock && next >= lock ? ' (ses voix ne sont pas encore enregistrées)' : ''}.`));
+    const coming = store.finished?.() ? 'Les 100 missions sont faites : les révisions et les livres restent ouverts.'
+      : `Prochaine mission : ${next} · ${esc(content.missions[next - 1].title)}${lock && next >= lock ? ' (ses voix ne sont pas encore enregistrées)' : ''}.`;
+    box.append(el('p', 'p-week-line', `Cette semaine : ${w.missions} mission${w.missions > 1 ? 's' : ''}, ${w.days} jour${w.days > 1 ? 's' : ''} de jeu, ${minutes} minutes. ${coming}`));
     // one measure per sound: her first answers when she hears the sound and looks for its letter (never timed)
     box.append(el('h3', '', 'Ses sons'), el('p', 'p-small', 'Pour chaque son : ses premières réponses quand elle entend le son et cherche sa lettre. <span class="lg acquis">acquis</span> = presque toujours juste, dans au moins trois séances. <span class="lg revoir">à revoir</span> = à retravailler ensemble.'));
     const grid = el('div', 'p-sound-grid');
@@ -73,6 +85,17 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     }
     const adult = (p.adult || []).slice(-3).reverse();
     if (adult.length) box.append(el('ul', 'p-list', adult.map(a => `<li>${date(a.at)}${a.day ? ` · mission ${a.day}` : ''} : ${a.items.filter(x => x.ok).length} mots bien lus sur ${a.items.length}</li>`).join('')));
+  }
+
+  /** Notices for the parents that are not about a sound (B1: the wheel's migration notice was never shown). */
+  function notices(box) {
+    const list = (store.profile.flags || []).filter(f => !f.skill && f.text && !f.seen);
+    for (const f of list) {
+      const n = el('p', 'p-flags p-notice', `ℹ️ ${esc(f.text)} `);
+      const ok = el('button', 'chip', 'Compris'); ok.type = 'button';
+      ok.onclick = () => { store.update(q => { const g = q.flags.find(x => x.at === f.at && x.text === f.text); if (g) g.seen = true; }); n.remove(); };
+      n.append(ok); box.append(n);
+    }
   }
 
   /** Seven rows of 14 (16) dots: gold = done, ringed = next; the workshops and when each one opens. */
@@ -108,6 +131,9 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const row = (label, input, into = box) => { const r = el('label', 'p-set', `<span>${label}</span>`); r.append(input); into.append(r); return input; };
     const check = (v, fn) => { const i = el('input'); i.type = 'checkbox'; i.checked = v; i.onchange = () => store.update(q => fn(q, i.checked)); return i; };
     if (store.problem) box.append(el('p', 'p-flags', `⚠️ ${esc(PROBLEM[store.problem] || PROBLEM.corrupt)}`));
+    notices(box);
+    // B1 (alpha): with several children, the settings below are those of the chosen one: say which
+    if (store.profiles.length > 1) box.append(el('p', 'p-week-line p-kid-line', `Réglages de l’enfant <span class="p-kid-pic">${kid(p.avatar)}</span> (pour un autre enfant : touchez son animal dans « Enfants » plus bas).`));
     box.append(el('h3', '', 'Jouer ensemble'), el('ul', 'p-list p-coplay', [
       'Asseyez-vous à côté d’elle : c’est elle qui touche l’écran, vous êtes son équipier.',
       'Après une erreur, dites « Pas grave, on réécoute » (le bouton 👂). Le jeu montre la bonne réponse au deuxième essai.',
@@ -120,9 +146,21 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const lim = el('select'); [10, 15, 20, 30].forEach(n => lim.append(new Option(n + ' minutes', n, false, s.limit === n)));
     lim.onchange = () => store.update(q => { q.settings.limit = Number(lim.value); });
     row('Temps de jeu par jour', lim);
+    box.append(el('p', 'p-small', 'Ce temps compte les missions, les révisions et les ateliers : quand il est écoulé, Paillette dort jusqu’au lendemain.'));
+    // B1 (alpha): one more mission per explicit tap, then the button rests (a double tap gave two); a counter shows
+    // how many were granted today
+    const grants = () => (store.profile.extraToday || []).filter(k => k === dayKey()).length;
     const extra = el('button', 'p-next', 'Encore une mission aujourd’hui'); extra.type = 'button';
-    extra.onclick = () => { store.update(q => { q.extraToday = [...(q.extraToday || []).filter(k => k === dayKey()), dayKey()]; }); extra.textContent = 'D’accord !'; };
-    box.append(extra);
+    const extraLine = el('p', 'p-small', ''); extraLine.setAttribute('role', 'status');
+    const showGrants = () => { const n = grants(); extraLine.textContent = n ? `Accordé aujourd’hui : ${n} mission${n > 1 ? 's' : ''} de plus (le temps de jeu n’est plus limité aujourd’hui).` : ''; };
+    extra.onclick = () => {
+      if (extra.disabled) return;
+      extra.disabled = true;
+      store.update(q => { q.extraToday = [...(q.extraToday || []).filter(k => k === dayKey()), dayKey()]; });
+      extra.textContent = 'D’accord !'; showGrants();
+    };
+    showGrants();
+    box.append(extra, extraLine);
     // UX r3 plan, item 7: the test mode is a separate progress (?test): the page reloads into it, so a parent's test
     // never changes her missions, her statistics or her prizes, and the « Mode test » badge always means exactly that
     const testing = /[?&](test|tout)\b/.test(location.search);
@@ -138,11 +176,21 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     });
     box.append(chips);
     box.append(el('h3', '', 'Enfants'));
-    const kids = el('div', 'chips');
-    store.profiles.forEach(x => { const b = el('button', 'avatar' + (x.id === p.id ? ' on' : ''), x.avatar); b.type = 'button'; b.onclick = () => { store.select(x.id); tab('settings'); }; kids.append(b); });
+    // drawn animals as on the home screen (B1), the chosen child ringed; adding one says it becomes the chosen child
+    const kids = el('div', 'chips p-kids');
+    store.profiles.forEach(x => {
+      const b = el('button', 'avatar' + (x.id === p.id ? ' on' : ''), kid(x.avatar)); b.type = 'button';
+      b.setAttribute('aria-label', x.id === p.id ? 'Enfant choisi' : 'Choisir cet enfant'); b.setAttribute('aria-pressed', String(x.id === p.id));
+      b.onclick = () => { store.select(x.id); tab('settings'); };
+      kids.append(b);
+    });
     const add = el('button', 'chip', '+ ajouter un enfant'); add.type = 'button';
-    add.onclick = () => { store.createProfile({ avatar: ['🐻', '🦊', '🐰', '🐼', '🐸'][store.profiles.length % 5] }); tab('settings'); };
+    add.onclick = () => {
+      if (!confirm('Ajouter un enfant ? Il aura sa propre progression et deviendra l’enfant choisi (les réglages affichés seront les siens).')) return;
+      store.createProfile({ avatar: ['🐻', '🦊', '🐰', '🐼', '🐸'][store.profiles.length % 5] }); tab('settings');
+    };
     kids.append(add); box.append(kids);
+    if (store.profiles.length > 1) box.append(el('p', 'p-small', 'Chaque enfant a ses missions, ses réglages et ses coffres. Le « Suivi des progrès » du menu principal et la roue des cadeaux sont communs à toute la famille.'));
 
     const v = voiceState();
     const playable = v.lockedFrom && v.lockedFrom <= 100 ? `Elle peut jouer les missions 1 à ${v.lockedFrom - 1} ; les suivantes s’ouvriront quand leurs voix seront enregistrées (une mise à jour du jeu).` : 'Les voix des 100 missions sont prêtes.';
@@ -234,15 +282,19 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     sec.append(el('h3', '', 'Sauvegarde'), el('p', 'p-small', 'Exportez la progression de temps en temps (un petit fichier), pour la garder ou la passer sur un autre appareil.'));
     const msg = el('p', 'p-small', ''); msg.setAttribute('role', 'status');
     const exp = el('button', 'p-next', 'Exporter la progression'); exp.type = 'button';
-    exp.onclick = () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' })); a.download = `paillette-progression-${dayKey()}.json`; document.body.append(a); a.click(); a.remove(); };
+    exp.onclick = () => download(store.export(), `paillette-progression-${dayKey()}.json`);
+    exp.disabled = !store.profile;
     const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.hidden = true; file.id = 'parentImportFile';
     const imp = el('button', 'p-next secondary', 'Importer une sauvegarde'); imp.type = 'button';
     imp.onclick = () => file.click();
-    const apply = (result) => {
+    const apply = (result, restored = false) => {
       if (!result.ok) { msg.textContent = '⚠️ ' + result.error; return; }
-      msg.textContent = `Progression importée (${result.profiles} enfant${result.profiles > 1 ? 's' : ''}). La progression d’avant est gardée dans les copies ci-dessous.`;
-      tab('settings'); $('#parentBody .p-backup [role=status]').textContent = msg.textContent;
+      msg.textContent = restored
+        ? `Copie restaurée (${result.profiles} enfant${result.profiles > 1 ? 's' : ''}). La progression d’avant est gardée dans les copies ci-dessous.`
+        : `Progression importée (${result.profiles} enfant${result.profiles > 1 ? 's' : ''}). La progression d’avant est gardée dans les copies ci-dessous.`;
+      tab('settings'); const st = $('#parentBody .p-backup [role=status]'); if (st) st.textContent = msg.textContent;
     };
+    const download = (text, name) => { const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.append(a); a.click(); a.remove(); };
     file.onchange = () => {
       const f = file.files?.[0]; if (!f) return;
       const reader = new FileReader();
@@ -259,8 +311,15 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
         const li = el('li', '', `${date(c.at)} · ${REASON[c.reason] || c.reason}${c.readable ? ` · ${c.missions} mission${c.missions > 1 ? 's' : ''}` : ' · illisible'} `);
         if (c.readable) {
           const b = el('button', 'chip', 'Restaurer'); b.type = 'button';
-          b.onclick = () => { if (confirm('Revenir à cette copie ? La progression actuelle est gardée elle aussi.')) apply(store.restore(c.index)); };
+          b.onclick = () => { if (confirm('Revenir à cette copie ? La progression actuelle est gardée elle aussi.')) apply(store.restore(c.index), true); };
           li.append(b);
+        }
+        // B1 (alpha): an unreadable copy (or one from a newer version) can be exported as it is, to be repaired or
+        // imported later in an updated game
+        if (!c.readable || c.reason === 'newer') {
+          const x = el('button', 'chip', 'Exporter cette copie'); x.type = 'button';
+          x.onclick = () => { const raw = store.backupRaw?.(c.index); if (raw) download(raw, `paillette-copie-${c.reason}-${dayKey(new Date(c.at))}.json`); };
+          li.append(x);
         }
         list.append(li);
       });

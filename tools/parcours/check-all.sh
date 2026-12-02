@@ -43,6 +43,8 @@ run "smoke (missions 1, 12, 45)" python3 tools/parcours/smoke-browser.py --url "
 run "extras (workshops, wheel, bedroom)" python3 tools/parcours/smoke-extra.py --url "$URL" --browser-path "$BROWSER"
 run "flows (voice guard, workshop, pause clock, final walk, no sound, old browsers, parents, backup)" python3 tools/parcours/flows-browser.py --url "$URL" --browser-path "$BROWSER"
 run "path (home, worlds, winding path, ending, Paillette walks, isolated test mode; three sizes)" python3 tools/parcours/path-browser.py --url "$URL" --browser-path "$BROWSER"
+run "door taps (real touches on every door format, missions and revisions, 390×844, 844×390, 1024×768)" python3 tools/parcours/door-taps-browser.py --url "$URL" --browser-path "$BROWSER"
+run "bug fixes B1 (saves, map, world end, after 100, spin, daily time, suivi, parents)" python3 tools/parcours/b1-browser.py --url "$URL" --browser-path "$BROWSER"
 run "presence (taps, lanterns, music buses, beats)" python3 tools/parcours/presence-browser.py --url "$URL" --browser-path "$BROWSER"
 if [ "${FULL:-0}" = 1 ]; then
 run "stress (all scenarios)" python3 tools/parcours/stress-browser.py --url "$URL" --browser-path "$BROWSER"

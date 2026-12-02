@@ -146,10 +146,13 @@ CRAWL_JS = r"""
     return bad;
   }
 
-  const ready = () => { const r = P.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && (document.querySelector('#pStim').children.length || document.querySelector('#pActions').children.length)); };
+  const ready = () => { const r = P.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && (document.querySelector('#pStim').children.length || document.querySelector('#pActions').children.length || document.querySelector('#pChoices').children.length)); };
   window.__crawl = async (kind, arg, label) => {
     if (kind === 'mission') P.start(arg);
     else document.querySelector(`[data-workshop="${arg}"]`).click();
+    // B1: with the painted world, the first item is measured once the world is in place (a question shown on cards while
+    // it loads moves onto the doors by design: app.js sceneArrived); ?noworld has no scene to wait for
+    if (!location.search.includes('noworld')) for (let t = 0; t < 20000 && !(P.worldReady && P.sceneHere); t += 50) await sleep(50);
     const steps = [];
     for (let guard = 0; guard < 220 && document.body.dataset.pscreen === 'screenMission'; guard++) {
       let t = 0; while (!ready() && t < 15000 && document.body.dataset.pscreen === 'screenMission') { await sleep(10); t += 10; }
@@ -240,9 +243,10 @@ with sync_playwright() as p:
                     break
                 time.sleep(0.1)
             runs = []
-            # sideways and narrow phones never get doors (cards, as in the panel pass): two missions check the live
-            # scene there, unless the full crawl was asked for
-            fits = not (vp[0] > vp[1] and vp[1] < 540) and vp[0] >= 360
+            # narrow phones (< 360 px) never get doors (cards, as in the panel pass). Sideways phones DO have doors
+            # since UX r3 (item 9: a smaller Paillette, the word under the doors); B1: they are crawled like the others
+            # (their taps are checked for real by tools/parcours/door-taps-browser.py)
+            fits = vp[0] >= 360
             for d in (ddays if fits or FULL else ddays[1::4]):
                 r = crawl(pg, 'mission', d, f'M{d}')
                 runs.append((f'M{d}', r))

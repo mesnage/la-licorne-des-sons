@@ -338,7 +338,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     h.mane.setAttribute('transform',`translate(${r1(-look*9)} 0)`);
     h.face.setAttribute('transform',`translate(${r1(look*27)} 0)`);h.face.setAttribute('opacity',clamp((Math.abs(look)-.45)*3).toFixed(2));
     h.blink-=dt;const bl=h.blink<0&&h.blink>-.13;if(h.blink<-.13)h.blink=R(2.2,4.6);h.eye.setAttribute('ry',bl?1.1:7.4);
-    h.flick-=dt;const fl=h.flick<0?Math.sin(Math.min(1,-h.flick/.35)*Math.PI)*14:0;if(h.flick<-.35)h.flick=R(2.5,6);
+    h.flick-=reduced?0:dt;const fl=h.flick<0?Math.sin(Math.min(1,-h.flick/.35)*Math.PI)*14:0;if(h.flick<-.35)h.flick=R(2.5,6);
     h.ears.forEach((e,i)=>e.setAttribute('transform',`rotate(${r1((i?1:-1)*(fl*(i?1:.4)+look*6*(i?-1:1))+(h.no>0?(i?1:-1)*16:0)+(i?1:-1)*rear)} ${i?24:-24} -196)`));
     // thought bubble pops in, bobs, and goes once she has decided
     const bs=chosen?Math.max(0,1-chosen.t*5):ease(clamp(shown*1.4-.3));

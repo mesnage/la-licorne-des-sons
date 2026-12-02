@@ -182,6 +182,12 @@ export function renderPath(host, world, model, opts, handlers) {
       card.append(play);
       card.classList.add('open');
     }
+    // B1 (alpha): the card answers a tap like its stone (it looked like a button and did nothing on tablets)
+    card.addEventListener('click', e => {
+      if (e.target.closest('button:not(:disabled)')) return;
+      if ((s.status === 'done' || (opts.open && s.status === 'future')) && !chosen) return handlers.onSelect(s.day);
+      handlers.onCard?.(s.day, s.status);
+    });
     li.append(stone, card);
     if (s === current || (!current && finished && last)) travelerRow = li;
     list.append(li);
@@ -195,6 +201,15 @@ export function renderPath(host, world, model, opts, handlers) {
     const go = el('button', 'pm-nextworld' + (opts.ceremony ? ' ceremony' : ''), `<span class="pm-next-pic"><img src="${thumb(nextWorld.habitat, true)}" alt="" class="asleep"><img src="${thumb(nextWorld.habitat)}" alt="" class="awake"></span><span><small>Monde suivant</small><strong>${esc(nextWorld.name || nextWorld.title)}</strong></span>${icon('next', 'pm-go')}`);
     go.type = 'button'; go.addEventListener('click', () => handlers.onNextWorld(nextWorld.n));
     li.append(go); list.append(li);
+  }
+  // B1 (alpha): all 100 missions done: the last world ends on a « bravo » card that leads to her books (no ▶ left)
+  if (finished && !nextWorld && opts.complete) {
+    const li = el('li', 'pm-row pm-arrival pm-complete');
+    li.style.setProperty('--stop', '50%');
+    const box = el('div', 'pm-finished', `${icon('star')}<span>Les 100 missions sont finies : bravo !</span>`);
+    const books = el('button', 'p-next', `${icon('books')} Mes livres`); books.type = 'button';
+    books.addEventListener('click', () => handlers.onBooks?.());
+    box.append(books); li.append(box); list.append(li);
   }
   host.replaceChildren(list);
   if (travelerRow) {

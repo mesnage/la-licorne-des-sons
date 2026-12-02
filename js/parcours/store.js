@@ -8,6 +8,8 @@ export const STORE_KEY = 'licorne.parcours.v3';
 export const BACKUP_KEY = 'licorne.parcours.v3.backups';
 /** Version of the saved data (not of the content). Raise it with a migration below. */
 export const SCHEMA = 3;
+/** Copies that are the only one of their kind: never pushed out to make room for a daily copy (B1). */
+const PRECIOUS = ['corrupt', 'newer', 'migration'];
 const AVATARS = ['🦄', '🐻', '🦊', '🐰', '🐼', '🐸'];
 export const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
@@ -30,6 +32,7 @@ export function emptyProfile(id, avatar) {
     log: [],             // last 400 first answers {day, fmt, ok, assisted, at, skills, t?, c?, o?}
     flags: [],           // parent notices
     audio: [],           // last sound failures {at, key, where} (parents' area)
+    ceremonyDue: null,   // the book (day) whose end-of-world celebration has not been seen yet (B1)
     // captions (adults' test mode) and the family wheel are off until a parent turns them on
     settings: { wheel: false, limit: 15, cursive: false, school: [], captions: false }
   };
@@ -76,16 +79,50 @@ export function migrate(state) {
   let v = Number(state.version) || 0;
   if (v < 1 || v > SCHEMA) return null;
   while (v < SCHEMA) { state = MIGRATIONS[v](state); v = state.version; }
-  // fill fields added later, so an older or partial profile never breaks the game
-  state.profiles = state.profiles.filter(p => p && typeof p === 'object' && p.id).map(p => {
-    const base = emptyProfile(p.id, p.avatar);
-    return { ...base, ...p, settings: { ...base.settings, ...(p.settings || {}) } };
-  });
+  // fill fields added later, so an older or partial profile never breaks the game; a field that is there but of the
+  // wrong kind (null, a number instead of a list…: a partial save, a file repaired by hand) gets its default too (B1)
+  state.profiles = state.profiles.filter(p => p && typeof p === 'object' && typeof p.id === 'string' && p.id).map(p => sanitize(p));
   if (!state.profiles.some(p => p.id === state.active)) state.active = state.profiles[0]?.id || null;
   return state;
 }
 
 const empty = () => ({ version: SCHEMA, profiles: [], active: null });
+
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const kind = v => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
+/** A saved session slot (mission, workshop, revision) is kept only with a session and its list of steps (app.js
+ * playableSlot also refuses an empty one at ▶). */
+const slotOk = c => isObj(c) && isObj(c.session) && Array.isArray(c.session.steps) && c.session.steps.every(isObj);
+/** Every field of a saved profile with the kind the game expects (B1: `done: null` broke the home screen). */
+export function sanitize(p) {
+  const base = emptyProfile(p.id, AVATARS.includes(p.avatar) ? p.avatar : AVATARS[0]);
+  const out = { ...base };
+  for (const [k, v] of Object.entries(p)) {
+    if (k === 'avatar' || k === 'settings') continue;
+    if (!(k in base) || base[k] === null || kind(v) === kind(base[k])) out[k] = v;
+  }
+  // the avatar is one of the game's animals (an imported file could carry HTML)
+  out.avatar = base.avatar;
+  for (const k of ['current', 'workshop', 'revision']) if (!slotOk(out[k])) out[k] = null;
+  if (!isObj(out.pendingEnd)) out.pendingEnd = null;
+  if (out.ceremonyDue !== null && !Number.isInteger(out.ceremonyDue)) out.ceremonyDue = null;
+  for (const k of ['sessions', 'remediations']) if (!Number.isFinite(out[k]) || out[k] < 0) out[k] = 0;
+  // the entries of the maps and lists: a mission done is an object, a revision a {1: time, 2: time} object…
+  out.done = Object.fromEntries(Object.entries(out.done).filter(([d, v]) => /^\d+$/.test(d) && isObj(v)));
+  out.rev = Object.fromEntries(Object.entries(out.rev).filter(([d, v]) => /^\d+$/.test(d) && isObj(v)));
+  out.skills = Object.fromEntries(Object.entries(out.skills).filter(([, v]) => isObj(v)));
+  out.minutes = Object.fromEntries(Object.entries(out.minutes).filter(([, v]) => Number.isFinite(v)));
+  for (const k of ['log', 'flags', 'audio', 'adult']) out[k] = out[k].filter(isObj);
+  for (const k of ['stickers', 'chests']) out[k] = out[k].filter(Number.isInteger);
+  if (out.extraToday !== undefined && !Array.isArray(out.extraToday)) delete out.extraToday;
+  if (out.roomSeen !== undefined && !Array.isArray(out.roomSeen)) delete out.roomSeen;
+  const set = isObj(p.settings) ? p.settings : {};
+  out.settings = { ...base.settings };
+  for (const [k, v] of Object.entries(set)) if (!(k in base.settings) || kind(v) === kind(base.settings[k])) out.settings[k] = v;
+  out.settings.school = out.settings.school.filter(x => typeof x === 'string');
+  if (!(out.settings.limit > 0)) out.settings.limit = base.settings.limit;
+  return out;
+}
 
 export function createStore(storage, { now = () => Date.now() } = {}) {
   let state = null, persistent = true, problem = null, protect = false, lastDaily = null;
@@ -100,13 +137,24 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
     if (list.some(b => b.raw === raw)) return true;
     list.push({ at: now(), reason, raw });
     while (list.length > 5) {
-      const i = list.findIndex(b => b.reason === 'daily');
+      // the daily copies go first, then the other ordinary ones; an unreadable or newer copy goes last (B1)
+      let i = list.findIndex(b => b.reason === 'daily');
+      if (i < 0) i = list.findIndex(b => !PRECIOUS.includes(b.reason));
       list.splice(i >= 0 ? i : 0, 1);
     }
-    try { storage.setItem(BACKUP_KEY, JSON.stringify(list)); return true; } catch (e) {
-      // not enough room: keep at least this copy
-      try { storage.setItem(BACKUP_KEY, JSON.stringify([{ at: now(), reason, raw }])); return true; } catch (e2) { return false; }
-    }
+    const write = l => { try { storage.setItem(BACKUP_KEY, JSON.stringify(l)); return true; } catch (e) { return false; } };
+    if (write(list)) return true;
+    // not enough room (B1): the daily copies make room first. A daily copy never pushes out another copy: it gives up
+    // (the copy of unreadable data, of a newer version or before a migration is the only one of its kind).
+    const mine = list[list.length - 1], others = list.slice(0, -1);
+    const kept = others.filter(b => b.reason !== 'daily');
+    if (reason === 'daily') return false;
+    if (write([...kept, mine])) return true;
+    const precious = kept.filter(b => PRECIOUS.includes(b.reason));
+    if (write([...precious, mine])) return true;
+    // unreadable data now: keep at least this copy; anything else never pushes out an unreadable one
+    if (PRECIOUS.includes(reason) && (reason !== 'migration' || !precious.length)) return write([mine]);
+    return false;
   }
 
   function load() {
@@ -197,9 +245,12 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
       const p = api.profile; if (!p) return false;
       const today = dayKey(new Date(now()));
       const grants = (p.extraToday || []).filter(k => k === today).length;
-      const missions = Object.values(p.done).filter(x => x && !x.placed && x.at && dayKey(new Date(x.at)) === today).length;
+      // a mission counts for the day it was started when it was finished soon after (begun at 23:58, done at 0:03: B1)
+      const missions = Object.values(p.done).filter(x => x && !x.placed && x.at && (x.played || dayKey(new Date(x.at))) === today).length;
       return missions >= 1 + grants || (!grants && api.minutesToday() >= p.settings.limit);
     },
+    /** All 100 missions done (B1: the home and the path say it, instead of offering mission 100 again). */
+    finished() { const p = api.profile; if (!p) return false; for (let d = 1; d <= 100; d++) if (!p.done[d]) return false; return true; },
     nextDay() {
       const p = api.profile; if (!p) return 1;
       for (let d = 1; d <= 100; d++) if (!p.done[d]) return d;
@@ -226,6 +277,8 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
         return { index: i, at: b.at, reason: b.reason, readable: !!info, ...(info || {}) };
       }).reverse();
     },
+    /** The saved text of copy `index`, as it was kept (B1: an unreadable copy can be exported for repair). */
+    backupRaw(index) { const b = readBackups()[index]; return b && typeof b.raw === 'string' ? b.raw : null; },
     restore(index) {
       const b = readBackups()[index];
       return b ? api.importText(b.raw) : { ok: false, error: 'Copie introuvable.' };

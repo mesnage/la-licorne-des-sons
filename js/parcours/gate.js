@@ -5,8 +5,12 @@
 import { gateChallenge } from './insights.js';
 
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
+/* B1 (alpha): the 30-second rest survives a reload (it was a module variable). Kept on this device only. */
+const REST_KEY = 'licorne.parcours.gate-rest';
 let rest = 0;
+try { rest = Number(window.sessionStorage.getItem(REST_KEY)) || 0; } catch (e) { rest = 0; }
 const resting = () => Date.now() < rest;
+const rested = until => { rest = until; try { window.sessionStorage.setItem(REST_KEY, String(until)); } catch (e) { /* storage off: this page only */ } };
 
 /** Builds the gate inside `host` (a dialog's box or the mission panel) and calls onPass after the right number.
  * `cancel` adds an « Annuler » button; `inline` uses the compact keypad (two rows) that fits the mission panel. */
@@ -27,7 +31,7 @@ export function adultGate(host, onPass, { cancel = null, inline = false } = {}) 
       if (typed.length < 3) return;
       if (typed === challenge.digits) { box.remove(); onPass(); return; }
       wrong++;
-      if (wrong >= 3) { rest = Date.now() + 30000; wrong = 0; msg.textContent = 'Trop d’essais : attendez 30 secondes.'; }
+      if (wrong >= 3) { rested(Date.now() + 30000); wrong = 0; msg.textContent = 'Trop d’essais : attendez 30 secondes.'; }
       else msg.textContent = 'Ce n’est pas ce nombre. Essayez celui-ci :';
       box.classList.remove('p-nope'); void box.offsetWidth; box.classList.add('p-nope');
       challenge = gateChallenge(); ask();

@@ -49,7 +49,8 @@ test('sw.js reads the list, keeps it in its own versioned cache and never prunes
   assert.match(sw, /importScripts\('js\/parcours\/offline-files\.js'\)/);
   assert.match(sw, /const PARCOURS = 'licorne-parcours-v1-' \+ PARCOURS_LIST\.version/);
   assert.match(sw, /name !== PARCOURS\)\)? await caches\.delete/);
-  assert.match(sw, /precache\(true\)\)?\.then\(precacheParcours\)/);
+  // B1 (alpha): the parcours' own list first, then the main game's (it no longer waits behind its 85 MB of voices)
+  assert.match(sw, /precacheParcours\(\)\.then\(\(\) => precache\(true\)\)/);
   // the main game's list is never touched by the parcours tooling
   assert.ok(!readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').includes('parcours-files'));
 });
@@ -121,6 +122,19 @@ test('one missing parcours file is skipped and the worker still installs; nothin
   const own = [...w.stores.entries()].find(([n]) => n.startsWith('licorne-parcours-v1-'))[1];
   assert.equal(own.map.size, files.length - 1);
   await assert.rejects(runWorker({ offline: true }).install());
+});
+
+test('B1 (alpha): one main-game file in 404 (a voice) does not abort the install; the parcours is kept before the game shell', async () => {
+  const shell = JSON.parse(readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').split('self.LICORNE_PWA = ')[1].trim().replace(/;$/, '')).files;
+  const voice = shell.find(f => f.endsWith('.mp3')) || shell[shell.length - 1];
+  const w = runWorker({ missing: new Set([voice]) });
+  await w.install();
+  const game = [...w.stores.entries()].find(([n]) => n.startsWith('licorne-shell-v2-'))[1];
+  assert.equal(game.map.size, shell.length - 1, 'every other file of the game shell is kept');
+  const { files } = listed();
+  const lastParcours = Math.max(...files.map(([f]) => w.fetched.indexOf(f)));
+  const firstMp3 = w.fetched.findIndex(f => f.endsWith('.mp3'));
+  assert.ok(firstMp3 < 0 || lastParcours < firstMp3, 'the parcours list does not wait behind the main game\'s voices');
 });
 
 test('activation removes only out-of-date versions: the game shell, the voices and the parcours stay', async () => {
