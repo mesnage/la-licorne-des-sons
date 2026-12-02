@@ -105,7 +105,8 @@ def main():
     json.dump(prov, open(os.path.join(out_dir, 'provenance.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     manifest = json.load(open(MANIFEST, encoding='utf-8'))
     for x in rows:
-        manifest['P:robin:long:' + x['id']] = 'phonemes-guillaume/long/' + x['id'] + '.mp3'
+        # Dec 2: the owner wants the short sounds he approved, never a long « aaaaaa »: the long keys play them too
+        manifest['P:robin:long:' + x['id']] = 'phonemes-guillaume/' + x['id'] + '.mp3'
     open(MANIFEST, 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print('manifest updated; now run glides.py, build_runtime.py and offline_files.mjs')
     return 1 if bad else 0
