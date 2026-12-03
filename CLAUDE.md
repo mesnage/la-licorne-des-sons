@@ -433,3 +433,21 @@ Docs: `docs/parcours-v3-implementation.md`, `tools/parcours/README.md`.
   child use the voice fixture `?debug&voiced` (voice.js: planned clips count as recorded and are silent; `&unvoiced=KEY`
   keeps a clip missing to lock its mission on purpose); it does nothing without `?debug`, and the guard checks of
   `flows-browser.py` also run on today's recordings. The crawl visits 25 representative missions; `CRAWL=full` all 100.
+- **Fables pilot (3 Dec, /home/claude/fables/PILOT-PLAN.md, BIBLE.md, PILOT-NOTES.md).** « Le Lièvre et la Tortue »
+  replaces ONLY the told layer of missions 1-10 (title, hook, second line, narration = story + the Lumi's coda,
+  question and options, the bridges of M3/M6/M7) and « Lili la coccinelle » of M13; what the child reads, the models,
+  games, words of the day and riddles never change (dossiers 1-14 identical but for HOOK/STORY, eight seeds:
+  `fables.test.mjs`). Source `tools/parcours/fables.py`; `PARCOURS_STORIES=fables` makes stories_v2/validate.py check
+  every rule on the fable layer, and validate.py runs that pass itself (errors « fables: … »); session_check.mjs checks
+  both layers. build_runtime.py writes `content.fables` (keys PFT/PFK/PFF/PFN/PFC/PFQ/PFB/PFA, options share PO:, the
+  optional original PFX). `js/parcours/fables.js` `applyStories()` swaps the layer at boot (the Paillette fields kept
+  aside, not enumerable, so voicecheck sees one layer); the fable is used only when every clip of it is usable (test
+  mode previews it with captions): never a locked mission. Parents' switch « Histoires : Fables / Paillette »
+  (`profile.settings.stories`, default fables; the page restarts on a change) in the third parents' tab, with the
+  bedtime story (dark dialog, the album's told clips in a row, logged), La Fontaine's text (never played by itself)
+  and the go / no-go observations (`profile.fables`, tracker ids `parcours:fable-*`). Album in « Mes livres » from
+  mission 10 (`js/parcours/album.js`, `css/parcours-album.css`): captions are lines she read in 1-10 (their own
+  recordings), told pages are the episodes' clips, A5 print (`printing-album`). Art: `tools/parcours/fable_art.py`
+  → `assets/fables/lievre-tortue/*.svg` (flat, no text) over `meadow.jpg` / `fond-champ.webp`. Checks:
+  `node --test tools/parcours/fables.test.mjs`, `python3 tools/parcours/fables-browser.py`,
+  `python3 tools/parcours/bible_check.py` (Gate 0 of the bible).

@@ -1371,12 +1371,28 @@ def reuses(day):
 
 def apply(missions):
     """Replace the narrated layer of the authored missions (content_*.py: narr, q, a, foils, vocab, home) by the stories
-    of this file, and add the hook, the question type and the answer pictures. Child-read data stays as it is."""
+    of this file, and add the hook, the question type and the answer pictures. Child-read data stays as it is.
+    Fables pilot: with PARCOURS_STORIES=fables (overlay() at the end of this file) the titles and three bridge lines of
+    missions 1-10 are the fable's too."""
     for m in missions:
         s = STORIES[m['day']]
         m.update(narr=s['narr'], q=s['q'], a=s['a'], foils=list(s['foils']), vocab=tuple(s['vocab']), home=s['home'],
                  hook=s['hook'], qtype=s['qtype'], pics=s['pics'], frame=FRAMES.get(m['day']), riddle=RIDDLES.get(m['day']))
+        if FABLE_MODE:
+            m['title'] = FABLE_TITLES.get(m['day'], m['title'])
+            m['bridge'] = FABLE_BRIDGES.get(m['day'], m.get('bridge'))
     return missions
+
+
+# Fables pilot (3 Dec, tools/parcours/fables.py): PARCOURS_STORIES=fables puts « Le Lièvre et la Tortue » in place of
+# the told layer of missions 1-10, so validate.py checks every one of its rules on the fable layer too.
+FABLE_MODE, FABLE_TITLES, FABLE_BRIDGES, HOOK_RESOLVED_SKIP = False, {}, {}, set()
+import os as _os
+if _os.environ.get('PARCOURS_STORIES') == 'fables':
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import fables as _fables
+    _fables.overlay(_sys.modules[__name__])
 
 
 # ─────────────────────────────── contrôle (python3 stories_v2.py) ───────────────────────────────

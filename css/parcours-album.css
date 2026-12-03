@@ -1,0 +1,129 @@
+/* Fables pilot (3 Dec 2026): the album reader of « Mes livres », its A5 print view and the bedtime story.
+ * The line SHE reads is big, in Andika (the reading font of the path); what Paillette tells is smaller, in the display
+ * font, next to its speaker: never presented as text to read. Phones (portrait and landscape) and tablets. */
+
+/* ---------- « Mes livres »: the album's cover card ---------- */
+.album-card .album-cover{position:relative;overflow:hidden}
+.album-cover .alb-bg,.album-cover .alb-fg{position:absolute;inset:0;width:100%;height:100%}
+.album-cover .alb-bg{object-fit:cover}
+.album-cover .alb-fg{object-fit:contain}
+.album-card .book-badge{z-index:1}
+.album-card.locked .album-cover img{filter:grayscale(.75) brightness(1.08);opacity:.55}
+
+/* ---------- the reader ---------- */
+.album-reader{position:fixed;inset:0;z-index:30;background:#fbf3e4}
+.alb{height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:980px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));box-sizing:border-box}
+.alb-top{display:flex;align-items:center;gap:10px;min-height:56px}
+.alb-top .p-icon-btn{flex:none}
+.alb-dots{flex:1;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.alb-dots i{width:9px;height:9px;border-radius:50%;background:#e2d3b8}
+.alb-dots i.on{background:#c9932f;transform:scale(1.25)}
+.alb-print-btn{min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--edge);background:#fff;font:600 15px var(--display);color:var(--ink)}
+.alb-stage{min-height:0;overflow:hidden;display:flex}
+/* one page fills the stage: picture, the line she reads, then what Paillette tells (that box scrolls by itself when a
+   page tells two episodes, so the picture and the line she reads never leave the screen) */
+.alb-page{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.alb-art{position:relative;flex:none;width:100%;max-width:min(860px,calc((100dvh - 300px) * 4 / 3));aspect-ratio:4/3;margin:0;border-radius:22px;overflow:hidden;
+  box-shadow:0 6px 0 #e7d6b8,0 10px 28px rgba(90,64,30,.14);background:#d9e7c4}
+.alb-art img{position:absolute;inset:0;width:100%;height:100%}
+.alb-art .alb-bg{object-fit:cover}
+.alb-art .alb-fg{object-fit:contain}
+.alb-text{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:760px}
+.alb-read{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 0;font:600 clamp(40px,11vw,64px)/1.05 var(--read);color:#2d2a26;letter-spacing:.01em}
+.alb-read.alb-pseudo span{color:#7b4fa0}
+.alb-check{width:48px;height:48px;border-radius:50%;border:2px solid var(--edge);background:#fff;display:grid;place-items:center;padding:0;flex:none}
+.alb-check .p-ico{width:30px;height:30px}
+.alb-told{flex:0 1 auto;min-height:72px;overflow:auto;overscroll-behavior:contain;display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:16px;background:#fff8ec;border:1px dashed #e4cfa7}
+.alb-told p{margin:0;font:400 15px/1.4 var(--display);color:#6a5d4b}
+.alb-listen{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:4px 16px 4px 8px;border-radius:26px;border:0;background:#f3d78a;
+  box-shadow:0 3px 0 #d6b158;font:600 17px var(--display);color:#4b3a1c;cursor:pointer;position:sticky;top:0}
+.alb-listen .p-ico{width:36px;height:36px}
+.alb-listen.playing{background:#f6e3ad}
+.alb-cover .alb-title{margin:4px 0 0;font:700 clamp(28px,7vw,44px)/1.1 var(--display);color:#4b3160;text-align:center}
+.alb-by{margin:0;font:500 16px var(--display);color:#7b6a8a}
+.alb-question .alb-ask{margin:0;font:500 clamp(19px,4.6vw,24px)/1.35 var(--display);color:#4b3160;text-align:center;max-width:640px}
+.alb-art-small{max-width:min(520px,calc((100dvh - 380px) * 4 / 3))}
+.alb-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+.alb-arrow{width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 var(--edge);display:grid;place-items:center;padding:0;cursor:pointer}
+.alb-arrow .p-ico{width:40px;height:40px}
+.alb-arrow:disabled{opacity:.3;cursor:default}
+.alb-next:not(:disabled){background:#f3d78a;box-shadow:0 4px 0 #d6b158}
+.alb-count{font:600 15px var(--display);color:#8a7a62}
+.alb-print-all{display:none}
+
+/* landscape phones: the picture on the left; on the right the line she reads, what Paillette tells, and the arrows */
+@media (orientation:landscape) and (max-height:520px){
+  .alb{grid-template-columns:minmax(0,1fr) minmax(270px,40%);grid-template-rows:auto minmax(0,1fr) auto;column-gap:16px;padding-top:max(4px,env(safe-area-inset-top))}
+  .alb-top{grid-column:1/-1;min-height:48px}
+  .alb-stage{grid-column:1/-1;grid-row:2/4}
+  .alb-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,40%);column-gap:16px;align-items:center;justify-items:end;height:100%}
+  .alb-art,.alb-art-small{max-width:calc((100dvh - 76px) * 4 / 3);max-height:calc(100dvh - 76px)}
+  .alb-text{height:100%;box-sizing:border-box;justify-content:center;align-items:stretch;justify-self:stretch;padding-bottom:74px}
+  .alb-read{justify-content:flex-start;font-size:clamp(34px,8vh,50px)}
+  .alb-told p{font-size:14px}
+  .alb-cover .alb-title,.alb-by,.alb-question .alb-ask{text-align:left}
+  .alb-text>.alb-listen{align-self:flex-start}
+  .alb-nav{grid-column:2;grid-row:3;position:relative;z-index:1;padding:0 0 4px}
+  .alb-arrow{width:56px;height:56px}
+}
+/* tablets: room for a bigger picture and a calmer text block */
+@media (min-width:900px) and (min-height:700px){
+  .alb-told p{font-size:17px}
+  .alb-art{max-width:min(760px,calc((100dvh - 360px) * 4 / 3))}
+  .alb-told{min-height:110px}
+}
+
+/* ---------- the bedtime story (dark) ---------- */
+.parcours dialog.p-bedtime{width:min(720px,94vw);max-width:none;max-height:94dvh;overflow:auto;padding:0;border:0;border-radius:24px;background:#1f2140;color:#f3eadb}
+.parcours dialog.p-bedtime::backdrop{background:rgba(8,8,24,.86)}
+.bed{display:grid;gap:8px;justify-items:center;padding:14px 16px 16px}
+
+.bed-art{width:100%;display:flex;justify-content:center}
+.bed-art .alb-art{max-width:calc((min(94dvh, 900px) - 290px) * 4 / 3);filter:brightness(.62) saturate(.8);box-shadow:none}
+.bed-title{margin:4px 0 0;font:700 22px var(--display);color:#f7e3a6}
+.bed-where{margin:0;font:500 16px var(--display);color:#c9c1e0;min-height:1.2em}
+.bed-tools{display:flex;gap:18px;align-items:center}
+.bed-play{width:84px;height:84px;border-radius:50%;border:0;background:#f3d78a;display:grid;place-items:center;padding:0;cursor:pointer}
+.bed-play .p-ico{width:54px;height:54px}
+.bed-stop{width:60px;height:60px;border-radius:50%;border:2px solid #6f6a9a;background:#2c2e58;display:grid;place-items:center;padding:0;cursor:pointer}
+.bed-stop .p-ico{width:36px;height:36px}
+.bed-note{margin:0;font:400 13px var(--display);color:#a9a3c4;text-align:center}
+/* landscape phones: the picture on the left, the title and the buttons on the right */
+@media (orientation:landscape) and (max-height:520px){
+  .bed{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px}
+  .bed-art{grid-row:1/5;width:calc((94dvh - 44px) * 4 / 3)}
+  .bed-art .alb-art{max-width:none;max-height:none}
+}
+
+/* ---------- parents: « Histoires » ---------- */
+.p-stories-switch .chip.on{background:#f3d78a;border-color:#d6b158}
+.p-fable-original{margin:12px 0}
+.p-fable-original summary{cursor:pointer;font-weight:600;padding:8px 0}
+.p-fable-text{white-space:pre-wrap;font:400 15px/1.5 Georgia,'Times New Roman',serif;background:#fffaf1;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;margin:8px 0}
+.p-fable-obs .p-set span{font-size:15px}
+
+/* ---------- print: an A5 booklet, one page per sheet ---------- */
+@media print{
+  @page{size:A5 portrait;margin:10mm}
+  body.printing-album{background:#fff!important}
+  body.printing-album>*:not(#screenBooks){display:none!important}
+  body.printing-album #screenBooks{min-height:0!important;padding:0!important;background:#fff!important}
+  body.printing-album #screenBooks::before,body.printing-album #screenBooks::after{display:none!important}
+  body.printing-album #screenBooks>*:not(#albumReader){display:none!important}
+  body.printing-album .album-reader{position:static;background:#fff}
+  body.printing-album .alb{display:block;max-width:none;height:auto;padding:0}
+  body.printing-album .alb-top,body.printing-album .alb-stage,body.printing-album .alb-nav{display:none!important}
+  body.printing-album .alb-print-all{display:block}
+  body.printing-album .alb-print-all .alb-page{display:block;height:auto;text-align:center;break-after:page;page-break-after:always;break-inside:avoid}
+  body.printing-album .alb-print-all .alb-page:last-child{break-after:auto;page-break-after:auto}
+  body.printing-album .alb-art{display:block;max-width:none;width:100%;margin:0 0 6mm;border-radius:4mm;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing-album .alb-text{display:block}
+  body.printing-album .alb-read{display:block;font-size:30pt;margin:0 0 5mm}
+  body.printing-album .alb-told{display:block;border:0;background:none;padding:0;overflow:visible}
+  body.printing-album .alb-told p{font-size:10.5pt;line-height:1.45;color:#333;text-align:left}
+  body.printing-album .alb-cover .alb-title{font-size:26pt;margin-top:8mm}
+  body.printing-album .alb-question .alb-ask{font-size:15pt;margin-top:6mm}
+  body.printing-album .alb-folio{display:block;margin-top:5mm;font:10pt var(--display);color:#777}
+  body.printing-album .alb-print-note{font-size:10pt;color:#555}
+}
+.alb-folio{display:none}

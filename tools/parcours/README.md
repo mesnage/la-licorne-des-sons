@@ -6,7 +6,10 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | --- | --- |
 | `content_w1_w2.py`, `content_w3_w4.py`, `content_w5_w7.py` | Authored missions (child-read words and sentences, models, oral games, narrated scenes, questions, word of the day, home activity) |
 | `stories_v2.py` | The narrated layer of every mission (reviewed by a teacher): hook, narration, story question and its type, options and their pictures (worlds 1–2), word of the day, home activity; `WORLDS` (name, landmark, story spine) and `LINES`. `apply()` replaces `narr`, `q`, `a`, `foils`, `vocab` and `home` of the content files; `python3 tools/parcours/stories_v2.py` prints the author's report |
-| `segment.py` | French grapheme segmenter; `SKILL_DAY` = the mission where each correspondence is taught |
+| `segment.py` | French grapheme segmenter; `SKILL_DAY` = the mission where each correspondence is taught. Fables phase 0: spellings not taught yet have a name (`PENDING_SKILLS`: œu, œ, final -et, silent h; « aî » = ai) and stay undecodable; `NOTE_PROPOSAL` / `planned_day()` for planning only |
+| `fables.py` | Fables pilot (3 Dec): « Le Lièvre et la Tortue » told over missions 1-10 (title, hook, second line, story + the Lumi's coda, question, options, three bridges), the M13 wording, the album (8 pages, captions she already read), La Fontaine's text (checked); `PARCOURS_STORIES=fables` makes stories_v2/validate.py check the fable layer (validate.py runs it itself) |
+| `fable_art.py` | Writes the album's flat SVG pictures (`assets/fables/lievre-tortue/`), laid over crops of the painted meadows |
+| `bible_check.py` | Gate 0 of the fables plan: every line read in `/home/claude/fables/BIBLE.md` is decodable on its mission |
 | `validate.py` | Checks every child-read word against `SKILL_DAY`, function words, repeated sentences, -ent verbs, invented words (wordfreq), builds the dictation distractor tiles, writes the JSON |
 | `pseudo_frozen.json` | Invented words, frozen (pending specialist listening pass) |
 | `heldout.json` | Tests H1/H7, never shown in the game |
@@ -32,6 +35,7 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `voice_gate.py` | Locked missions and the recording queue (characters); optional lines (`content.voiceOptional`) never lock a mission; exit 1 only when the game's voice guard is unsafe |
 | `offline_files.mjs` | Generates `js/parcours/offline-files.js` (what the page needs offline); `--check` |
 | `*.test.mjs` | Node tests: engine (`parcours`), saved progress (`store`), voice guard and optional lines (`voicecheck`), parents' area (`insights`), offline list (`offline`), stories and words of the day (`stories`), where answers go and the interface lines (`layout`) |
+| `fables.test.mjs`, `fables-browser.py` | Fables pilot: the swap changes only the told layer (sessions and revisions identical, voice guard), album, bedtime, switch; browser at 390×844, 844×390, 1024×768 with silent MP3s |
 | `check-all.sh` | Every check above in one command (own local server); exit code 0 = ready |
 
 ```sh

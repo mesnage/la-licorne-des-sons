@@ -116,6 +116,24 @@ upto = lambda cs, hi: [c for c in cs if c.get('day', 0) <= hi]
 
 queue_optional = [c for c in queue_new + queue_stale if c['key'] in OPTIONAL]
 
+# Fables pilot (3 Dec): the fable's told layer never locks a mission. Until every clip of it is usable the game keeps
+# Paillette's stories for its missions (js/parcours/fables.js applyStories); its album and bedtime story wait too.
+fable_report = []
+for fb in content.get('fables', []):
+    layer, album = set(), set()
+    for ep in fb.get('episodes', {}).values():
+        keys_in([ep.get('titleAudio'), ep.get('hookAudio'), ep.get('frame'), ep.get('narr'), ep.get('q'), ep.get('options'), ep.get('bridge')], layer)
+    for x in fb.get('later', {}).values():
+        keys_in(x.get('narr'), layer)
+    al = fb['album']
+    keys_in([al['intro'], [[pg['caption'], pg['told']] for pg in al['pages']], al['question'], al['end']], album)
+    miss_l, miss_a = sorted(k for k in layer if k not in usable), sorted(k for k in album - layer if k not in usable)
+    orig = fb.get('original', {}).get('a')
+    fable_report.append({'id': fb['id'], 'title': fb['title'], 'days': fb['days'], 'layerMissing': len(miss_l),
+                         'layerChars': sum(len(captions.get(k, '')) for k in miss_l), 'albumMissing': len(miss_a),
+                         'albumChars': sum(len(captions.get(k, '')) for k in miss_a),
+                         'original': orig in usable, 'originalChars': 0 if orig in usable else len(captions.get(orig, ''))})
+
 # ---- is the guard itself safe?
 unsafe = []
 # only shared prompts may be optional: a word, sentence, option or narration without its voice would reach the child
@@ -129,6 +147,8 @@ referenced = set()
 for m in content['missions']:
     keys_in(m, referenced)
 referenced |= set(content['prompts'].values())
+for fb in content.get('fables', []):   # the fable's clips are played too (missions, album, bedtime)
+    keys_in(fb, referenced)
 for k in sorted(referenced):
     f = usable.get(k)
     if f and not (ROOT / 'audio' / f).is_file():
@@ -174,7 +194,7 @@ report = {
               'optional': len(queue_optional), 'optionalChars': chars(queue_optional)},
     'optional': len(OPTIONAL),
     'lockedReason': per_day.get(first_locked) if first_locked else None,
-    'jsGuard': js, 'unsafe': unsafe,
+    'jsGuard': js, 'unsafe': unsafe, 'fables': fable_report,
 }
 if '--json' in sys.argv:
     print(json.dumps(report, ensure_ascii=False))
@@ -203,6 +223,11 @@ for a, b in [(0, 0), (1, 28), (29, 56), (57, 100)]:
     part = [c for c in queue_new + queue_stale if a <= c.get('day', 0) <= b]
     label = 'shared prompts' if b == 0 else f'missions {a}-{b}'
     print(f'     {label:16} {len(part):5} clips {chars(part):7} characters')
+for fr in fable_report:
+    orig = 'recorded' if fr['original'] else f"optional, {fr['originalChars']} characters"
+    print(f"  fable « {fr['title']} » (missions {fr['days'][0]}-{fr['days'][1]}): told layer {fr['layerMissing']} clips to record "
+          f"({fr['layerChars']} characters; until then these missions tell Paillette's stories), album and bedtime "
+          f"{fr['albumMissing']} more ({fr['albumChars']} characters), the original: {orig}")
 if js is None:
     print('  (node not found: the game guard was not cross-checked)')
 if unsafe:

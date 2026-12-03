@@ -19,6 +19,8 @@ import { worldModel, currentWorld, renderWorlds, renderPath, miniStones, lumiSta
 import { plushArt, costumeArt, prizeArt } from './art.js';
 import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
+import { applyStories, storyMode, albums, logEvent, EVENTS } from './fables.js';
+import { openAlbum, openBedtime } from './album.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -70,6 +72,9 @@ window.addEventListener('unhandledrejection', e => logDiag(e.reason?.message || 
 /* ---------- flow guard: every delayed action checks the mission is still the same and waits while paused ---------- */
 // adults' test mode (captions, voiceless missions): only with ?test or the parents' switch, which is off by default
 let testOn = false;
+/** Fables pilot (js/parcours/fables.js): which told layer each fable block uses, after applyStories(). */
+let storiesNow = [];
+const FABLE_TRACK = kind => ({ id: 'parcours:fable-' + kind, info: { label: 'Parcours · fable : ' + EVENTS[kind], category: 'path' } });
 // ?tout (adults, testing only): every mission and workshop open, no daily limit, captions for missing voices
 const ALL = QS.has('tout');
 /* UX r3 plan, item 7: test mode only exists in the adults' own progress (?tout, ?test); the parents' « Mode test »
@@ -212,6 +217,8 @@ async function boot() {
   setFast(FAST);
   await initVoice(content, { showCaption: t => { const c = $('#caption'); c.textContent = t; c.hidden = !t; }, failure: soundFailed, pretend: VOICED });
   testOn = testMode(store.profile); setTestMode(testOn);
+  // Fables pilot: the told layer the parents chose (Fables by default), once every clip of it can be played
+  storiesNow = applyStories(content, storyMode(store.profile), { usable: k => usableFiles().has(k), preview: testOn });
   // voices of the missions to come are kept on the device as soon as the offline worker takes over
   onOfflineChange(s => { if (s.worker === 'ready' && document.body.dataset.pscreen === 'screenHome') keepAhead(); });
   renderer = createRenderer({
@@ -260,7 +267,7 @@ function wire() {
   $('#endNext').addEventListener('click', once(() => (endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
   // the ending's green button: the next revision of the mission just played (UX: two green dots, a leaf)
   $('#endRevise').addEventListener('click', once(() => { if (endRevise) startRevision(endRevise); }));
-  $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }) }); });
+  $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }), stories: storiesApi }); });
   $('#btnBooks').addEventListener('click', () => { releaseWorld(); books(); });
   $('#btnRoom').addEventListener('click', () => { releaseWorld(); room(); });
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
@@ -1362,6 +1369,14 @@ function books() {
   paint('#screenBooks', currentWorld(model).habitat);
   show('screenBooks');
   const p = store.profile, box = $('#booksList'); box.replaceChildren();
+  // Fables pilot: the album of each fable, open once its last mission is done (« Le Lièvre et la Tortue » at 10)
+  albums(content, p, { all: testOn }).forEach(a => {
+    const b = el('button', 'book-card album-card' + (a.open ? '' : ' locked'), `<span class="book-cover album-cover"><img class="alb-bg" src="assets/fables/lievre-tortue/fond-champ.webp" alt="" loading="lazy" style="object-position:40% 55%"><img class="alb-fg" src="assets/fables/lievre-tortue/cast.svg" alt="" loading="lazy">${a.open ? icon('book', 'book-badge') : icon('lock', 'book-badge')}</span><span class="book-n">Album ${a.n}</span><span class="book-t">${esc(a.title)}</span>`);
+    b.type = 'button'; b.disabled = !a.open; b.dataset.album = a.id;
+    if (!a.open) b.setAttribute('aria-label', `${a.title} : s’ouvre après la mission ${a.unlock}`);
+    b.addEventListener('click', () => readAlbum(a.fable));
+    box.append(b);
+  });
   // one cover per world: its painting, the book's title; a book not read yet is a pale cover with a padlock
   content.missions.filter(m => m.kind === 'BOOK').forEach((m, i) => {
     const open = p.done[m.day], w = model[i] || model[0];
@@ -1371,6 +1386,27 @@ function books() {
     box.append(b);
   });
 }
+/** Fables pilot: the album reader over the books screen (js/parcours/album.js); its events go to the parents' tracker. */
+let albumView = null;
+function readAlbum(fable) {
+  albumView = openAlbum($('#albumReader'), fable, {
+    speak, stop,
+    onEvent: kind => { try { store.update(q => { logEvent(q, fable.id, kind); }); } catch (e) { /* never blocks */ } track(FABLE_TRACK(kind), 'complete'); },
+    onClose: () => { albumView = null; }
+  });
+  return albumView;
+}
+/** What the parents' « Histoires » tab needs: the switch, the bedtime story, the original. */
+const storiesApi = {
+  state: () => storiesNow,
+  mode: () => storyMode(store.profile),
+  // the page starts again with the other layer (sessions, revisions and the voice guard are built from it)
+  setMode(mode) { store.update(q => { q.settings.stories = mode === 'paillette' ? 'paillette' : 'fables'; }); setTimeout(() => location.reload(), 300); },
+  bedtime: fable => openBedtime($('#bedtimeDialog'), fable, { speak, stop, onDone: () => { store.update(q => { logEvent(q, fable.id, 'bedtime'); }); track(FABLE_TRACK('bedtime'), 'complete'); } }),
+  original: fable => { speak([fable.original.a]).then(done => { if (done) { store.update(q => { logEvent(q, fable.id, 'original'); }); } }); },
+  usable: key => usableFiles().has(key),
+  stop
+};
 function readBook(m) {
   const box = $('#bookReader'); box.hidden = false;
   box.innerHTML = `<div class="book-pages">${m.story.map((s, i) => `<section class="book-page"><p>${esc(s.t)}</p><button type="button" class="p-listen" data-a="${esc(s.a)}" aria-label="Écouter">${icon('chapter-sounds')}</button><small>${i + 1}</small></section>`).join('')}<section class="book-page narr"><p>${esc(m.narr.t)}</p></section></div><div class="book-tools"><button type="button" class="p-next" data-print>Imprimer</button><button type="button" class="p-next" data-close>Fermer</button></div>`;
@@ -1418,6 +1454,8 @@ if (new URLSearchParams(location.search).has('debug')) {
     end(opts) { rewards.earn(); store.update(p => { p.chests = [0, 1, 2]; }); endScreen({ title: 'Bravo !', sticker: true, spin: true, day: 12, crystals: 20, ...opts }); },
     map(n, opts) { return openMap(n, opts); }, worlds() { openWorlds(); },
     room() { room(); },
+    get stories() { return storiesNow; }, get album() { return albumView; }, books() { books(); }, readAlbum(id) { return readAlbum(content.fables.find(f => f.id === id)); },
+    storiesApi,
     start(day) { store.update(p => { for (let d = 1; d < day; d++) if (!p.done[d]) p.done[d] = { at: Date.now(), placed: true }; p.current = null; p.settings.limit = 999; }); startMission(day); },
     revise(day, n) { startRevision(day, n); }, revision(day, n, seed = 1) { return buildRevision(content, day, n, store.profile, { seed }); },
     green(day) { return isGreen(store.profile, day); },

@@ -34,7 +34,9 @@ export function emptyProfile(id, avatar) {
     audio: [],           // last sound failures {at, key, where} (parents' area)
     ceremonyDue: null,   // the book (day) whose end-of-world celebration has not been seen yet (B1)
     // captions (adults' test mode) and the family wheel are off until a parent turns them on
-    settings: { wheel: false, limit: 15, cursive: false, school: [], captions: false }
+    // stories (Fables pilot): « fables » tells missions 1-10 as « Le Lièvre et la Tortue », « paillette » the stories before
+    settings: { wheel: false, limit: 15, cursive: false, school: [], captions: false, stories: 'fables' },
+    fables: {}           // fable id -> {opened, read, bedtime, original: [times], obs: {asks, retell, reread, steady}} (parents' view)
   };
 }
 

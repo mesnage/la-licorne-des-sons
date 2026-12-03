@@ -8,6 +8,8 @@ import { buildMission } from '../../js/parcours/session.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/parcours/parcours-v3.json')));
+// Fables pilot: PARCOURS_STORIES=fables shows missions with the fable's told layer (the parents' default switch)
+if (process.env.PARCOURS_STORIES === 'fables') (await import('../../js/parcours/fables.js')).applyStories(content, 'fables', { usable: () => true });
 const [a = 1, b = 30, seed = 1] = process.argv.slice(2).map(Number);
 const cap = content.captions;
 

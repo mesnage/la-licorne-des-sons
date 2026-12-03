@@ -32,6 +32,16 @@ CL1 = {'pl', 'pr', 'tr', 'fl', 'fr', 'vr'}
 CL2 = {'bl', 'br', 'cl', 'cr', 'dr'}
 CL3 = {'gl', 'gr'}
 
+# Fables Phase 0 (3 Dec, committee reports /home/claude/fables/*.md): spellings the path does NOT teach (yet) now have a
+# name instead of a guess, so the check is honest. « boeuf » was read o + eu (decodable on 81, wrong), « maître » ma-i
+# (38, wrong: « aî » is the ai of 71), « filet » / « hiver » / « haut » were UNKNOWN without saying why. These skills
+# have no SKILL_DAY: a word with one of them is never decodable (999) until a mission or a note teaches it; their tiles
+# say nothing either (tile_ph None, as before), so no picture pool, foil or invented word changes. NOTE_PROPOSAL is the
+# day a note COULD teach each one (an owner decision, BIBLE.md); planned_day() uses it for planning only, never the
+# validator.
+PENDING_SKILLS = {'oe_u': '2', 'oe': None, 'et_final': 'E', 'h_muet': None}
+NOTE_PROPOSAL = {'oe_u': 91, 'et_final': 82, 'h_muet': 99}
+
 # Function words taught as whole units (exceptions) before they are decodable.
 FUNCTION_WORDS = {'et': 24, 'est': 24, 'un': 36, 'les': 54, 'des': 54, "c'est": 55, 'dans': 54, 'avec': 45}   # review E1: c'est on 55
 # words whose pronunciation the rules get wrong: explicit segmentation
@@ -39,7 +49,8 @@ OVERRIDES = {
     'mer': [('m', 'm'), ('e', 'e_closed'), ('r', 'r')],
     'fer': [('f', 'f'), ('e', 'e_closed'), ('r', 'r')],
     'ver': [('v', 'v'), ('e', 'e_closed'), ('r', 'r')],
-    'hiver': None,  # forbidden (h)
+    # hiver: silent h (never taught), then i-v-è-r like « fier » / « mer » (« er » here is not the é of « dîner »)
+    'hiver': [('h', 'h_muet'), ('i', 'i'), ('v', 'v'), ('e', 'e_closed'), ('r', 'r')],
     'fier': [('f', 'f'), ('i', 'i'), ('e', 'e_closed'), ('r', 'r')],
     'sel': [('s', 's'), ('e', 'e_closed'), ('l', 'l')],
     'ciel': [('c', 'c_soft'), ('i', 'i'), ('e', 'e_closed'), ('l', 'l')],
@@ -85,6 +96,18 @@ def segment(word):
         # verb ending -ent
         if verb3pl and rest == 'ent':
             out.append(('ent', 'ent_verb')); break
+        # Fables Phase 0: spellings not taught yet get their own name (PENDING_SKILLS), never a wrong reading
+        if rest.startswith(('œu', 'oeu')):                 # bœuf, cœur, sœur, nœud, œuf (« boeuf » without the ligature)
+            g = 'œu' if rest.startswith('œu') else 'oeu'
+            out.append((g, 'oe_u')); i += len(g); continue
+        if rest.startswith('œ'):                           # œil
+            out.append(('œ', 'oe')); i += 1; continue
+        if rest[:2] == 'aî':                               # maître, chaîne: the « ai » of 71 with a hat, not a + i
+            out.append(('aî', 'ai')); i += 2; continue
+        if rest == 'et' and i >= 1:                        # filet, poulet, jouet: « et » at the end says è, t silent
+            out.append(('et', 'et_final')); break
+        if w[i] == 'h' and (i == 0 or prev == 't'):        # hibou, haut, herbe, thé: h says nothing
+            out.append(('h', 'h_muet')); i += 1; continue
         # nasal candidates (not followed by vowel or by same nasal consonant)
         def nasal(g, skill, extra_ok=True):
             j = i + len(g)
@@ -210,6 +233,15 @@ def available_day(word):
         return min(FUNCTION_WORDS[w], dec)
     for _, sk in segment(word):
         days.append(SKILL_DAY.get(sk, 999))
+    return max(days) if days else 999
+
+
+def planned_day(word):
+    """Planning only (BIBLE.md): the day the word would be decodable if the notes of NOTE_PROPOSAL were added."""
+    w = strip(word.rstrip('+'))
+    if w in FUNCTION_WORDS:
+        return available_day(word)
+    days = [SKILL_DAY.get(sk, NOTE_PROPOSAL.get(sk, 999)) for _, sk in segment(word)]
     return max(days) if days else 999
 
 

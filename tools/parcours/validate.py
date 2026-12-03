@@ -826,7 +826,7 @@ for m in MISSIONS[:30]:
         give = answer & {t.lower() for t in tokens(m.get(field) or '')}
         if give and m['qtype'] != 'vocabulary':
             errors.append(f"D{d:03d} the {field} says « {', '.join(sorted(give))} », the answer of the story question")
-    if d in HOOK_RESOLVED:
+    if d in HOOK_RESOLVED and d not in STORIES_V2.HOOK_RESOLVED_SKIP:
         last = re.split(r'(?<=[.!?…])\s+', m['narr'].strip())[-1]
         if HOOK_RESOLVED[d] not in last:
             errors.append(f'D{d:03d} the hook ({HOOK_RESOLVED[d]}) is not resolved in the last sentence of the story')
@@ -1128,6 +1128,19 @@ for m in MISSIONS[:30]:
     f = m.get('frame') or ''
     if len(_words(f)) > 21:
         errors.append(f"D{m['day']:03d} the opening's second line has {len(_words(f))} words (21 at most)")
+
+# ---- Fables pilot (3 Dec, tools/parcours/fables.py): the album's captions are read by the child (decodable on the
+# unlock day, and read before in the fable's missions); the fable layer of missions 1-10 passes every rule above:
+# validate.py runs itself again with PARCOURS_STORIES=fables (errors are reported here, prefixed « fables: »)
+import fables as _FABLES
+errors += _FABLES.caption_checks(available_day, {m['day']: [strip(w.rstrip('+')) for w in m['words'] + m['pseudo']] + [x.replace('+', '') for x in m['story']] for m in MISSIONS})
+if not STORIES_V2.FABLE_MODE and not os.environ.get('PARCOURS_NO_FABLES'):
+    import subprocess as _sp
+    _fr = _sp.run([sys.executable, os.path.abspath(__file__)], env={**os.environ, 'PARCOURS_STORIES': 'fables'}, capture_output=True, text=True)
+    _fe = [l.strip()[2:] for l in _fr.stdout.splitlines() if l.startswith('  E ')]
+    errors += ['fables: ' + e for e in _fe]
+    if _fr.returncode and not _fe:
+        errors.append('fables: the fable layer could not be validated: ' + (_fr.stderr.strip().splitlines() or ['?'])[-1])
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

@@ -46314,5 +46314,851 @@
   "heard": "Elle mélange les mots.",
   "similarity": 1.0,
   "problems": []
+ },
+ "PFF:001": {
+  "file": "parcours/9ec8af2280d57370c8dd.mp3",
+  "text": "Ses mots se sont endormis. Tu aides Paillette à réveiller le premier ?",
+  "kind": "hook",
+  "day": 1,
+  "seconds": 3.55,
+  "heard": "Ces mots se sont endormis. Tu aides Payet à réveiller le premier ?",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "PFC:001": {
+  "file": "parcours/176f07dbf35561b75925.mp3",
+  "text": "Sur la page, le mot « rapide » brille, et son Lumi chante :",
+  "kind": "narration",
+  "day": 1,
+  "seconds": 4.21,
+  "heard": "Sur la page, le mot \"rapide brille\" et son lit m'y chante.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PFK:001": {
+  "file": "parcours/ec63fc89cb9770557719.mp3",
+  "text": "Une page du Grand Livre est tombée dans la prairie : que raconte-t-elle ?",
+  "kind": "hook",
+  "day": 1,
+  "seconds": 3.79,
+  "heard": "Une page du grand livre est tombée dans l'après-ri. Que raconte-elle ?",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PFQ:001": {
+  "file": "parcours/02cc19228d20f2ea5a76.mp3",
+  "text": "Qui avance tout doucement ?",
+  "kind": "question",
+  "day": 1,
+  "seconds": 1.65,
+  "heard": "Qui avance tout doucement ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFT:001": {
+  "file": "parcours/db8457db02e076585eb2.mp3",
+  "text": "Lili et Lola",
+  "kind": "title",
+  "day": 1,
+  "seconds": 1.49,
+  "heard": "Lily et Lola",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PO:5c3cacfddd": {
+  "file": "parcours/85268af46d956d5377f6.mp3",
+  "text": "Lola la tortue",
+  "kind": "option",
+  "day": 1,
+  "seconds": 1.57,
+  "heard": "Lola la tortue",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:613b24ce32": {
+  "file": "parcours/0affd896cc04ca106ffa.mp3",
+  "text": "Lili le lièvre",
+  "kind": "option",
+  "day": 1,
+  "seconds": 1.49,
+  "heard": "Lily le Lièvre",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PFF:002": {
+  "file": "parcours/74ac0f36a547a4201db8.mp3",
+  "text": "Ce grand rire cache peut-être un Lumi. Tu aides Paillette à le trouver ?",
+  "kind": "hook",
+  "day": 2,
+  "seconds": 3.79,
+  "heard": "Ce grand rire cache peut-être un lumis. Tu aides paillettes à le trouver ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PFC:002": {
+  "file": "parcours/3c6e2892143ebc0d0c31.mp3",
+  "text": "Sur la page, le mot « rit » s'allume, et son Lumi chante :",
+  "kind": "narration",
+  "day": 2,
+  "seconds": 3.87,
+  "heard": "Sur la page, le mot rie s'allume et son lit m'y chante.",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "PFN:001": {
+  "file": "parcours/2f954b3e66345a40fa53.mp3",
+  "text": "Dans la prairie, Paillette trouve une page du Grand Livre. Une histoire en sort ! Voici Lili le lièvre, rapide comme le vent ! Et voici Lola, une petite tortue qui avance tout doucement, avec sa maison sur le dos.",
+  "kind": "narration",
+  "day": 1,
+  "seconds": 12.51,
+  "heard": "Dans la prairie, Payette trouve une page du grand livre. Une histoire en sort ! Voici Lili le Lievre, rapide comme le vent. Et voici Lola, une petite tortue qui avance tout doucement avec sa maison sur le dos.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PFQ:002": {
+  "file": "parcours/df9d345ca4c55c85ba9c.mp3",
+  "text": "Pourquoi Lili rit-elle de Lola ?",
+  "kind": "question",
+  "day": 2,
+  "seconds": 1.96,
+  "heard": "Pourquoi Lily ritelle de l'Ola ?",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PFK:002": {
+  "file": "parcours/3d7feb38109971c7507b.mp3",
+  "text": "Pourquoi Lili rit-elle si fort en regardant Lola ?",
+  "kind": "hook",
+  "day": 2,
+  "seconds": 2.77,
+  "heard": "Pourquoi Lily rit-elle si fort en regardant l'ola ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PO:14e63df2ef": {
+  "file": "parcours/f6cc4a30784145ea04db.mp3",
+  "text": "Lola la chatouille",
+  "kind": "option",
+  "day": 2,
+  "seconds": 1.49,
+  "heard": "Lola la Chateauille",
+  "similarity": 0.92,
+  "problems": []
+ },
+ "PFT:002": {
+  "file": "parcours/70c27f5c4eb835493786.mp3",
+  "text": "Lili se moque",
+  "kind": "title",
+  "day": 2,
+  "seconds": 1.41,
+  "heard": "Lili se moque.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:7b77217770": {
+  "file": "parcours/eeef5cec87e254aaf024.mp3",
+  "text": "elle la trouve trop lente",
+  "kind": "option",
+  "day": 2,
+  "seconds": 1.65,
+  "heard": "Elle la trouve trop lente.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:c06ace9320": {
+  "file": "parcours/5d0c0ab9809f5cd2c60a.mp3",
+  "text": "Lola fait le clown",
+  "kind": "option",
+  "day": 2,
+  "seconds": 1.49,
+  "heard": "Lola fait le clown.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFC:003": {
+  "file": "parcours/7a61f90ae52dbf6a266d.mp3",
+  "text": "Le mot « Lola » s'allume, et le troisième Lumi chante :",
+  "kind": "narration",
+  "day": 3,
+  "seconds": 3.47,
+  "heard": "Le mot l'ola s'allume et le troisième lumi chante.",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PFN:002": {
+  "file": "parcours/2f004ffc9e65f6a734b8.mp3",
+  "text": "Lola avance : un pas… puis un autre. « Tu es lente comme un escargot ! » se moque Lili. Elle rit si fort qu'elle se roule dans l'herbe : hi hi hi ! Momo le caneton fronce le bec. Lola, elle, rentre la tête et réfléchit.",
+  "kind": "narration",
+  "day": 2,
+  "seconds": 15.49,
+  "heard": "Lola avance. Un pas, puis un autre. \"Tu es lente comme un escargot !\" se moque Lily. Elle rit si fort qu'elle se roule dans l'herbe. Momo le canton fronce le bec. Lola, elle, rentre la tête et réfléchit.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PFF:003": {
+  "file": "parcours/ee540af41b1288849fb4.mp3",
+  "text": "Écoute bien sa réponse. Tu aides Paillette à trouver le Lumi de la page ?",
+  "kind": "hook",
+  "day": 3,
+  "seconds": 3.87,
+  "heard": "Ecoute bien sa réponse. Tu aides Payette à trouver le lit de la page ?",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PFQ:003": {
+  "file": "parcours/3a5abf9021c00b9a3e71.mp3",
+  "text": "Où Lola veut-elle arriver avant Lili ?",
+  "kind": "question",
+  "day": 3,
+  "seconds": 2.12,
+  "heard": "Où le lave t'est-elle arrivé avant Lili ?",
+  "similarity": 0.83,
+  "problems": []
+ },
+ "PFK:003": {
+  "file": "parcours/c5b28a89f17eee358065.mp3",
+  "text": "Lola sort la tête de sa maison : que va-t-elle dire à Lili ?",
+  "kind": "hook",
+  "day": 3,
+  "seconds": 3.47,
+  "heard": "Lola sort la tête de sa maison. Que va-t-elle dire à Lili ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFT:003": {
+  "file": "parcours/19086bd50b1e120cf9ef.mp3",
+  "text": "Le pari de Lola",
+  "kind": "title",
+  "day": 3,
+  "seconds": 1.49,
+  "heard": "Le Paris de Lola",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PO:a685adf4d3": {
+  "file": "parcours/62d18f7ca3c4dd10b562.mp3",
+  "text": "au grand arbre",
+  "kind": "option",
+  "day": 3,
+  "seconds": 1.31,
+  "heard": "au Grand Arbre.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:b67063965f": {
+  "file": "parcours/8f8f1a49d90cbc56a1ae.mp3",
+  "text": "dans sa maison",
+  "kind": "option",
+  "day": 3,
+  "seconds": 1.15,
+  "heard": "dans sa maison.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:cdda847c71": {
+  "file": "parcours/47c445f20d151ce07afd.mp3",
+  "text": "à l'étang",
+  "kind": "option",
+  "day": 3,
+  "seconds": 0.91,
+  "heard": "Allait-en.",
+  "similarity": 0.22,
+  "problems": [
+   "heard « Allait-en. »"
+  ]
+ },
+ "PFN:003": {
+  "file": "parcours/12a3b48b46c3bc6dde1a.mp3",
+  "text": "Lola sort la tête de sa maison : « Je parie que j'arrive avant toi au grand arbre ! » Lili fait trois sauts d'acrobate et rit : « Toi ? Plus vite que moi ? Tu as de la fièvre, ma pauvre Lola ! » Lola ne bouge pas : « Je parie quand même. »",
+  "kind": "narration",
+  "day": 3,
+  "seconds": 13.79,
+  "heard": "Lola sort la tête de sa maison. Je parie que j'arrive avant toi au grand arbre. Lili fait trois sauts d'acrobates et rit. Toi, plus vite que moi, tu as de la fièvre, ma pauvre Lola. Lola ne bouge pas. Je parie quand même.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFF:004": {
+  "file": "parcours/580efc885c825e759fe6.mp3",
+  "text": "Chaque bonne réponse aide Paillette à préparer la course !",
+  "kind": "hook",
+  "day": 4,
+  "seconds": 3.08,
+  "heard": "Chaque bonne réponse aide Payette à préparer la course.",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "PFK:004": {
+  "file": "parcours/5032ad6e113b2e2a8707.mp3",
+  "text": "Toute la prairie a entendu le pari : que va-t-il se passer ?",
+  "kind": "hook",
+  "day": 4,
+  "seconds": 3.55,
+  "heard": "Toute la prairie a entendu le pari. Que va-t-il se passer ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFQ:004": {
+  "file": "parcours/f0d612ad18ef715a9270.mp3",
+  "text": "Pourquoi Ali part-il tout de suite ?",
+  "kind": "question",
+  "day": 4,
+  "seconds": 1.96,
+  "heard": "Pourquoi Ali partile tout de suite ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PFT:004": {
+  "file": "parcours/57cbba6a9391761df365.mp3",
+  "text": "Le prix du gagnant",
+  "kind": "title",
+  "day": 4,
+  "seconds": 1.41,
+  "heard": "Le prix du gagnant",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:4d95b3e0a6": {
+  "file": "parcours/cbf52bdff443f91766d1.mp3",
+  "text": "il veut dormir",
+  "kind": "option",
+  "day": 4,
+  "seconds": 1.31,
+  "heard": "Il veut dormir.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:748e9a5365": {
+  "file": "parcours/cc25d47cb9a1f123d905.mp3",
+  "text": "il est très lent",
+  "kind": "option",
+  "day": 4,
+  "seconds": 1.49,
+  "heard": "Il est très lent.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFF:005": {
+  "file": "parcours/8c5a4772c96ed593e82a.mp3",
+  "text": "Momo a une drôle d'idée. Tu aides Paillette ?",
+  "kind": "hook",
+  "day": 5,
+  "seconds": 2.69,
+  "heard": "Momo a une drôle d'idée. Tu aides paillettes ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PFK:005": {
+  "file": "parcours/a35e09687eb944ac1036.mp3",
+  "text": "Le jour de la course, Lola est si timide qu'elle reste cachée dans sa maison !",
+  "kind": "hook",
+  "day": 5,
+  "seconds": 4.28,
+  "heard": "Le jour de la course, Lola est si timide qu'elle reste cachée dans sa maison.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFN:004": {
+  "file": "parcours/f5ea50c51121933dced1.mp3",
+  "text": "Lili accepte le pari, et toute la prairie applaudit. Momo le caneton accroche une couronne de trèfle au grand arbre : c'est le prix du gagnant. Ali l'escargot sera le juge. Il part tout de suite vers l'arbre… pour arriver à temps demain !",
+  "kind": "narration",
+  "day": 4,
+  "seconds": 13.24,
+  "heard": "Lili accepte le pari et toute l'appréri applaudit. Momo le canton accroche une couronne de trèfle au grand arbre. C'est le prix du gagnant. Ali l'Escargot sera le juge. Il part tout de suite vers l'arbre pour arriver à temps demain.",
+  "similarity": 0.86,
+  "problems": []
+ },
+ "PFT:005": {
+  "file": "parcours/45bc22f8b2c5b98e2835.mp3",
+  "text": "Le cri de Momo",
+  "kind": "title",
+  "day": 5,
+  "seconds": 1.49,
+  "heard": "Le cri de Momo",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:aac2f1d09e": {
+  "file": "parcours/76a3a84d7c654d2774b0.mp3",
+  "text": "pour donner du courage à Lola",
+  "kind": "option",
+  "day": 5,
+  "seconds": 1.96,
+  "heard": "pour donner du courage à Lola.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFF:006": {
+  "file": "parcours/93924d5540c250ef22ee.mp3",
+  "text": "Tu aides Paillette à trouver le Lumi de la course ?",
+  "kind": "hook",
+  "day": 6,
+  "seconds": 2.35,
+  "heard": "Tu aides Payette à trouver le Lumi de la course ?",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "PFC:006": {
+  "file": "parcours/e067ebf5165b85d08321.mp3",
+  "text": "Sur la page, le mot « partez » s'allume, et le quatrième Lumi chante :",
+  "kind": "narration",
+  "day": 6,
+  "seconds": 4.44,
+  "heard": "Sur la page, le mot \"partez\" s'allume et le quatrième lumi chante.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFN:005": {
+  "file": "parcours/2f2ad5d667006142d873.mp3",
+  "text": "Tout le monde regarde Lola, et Lola est timide : elle rentre la tête. Alors Momo fait le clown. Il saute sur une patte et invente un cri pour l'encourager : « Lilala ! Lilala ! » Lola rit et sort la tête. Paillette rit aussi. Au loin, Ali avance encore vers l'arbre.",
+  "kind": "narration",
+  "day": 5,
+  "seconds": 16.77,
+  "heard": "Tout le monde regarde Lola et Lola est timide, elle rentre la tête. Alors Momo fait le clown, il saute sur une pâte et invente un cri pour l'encourager. LILALA ! LILALA ! Lola rit et sort la tête. Payet rit aussi. Au loin, Ali avance encore vers l'arbre.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PFK:006": {
+  "file": "parcours/65ee200ad5d91fc5661c.mp3",
+  "text": "Ce matin, Lara la libellule vole au-dessus du départ : la course commence !",
+  "kind": "hook",
+  "day": 6,
+  "seconds": 4.83,
+  "heard": "Ce matin, Lara la Libélule vole au-dessus du départ. La course commence !",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PFT:006": {
+  "file": "parcours/58b43159c61bad201079.mp3",
+  "text": "Partez !",
+  "kind": "title",
+  "day": 6,
+  "seconds": 0.91,
+  "heard": "Partez.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:16d223233c": {
+  "file": "parcours/8a60cc82b457c17c0f77.mp3",
+  "text": "Lili l'a éclaboussée",
+  "kind": "option",
+  "day": 6,
+  "seconds": 1.8,
+  "heard": "Lily l'a éclaboussée.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PFB:007": {
+  "file": "parcours/5be95833d83e71f8102f.mp3",
+  "text": "Le Lumi chante un son. Il s'écrit avec une lettre toute ronde.",
+  "kind": "model",
+  "day": 7,
+  "seconds": 4.13,
+  "heard": "Le Lumi chante un son. Il s'écrit avec une lettre toute ronde.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFN:006": {
+  "file": "parcours/f61af8ef9223be391f26.mp3",
+  "text": "« Prêts ? Partez ! » crie Momo. Lili bondit comme une flèche, saute par-dessus le ruisseau et éclabousse Lara la libellule, toute mouillée. Lola, elle, pose une patte, puis l'autre. Paillette trotte derrière elles pour tout voir.",
+  "kind": "narration",
+  "day": 6,
+  "seconds": 13.4,
+  "heard": "\"Pret, partez !\" cri Momo. Lili bondit comme une flèche, saute par-dessus le ruisseau et éclabousse la râle à libellule toute mouillée. Lola, elle, pose une pâte puis l'autre. Payette trotte derrière elle pour tout voir.",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "PFC:007": {
+  "file": "parcours/a2d7be5492e543a5ba88.mp3",
+  "text": "Le mot « dos » s'allume, et le cinquième Lumi chante :",
+  "kind": "narration",
+  "day": 7,
+  "seconds": 3.47,
+  "heard": "Le mot « dos » s'allume et le cinquième lumi chante.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFK:007": {
+  "file": "parcours/7ce8af8db3080ddd13a7.mp3",
+  "text": "Lola est si lente : peut-elle vraiment gagner ?",
+  "kind": "hook",
+  "day": 7,
+  "seconds": 3.24,
+  "heard": "Lola est si lente. Peut-elle vraiment gagner ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFF:007": {
+  "file": "parcours/ef959a5546e52a824833.mp3",
+  "text": "Pour le savoir, il faut suivre Lola pas à pas. Tu aides Paillette ?",
+  "kind": "hook",
+  "day": 7,
+  "seconds": 3.97,
+  "heard": "Pour le savoir, il faut suivre Lola pas à pas. Tu aides paillettes ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PFT:007": {
+  "file": "parcours/95b4bf5ce48c1ed82b68.mp3",
+  "text": "Lola avance",
+  "kind": "title",
+  "day": 7,
+  "seconds": 1.31,
+  "heard": "Lola avance.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFQ:007": {
+  "file": "parcours/cfade4a74991e0593bbd.mp3",
+  "text": "Que fait Lola pendant que Lili est loin devant ?",
+  "kind": "question",
+  "day": 7,
+  "seconds": 2.51,
+  "heard": "Que fait Lola pendant que Lily est loin devant ?",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PO:94894da6c6": {
+  "file": "parcours/a444ecd2514a333343ba.mp3",
+  "text": "elle avance sans s'arrêter",
+  "kind": "option",
+  "day": 7,
+  "seconds": 1.8,
+  "heard": "Elle avance sans s'arrêter.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:cfca6cc726": {
+  "file": "parcours/2fb9d16a700f344e8352.mp3",
+  "text": "elle rentre chez elle",
+  "kind": "option",
+  "day": 7,
+  "seconds": 1.41,
+  "heard": "Elle rentre chez elle.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:f858a7e86c": {
+  "file": "parcours/c3bab53b4163b53c0bb7.mp3",
+  "text": "elle dort dans l'herbe",
+  "kind": "option",
+  "day": 7,
+  "seconds": 1.49,
+  "heard": "Elle dort dans l'herbe.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFN:007": {
+  "file": "parcours/5d6071937470e3359a03.mp3",
+  "text": "Lola avance, sa maison sur le dos, un pas, puis un autre, sans jamais s'arrêter. Loin devant, Lili se retourne : Lola n'est plus qu'un petit point ! Près du grand arbre, Ali le juge trace dans l'herbe un anneau tout brillant : c'est l'arrivée.",
+  "kind": "narration",
+  "day": 7,
+  "seconds": 14.99,
+  "heard": "Lola avance, sa maison sur le dos, un pas, puis un autre, sans jamais s'arrêter. Loin devant, Lili se retourne. Lola n'est plus qu'un petit point. Près du grand arbre, Ali le juge trace dans l'herbe un anneau tout brillant. C'est l'arrivée.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFF:008": {
+  "file": "parcours/6078423c9677b01b037b.mp3",
+  "text": "Chaque bonne réponse fait avancer Lola d'un petit pas. Tu l'aides ?",
+  "kind": "hook",
+  "day": 8,
+  "seconds": 3.32,
+  "heard": "Chaque bonne réponse fait arrancer l'olat d'un petit pas. Tu l'aides ?",
+  "similarity": 0.96,
+  "problems": []
+ },
+ "PFK:008": {
+  "file": "parcours/1bd209e985dffcdc78bc.mp3",
+  "text": "Lili est si loin devant : pourquoi se presser ?",
+  "kind": "hook",
+  "day": 8,
+  "seconds": 2.93,
+  "heard": "Lili est si loin devant, pourquoi se presser ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFQ:008": {
+  "file": "parcours/37bc9f3c1ab6a0e4ec87.mp3",
+  "text": "Pourquoi Lili s'arrête-t-elle ?",
+  "kind": "question",
+  "day": 8,
+  "seconds": 1.72,
+  "heard": "Pourquoi Lily s'arrête-t-elle ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PFT:008": {
+  "file": "parcours/54ac7163f906ff88c501.mp3",
+  "text": "Lili a bien le temps",
+  "kind": "title",
+  "day": 8,
+  "seconds": 1.41,
+  "heard": "Lili a bien le temps.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:209c4f4de2": {
+  "file": "parcours/6fc9b2af89aebb4017c9.mp3",
+  "text": "elle a soif",
+  "kind": "option",
+  "day": 8,
+  "seconds": 1.23,
+  "heard": "Elle a soif.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:2441ab37e5": {
+  "file": "parcours/5b3db8f651105f127c78.mp3",
+  "text": "elle a mal à la patte",
+  "kind": "option",
+  "day": 8,
+  "seconds": 1.49,
+  "heard": "Elle a mal à la pâte.",
+  "similarity": 0.93,
+  "problems": []
+ },
+ "PO:a2067e0b6d": {
+  "file": "parcours/41949a697f4c03674b9b.mp3",
+  "text": "elle croit avoir le temps",
+  "kind": "option",
+  "day": 8,
+  "seconds": 1.57,
+  "heard": "Elle croit avoir le temps.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFN:008": {
+  "file": "parcours/2ddc1649ad9ed7758131.mp3",
+  "text": "Lili est si loin devant qu'elle s'arrête : « J'ai bien le temps ! » Elle file jusqu'à l'arbre comme une étoile filante, fait des sauts d'acrobate devant Ali le juge, puis revient. Lili rit, mange du trèfle et écoute le vent. Derrière, Lola avance toujours.",
+  "kind": "narration",
+  "day": 8,
+  "seconds": 15.15,
+  "heard": "Lili est si loin devant qu'elle s'arrête. J'ai bien le temps ! Elle file jusqu'à l'arbre comme une étoile filante, fait des sauts d'acrobatte devant Ali le juge, puis revient. Lili rit, mange du trèfle et écoute le vent. Derrière, Lola avance toujours.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFF:009": {
+  "file": "parcours/8c173d3dad5923df4aae.mp3",
+  "text": "Chut ! Tu aides Paillette à trouver le Lumi sans faire de bruit ?",
+  "kind": "hook",
+  "day": 9,
+  "seconds": 3.24,
+  "heard": "Chut ! Tu aides paillettes à trouver le lumi sans faire de bruit ?",
+  "similarity": 0.99,
+  "problems": []
+ },
+ "PFC:009": {
+  "file": "parcours/30b495d2c389daf2606f.mp3",
+  "text": "Lili rêve de carottes : miam ! Le mot « miam » s'allume, et le sixième Lumi chante :",
+  "kind": "narration",
+  "day": 9,
+  "seconds": 6.11,
+  "heard": "Lili rêve de carotte, \"miam\". Le mot \"miam\" s'allume et le 6e lumi chante.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PFK:009": {
+  "file": "parcours/feece964642ff78161be.mp3",
+  "text": "Sous un arbre, quelqu'un ronfle très fort : qui est-ce ?",
+  "kind": "hook",
+  "day": 9,
+  "seconds": 3.79,
+  "heard": "Sous un arbre, quelqu'un ronfle très fort. Qui est-ce ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFQ:009": {
+  "file": "parcours/aff1ea74a98f3db8fac5.mp3",
+  "text": "Pourquoi Lola passe-t-elle devant Lili ?",
+  "kind": "question",
+  "day": 9,
+  "seconds": 2.04,
+  "heard": "Pourquoi Lola passe-t-elle devant Lily ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PFT:009": {
+  "file": "parcours/24fbc0bf5946da5147e9.mp3",
+  "text": "La sieste de Lili",
+  "kind": "title",
+  "day": 9,
+  "seconds": 1.65,
+  "heard": "La sieste de Lily",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "PO:0f3c990c34": {
+  "file": "parcours/2982dc9c0df1908730ca.mp3",
+  "text": "Lili a mal",
+  "kind": "option",
+  "day": 9,
+  "seconds": 1.41,
+  "heard": "Lili Amal",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PO:b17837df3d": {
+  "file": "parcours/e1d8678241a25abc3ee0.mp3",
+  "text": "Lili l'attend",
+  "kind": "option",
+  "day": 9,
+  "seconds": 1.23,
+  "heard": "Lili Lathan",
+  "similarity": 0.75,
+  "problems": []
+ },
+ "PO:ecd84b5be9": {
+  "file": "parcours/9bbf5c19520a1bd085df.mp3",
+  "text": "Lili fait la sieste",
+  "kind": "option",
+  "day": 9,
+  "seconds": 1.57,
+  "heard": "Lily fait la sieste.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PFA:end": {
+  "file": "parcours/560d34423b1874406ae2.mp3",
+  "text": "C'est la fin de l'histoire. Bonne nuit !",
+  "kind": "album",
+  "day": 10,
+  "seconds": 2.04,
+  "heard": "C'est la fin de l'histoire. Bonne nuit.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFN:009": {
+  "file": "parcours/24f994ea43abe188b7ae.mp3",
+  "text": "Sous un arbre, Lili fait la sieste et ronfle. Momo court voir Lola, se cogne contre une pierre et a mal à la tête. Rémi le lama, son ami, lui fait un câlin. Et Lola passe devant Lili, tout doucement…",
+  "kind": "narration",
+  "day": 9,
+  "seconds": 13.09,
+  "heard": "Sous un arbre, Lily fait la sieste et ronfle. Momo court voir Lola, se cogne contre une pierre et a mal à la tête. Rémi Lola, son ami, lui fait un câlin. Et Lola passe devant Lily, tout doucement.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PFA:intro": {
+  "file": "parcours/0913cd0da390d771cbd8.mp3",
+  "text": "Le Lièvre et la Tortue. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+  "kind": "album",
+  "day": 10,
+  "seconds": 5.72,
+  "heard": "Le Lièvre et la Tortue, une histoire d'après Jean de la Fontaine, le vieux conteur des animaux.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFF:010": {
+  "file": "parcours/b7a4138e08c332d12860.mp3",
+  "text": "Pour fêter l'arrivée, Paillette crie des mots de licorne. Tu les lis avec elle ?",
+  "kind": "hook",
+  "day": 10,
+  "seconds": 4.28,
+  "heard": "Pour fêter l'arrivée, Payette crie des mots de l'icorne. Tu les lis avec elle ?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PFK:010": {
+  "file": "parcours/5618ae2d1a3302b789be.mp3",
+  "text": "Lili se réveille enfin : peut-elle encore rattraper Lola ?",
+  "kind": "hook",
+  "day": 10,
+  "seconds": 3.24,
+  "heard": "Lili se réveille enfin. Peut-elle encore rattraper Lola ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFA:question": {
+  "file": "parcours/8eec02c2004cfea10575.mp3",
+  "text": "Et toi, qu'en penses-tu ? Lola était bien plus lente que Lili. Pourquoi a-t-elle gagné ? Et si tu étais Lili, que ferais-tu la prochaine fois ?",
+  "kind": "album",
+  "day": 10,
+  "seconds": 7.97,
+  "heard": "Et toi, qu'en penses-tu ? Lola était bien plus lente que Lili. Pourquoi a-t-elle gagné ? Et si tu étais Lili, que ferais-tu la prochaine fois ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFQ:010": {
+  "file": "parcours/aa737797697785f2193e.mp3",
+  "text": "Pourquoi Lola a-t-elle gagné ?",
+  "kind": "question",
+  "day": 10,
+  "seconds": 1.8,
+  "heard": "Pourquoi Lola a-t-elle gagné ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFT:010": {
+  "file": "parcours/518c1c8e04b0ace45731.mp3",
+  "text": "Qui arrive la première ?",
+  "kind": "title",
+  "day": 10,
+  "seconds": 1.41,
+  "heard": "qui arrive la première",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:4201a50984": {
+  "file": "parcours/36307b88d68ee9169f11.mp3",
+  "text": "elle court plus vite",
+  "kind": "option",
+  "day": 10,
+  "seconds": 1.49,
+  "heard": "Elle court plus vite.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PO:4a1c1104e7": {
+  "file": "parcours/36b88b288ed95ff19ce8.mp3",
+  "text": "Lili l'a portée",
+  "kind": "option",
+  "day": 10,
+  "seconds": 1.41,
+  "heard": "Lili l'a porté.",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PO:d1bd2ebc9d": {
+  "file": "parcours/8d30f8bc466afa5ecf64.mp3",
+  "text": "elle ne s'est jamais arrêtée",
+  "kind": "option",
+  "day": 10,
+  "seconds": 1.8,
+  "heard": "Elle ne s'est jamais arrêtée.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PFN:010": {
+  "file": "parcours/3d7a186772664569853b.mp3",
+  "text": "Lili se réveille : Lola est tout près de l'arbre ! Lili bondit comme une flèche… trop tard. Lola arrive la première dans l'anneau. « Lola a gagné ! » crie Ali. Lola rit : « À quoi t'a servi ta vitesse ? Moi, j'ai gagné avec ma maison sur le dos ! » Et Paillette hennit de joie.",
+  "kind": "narration",
+  "day": 10,
+  "seconds": 17.63,
+  "heard": "Lili se réveille. Lola est tout près de l'arbre. Lili bondit comme une flèche. Trop tard, Lola arrive la première dans l'anneau. Lola a gagné ! cria Lili. Lola rit. À quoi t'as servi ta vitesse ? Moi, j'ai gagné avec ma maison sur le dos. Et paillettes et nits de joie.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PFN:013": {
+  "file": "parcours/bcece68135121aaec731.mp3",
+  "text": "Les Lumis ont besoin d'une phrase pour chanter ensemble. Lili le lièvre la lit tout haut, mot après mot : « Rémi rame sur l'étang. » Momo, lui, mime la phrase : il fait le lama qui rame, avec de grandes oreilles ! Tout le monde rit, et les Lumis, un peu moins timides, répètent la phrase.",
+  "kind": "narration",
+  "day": 13,
+  "seconds": 17.55,
+  "heard": "Les Lumi ont besoin d'une phrase pour chanter ensemble. Lili le lièvre la lit tout haut, mot après mot. Rémi rame sur les temps. Momo lui mime la phrase. Il fait le lama qui rame avec de grandes oreilles. Tout le monde rit et les Lumi un peu moins timide répètent la phrase.",
+  "similarity": 0.5,
+  "problems": [
+   "heard « Les Lumi ont besoin d'une phrase pour chanter ensemble. Lili le lièvre la lit tout haut, mot après mot. Rémi rame sur les temps. Momo lui mime la phrase. Il fait le lama qui rame avec de grandes oreilles. Tout le monde rit et les Lumi un peu moins timide répètent la phrase. »"
+  ]
+ },
+ "PFX:original": {
+  "file": "parcours/01c91fd1ea1f0ea28c8b.mp3",
+  "text": "Rien ne sert de courir ; il faut partir à point.\nLe Lièvre et la Tortue en sont un témoignage.\n« Gageons, dit celle-ci, que vous n'atteindrez point\nSitôt que moi ce but. — Sitôt ? Êtes-vous sage ?\nRepartit l'animal léger.\nMa commère, il vous faut purger\nAvec quatre grains d'ellébore.\n— Sage ou non, je parie encore. »\nAinsi fut fait : et de tous deux\nOn mit près du but les enjeux :\nSavoir quoi, ce n'est pas l'affaire,\nNi de quel juge l'on convint.\nNotre Lièvre n'avait que quatre pas à faire ;\nJ'entends de ceux qu'il fait lorsque, prêt d'être atteint,\nIl s'éloigne des chiens, les renvoie aux calendes,\nEt leur fait arpenter les landes.\nAyant, dis-je, du temps de reste pour brouter,\nPour dormir, et pour écouter\nD'où vient le vent, il laisse la Tortue\nAller son train de sénateur.\nElle part, elle s'évertue ;\nElle se hâte avec lenteur.\nLui cependant méprise une telle victoire,\nTient la gageure à peu de gloire,\nCroit qu'il y va de son honneur\nDe partir tard. Il broute, il se repose ;\nIl s'amuse à toute autre chose\nQu'à la gageure. À la fin quand il vit\nQue l'autre touchait presque au bout de la carrière,\nIl partit comme un trait ; mais les élans qu'il fit\nFurent vains : la Tortue arriva la première.\n« Eh bien ! lui cria-t-elle, avais-je pas raison ?\nDe quoi vous sert votre vitesse ?\nMoi l'emporter ! et que serait-ce\nSi vous portiez une maison ? »",
+  "kind": "album",
+  "day": 10,
+  "seconds": 78.92,
+  "heard": "Rien ne sert de courir, il faut partir à point. Le lièvre et la tortue en sont un témoignage. \"Gajons\", dit celle-ci, \"que vous n'atteindrez point si tôt que moi ce but.\" \"Si tôt ? Êtes-vous sage ?\" repartit l'animal léger. \"Ma commère, il vous faut purger avec quatre grains d'élébord. Sages ou non, je parie encore. Ainsi fut fait, et de tous deux ont mis près du but les enjeux. Savoir quoi, ce n'est pas l'affaire, ni de quel juge l'on convain. Notre lièvre n'avait que quatre pas à faire.",
+  "similarity": 0.51,
+  "problems": [
+   "heard « Rien ne sert de courir, il faut partir à point. Le lièvre et la tortue en sont un témoignage. \"Gajons\", dit celle-ci, \"que vous n'atteindrez point si tôt que moi ce but.\" \"Si tôt ? Êtes-vous sage ?\" repartit l'animal léger. \"Ma commère, il vous faut purger avec quatre grains d'élébord. Sages ou non, je parie encore. Ainsi fut fait, et de tous deux ont mis près du but les enjeux. Savoir quoi, ce n'est pas l'affaire, ni de quel juge l'on convain. Notre lièvre n'avait que quatre pas à faire. »"
+  ]
  }
 }

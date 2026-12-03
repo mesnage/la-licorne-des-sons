@@ -220,8 +220,12 @@ function p10Problems(content) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/parcours/parcours-v3.json')));
-  const bad = sessionProblems(content);
-  console.log(`session rules of missions 1-30 (review p6): ${bad.length} problem(s)`);
+  // Fables pilot (3 Dec): the same rules with the fable's told layer in missions 1-10 (the parents' default)
+  const { applyStories } = await import('../../js/parcours/fables.js');
+  const fabled = JSON.parse(JSON.stringify(content));
+  applyStories(fabled, 'fables', { usable: () => true });
+  const bad = [...sessionProblems(content), ...sessionProblems(fabled).map(x => 'fables: ' + x)];
+  console.log(`session rules of missions 1-30 (review p6), Paillette and Fables layers: ${bad.length} problem(s)`);
   bad.forEach(x => console.log('  E', x));
   process.exit(bad.length ? 1 : 0);
 }

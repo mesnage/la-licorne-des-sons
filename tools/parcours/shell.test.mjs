@@ -24,5 +24,6 @@ test('end screen and home: one child button, no text systems, setup in two taps'
   for (const id of ['endSticker', 'endGems', 'endChestBar', 'endGrown', 'endHome"', 'homeProgress', 'homeMap', 'setupWheel', 'setupLimit', 'setupSchool'])
     assert.ok(!html.includes(`id="${id}`), id);
   assert.ok(!/10 minutes</.test(html.slice(html.indexOf('screenSetup'), html.indexOf('screenHome'))));
-  assert.equal((html.match(/data-ptab=/g) || []).length, 2, 'two parents\' tabs');
+  // Fables pilot (3 Dec): a third tab, « Histoires » (the switch Fables / Paillette, the bedtime story, the original)
+  assert.equal((html.match(/data-ptab=/g) || []).length, 3, 'three parents\' tabs');
 });

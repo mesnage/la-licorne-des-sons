@@ -40,6 +40,8 @@ def phonemes(word):
                 p = []
             elif g == 'e':                    # galet: e before final t sounds è
                 p = ['E']
+            elif skill == 'et_final':         # Fables Phase 0: « et » at the end now has its own (untaught) name
+                p = ['E']
             else:
                 return None
         out += p
