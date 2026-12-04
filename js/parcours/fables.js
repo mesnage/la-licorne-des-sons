@@ -15,7 +15,8 @@ export const MODES = ['fables', 'paillette'];
 export const storyMode = profile => (profile?.settings?.stories === 'paillette' ? 'paillette' : 'fables');
 
 /** Mission fields a fable episode replaces (the bridge lives in the model, the rest on the mission). */
-const FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home', 'story'];
+// Fables F1: `vocab`, a word of the fable as the word of the day (said after the story, recalled the next day)
+const FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home', 'story', 'vocab'];
 const KEY_RE = /^([PR][A-Z0-9]*|W|w|n|u|SY):/;
 function keysOf(value, into = new Set()) {
   if (typeof value === 'string') { if (KEY_RE.test(value)) into.add(value); }
@@ -28,14 +29,15 @@ function keysOf(value, into = new Set()) {
 export function fableKeys(fable) {
   const keys = new Set();
   // a fable's own decoded lines are recorded with the fable (the mission's other sentences are the mission's)
-  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story, ep.more], keys);
+  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story, ep.more, ep.vocab], keys);
+  keysOf(fable.revision, keys);
   for (const x of Object.values(fable.later || {})) keysOf(x.narr, keys);
   return keys;
 }
 /** Clips of the album: its intro, captions, told pages, question and the bedtime ending (not the original). */
 export function albumKeys(fable) {
   const a = fable.album;
-  return keysOf([a.intro, a.pages.map(p => [p.caption, toldOf(fable, p)]), a.question, a.end]);
+  return keysOf([a.intro, a.pages.map(p => [p.caption, p.more, p.short, p.hint, toldOf(fable, p)]), a.moral, a.question, a.end]);
 }
 /** What an album page tells: its episodes' own tales (the build does not repeat them in the album; an older content
  * carries them as `told`). */
@@ -75,8 +77,27 @@ export function applyStories(content, mode, { usable = () => true, preview = fal
     for (const [d, x] of Object.entries(fable.later || {})) swap(Number(d), x);
     out.push({ id: fable.id, title: fable.title, active, ready, missing: missing.length });
   }
+  // Fables F1: a fable's own scene pictures (content.fables[].scenes, e.g. Nina the cicada) for sentences read anywhere
+  // in the path, while its layer is active; the Paillette picture is kept aside (not enumerable) and comes back otherwise
+  const scenes = Object.assign({}, ...(content.fables || []).filter(f => out.find(o => o.id === f.id)?.active).map(f => f.scenes || {}));
+  for (const m of content.missions || []) {
+    for (const s of [...(m.story || []), ...(m._paillette?.story || [])]) {
+      if (!s || typeof s !== 'object' || !s.t) continue;
+      if (!Object.prototype.hasOwnProperty.call(s, '_scene')) Object.defineProperty(s, '_scene', { value: s.scene ?? null, configurable: true });
+      s.scene = scenes[s.t] || s._scene;
+    }
+  }
   delete content._index;   // session.js index: built again from the missions as they are now
   return out;
+}
+
+/** Fables F1: the opening and closing lines of a revision of mission `day` when its fable's layer is active
+ * ({open, close}: clip keys), else null (the seven worlds' Lumis, content.prompts.rev_w*). */
+export function fableRevision(content, day) {
+  const m = content.missions?.[day - 1];
+  if (!m?.fable) return null;
+  const r = (content.fables || []).find(f => f.id === m.fable)?.revision;
+  return r ? { open: r.open?.a || null, close: r.close?.a || null } : null;
 }
 
 /* ---------- the chapters and the album ---------- */
@@ -84,6 +105,24 @@ export function applyStories(content, mode, { usable = () => true, preview = fal
 export function chapters(content) {
   if (content.chapters?.length) return content.chapters;
   return (content.fables || []).map(f => ({ n: f.n, id: f.id, title: f.title, days: f.days, unlock: f.unlock, habitat: f.habitat, written: true, album: true, art: null, thumb: null }));
+}
+/** Where the episodes happen (UI F1, design r1 §3.1): a fable's missions are set in its chapter's habitat, except where
+ * the BIBLE moves the story (from mission `d` on, inclusive): the summer meadow then the autumn forest (fable 2), the
+ * ice mountain, the unicorns' castle and back to the cabin (fable 5), down from the mountain to the beach village
+ * (fable 6), the pond then the castle where the ten pages are put away (fable 10). */
+export const PLACES = {
+  'cigale-fourmi': [[11, 'meadow'], [15, 'forest']],
+  'rat-ville-champs': [[41, 'ice'], [45, 'fairy'], [50, 'ice']],
+  'renard-raisins': [[51, 'ice'], [52, 'beach']],
+  'grenouille-boeuf': [[91, 'meadow'], [99, 'fairy']]
+};
+/** The habitat of mission d in Fables mode (null outside the chapters: the caller keeps the mission's world). */
+export function chapterHabitat(content, d) {
+  const c = chapters(content).find(ch => ch.days && d >= ch.days[0] && d <= ch.days[1]);
+  if (!c) return null;
+  let h = c.habitat;
+  for (const [from, place] of PLACES[c.id] || []) if (d >= from) h = place;
+  return h;
 }
 /** The album pictures of a fable (its chapter's `art`: a painted background cropped at `x` % under a flat drawing). */
 export function artOf(content, id) {
@@ -104,45 +143,91 @@ export function albumFilesToKeep(content, profile, { next = 1, all = false } = {
   const out = new Set();
   for (const c of chapters(content)) {
     if (c.thumb && (all || (c.days?.[0] ?? 1) <= next)) c.thumb.forEach(f => out.add(f));
-    if (c.written && (all || profile?.done?.[c.unlock])) albumFiles(content, c.id).forEach(f => out.add(f));
+    // Fables F1: an album's pictures are kept from its first episode (its pages open one by one)
+    if (c.written && (all || profile?.done?.[c.unlock] || profile?.done?.[c.days?.[0]])) albumFiles(content, c.id).forEach(f => out.add(f));
   }
   return [...out];
 }
 
 /** The library's albums: one per chapter; `ready` once the fable is written, `open` once its last mission is done
- * (the adults' test mode opens every written one). A fable still to write is « bientôt ». */
+ * (the adults' test mode opens every written one). A fable still to write is « bientôt ».
+ * Fables F1 (teacher r1 P2-2): `pagesOpen` pages can be read as soon as their episodes are played (`readable` from the
+ * first one): she can hear again what happened during the ten days. `open` (the whole album, its question and the
+ * album stone of the map) still waits for the fable's last mission. */
 export function albums(content, profile, { all = false } = {}) {
   const written = new Map((content.fables || []).map(f => [f.id, f]));
   return chapters(content).map(c => {
     const fable = written.get(c.id) || null, ready = !!fable && c.album !== false;
-    return { id: c.id, n: c.n, title: c.title, unlock: c.unlock, ready, open: ready && (all || !!profile?.done?.[c.unlock]), fable, art: c.art || null, thumb: c.thumb || null, habitat: c.habitat };
+    const open = ready && (all || !!profile?.done?.[c.unlock]);
+    const pagesOpen = !ready ? 0 : open ? fable.album.pages.length : openPages(fable, profile).size;
+    return { id: c.id, n: c.n, title: c.title, unlock: c.unlock, ready, open, pagesOpen, readable: ready && (open || pagesOpen > 0), fable, art: c.art || null, thumb: c.thumb || null, habitat: c.habitat };
   });
+}
+/** Fables F1: the album pages she can read now (indexes into album.pages): every episode of the page is done. */
+export function openPages(fable, profile, { all = false } = {}) {
+  const out = new Set();
+  (fable?.album?.pages || []).forEach((p, i) => { if (all || ((p.episodes || []).length && p.episodes.every(d => profile?.done?.[d]))) out.add(i); });
+  return out;
+}
+
+/* ---------- the recap (Fables F1, teacher r1 P1-4) ---------- */
+/** A ten-day suspense over two or three real weeks: when she comes back after RECAP_GAP_DAYS days or more, the
+ * previous episode (its own recorded tale, no new clip but the short intro content.prompts.fable_recap) is heard again
+ * before the new mission's title. Only on a first play, only inside a fable (not on its first mission), only once
+ * the previous mission is done. `now` and the profile's dates (done[].at, minutes' day keys) are in ms / YYYY-MM-DD. */
+export const RECAP_GAP_DAYS = 2;
+const dayStart = t => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+export function lastPlayed(profile) {
+  let last = 0;
+  for (const v of Object.values(profile?.done || {})) last = Math.max(last, v?.at || 0, v?.last?.at || 0);
+  for (const k of Object.keys(profile?.minutes || {})) { const [y, mo, d] = k.split('-').map(Number); if (y && mo && d) last = Math.max(last, new Date(y, mo - 1, d).getTime()); }
+  return last || null;
+}
+export function recapFor(content, profile, day, { now = Date.now() } = {}) {
+  const m = content.missions?.[day - 1];
+  if (!m?.fable || profile?.done?.[day] || !profile?.done?.[day - 1]) return null;
+  const fable = (content.fables || []).find(f => f.id === m.fable);
+  const prev = fable?.episodes?.[day - 1];
+  if (!prev?.tale?.a) return null;
+  const last = lastPlayed(profile);
+  if (!last || Math.round((dayStart(now) - dayStart(last)) / 86400000) < RECAP_GAP_DAYS) return null;
+  const intro = content.prompts?.fable_recap || null;
+  return { day: day - 1, intro, tale: prev.tale.a, text: prev.tale.t, clips: intro ? [intro, 300, prev.tale.a] : [prev.tale.a] };
 }
 
 /** The album's pages in reading order: cover, the story pages, the question page. */
-export function albumPages(fable, art = fable.art || { pages: {} }) {
+/** Fables F1: with `profile`, a page whose episodes are not all played is `locked` (and the question page until the
+ * fable's last mission); `more` = the page's other lines to read (fables 7-10), `short` = the album's shorter telling
+ * of the page (episodes whose clip carries side gags; else the episodes' tales), `hint` = a reading note heard before
+ * the first try (« œu » in album 10). Without `profile` (bedtime, print, older callers) nothing is locked. */
+export function albumPages(fable, art = fable.art || { pages: {} }, { profile = null, all = false } = {}) {
   art = art || { pages: {} };
+  const open = profile ? openPages(fable, profile, { all: all || !!profile?.done?.[fable.unlock] }) : null;
   return [
     { kind: 'cover', title: fable.title, art: art.cover, told: [fable.album.intro] },
-    ...fable.album.pages.map((p, i) => ({ kind: 'page', n: i + 1, art: art.pages[p.art], caption: p.caption, told: toldOf(fable, p), episodes: p.episodes })),
-    { kind: 'question', told: [fable.album.question] }
+    ...fable.album.pages.map((p, i) => ({ kind: 'page', n: i + 1, art: art.pages[p.art], caption: p.caption, more: p.more || [], hint: p.hint || null,
+      told: p.short ? [p.short] : toldOf(fable, p), full: toldOf(fable, p), episodes: p.episodes, locked: open ? !open.has(i) : false })),
+    // owner's request (4 Dec, F1): La Fontaine's own moral, then the open question
+    { kind: 'question', told: [fable.album.moral, fable.album.question].filter(Boolean), moral: fable.album.moral || null, locked: profile ? !(all || profile?.done?.[fable.unlock]) : false }
   ];
 }
 
 /** The bedtime story: the album's told pages in a row, quiet pauses between them, no question to answer on screen. */
 export function bedtime(fable, { gap = 1200 } = {}) {
   const a = fable.album, list = [a.intro.a, gap];
-  a.pages.forEach(p => toldOf(fable, p).forEach(t => list.push(t.a, gap)));
+  // Fables F1 (editor r1 P2): the album's shorter telling where a page has one (no side gags at bedtime)
+  a.pages.forEach(p => (p.short ? [p.short] : toldOf(fable, p)).forEach(t => list.push(t.a, gap)));
+  if (a.moral) list.push(a.moral.a, gap);   // owner's request (4 Dec, F1): La Fontaine's moral before the question
   list.push(a.question.a, gap * 2, a.end.a);
   return list.flat();
 }
 
 /* ---------- what the parents see (go / no-go of the pilot) ---------- */
 export const EVENTS = { opened: 'album ouvert', read: 'album lu jusqu’au bout', bedtime: 'histoire du soir écoutée jusqu’au bout', original: 'fable originale écoutée' };
-/** The parents' four observations for the go / no-go (ticked in « Histoires »). */
+/** The parents' four observations about the fable she is living (ticked in « Histoires », kept per fable). */
 export const OBSERVATIONS = [
   { id: 'asks', label: 'Elle demande la suite de l’histoire (ou en reparle) sans qu’on la relance' },
-  { id: 'retell', label: 'Au jour 10, elle raconte la fable avec au moins 3 des 4 étapes : le pari, le départ, la sieste, l’arrivée' },
+  { id: 'retell', label: 'À la fin de la fable, elle la raconte avec ses grandes étapes (le début, ce qui arrive, la fin)' },
   { id: 'reread', label: 'Elle rouvre l’album d’elle-même et relit les mots en gros' },
   { id: 'steady', label: 'Ses réponses et le temps des missions restent comme avant' }
 ];

@@ -54,7 +54,7 @@ export function createRenderer(ctx) {
   if (window.ResizeObserver) new ResizeObserver(() => { const w = stim.clientWidth; if (w !== lastW) { lastW = w; requestAnimationFrame(refit); } }).observe(stim);
   document.fonts?.addEventListener?.('loadingdone', () => requestAnimationFrame(refit));
 
-  function clear() { stop(); stim.replaceChildren(); choices.replaceChildren(); actions.replaceChildren(); choices.className = 'p-choices'; ctx.doors([]); }
+  function clear() { pageBox?.remove(); pageBox = null; stop(); stim.replaceChildren(); choices.replaceChildren(); actions.replaceChildren(); choices.className = 'p-choices'; ctx.doors([]); }
 
   /** The child's « go on » button: a big arrow (she cannot read « On continue »; the adult hears the label). */
   function continueButton(label = 'On continue', onClick = () => ctx.next()) {
@@ -74,15 +74,17 @@ export function createRenderer(ctx) {
   function enableLater(b, ms) { b.disabled = true; const t = setTimeout(() => { b.disabled = false; b.classList.add('p-ready'); }, ms); return t; }
 
   /** Answer buttons that choose at once (letters, pictures, thumbs…). */
-  function makeChoices(step, { listenFirst = false, big = false, lead = null } = {}) {
-    if (listenFirst) return voiceChoices(step, lead);
+  /** UI F1: an answer's picture as the game draws it (Fables mode: the album's drawings in place of emoji, app.js). */
+  const picOf = (p, step) => (p && ctx.pic ? ctx.pic(p, step) : p);
+  function makeChoices(step, { listenFirst = false, big = false, lead = null, afterLead = null } = {}) {
+    if (listenFirst) return voiceChoices(step, lead, afterLead);
     const buttons = step.options.map(o => {
       // syllable claps (F2): drawn pairs of hands on a cream stone, the number small for the adult (UX r5 plan, item 13)
       const claps = !o.pic && /^(\u{1F44F})+$/u.test(o.label || '') ? [...o.label].length : 0;
       const count = !claps && !o.pic && /^(.)\1*$/u.test(o.label || '') && [...(o.label || '')].length > 2;
       const b = el('button', 'p-choice' + (o.pic ? ' p-pic' : '') + (big ? ' p-big' : '') + (count ? ' p-count' : '') + (claps ? ' p-clapcard' : ''));
       b.type = 'button'; b.dataset.id = o.id;
-      const face = o.pic ? `<span class="p-emoji">${o.pic}</span>` : claps ? `<span class="p-claps" data-n="${claps}">${clapArt().repeat(claps)}</span>` : `<span class="p-label">${esc(o.label)}</span>`;
+      const face = o.pic ? `<span class="p-emoji">${picOf(o.pic, step)}</span>` : claps ? `<span class="p-claps" data-n="${claps}">${clapArt().repeat(claps)}</span>` : `<span class="p-label">${esc(o.label)}</span>`;
       b.innerHTML = MARK + face + (o.caption ? `<small class="p-cap">${esc(o.caption)}</small>` : '');
       if (o.caption) b.classList.add('p-captioned');
       b.setAttribute('aria-label', o.caption || o.label || 'image');
@@ -99,7 +101,7 @@ export function createRenderer(ctx) {
    * (no doors: sideways phones) each option is one card in a row of three: a tap plays it, a second tap on the card
    * just heard chooses it. */
   let explained = false;
-  function voiceChoices(step, lead = null) {
+  function voiceChoices(step, lead = null, afterLead = null) {
     const heard = new Set();
     let lit = null;
     const wraps = step.options.map((o, i) => {
@@ -108,7 +110,7 @@ export function createRenderer(ctx) {
       // each door keeps its own coloured dot (« le son rose »), on the sign and on the card
       const hear = el('button', 'p-hear', `<i class="p-dot" aria-hidden="true"></i>${SPEAKER}<i class="p-heard" aria-hidden="true"></i>`); hear.type = 'button';
       hear.setAttribute('aria-label', 'Écouter la réponse ' + (i + 1));
-      const face = (o.pic ? `<span class="p-emoji">${o.pic}</span>` : '') + (o.label ? `<span class="p-opt-label">${esc(o.label)}</span>` : '');
+      const face = (o.pic ? `<span class="p-emoji">${picOf(o.pic, step)}</span>` : '') + (o.label ? `<span class="p-opt-label">${esc(o.label)}</span>` : '');
       const pick = el('button', 'p-pick', DOOR + `<span class="p-pick-ear" aria-hidden="true">${SPEAKER}</span>` + face); pick.type = 'button';
       pick.setAttribute('aria-label', 'Choisir la réponse ' + (i + 1) + (o.label ? ' : ' + o.label : ''));
       const play = () => {
@@ -140,7 +142,9 @@ export function createRenderer(ctx) {
     // up while its answer plays and keeping its « heard » mark; a tap (or any other speech) stops the sequence
     if (lead) {
       (async () => {
-        if (!await speak(lead)) return;
+        const told = await speak(lead);
+        afterLead?.();
+        if (!told) return;
         for (const [i, w] of wraps.entries()) {
           // B1: the story passes a copy of its step (labels hidden): the same item is the same id
           if (current?.id !== step.id || !w.isConnected) return;
@@ -168,11 +172,35 @@ export function createRenderer(ctx) {
   /** Full instruction the first time a format appears in the session; afterwards the ear button repeats it. */
   const intro = step => (step.intro ? prompts[step.prompt] : null);
 
+  /** UI F1: « une page du Grand Livre » over the world: the album's picture (painted background + drawing) in a cream
+   * page with gold corners. It fades in (300 ms), leaves at a tap or when its words are said, and is removed with the
+   * step (clear). Never blocks an answer: it sits above the scene but under the header and the doors' signs. */
+  let pageBox = null;
+  function bookPage(art) {
+    pageBox?.remove();
+    const box = el('figure', 'p-gl-page', `<span class="p-gl-sheet"><img class="p-gl-bg" src="${esc(art.bg)}" alt="" style="object-position:${Number(art.x) || 50}% 55%" decoding="async">`
+      + `<img class="p-gl-fg" src="${esc(art.fg)}" alt="" decoding="async"></span>`);
+    box.setAttribute('aria-hidden', 'true');
+    // a picture not on this device (offline, never kept): no empty frame
+    box.querySelectorAll('img').forEach(img => img.addEventListener('error', () => box.remove(), { once: true }));
+    (ctx.pageHost || document.body).append(box);
+    pageBox = box;
+    const api = {
+      show() { if (!box.isConnected) (ctx.pageHost || document.body).append(box); box.classList.remove('gone'); requestAnimationFrame(() => box.classList.add('on')); },
+      hide() { box.classList.remove('on'); box.classList.add('gone'); }
+    };
+    box.addEventListener('click', () => api.hide());
+    api.show();
+    return api;
+  }
   const R = {
     /** The story's hook opens the mission, then what today's games are for; the arrow is there at once. */
     HOOK(step) {
       const go = continueButton('On y va !');
       go.classList.add('p-ready');
+      // UI F1: the first mission of a fable opens on its cover, a new page of the Grand Livre
+      const page = ctx.bookPage?.('hook');
+      if (page) { const book = bookPage(page); speak([step.hook.a, 400, step.frame]).then(() => book.hide()); return { replay: () => { book.show(); speak([step.hook.a, 400, step.frame]).then(() => book.hide()); } }; }
       speak([step.hook.a, 400, step.frame]);
       return { replay: () => speak([step.hook.a, 400, step.frame]) };
     },
@@ -362,12 +390,17 @@ export function createRenderer(ctx) {
       };
     },
     STORY(step) {
+      // UI F1: a fable's episode shows its album page (« page du Grand Livre ») while the story is told; it goes away
+      // when the question starts (or at a tap) and comes back with the 👂 that tells the story again
+      const page = ctx.bookPage?.('story');
       stim.append(el('div', 'p-story', `<img src="assets/storybook/paillette-et-caneton.svg" alt="">`));
+      const book = page ? bookPage(page) : null;
       // spoken options, as in every « listen to three » item: heard on the door's sign, chosen with the door (she
       // cannot read them, so the written answer stays off the child's screen)
       const first = !explained; explained = true;
-      makeChoices({ ...step, options: step.options.map(o => ({ ...o, label: '' })) }, { listenFirst: true, lead: [prompts.story, 300, step.narr.a, 600, step.q.a, ...(first ? [300, prompts.ui_listen] : [])] });
-      return { replay: () => speak([step.narr.a, 500, step.q.a]) };   // the 👂 tells the story again
+      // the page leaves once the story and its question are said, when the doors' answers are heard one by one
+      makeChoices({ ...step, options: step.options.map(o => ({ ...o, label: '' })) }, { listenFirst: true, lead: [prompts.story, 300, step.narr.a, 600, step.q.a, ...(first ? [300, prompts.ui_listen] : [])], afterLead: () => book?.hide() });
+      return { replay: () => { book?.show(); const said = speak([step.narr.a, 500, step.q.a]); said.then(() => book?.hide()); return said; } };   // the 👂 tells the story again
     },
     VOCAB(step) {
       stim.append(el('div', 'p-vocab', `<span class="p-emoji huge">${step.vocab.pic || '⭐'}</span><span class="p-vocab-text"><b class="p-vocab-word">${esc(step.vocab.w)}</b><small>${esc(step.vocab.def || '')}</small></span>`));

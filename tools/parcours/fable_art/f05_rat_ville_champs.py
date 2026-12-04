@@ -54,10 +54,17 @@ def snowflakes(seed=3, n=26):
     return out
 
 
-def fireside():
-    """The inside of the cabin: log wall, a stone hearth with its fire, a wooden floor (opaque, covers the painting)."""
-    out = ('<rect x="0" y="0" width="1200" height="900" fill="#a9805c"/>'
-           + ''.join(f'<path d="M0 {40 + i * 70}h1200" stroke="#8a6346" stroke-width="10" opacity=".7"/>' for i in range(10))
+def fireside(night=False):
+    """The inside of the cabin: a log wall with a big window on the painted snowy land (the painting shows through,
+    like every other page: UI F1, no all-flat interior), a stone hearth with its fire, a wooden floor."""
+    hole = 'M110 120H590Q620 120 620 150V560H80V150Q80 120 110 120Z'
+    out = (f'<path d="M0 0H1200V900H0Z{hole}" fill="#a9805c" fill-rule="evenodd"/>'
+           + ''.join(f'<path d="M{620 if 120 < 40 + i * 70 < 560 else 0} {40 + i * 70}H1200" stroke="#8a6346" stroke-width="10" opacity=".7"/>' for i in range(10))
+           + ''.join(f'<path d="M0 {40 + i * 70}H80" stroke="#8a6346" stroke-width="10" opacity=".7"/>' for i in range(1, 8))
+           + (f'<path d="{hole}" fill="#1d2747" opacity=".72"/><circle cx="200" cy="210" r="34" fill="#fff6c8"/><circle cx="214" cy="200" r="31" fill="#4a5584" opacity=".9"/>' if night else '')
+           + f'<path d="{hole}" fill="none" stroke="#6f4e33" stroke-width="16"/>'
+           + '<path d="M350 120V560M80 340H620" stroke="#6f4e33" stroke-width="10"/>'
+           + '<rect x="60" y="552" width="580" height="24" rx="8" fill="#7a5a3e"/>'
            + '<rect x="0" y="690" width="1200" height="210" fill="#c99a68"/>'
            + ''.join(f'<path d="M{x} 690v210" stroke="#a87c50" stroke-width="5"/>' for x in range(60, 1200, 150))
            + '<path d="M0 690h1200" stroke="#7c5a3b" stroke-width="8"/>'
@@ -69,23 +76,25 @@ def fireside():
            + '<path d="M820 690q20-120 60-150q-10 70 30 100q10-70 50-120q20 90 0 170z" fill="#f08a3c"/>'
            + '<path d="M860 690q16-70 40-90q0 40 24 60q10-40 30-60q10 60-6 90z" fill="#ffd166"/>'
            + '<rect x="800" y="680" width="240" height="22" rx="10" fill="#6f4e33"/>'
-           + '<rect x="690" y="286" width="460" height="26" rx="8" fill="#7a5a3e"/>'
-           # a little window with snow outside
-           + '<rect x="120" y="150" width="210" height="170" rx="14" fill="#cfe3f2" stroke="#6f4e33" stroke-width="12"/>'
-           + '<path d="M225 150v170M120 235h210" stroke="#6f4e33" stroke-width="8"/>'
-           + ''.join(f'<circle cx="{cx}" cy="{cy}" r="5" fill="#fff"/>' for cx, cy in ((150, 180), (200, 200), (280, 175), (260, 270), (160, 290), (305, 300))))
+           + '<rect x="690" y="286" width="460" height="26" rx="8" fill="#7a5a3e"/>')
     return out
 
 
 def kitchen(door_open=False):
-    """The castle kitchen: a pale wall with tiles, a tall buffet, a door (opaque, covers the painting)."""
-    out = ('<rect x="0" y="0" width="1200" height="900" fill="#f3e3c9"/>'
-           + '<rect x="0" y="420" width="1200" height="270" fill="#e9d2ae"/>'
+    """The castle kitchen: a pale tiled wall with a great arched window on the painted unicorns' kingdom (the painting
+    shows through: UI F1, the same painted look as the other pages), a door, a wooden floor."""
+    hole = 'M430 640V250Q430 80 760 80Q1090 80 1090 250V640Z'
+    out = (f'<path d="M0 0H1200V900H0Z{hole}" fill="#f3e3c9" fill-rule="evenodd"/>'
+           + f'<path d="M0 420H430V640H0ZM1090 420H1200V640H1090Z" fill="#e9d2ae"/>'
            + ''.join(f'<rect x="{x}" y="{y}" width="56" height="56" rx="6" fill="#dfeaf2" stroke="#b9cbd8" stroke-width="3"/>'
-                     for y in (440, 504) for x in range(20, 1200, 66))
+                     for y in (440, 504, 568) for x in list(range(20, 400, 66)) + [1110])
+           + f'<path d="{hole}" fill="none" stroke="#c9a77c" stroke-width="18"/>'
+           + '<path d="M760 80V640M430 360H1090" stroke="#c9a77c" stroke-width="10"/>'
+           + '<rect x="410" y="630" width="700" height="26" rx="8" fill="#d8b98c"/>'
            + '<rect x="0" y="690" width="1200" height="210" fill="#b97f54"/>'
            + ''.join(f'<path d="M{x} 690l-60 210" stroke="#9c6640" stroke-width="5"/>' for x in range(120, 1400, 160))
-           + '<path d="M0 690h1200" stroke="#8a5a36" stroke-width="8"/>')
+           + '<path d="M0 690h1200" stroke="#8a5a36" stroke-width="8"/>'
+           + '<rect x="0" y="640" width="1200" height="50" fill="#e9d2ae"/>')
     # the door (left)
     if door_open:
         out += ('<path d="M60 690V180Q60 150 90 150H300Q330 150 330 180V690Z" fill="#fff4c7"/>'
@@ -95,10 +104,6 @@ def kitchen(door_open=False):
         out += ('<path d="M60 690V180Q60 150 90 150H300Q330 150 330 180V690Z" fill="#9b6a43" stroke="#6b4428" stroke-opacity=".5" stroke-width="5"/>'
                 + '<rect x="96" y="200" width="200" height="200" rx="12" fill="#8a5c38"/><rect x="96" y="440" width="200" height="200" rx="12" fill="#8a5c38"/>'
                 + '<circle cx="290" cy="440" r="11" fill="#e6b85c"/>')
-    # a window with the sky
-    out += ('<rect x="470" y="90" width="230" height="230" rx="110" fill="#bfe3f7" stroke="#c9a77c" stroke-width="12"/>'
-            + '<path d="M585 90v230M470 205h230" stroke="#c9a77c" stroke-width="8"/>'
-            + '<circle cx="530" cy="150" r="10" fill="#fff"/><circle cx="560" cy="140" r="14" fill="#fff"/>')
     return out
 
 
@@ -246,28 +251,26 @@ PAGES = {
     # 48-49: under the buffet, two pairs of eyes; Pacha winks
     'p6': page(kitchen() + buffet(620, 860, 1.25, eyes=True, wink=True) + sparkle(820, 760, .8)),
     # 50: back in the cabin, at night: the candle, Ratou eats his grains in peace, Paillette beside him
-    'p7': page(fireside() + '<rect x="120" y="150" width="210" height="170" rx="14" fill="#2c3d66" stroke="#6f4e33" stroke-width="12"/>'
-               + '<path d="M225 150v170M120 235h210" stroke="#6f4e33" stroke-width="8"/>'
-               + '<circle cx="180" cy="200" r="22" fill="#fff6c8"/><circle cx="190" cy="194" r="20" fill="#2c3d66"/>'
+    'p7': page(fireside(night=True)
                + table(500, 800, 1.2) + candle(560, 668, 1.1) + plate_of_grains(420, 668, 1.1)
                + g(rat(RATOU, 'eat', 'bowl', 'sit'), 330, 860, 1.3)
                + paillette(830, 870, 1.5, flip=True)),
     # the cast, for the cover: Ratou and Pacha in front of the cabin
-    'cast': page(snowflakes(2, 20) + cabin(600, 640, .8) + snow_ground(800)
-                 + g(rat(RATOU, 'smile', 'out'), 420, 860, 1.6) + g(rat(PACHA, 'wink', 'down'), 820, 860, 1.6, flip=True)),
+    'cast': page(snowflakes(2, 20) + cabin(540, 640, .8) + snow_ground(800)
+                 + g(rat(RATOU, 'smile', 'out'), 360, 860, 1.6) + g(rat(PACHA, 'wink', 'down'), 700, 860, 1.6, flip=True)),
 }
 
 ART = {
     # the map's thumbnail: this part of the cover (x0, y0, x1, y1 of the 1200 × 900 page, ratio 360:260)
-    'thumb': (150, 250, 1050, 900),
+    'thumb': (130, 221, 1070, 900),
     'cover': {'bg': 'assets/storybook/ice.webp', 'x': 30, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': 'assets/storybook/ice.webp', 'x': 20, 'fg': _D + 'p1.svg'},
-        'p2': {'bg': 'assets/storybook/ice.webp', 'x': 50, 'fg': _D + 'p2.svg'},
+        'p2': {'bg': 'assets/storybook/ice.webp', 'x': 8, 'fg': _D + 'p2.svg'},
         'p3': {'bg': 'assets/storybook/ice.webp', 'x': 78, 'fg': _D + 'p3.svg'},
-        'p4': {'bg': 'assets/storybook/peluches.webp', 'x': 50, 'fg': _D + 'p4.svg'},
-        'p5': {'bg': 'assets/storybook/peluches.webp', 'x': 50, 'fg': _D + 'p5.svg'},
-        'p6': {'bg': 'assets/storybook/peluches.webp', 'x': 50, 'fg': _D + 'p6.svg'},
-        'p7': {'bg': 'assets/storybook/ice.webp', 'x': 50, 'fg': _D + 'p7.svg'},
+        'p4': {'bg': 'assets/storybook/fairy.webp', 'x': 74, 'fg': _D + 'p4.svg'},
+        'p5': {'bg': 'assets/storybook/fairy.webp', 'x': 74, 'fg': _D + 'p5.svg'},
+        'p6': {'bg': 'assets/storybook/fairy.webp', 'x': 74, 'fg': _D + 'p6.svg'},
+        'p7': {'bg': 'assets/storybook/ice.webp', 'x': 8, 'fg': _D + 'p7.svg'},
     },
 }

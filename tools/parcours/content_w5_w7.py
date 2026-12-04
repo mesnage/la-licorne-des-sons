@@ -398,5 +398,6 @@ NOTES = {
     59: ('voilà', "Regarde la fin de ce mot : sur le a, il y a un petit accent. Il ne change pas son chant : on lit voilà."),
     65: ("l'autruche", "Regarde : la petite virgule en haut remplace une lettre. On ne dit pas la autruche, on dit l'autruche."),
     # Fables (owner, 4 Dec 2026): « œu = eu », where « bœuf » is first read (fable 10, segment.SKILL_DAY['oe_u'] = 92)
-    92: ('bœuf', "Regarde ce mot : le o et le e sont collés. Ensemble, ils chantent comme dans le mot feu. On lit bœuf, comme dans sœur et dans cœur."),
+    # Fables F1 (teacher r1 P2-6): bœuf, sœur and cœur have the open « eu » of « peur » (read in M81), not the one of « feu »
+    92: ('bœuf', "Regarde ce mot : le o et le e se tiennent la main. Ensemble, ils chantent comme dans le mot peur. On lit bœuf, comme dans sœur et dans cœur."),
 }

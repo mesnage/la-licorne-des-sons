@@ -572,7 +572,10 @@ export const listenCap = m => {
   const base = m.day <= 30 && m.day >= FORMAT_FROM.F5 ? TEMPLATE.listen + 2 : TEMPLATE.listen;
   // review p9: the unicorn-word days of 1-30 read three invented words with voices AND three real items (M10: « il », a
   // filler, became a third invented word): two more listening items
-  return m.kind === 'TRANSFER' && m.day <= 30 ? base + 2 : base;
+  // Fables F1: a mission that reads a fable's own line (js/parcours/fables.js, `fable`) keeps one more: the line is
+  // added to the day's reading, it does not take the place of the day's word with voices
+  const fable = m.day > 30 && (m.story || []).some(x => x.fable) ? 1 : 0;
+  return (m.kind === 'TRANSFER' && m.day <= 30 ? base + 2 : base) + fable;
 };
 const F9_OPTIONS = [{ id: 'vrai', label: '📖', audio: 'PI:vrai' }, { id: 'licorne', label: '🦄', audio: 'PI:licorne' }];
 /** Real or invented? A whole-word decision: evidence for word reading (LEX), never for one sound. */
@@ -673,7 +676,12 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   const blendPseudo = !blend.length && mystery0 ? m.pseudo.slice(-2) : [];
   blend.push(...blendPseudo);
   // review E1 (B13): an accent or the apostrophe met for the first time is explained before the day's reading
-  if (m.note) push('read', { fmt: 'MODEL', prompt: null, card: null, model: { a: m.note.a, show: m.note.show }, note: true, skills: [] }, 10.5);
+  // Fables F1 (science review r1): in the Fables layer, a note whose word is read only in a sentence (« bœuf », M92) is
+  // heard right before that sentence (below), not at the start of the reading
+  const noteWord = m.note && lower(m.note.show || '');
+  const noteLate = !!(m.fable && noteWord && !m.words.some(w => lower(w.t) === noteWord) && m.story.some(x => lower(x.t).includes(noteWord)));
+  const noteStep = m.note ? { fmt: 'MODEL', prompt: null, card: null, model: { a: m.note.a, show: m.note.show }, note: true, skills: [] } : null;
+  if (m.note && !noteLate) push('read', noteStep, 10.5);
   blend.forEach((w, i) => push('read', { fmt: 'F3', prompt: 'f3', word: w, skills: [], lead: i === 0 }));
   const reads = readable.filter(w => !blend.includes(w)).slice(0, 7);
   // a word with the new sound is checked by picture only if one picture differs from it just at that sound
@@ -682,16 +690,22 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   const blendToo = [];   // review p3: words a first-and-last-letter reader could guess are blended, not scored
   const seenPic = reviewPlan(content).recent.get(day) || new Set();
   const shownBefore = reviewPlan(content).early.get(day) || new Set();   // review p4: by picture once in 1-30
+  // Fables F1 (science review r1): in the Fables layer a new sound's mission from 31 keeps one scored word with the
+  // day's grapheme (F4 or F5) above the fable's own line (7.4): the line takes the place of a lower item, never of the
+  // word that checks the day's lesson. The Paillette layer is unchanged.
+  let dayWord = !(m.fable && day >= 31 && m.kind === 'NEW' && m.new);
+  const dayPrio = (w, p, st) => { if (!st || dayWord || !(hasTile(w, m.new) || w.gpc)) return p; dayWord = true; return 7.45; };
   (reads.length ? reads : allowed('F5', day) ? readable : []).forEach((w, i) => {
     const pic = w.pic && allowed('F4', day) && !seenPic.has(lower(w.t)) && !shownBefore.has(lower(w.t)) ? f4(w, b, R, need(w)) : null;
-    if (pic) return push('read', pic, i < 3 ? 6 : 3);
+    if (pic) return push('read', pic, dayPrio(w, i < 3 ? 6 : 3, pic));
     // review p5: a piece of word (« ra », « po ») is blended, never read « as a word » with three voices; a word read on
     // an earlier day is not blended again (that measures memory): it is read with voices or left out
     const again = memo(w);
     if (day <= 30 && ((w.syl && !(w.voiced && day <= EARLY.sylUntil)) || !endsFoil(w))) return again ? null : blendToo.push({ prio: 5, fmt: 'F3', prompt: 'f3', word: w, skills: [], stop: 'read' });
     // review p6: in 1-30 the words the content reads with voices (`voiced`) are kept before a wake-up letter or an
     // invented word (three real reading items from mission 4)
-    push('read', f5(w, b, R), (day <= 30 && w.voiced ? [7, 6.8, 6.6] : [5, 4])[voices++] ?? 2);
+    const st5 = f5(w, b, R);
+    push('read', st5, dayPrio(w, (day <= 30 && w.voiced ? [7, 6.8, 6.6] : [5, 4])[voices++] ?? 2, st5));
   });
   // blended with the other blends, before the reading (the answers do not move back and forth)
   if (blendToo.length) { let at = steps.findIndex(x => x.stop === 'read'); while (at >= 0 && steps[at]?.fmt === 'F3') at++; steps.splice(at < 0 ? steps.length : at, 0, ...blendToo); }
@@ -754,7 +768,9 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     // review E1 (B10): a fluency mission reads two of its sentences with pictures, then the whole text three times
     const read = own.slice(0, m.kind === 'FLUENCY' ? 2 : 3).filter(s => s !== ordered?.sentence);
     read.splice(Math.min(1, read.length), 0, ...fableLines);
+    let noted = !noteLate;
     read.forEach((s, i) => {
+      if (!noted && lower(s.t).includes(noteWord)) { push('story', noteStep, 10.5); noted = true; }
       const pic = allowed('F8P', day) ? f8p(s, b, R, day) : null, heard = pic ? null : f8(s, R);
       // `alt`: read it alone and listen to check, if the mission runs out of voices
       const alone = { fmt: 'READ', prompt: 'ui_read', sentence: s, skills: [] };
@@ -796,7 +812,8 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     steps.splice(at2 < 0 ? steps.length : at2, 0, ...f9s);
   }
   // review E1 (B10): the sentence and fluency missions reread their whole text before the story question
-  if (['SENTENCE', 'FLUENCY'].includes(m.kind) && allowed('REREAD', day)) push('story', rereadStep(m.story), 10.6);
+  // Fables F1: the text reread is the mission's own (a fable's line belongs to its episode, not to that text: M48, M97, M98)
+  if (['SENTENCE', 'FLUENCY'].includes(m.kind) && allowed('REREAD', day)) push('story', rereadStep(own), 10.6);
   push('story', storyStep(m, R), 10);
   if (m.vocab) push('story', { fmt: 'VOCAB', prompt: 'vocab', vocab: m.vocab, skills: [] });
   const kept = arrange(fit(steps, scoredCap(day), listenCap(m), day));
@@ -1045,6 +1062,8 @@ function fit(steps, cap, listen, day = 99) {
   return out;
 }
 
+/** A word with a tile of skill `k` (the day's grapheme). */
+const hasTile = (w, k) => (w?.tiles || []).some(t => t.k === k) || (w?.skills || []).includes(k);
 /** The « format » of a step for variety: each listening game is its own (first sound, syllables, blending…), so a
  * mission of worlds 1-2 with several games is not cut as one long run of F2 (review p2). */
 export const fmtKey = s => (s.fmt === 'F2' ? 'F2:' + (s.kind === 'fusion' ? 'fusion' : s.kind) : s.fmt === 'F6' && s.order ? 'F6:order' : s.fmt);

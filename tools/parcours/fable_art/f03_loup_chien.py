@@ -118,35 +118,40 @@ def pine(x, y, s=1.0, snow=True):
 
 PAGES = {
     # 21 thin Loulou in the snow, his tracks; Momo far away
-    'p1': page(winter(600, .4, 21) + pine(1040, 760, 1.4) + tracks(120, 850, 6, 80) + momo(160, 700, .9)
+    'p1': page(winter(600, .4, 21, pines=True) + pine(1040, 760, 1.4) + tracks(120, 850, 6, 80) + momo(160, 700, .9)
                + g(wolf('walk', 'sad'), 640, 850, 1.5) + snow_tufts(640, 852, 300)),
     # 22-23 Filou runs after the cabbage; Loulou peeks from behind a pine
-    'p2': page(winter(600, .4, 22) + cabbage(250, 840, 1.25) + g(dog('run', 'happy', collar=True), 560, 850, 1.35) + snow_tufts(560, 854, 300)
+    'p2': page(winter(600, .4, 22, pines=True) + cabbage(250, 840, 1.25) + g(dog('run', 'happy', collar=True), 560, 850, 1.35) + snow_tufts(560, 854, 300)
                + pine(900, 800, 1.5) + g(wolf('stand', 'o', flip=True), 1080, 820, 1.1) + snow_tufts(1080, 822, 240)),
     # 24-25 the farm far away, the steaming soup in Loulou's dream; Nina on the wall
-    'p3': page(winter(600, .4, 24, 30) + farm(990, 600, .75) + stone_wall(690, 800, 440) + g(cicada('ask'), 920, 722, .85)
+    'p3': page(winter(600, .4, 24, 30, pines=True) + farm(990, 600, .75) + stone_wall(690, 800, 440) + g(cicada('ask'), 920, 722, .85)
                + g(wolf('sit', 'happy'), 300, 860, 1.4) + snow_tufts(300, 862, 280) + thought(500, 290, 1.15, soup(40, 10, 1.3))),
     # 26 on the path: the horse washes the bike; Filou trots ahead, Loulou follows
-    'p4': page(winter(600, .4, 26, 24) + g(quad(HORSE, 'stand', 'happy'), 900, 830, 1.25) + bike(1060, 850, .95)
+    'p4': page(winter(600, .4, 26, 24, pines=True) + g(quad(HORSE, 'stand', 'happy'), 900, 830, 1.25) + bike(1060, 850, .95)
                + g(dog('walk', 'happy'), 540, 860, 1.1) + snow_tufts(540, 862, 220) + g(wolf('walk', 'smile'), 230, 860, 1.1) + snow_tufts(230, 862, 240)),
     # 27-28 the worn collar; Loulou turns back towards his forest, Filou goes to his kennel
-    'p5': page(winter(600, .4, 27) + kennel(980, 830, .95) + g(dog('sit', 'sad'), 760, 860, 1.25) + snow_tufts(760, 862, 260)
+    'p5': page(winter(600, .4, 27, pines=True) + kennel(980, 830, .95) + g(dog('sit', 'sad'), 760, 860, 1.25) + snow_tufts(760, 862, 260)
                + g(wolf('run', 'smile', flip=True), 300, 850, 1.25) + snow_tufts(300, 852, 300)),
     # 29 Loulou runs along the river; Papa Ours laughs, his rod over the water
-    'p6': page(winter(620, .32, 29, 20) + stream(700, 110) + splash(860, 760, 1.2)
+    'p6': page(winter(620, .32, 29, 20, pines=True) + stream(700, 110) + splash(860, 760, 1.2)
                + g(wolf('run', 'happy'), 420, 690, 1.15) + bear_sit(1000, 880, 1.45, flip=False, fish=True, expr='laugh')),
-    # 30 night: Loulou sings to the moon on a pebble; Filou sleeps in his kennel
-    'p7': page(winter(600, .3, 30, 18) + night(.5) + moon(980, 170, 70)
-               + '<ellipse cx="330" cy="830" rx="150" ry="46" fill="#9aa3ad"/><ellipse cx="310" cy="815" rx="110" ry="26" fill="#b7bfc8"/>'
-               + g(wolf('howl', 'o'), 330, 820, 1.3) + note(520, 420, 1.1, '#fff6c4') + note(600, 360, .8, '#fff6c4')
-               + kennel(930, 850, .9) + g(dog('sleep', 'sleep'), 930, 850, .7) + zzz(1040, 640)),
+    # 30 night: Loulou, free, has run up to his hill and sings to the moon on a pebble at its top (Fables F1, content r1:
+    # « Loulou a filé jusqu'à la colline »); far below, Filou sleeps in his kennel, his collar on; Papi Ours closes his book
+    'p7': page(winter(640, .3, 30, 18, pines=True) + night(.5) + moon(1010, 150, 66)
+               + '<path d="M-40 900C40 700 170 560 360 520C540 490 680 600 760 760C800 840 820 880 830 900Z" fill="#e9f0f8"/>'
+               + '<path d="M120 640C200 580 280 548 360 540C300 566 240 600 180 660Z" fill="#ffffff" opacity=".8"/>'
+               + '<ellipse cx="370" cy="528" rx="96" ry="30" fill="#9aa3ad"/><ellipse cx="356" cy="516" rx="70" ry="18" fill="#b7bfc8"/>'
+               + g(wolf('howl', 'o'), 370, 520, 1.15) + note(540, 250, 1.0, '#fff6c4') + note(620, 200, .75, '#fff6c4')
+               + kennel(1010, 870, .62) + g(dog('sleep', 'sleep'), 1010, 870, .48) + zzz(1080, 700)
+               # « Papi Ours a lu la dernière page »: he closes his book by the kennel, small, far from the hill
+               + bear_sit(860, 890, .7, book=True, glasses=True, expr='smile')),
     # the cast, for the cover
-    'cast': page(winter(600, .38, 31, 28) + g(wolf('stand', 'smile'), 380, 840, 1.5) + snow_tufts(380, 842, 300)
-                 + g(dog('stand', 'happy', flip=True), 860, 850, 1.4) + snow_tufts(860, 852, 300)),
+    'cast': page(winter(600, .38, 31, 28, pines=True) + g(wolf('stand', 'smile'), 330, 840, 1.5) + snow_tufts(330, 842, 300)
+                 + g(dog('stand', 'happy', flip=True), 700, 850, 1.4) + snow_tufts(700, 852, 300)),
 }
 
 ART = {
-    'thumb': (150, 300, 1100, 886),
+    'thumb': (110, 192, 1090, 900),
     'cover': {'bg': background('forest')[0], 'x': 50, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': background('forest')[0], 'x': 20, 'fg': _D + 'p1.svg'},

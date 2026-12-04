@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="css/parcours-parent.css?v=r5-1">
 <link rel="stylesheet" href="css/parcours-map.css?v=b1-1">
 <link rel="stylesheet" href="css/parcours-rev.css?v=rev-1">
-<link rel="stylesheet" href="css/parcours-album.css?v=fables-2">
+<link rel="stylesheet" href="css/parcours-album.css?v=f1-i2">
+<link rel="stylesheet" href="css/parcours-training.css?v=tr-1">
 <script src="js/parcours/support.js?v=e1"></script>
 </head>
 <body class="painted-game parcours">
@@ -59,6 +60,7 @@
     <nav class="p-home-foot" aria-label="Mes trésors">
       <button id="btnBooks" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma bibliothèque</span></button>
       <button id="btnRoom" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma chambre</span></button>
+      <button id="btnTraining" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Entraînement</span></button>
     </nav>
     <p id="homeAudio" class="p-test" hidden></p>
     <p id="homeStorage" class="p-test" hidden>⚠️ La progression ne peut pas être enregistrée sur cet appareil (navigation privée ou stockage plein). Les missions de ce soir seront perdues à la fermeture.</p>
@@ -150,6 +152,16 @@
   </section>
 </main>
 
+<!-- « Entraînement » (owner, 4 Dec): free practice lists, open from the start (js/parcours/training.js) -->
+<main id="screenTraining" data-screen hidden class="p-screen p-painted p-list-screen p-training">
+  <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
+  <section class="p-sheet">
+    <h1 class="p-title p-title-ico" id="trainingTitle">Entraînement</h1>
+    <div id="trainingLists" class="tr-groups"></div>
+    <p id="trainingNote" class="p-test" hidden></p>
+  </section>
+</main>
+
 <main id="screenParent" data-screen hidden class="p-screen p-card-screen p-parent-screen">
   <header class="p-parent-banner">
     <button id="parentClose" class="p-icon-btn p-parent-back" type="button" aria-label="Retour au jeu"></button>
@@ -188,6 +200,6 @@
 <dialog id="grownDialog" class="p-dialog"><div class="grown-gate"></div><div class="grown-body" hidden><h2>Avec un grand</h2><p>Votre enfant lit chaque mot à voix haute. Touchez ✓ quand un mot est bien lu. S’il bloque, lisez-le ensemble : ce n’est pas un test.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></div></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=fables-2"></script>
+<script type="module" src="js/parcours/app.js?v=f1-i2"></script>
 </body>
 </html>

@@ -74,14 +74,18 @@ def reed(bend=0, mood='calm', h=330):
               f'<path d="M4-20Q{70 + 90 * bend:.0f} {-150 + 90 * bend:.0f} {90 + 140 * bend:.0f} {-200 + 160 * bend:.0f}Q{40 + 60 * bend:.0f} -120 10-30Z" fill="#9cc566"/>'
               '<path d="M-4 0Q-30-60-90-90Q-30-50-10 0Z" fill="#6b9a3e"/>')
     ang = -bend * 100
+    # UI F1 (editor r1 P11): a thin reed with a light feathery plume (no brown cat-tail head that could read as a
+    # sausage); its little face sits on the stem under the plume, discreet
+    plume = ''.join(f'<path d="M0-8Q{dx * .6:.0f} {-40 + dy * .4:.0f} {dx:.0f} {-70 + dy:.0f}" stroke="#efe6c8" stroke-width="7" fill="none" stroke-linecap="round"/>'
+                    for dx, dy in ((-16, 10), (-6, -6), (6, -4), (16, 12), (0, -14)))
     head = (f'<g transform="translate({tipx:.0f} {tipy:.0f}) rotate({ang:.0f})">'
-            f'<rect x="-14" y="-74" width="28" height="80" rx="14" fill="{CAT}" {soft("#5c3a20")}/>'
-            f'<path d="M0-74v-26" stroke="{REED}" stroke-width="6" stroke-linecap="round"/>'
-            + (eye(-6, -46, 4.5, closed=mood == 'sleep') + eye(7, -46, 4.5, closed=mood == 'sleep')
-               if mood != 'happy' else eye(-6, -46, 4.5, happy=True) + eye(7, -46, 4.5, happy=True))
-            + ('<path d="M-5-32q5 4 10 0" fill="none" stroke="#3a2a1e" stroke-width="2.5" stroke-linecap="round"/>' if mood != 'worry' else
-               '<path d="M-5-30q5-4 10 0" fill="none" stroke="#3a2a1e" stroke-width="2.5" stroke-linecap="round"/>')
-            + f'<circle cx="-10" cy="-36" r="3.5" fill="{BLUSH}"/><circle cx="11" cy="-36" r="3.5" fill="{BLUSH}"/></g>')
+            + f'<ellipse cx="0" cy="-48" rx="16" ry="40" fill="#f6efd9" opacity=".95"/>' + plume
+            + f'<ellipse cx="0" cy="24" rx="12" ry="16" fill="{REED}"/>'
+            + (eye(-5, 22, 3.4, closed=mood == 'sleep') + eye(5, 22, 3.4, closed=mood == 'sleep')
+               if mood != 'happy' else eye(-5, 22, 3.4, happy=True) + eye(5, 22, 3.4, happy=True))
+            + ('<path d="M-3 31q3 3 6 0" fill="none" stroke="#3a2a1e" stroke-width="2" stroke-linecap="round"/>' if mood != 'worry' else
+               '<path d="M-3 33q3-3 6 0" fill="none" stroke="#3a2a1e" stroke-width="2" stroke-linecap="round"/>')
+            + '</g>')
     others = (f'<path d="M-30 0Q-36-120-26-200" stroke="{REED_D}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>'
               f'<path d="M30 0Q34-80 40-140" stroke="{REED_D}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>')
     return others + leaves + stem + head
@@ -190,11 +194,11 @@ PAGES = {
                + river(660) + g(oak_fallen(), 420, 850, .6) + acorn_sprout(380, 885, 1.5) + g(reed(0, 'happy'), 1080, 760, 1.25)
                + paillette(870, 890, 1.0) + sparkle(380, 760, 1.2) + sparkle(1080, 320, 1.0)),
     # the cast, for the cover: the Oak and the Reed by the river
-    'cast': page(river(660) + g(oak('proud'), 450, 830, .8) + g(reed(0, 'happy'), 880, 770, 1.35) + tufts(880, 775, 140, 33)),
+    'cast': page(river(660) + g(oak('proud'), 450, 830, .8) + g(reed(0, 'happy'), 760, 770, 1.35) + tufts(760, 775, 140, 33)),
 }
 
 ART = {
-    'thumb': (130, 60, 1090, 753),
+    'thumb': (100, 60, 1060, 753),
     'cover': {'bg': 'assets/storybook/forest.webp', 'x': 50, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': 'assets/storybook/forest.webp', 'x': 30, 'fg': _D + 'p1.svg'},

@@ -9,7 +9,7 @@ Errors (E) block the build; warnings (W) are for the writer and the lead.
   - schema: ten missions in order, unlock = last mission, a known habitat, at most two fable characters (Paillette
     and the path's friends are witnesses), every episode written, its fields present;
   - the told text: about 300 characters a narration (story + coda), the Lumi's coda on (and only on) the day of a
-    new sound, no death (the frog deflates), the original moral never in the told layer or the album;
+    new sound, no death (the frog deflates), the original moral never inside an episode or album text: it is said once, quoted exactly (MORAL_TOLD, owner 4 Dec), after the last episode and on the album's last page;
   - what she reads (`read` lines and album captions): decodable on the day (segment.available_day), at most two lines
     a day, names told before they are read, a new line has two wrong versions (F8), a caption is something she read
     in the fable's missions (the album rereads);
@@ -134,6 +134,10 @@ def checks(missions, available_day, only=None, with_warnings=False):
                 E(m, f'M{d}: two wrong answers ({len(e["foils"])})')
             if not (e['pics'].get('a') and len(e['pics'].get('foils', [])) == 2):
                 E(m, f'M{d}: pics = {{"a": picture, "foils": [two pictures]}}')
+            # Fables F1 (alpha r1 bug 5): no emoji newer than 13.1 (older iPads show a box or two pictures)
+            for pic in [e['pics'].get('a'), *e['pics'].get('foils', []), *((e.get('vocab') or ())[2:3])]:
+                if pic and too_new(pic):
+                    E(m, f'M{d}: the picture {pic} is an emoji newer than 13.1 (iPadOS 15 cannot show it)')
             kind = by_day.get(d, {}).get('kind')
             n = narration(m, d)
             if kind == 'NEW' and not e.get('coda'):
@@ -192,6 +196,17 @@ def checks(missions, available_day, only=None, with_warnings=False):
                 if t and low[:30] in _plain(t):
                     E(m, f"{where}: the original moral is told (« {orig['moral']} »): it stays on the parents' side, never played by itself")
 
+        # ---- owner's request (4 Dec, F1): the original moral, quoted exactly, once, after the last episode ----
+        mt = getattr(m, 'MORAL_TOLD', None)
+        if not mt or not mt.get('quote') or not mt.get('intro'):
+            E(m, "MORAL_TOLD = dict(intro, quote, tail): La Fontaine's moral, said after the last episode and in the album")
+        elif orig and orig.get('text'):
+            flat = re.sub(r'\s+', ' ', orig['text'])
+            if mt['quote'] not in flat:
+                E(m, f"MORAL_TOLD quote « {mt['quote']} » is not word for word in ORIGINAL['text']")
+            if DEATH.search(mt['quote']):
+                E(m, f"MORAL_TOLD: « {DEATH.search(mt['quote']).group()} »: cut the quote before it (tail « … »)")
+
         # ---- the album ----
         if not album:
             E(m, 'a written fable needs its ALBUM (6-8 pages)')
@@ -218,12 +233,25 @@ def checks(missions, available_day, only=None, with_warnings=False):
             read_here |= {_strip(w.rstrip('+')).lower() for w in mm.get('words', []) + mm.get('pseudo', [])}
             read_here |= {x.replace('+', '').lower() for x in (eps.get(d, {}).get('read') or [])}
         for p in pages:
-            c = p.get('caption') or ''
-            late = [t for t in TOKEN.findall(c) if available_day(t.strip("'")) > f['unlock']]
-            if late:
-                E(m, f"album page {p.get('art')}: « {c} » is not decodable on mission {f['unlock']} ({late})")
-            if c.lower() not in read_here:
-                E(m, f"album page {p.get('art')}: « {c} » was not read in missions {lo}-{hi} (the album rereads what she read)")
+            # Fables F1: a page may carry a second line to read (`more`, fables 7-10), same rules as the caption
+            if len(p.get('more') or []) > 1:
+                E(m, f"album page {p.get('art')}: two lines to read at most (caption + one `more`)")
+            for c in [p.get('caption') or '', *(p.get('more') or [])]:
+                late = [t for t in TOKEN.findall(c) if available_day(t.strip("'")) > f['unlock']]
+                if late:
+                    E(m, f"album page {p.get('art')}: « {c} » is not decodable on mission {f['unlock']} ({late})")
+                if c.lower() not in read_here:
+                    E(m, f"album page {p.get('art')}: « {c} » was not read in missions {lo}-{hi} (the album rereads what she read)")
+            # Fables F1 (editor r1 P2): `short` = the album's own telling of the page, without the episodes' side gags
+            sh = p.get('short')
+            if sh is not None and not 60 <= len(sh) <= 260:
+                E(m, f"album page {p.get('art')}: the short telling has {len(sh)} characters (60-260)")
+            if sh and DEATH.search(sh):
+                E(m, f"album page {p.get('art')}: « {DEATH.search(sh).group()} »: nobody dies in what the child hears")
+            if sh and orig and orig.get('moral') and _plain(orig['moral'])[:30] in _plain(sh):
+                E(m, f"album page {p.get('art')}: the original moral is told in the short telling")
+            if p.get('hint') is not None and not isinstance(p.get('hint'), int):
+                E(m, f"album page {p.get('art')}: `hint` is the mission whose reading note is heard first (content_w5_w7.NOTES)")
             for d in p.get('episodes', []):
                 if d not in eps:
                     E(m, f"album page {p.get('art')}: no episode {d}")
@@ -240,6 +268,24 @@ def checks(missions, available_day, only=None, with_warnings=False):
                     if a and a.get(k) and not os.path.exists(os.path.join(ROOT, a[k])):
                         E(m, f'picture {a[k]} is missing (python3 tools/parcours/fable_art {f["n"]})')
     return (errors, warnings) if with_warnings else errors
+
+
+_NEW_EMOJI_SEQ = ('\U0001F426\u200d\u2B1B',)   # black bird (15.0)
+_OK_1FA = [(0x1FA70, 0x1FA74), (0x1FA78, 0x1FA7A), (0x1FA80, 0x1FA86), (0x1FA90, 0x1FAA8), (0x1FAB0, 0x1FAB6),
+           (0x1FAC0, 0x1FAC2), (0x1FAD0, 0x1FAD6)]
+
+
+def too_new(pic):
+    """An emoji of Unicode 14.0 or later (Symbols and Pictographs Extended-A beyond 13.1, a few others, 🐦‍⬛)."""
+    if pic.startswith('<svg') or any(x in pic for x in _NEW_EMOJI_SEQ):
+        return not pic.startswith('<svg')
+    for ch in pic:
+        c = ord(ch)
+        if 0x1FA70 <= c <= 0x1FAFF and not any(a <= c <= b for a, b in _OK_1FA):
+            return True
+        if 0x1F6DD <= c <= 0x1F6DF or c in (0x1F7F0, 0x1F979, 0x1F6DC):
+            return True
+    return False
 
 
 def _plain(s):

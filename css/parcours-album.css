@@ -155,3 +155,240 @@
   body.printing-album .alb-print-note{font-size:10pt;color:#555}
 }
 .alb-folio{display:none}
+
+/* ---------- UI F1: « une page du Grand Livre » in the missions (steps.js bookPage) ----------
+   During a fable's story (and the opening of its first mission) the album's picture of the episode sits over the
+   world in a cream page with gold corners: under the header, the HUD and the doors' signs, never over the panel. */
+.p-gl-page{position:fixed;z-index:4;left:50%;top:clamp(268px,35dvh,320px);width:min(64vw,420px);margin:0;padding:8px;box-sizing:border-box;background:#fbf3e4;
+  border:3px solid #e2bf6a;border-radius:12px;box-shadow:0 5px 0 #d5c19a,0 14px 30px -8px rgba(70,48,20,.45);opacity:0;
+  transform:translateX(-50%) rotate(-1.5deg) scale(.94);transition:opacity .3s ease,transform .3s ease;cursor:pointer}
+.p-gl-page.on{opacity:1;transform:translateX(-50%) rotate(-1.5deg) scale(1)}
+.p-gl-page.gone{opacity:0;pointer-events:none;transform:translateX(-50%) rotate(-1.5deg) scale(.94)}
+.p-gl-page::before,.p-gl-page::after{content:'';position:absolute;width:20px;height:20px;border:4px solid #c9932f;pointer-events:none}
+.p-gl-page::before{top:-6px;left:-6px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.p-gl-page::after{bottom:-6px;right:-6px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.p-gl-sheet{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#d9e7c4}
+.p-gl-sheet img{position:absolute;inset:0;width:100%;height:100%}
+.p-gl-sheet .p-gl-bg{object-fit:cover}
+.p-gl-sheet .p-gl-fg{object-fit:contain}
+/* sideways phones: the world is the left half (the panel the right half) */
+@media (orientation:landscape) and (max-height:540px){
+  .p-gl-page{top:64px;left:25%;width:min(44vw,calc((100dvh - 96px) * 4 / 3))}
+}
+/* tablets: the panel is at the bottom right; the page stands in the scene on the left, below the HUD */
+@media (min-width:900px){
+  .p-gl-page{top:clamp(150px,22dvh,200px);left:calc((100vw - 544px) / 2);width:min(440px,calc(100vw - 600px))}
+}
+@media (prefers-reduced-motion:reduce){ .p-gl-page{transition:none} }
+
+/* ---------- UI F1: album reader, library, bedtime, parents, map header ---------- */
+/* the told text: a sign when there is more (fade + arrow), never silently cut */
+.alb-told{position:relative}
+.alb-more{display:none;position:sticky;bottom:0;align-self:flex-end;flex:none;width:40px;height:40px;margin:-40px 0 0 auto;border-radius:50%;border:0;padding:6px;background:#f3d78a;box-shadow:0 2px 0 #d6b158;cursor:pointer}
+.alb-more .p-ico{width:28px;height:28px;transform:rotate(90deg)}
+.alb-told.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),#0008 calc(100% - 20px),#000 calc(100% - 20px));mask-image:linear-gradient(#000 calc(100% - 46px),#0008 calc(100% - 20px),#000 calc(100% - 20px))}
+.alb-told.more .alb-more{display:block}
+/* the speaker of the line she reads follows its last word (a line on two lines keeps it close) */
+.alb-read{display:block;text-align:center}
+.alb-read>span{display:inline}
+.alb-read .alb-check{display:inline-grid;vertical-align:middle;margin-left:10px;position:relative;top:-.08em}
+/* phones held upright: « Écouter » above the text, full width; the text gets the whole column */
+@media (max-width:699px) and (orientation:portrait){
+  .alb-told{flex-direction:column;align-items:stretch}
+  .alb-told .alb-listen{min-height:48px;justify-content:center;position:static}
+  .alb-told p{font-size:16px}
+}
+/* sideways phones: the text column is wider (picture ≈ 55 %), the read line keeps its size */
+@media (orientation:landscape) and (max-height:520px){
+  .alb{grid-template-columns:minmax(0,1fr) minmax(300px,46%)}
+  .alb-page{grid-template-columns:minmax(0,1fr) minmax(300px,46%)}
+  .alb-read{text-align:left;font-size:clamp(34px,8vh,46px)}
+  .alb-told{flex-direction:column;align-items:stretch;padding:8px 10px}
+  .alb-told .alb-listen{min-height:46px;position:static;align-self:flex-start}
+}
+/* tablets: a smaller picture when the line she reads takes two lines, so the told text is not squeezed */
+@media (min-width:900px) and (min-height:700px){
+  .alb-art{max-height:46vh;max-width:min(760px,calc(46vh * 4 / 3))}
+}
+
+/* the last page: « Fin », the question in Paillette's bubble, Relire / Ranger l'album */
+.alb-fin{margin:0;flex:none;width:min(180px,40vw)}
+.alb-fin svg{display:block;width:100%;height:auto}
+.alb-bubble{position:relative;display:flex;align-items:center;gap:10px;max-width:640px;padding:12px 16px 12px 10px;border-radius:22px;background:#fff;box-shadow:0 3px 0 #e7d6b8}
+.alb-bubble::after{content:'';position:absolute;left:34px;top:-12px;border:12px solid transparent;border-top:0;border-bottom-color:#fff}
+.alb-bubble-who{flex:none;width:58px;height:58px;object-fit:contain}
+.alb-question .alb-ask{text-align:left}
+.alb-end{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.alb-again,.alb-shelve{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:6px 18px 6px 10px;border-radius:28px;border:0;font:600 18px var(--display);cursor:pointer}
+.alb-again{background:#fff;box-shadow:0 4px 0 var(--edge);color:#4b3a1c}
+.alb-again .p-ico{width:34px;height:34px}
+.alb-shelve{background:#f3d78a;box-shadow:0 4px 0 #d6b158;color:#4b3a1c}
+.alb-shelve .p-ico{width:36px;height:36px}
+@media (orientation:landscape) and (max-height:520px){
+  .alb-question .alb-fin{position:absolute;top:56px;left:20px;width:130px;z-index:1}
+  .alb-question .alb-bubble{padding:8px 12px 8px 8px}
+  .alb-bubble-who{width:44px;height:44px}
+  .alb-again,.alb-shelve{min-height:48px;font-size:16px}
+}
+/* the MODE TEST badge never covers the album's arrows: top centre while an album is open */
+body.album-open .p-test-badge{top:max(6px,env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;right:auto!important;translate:-50% 0!important}
+
+/* the library: an album looks like a bound book (coloured spine, title on a band); titles keep one height */
+.album-card .album-cover{box-shadow:inset 8px 0 0 #b9474f,inset 11px 0 0 #0002}
+.album-card.locked .album-cover{box-shadow:inset 8px 0 0 #b4a99a}
+.album-card .book-t{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(3 * 1.2em);line-height:1.2}
+.album-card .book-n{display:inline-block;align-self:flex-start;padding:1px 10px;border-radius:999px;background:#b9474f;color:#fff}
+.album-card.locked .book-n{background:#b4a99a}
+
+/* the bedtime story: a whole dark screen, the picture dimmed, the buttons fading after 5 s without a touch */
+.parcours dialog.p-bedtime{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:#1c1d3a;inset:0}
+.parcours dialog.p-bedtime::backdrop{background:#1c1d3a}
+.bed{min-height:100%;box-sizing:border-box;align-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.bed-art .alb-art{filter:brightness(.55) saturate(.75);max-width:min(720px,calc((100dvh - 300px) * 4 / 3))}
+.bed-tools,.bed-note,.bed-where{transition:opacity 1.2s ease}
+.bed.quiet .bed-tools,.bed.quiet .bed-note{opacity:.08}
+@media (orientation:landscape) and (max-height:520px){ .bed-art{width:calc((100dvh - 44px) * 4 / 3)} }
+
+/* parents « Histoires »: one compact row per fable that unfolds */
+.p-fable-row{margin:8px 0;border:1px solid var(--edge);border-radius:16px;background:#fffaf1;overflow:hidden}
+.p-fable-head{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px}
+.p-fable-head img{width:56px;height:42px;object-fit:cover;border-radius:8px;background:#d9e7c4}
+.p-fable-head h3{margin:0;font-size:16px;line-height:1.2}
+.p-fable-head small{display:block;color:#7a6c57;font-size:13px}
+.p-fable-head .p-next{min-height:48px;margin:0;padding:6px 14px;font-size:15px;white-space:nowrap}
+.p-fable-more>summary{min-height:48px;box-sizing:border-box;display:flex;align-items:center;padding:6px 12px;cursor:pointer;font-weight:600;border-top:1px dashed var(--edge)}
+.p-fable-more[open]>summary{background:#fff3dc}
+.p-fable-more>.p-small,.p-fable-more>.p-fable-original{margin:8px 12px}
+.p-fable-original summary{min-height:48px;box-sizing:border-box;display:flex;align-items:center}
+@media (max-width:480px){ .p-fable-head{grid-template-columns:48px minmax(0,1fr)} .p-fable-head img{width:48px;height:36px} .p-fable-head .p-next{grid-column:1/-1} }
+
+/* the map's header on phones: the fable's title on two lines rather than « … » */
+@media (max-width:699px){
+  .pm-fables .pm-head.is-stuck .p-title,.pm-fables .pm-head .p-title{white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;font-size:17px;line-height:1.12}
+}
+
+/* A5 print (UI F1): the picture full width (about 55 % of the page), the told text at 12.5 pt, the page number at the
+   foot of the page; the question page keeps its picture smaller */
+@media print{
+  body.printing-album .alb-print-all .alb-page{display:flex!important;flex-direction:column;align-items:stretch;height:188mm;box-sizing:border-box;overflow:hidden}
+  body.printing-album .alb-print-all .alb-art{flex:none;width:100%;max-height:104mm;aspect-ratio:4/3;margin:0 auto 5mm}
+  body.printing-album .alb-print-all .alb-text{flex:1;display:flex!important;flex-direction:column}
+  body.printing-album .alb-read{font-size:28pt;margin:0 0 4mm;text-align:center}
+  body.printing-album .alb-told p{font-size:12.5pt;line-height:1.45}
+  body.printing-album .alb-folio{margin-top:auto;padding-top:3mm;text-align:center;font-size:10pt}
+  body.printing-album .alb-bubble{box-shadow:none;border:1px solid #ddd;margin:4mm auto 0}
+  body.printing-album .alb-question .alb-art-small{max-height:80mm}
+}
+
+/* ---------- UI F1: the end of a fable (app.js chapterMoment), ≈ 4 s ---------- */
+.p-chapter-moment{position:fixed;inset:0;z-index:40;display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.p-chapter-moment.on{opacity:1}.p-chapter-moment.leaving{opacity:0}
+.pcm-veil{position:absolute;inset:0;background:#fbf3e4f2}
+.pcm-stage{position:relative;display:grid;justify-items:center;gap:14px;width:min(92vw,420px);padding:16px;box-sizing:border-box;text-align:center}
+.pcm-book{position:relative;transform-style:preserve-3d;width:min(80vw,360px,calc((100dvh - 200px) * 1.38));aspect-ratio:360/260;perspective:1200px;
+  animation:pcm-book 3.4s ease both}
+.pcm-book img{display:block;width:100%;height:100%;object-fit:cover}
+.pcm-page,.pcm-cover{position:absolute;inset:0;border-radius:8px 16px 16px 8px;overflow:hidden;box-shadow:0 6px 0 #d5c19a,0 16px 30px -10px #5a40206b}
+.pcm-page{background:#fff8ec}
+.pcm-cover{transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#b9474f;box-shadow:inset 10px 0 0 #8d2f37,0 6px 0 #d5c19a;animation:pcm-open 3.4s ease both}
+.pcm-cover img{opacity:.92}
+.pcm-cover b{position:absolute;left:14px;right:8px;bottom:0;padding:6px 8px;background:#fff8ecee;color:#4b3160;font:700 16px/1.15 var(--display);text-align:left}
+.pcm-added{display:flex;align-items:center;gap:8px;margin:0;font:600 18px var(--display);color:#4b3a1c;opacity:0;animation:pcm-in .4s 1.3s ease both}
+.pcm-added .p-ico{width:34px;height:34px}
+.pcm-next{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;text-align:left;opacity:0;animation:pcm-in .5s 2.4s ease both}
+.pcm-next img{grid-row:1;grid-column:1;width:120px;height:87px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 3px #fff,0 4px 0 #d5c19a}
+.pcm-next-pic{animation:pcm-wake 1.2s 2.8s ease both}
+.pcm-next p{margin:0;display:grid;gap:2px}.pcm-next small{font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#80601f}
+.pcm-next b{font:600 20px/1.15 var(--display);color:#4b3160}
+.pcm-last{display:flex;align-items:center;gap:8px;margin:0;font:600 19px var(--display);color:#4b3160;opacity:0;animation:pcm-in .5s 2.2s ease both}
+.pcm-last .p-ico{width:34px;height:34px}
+.pcm-go{width:72px;height:72px;opacity:0;animation:pcm-in .4s 3.6s ease both}
+.pcm-go .p-ico{width:44px;height:44px}
+/* the album opens (cover turns), then flies off to the shelf, smaller */
+@keyframes pcm-open{0%{transform:rotateY(0)}30%{transform:rotateY(0)}60%,100%{transform:rotateY(-160deg)}}
+@keyframes pcm-book{0%{transform:scale(.6);opacity:0}12%{transform:scale(1);opacity:1}62%{transform:none;opacity:1}85%,100%{transform:translate(38vw,-40vh) scale(.2);opacity:0}}
+.last .pcm-book{animation-name:pcm-book-last}
+@keyframes pcm-book-last{0%{transform:scale(.6);opacity:0}12%,100%{transform:none;opacity:1}}
+@keyframes pcm-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pcm-wake{from{opacity:0}to{opacity:1}}
+.pcm-next-grey{filter:none}
+/* a tap (or reduced motion): straight to the end state */
+.p-chapter-moment.done *{animation-delay:0s!important;animation-duration:.01s!important}
+@media (prefers-reduced-motion:reduce){ .p-chapter-moment *{animation-delay:0s!important;animation-duration:.01s!important} }
+@media (orientation:landscape) and (max-height:520px){
+  .pcm-stage{grid-template-columns:auto auto;align-items:center;width:min(94vw,760px)}
+  .pcm-book{grid-row:1/4;width:min(44vw,calc((100dvh - 60px) * 1.38))}
+}
+/* the last page keeps « Relire » and « Ranger l'album » on screen: its picture is smaller */
+.alb-question .alb-art-small{max-height:30dvh;max-width:calc(30dvh * 4 / 3)}
+.alb-question{gap:8px}
+@media (orientation:landscape) and (max-height:520px){ .alb-question .alb-art-small{max-height:calc(100dvh - 80px);max-width:calc((100dvh - 80px) * 4 / 3)} }
+
+/* ---------- I2 (Fables F1): pages that open one by one, « Je relis » in three steps, La Fontaine's moral ---------- */
+.album-card.partial .album-cover{box-shadow:inset 0 0 0 3px #f3d78a}
+.album-pages{position:absolute;left:8px;right:46px;bottom:10px;z-index:1;display:flex;gap:3px;justify-content:center}
+.album-pages i{flex:1;max-width:14px;height:6px;border-radius:3px;background:#ffffffb0;box-shadow:0 1px 0 #0002}
+.album-pages i.on{background:#f3b93a}
+.alb-dots i.shut{background:none;box-shadow:inset 0 0 0 2px #e2d3b8}
+/* a page still to come: no picture, no words (nothing is told before its day) */
+.alb-art-locked{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#f3e8d3 0 14px,#efe2c8 14px 28px)}
+.alb-locked-badge{width:92px;height:92px;padding:18px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:0 4px 0 #e7d6b8;color:#c9932f}
+.alb-locked-badge .p-ico{width:56px;height:56px}
+.alb-soon{margin:0;font:700 clamp(28px,7vw,40px)/1.1 var(--display);color:#b48a3c}
+.alb-soon-note{margin:0;max-width:520px;font:500 16px/1.4 var(--display);color:#8a7a62;text-align:center}
+/* the lines she reads: the caption, then the page's other lines (fables 7-10) a little smaller */
+.alb-lines{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.alb-lines .alb-read{margin:0;padding:0 .2em;border-radius:.3em;transition:background .2s}
+.alb-read-more{font-size:clamp(28px,7.4vw,44px)!important}
+.alb-read.lit,.alb-read.lit-all{background:rgba(255,214,102,.55)}
+/* the check speaker stays locked until she has read alone (« J'ai essayé ») */
+.alb-check{position:relative}
+.alb-check[aria-disabled="true"]{opacity:.55}
+.alb-check-lock{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;padding:3px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:0 1px 0 #d5c7a6;color:#c9932f;display:grid;place-items:center}
+.alb-check-lock .p-ico{width:16px;height:16px}
+.alb-check.open .alb-check-lock{display:none}
+.alb-check.open{border-color:#d6b158;background:#fff4d2}
+.alb-check.nudge{animation:alb-nudge .45s}
+@keyframes alb-nudge{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+/* « Je relis »: three numbered steps, then « J'ai essayé » */
+.alb-rr{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.alb-rr-step{position:relative;width:60px;height:52px;border-radius:26px;border:2px solid #e4cfa7;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.alb-rr-step .p-ico{width:32px;height:32px}
+.alb-rr-step b{position:absolute;left:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:#c9932f;color:#fff;font:700 13px/22px var(--display);text-align:center}
+.alb-rr-step.on{border-color:#d6b158;background:#f3d78a}
+.alb-rr-step.done b{background:#5f9e45}
+.alb-rr-tried{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:4px 16px 4px 10px;border-radius:26px;border:0;background:#fff;box-shadow:0 3px 0 var(--edge);font:600 17px var(--display);color:#4b3a1c;cursor:pointer}
+.alb-rr-tried .p-ico{width:30px;height:30px}
+.alb-rr-tried:disabled{opacity:.45;cursor:default}
+.alb-rr-tried.p-ready{background:#f3d78a;box-shadow:0 3px 0 #d6b158}
+.alb-rr-tried[hidden]{display:none}
+.alb-has-rr .alb-art{max-width:min(860px,calc((100dvh - 380px) * 4 / 3))}
+/* La Fontaine's moral, his own words, on its own page before the question */
+.alb-moral-by{margin:0;font:600 15px var(--display);color:#8a6a3a;letter-spacing:.02em;text-transform:uppercase}
+.alb-moral-q{margin:0;max-width:640px;padding:12px 18px;border-left:6px solid #c9932f;border-radius:6px 16px 16px 6px;background:#fff8ec;
+  font:italic 500 clamp(19px,4.8vw,26px)/1.4 Georgia,'Times New Roman',serif;color:#4b3160}
+.alb-moral .alb-art-small{max-height:30dvh;max-width:calc(30dvh * 4 / 3)}
+.p-recap-page{z-index:5;cursor:pointer}
+@media (orientation:landscape) and (max-height:520px){
+  .alb-lines{align-items:flex-start}
+  .alb-read-more{font-size:clamp(24px,6vh,34px)!important}
+  .alb-rr{justify-content:flex-start;gap:8px}
+  .alb-rr-step{width:54px;height:46px}
+  .alb-rr-tried{min-height:46px}
+  .alb-has-rr .alb-art{max-width:calc((100dvh - 76px) * 4 / 3)}
+  .alb-moral .alb-art-small{max-height:calc(100dvh - 80px);max-width:calc((100dvh - 80px) * 4 / 3)}
+  .alb-moral-by,.alb-soon,.alb-soon-note{text-align:left}
+  .alb-moral-q{font-size:clamp(17px,4.4vh,22px)}
+}
+@media (min-width:900px) and (min-height:700px){ .alb-has-rr .alb-art{max-width:min(760px,calc((100dvh - 440px) * 4 / 3))} }
+@media print{
+  body.printing-album .alb-moral-q{font-size:15pt;margin:6mm auto 0;background:none}
+  body.printing-album .alb-moral-by{font-size:10pt;margin-top:4mm}
+  body.printing-album .alb-moral .alb-art-small{max-height:80mm}
+}
+@media (prefers-reduced-motion:reduce){ .alb-check.nudge{animation:none} }
+.alb-lines.alb-long .alb-read{font-size:clamp(36px,9vw,50px)}
+.alb-lines.alb-long .alb-read-more{font-size:clamp(28px,7vw,40px)!important}
+.alb-has-rr .alb-told{min-height:84px}
+@media (min-width:900px) and (min-height:700px){ .alb-has-rr .alb-told{min-height:104px} }
+@media (orientation:landscape) and (max-height:520px){ .alb-lines.alb-long .alb-read{font-size:clamp(34px,7.4vh,40px)} .alb-has-rr .alb-told{min-height:60px} }

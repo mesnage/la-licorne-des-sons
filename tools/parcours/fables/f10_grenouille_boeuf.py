@@ -81,118 +81,154 @@ ALBUM_PLAN = [
 # the « œu = eu » note (owner, 4 Dec): content_w5_w7.NOTES[92] + segment.SKILL_DAY['oe_u'] = 92.
 EPISODES = {
  91: dict(
-    title="La grenouille et le bœuf",
+    title="Au bord de l'étang",
     hook="La dernière page s'envole jusqu'à l'étang de la prairie : qui vit là ?",
     frame="L'eau de l'étang brille au soleil. Tu aides Paillette à réveiller le Lumi de la page ?",
-    story=("La dernière page navigue sur l'étang comme une barque. Une petite grenouille en saute et coasse. Elle "
-           "regarde un bœuf qui broute dans le pré : il est immense ! Près de lui, Paillette et la cuisinière, une "
-           "recette à la main, ont l'air toutes petites."),
-    coda="Le mot « main » s'allume, et son Lumi chante : /in/ !",
-    q="Qui la grenouille regarde-t-elle ?", a='un bœuf', foils=['un lapin', 'la cuisinière'],
-    qtype='literal', pics={'a': '🐂', 'foils': ['🐇', '👩‍🍳']},
-    read=['La grenouille est petite.'],
-    variants={'La grenouille est petite.': ['La grenouille est partie.', 'La citrouille est petite.']}),
+    story=("La dernière page tombe au bord de l'étang. Une petite grenouille en saute : la grenouille "
+           'est petite comme un grain de raisin ! Elle regarde un bœuf qui broute dans le pré : il est'
+           " immense ! Paillette, à côté de lui, a l'air toute petite, elle aussi."),
+    coda="Le mot « grain » s'allume, et son Lumi chante : /in/ !",
+    q='Qui la grenouille regarde-t-elle ?',
+    a='un bœuf',
+    foils=['un lapin', 'un corbeau'],
+    qtype='literal',
+    pics={'a': '🐂', 'foils': ['🐇', '🐦']},
+    vocab=('brouter', "manger l'herbe du pré, comme la vache, la chèvre ou le bœuf", '🐄'),
+    read=['La grenouille est petite comme un grain.'],
+    variants={'La grenouille est petite comme un grain.': ['La grenouille est petite comme un train.', 'La citrouille est petite comme un grain.']}),
  92: dict(
-    title="Grande comme le bœuf",
-    hook="La grenouille regarde le bœuf : de quoi rêve-t-elle ?",
-    frame="Elle se met sur la pointe des pattes. Tu aides Paillette à trouver le Lumi ?",
-    story=("« Moi aussi, je veux être grande comme lui ! » La grenouille escalade une pierre, tremble… et renverse le "
-           "seau de la jardinière, qui arrose Paillette : plouf ! Elle veut être grande comme le bœuf, si grande qu'elle "
-           "toucherait le ciel."),
+    title='Le rêve de la grenouille',
+    hook='La grenouille regarde le bœuf : de quoi rêve-t-elle ?',
+    frame='Elle se met sur la pointe des pattes. Tu aides Paillette à trouver le Lumi ?',
+    story=('« Moi aussi, je veux être grande comme lui ! » La grenouille escalade une pierre et '
+           "renverse un seau d'eau sur Paillette : plouf ! Elle tremble : elle veut être grande comme "
+           "le bœuf, si grande qu'elle toucherait le ciel."),
     coda="Le mot « tremble » s'allume, et son Lumi chante : /an/ !",
-    q="Que veut la grenouille ?", a='être grande comme le bœuf', foils=['un seau plein d\'eau', 'dormir sur une pierre'],
-    qtype='literal', pics={'a': '🐂', 'foils': ['🪣', '🪨']},
-    # the first line that reads « bœuf »: the « œu = eu » note is shown before it (content_w5_w7.NOTES[92])
-    read=['Elle veut être grande comme le bœuf.'],
-    variants={'Elle veut être grande comme le bœuf.': ['Elle veut être blonde comme le bœuf.', 'Elle peut être grande comme le bœuf.']}),
+    q='Que veut la grenouille ?',
+    a='être grande comme le bœuf',
+    foils=["un seau plein d'eau", 'dormir sur une pierre'],
+    qtype='literal',
+    pics={'a': '🐂', 'foils': ['🪣', '🪨']},
+    read=['Elle tremble : elle veut être grande comme le bœuf.'],
+    variants={'Elle tremble : elle veut être grande comme le bœuf.': ['Elle tremble : elle veut être grande comme le bouc.', 'Elle tremble : elle veut être grosse comme le bœuf.']}),
  93: dict(
-    title="Elle gonfle",
-    hook="La grenouille a une idée pour devenir aussi grosse que le bœuf !",
-    frame="Respire bien fort avec elle. Tu aides Paillette ?",
-    story=("La grenouille prend une grande inspiration. Elle gonfle ses joues, son ventre, son dos ! Le bœuf, un "
-           "bandage à la patte et une médaille au cou, la regarde sans comprendre. La jardinière en renverse presque "
-           "son panier. Elle gonfle, gonfle… Paillette retient son souffle."),
-    q="Pourquoi la grenouille gonfle-t-elle ?", a='pour ressembler au bœuf', foils=['elle a mal au ventre', 'pour faire peur'],
-    qtype='inference', pics={'a': '🐂', 'foils': ['🤢', '👻']},
+    title='Elle gonfle',
+    hook='La grenouille a une idée pour devenir aussi grosse que le bœuf !',
+    frame='Respire bien fort avec elle. Tu aides Paillette ?',
+    story=('La grenouille prend une grande inspiration. Elle se gonfle : ses joues, son ventre, son '
+           'dos ! Le bœuf broute et la regarde sans comprendre. Au loin, le train passe : tchou ! Elle'
+           ' gonfle, gonfle… Paillette retient son souffle.'),
+    q='Pourquoi la grenouille gonfle-t-elle ?',
+    a='pour ressembler au bœuf',
+    foils=['elle a mal au ventre', 'pour faire peur'],
+    qtype='inference',
+    pics={'a': '🐂', 'foils': ['🤢', '👻']},
+    vocab=('se gonfler', "devenir tout gros en se remplissant d'air, comme un ballon", '🎈'),
     read=['Elle gonfle.'],
     variants={'Elle gonfle.': ['Elle gronde.', 'Elle souffle.']}),
  94: dict(
-    title="Regarde, ma sœur !",
-    hook="La grenouille a gonflé : est-elle aussi grosse que le bœuf ?",
-    frame="Sa petite sœur la regarde. Tu aides Paillette à trouver le Lumi ?",
-    story=("« Regarde, ma sœur ! Suis-je grosse comme le bœuf ? » Sa petite sœur, qui joue une partie de saute-mouton, "
-           "reste immobile, puis répond : « Non. » Paillette prend une photo magnifique, clic ! Le bœuf, avec son "
-           "bandage, mâche tranquillement."),
+    title='Regarde, ma sœur !',
+    hook='La grenouille a gonflé : est-elle aussi grosse que le bœuf ?',
+    frame='Sa petite sœur la regarde. Tu aides Paillette à trouver le Lumi ?',
+    story=('« Regarde, ma sœur ! Suis-je grosse comme le bœuf ? » Sa petite sœur reste immobile, puis '
+           'répond : « Non. » Paillette prend une photo, clic ! « Regarde la photo, ma sœur ! » Le '
+           'bœuf, lui, broute tranquillement.'),
     coda="Le mot « photo » s'allume, et son Lumi chante : /f/ !",
-    q="Que répond la sœur ?", a='elle dit non', foils=['elle dit oui', 'elle chante'],
-    qtype='literal', pics={'a': '🙅', 'foils': ['🙆', '🎶']},
-    read=['Elle est grosse ?'],
-    variants={'Elle est grosse ?': ['Elle est grise ?', 'Elle est grande ?']}),
+    q='Que répond la sœur ?',
+    a='elle dit non',
+    foils=['elle dit oui', 'elle chante'],
+    qtype='literal',
+    pics={'a': '🙅', 'foils': ['🙆', '🎶']},
+    read=['Regarde la photo, ma sœur !'],
+    variants={'Regarde la photo, ma sœur !': ['Regarde la moto, ma sœur !', 'Regarde la photo, ma fleur !']}),
  95: dict(
-    title="Pas du tout !",
-    hook="La grenouille gonfle encore : cette fois, est-elle assez grosse ?",
-    frame="Elle est toute ronde. Tu aides Paillette à trouver le Lumi ?",
-    story=("« Et maintenant ? » Sa sœur remue la tête : « Non, pas du tout ! » Alors la grenouille gonfle encore. Au "
-           "loin, le bœuf s'ennuie, immobile, son bandage à la patte. Paillette s'inquiète : ça ne peut pas durer !"),
+    title='Pas du tout !',
+    hook='La grenouille gonfle encore : cette fois, est-elle assez grosse ?',
+    frame='Elle est toute ronde. Tu aides Paillette à trouver le Lumi ?',
+    story=('« Et maintenant ? » Sa sœur remue la tête : « Non, pas du tout ! » Elle est moins grosse '
+           "que le bœuf. Au loin, le bœuf broute, immobile. Paillette s'inquiète. Alors la grenouille "
+           'gonfle encore, encore… ça ne peut pas durer !'),
     coda="Le mot « loin » s'allume, et son Lumi chante : {loin} !",
-    q="Pourquoi la grenouille gonfle-t-elle encore ?", a='elle se trouve trop petite', foils=['elle a froid', 'elle veut chanter'],
-    qtype='inference', pics={'a': '🤏', 'foils': ['🥶', '🎤']},
-    read=['Non, pas du tout !'],
-    variants={'Non, pas du tout !': ['Non, pas du jus !', 'Non, pas du loup !']}),
+    q='Pourquoi la grenouille gonfle-t-elle encore ?',
+    a='elle se trouve trop petite',
+    foils=['elle a froid', 'elle veut chanter'],
+    qtype='inference',
+    pics={'a': '🤏', 'foils': ['🥶', '🎤']},
+    read=['Non, pas du tout !', 'Elle est moins grosse que le bœuf.'],
+    variants={'Non, pas du tout !': ['Non, pas du jus !', 'Non, pas du loup !'], 'Elle est moins grosse que le bœuf.': ['Elle est moins grosse que le bouc.', 'Elle est moins grande que le bœuf.']}),
  96: dict(
-    title="Les grenouilles chantent",
+    title='Les grenouilles chantent',
     hook="La grenouille est ronde comme un ballon : qui va l'arrêter ?",
     frame="Toutes les grenouilles sortent de l'eau. Tu aides Paillette à trouver le Lumi ?",
-    story=("Les grenouilles de l'étang chantent pour l'arrêter : « Arrête ! » Mais elle gonfle, gonfle, ronde comme un "
-           "ballon. La cuisinière renverse son panier, les libellules tourbillonnent comme au bal, et le bœuf en perd "
-           "sa médaille. Paillette se cache les yeux."),
+    story=("Les grenouilles de l'étang chantent pour l'arrêter : « Arrête ! » Mais elle gonfle, "
+           "gonfle, ronde comme un ballon. Les libellules tourbillonnent autour d'elle, et le bœuf "
+           'arrête de brouter. Paillette se cache les yeux. Elle gonfle encore…'),
     coda="Le mot « chantent » s'allume, et son Lumi chante : {chantent} !",
-    q="Pourquoi les grenouilles chantent-elles ?", a="pour qu'elle s'arrête", foils=['pour faire la fête', 'pour appeler la pluie'],
-    qtype='inference', pics={'a': '✋', 'foils': ['🎉', '🌧️']},
+    q='Pourquoi les grenouilles chantent-elles ?',
+    a="pour qu'elle s'arrête",
+    foils=['pour faire la fête', 'pour appeler la pluie'],
+    qtype='inference',
+    pics={'a': '✋', 'foils': ['🎉', '🌧️']},
     read=['Les grenouilles chantent+.'],
     variants={'Les grenouilles chantent+.': ['Les grenouilles dansent.', 'Les grenouilles mangent.']}),
  97: dict(
-    title="Elle vole dans le ciel",
-    hook="La grenouille a beaucoup trop gonflé : que va-t-il lui arriver ?",
-    frame="Accroche-toi bien ! Tu aides Paillette ?",
-    story=("Pfffuit ! L'air sort d'un coup. La grenouille se dégonfle, file comme un ballon et tourbillonne : elle vole "
-           "dans le ciel ! Puis plouf, elle retombe dans l'étang, plate comme une enveloppe. Une averse arrose la "
-           "cuisinière. Sa sœur remue la patte : ouf, elle va bien !"),
-    q="Pourquoi la grenouille vole-t-elle dans le ciel ?", a="l'air sort d'un coup", foils=["un oiseau l'emporte", 'elle a des ailes'],
-    qtype='inference', pics={'a': '🎈', 'foils': ['🦅', '🪽']},
-    read=['Elle vole dans le ciel.'],
-    variants={'Elle vole dans le ciel.': ['Elle roule dans le ciel.', 'Elle vole dans le lit.']}),
+    title='Elle vole dans le ciel',
+    hook='La grenouille a beaucoup trop gonflé : que va-t-il lui arriver ?',
+    frame='Accroche-toi bien ! Tu aides Paillette ?',
+    story=("Pfffuit ! L'air sort d'un coup. La grenouille se dégonfle, file comme un ballon et "
+           'tourbillonne : la grenouille vole dans le ciel ! Paillette crie. Puis plouf, elle retombe '
+           "dans l'étang, légère comme une feuille. Sa sœur l'aide à se relever : ouf, elle va bien !"),
+    q='Pourquoi la grenouille vole-t-elle dans le ciel ?',
+    a="l'air sort d'un coup",
+    foils=["un oiseau l'emporte", 'elle a des ailes'],
+    qtype='inference',
+    pics={'a': '🎈', 'foils': ['🦅', '🪶']},
+    vocab=('se dégonfler', 'perdre son air et redevenir petit, comme un ballon qui se vide', '💨'),
+    read=['La grenouille vole dans le ciel.'],
+    variants={'La grenouille vole dans le ciel.': ['La grenouille vole dans le miel.', 'La citrouille vole dans le ciel.']}),
  98: dict(
     title="Petite, et c'est bien",
     hook="La grenouille est retombée dans l'étang : comment se sent-elle ?",
-    frame="Toute la prairie la regarde. Tu aides Paillette ?",
-    story=("La grenouille sort de l'eau dans un petit jet d'eau. Elle a retrouvé sa taille et remue ses pattes, toute "
-           "légère. Le bœuf lui fait un clin d'œil. Lili le lièvre et Lola la tortue, la gagnante de l'anneau, applaudissent. Elle est petite, et "
-           "c'est bien ! Paillette rapporte la page."),
-    q="Comment se sent la grenouille à la fin ?", a='heureuse et légère', foils=['triste et fâchée', 'très fatiguée'],
-    qtype='inference', pics={'a': '😊', 'foils': ['😠', '😴']},
-    read=["Elle est petite, et c'est bien."],
-    variants={"Elle est petite, et c'est bien.": ["Elle est partie, et c'est bien.", "Elle est petite, et c'est rien."]}),
+    frame='Toute la prairie la regarde. Tu aides Paillette ?',
+    story=("La grenouille sort de l'eau, toute dégonflée. Elle a retrouvé sa taille et remue ses "
+           "pattes, toute légère. Elle n'est pas honteuse : la grenouille est petite, et c'est bien ! "
+           "Le bœuf lui fait un clin d'œil. Lili et Lola applaudissent. Paillette rapporte la page."),
+    q='Comment se sent la grenouille à la fin ?',
+    a='heureuse et légère',
+    foils=['triste et fâchée', 'très fatiguée'],
+    qtype='inference',
+    pics={'a': '😊', 'foils': ['😠', '😴']},
+    read=["La grenouille est petite, et c'est bien."],
+    variants={"La grenouille est petite, et c'est bien.": ["La grenouille est petite, et c'est rien.", "La grenouille est partie, et c'est bien."]}),
  99: dict(
-    title="Le défi de la reine",
-    hook="Au château, la reine attend Paillette avec les pages du Grand Livre !",
-    frame="Pour ranger les pages, il faut lire des mots tout neufs. Tu aides Paillette ?",
-    story=("Paillette arrive au château avec l'enveloppe des pages rapportées. La reine, en robe de bal, gardienne du Grand "
-           "Livre, lance un défi : pour les ranger, il faut lire des mots tout neufs. Paillette reste immobile… Elle a lu tant "
-           "d'histoires qu'elle mélange tous ses mots de licorne ! Elle se tourne vers toi."),
-    q='Pourquoi Paillette a-t-elle besoin de toi ?', a='elle mélange les mots', foils=['elle a perdu la clé', 'elle a sommeil'],
-    qtype='inference', pics={'a': '🔀', 'foils': ['🔑', '😴']}),
+    title='Le défi de la reine',
+    hook='Au château, la reine attend Paillette avec les pages du Grand Livre !',
+    frame='Pour ranger les pages, il faut lire des mots tout neufs. Tu aides Paillette ?',
+    story=('Paillette arrive au château avec les pages rapportées. La reine, qui garde le Grand Livre,'
+           ' lance un défi : pour les ranger, il faut lire des mots tout neufs. Paillette reste '
+           "immobile, un peu honteuse : elle a lu tant d'histoires qu'elle mélange tous ses mots de "
+           'licorne ! Elle se tourne vers toi.'),
+    q='Pourquoi Paillette a-t-elle besoin de toi ?',
+    a='elle mélange les mots',
+    foils=['elle a perdu la clé', 'elle a sommeil'],
+    qtype='inference',
+    pics={'a': '🔀', 'foils': ['🔑', '😴']}),
  100: dict(
-    title="Toutes les fables dans le Grand Livre",
+    title='Toutes les fables dans le Grand Livre',
     hook="Aujourd'hui, Paillette et Momo rangent les dix pages dans le Grand Livre !",
-    frame="Toutes les histoires attendent. Tu lis le livre avec eux ?",
-    story=("La reine, gardienne du Grand Livre, ouvre l'enveloppe. Momo place les pages rapportées dans le livre. Une "
-           "lumière jaillit, pleine d'étincelles ! Les Lumis tourbillonnent, et chaque chapitre brille : Lili et Lola, le "
-           "corbeau, la cigogne, la grenouille… C'est toi qui as relevé le défi avec Paillette !"),
-    q='Qui a relevé le défi ?', a='toi', foils=['le roi', 'le renard'],
-    qtype='literal', pics={'a': '🫵', 'foils': ['🤴', '🦊']},
-    home=("Fête de fin : ouvrez l'album « La Grenouille et le Bœuf » (Ma bibliothèque), puis le livre 7. Elle lit les "
-          "phrases en gros à toute la famille. Ensuite, chacun raconte sa fable préférée du Grand Livre.")),
+    frame='Toutes les histoires attendent. Tu lis le livre avec eux ?',
+    story=('La reine ouvre le Grand Livre. Momo y place les pages rapportées. Une lumière jaillit ! '
+           'Chaque page brille : Lili et Lola, Nina et Fifi, Loulou et Filou, le lion et Ratou, Maître'
+           " Renard et le corbeau, le chêne déraciné, la cigogne, la grenouille dégonflée… C'est toi "
+           'qui as relevé le défi avec Paillette !'),
+    q='Qui a relevé le défi ?',
+    a='toi',
+    foils=['le roi', 'le renard'],
+    qtype='literal',
+    pics={'a': '🧒', 'foils': ['🤴', '🦊']},
+    home=("Fête de fin : ouvrez l'album « La Grenouille et le Bœuf » (Ma bibliothèque), puis le livre "
+          '7. Elle lit les phrases en gros à toute la famille. Ensuite, chacun raconte sa fable '
+          'préférée du Grand Livre.')),
 }
 
 LATER = {}
@@ -202,16 +238,22 @@ ALBUM = dict(
     intro=("La Grenouille qui veut se faire aussi grosse que le Bœuf. Une histoire d'après Jean de La Fontaine, le vieux "
            "conteur des animaux."),
     pages=[
-        dict(art='p1', caption='La grenouille est petite.', episodes=[91], note="L'étang ; la petite grenouille ; le bœuf immense dans le pré."),
-        dict(art='p2', caption='Elle veut être grande comme le bœuf.', episodes=[92], note="La grenouille sur une pierre, sur la pointe des pattes, face au bœuf."),
-        dict(art='p3', caption='Elle gonfle.', episodes=[93, 94], note="Elle gonfle ; sa petite sœur secoue la tête ; Paillette prend une photo."),
-        dict(art='p4', caption='Non, pas du tout !', episodes=[95, 96], note="Ronde comme un ballon ; les grenouilles chantent ; le bœuf s'ennuie."),
-        dict(art='p5', caption='Elle vole dans le ciel.', episodes=[97], note="Pfffuit ! la grenouille file dans le ciel comme un ballon."),
-        dict(art='p6', caption="Elle est petite, et c'est bien.", episodes=[98], note="De retour dans l'étang ; le bœuf fait un clin d'œil ; Lili et Lola applaudissent."),
-        dict(art='p7', caption='Le Grand Livre est sur la table.', episodes=[99, 100], note="Au château, le Grand Livre ouvert brille ; Paillette et Momo y rangent les pages."),
+        dict(art='p1', caption='La grenouille est petite comme un grain.', episodes=[91], note="L'étang ; la petite grenouille ; le bœuf immense dans le pré."),
+        dict(art='p2', caption='Elle tremble : elle veut être grande comme le bœuf.', episodes=[92], note='La grenouille sur une pierre, sur la pointe des pattes, face au bœuf.', hint=92),
+        dict(art='p3', caption='Elle gonfle.', more=['Regarde la photo, ma sœur !'], episodes=[93, 94], note='Elle gonfle ; sa petite sœur secoue la tête ; Paillette prend une photo.', short=('La grenouille prend une grande inspiration et se gonfle. « Regarde, ma sœur ! Suis-je '
+               'grosse comme le bœuf ? » Sa petite sœur répond : « Non. »')),
+        dict(art='p4', caption='Non, pas du tout !', more=['Elle est moins grosse que le bœuf.'], episodes=[95, 96], note="Ronde comme un ballon ; les grenouilles chantent ; le bœuf s'ennuie.", short=('« Et maintenant ? » « Non, pas du tout ! » Alors la grenouille gonfle encore. Les '
+               "grenouilles de l'étang chantent : « Arrête ! » Mais elle gonfle, ronde comme un "
+               'ballon.')),
+        dict(art='p5', caption='La grenouille vole dans le ciel.', episodes=[97], note="Pfffuit ! la grenouille file dans le ciel comme un ballon."),
+        dict(art='p6', caption="La grenouille est petite, et c'est bien.", episodes=[98], note="De retour dans l'étang ; le bœuf fait un clin d'œil ; Lili et Lola applaudissent.", short=("La grenouille sort de l'eau, toute dégonflée. Elle a retrouvé sa taille, toute légère."
+               " Elle est petite, et c'est bien !")),
+        dict(art='p7', caption='Le Grand Livre est sur la table.', episodes=[99, 100], note='Au château, le Grand Livre ouvert brille ; Paillette et Momo y rangent les pages.', short=('Au château, Paillette et Momo rangent les pages dans le Grand Livre. Une lumière '
+               "jaillit, et chaque page brille : c'est toi qui as relevé le défi !")),
     ],
-    question=("Et toi, qu'en penses-tu ? Pourquoi la grenouille voulait-elle être aussi grosse que le bœuf ? Et toi, tu "
-              "aimes ta taille ?"),
+    # Fables F1 (lead's decision for the owner, editor r1 P6): the fable is about envy, not about one's body
+    question=("Et toi, qu'en penses-tu ? Pourquoi la grenouille voulait-elle être aussi grosse que le bœuf ? As-tu "
+              "déjà voulu être comme quelqu'un d'autre ?"),
     bedtime_end="C'est la fin de l'histoire, et la fin du Grand Livre. Bonne nuit !",
 )
 
@@ -240,5 +282,10 @@ Tout marquis veut avoir des pages.""",
     moral="Le monde est plein de gens qui ne sont pas plus sages.",
     checked="4 Dec 2026, line by line against LiederNet (text 5700) and a school transcription (collège de Pontchâteau): same words in all 14 lines (the school sheet adds « en » in line 10)",
 )
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote='Le monde est plein de gens qui ne sont pas plus sages', tail='…')
+
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

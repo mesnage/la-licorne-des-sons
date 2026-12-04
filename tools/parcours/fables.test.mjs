@@ -44,7 +44,7 @@ test('the swap changes only the told layer, and comes back exactly', () => {
     for (const k of READ_FIELDS) assert.deepEqual(c.missions[d - 1][k], plain[d - 1][k], `M${d} ${k} is read by the child: unchanged`);
     assert.equal(c.missions[d - 1].model?.t, plain[d - 1].model?.t, `M${d} model unchanged`);
   }
-  assert.equal(c.missions[0].title, 'Lili et Lola');
+  assert.equal(c.missions[0].title, 'La page de la prairie');   // Fables F1: the title no longer names the answer
   assert.match(c.missions[9].narr.t, /Lola arrive la première/);
   assert.match(c.missions[12].narr.t, /Lili le lièvre/, 'M13: Lili is the hare in the fable layer');
   assert.ok(!/coccinelle/.test(JSON.stringify(c.missions.slice(0, 13).map(m => [m.narr, m.hook, m.q, m.options]))), 'no ladybird called Lili in 1-13');
@@ -201,8 +201,11 @@ test('every written fable: the original is never played by itself (not in the to
   for (const f of content.fables) {
     const list = bedtime(f).filter(x => typeof x === 'string');
     assert.ok(!list.includes(f.original.a) && !albumKeys(f).has(f.original.a) && !fableKeys(f).has(f.original.a), f.id);
-    const told = JSON.stringify(Object.values(f.episodes)) + JSON.stringify(f.album);
-    assert.ok(!told.includes(f.original.moral), `${f.id}: the moral is not told`);
+    // owner (4 Dec, F1): the moral is told once, quoted exactly, in its own clip (episode.moral / album.moral), never
+    // inside an episode's tale or the album's other texts
+    const strip = x => { const { moral, ...rest } = x; return rest; };
+    const told = JSON.stringify(Object.values(f.episodes).map(e => ({ ...strip(e), narr: e.narr.a.slice(0, -1) }))) + JSON.stringify(strip(f.album));
+    assert.ok(!told.includes(f.original.moral), `${f.id}: the moral is not told elsewhere`);
     for (const d of Object.keys(f.episodes).map(Number)) assert.ok(d >= f.days[0] && d <= f.days[1], `${f.id} episode ${d}`);
   }
 });

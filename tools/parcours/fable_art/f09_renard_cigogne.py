@@ -117,40 +117,72 @@ def cape(x, y, s=1.0, rot=0):
              '<path d="M-70-20C-80 10-60 30-40 26C-10 30 40 26 74-24C40-8-30-6-70-20Z" fill="#7b4fb0"/>', x, y, s, rot=rot)
 
 
+
+# UI F1 (editor r1 P11, design r1): two homes the child tells apart at once, and a calmer room behind the white stork:
+# the fox's house has a warm terracotta wall with beams (his fireplace on p1), the stork's a pale water-green wall with
+# her shelf of long-necked vases. The wall covers the busy top of the painted room; its floor stays painted.
+def fox_room(y=520):
+    return (f'<rect x="0" y="0" width="1200" height="{y}" fill="#e7b07a"/>'
+            + ''.join(f'<rect x="{x}" y="0" width="34" height="{y}" fill="#b9784a" opacity=".55"/>' for x in (120, 560, 1000))
+            + f'<rect x="0" y="40" width="1200" height="30" fill="#b9784a" opacity=".55"/>'
+            + f'<rect x="0" y="{y - 26}" width="1200" height="26" fill="#9c6038"/>'
+            + '<rect x="700" y="110" width="150" height="120" rx="10" fill="#fff3dc" stroke="#9c6038" stroke-width="10"/>'
+            + '<path d="M730 210l30-50 30 30 20-20 20 40z" fill="#e07b39"/>')
+
+
+def stork_room(y=520):
+    shelf = ''.join(vase(x, 250, .45) for x in (760, 860, 960, 1060))
+    return (f'<rect x="0" y="0" width="1200" height="{y}" fill="#cfe5df"/>'
+            + ''.join(f'<path d="M{x} 0V{y}" stroke="#b5d3cb" stroke-width="18"/>' for x in range(60, 1200, 120))
+            + f'<rect x="0" y="{y - 26}" width="1200" height="26" fill="#8fb5aa"/>'
+            + '<rect x="700" y="250" width="420" height="20" rx="6" fill="#9c7048"/>' + shelf
+            + '<path d="M150 90h200v170H150z" fill="#fffdf4" stroke="#8fb5aa" stroke-width="10"/><path d="M250 120v170M150 205h200" stroke="#8fb5aa" stroke-width="6"/>')
+
+
 # ─────────────────────────────── the pages ───────────────────────────────
 VASE_DX = 148   # vase(x + VASE_DX × k, 880, k) receives the beak of stork('peck') standing at (x, 880, 1.07 × k)
 
 PAGES = {
     # 81 the fox's house: the fire and its dancing sparks; he holds his invitation; Paillette watches
-    'p1': page(fireplace(330, 860, 1.2) + g(fox('proud'), 760, 870, 1.45) + invitation(900, 600, 1.1, rot=12)
+    'p1': page(fox_room() + fireplace(330, 860, 1.2) + g(fox('proud'), 760, 870, 1.45) + invitation(900, 600, 1.1, rot=12)
                + paillette(1080, 880, .95, flip=True)),
     # 82-83 toc, toc: the stork's beak on the flat plate; the fox laps up his soup; Momo and Paillette look on
-    'p2': page(cloth(580, 850, 720) + plate(770, 842) + plate(400, 846)
+    'p2': page(fox_room() + cloth(580, 850, 720) + plate(770, 842) + plate(400, 846)
                + g(stork('tap'), 576, 880, 1.1) + g(fox('lap', mood='shut'), 270, 880, 1.15)
                + momo(1000, 880, 1.6, flip=True, frown=True) + paillette(1120, 880, .85, flip=True)),
     # 84-85 Lundi : the fox, his cape on inside out, goes to the stork's; Paillette and Momo follow him
     'p3': page(g(fox('walk', mood='smug'), 560, 860, 1.25) + cape(520, 770, 1.3) + g(stork('stand'), 1000, 870, 1.1, flip=True)
                + invitation(860, 560, .9, rot=-8) + paillette(170, 880, .95) + momo(330, 880, 1.4)),
     # 86 the vase with a long neck; the stork dips her beak in; the fox stares, his mouth open
-    'p4': page(cloth(600, 860, 640) + g(stork('peck'), 470, 880, 1.07) + vase(470 + VASE_DX, 880, 1.0)
+    'p4': page(stork_room() + cloth(600, 860, 640) + g(stork('peck'), 470, 880, 1.07) + vase(470 + VASE_DX, 880, 1.0)
                + g(fox('sit', mood='wide'), 1000, 880, 1.25, flip=True) + sparkle(620, 560, 1.0) + sparkle(560, 610, .7)),
     # 87 the fox's nose stuck in the vase; the stork pretends not to see; Paillette giggles
-    'p5': page(g(fox('stuck'), 600, 880, 1.35) + vase(600, 424, 1.05, rot=180)
+    'p5': page(stork_room() + g(fox('stuck'), 600, 880, 1.35) + vase(600, 424, 1.05, rot=180)
                + g(stork('happy'), 250, 870, 1.15) + paillette(1020, 880, 1.05, flip=True)
                + '<path d="M500 420l-24-16M490 470l-30 0M700 420l24-16M710 470l30 0" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'),
-    # 88-89 the fox goes home, tail down, all red; a beehive by the way; Paillette watches him go
-    'p6': page(g(fox('sad', red=True), 640, 860, 1.25) + hive(1030, 870, 1.1) + paillette(180, 880, .95)),
-    # 90 the next day: a plate and a vase; each one eats in their own way; Paillette snuggles up to Momo
-    'p7': page(cloth(580, 856, 760) + plate(400, 846) + flowers(540, 850, .8)
-               + g(stork('peck'), 620, 880, 1.07) + vase(620 + VASE_DX, 880, 1.0) + g(fox('lap', mood='shut'), 270, 880, 1.15)
-               + momo(1040, 880, 1.5, flip=True) + paillette(1130, 880, .8, flip=True)),
+    # 88-89 (Fables F1): the fox squirms in front of the vase in the stork's house, his ears hot, all red; he understands
+    # the trick; the stork has finished her dinner; the bees of the hive outside buzz as if they laughed
+    'p6': page(stork_room() + cloth(600, 860, 640) + vase(560, 880, 1.0) + g(fox('sit', mood='vexed', red=True), 360, 880, 1.3)
+               + '<path d="M366 548l-18-24M398 532l-4-28M430 546l14-22" stroke="#e8505b" stroke-width="6" stroke-linecap="round"/>'
+               + g(stork('happy'), 930, 870, 1.05, flip=True) + hive(1110, 880, .55) + paillette(150, 880, .8)),
+    # 90 (Fables F1, faithful end): the next day Maître Renard goes home ashamed, tail tucked and ear low, without a word;
+    # at her door the stork watches him go; Paillette snuggles up to Momo. No table, no plate-and-vase reconciliation.
+    'p7': page('<rect x="0" y="0" width="1200" height="900" fill="#1d2a52" opacity=".08"/>'
+               + '<path d="M40 520L170 420L300 520V860H40Z" fill="#e7b07a" stroke="#9c6038" stroke-opacity=".5" stroke-width="4"/>'
+               + '<path d="M20 530L170 400L320 530" fill="none" stroke="#9c6038" stroke-width="18" stroke-linejoin="round"/>'
+               + '<rect x="135" y="700" width="70" height="160" rx="30" fill="#7a4a2a"/><rect x="70" y="580" width="60" height="56" rx="6" fill="#fff3dc" stroke="#9c6038" stroke-width="6"/><rect x="230" y="580" width="60" height="56" rx="6" fill="#fff3dc" stroke="#9c6038" stroke-width="6"/>'
+               + '<path d="M900 860V470h260v390" fill="#cfe5df" stroke="#8fb5aa" stroke-width="10"/>'
+               + '<rect x="960" y="620" width="110" height="240" rx="50" fill="#fffdf4" stroke="#8fb5aa" stroke-width="8"/>'
+               + vase(1120, 860, .4) + g(stork('stand'), 1000, 870, 1.0, flip=True)
+               + g(fox('sad', red=True), 560, 860, 1.2, flip=True)
+               + momo(760, 880, 1.25, flip=True) + paillette(860, 880, .75, flip=True)),
     # the cast, for the cover: the fox and the stork at their tablecloth, a plate and a vase
-    'cast': page(cloth(600, 856, 620) + plate(420, 846) + g(stork('peck'), 640, 880, 1.07) + vase(640 + VASE_DX, 880, 1.0)
-                 + g(fox('proud'), 230, 870, 1.45)),
+    'cast': page(stork_room() + cloth(520, 856, 620) + plate(360, 846) + g(stork('peck'), 540, 880, 1.07) + vase(540 + VASE_DX, 880, 1.0)
+                 + g(fox('proud'), 190, 870, 1.45)),
 }
 
 ART = {
-    'thumb': (100, 221, 1040, 900),
+    'thumb': (40, 221, 980, 900),
     'cover': {'bg': 'assets/storybook/peluches.webp', 'x': 0, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': 'assets/storybook/peluches.webp', 'x': 0, 'fg': _D + 'p1.svg'},
@@ -158,7 +190,7 @@ ART = {
         'p3': {'bg': 'assets/storybook/peluches.webp', 'x': 0, 'fg': _D + 'p3.svg'},
         'p4': {'bg': 'assets/storybook/peluches.webp', 'x': 4, 'fg': _D + 'p4.svg'},
         'p5': {'bg': 'assets/storybook/peluches.webp', 'x': 6, 'fg': _D + 'p5.svg'},
-        'p6': {'bg': 'assets/storybook/peluches.webp', 'x': 98, 'fg': _D + 'p6.svg'},
+        'p6': {'bg': 'assets/storybook/peluches.webp', 'x': 0, 'fg': _D + 'p6.svg'},
         'p7': {'bg': 'assets/storybook/peluches.webp', 'x': 0, 'fg': _D + 'p7.svg'},
     },
 }

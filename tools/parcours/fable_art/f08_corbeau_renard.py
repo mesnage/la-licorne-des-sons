@@ -176,12 +176,12 @@ PAGES = {
                + paillette(560, 880, 1.1, flip=True) + tufts(560, 885, 200, 12)),
     # the cast, for the cover: the crow with the cheese on a branch, the fox looking up at him
     'cast': page(perch_tree(250, 900, 1.2) + g(crow('perch', cheese_in_beak=True), 250 + 196, 336, 1.5)
-                 + g(fox('sit'), 760, 860, 1.6) + tufts(760, 865, 300, 13)),
+                 + g(fox('sit'), 580, 860, 1.6) + tufts(580, 865, 300, 13)),
 }
 
 ART = {
     # the part of the cover the map's chapter card shows (360:260)
-    'thumb': (180, 120, 1060, 755),
+    'thumb': (120, 150, 1080, 843),
     'cover': {'bg': 'assets/storybook/forest.webp', 'x': 40, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': 'assets/storybook/forest.webp', 'x': 62, 'fg': _D + 'p1.svg'},

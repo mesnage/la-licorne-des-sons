@@ -181,9 +181,13 @@ try:
           const bad = []; for (let k = 0; k < 10; k++) { await new Promise(r => setTimeout(r, 250)); box.querySelectorAll('.alb-stage img').forEach(i => { if (!i.naturalWidth) bad.push(i.getAttribute('src')); });
           box.querySelector('.alb-next')?.click(); } box.querySelector('.alb-close')?.click(); return bad; }""")
         check('offline.album1_every_page_picture', not a1p, str(a1p[:3]))
-        pg.evaluate("() => window.__parcours.store.update(p => { for (let d = 58; d <= 60; d++) p.done[d] = { at: Date.now(), placed: true }; })")
-        a6 = pg.evaluate(ALBUM, 'renard-raisins')
-        check('offline.album6_never_kept_friendly_page', a6['open'] and a6['offline'] and not a6['broken'] and 'Internet' in a6['text'], json.dumps(a6, ensure_ascii=False))
+        # Fables F1 (I2): an album's pictures are kept from its first episode (album 6 was kept while mission 58 was
+        # played online); album 7, reached only now offline (missions 61-70 marked), was never kept
+        pg.evaluate("() => window.__parcours.store.update(p => { for (let d = 58; d <= 70; d++) p.done[d] = { at: Date.now(), placed: true }; })")
+        a6 = pg.evaluate(ALBUM, 'chene-roseau')
+        check('offline.album7_never_kept_friendly_page', a6['open'] and a6['offline'] and not a6['broken'] and 'Internet' in a6['text'], json.dumps(a6, ensure_ascii=False))
+        a6k = pg.evaluate(ALBUM, 'renard-raisins')
+        check('offline.album6_kept_from_its_first_episode', a6k['open'] and not a6k['offline'] and not a6k['broken'], json.dumps(a6k, ensure_ascii=False))
         pg.evaluate("() => window.__parcours.store.update(p => { for (let d = 58; d <= 60; d++) delete p.done[d]; })")
         failed.clear()
 

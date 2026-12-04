@@ -63,115 +63,155 @@ ALBUM_PLAN = [
 # The ending is La Fontaine's: he never gets them and says they are green. Paillette is a witness, never a helper.
 EPISODES = {
  51: dict(
-    title="Le renard descend de la montagne",
-    hook="Un renard descend de la montagne, le ventre vide : où va-t-il ?",
-    frame="Il s'appelle Maître Renard. Tu aides Paillette à le suivre ?",
-    story=("Au sommet, dans la neige blanche, Maître Renard n'a rien mangé depuis deux jours. Il descend, il escalade "
-           "les rochers jusqu'au village de la plage. Là, un crabe est sur la table d'un café. Le renard se lèche les "
-           "babines. Paillette le regarde passer."),
-
+    title='Le renard descend de la montagne',
+    hook='Un renard descend de la montagne, le ventre vide : où va-t-il ?',
+    frame='Une nouvelle page du Grand Livre est tombée au sommet de la montagne. Tu aides Paillette à la lire ?',
+    story=("Au sommet, dans la neige blanche, Maître Renard n'a rien mangé depuis deux jours. Il "
+           "descend, il escalade les rochers jusqu'au village de la plage. Paillette le regarde "
+           "passer. Là, un crabe est sur la table d'un café : le renard se lèche les babines !"),
     coda="Le mot « blanc » s'allume, et son Lumi chante : {blanc} !",
-    q='Pourquoi le renard descend-il ?', a='il a très faim', foils=['il a trop chaud', 'il cherche Paillette'],
-    qtype='inference', pics={'a': '🍽️', 'foils': ['🥵', '🦄']}),
+    q='Pourquoi le renard descend-il ?',
+    a='il a très faim',
+    foils=['il a trop chaud', 'il cherche Paillette'],
+    qtype='inference',
+    pics={'a': '🍽️', 'foils': ['🥵', '🦄']}),
  52: dict(
-    title="Le crocodile en cravate",
-    hook="Au village, un crocodile en cravate aide Maître Renard : que lui montre-t-il ?",
-    frame="Le renard a si faim ! Tu aides Paillette à trouver à manger ?",
-    story=("Au village, le crocodile a une cravate à pois : il est très élégant, et il est drôle ! Il tient une "
-           "invitation pour la fête et montre au renard le chemin du marché. Maître Renard court, court… Le marché "
-           "est fermé ! Plus une miette. Paillette a de la peine pour lui."),
-    q='Qui montre le chemin au renard ?', a='un crocodile en cravate', foils=['Margot la mouette', 'un petit crabe'],
-    qtype='literal', pics={'a': '🐊', 'foils': ['🕊️', '🦀']}),
+    title='Le marché fermé',
+    hook='Au village, un crocodile en cravate aide Maître Renard : que lui montre-t-il ?',
+    frame='Le renard a si faim ! Tu aides Paillette à trouver à manger ?',
+    story=('Au village, le crocodile a une cravate à pois : il est très élégant, et il est drôle ! Il '
+           'tient une invitation pour la fête et montre au renard le chemin du marché. Maître Renard '
+           'court, court… Paillette a de la peine pour lui : le marché est fermé ! Plus une miette.'),
+    q='Qui montre le chemin au renard ?',
+    a='un crocodile en cravate',
+    foils=['Margot la mouette', 'un petit crabe'],
+    qtype='literal',
+    pics={'a': '🐊', 'foils': ['🕊️', '🦀']}),
  53: dict(
-    title="Les raisins de la treille",
-    hook="Dans un jardin, Maître Renard voit des raisins, tout là-haut !",
-    frame="Va-t-il les attraper ? Tu aides Paillette à le savoir ?",
-    story=("Sous une treille, le petit chat dort sur le tapis. Le renard passe sur la pointe des pieds. Là-haut pendent "
-           "des grappes violettes. Il saute… Le renard a raté ! Le chat sursaute, puis se rendort."),
-
+    title='Le premier saut',
+    hook='Dans un jardin, Maître Renard voit des raisins, tout là-haut !',
+    frame='Va-t-il les attraper ? Tu aides Paillette à le savoir ?',
+    story=("Sous une treille, le petit chat dort sur le tapis, tranquille. Le renard s'approche sans "
+           'bruit. Là-haut pendent des grappes violettes. Paillette regarde, cachée. Le renard saute… '
+           'Le renard a raté ! Le chat sursaute, puis se rendort.'),
     coda="Le mot « renard » s'allume : son d ne se dit pas, et son Lumi chuchote : {renard} !",
-    q='Que voit le renard sous la treille ?', a='des raisins tout là-haut', foils=['un gros poisson', 'une tarte aux fraises'],
-    qtype='literal', pics={'a': '🍇', 'foils': ['🐟', '🥧']},
-    read=['Le renard a raté !'], variants={'Le renard a raté !': ['Le renard a sauté !', 'Le canard a raté !']}),
+    q='Que voit le renard sous la treille ?',
+    a='des raisins tout là-haut',
+    foils=['un gros poisson', 'une tarte aux fraises'],
+    qtype='literal',
+    pics={'a': '🍇', 'foils': ['🐟', '🥧']},
+    vocab=('une treille', 'une sorte de toit en bois, où grimpe la vigne qui donne les raisins', '🍇'),
+    read=['Le renard a raté !'],
+    variants={'Le renard a raté !': ['Le renard a sauté !', 'Le canard a raté !']}),
  54: dict(
-    title="Un, deux, trois sauts",
-    hook="Maître Renard ne veut pas abandonner : comment va-t-il atteindre les raisins ?",
-    frame="Compte bien ses sauts. Tu aides Paillette ?",
-    story=("Il est dans le jardin, et il saute encore : une fois, deux fois, trois fois ! Raté. Les lapins sont dans "
-           "la cabane du jardin, en pleine partie de cartes. « Je peux emprunter votre échelle ? » demande le renard. "
-           "Les lapins ont peur : ils filent sous les lits ! Paillette soupire."),
-    q='Pourquoi les lapins filent-ils sous les lits ?', a='ils ont peur du renard', foils=['ils vont dormir', 'ils jouent à cache-cache'],
-    qtype='inference', pics={'a': '🦊', 'foils': ['🛏️', '🙈']},
-    read=['Il est dans le jardin.'], variants={'Il est dans le jardin.': ['Il est dans le lapin.', 'Il est dans le chemin.']}),
+    title='Un, deux, trois sauts',
+    hook='Maître Renard ne veut pas abandonner : comment va-t-il atteindre les raisins ?',
+    frame='Compte bien ses sauts. Tu aides Paillette ?',
+    story=('Il est dans le jardin, et il saute encore : une fois, deux fois, trois fois ! Raté. '
+           'Paillette soupire. Les lapins sont dans la cabane du jardin. « Je peux emprunter votre '
+           'échelle ? » demande le renard. Les lapins ont peur : ils filent sous les lits !'),
+    q='Que veut emprunter le renard ?',
+    a='une échelle',
+    foils=['une carotte', 'un seau'],
+    qtype='literal',
+    pics={'a': '🪜', 'foils': ['🥕', '🪣']},
+    read=['Il est dans le jardin.'],
+    variants={'Il est dans le jardin.': ['Il est dans le lapin.', 'Il est dans le chemin.']}),
  55: dict(
-    title="Le seau qui glisse",
-    hook="Maître Renard trouve un vieux seau : va-t-il enfin attraper les raisins ?",
-    frame="Attention, ça glisse ! Tu aides Paillette à regarder ?",
-    story=("Le renard pose le seau sous la treille et grimpe dessus. Mais le seau est mouillé : il glisse, et le "
-           "renard atterrit sur le dos, boum ! Il se masse les fesses : « C'est trop dur ! » Sur un canapé, trois "
-           "souris rient : « C'est drôle ! » Paillette, elle, ne rit pas."),
-    q='Pourquoi le renard glisse-t-il ?', a='le seau est mouillé', foils=['il a sommeil', 'Paillette le pousse'],
-    qtype='literal', pics={'a': '🪣', 'foils': ['😴', '🦄']},
-    read=["C'est trop dur !"], variants={"C'est trop dur !": ["C'est trop mûr !", "C'est trop lourd !"]}),
+    title='Boum !',
+    hook='Maître Renard trouve un vieux seau : va-t-il enfin attraper les raisins ?',
+    frame='Attention, ça glisse ! Tu aides Paillette à regarder ?',
+    story=('Le renard pose un seau sous la treille et grimpe dessus. Mais le seau est mouillé : il '
+           "glisse, et le renard atterrit sur le dos, boum ! Il se masse les fesses : « C'est trop dur"
+           " ! » Sur un canapé, trois souris rient : « C'est drôle ! » Paillette, elle, ne rit pas."),
+    q='Pourquoi le renard glisse-t-il ?',
+    a='le seau est mouillé',
+    foils=['il a sommeil', 'Paillette le pousse'],
+    qtype='literal',
+    pics={'a': '🪣', 'foils': ['😴', '🦄']},
+    read=["C'est trop dur !"],
+    variants={"C'est trop dur !": ["C'est trop mûr !", "C'est trop lourd !"]}),
  56: dict(
-    title="Livre 4 : Le loup et les lapins",
+    title='Livre 4 : Le loup et les lapins',
     hook="Maître Renard s'assoit, tout essoufflé : quelle histoire Paillette et Momo lisent-ils ?",
     frame="C'est un livre des licornes. Tu le lis avec eux ?",
-    story=("Le renard s'assoit à l'ombre, tout essoufflé. Près de lui, Paillette et Momo lisent un livre : toc, toc, "
-           "toc, c'est le loup chez les petits lapins ! Il veut juste du sucre, et ils font un festin ensemble. Le "
-           "ventre du renard gargouille très fort."),
-    q='Pourquoi le ventre du renard gargouille-t-il ?', a="l'histoire parle d'un festin", foils=["il a bu trop d'eau", 'il a peur du loup'],
-    qtype='inference', pics={'a': '🍲', 'foils': ['💧', '🐺']}),
+    story=("Le renard s'assoit à l'ombre, tout essoufflé. Près de lui, Paillette et Momo lisent un "
+           "livre : toc, toc, toc, c'est le loup chez les petits lapins ! Il veut juste du sucre, et "
+           'ils font un festin ensemble. Le ventre du renard gargouille très fort.'),
+    q='Pourquoi le ventre du renard gargouille-t-il ?',
+    a='il a très faim',
+    foils=["il a bu trop d'eau", 'il a peur du loup'],
+    qtype='inference',
+    pics={'a': '😋', 'foils': ['💧', '🐺']}),
  57: dict(
-    title="Ils sont trop verts !",
-    hook="Maître Renard regarde une dernière fois les raisins : que va-t-il dire ?",
-    frame="Écoute bien sa grosse voix. Tu aides Paillette ?",
-    story=("Le renard lève le nez vers la treille et dit très fort : « Ils sont trop verts ! » Puis il s'en va au galop "
-           "vers le port. Un tigre au grand gant colle des étiquettes sur des caisses. Le renard est parti."),
-
-    coda="Le mot « galop » s'allume, et son Lumi chante : {ga} {ga} !",
-    q='Que dit le renard des raisins ?', a='ils sont trop verts', foils=['ils sont délicieux', 'ils sont trop gros'],
-    qtype='literal', pics={'a': '🍏', 'foils': ['😋', '🎈']},
-    read=['Le renard est parti.'], variants={'Le renard est parti.': ['Le renard est sorti.', 'Le canard est parti.']}),
+    title='Le renard abandonne',
+    hook='Maître Renard regarde une dernière fois les raisins : que va-t-il dire ?',
+    frame='Écoute bien sa grosse voix. Tu aides Paillette ?',
+    story=('Le renard lève le nez vers la treille et dit très fort : « Ils sont trop verts ! » Il '
+           'abandonne : le renard a galopé loin du jardin. Sur la route, un tigre au grand gant le '
+           "salue. Paillette regarde le renard partir, le nez en l'air."),
+    coda="Le mot « galopé » s'allume, et son Lumi chante : {ga} {ga} !",
+    q='Que dit le renard des raisins ?',
+    a='ils sont trop verts',
+    foils=['ils sont délicieux', 'ils sont trop gros'],
+    qtype='literal',
+    pics={'a': '🍏', 'foils': ['😋', '🎈']},
+    vocab=('abandonner', "arrêter d'essayer, parce que c'est trop difficile", '🏳️'),
+    read=['Le renard a galopé.'],
+    variants={'Le renard a galopé.': ['Le canard a galopé.', 'Le renard a gagné.']}),
  58: dict(
-    title="Ces raisins ne valent rien",
-    hook="Dans le village, Maître Renard parle des raisins à tout le monde : que dit-il ?",
+    title='Ces raisins ne valent rien',
+    hook='Dans le village, Maître Renard parle des raisins à tout le monde : que dit-il ?',
     frame="Est-ce qu'il dit la vérité ? Tu aides Paillette à le savoir ?",
-    story=("Au carrefour du marché, entre les mangues, le renard répète à tout le monde : « Ces raisins ne valent "
-           "rien ! » Le crocodile lui propose une échelle. Le renard a dit non. Paillette mène l'enquête : qui dit "
-           "vrai ?"),
+    story=('Dans le village, le renard répète à tout le monde : « Ces raisins ne valent rien ! » Le '
+           "crocodile lui propose une échelle. Le renard dit que c'est dur, et il a abandonné. "
+           "Paillette mène l'enquête : qui dit vrai ?"),
     coda="Le mot « qui » s'allume, et son Lumi chante : {qui} {qui} !",
-    q='À qui le renard parle-t-il des raisins ?', a='à tout le monde', foils=['à personne', 'seulement au chat'],
-    qtype='literal', pics={'a': '👥', 'foils': ['🚫', '🐈']},
-    read=['Le renard a dit non.'], variants={'Le renard a dit non.': ['Le renard a dit oui.', 'Le canard a dit non.']}),
+    q='À qui le renard parle-t-il des raisins ?',
+    a='à tout le monde',
+    foils=['à personne', 'seulement au chat'],
+    qtype='literal',
+    pics={'a': '👥', 'foils': ['🚫', '🐈']},
+    read=["Le renard dit que c'est dur."],
+    variants={"Le renard dit que c'est dur.": ["Le renard dit que c'est mûr.", "Le canard dit que c'est dur."]}),
  59: dict(
-    title="Pas pour moi !",
+    title='Pas pour moi !',
     hook="Margot la mouette vole jusqu'à la treille : que rapporte-t-elle au renard ?",
     frame="Le renard a si faim ! Tu aides Paillette à voir ce qu'il va faire ?",
-    story=("Margot la mouette rapporte une grappe de la treille. Le renard a l'eau à la bouche, mais il refuse et dit : "
-           "« Pas pour moi ! » Tut, tut ! La voiture noire du roi klaxonne, et le renard se cogne au mur. Paillette rit."),
-
+    story=('Sur la route passe la voiture noire du roi. Margot la mouette rapporte une grappe de la '
+           'treille. Paillette sourit : le renard va manger ! Mais il relève le museau, tout fier, et '
+           'il refuse : « Pas pour moi ! »'),
     coda="Le mot « moi » s'allume, et son Lumi chante : /oi/ !",
-    q='Pourquoi le renard refuse-t-il la grappe ?', a='il est trop fier', foils=["il n'aime pas les fruits", 'il a déjà mangé'],
-    qtype='inference', pics={'a': '😤', 'foils': ['🍎', '😌']},
-    read=['Le renard dit : « Pas pour moi ! »'],
-    variants={'Le renard dit : « Pas pour moi ! »': ['Le renard dit : « Pas pour toi ! »', 'Le canard dit : « Pas pour moi ! »']},
-    home=("Dites « moi », « toi », « roi » : ça rime ! Puis jouez au renard trop fier : l'enfant vous tend un fruit "
-          "imaginaire, vous croisez les bras en disant « Pas pour moi ! ». Ensuite, c'est elle qui fait le renard.")),
+    q='Pourquoi le renard refuse-t-il la grappe ?',
+    a='il est trop fier',
+    foils=["il n'aime pas les fruits", 'il a déjà mangé'],
+    qtype='inference',
+    pics={'a': '😤', 'foils': ['🍎', '😌']},
+    vocab=('refuser', 'dire non, ne pas vouloir', '🙅'),
+    read=['Le renard dit : pas pour moi !'],
+    variants={'Le renard dit : pas pour moi !': ['Le renard dit : pas pour toi !', 'Le canard dit : pas pour moi !']},
+    home=("Dites « moi », « toi », « roi » : ça rime ! Puis jouez au renard trop fier : l'enfant vous "
+          'tend un fruit imaginaire, vous croisez les bras en disant « Pas pour moi ! ». Ensuite, '
+          "c'est elle qui fait le renard.")),
  60: dict(
-    title="Le grain tout sucré",
-    hook="Le soir, un grain de raisin tombe de la treille : est-il vert ?",
+    title='Le grain tombé',
+    hook='Le soir, un grain de raisin tombe de la treille : est-il vert ?',
     frame="C'est le dernier soir de l'histoire. Tu goûtes avec Paillette ?",
-    story=("Le soir, un grain tombe de la treille, juste devant Paillette. Elle le goûte : il est tout sucré ! Le "
-           "renard a dit « trop verts, pas mûrs », mais ce n'était pas vrai. Au loin, un klaxon : le crocodile part à "
-           "la fête avec son invitation. Margot s'inquiète : le renard a toujours faim."),
-    q='Les raisins étaient-ils verts ?', a='non, ils étaient sucrés', foils=['oui, tout verts', 'oui, et très durs'],
-    qtype='inference', pics={'a': '🍇', 'foils': ['🍏', '🪨']},
-    read=['Le renard a dit : pas mûr !'],
-    variants={'Le renard a dit : pas mûr !': ['Le renard a dit : pas dur !', 'Le canard a dit : pas mûr !']},
-    home=("Ouvrez ensemble l'album « Le Renard et les Raisins » (Ma bibliothèque). Elle lit les phrases en gros, vous "
-          "lisez le reste. Puis demandez-lui : le renard dit-il la vérité ? Pourquoi dit-il que les raisins sont trop "
-          "verts ? Et toi, que fais-tu quand tu n'arrives pas à quelque chose ?")),
+    story=('Le soir, un grain tombe de la treille, juste devant Paillette. Elle le goûte : il est tout'
+           " sucré ! Le renard a dit « trop verts, pas mûrs », mais ce n'était pas vrai : il a "
+           "abandonné, puis il a refusé la grappe, trop fier. Margot s'inquiète : le renard a toujours"
+           ' faim.'),
+    q='Les raisins étaient-ils verts ?',
+    a='non, ils étaient sucrés',
+    foils=['oui, tout verts', 'oui, et très durs'],
+    qtype='inference',
+    pics={'a': '🍇', 'foils': ['🍏', '🪨']},
+    read=['Le renard a dit : pas mûrs !'],
+    variants={'Le renard a dit : pas mûrs !': ['Le renard a dit : pas durs !', 'Le canard a dit : pas mûrs !']},
+    home=("Ouvrez ensemble l'album « Le Renard et les Raisins » (Ma bibliothèque). Elle lit les "
+          'phrases en gros, vous lisez le reste. Puis demandez-lui : le renard dit-il la vérité ? '
+          "Pourquoi dit-il que les raisins sont trop verts ? Et toi, que fais-tu quand tu n'arrives "
+          'pas à quelque chose ?')),
 }
 
 LATER = {}
@@ -180,13 +220,21 @@ LATER = {}
 ALBUM = dict(
     intro="Le Renard et les Raisins. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
     pages=[
-        dict(art='p1', caption='Le crocodile a une cravate.', episodes=[51, 52], note="Au village : le crocodile en cravate à pois montre le chemin au renard affamé."),
+        dict(art='p1', caption='Le crocodile a une cravate.', episodes=[51, 52], note='Au village : le crocodile en cravate à pois montre le chemin au renard affamé.', short=("Maître Renard n'a rien mangé depuis deux jours. Il descend de la montagne jusqu'au "
+               'village de la plage. Un crocodile en cravate lui montre le marché… mais le marché est '
+               'fermé ! Plus une miette.')),
         dict(art='p2', caption='Le renard a raté !', episodes=[53], note="La treille, très haut ; le renard en plein saut ; le chat dort sur le tapis."),
-        dict(art='p3', caption='Il est dans le jardin.', episodes=[54], note="Le jardin, les sauts ; les lapins regardent par la fenêtre de la cabane."),
-        dict(art='p4', caption="C'est trop dur !", episodes=[55], note="Le seau renversé ; le renard sur le dos ; trois souris sur un canapé."),
-        dict(art='p5', caption='Le renard est parti.', episodes=[56, 57], note="Le nez en l'air, il s'en va ; Paillette et Momo avec leur livre."),
-        dict(art='p6', caption='Le renard dit : « Pas pour moi ! »', episodes=[58, 59], note="Margot tend une grappe ; le renard tourne la tête."),
-        dict(art='p7', caption='Le renard a dit : pas mûr !', episodes=[60], note="Le soir : Paillette goûte un grain tombé ; il est sucré."),
+        dict(art='p3', caption='Il est dans le jardin.', episodes=[54], note='Le jardin, les sauts ; les lapins regardent par la fenêtre de la cabane.', short=('Dans le jardin, le renard saute encore : une fois, deux fois, trois fois ! Raté. Il '
+               'demande une échelle aux lapins, mais les lapins ont peur : ils filent sous les lits !')),
+        dict(art='p4', caption="C'est trop dur !", episodes=[55], note='Le seau renversé ; le renard sur le dos ; trois souris sur un canapé.', short=("Le renard grimpe sur un seau, sous la treille. Mais le seau glisse : boum ! « C'est "
+               'trop dur ! » Paillette, elle, ne rit pas.')),
+        dict(art='p5', caption='Le renard a galopé.', episodes=[56, 57], note="Le nez en l'air, il s'en va ; Paillette et Momo avec leur livre.", short=("Le renard s'assoit, tout essoufflé, le ventre vide. Puis il lève le nez vers la "
+               "treille et dit très fort : « Ils sont trop verts ! » Il abandonne, et s'en va au "
+               'galop.')),
+        dict(art='p6', caption='Le renard dit : pas pour moi !', episodes=[58, 59], note='Margot tend une grappe ; le renard tourne la tête.', short=('Au village, le renard répète à tout le monde : « Ces raisins ne valent rien ! » Margot'
+               " la mouette lui rapporte une grappe. Il a l'eau à la bouche, mais il relève le museau,"
+               ' tout fier : « Pas pour moi ! »')),
+        dict(art='p7', caption='Le renard a dit : pas mûrs !', episodes=[60], note="Le soir : Paillette goûte un grain tombé ; il est sucré."),
     ],
     question=("Et toi, qu'en penses-tu ? Le renard dit-il la vérité sur les raisins ? Pourquoi dit-il qu'ils sont trop "
               "verts ?"),
@@ -210,5 +258,10 @@ Fit-il pas mieux que de se plaindre ?""",
     checked=("4 Dec 2026, word by word against eduscol's booklet (Ministère de l'Éducation nationale, 2022; same words) "
              "and comdewouf.fr (same words, 1668 spelling « galand »)"),
 )
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote='Fit-il pas mieux que de se plaindre ?', tail='')
+
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

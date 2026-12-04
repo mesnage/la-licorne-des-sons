@@ -19,8 +19,10 @@ import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniS
 import { plushArt, costumeArt, prizeArt } from './art.js';
 import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
-import { applyStories, storyMode, albums, logEvent, EVENTS, chapters, albumFiles, albumFilesToKeep } from './fables.js';
+import { applyStories, storyMode, albums, logEvent, EVENTS, chapters, albumFiles, albumFilesToKeep, fableRevision, chapterHabitat, artOf, recapFor, albumKeys } from './fables.js';
 import { openAlbum, openAlbumUnavailable, openBedtime } from './album.js';
+import { drawnPics } from './fable-pics.js';
+import { loadTraining, buildTraining, trainingKeys, trainingTrack, renderTrainingScreen, createHistory, sessionItems, TRAINING_ICON, HISTORY_KEY } from './training.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -60,7 +62,7 @@ const REV_TRACK = { id: 'parcours:rev', info: { label: 'Parcours · révisions',
 /** B1 (alpha): the 100 missions (and their short trainings) and the workshops are counted too, each under its own line. */
 const MISSION_TRACK = { id: 'parcours:mission', info: { label: 'Parcours · missions', category: 'path' } };
 const WORKSHOP_TRACK = { id: 'parcours:atelier', info: { label: 'Parcours · ateliers', category: 'path' } };
-const trackOf = session => (session?.kind === 'REVISION' ? REV_TRACK : session?.kind === 'WORKSHOP' ? WORKSHOP_TRACK : MISSION_TRACK);
+const trackOf = session => (session?.kind === 'TRAINING' ? trainingTrack(trainingData, session) : session?.kind === 'REVISION' ? REV_TRACK : session?.kind === 'WORKSHOP' ? WORKSHOP_TRACK : MISSION_TRACK);
 const tracker = (() => { if (ISOLATED) return null; try { return createTracker(window.localStorage); } catch (e) { return null; } })();
 const track = (kind, fn, ...a) => { try { tracker?.[fn](kind.id, ...a, kind.info); } catch (e) { /* tracking never blocks an answer */ } };
 
@@ -159,6 +161,8 @@ window.addEventListener('popstate', () => {
 
 function show(id) {
   $('#bootStatus').hidden = true;
+  // UI F1: the end-of-fable moment belongs to the path: it never stays over another screen
+  if (id !== 'screenMap') document.querySelectorAll('.p-chapter-moment').forEach(n => { clearTimeout(n.t); n.remove(); });
   document.querySelectorAll('[data-screen]').forEach(s => { s.hidden = s.id !== id; });
   const was = document.body.dataset.pscreen;
   document.body.dataset.pscreen = id;
@@ -204,6 +208,62 @@ addEventListener('resize', () => {
 });
 const mission = d => content.missions[d - 1];
 const worldOf = d => content.worlds.find(w => w.missions.includes(d));
+/** UI F1 (alpha r1 bug 2): a mission half played in a version without the fables (its session carries no `stories`)
+ * resumes with the told layer the path now shows: its opening and its story become today's (same reading steps, same
+ * place in the mission), and the parents are told once (« Histoires »). A mission started after the parents' switch
+ * keeps its story (that session says which layer it began with). */
+function syncToldLayer() {
+  const p = store.profile, cur = p?.current, sess = cur?.session;
+  if (!sess?.day || sess.stories || ['REVISION', 'WORKSHOP', 'REMEDIAL'].includes(sess.kind)) return;
+  const m = mission(sess.day);
+  if (!m) return;
+  let changed = false;
+  const steps = sess.steps.map(st => {
+    if (st.fmt === 'HOOK' && m.hookAudio && st.hook?.a !== m.hookAudio) { changed = true; return { ...st, hook: { t: m.hook, a: m.hookAudio }, frame: m.frame }; }
+    if (st.fmt === 'STORY' && m.narr?.a && st.narr?.a !== m.narr.a) {
+      changed = true;
+      // the new options in their written order (the doors' order of the saved session belonged to the old story)
+      return { ...st, narr: m.narr, q: m.q, options: m.options.map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, pic: o.pic || null, audio: o.a })), answer: 'ok' };
+    }
+    return st;
+  });
+  store.update(q => {
+    q.current = { ...q.current, session: { ...sess, steps, stories: storyMode(q) } };
+    if (changed && m.fable) q.toldResumed = { day: sess.day, at: Date.now(), seen: false };
+  });
+}
+/** UI F1: the fable a mission tells (Fables mode, a mission of the path: not a workshop, a revision or a remedial). */
+function fableOf(session) {
+  if (!session?.day || ['REVISION', 'WORKSHOP', 'REMEDIAL'].includes(session.kind) || !chaptersOn()) return null;
+  const id = mission(session.day)?.fable;
+  return id ? (content.fables || []).find(f => f.id === id) || null : null;
+}
+/** The album picture shown during the story (`story`: the page of this episode) or the opening of a fable's first
+ * mission (`hook`: its cover). {bg, x, fg} or null. */
+function fablePage(session, kind) {
+  const f = fableOf(session), art = f && (f.art || artOf(content, f.id));
+  if (!art) return null;
+  const d = session.day;
+  if (kind === 'hook') return d === f.days?.[0] ? art.cover || null : null;
+  const page = f.album?.pages?.find(p => (p.episodes || []).includes(d));
+  return (page && art.pages?.[page.art]) || null;
+}
+/** Answer pictures: the album's drawings instead of emoji in a fable's story questions and scenes (js/parcours/fable-pics.js). */
+function fablePic(pic, step) {
+  if (!step || !['STORY', 'F8P'].includes(step.fmt) || !chaptersOn() || storyMode(store.profile) !== 'fables') return pic;
+  const s = run?.session;
+  const f = fableOf(s) || (s?.kind === 'REVISION' && chaptersOn() ? (content.fables || []).find(x => x.id === mission(s.day)?.fable) || null : null);
+  // a scene of the Paillette path keeps its pictures outside the fables' missions, except Nina, who is a cicada now
+  const nina = /\bNina\b/.test(step.sentence?.t || '');
+  if (step.fmt === 'F8P' && !f && !nina) return pic;
+  return drawnPics(pic, { fable: f?.id || null, nina });
+}
+/** The live scene of mission d (UI F1): in Fables mode the fable's own place (its chapter, with the BIBLE's moves,
+ * fables.js chapterHabitat) when the mission tells that fable; Paillette's stories keep the mission's world. */
+function sceneOf(d) {
+  const w = worldOf(d), h = mission(d)?.fable && chaptersOn() ? chapterHabitat(content, d) : null;
+  return h ? { ...w, habitat: h } : w;
+}
 
 /* ---------- start ---------- */
 async function boot() {
@@ -219,6 +279,7 @@ async function boot() {
   testOn = testMode(store.profile); setTestMode(testOn);
   // Fables pilot: the told layer the parents chose (Fables by default), once every clip of it can be played
   storiesNow = applyStories(content, storyMode(store.profile), { usable: k => usableFiles().has(k), preview: testOn });
+  syncToldLayer();
   // a fable picture not on the device yet (offline, see readAlbum): a chapter's thumbnail falls back to its habitat's,
   // any other drawing is hidden, so nothing shows a broken image
   document.addEventListener('error', e => {
@@ -233,6 +294,8 @@ async function boot() {
   renderer = createRenderer({
     stim: $('#pStim'), choices: $('#pChoices'), actions: $('#pActions'), prompts: content.prompts, heldout: content.heldout.H7,
     answer: (value, button) => answer(value, button), next: () => advance(), doors: buttons => offerDoors(buttons),
+    // UI F1: the fable is seen in its missions (album page during the story, the album's drawings on the answers)
+    bookPage: kind => fablePage(run?.session, kind), pageHost: $('#screenMission'), pic: (pic, step) => fablePic(pic, step),
     adult: items => store.update(p => p.adult.push({ day: run?.session.day, at: Date.now(), items, heldout: 'H7' }))
   });
   ambience.attach({ world: () => world, talking: isTalking, paused: () => paused, store: () => store, content: () => content });
@@ -273,12 +336,15 @@ function wire() {
   $('#worldsContinue').addEventListener('click', once(() => openMap()));
   // the ending's big ▶ goes back to the path, where Paillette walks to her new stone (a workshop's goes home)
   // after a revision it opens on that mission's stone (green now: it grows green there)
-  $('#endNext').addEventListener('click', once(() => (endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
+  $('#endNext').addEventListener('click', once(() => (endTarget === 'training' ? openTraining() : endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
   // the ending's green button: the next revision of the mission just played (UX: two green dots, a leaf)
   $('#endRevise').addEventListener('click', once(() => { if (endRevise) startRevision(endRevise); }));
   $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }), stories: storiesApi }); });
   $('#btnBooks').addEventListener('click', () => { releaseWorld(); books(); });
   $('#btnRoom').addEventListener('click', () => { releaseWorld(); room(); });
+  $('#btnTraining .p-foot-ico').innerHTML = TRAINING_ICON;
+  $('#trainingTitle').insertAdjacentHTML('afterbegin', TRAINING_ICON);
+  $('#btnTraining').addEventListener('click', once(() => { releaseWorld(); openTraining(); }));
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
   $('#screenHome .p-hero-art').addEventListener('load', () => placeZz());
   $('#btnPause').addEventListener('click', () => openPause());
@@ -494,7 +560,7 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false, gre
     },
     onNextWorld: next => openMap(next),
     // Fables: the chapter's album stone (open once the fable's last mission is done) opens the album over the library
-    onAlbum: id => { const f = (content.fables || []).find(x => x.id === id); if (!f) return sfx.boing(); releaseWorld(); books(); readAlbum(f); }
+    onAlbum: id => { const f = (content.fables || []).find(x => x.id === id); if (!f) return sfx.boing(); releaseWorld(); books(); readAlbum(f, { back: () => openMap(f.n) }); }
   });
   // the ▶ of today's stone: off while Paillette sleeps (a tap on the moon still says why: the card listens, onCard)
   const go = $('#btnContinue');
@@ -504,6 +570,7 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false, gre
 /** Shows a world's path (today's world by default), centred on Paillette; after a mission she walks to her stone. */
 function openMap(n = null, { hopFrom = null, focus = null, green = false } = {}) {
   run = null; stop();
+  $('#screenMap').classList.toggle('pm-fables', chaptersOn());   // UI F1: a fable's long title on two lines on phones
   // B1 (alpha): a stone card opened on an earlier visit is closed (it overlapped today's card and a tap closed it)
   mapSelected = null;
   const model = pathModel();
@@ -519,7 +586,7 @@ function openMap(n = null, { hopFrom = null, focus = null, green = false } = {})
   let ceremony = false;
   if (n === null && hopFrom) {
     const fw = model.find(x => x.stones.some(st => st.day === hopFrom));
-    if (fw && fw.state === 'done' && model[fw.n]) { n = fw.n; ceremony = true; }
+    if (fw && fw.state === 'done' && (model[fw.n] || (chaptersOn() && hopFrom === 100))) { n = fw.n; ceremony = true; }
   }
   if (hopFrom && store.profile?.ceremonyDue === hopFrom) store.update(q => { q.ceremonyDue = null; });
   const w = drawMap(n ?? currentWorld(model).n, model, { ceremony, greening: green ? focus : null, select: fw ? focus : null });
@@ -527,7 +594,7 @@ function openMap(n = null, { hopFrom = null, focus = null, green = false } = {})
   stickHead();
   clearTimeout(arrive.t);
   requestAnimationFrame(() => {
-    if (ceremony) { mapView?.ceremony(); setTimeout(() => sfx.fanfare(), 500); return; }
+    if (ceremony) { mapView?.ceremony(); setTimeout(() => sfx.fanfare(), 500); if (chaptersOn()) chapterMoment(hopFrom); return; }
     // UX r5 plan, item 1: the open header (world, Lumis) is seen first, then the path rolls to today's stone
     const view = mapView;
     const row = focus ? document.querySelector(`#mapTrail .pm-row[data-day="${focus}"]`) : null;
@@ -535,6 +602,33 @@ function openMap(n = null, { hopFrom = null, focus = null, green = false } = {})
     arrive(() => { if (view !== mapView) return; view.centre(null, { smooth: true, ifHidden: true }); if (hopFrom) setTimeout(() => view.hop(hopFrom), FAST ? 0 : 450); });
   });
   return w;
+}
+/** UI F1 (design r1 §3.5): the end of a fable is a moment of its own, over the path (≈ 4 s, CSS): the album opens
+ * like a book over a cream veil, « Album n ajouté à ta bibliothèque » while its cover flies away to the shelf, then the
+ * next fable's cover arrives from grey to colour with its title, and the ▶ goes back to the path, where « Fable
+ * suivante » waits. A tap anywhere skips to the end; reduced motion shows the last state at once. Mission 100: the
+ * last album, no next cover. Nothing is said (no new recording): the words are for the grown-up next to her. */
+function chapterMoment(day) {
+  const list = chapters(content), k = list.findIndex(c => c.days?.[1] === day);
+  if (k < 0) return;
+  const c = list[k], next = list[k + 1] || null;
+  const pic = ch => ch?.thumb?.[0] || thumb(ch?.habitat || 'meadow');
+  document.querySelector('.p-chapter-moment')?.remove();
+  const box = el('div', 'p-chapter-moment', `<div class="pcm-veil"></div><div class="pcm-stage">`
+    + `<div class="pcm-book"><span class="pcm-page"><img src="${esc(pic(c))}" alt=""></span><span class="pcm-cover"><img src="${esc(pic(c))}" alt=""><b>${esc(c.title)}</b></span></div>`
+    + `<p class="pcm-added">${icon('books')}<span>Album ${c.n} ajouté à ta bibliothèque</span></p>`
+    + (next ? `<div class="pcm-next"><img class="pcm-next-grey" src="${esc(thumb(next.habitat, true))}" alt=""><img class="pcm-next-pic" src="${esc(pic(next))}" alt=""><p><small>Fable ${next.n}</small><b>${esc(next.title)}</b></p></div>`
+      : `<p class="pcm-last">${icon('star')}<span>Les dix fables sont dans le Grand Livre !</span></p>`)
+    + `<button type="button" class="pm-play pcm-go" aria-label="Continuer">${icon('next')}</button></div>`);
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', `Fin de la fable ${c.n}`);
+  if (!next) box.classList.add('last');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || FAST) box.classList.add('done');
+  const close = () => { clearTimeout(box.t); box.classList.add('leaving'); setTimeout(() => box.remove(), reduce ? 0 : 300); };
+  box.addEventListener('click', e => { if (e.target.closest('.pcm-go')) return close(); box.classList.add('done'); });
+  box.t = setTimeout(close, 9000);   // never a wall: the path comes back by itself
+  document.body.append(box);
+  requestAnimationFrame(() => box.classList.add('on'));
 }
 /** B1 (alpha): an opened stone card is brought fully into view (below the sticky header), scrolling as little as possible. */
 function showCard(card) {
@@ -595,9 +689,13 @@ function keepAhead(first = []) {
   const upTo = Math.min(100, Math.max(next + 1, reached + 5, 12));
   const keys = new Set([...first, ...missionNeeds(content, next), ...Object.values(content.prompts)]);
   content.missions.slice(0, upTo).forEach(x => keysIn(x, keys));
+  // I2: the voices of the albums she can open (pages open with their episodes: captions, short tellings, the moral)
+  albums(content, p).filter(a => a.readable).forEach(a => albumKeys(a.fable).forEach(k => keys.add(k)));
   Object.values(content.graphemes).forEach(g => { if (g.s && g.day <= upTo) keys.add(g.s); });
   // then the pictures of the albums she has opened and the thumbnails of the chapters she has reached (not installed)
-  keeping = keepVoices(clipFiles(keys)).then(async r => { await keepVoices(albumFilesToKeep(content, p, { next })); return r; });
+  // UI F1: and the album page (and a new fable's cover) the next mission shows during its story
+  const pages = [fablePage({ day: next }, 'story'), fablePage({ day: next }, 'hook')].filter(Boolean).flatMap(a => [a.bg, a.fg]);
+  keeping = keepVoices(clipFiles(keys)).then(async r => { await keepVoices([...albumFilesToKeep(content, p, { next }), ...pages]); return r; });
   return keeping;
 }
 
@@ -694,7 +792,7 @@ function startMission(day) {
 /** A saved slot that can be resumed: a session with steps, its index inside them (B1: `session: null` threw at every ▶). */
 const playableSlot = c => !!(c && c.session && Array.isArray(c.session.steps) && c.session.steps.length && Number.isInteger(c.index) && c.index >= 0 && c.index <= c.session.steps.length);
 /** Workshops have their own slot: opening one never replaces a half-finished mission. */
-const slotOf = session => (session.kind === 'WORKSHOP' ? 'workshop' : session.kind === 'REVISION' ? 'revision' : 'current');
+const slotOf = session => (session.kind === 'TRAINING' ? 'training' : session.kind === 'WORKSHOP' ? 'workshop' : session.kind === 'REVISION' ? 'revision' : 'current');
 
 /* ---------- revisions (owner, 2 Dec): two short exercises per mission turn its stone green ---------- */
 /** Can the revisions of mission d be played now: the mission done (any stone in test mode), its voices there, today's
@@ -726,7 +824,12 @@ function begin(session, notice) {
   }
   const id = 'S' + Date.now().toString(36);
   begins++;
+  // UI F1: the told layer the mission started with (a parents' switch later keeps it; an older save has none)
+  if (!session.stories) session.stories = storyMode(store.profile);
   const cur = { session, index: 0, results: {}, sessionId: id, startedAt: Date.now(), v: SESSION_VERSION };
+  // Fables F1 (teacher r1 P1-4): back after two days or more, the previous episode is heard again before the title
+  const recap = recapNow(session);
+  if (recap) cur.recap = recap;
   const slot = slotOf(session);
   store.update(p => { p[slot] = cur; });
   enterMission(cur, notice);
@@ -746,37 +849,77 @@ function enterMission(cur, notice) {
   hud();
   // the scene stays alive during the opening: its camera settles on Paillette before anything stands still
   calm = false;
-  $('#posterTitle').textContent = m && cur.session.kind !== 'REMEDIAL' ? m.title : ws ? ws.title : '';
-  mountWorld(worldOf(d || Math.min(100, store.nextDay() || 1)).habitat);
-  ambience.mission(run, worldOf(d || Math.min(100, store.nextDay() || 1)));
+  $('#posterTitle').textContent = m && cur.session.kind !== 'REMEDIAL' ? m.title : ws ? ws.title : cur.session.kind === 'TRAINING' ? cur.session.title : '';
+  const place = sceneOf(d || Math.min(100, store.nextDay() || 1));
+  mountWorld(place.habitat);
+  ambience.mission(run, place);
   // review E1 (C15): a revision opens on its world's Lumis (« Les Lumis de la prairie veulent rejouer avec toi ! ») and
   // how many turns are left before the stone is green; never « atelier » nor « réviser »
-  const title = cur.session.kind === 'REMEDIAL' ? null : cur.session.kind === 'REVISION' ? (cur.index === 0 ? revisionOpening(cur.session.day) : null)
+  const title = cur.session.kind === 'REMEDIAL' ? null : cur.session.kind === 'TRAINING' ? (cur.index === 0 ? cur.session.opening : null) : cur.session.kind === 'REVISION' ? (cur.index === 0 ? revisionOpening(cur.session.day) : null)
     : m && cur.index === 0 ? m.titleAudio : (ws && cur.index === 0 ? content.prompts.workshop : null);
   const told = notice ? tell(notice) : null;
-  opening(run, told ? [told, 300, title] : title);
+  opening(run, told ? [told, 300, title] : title, cur.index === 0 ? cur.recap || null : null);
+}
+
+/** Fables F1: the recap of a fable mission's first play after two days away (fables.js recapFor): the intro
+ * (prompts.fable_recap, optional) and the previous episode's own clip, only when both can be played. */
+function recapNow(session) {
+  if (!session?.day || ['REVISION', 'WORKSHOP', 'REMEDIAL'].includes(session.kind) || storyMode(store.profile) !== 'fables') return null;
+  let r = null;
+  try { r = recapFor(content, store.profile, session.day); } catch (e) { return null; }
+  if (!r || !r.intro) return null;
+  const files = usableFiles();
+  if (!files.has(r.intro) || !files.has(r.tale)) return null;
+  const f = (content.fables || []).find(x => x.id === mission(session.day)?.fable);
+  const page = f?.album?.pages?.find(p => (p.episodes || []).includes(r.day));
+  const art = page && (f.art || artOf(content, f.id))?.pages?.[page.art];
+  return { day: r.day, clips: r.clips, art: art ? { bg: art.bg, x: art.x, fg: art.fg } : null };
+}
+/** The recap's picture: the previous episode's album page, in the Grand Livre's frame (the same look as steps.js). */
+function recapPage(art) {
+  if (!art) return null;
+  const box = el('figure', 'p-gl-page p-recap-page', `<span class="p-gl-sheet"><img class="p-gl-bg" src="${esc(art.bg)}" alt="" style="object-position:${Number(art.x) || 50}% 55%" decoding="async">`
+    + `<img class="p-gl-fg" src="${esc(art.fg)}" alt="" decoding="async"></span>`);
+  box.setAttribute('aria-hidden', 'true');
+  box.querySelectorAll('img').forEach(img => img.addEventListener('error', () => box.remove(), { once: true }));
+  $('#screenMission').append(box);
+  requestAnimationFrame(() => box.classList.add('on'));
+  return { el: box, hide() { box.classList.remove('on'); box.classList.add('gone'); setTimeout(() => box.remove(), 320); } };
 }
 
 /** Review E1 (C15): the opening lines of a revision: its world's Lumis, then the turns left (none once it is green). */
 function revisionOpening(day) {
   const p = store.profile, w = worldOf(day)?.n || 1, done = revCount(p, day);
   const left = isGreen(p, day) ? null : done === 0 ? content.prompts.rev_two : content.prompts.rev_one;
-  return left ? [content.prompts['rev_w' + w], 300, left] : [content.prompts['rev_w' + w]];
+  // Fables F1: a fable's revision opens on its own page (fables.js fableRevision), else on its world's Lumis
+  const open = fableRevision(content, day)?.open || content.prompts['rev_w' + w];
+  return left ? [open, 300, left] : [open];
 }
 
 /** Every mission (and every resume) opens on the world: the title is heard (no stop card, no spoken stop label) while
  * the painted world loads, at most 2.5 s, then the first item comes (her first tap is possible ≤ 6 s after ▶). */
 const OPENING_WORLD_WAIT = 2500, OPENING_TITLE_WAIT = 3000;
-async function opening(token, title) {
+async function opening(token, title, recap = null) {
   const step = run.session.steps[run.index];
   if (!step) return renderStep();
   renderer.clear(); $('#btnHelp').hidden = true; panelState();
-  run.handlers = { replay: () => speak([title]) };
+  // Fables F1: the recap (previous episode) comes before the title and is heard to its end; a tap on its page skips it
+  const lines = recap ? [...recap.clips, 600, title] : [title];
+  run.handlers = { replay: () => speak(lines) };
   run.walking = true;
   const t0 = Date.now();
-  const said = title ? speak([title]) : Promise.resolve(true);
+  const page = recap ? recapPage(recap.art) : null;
+  let skipped = false;
+  const said = title || recap ? speak(lines) : Promise.resolve(true);
+  if (page) page.el.addEventListener('click', () => { skipped = true; page.hide(); speak([title]); }, { once: true });
   while (!FAST && !sceneHere() && Date.now() - t0 < OPENING_WORLD_WAIT) await wait(100);
-  await Promise.race([said, wait(FAST ? 0 : Math.max(0, OPENING_TITLE_WAIT - (Date.now() - t0)))]);
+  if (recap) {
+    await said;
+    while (skipped && isTalking() && alive(token)) await wait(100);
+  }
+  else await Promise.race([said, wait(FAST ? 0 : Math.max(0, OPENING_TITLE_WAIT - (Date.now() - t0)))]);
+  page?.hide();
+  if (recap && alive(token)) store.update(p => { if (p[run.slot]?.sessionId === run.sessionId) p[run.slot].recap = null; });
   await whenRunning();
   if (!alive(token)) return;
   run.walking = false;
@@ -1028,7 +1171,8 @@ function answer(value, button) {
   // a guess made while the item could not be heard is not practice: nothing is recorded (the item comes back with sound)
   if (run.tries === 1 && step.scored && !run.results[step.id] && !run.silent) {
     const rev = run.session.kind === 'REVISION' ? run.session.rev : undefined;
-    store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined, rev });
+    // « Entraînement »: never evidence for the path (mastery, gates, the parents' answer log): the tracker only
+    if (run.session.kind !== 'TRAINING') store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined, rev });
     if (!run.assisted) track(trackOf(run.session), 'record', ok);
     run.results[step.id] = { ok, assisted: run.assisted, ms: Date.now() - run.shownAt };
     if (step.testout && ok) run.testOk = (run.testOk || 0) + 1;
@@ -1179,6 +1323,7 @@ async function finishMission() {
   run.finished = true;  // from now on this run is never saved again (a quit during the final walk, a reload)
   const results = Object.values(run.results);
   const firstOk = results.filter(r => r.ok && !r.assisted).length;
+  if (session.kind === 'TRAINING') return finishTraining(token);
   if (session.kind === 'WORKSHOP') {
     const crystals = run.crystals;
     store.update(q => { q.workshop = null; q.sessions++; q.workshops = (q.workshops || 0) + 1; });
@@ -1222,7 +1367,8 @@ async function finishMission() {
       chest = openChest(q, d);
       // B1 (alpha): the end of a world is celebrated on the path even if she plays the book's revisions first
       // Fables: the end of a chapter (missions 10, 20 … 90) is celebrated on its album stone
-      if (chaptersOn() ? d % 10 === 0 && d < 100 : mission(d)?.kind === 'BOOK' && d < 100) q.ceremonyDue = d;
+      // UI F1 (alpha r1 bug 9): the tenth fable's album stone (mission 100) is celebrated too, without « Fable suivante »
+      if (chaptersOn() ? d % 10 === 0 : mission(d)?.kind === 'BOOK' && d < 100) q.ceremonyDue = d;
     }
     if (q.settings.wheel && q.wheelDay !== dayKey()) { q.wheelDay = dayKey(); spin = true; }
     // kept until it is shown: leaving during the walk or reloading still shows this ending once
@@ -1320,7 +1466,7 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   // a revision ends on a praise (no new line to record); a mission on its line, never « Paillette est fatiguée » while
   // its revisions are offered
   // review E1 (C15): a revision ends in the story (« Ta pierre est verte ! Les Lumis te disent merci. »)
-  if (revision) speak([revision.turned ? content.prompts.rev_end2 : revision.after < REVISIONS ? content.prompts.rev_end1 : content.positive[(revision.day + revision.n) % content.positive.length]]);
+  if (revision) speak([revision.turned ? (fableRevision(content, revision.day)?.close || content.prompts.rev_end2) : revision.after < REVISIONS ? content.prompts.rev_end1 : content.positive[(revision.day + revision.n) % content.positive.length]]);
   else speak([tired && !endRevise ? content.prompts.sleep : content.prompts.end]);
   if (chest !== null) setTimeout(() => { sfx.fanfare(); speak([content.prompts.chest]); }, 2200);
 }
@@ -1389,6 +1535,58 @@ function withGrown(m) {
   speak([content.prompts.ui_grown_call]);
 }
 
+/* ---------- « Entraînement » (owner, 4 Dec): free practice lists, js/parcours/training.js ---------- */
+let trainingData = null;
+const trainingHistory = createHistory(safeStorage(), ISOLATED ? HISTORY_KEY + '.test' : HISTORY_KEY);
+const trainingLocked = id => !testOn && coverage(trainingKeys(trainingData, id)).missing.length > 0;
+async function openTraining() {
+  run = null; stop();
+  paint('#screenTraining', currentWorld(pathModel()).habitat);
+  show('screenTraining');
+  const box = $('#trainingLists'), note = $('#trainingNote');
+  try { trainingData = trainingData || await loadTraining(); } catch (e) {
+    logDiag('entraînement : ' + (e.message || e), where());
+    note.hidden = false; note.textContent = 'Pour les parents : les listes d’entraînement n’ont pas pu se charger. Rechargez la page avec une connexion.';
+    return;
+  }
+  if (document.body.dataset.pscreen !== 'screenTraining') return;
+  renderTrainingScreen(box, trainingData, {
+    locked: trainingLocked, lockIcon: icon('lock'),
+    onPick: (id, b, off) => (off ? nope(b) : startTraining(id))
+  });
+  const off = trainingData.lists.filter(l => trainingLocked(l.id)).length;
+  note.hidden = !off;
+  note.textContent = `Pour les parents : les voix de ${off} liste${off > 1 ? 's' : ''} ne sont pas encore enregistrées (voix de Guillaume). Elles s’ouvriront dès qu’elles seront ajoutées au jeu.`;
+  if (usableFiles().has(trainingData.menu)) speak([trainingData.menu]);
+}
+/** A list that cannot open answers like a locked workshop: a little shake and the « boing ». */
+function nope(b) { b.classList.remove('pm-nope'); void b.offsetWidth; b.classList.add('pm-nope'); sfx.boing(); }
+function startTraining(id, seed = newSeed()) {
+  if (!trainingData || !store.profile) return null;
+  // the parents' daily time covers the training too (as the workshops): none once today's minutes are used
+  if (!ALL && store.revisionResting()) { speak([content.prompts.sleep]); return null; }
+  if (trainingLocked(id)) { sfx.boing(); return null; }
+  const session = buildTraining(trainingData, id, { seed, seen: trainingHistory.seen(id) });
+  if (!session?.steps.length) { logDiag('entraînement sans question : ' + id, where()); return null; }
+  trainingHistory.mark(id, sessionItems(session));
+  begin(session);
+  return session;
+}
+/** The end of a training: « Bravo ! », her crystals, then ▶ back to the lists (the house goes home). No stone, no
+ * chest, no wheel: the path and the family wheel never change here. */
+function finishTraining(token) {
+  const crystals = token.crystals;
+  store.update(q => { q.training = null; });
+  track(trainingTrack(trainingData, token.session), 'complete');
+  run = null;
+  endScreen({ title: 'Bravo !', sticker: false, crystals, workshop: true });
+  endTarget = 'training';
+  const next = $('#endNext');
+  next.innerHTML = icon('play'); next.setAttribute('aria-label', 'Encore un entraînement'); next.classList.remove('p-end-workshop');
+  $('#endHouse').hidden = false;
+  speak([content.positive[crystals % content.positive.length]]);
+}
+
 /* ---------- books and bedroom ---------- */
 /** « Ma bibliothèque » (owner, 3 Dec): the ten albums of the fables first (a closed padlock until the fable's last
  * mission, « bientôt » while the fable is still being written), then the reading books of the path (Livres 1-7). */
@@ -1399,15 +1597,22 @@ function books() {
   const p = store.profile, box = $('#booksList'); box.replaceChildren();
   const shelf = (title, cls) => { const h = el('h2', 'p-section books-shelf ' + cls, esc(title)); box.append(h); const g = el('div', 'books ' + cls); box.append(g); return g; };
   const albumsShelf = shelf('Les albums des fables', 'books-albums');
-  albums(content, p, { all: testOn }).forEach(a => {
+  const files = usableFiles();
+  albums(content, p, { all: testOn }).forEach(a0 => {
+    // I2: an album the voice cannot tell yet (a clip not recorded or out of date) waits, « bientôt », like an unwritten
+    // one: never a sound failure in the reader (adults' test mode shows it with captions)
+    const voiced = testOn || !a0.ready || [...albumKeys(a0.fable)].every(k => files.has(k));
+    const a = voiced ? a0 : { ...a0, readable: false, open: false, waiting: true };
     const cover = a.art?.cover;
-    const pic = a.open && cover
+    // Fables F1: an album can be opened from its fable's first episode (`readable`), its pages one by one
+    const pic = a.readable && cover
       ? `<img class="alb-bg" src="${esc(cover.bg)}" alt="" loading="lazy" style="object-position:${cover.x}% 55%"><img class="alb-fg" src="${esc(cover.fg)}" alt="" loading="lazy">`
       : `<img class="alb-bg" src="${esc(thumb(a.habitat, true))}" alt="" loading="lazy">`;
-    const state = a.open ? '' : a.ready ? ` · après la mission ${a.unlock}` : ' · bientôt';
-    const b = el('button', 'book-card album-card' + (a.open ? '' : ' locked') + (a.ready ? '' : ' soon'), `<span class="book-cover album-cover">${pic}${a.open ? icon('book', 'book-badge') : icon('lock', 'book-badge')}</span><span class="book-n">Album ${a.n}${a.ready ? '' : ' · bientôt'}</span><span class="book-t">${esc(a.title)}</span>`);
-    b.type = 'button'; b.disabled = !a.open; b.dataset.album = a.id;
-    b.setAttribute('aria-label', `Album ${a.n} : ${a.title}${a.open ? '' : a.ready ? ` (s’ouvre après la mission ${a.unlock})` : ' (bientôt)'}`);
+    const total = a.fable?.album?.pages?.length || 0;
+    const state = a.waiting ? ' · ses voix arrivent bientôt' : a.open ? '' : a.readable ? ` · ${a.pagesOpen} page${a.pagesOpen > 1 ? 's' : ''} sur ${total}, tout l’album après la mission ${a.unlock}` : a.ready ? ` · s’ouvre avec la mission ${a.fable?.days?.[0] ?? ''}` : ' · bientôt';
+    const b = el('button', 'book-card album-card' + (a.readable ? '' : ' locked') + (a.ready ? '' : ' soon') + (a.readable && !a.open ? ' partial' : ''), `<span class="book-cover album-cover">${pic}${a.readable ? icon('book', 'book-badge') : icon('lock', 'book-badge')}${a.readable && !a.open ? `<span class="album-pages" aria-hidden="true">${[...Array(total)].map((_, k) => `<i class="${k < a.pagesOpen ? 'on' : ''}"></i>`).join('')}</span>` : ''}</span><span class="book-n">Album ${a.n}${a.ready ? '' : ' · bientôt'}</span><span class="book-t">${esc(a.title)}</span>`);
+    b.type = 'button'; b.disabled = !a.readable; b.dataset.album = a.id;
+    b.setAttribute('aria-label', `Album ${a.n} : ${a.title}${state ? ` (${state.slice(3)})` : ''}`);
     if (state) b.title = a.title + state;
     b.addEventListener('click', () => readAlbum(a.fable));
     albumsShelf.append(b);
@@ -1427,25 +1632,27 @@ function books() {
  * An album's pictures are not installed (≤ 6 MB list): they are kept once its fable's last mission is done (keepAhead)
  * or here, at its first opening with a connection. Not kept and no connection: a friendly page, never a broken one. */
 let albumView = null, albumOpening = null;
-function readAlbum(fable) {
+/** `back` (UI F1, alpha r1 bug 6): where closing the album goes; an album opened from its stone on the path goes back
+ * to that path (« Fable suivante » waits there), one opened from the library stays in the library. */
+function readAlbum(fable, { back = null } = {}) {
   if (!fable) return null;
   const files = albumFiles(content, fable.id);
-  if (!files.length || typeof caches === 'undefined' || !navigator.serviceWorker?.controller) return openReader(fable);
+  if (!files.length || typeof caches === 'undefined' || !navigator.serviceWorker?.controller) return openReader(fable, back);
   if (albumOpening) return albumOpening;
   albumOpening = countKept(files).then(async n => {
     if (n < files.length && (navigator.onLine === false || (await keepVoices(files, { width: 4 })).failed)) {
       const ch = chapters(content).find(c => c.id === fable.id);
-      return (albumView = openAlbumUnavailable($('#albumReader'), fable, { picture: thumb(ch?.habitat || 'meadow'), onClose: () => { albumView = null; } }));
+      return (albumView = openAlbumUnavailable($('#albumReader'), fable, { picture: thumb(ch?.habitat || 'meadow'), onClose: () => { albumView = null; back?.(); } }));
     }
-    return openReader(fable);
-  }).catch(() => openReader(fable)).finally(() => { albumOpening = null; });
+    return openReader(fable, back);
+  }).catch(() => openReader(fable, back)).finally(() => { albumOpening = null; });
   return albumOpening;
 }
-function openReader(fable) {
+function openReader(fable, back = null) {
   albumView = openAlbum($('#albumReader'), fable, {
-    speak, stop,
+    speak, stop, profile: store.profile, all: testOn, prompts: content.prompts,
     onEvent: kind => { try { store.update(q => { logEvent(q, fable.id, kind); }); } catch (e) { /* never blocks */ } track(FABLE_TRACK(kind), 'complete'); },
-    onClose: () => { albumView = null; }
+    onClose: () => { albumView = null; back?.(); }
   });
   return albumView;
 }
@@ -1510,7 +1717,8 @@ if (new URLSearchParams(location.search).has('debug')) {
     get stories() { return storiesNow; }, get album() { return albumView; }, books() { books(); }, readAlbum(id) { return readAlbum(content.fables.find(f => f.id === id)); },
     storiesApi,
     start(day) { store.update(p => { for (let d = 1; d < day; d++) if (!p.done[d]) p.done[d] = { at: Date.now(), placed: true }; p.current = null; p.settings.limit = 999; }); startMission(day); },
-    revise(day, n) { startRevision(day, n); }, revision(day, n, seed = 1) { return buildRevision(content, day, n, store.profile, { seed }); },
+    revise(day, n) { startRevision(day, n); },
+    training(id, seed) { return id ? startTraining(id, seed) : openTraining(); }, get trainingData() { return trainingData; }, revision(day, n, seed = 1) { return buildRevision(content, day, n, store.profile, { seed }); },
     green(day) { return isGreen(store.profile, day); },
     correct() {
       const step = run?.session.steps[run.index];

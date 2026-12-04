@@ -46,6 +46,29 @@ def narration(m, d):
     return e['story'] + (' ' + e['coda'] if e.get('coda') else '')
 
 
+# Fables F1 (teacher r1 P3-1, editor P3): the revisions of a fable's missions open and close on its own page (not on
+# the seven worlds' Lumis): PFR:NN:open / PFR:NN:close, used by js/parcours/fables.js fableRevision()
+PAGE_OF = {1: 'de Lili et Lola', 2: 'de Nina et Fifi', 3: 'de Loulou et Filou', 4: 'du lion et de Ratou',
+           5: 'de Ratou et Pacha', 6: 'du renard et des raisins', 7: 'du chêne et du roseau', 8: 'du corbeau et du renard',
+           9: 'du renard et de la cigogne', 10: 'de la grenouille et du bœuf'}
+
+
+def revision_lines(m):
+    x = PAGE_OF[m.FABLE['n']]
+    return {'open': f"Les mots de la page {x} s'effacent un peu : tu les fais briller encore ?",
+            'close': f"Ta pierre est verte ! Les mots de la page {x} brillent de nouveau."}
+
+
+def moral_line(m):
+    """Owner's request (4 Dec, F1): « Et La Fontaine conclut : « … » », La Fontaine's exact words (MORAL_TOLD)."""
+    x = getattr(m, 'MORAL_TOLD', None)
+    return f"{x['intro']} : « {x['quote']}{x.get('tail', '')} »" if x else None
+
+
+def moral_key(m):
+    return f"PFM:{m.FABLE['n']:02d}"
+
+
 def album_key(m, part):
     """Album lines: « PFA:intro » for the pilot (recorded), « PFA:02:intro » for the others."""
     return f'PFA:{part}' if m.FABLE['n'] == 1 else f"PFA:{m.FABLE['n']:02d}:{part}"
@@ -69,7 +92,7 @@ def new_read(m, d, missions):
 
 def overlay(S, missions_by_day=None):
     """Put every written fable in place of the Paillette layer of stories_v2 (module S): validate.py's fable pass."""
-    titles, bridges, skip, extra = {}, {}, set(), {}
+    titles, bridges, skip, extra, vocab_days = {}, {}, set(), {}, set()
     variants = {}
     for m in written():
         for d, e in m.EPISODES.items():
@@ -82,6 +105,13 @@ def overlay(S, missions_by_day=None):
                 bridges[d] = e['bridge']
             if e.get('q_told'):   # another wording of the question's words (validate.py's question rule, stories_v2.Q_TOLD)
                 S.Q_TOLD[d] = {**S.Q_TOLD.get(d, {}), **e['q_told']}
+            if e.get('vocab'):   # Fables F1: a word of the fable becomes the word of the day (fable layer only)
+                s['vocab'] = tuple(e['vocab'])
+                vocab_days.add(d)
+                if e.get('riddle'):
+                    S.RIDDLES[d] = e['riddle']
+                else:
+                    S.RIDDLES.pop(d, None)
             if e.get('read'):
                 extra[d] = list(e['read'])
                 variants.update(e.get('variants') or {})
@@ -97,6 +127,9 @@ def overlay(S, missions_by_day=None):
             if w.get('characters') is not None and _world_overlaps(wn, lo, hi):
                 w['characters'] = [c for c in w['characters'] if c[0] not in names] + [tuple(c[:3]) for c in m.FABLE['cast']]
     S.FABLE_TITLES, S.FABLE_BRIDGES, S.HOOK_RESOLVED_SKIP = titles, bridges, skip
+    # Fables F1 (owner's decision taken by the lead, 4 Dec): the fables' own words of the day (`vocab`) come back in
+    # later episodes; the Paillette words still on a mission are told that day but no longer forced into two more
+    S.FABLE_VOCAB = vocab_days
     # new decoded lines (`read` not already in the mission): stories_v2.apply() adds them to the mission's sentences
     S.FABLE_READ = extra
     if variants:

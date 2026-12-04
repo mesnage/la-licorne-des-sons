@@ -79,25 +79,31 @@ EPISODES = {
     qtype='literal', pics={'a': '🎶', 'foils': ['😴', '🌾']},
     bridge="Sur la page, le Lumi de l'été sourit. Son chant s'écrit avec une lettre."),
  12: dict(
-    title="Nina chante si fort",
+    title='Le livre de Lulu',
     hook="Lulu l'ourson veut lire tranquille sous l'arbre, mais quelqu'un fait beaucoup de bruit !",
-    frame="Qui fait tout ce vacarme ? Tu aides Paillette à le découvrir ?",
-    story=("Sous l'arbre, contre le vieux mur, Lulu l'ourson a lu trois pages. Mais Nina chante si fort qu'on "
-           "l'entend jusqu'à la lune ! Lulu se bouche les oreilles. Paillette éternue dans le pollen : atchoum ! Et "
-           "Fifi porte une graine, puis une autre."),
+    frame='Qui fait tout ce vacarme ? Tu aides Paillette à le découvrir ?',
+    bridge="Sur la page, un Lumi s'éveille. Son chant s'écrit avec une lettre.",
+    story=("Sous l'arbre, contre le vieux mur, Lulu l'ourson a lu trois pages de son livre. Mais Nina "
+           "chante si fort qu'on l'entend jusqu'à la lune ! Lulu se bouche les oreilles. Paillette "
+           'éternue dans le pollen : atchoum ! Et Fifi porte une graine, puis une autre.'),
     coda="Le mot « lune » s'allume, et le huitième Lumi chante : /u/ !",
-    q="Pourquoi Lulu se bouche-t-il les oreilles ?", a='Nina chante trop fort', foils=['il a froid aux oreilles', 'une abeille le pique'],
-    qtype='inference', pics={'a': '🔊', 'foils': ['❄️', '🐝']},
-    bridge="Sur la page, un Lumi s'éveille. Son chant s'écrit avec une lettre."),
+    q='Pourquoi Lulu se bouche-t-il les oreilles ?',
+    a='Nina chante trop fort',
+    foils=['il a froid aux oreilles', 'une abeille le pique'],
+    qtype='inference',
+    pics={'a': '🔊', 'foils': ['❄️', '🐝']}),
  13: dict(
-    title="J'ai bien le temps !",
+    title="Fifi demande de l'aide",
     hook="Fifi la fourmi a besoin d'aide : Nina va-t-elle l'aider ?",
-    frame="Pour le savoir, il faut lire chaque mot. Tu aides Paillette ?",
-    story=("« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » répond Nina en riant. "
-           "Sous l'arbre, Lili le lièvre a lu l'affiche de la grande fête de l'été. Momo a mimé Rémi le lama qui "
-           "danse, avec de grandes oreilles. Paillette rit aux éclats."),
-    q="Que répond Nina à Fifi ?", a='elle a bien le temps', foils=['elle va aider Fifi', 'elle a mal au dos'],
-    qtype='literal', pics={'a': '⏳', 'foils': ['🤝', '🩹']}),
+    frame='Pour le savoir, il faut lire chaque mot. Tu aides Paillette ?',
+    story=("« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » répond "
+           "Nina en riant. Sous l'arbre, Lili le lièvre a lu l'affiche de la grande fête de l'été. "
+           'Momo a mimé Rémi le lama qui danse, avec de grandes oreilles. Paillette rit aux éclats.'),
+    q='Que répond Nina à Fifi ?',
+    a='elle a bien le temps',
+    foils=['elle va aider Fifi', 'elle a mal au dos'],
+    qtype='literal',
+    pics={'a': '⏳', 'foils': ['🤝', '🩹']}),
  14: dict(
     title="La fête de l'été",
     hook="C'est la grande fête de l'été au bord de l'étang : tout le monde vient ?",
@@ -111,68 +117,101 @@ EPISODES = {
  15: dict(
     title="L'automne dans la forêt",
     hook="Dans la forêt d'automne, Sami le serpent suit Fifi : où va-t-elle ?",
-    frame="Les lanternes de la forêt sont éteintes. Tu aides Paillette à en allumer une ?",
-    story=("C'est l'automne. Les feuilles tombent sur le sol de la forêt. Sami le serpent salue Fifi, qui passe "
-           "avec ses graines. Elle les range sous une vieille souche, bien au sec. Paillette accroche une lanterne à "
-           "une branche, pour l'éclairer."),
-    coda="Sur la page, le mot « souche » s'allume, et la première lanterne aussi : /s/ !",
-    q="Où Fifi range-t-elle ses graines ?", a='sous une souche', foils=['dans une barque', 'sur une fleur'],
-    qtype='literal', pics={'a': '🪵', 'foils': ['🚣', '🌸']},
-    bridge="Sur la page, le Lumi siffle comme Sami. Son chant s'écrit avec une lettre."),
+    frame='Les lanternes de la forêt sont éteintes. Tu aides Paillette à en allumer une ?',
+    bridge="Sur la page, le Lumi siffle comme Sami. Son chant s'écrit avec une lettre.",
+    story=("C'est l'automne. Les feuilles tombent sur le sol de la forêt. Sami le serpent salue Fifi, "
+           'qui passe avec ses graines. Elle les range sous une vieille souche, bien au sec. Paillette'
+           " accroche une lanterne à une branche, pour l'éclairer."),
+    coda="Sur la page, le mot « souche » s'allume, et son Lumi chante : /s/ !",
+    q='Où Fifi range-t-elle ses graines ?',
+    a='sous une souche',
+    foils=['dans une barque', 'sur une fleur'],
+    qtype='literal',
+    pics={'a': '🪵', 'foils': ['🚣', '🌸']}),
  16: dict(
-    title="La dernière graine",
-    hook="Le vent se lève, et de gros nuages arrivent : Fifi aura-t-elle le temps ?",
-    frame="Vite ! Tu aides Paillette à trouver le Lumi du vent ?",
-    story=("Le vent se lève, de gros nuages arrivent. Fifi se dépêche : elle a filé chercher sa dernière graine. "
-           "Le vent l'emporte dans la crinière de Paillette ! Fifi s'accroche à un fil et rentre juste avant la "
-           "pluie. Nina, elle, chante le vent."),
-    coda="Sur la page, le mot « file » s'allume, et la deuxième lanterne aussi : /f/ !",
-    q="Pourquoi Fifi se dépêche-t-elle ?", a='la pluie va tomber', foils=['elle a faim', 'Nina la poursuit'],
-    qtype='inference', pics={'a': '🌧️', 'foils': ['🍽️', '🦗']}),
+    title='La dernière graine',
+    hook='Le vent se lève, et de gros nuages arrivent : Fifi aura-t-elle le temps ?',
+    frame='Vite ! Tu aides Paillette à trouver le Lumi du vent ?',
+    story=('Le vent se lève, de gros nuages arrivent. Fifi se dépêche : elle a filé chercher sa '
+           "dernière graine. Le vent l'emporte dans la crinière de Paillette ! Fifi s'accroche à un "
+           'fil et rentre juste avant la pluie. Nina, elle, chante le vent.'),
+    coda="Sur la page, le mot « file » s'allume, et son Lumi chante : /f/ !",
+    q='Pourquoi Fifi se dépêche-t-elle ?',
+    a='la pluie va tomber',
+    foils=['elle a faim', 'Nina la poursuit'],
+    qtype='inference',
+    pics={'a': '🌧️', 'foils': ['🍽️', '🦗']}),
  17: dict(
-    title="Plus de fleurs",
+    title='Plus de fleurs',
     hook="Il n'y a plus une seule fleur dans la forêt : que va manger Nina ?",
     frame="Sami le serpent a une drôle d'idée. Tu aides Paillette ?",
-    story=("Il n'y a plus de fleurs. Nina a un peu faim, mais elle rit et chante encore. Sami le serpent la mime : "
-           "il ouvre une bouche immense… et il a sali son nez dans la boue ! Paillette rit. Sur le sentier, de "
-           "toutes petites traces passent : Fifi travaille."),
-    q="Qui Sami imite-t-il ?", a='Nina la cigale', foils=['Fifi la fourmi', 'Paillette la licorne'],
-    qtype='literal', pics={'a': '🦗', 'foils': ['🐜', '🦄']},
+    story=("Il n'y a plus de fleurs. Nina a un peu faim, mais elle rit et chante encore. Sami le "
+           'serpent la mime : il ouvre une bouche immense… et il a sali son nez dans la boue ! '
+           'Paillette rit. Sur le sentier, de toutes petites traces passent : Fifi travaille.'),
+    q="Que fait Nina quand il n'y a plus de fleurs ?",
+    a='elle chante encore',
+    foils=['elle range des graines', 'elle dort au chaud'],
+    qtype='literal',
+    pics={'a': '🎤', 'foils': ['🌰', '🛌']},
     q_told={'imite': 'mime'}),
  18: dict(
-    title="La maison pleine",
-    hook="Nono le hérisson ramasse des feuilles sèches : que prépare-t-il ?",
-    frame="Un Lumi dort peut-être tout au fond. Tu aides Paillette à le trouver ?",
-    story=("« Fini ! » crie Fifi : sa maison est pleine de graines. Nono le hérisson, un peu timide, prépare son "
-           "nid pour l'hiver. Les feuilles restent piquées sur ses piquants ! Paillette l'aide "
-           "à les décrocher. Nina, elle, chante sans rien ranger."),
-    coda="Sur la page, le mot « nid » s'allume, et la troisième lanterne aussi : /n/ !",
-    q="Pourquoi Nono prépare-t-il son nid ?", a="l'hiver va arriver", foils=['il veut jouer', 'il a trop chaud'],
-    qtype='inference', pics={'a': '⛄', 'foils': ['🎲', '🥵']}),
+    title='La maison pleine',
+    hook='Nono le hérisson ramasse des feuilles sèches : que prépare-t-il ?',
+    frame='Un Lumi dort peut-être tout au fond. Tu aides Paillette à le trouver ?',
+    story=("« Fini ! » crie Fifi : sa maison est pleine de provisions, des graines pour tout l'hiver. "
+           "Nono le hérisson, un peu timide, prépare son nid. Paillette l'aide à porter des feuilles. "
+           "Nina, elle, chante sans rien ranger : elle n'a pas de provisions."),
+    coda="Sur la page, le mot « nid » s'allume, et son Lumi chante : /n/ !",
+    q='Que range Fifi dans sa maison ?',
+    a="des graines pour l'hiver",
+    foils=['des fleurs', 'des feuilles sèches'],
+    qtype='literal',
+    pics={'a': '🌰', 'foils': ['🌸', '🍂']},
+    vocab=('des provisions', "=Des provisions, ce sont des choses à manger que l'on range pour plus tard.", '🥫'),
+    riddle="Ce sont des choses à manger que l'on range pour plus tard. Touche son image !"),
  19: dict(
-    title="Les premiers flocons",
-    hook="Les premiers flocons tombent sur la forêt : où est passée la chanson de Nina ?",
-    frame="Un tout petit Lumi a froid, lui aussi. Tu aides Paillette à le trouver ?",
-    story=("Les premiers flocons tombent. Nina grelotte et cherche à manger : rien, plus une graine. Rémi le lama a "
-           "mal aux pattes dans la neige : Paillette les lui masse. Lulu a relu l'affiche de la fête de l'été, en "
-           "soupirant."),
-    coda="Le petit mot « le » s'allume, et la quatrième lanterne aussi : /e/ !",
-    q="Pourquoi Nina cherche-t-elle à manger ?", a='elle a faim', foils=['elle veut danser', 'elle a perdu sa voix'],
-    qtype='inference', pics={'a': '🍽️', 'foils': ['💃', '🤐']},
-    bridge="Dans la neige, un tout petit Lumi chante. Son chant s'écrit avec une lettre."),
+    title='Les premiers flocons',
+    hook='Les premiers flocons tombent sur la forêt : où est passée la chanson de Nina ?',
+    frame='Un tout petit Lumi a froid, lui aussi. Tu aides Paillette à le trouver ?',
+    bridge="Dans la neige, un tout petit Lumi chante. Son chant s'écrit avec une lettre.",
+    story=('Les premiers flocons tombent. Nina grelotte : pas de provisions, rien à manger. Nina a mal'
+           ' aux ailes, tant elle a froid. Rémi le lama a mal aux pattes dans la neige : Paillette les'
+           " lui masse. Lulu a relu l'affiche de la fête de l'été."),
+    coda="Le petit mot « le » s'allume, et son Lumi chante : /e/ !",
+    q="Pourquoi Nina n'a-t-elle rien à manger ?",
+    a="elle n'a rien rangé",
+    foils=['Rémi a tout mangé', 'elle a perdu ses graines'],
+    qtype='inference',
+    pics={'a': '📦', 'foils': ['🦙', '🔍']},
+    read=['Nina a mal.'],
+    variants={'Nina a mal.': ['Nono a mal.', 'Nina a lu.']}),
  20: dict(
-    title="La porte de Fifi",
-    hook="Nina a froid et faim : qui va lui ouvrir sa porte ?",
-    frame="Dans la neige, chaque mot compte. Tu aides Paillette à lire ?",
-    story=("Au carrefour, Nina frappe chez Fifi : « Prête-moi des graines ! » Fifi demande : « Qu'as-tu fait cet "
-           "été ? » « Je chantais. » Fifi dit non et ferme sa porte. Alors Nina danse dans la neige pour se réchauffer. Paillette "
-           "la regarde, inquiète. Nono a fini son nid : il dort, roulé sur ses piquants."),
-    q="Pourquoi Fifi ne prête-t-elle pas ses graines ?", a="Nina a chanté tout l'été", foils=['Fifi a perdu sa clé', 'Fifi dort déjà'],
-    qtype='inference', pics={'a': '🎤', 'foils': ['🔑', '🛌']},
-    home=("Ouvrez ensemble l'album « La Cigale et la Fourmi » (Ma bibliothèque). Elle lit les lignes en gros, vous "
-          "lisez le reste. Puis fermez l'album : elle vous raconte l'histoire avec ses mots. Que fait Nina l'été ? Et "
-          "Fifi ? Que se passe-t-il quand la neige tombe ? Et toi, aurais-tu partagé tes graines ?")),
+    title='La porte de Fifi',
+    hook='Nina a froid et faim : qui va lui ouvrir sa porte ?',
+    frame='Dans la neige, chaque mot compte. Tu aides Paillette à lire ?',
+    story=('Nina grelotte devant la porte de Fifi : « Prête-moi des graines ! » Fifi a fini de ranger '
+           "ses provisions, mais elle demande : « Qu'as-tu fait cet été ? » « Je chantais. » Fifi dit "
+           'non et ferme sa porte. Nina a mal aux ailes. Elle danse dans la neige pour se réchauffer. '
+           "Nono, lui, dort. Paillette s'inquiète."),
+    q='Que fait Nina quand Fifi ferme sa porte ?',
+    a='elle danse pour se réchauffer',
+    foils=['elle mange des graines', 'elle part à la plage'],
+    qtype='literal',
+    pics={'a': '💃', 'foils': ['🌰', '🏖️']},
+    vocab=('grelotter', "trembler très fort, parce qu'on a froid", '❄️'),
+    riddle="C'est trembler très fort, parce qu'on a froid. Touche son image !",
+    read=['Fifi a fini, Nina a mal.'],
+    variants={'Fifi a fini, Nina a mal.': ['Fifi a filé, Nina a mal.', 'Fifi a fini, Nono a mal.']},
+    home=("Ouvrez ensemble l'album « La Cigale et la Fourmi » (Ma bibliothèque). Elle lit les lignes "
+          "en gros, vous lisez le reste. Puis fermez l'album : elle vous raconte l'histoire avec ses "
+          "mots. Que fait Nina l'été ? Et Fifi ? Que se passe-t-il quand la neige tombe ? Et toi, "
+          'aurais-tu partagé tes graines ?')),
 }
+
+# Fables F1 (teacher r1 P1-1): in the fable layer Nina is the cicada, never the owl of the Paillette layer: the scene
+# pictures of the sentences that name her (content_scenes.py) are replaced wherever they are read (M25, M28, M45, M51,
+# revisions). build_runtime.py puts them in content.fables[].scenes; js/parcours/fables.js applies them.
+SCENES = {'Nina est sur le mur.': ('🦗🧱', ['🦔🧱', '🦗🌳'])}
 
 LATER = {}
 
@@ -180,13 +219,15 @@ LATER = {}
 ALBUM = dict(
     intro="La Cigale et la Fourmi. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
     pages=[
-        dict(art='p1', caption='Momo a ramé.', episodes=[11, 12], note="L'été : Nina chante sur une fleur, Momo dans sa barque, Fifi et sa graine ; Lulu se bouche les oreilles."),
-        dict(art='p2', caption='Lili a lu, Momo a mimé.', episodes=[13], note="Fifi demande de l'aide ; Nina rit, les ailes en éventail ; Momo mime Rémi."),
+        dict(art='p1', caption='Lulu a lu.', episodes=[11, 12], note="L'été : Nina chante sur une fleur, Momo dans sa barque, Fifi et sa graine ; Lulu se bouche les oreilles."),
+        dict(art='p2', caption='Lili a lu, Momo a mimé.', episodes=[13], note="Fifi demande de l'aide ; Nina rit, les ailes en éventail ; Momo mime Rémi.", short=("« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » "
+               'répond Nina en riant. Et elle chante encore.')),
         dict(art='p3', caption='Sami a salué.', episodes=[14, 15], note="La fête finie, l'automne dans la forêt ; Sami salue Fifi, qui range ses graines sous la souche."),
         dict(art='p4', caption='Fifi a filé !', episodes=[16], note="Le vent, Fifi et la dernière graine ; Nina chante sur sa branche."),
         dict(art='p5', caption='Fifi a fini !', episodes=[17, 18], note="La maison de Fifi pleine ; Nono et son nid, des feuilles sur ses piquants."),
-        dict(art='p6', caption='Le lama a mal.', episodes=[19], note="Les flocons ; Nina grelotte ; Rémi les pattes dans la neige, Paillette les masse."),
-        dict(art='p7', caption='Nina', episodes=[20], note="La porte de Fifi est fermée ; Nina danse dans la neige ; Nono dort."),
+        dict(art='p6', caption='Nina a mal.', episodes=[19], note='Les flocons ; Nina grelotte ; Rémi les pattes dans la neige, Paillette les masse.', short=('Les premiers flocons tombent. Nina grelotte : pas de provisions, rien à manger. Elle a'
+               ' mal aux ailes, tant elle a froid.')),
+        dict(art='p7', caption='Fifi a fini, Nina a mal.', episodes=[20], note='La porte de Fifi est fermée ; Nina grelotte et danse dans la neige.'),
     ],
     question=("Et toi, qu'en penses-tu ? Fifi a travaillé tout l'été, Nina a chanté. Aurais-tu partagé tes graines "
               "avec Nina ? Pourquoi ?"),
@@ -225,5 +266,10 @@ Eh bien ! dansez maintenant. »""",
     checked=("4 Dec 2026, verse by verse against an independent school transcription (pedagogie.ac-nice.fr, "
              "La-Cigale-et-la-Fourmi-LA-FONTAINE-C3.pdf): same words in all 22 verses"),
 )
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et chez La Fontaine, la fourmi répond', quote="Vous chantiez ? j'en suis fort aise : Eh bien ! dansez maintenant.", tail='')
+
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

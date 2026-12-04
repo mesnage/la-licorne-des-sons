@@ -539,7 +539,12 @@ for m in MISSIONS:
         errors.append(f"D{d:03d} word of the day « {s['vocab'][0]} » is not in its narration")
     later = STORIES_V2.reuses(d)
     finale = [k for k, (tag, t) in STORIES_V2.LINES.items() if tag.startswith('finale') and rx.search(t)]
-    if (len(later) < 2) if d <= 98 else (len(later) + len(finale) < 101 - d):
+    # Fables F1: in the fable layer only the fables' own words (STORIES_V2.FABLE_VOCAB) must come back (twice, in the
+    # fable or after it); a Paillette word left on a fable mission is told that day only (no forced comeback)
+    if STORIES_V2.FABLE_MODE:
+        if d in STORIES_V2.FABLE_VOCAB and d <= 98 and len(later) < 2:
+            errors.append(f"D{d:03d} fable word of the day « {s['vocab'][0]} » comes back in {len(later)} later narrations {later}")
+    elif (len(later) < 2) if d <= 98 else (len(later) + len(finale) < 101 - d):
         errors.append(f"D{d:03d} word of the day « {s['vocab'][0]} » comes back in {len(later)} later narrations {later}")
     # worlds 1-2 (pre-readers): a picture on every option, three different pictures
     if d <= 28:
@@ -909,7 +914,8 @@ for wi in (1, 2):
     for n, m in enumerate(news, 1):
         if wi == 1 and n >= 3 and ORD_M[n] not in m['narr']:
             errors.append(f"D{m['day']:03d} the story does not count its Lumi (« {ORD_M[n]} »)")
-        if wi == 2 and f'{ORD_F[n]} lanterne' not in m['narr']:
+        # Fables F1: in the fable layer the codas of world 2 say « son Lumi chante » (no lanterns: pages and Lumis only)
+        if wi == 2 and not STORIES_V2.FABLE_MODE and f'{ORD_F[n]} lanterne' not in m['narr']:
             errors.append(f"D{m['day']:03d} the story does not count its lantern (« {ORD_F[n]} lanterne »)")
 # 6. introduced before it is named: a thing first brought by a story with « un / une » is never named with « le / la »,
 #    heard in a listening game or shown as a choice picture in an earlier mission (« le cheval » in M25, « un grand

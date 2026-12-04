@@ -413,10 +413,29 @@ def flakes(seed=3, n=40, y0=0, y1=820, r=(4, 9)):
     return out
 
 
-def winter(ground=760, wash=.38, seed=5, n=46):
-    """Snow over a painted summer habitat: a pale wash, a snow blanket in front and falling flakes."""
-    return (f'<rect x="0" y="0" width="1200" height="900" fill="#eef4fb" opacity="{wash}"/>'
-            f'<path d="M0 {ground}C160 {ground - 30} 300 {ground + 10} 460 {ground - 12}C640 {ground - 36} 820 {ground + 6} 980 {ground - 18}'
+def snow_pine(x, y, s=1.0):
+    """A pine heavy with snow (the winter forest behind the characters)."""
+    out = '<rect x="-12" y="-60" width="24" height="60" fill="#6a5240"/>'
+    for i, (w, h) in enumerate(((150, 120), (120, 110), (86, 100))):
+        yy = -50 - i * 70
+        out += (f'<path d="M{-w / 2} {yy}L0 {yy - h}L{w / 2} {yy}Z" fill="#3c6e50"/>'
+                f'<path d="M{-w / 2 + 6} {yy - 2}Q0 {yy - 34} {w / 2 - 6} {yy - 2}Q0 {yy - 18} {-w / 2 + 6} {yy - 2}Z" fill="#f7fbff"/>')
+    out += '<path d="M-22-262L0-300L22-262Q0-276-22-262Z" fill="#f7fbff"/>'
+    return g(out, x, y, s)
+
+
+def winter(ground=760, wash=.38, seed=5, n=46, pines=False):
+    """Snow over a painted summer habitat: a pale wash, a snow blanket in front and falling flakes. `pines` (UI F1,
+    editor r1 P11: « a winter background, not a green summer forest »): a stronger cold wash and a row of snowy pines
+    on the horizon, so the painted forest reads as a winter forest."""
+    out = f'<rect x="0" y="0" width="1200" height="900" fill="#eef4fb" opacity="{max(wash, .55) if pines else wash}"/>'
+    if pines:
+        k = seed
+        for i in range(9):
+            k = (k * 9301 + 49297) % 233280
+            out += snow_pine(40 + i * 140 + k % 50, ground + 30 + k % 30, .55 + (k % 40) / 100)
+    return (out
+            + f'<path d="M0 {ground}C160 {ground - 30} 300 {ground + 10} 460 {ground - 12}C640 {ground - 36} 820 {ground + 6} 980 {ground - 18}'
             f'C1080 {ground - 28} 1160 {ground - 10} 1200 {ground - 16}V900H0Z" fill="#f7fbff"/>'
             f'<path d="M0 {ground}C160 {ground - 30} 300 {ground + 10} 460 {ground - 12}C640 {ground - 36} 820 {ground + 6} 980 {ground - 18}'
             f'C1080 {ground - 28} 1160 {ground - 10} 1200 {ground - 16}" fill="none" stroke="#d6e4f2" stroke-width="6"/>'
@@ -720,7 +739,7 @@ FOX, FOX_D, FOX_L, FOX_K = '#e07a35', '#b65a22', '#fbeedd', '#5a3a2a'
 
 
 def fox_head(x, y, mood='open', tilt=0, red=False):
-    """Head centred on (x, y), snout to the right. mood: open, smug, wide (mouth open), sad, shut (eyes closed, happy),
+    """Head centred on (x, y), snout to the right. mood: open, smug, wide (mouth open), sad, shut (eyes closed, happy), vexed,
     dizzy (crossed eyes, after a fall: fable 6)."""
     ears = (f'<path d="M{x - 26} {y - 14}L{x - 30} {y - 66}L{x - 2} {y - 26}Z" fill="{FOX}" {soft(FOX_D)}/>'
             f'<path d="M{x - 24} {y - 22}L{x - 27} {y - 56}L{x - 8} {y - 28}Z" fill="{FOX_K}"/>'
@@ -736,6 +755,10 @@ def fox_head(x, y, mood='open', tilt=0, red=False):
             f'<ellipse cx="{x + 68}" cy="{y + 2}" rx="7" ry="6" fill="{FOX_K}"/><circle cx="{x + 66}" cy="{y}" r="2" fill="#fff" opacity=".7"/>')
     if mood in ('smug', 'shut'):
         eyes = eye(x + 16, y - 8, 7, happy=True)
+    elif mood == 'vexed':   # UI F1 (fable 6, « Pas pour moi ! »): eyes half shut under a frowning brow, looking away
+        eyes = (f'<ellipse cx="{x + 16}" cy="{y - 5}" rx="5.6" ry="4.6" fill="{INK}"/>'
+                f'<path d="M{x + 6} {y - 10}h20" stroke="{FOX}" stroke-width="7" stroke-linecap="round"/>'
+                f'<path d="M{x + 4} {y - 22}l24 8" stroke="{INK}" stroke-width="3.4" stroke-linecap="round"/>')
     elif mood == 'sad':
         eyes = eye(x + 16, y - 6, 7, closed=True)
     elif mood == 'dizzy':
@@ -750,6 +773,7 @@ def fox_head(x, y, mood='open', tilt=0, red=False):
         'shut': f'<path d="M{x + 30} {y + 14}q12 10 24-2" fill="none" stroke="{INK}" stroke-width="2.8" stroke-linecap="round"/>',
         'wide': f'<path d="M{x + 26} {y + 12}Q{x + 42} {y + 44} {x + 60} {y + 12}Z" fill="#8a3b3f"/><path d="M{x + 34} {y + 22}q8 8 18 0" fill="#f08c96"/>',
         'sad': f'<path d="M{x + 32} {y + 20}q10-6 20 0" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>',
+        'vexed': f'<path d="M{x + 30} {y + 20}q12-9 24 2" fill="none" stroke="{INK}" stroke-width="2.8" stroke-linecap="round"/>',
         'dizzy': f'<path d="M{x + 32} {y + 20}q5-5 10 0t10 0" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>',
     }[mood]
     cheek = (f'<ellipse cx="{x + 2}" cy="{y + 8}" rx="{14 if red else 8}" ry="{10 if red else 6}" fill="{"#e8505b" if red else BLUSH}" opacity="{.8 if red else .85}"/>')

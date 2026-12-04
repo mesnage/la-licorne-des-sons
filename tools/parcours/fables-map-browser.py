@@ -140,7 +140,8 @@ with sync_playwright() as p:
           albums: [...document.querySelectorAll('#booksList [data-album]')].map(b => ({ id: b.dataset.album, open: !b.disabled, soon: b.classList.contains('soon') })),
           books: document.querySelectorAll('#booksList [data-book]').length })""")
         check(f'{tag} « Ma bibliothèque »: its title and two shelves', lib['title'].endswith('Ma bibliothèque') and len(lib['shelves']) == 2, lib['shelves'])
-        check(f'{tag} ten albums: fable 1 open, the nine others written and locked', len(lib['albums']) == 10 and lib['albums'][0]['open'] and all(not a['soon'] and not a['open'] for a in lib['albums'][1:]), lib['albums'][:3])
+        # I2 (Fables F1): an album opens page by page from its first episode (missions 11-12 done: album 2 too)
+        check(f'{tag} ten albums: fables 1 and 2 open (album 2 page by page), the eight others written and locked', len(lib['albums']) == 10 and lib['albums'][0]['open'] and lib['albums'][1]['open'] and all(not a['soon'] and not a['open'] for a in lib['albums'][2:]), lib['albums'][:3])
         check(f'{tag} seven reading books', lib['books'] == 7, lib['books'])
         check(f'{tag} library: no overflow, pictures loaded', no_overflow(pg) and imgs_loaded(pg, '#booksList img'))
         pg.screenshot(path=f'{SH}/{tag}-library.png')

@@ -541,7 +541,16 @@ export function buildRevision(content, day, n = 1, learner = {}, { seed = 1 } = 
   const audio = revisionAudio(content, day);
   const picked = rev === 1 ? soundsAndLetters(content, day, R, audio) : reading(content, day, R, audio);
   const placed = arrange(unitsOf(picked), R);
-  const steps = intros(placed.map(({ step, group }) => ({ ...byPieces(step), stop: REV_STOPS[rev][group] }))).map((s, i) => {
+  const listed = intros(placed.map(({ step, group }) => ({ ...byPieces(step), stop: REV_STOPS[rev][group] })));
+  // Fables F1 (science review r1): in the Fables layer, the reading note of a word met only in a fable's line (« bœuf »,
+  // M92) is heard again before the first item of the revision that reads that word
+  for (const nm of content.missions.filter(x => x.day <= day && x.fable && x.note?.show && x.note.a)) {
+    const w = nm.note.show.toLowerCase();
+    if (nm.words.some(x => x.t.toLowerCase() === w)) continue;
+    const at = listed.findIndex(st => [st.sentence?.t, st.word?.t, ...(st.pages || []).map(p => p.t)].some(t => t && t.toLowerCase().includes(w)));
+    if (at >= 0) listed.splice(at, 0, { fmt: 'MODEL', prompt: null, card: null, model: { a: nm.note.a, show: nm.note.show }, note: true, skills: [], stop: listed[at].stop });
+  }
+  const steps = listed.map((s, i) => {
     const x = s.fmt === 'F2' && s.options?.[0]?.id === 'oui' ? { ...s, ynHelp: day <= 2 } : { ...s };
     delete x.prio; delete x.alt; delete x.lead; delete x.block;
     return { ...x, id: `V${day}.${rev}-${i}`, scored: SCORED.has(x.fmt) };

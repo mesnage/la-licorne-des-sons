@@ -22,8 +22,11 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const OUTPUT = 'js/parcours/offline-files.js';
 const ENTRY = 'parcours.html';
 const ALWAYS = ['parcours.html', 'manifest.webmanifest', 'favicon.svg', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
-  'audio/parcours/manifest.json', 'audio/parcours/texts.json', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png',
-  'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png'];
+  'audio/parcours/manifest.json', 'audio/parcours/texts.json', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png'];
+/* UI F1 (offline ≤ 6 MB): the 512 px install icons of the manifest (≈ 400 KB) are not in the list. The browser fetches
+ * them itself when the app is installed, which needs a connection anyway; the page never shows them offline (its own
+ * icons are favicon.svg and apple-touch-icon.png, both listed). */
+const INSTALL_ONLY = /(^|\/)icon(-maskable)?-512\.png$/;
 const IMAGE = /\.(webp|jpe?g|png|svg|woff2?)$/i;
 
 const exists = p => existsSync(join(ROOT, p)) && statSync(join(ROOT, p)).isFile();
@@ -106,7 +109,7 @@ export function collectFiles() {
       for (const [, spec] of text.matchAll(/@import\s+(?:url\()?['"]([^'"]+)['"]/g)) add(resolveFrom(file, spec));
     }
     if (file.endsWith('.webmanifest')) {
-      try { for (const icon of JSON.parse(text).icons || []) add(resolveFrom(file, icon.src)); } catch (e) { /* not JSON */ }
+      try { for (const icon of JSON.parse(text).icons || []) { const src = resolveFrom(file, icon.src); if (src && !INSTALL_ONLY.test(src)) add(src); } } catch (e) { /* not JSON */ }
     }
   }
   return [...files].sort();

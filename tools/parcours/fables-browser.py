@@ -29,6 +29,8 @@ os.makedirs(SH, exist_ok=True)
 SILENT = base64.b64decode('SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAADgAAAiIAYWFhYWFhYW1tbW1tbW15eXl5eXl5hoaGhoaGhpKSkpKSkpKenp6enp6eqqqqqqqqqra2tra2tra2w8PDw8PDw8/Pz8/Pz8/b29vb29vb5+fn5+fn5/Pz8/Pz8/P/////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDaQAAAAAAAAIiRvRARQAAAAAAAAAAAAAAAAD/8xDEAAAAA0gAAAAATEFNRTMuMTAwVVVVVf/zEMQNAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxBoAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEJwAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMQ0AAADSAAAAABVVVVVVVVVVVVVVVVV//MQxEEAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDETgAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMRbAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxGgAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEdQAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMSCAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxI8AAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEnAAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMSpAAADSAAAAABVVVVVVVVVVVVVVVVV')
 P = 'window.__parcours'
 SIZES = [(390, 844), (844, 390), (1024, 768)]
+# Fables F1 (content): mission 1's title no longer gives the answer (« La page de la prairie », was « Lili et Lola »)
+FABLE_M1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../content/parcours/parcours-v3.json')))['fables'][0]['episodes']['1']['title']
 failures, errors = [], []
 
 
@@ -89,7 +91,7 @@ with sync_playwright() as p:
         st = pg.evaluate(f'{P}.stories')
         check(f'{tag} fable layer on by default', st and st[0]['active'] and st[0]['id'] == 'lievre-tortue', st)
         m1 = pg.evaluate(f"() => {{ const m = {P}.content.missions[0]; return {{ title: m.title, hook: m.hook, narr: m.narr.t }} }}")
-        check(f'{tag} mission 1 is the fable', m1['title'] == 'Lili et Lola' and 'Grand Livre' in m1['hook'] and 'Lili le lièvre' in m1['narr'], m1)
+        check(f'{tag} mission 1 is the fable', m1['title'] == FABLE_M1 and 'Grand Livre' in m1['hook'] and 'Lili le lièvre' in m1['narr'], m1)
         # mission 1 played as the child: the opening says the fable, the story step tells it
         done_upto(pg, 0)
         pg.evaluate(f'{P}.start(1)')
@@ -101,13 +103,21 @@ with sync_playwright() as p:
         pg.evaluate("() => document.querySelector('#btnPause').click()"); pg.wait_for_timeout(200)
         pg.evaluate("() => document.querySelector('#pauseQuit').click()"); pg.wait_for_timeout(300)
 
-        # « Mes livres »: locked before mission 10
+        # « Mes livres »: locked before the fable's first episode; from it the album opens page by page (I2, Fables F1)
         pg.evaluate("() => document.querySelector('[data-home]')?.click()"); pg.wait_for_timeout(200)
-        done_upto(pg, 9)
+        done_upto(pg, 0)
         pg.evaluate(f'{P}.books()'); pg.wait_for_timeout(300)
         locked = pg.evaluate("() => document.querySelector('#booksList [data-album=\"lievre-tortue\"]')?.disabled")
-        check(f'{tag} the album is locked before mission 10', locked is True, locked)
+        check(f'{tag} the album is locked before mission 1', locked is True, locked)
         pg.screenshot(path=f'{SH}/{tag}-books-locked.png')
+        done_upto(pg, 9)
+        pg.evaluate(f'{P}.books()'); pg.wait_for_timeout(300)
+        check(f'{tag} after mission 9 the album can be opened (its pages so far)', pg.evaluate("() => document.querySelector('#booksList [data-album=\"lievre-tortue\"]')?.disabled") is False)
+        pg.locator('#booksList [data-album="lievre-tortue"]').click()
+        pg.wait_for_selector('#albumReader .alb-page'); pg.wait_for_timeout(300)
+        kinds = pg.evaluate(f'{P}.album.kinds')
+        check(f'{tag} after mission 9: the last page, the moral and the question are still closed', kinds[-3:] == ['locked', 'locked', 'locked'] and kinds.count('page') == 7, kinds)
+        pg.locator('#albumReader .alb-close').click(); pg.wait_for_timeout(200)
         done_upto(pg, 10)
         pg.evaluate(f'{P}.books()'); pg.wait_for_timeout(400)
         check(f'{tag} the album opens after mission 10', pg.evaluate("() => document.querySelector('#booksList [data-album=\"lievre-tortue\"]')?.disabled") is False)
@@ -116,7 +126,7 @@ with sync_playwright() as p:
         pg.wait_for_selector('#albumReader .alb-page')
         pg.wait_for_timeout(500)
         n_pages = pg.evaluate(f'{P}.album.pages')
-        check(f'{tag} ten album pages (cover, eight, question)', n_pages == 10, n_pages)
+        check(f'{tag} eleven album pages (cover, eight, La Fontaine\'s moral, question)', n_pages == 11 and pg.evaluate(f'{P}.album.kinds')[-2:] == ['moral', 'question'], n_pages)
         for k in range(n_pages):
             pg.wait_for_function("() => [...document.querySelectorAll('#albumReader .alb-stage img')].every(i => i.complete)", timeout=10000)
             pg.wait_for_timeout(150)
@@ -130,7 +140,15 @@ with sync_playwright() as p:
                 check(f'{tag} page {k + 1}: « Écouter » inside the screen', inside(pg, '#albumReader .alb-stage .alb-listen'))
                 check(f'{tag} page {k + 1}: the arrows do not cover the words', not overlaps(pg, '#albumReader .alb-next', '#albumReader .alb-stage .alb-told'))
                 check(f'{tag} page {k + 1}: « Écouter » and the told text are inside the screen', inside(pg, '#albumReader .alb-stage .alb-told'))
-                if k == 1:   # the speaker says the episode's own clip (the same recording as in mission 1)
+                if k == 2:   # « Je relis »: the check speaker is locked until she has read alone, then it opens
+                    lk = pg.evaluate("() => document.querySelector('#albumReader [data-caption]').getAttribute('aria-disabled')")
+                    pg.locator('#albumReader [data-rr="alone"]').click()
+                    pg.wait_for_function("() => !document.querySelector('#albumReader [data-tried]').disabled", timeout=20000)
+                    pg.locator('#albumReader [data-tried]').click(); pg.wait_for_timeout(150)
+                    ul = pg.evaluate("() => document.querySelector('#albumReader [data-caption]').getAttribute('aria-disabled')")
+                    check(f'{tag} « Je relis »: check locked before her try, open after', (lk, ul) == ('true', 'false'), (lk, ul))
+                    check(f'{tag} « Je relis »: the three steps are inside the screen', inside(pg, '#albumReader .alb-rr'))
+                if kind == 'page' and k == 1:   # the speaker says the episode's own clip (the same recording as in mission 1)
                     pg.evaluate(f"() => {{ window.__said = []; }}")
                     pg.locator('#albumReader .alb-stage .alb-listen').click(); pg.wait_for_timeout(200)
                     check(f'{tag} « Écouter » plays (no error, no device speech)', pg.evaluate("() => !('speechSynthesis' in window) || !speechSynthesis.speaking"))
@@ -149,7 +167,7 @@ with sync_playwright() as p:
             pdf = pg.pdf(format='A5', print_background=True, prefer_css_page_size=True)
             open(f'{SH}/album-a5.pdf', 'wb').write(pdf)
             pages = len(re.findall(rb'/Type\s*/Page[^s]', pdf))
-            check('print view: an A5 PDF of ten pages', pages == 10, pages)
+            check('print view: an A5 PDF of eleven pages (with the moral)', pages == 11, pages)
             pg.set_viewport_size({'width': 560, 'height': 794})
             pg.screenshot(path=f'{SH}/print-preview.png', full_page=True)
             pg.emulate_media(media='screen')
@@ -181,15 +199,15 @@ with sync_playwright() as p:
         check(f'{tag} an observation is kept', pg.evaluate(f"() => {P}.store.profile.fables['lievre-tortue'].obs?.retell") is True)
         # the switch: Paillette, then back to Fables (the game restarts)
         pg.locator('[data-stories=paillette]').click()
-        pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'", timeout=20000)
+        pg.wait_for_function("document.body?.dataset.pscreen === 'screenHome'", timeout=20000)
         pg.wait_for_timeout(400)
         t = pg.evaluate(f"() => ({{ title: {P}.content.missions[0].title, st: {P}.stories[0].active }})")
         check(f'{tag} switch to Paillette: mission 1 is « Le Lumi qui chante » again', t == {'title': 'Le Lumi qui chante', 'st': False}, t)
         pg.locator('#btnParent').click(); gate(pg); pg.locator('[data-ptab=stories]').click(); pg.wait_for_timeout(200)
         pg.locator('[data-stories=fables]').click()
-        pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'", timeout=20000)
+        pg.wait_for_function("document.body?.dataset.pscreen === 'screenHome'", timeout=20000)
         pg.wait_for_timeout(400)
-        check(f'{tag} switch back to Fables', pg.evaluate(f"() => {P}.content.missions[0].title") == 'Lili et Lola')
+        check(f'{tag} switch back to Fables', pg.evaluate(f"() => {P}.content.missions[0].title") == FABLE_M1)
         ctx.close()
 
     # a fable clip missing: Paillette's stories, the parents are told

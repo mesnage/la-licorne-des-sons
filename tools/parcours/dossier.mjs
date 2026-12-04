@@ -1,5 +1,5 @@
 // Mission dossier for reviewers: every step of missions A..B as the child meets them, with what is said and by which
-// voice (G = Guillaume, R = Robin), what is shown, and the expected answer.
+// voice (G = told, R = read keys: both recorded by Guillaume since 1 Dec), what is shown, and the expected answer.
 //   node tools/parcours/dossier.mjs 1 30 [seed] > dossier.md
 //   PARCOURS_CONTENT=/tmp/parcours-dry/parcours-v3.json PARCOURS_STORIES=fables node tools/parcours/dossier.mjs 11 20   (a writer's dry run)
 import fs from 'node:fs';
@@ -63,4 +63,4 @@ for (let d = a; d <= b; d++) {
     out.push(`| ${i + 1} | ${st.stop ?? ''} | ${st.fmt}${st.kind ? ' ' + st.kind : ''}${st.scored ? '' : ' (non noté)'} | ${said.replace(/\|/g, '/')} | ${shown.replace(/\|/g, '/')} | ${st.answer ?? ''} |`);
   });
 }
-console.log(`# Dossier missions ${a}–${b} (graine ${seed})\nG = voix Guillaume, R = voix Robin.\n` + out.join('\n'));
+console.log(`# Dossier missions ${a}–${b} (graine ${seed})\nG = récit et consignes, R = ce que l’enfant lit (clés R : enregistrées elles aussi avec la voix Guillaume, une seule voix depuis le 1er déc.).\n` + out.join('\n'));

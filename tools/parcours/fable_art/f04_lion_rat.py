@@ -163,11 +163,11 @@ PAGES = {
     'p8': page(dusk(.22) + dune(860) + g(lion('sleep', 'sleep'), 540, 770, 1.55) + ratou(690, 614, .56, 'smile', 'down', 'sit')
                + zzz(380, 560) + sparkle(820, 420, 1.2) + sparkle(300, 380, .9)),
     # the cast, for the cover
-    'cast': page(g(lion('sit', 'happy'), 470, 860, 1.75) + ratou(900, 862, .95, 'smile', 'out', flip=True) + tufts(650, 868, 700, 19)),
+    'cast': page(g(lion('sit', 'happy'), 400, 860, 1.75) + ratou(760, 862, .95, 'smile', 'out', flip=True) + tufts(650, 868, 700, 19)),
 }
 
 ART = {
-    'thumb': (150, 250, 1100, 886),
+    'thumb': (110, 200, 1080, 900),
     'cover': {'bg': background('jungle')[0], 'x': 50, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': background('jungle')[0], 'x': 45, 'fg': _D + 'p1.svg'},

@@ -61,122 +61,155 @@ ALBUM_PLAN = [
 # the fox serves a plate AND a vase (he has understood; no moral is said).
 EPISODES = {
  81: dict(
-    title="Le feu du renard",
-    hook="Maître Renard a fait un feu dans sa maison : qui va-t-il inviter ?",
-    frame="Une histoire de dîner commence. Tu aides Paillette à réveiller le Lumi de la page ?",
-    story=("Une nouvelle page s'ouvre dans la chambre des peluches. Revoici Maître Renard ! Il a fait un feu dans sa "
-           "maison, et les étincelles dansent. Les peluches qui frissonnent se blottissent près du feu. Le renard "
-           "invite la cigogne à dîner. Paillette se demande pourquoi il sourit."),
+    title='Le feu du renard',
+    hook='Maître Renard a fait un feu dans sa maison : qui va-t-il inviter ?',
+    frame='Une nouvelle page du Grand Livre est tombée dans la chambre des peluches. Tu aides Paillette à la lire ?',
+    story=('Revoici Maître Renard, celui qui a flatté le corbeau pour lui prendre son fromage ! Le '
+           'renard a un feu dans sa maison, et les étincelles dansent. Paillette se méfie. Il invite '
+           'la cigogne à dîner, avec un drôle de sourire…'),
     coda="Le mot « feu » s'allume, et son Lumi chante : /eu/ !",
-    q="Qui le renard invite-t-il ?", a='la cigogne', foils=['le corbeau', 'les peluches'],
-    qtype='literal', pics={'a': '🦩', 'foils': ['🐦‍⬛', '🧸']},
+    q='Qui le renard invite-t-il ?',
+    a='la cigogne',
+    foils=['le corbeau', 'les peluches'],
+    qtype='literal',
+    pics={'a': '🦩', 'foils': ['🐦', '🧸']},
     read=['Le renard a un feu dans sa maison.'],
     variants={'Le renard a un feu dans sa maison.': ['Le renard a un jeu dans sa maison.', 'Le canard a un feu dans sa maison.']}),
  82: dict(
-    title="Une soupe dans un plat",
-    hook="La cigogne arrive chez le renard : que va-t-il lui servir ?",
+    title='Le dîner du renard',
+    hook='La cigogne arrive chez le renard : que va-t-il lui servir ?',
     frame="Regarde bien ce qu'il pose sur la nappe. Tu aides Paillette à trouver le Lumi ?",
-    story=("Le renard accueille la cigogne. Il jongle avec ses cuillères et suit sa recette : une soupe claire, un "
-           "peu acide. Il la sert dans un plat, un plat tout plat ! « À table, nous allons dîner ! » Paillette et Momo "
-           "regardent par la fenêtre."),
+    story=('Le renard accueille la cigogne : ce soir, le renard va dîner avec elle. Il suit sa recette'
+           ' : une soupe claire. Il la sert dans un plat, un plat tout plat ! « À table ! » Paillette '
+           'et Momo regardent par la fenêtre. Le renard, lui, cache un sourire.'),
     coda="Le mot « dîner » s'allume, et son Lumi chante : /é/ !",
-    q="Dans quoi le renard sert-il la soupe ?", a='dans un plat tout plat', foils=['dans un grand bol', 'dans une tasse'],
-    qtype='literal', pics={'a': '🍽️', 'foils': ['🥣', '☕']},
-    read=['Le renard a un plat.'],
-    variants={'Le renard a un plat.': ['Le renard a un chat.', 'Le canard a un plat.']}),
+    q='Dans quoi le renard sert-il la soupe ?',
+    a='dans un plat tout plat',
+    foils=['dans un grand bol', 'dans une tasse'],
+    qtype='literal',
+    pics={'a': '🍽️', 'foils': ['🥣', '☕']},
+    read=['Le renard va dîner.'],
+    variants={'Le renard va dîner.': ['Le renard va danser.', 'Le canard va dîner.']}),
  83: dict(
-    title="Toc, toc, le long bec",
-    hook="La cigogne a un très long bec : peut-elle manger dans un plat ?",
-    frame="Écoute bien le bruit de son bec. Tu aides Paillette ?",
-    story=("Toc, toc ! Le long bec de la cigogne tape le plat : elle ne peut rien manger. Trois petits pois naviguent "
-           "dans la soupe. Le renard, gourmand, lape tout, sans laisser une trace. Puis il s'ennuie et bâille. La "
-           "cigogne fait semblant de sourire. Paillette fronce les sourcils : c'est un indice !"),
-    q="La cigogne a-t-elle mangé la soupe ?", a='non, son bec est trop long',
+    title='Toc, toc !',
+    hook='La cigogne a un très long bec : peut-elle manger dans un plat ?',
+    frame='Écoute bien le bruit de son bec. Tu aides Paillette ?',
+    story=('Toc, toc ! Le long bec de la cigogne tape le plat : elle ne peut rien manger. Le long bec '
+           'est dans le plat, mais la soupe glisse dessous. Le renard, lui, lape tout, puis il '
+           "s'ennuie et bâille. Paillette fronce les sourcils. La cigogne ne dit rien… mais elle "
+           'réfléchit.'),
+    q='La cigogne a-t-elle mangé la soupe ?',
+    a='non, son bec est trop long',
     foils=['oui, toute la soupe', "non, elle n'a pas faim"],
-    qtype='inference', pics={'a': '🦩', 'foils': ['😋', '🙅']},
+    qtype='inference',
+    pics={'a': '🦩', 'foils': ['😋', '🙅']},
     read=['Le long bec est dans le plat.'],
     variants={'Le long bec est dans le plat.': ['Le long bec est dans le sac.', 'Le long nez est dans le plat.']}),
  84: dict(
-    title="La cigogne a une idée",
-    hook="La cigogne rentre chez elle, le ventre vide : à quoi pense-t-elle ?",
+    title='La cigogne a une idée',
+    hook='La cigogne rentre chez elle, le ventre vide : à quoi pense-t-elle ?',
     frame="Paillette la suit sans bruit. Tu l'aides à lire le livre ?",
-    story=("La cigogne rentre chez elle, le ventre vide. Elle ne s'ennuie pas : elle réfléchit. Sur son étagère, elle "
-           "est la gardienne de grands vases, chacun avec son étiquette. Elle ouvre un vieux conte et frissonne de "
-           "joie : elle a une idée ! Paillette mène l'enquête : quelle idée ?"),
-    q="Pourquoi la cigogne a-t-elle le ventre vide ?", a="elle n'a rien mangé",
+    story=('La cigogne rentre chez elle, le ventre vide. Paillette la suit sans bruit. Sur son '
+           "étagère, il y a des livres et de grands vases. Elle lit l'histoire d'une girafe qui passe "
+           'son long cou par la fenêtre… Un long cou ! Voilà son idée : une farce pour le renard !'),
+    q='Pourquoi la cigogne a-t-elle le ventre vide ?',
+    a="elle n'a rien mangé",
     foils=['elle a tout donné', 'elle a trop couru'],
-    qtype='inference', pics={'a': '🍽️', 'foils': ['🎁', '🏃']}),
+    qtype='inference',
+    pics={'a': '🍽️', 'foils': ['🎁', '🏃']},
+    vocab=('une farce', "un tour qu'on joue à quelqu'un, pour rire", '🃏')),
  85: dict(
-    title="Lundi, chez la cigogne",
-    hook="La cigogne envoie une invitation au renard : que dit-elle ?",
-    frame="Le renard est ravi. Tu aides Paillette à trouver le Lumi ?",
-    story=("La cigogne envoie une invitation : « Lundi, viens dîner chez moi ! » Le renard danse comme à un bal et met "
-           "sa cape à l'envers, des étincelles plein les yeux. Lundi, il va chez elle. Paillette et Momo, curieux, le suivent."),
+    title="L'invitation de la cigogne",
+    hook='La cigogne envoie une invitation au renard : que dit-elle ?',
+    frame='Le renard est ravi. Tu aides Paillette à trouver le Lumi ?',
+    story=('La cigogne invite le renard : « Lundi, viens dîner chez moi ! » Le renard est ravi : il '
+           'danse, des étincelles plein les yeux. Lundi, il va chez elle, le ventre vide. Paillette et'
+           ' Momo, curieux, le suivent.'),
     coda="Le mot « lundi » s'allume, et son Lumi chante : /un/ !",
-    q="Quand le renard va-t-il dîner chez la cigogne ?", a='lundi', foils=['mardi', 'ce soir'],
-    qtype='literal', pics={'a': '📅', 'foils': ['☀️', '🌙']},
+    q='Quand le renard va-t-il dîner chez la cigogne ?',
+    a='lundi',
+    foils=['mardi', 'ce soir'],
+    qtype='literal',
+    pics={'a': '📅', 'foils': ['☀️', '🌙']},
+    vocab=('inviter', "demander à quelqu'un de venir chez soi, pour manger ou pour faire la fête", '📨'),
     read=['Lundi, il va chez elle.'],
     variants={'Lundi, il va chez elle.': ['Mardi, il va chez elle.', 'Lundi, il va chez Lili.']}),
  86: dict(
-    title="Le vase au long cou",
+    title='Le vase au long cou',
     hook="Chez la cigogne, ça sent très bon : qu'y a-t-il pour dîner ?",
-    frame="Le renard a très faim. Tu aides Paillette à trouver le Lumi ?",
-    story=("La cigogne accueille le renard. Sa recette est un festin magnifique, qui fond sur la langue ! Mais elle "
-           "sert le repas dans un vase au long cou. Elle y plonge son bec : miam ! Le renard, lui, regarde le vase, la "
-           "bouche ouverte."),
+    frame='Le renard a très faim. Tu aides Paillette à trouver le Lumi ?',
+    story=("La cigogne accueille le renard qu'elle a invité. Ça sent très bon : c'est un festin "
+           'magnifique ! Mais elle sert le repas dans un vase au long cou. Elle y plonge son bec : '
+           'miam ! Paillette ouvre de grands yeux. Le renard, lui, reste la bouche ouverte.'),
     coda="Le mot « cigogne » s'allume, et son Lumi chante : /gn/ !",
-    q="Dans quoi la cigogne sert-elle le repas ?", a='dans un vase au long cou', foils=['dans un plat tout plat', 'dans une boîte'],
-    qtype='literal', pics={'a': '🏺', 'foils': ['🍽️', '📦']},
+    q='Qui peut plonger son bec dans le vase ?',
+    a='la cigogne',
+    foils=['le renard', 'Momo le caneton'],
+    qtype='literal',
+    pics={'a': '🦩', 'foils': ['🦊', '🦆']},
     read=['La cigogne a un vase.'],
     variants={'La cigogne a un vase.': ['La cigogne a un vélo.', 'La cigale a un vase.']}),
  87: dict(
-    title="Le nez dans le vase",
-    hook="Le renard a très faim, mais comment manger dans un vase ?",
-    frame="Il tourne, il tourne autour. Tu aides Paillette ?",
-    story=("Le renard galope autour du vase et jongle avec. Rien ! Il pousse son museau dedans : coincé ! Le nez du "
-           "renard est trop gros. Il tire… plop ! Il se masse le nez. La cigogne fait semblant de ne rien voir et mange "
-           "tout : elle mérite une médaille. Paillette pouffe."),
-    q="Pourquoi le renard ne mange-t-il pas ?", a='son nez ne passe pas', foils=["il n'aime pas ça", 'il a déjà mangé'],
-    qtype='inference', pics={'a': '👃', 'foils': ['🤢', '😌']},
+    title='Plop !',
+    hook='Le renard a très faim, mais comment manger dans un vase ?',
+    frame='Il tourne, il tourne autour. Tu aides Paillette ?',
+    story=('Le renard tourne autour du vase. Rien ! Il pousse son museau dedans : coincé ! Le nez du '
+           'renard est trop gros. Il tire, il tire… plop ! Il se masse le nez. Paillette pouffe dans '
+           'sa crinière. La cigogne, elle, fait semblant de ne rien voir et mange tout.'),
+    q='Pourquoi le renard ne mange-t-il pas ?',
+    a='son nez ne passe pas',
+    foils=["il n'aime pas ça", 'il a déjà mangé'],
+    qtype='inference',
+    pics={'a': '👃', 'foils': ['🤢', '😌']},
+    vocab=('être coincé', 'être pris quelque part, sans pouvoir sortir', '🏺'),
     read=['Le nez du renard est trop gros.'],
     variants={'Le nez du renard est trop gros.': ['Le nez du renard est trop long.', 'Le nez du canard est trop gros.']}),
  88: dict(
-    title="Le renard rentre chez lui",
-    hook="La cigogne a fini son dîner : et le renard, que fait-il ?",
-    frame="Il a toujours le ventre vide. Tu aides Paillette à trouver le Lumi ?",
-    story=("Le renard se tortille, le ventre vide. Il rentre chez lui, la queue basse et la cape de travers. Près "
-           "d'une ruche, les abeilles pleines de pollen bourdonnent comme si elles riaient. Paillette le regarde "
-           "partir."),
+    title='Le ventre vide',
+    hook='La cigogne a fini son dîner : et le renard, que fait-il ?',
+    frame='Il a toujours le ventre vide. Tu aides Paillette à trouver le Lumi ?',
+    story=('La cigogne a fini son dîner. Le renard, lui, a toujours le ventre vide. Le renard se '
+           'tortille, il lèche le bord du vase où son nez était coincé : rien ! Paillette a de la '
+           'peine. Près de la ruche, les abeilles bourdonnent comme si elles riaient.'),
     coda="Le mot « tortille » s'allume, et son Lumi chante : /ill/ !",
-    q="Comment rentre le renard ?", a='la queue basse', foils=['en chantant fort', 'en dansant'],
-    qtype='literal', pics={'a': '🦊', 'foils': ['🎤', '💃']},
-    read=['Il rentre chez lui.'],
-    variants={'Il rentre chez lui.': ['Il reste chez lui.', 'Il rentre chez Lili.']}),
+    q='Pourquoi le renard se tortille-t-il ?',
+    a='il a toujours faim',
+    foils=['il veut danser', 'il a trop chaud'],
+    qtype='inference',
+    pics={'a': '🍽️', 'foils': ['💃', '🥵']},
+    read=['Le renard se tortille.'],
+    variants={'Le renard se tortille.': ['Le renard se maquille.', 'Le canard se tortille.']}),
  89: dict(
-    title="Le renard est tout rouge",
-    hook="Chez lui, le renard repense au dîner de la cigogne : que comprend-il ?",
-    frame="Il réfléchit très fort. Tu aides Paillette ?",
-    story=("Dans son potager, le renard s'arrose le museau pour se rafraîchir. Il se creuse la tête : le plat tout "
-           "plat, le bec qui faisait toc, toc… La cigogne lui a joué le même tour ! Il mime le long bec. Le renard est tout rouge. Près de "
-           "la ruche, Paillette sourit."),
-    q="Pourquoi le renard est-il tout rouge ?", a='il a honte', foils=['il a trop chaud', 'il a couru'],
-    qtype='inference', pics={'a': '😳', 'foils': ['🥵', '🏃']},
-    read=['Le renard est tout rouge.'],
-    variants={'Le renard est tout rouge.': ['Le renard est tout rond.', 'Le canard est tout rouge.']}),
+    title='Le renard est tout rouge',
+    hook='Devant le vase, le renard réfléchit : que comprend-il ?',
+    frame='Il réfléchit très fort. Tu aides Paillette ?',
+    story=('Le renard regarde le vase, puis il repense au plat tout plat, à son nez coincé… La cigogne'
+           " lui a joué la même farce ! Lui, le rusé, s'est fait rouler à son tour. Le renard a chaud "
+           "aux oreilles : il s'arrose le museau. Le renard est tout rouge."),
+    q='Pourquoi le renard est-il tout rouge ?',
+    a='il a honte',
+    foils=['il a trop chaud', 'il a couru'],
+    qtype='inference',
+    pics={'a': '😳', 'foils': ['🥵', '🏃']},
+    read=['Le renard a chaud aux oreilles.', 'Le renard est tout rouge.'],
+    variants={'Le renard a chaud aux oreilles.': ['Le renard a chaud aux orteils.', 'Le canard a chaud aux oreilles.'], 'Le renard est tout rouge.': ['Le renard est tout rond.', 'Le canard est tout rouge.']}),
  90: dict(
-    title="Un plat et un vase",
-    hook="Le lendemain, le renard invite encore la cigogne : que va-t-il servir ?",
+    title='La queue basse',
+    hook='Le lendemain, comment se sent Maître Renard ?',
     frame="C'est la fin de l'histoire. Tu aides Paillette à la lire jusqu'au bout ?",
-    story=("Le lendemain, le renard emprunte un vase sur l'étagère de la cigogne. Sur une nappe magnifique, avec des fleurs de la jardinière et "
-           "du miel de la ruche, il pose un plat et un vase. Le renard a compris : chacun mange à sa façon. La cigogne "
-           "le remercie, et Paillette se blottit contre Momo."),
-    q="Qu'a compris le renard ?", a='chacun mange à sa façon', foils=['la soupe est trop chaude', 'les vases sont jolis'],
-    qtype='inference', pics={'a': '🤝', 'foils': ['🔥', '🏺']},
-    read=['Un plat et un vase.'],
-    variants={'Un plat et un vase.': ['Un chat et un vase.', 'Un plat et un verre.']},
-    home=("Ouvrez ensemble l'album « Le Renard et la Cigogne » (Ma bibliothèque). Elle lit les phrases en gros, vous "
-          "lisez le reste. Puis mettez la table pour un renard et pour une cigogne : quel plat pour chacun ? Elle vous "
-          "raconte l'histoire avec ses mots.")),
+    story=('Le lendemain, Maître Renard rentre chez lui, honteux, en serrant la queue et en portant '
+           "bas l'oreille. Il ne dit plus rien. La cigogne qui l'avait invité le regarde partir, sans "
+           'un mot : elle lui a rendu sa farce. Paillette se blottit contre Momo : la page est '
+           'complète.'),
+    q='Pourquoi le renard rentre-t-il honteux ?',
+    a="il s'est fait rouler",
+    foils=['il a perdu sa queue', 'il a trop mangé'],
+    qtype='inference',
+    pics={'a': '🌀', 'foils': ['🦊', '🤢']},
+    vocab=('être honteux', "se sentir tout gêné, parce qu'on a fait quelque chose de pas bien", '😳'),
+    home=("Ouvrez ensemble l'album « Le Renard et la Cigogne » (Ma bibliothèque). Elle lit les phrases"
+          ' en gros, vous lisez le reste. Puis mettez la table pour un renard et pour une cigogne : '
+          "quel plat pour chacun ? Elle vous raconte l'histoire avec ses mots.")),
 }
 
 LATER = {}
@@ -186,12 +219,14 @@ ALBUM = dict(
     intro="Le Renard et la Cigogne. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
     pages=[
         dict(art='p1', caption='Le renard a un feu dans sa maison.', episodes=[81], note="La maison du renard, le feu et ses étincelles ; les peluches blotties ; le renard écrit son invitation."),
-        dict(art='p2', caption='Le long bec est dans le plat.', episodes=[82, 83], note="Toc, toc : le bec de la cigogne sur le plat tout plat ; le renard lape."),
-        dict(art='p3', caption='Lundi, il va chez elle.', episodes=[84, 85], note="Le renard, la cape à l'envers, marche vers la maison de la cigogne."),
+        dict(art='p2', caption='Le long bec est dans le plat.', more=['Le renard va dîner.'], episodes=[82, 83], note='Toc, toc : le bec de la cigogne sur le plat tout plat ; le renard lape.'),
+        dict(art='p3', caption='Lundi, il va chez elle.', episodes=[84, 85], note="Le renard, la cape à l'envers, marche vers la maison de la cigogne.", short=('La cigogne rentre chez elle, le ventre vide. Elle a une idée : une farce pour le '
+               'renard ! « Lundi, viens dîner chez moi ! » Le renard est ravi.')),
         dict(art='p4', caption='La cigogne a un vase.', episodes=[86], note="Le vase au long cou ; la cigogne y plonge son bec."),
         dict(art='p5', caption='Le nez du renard est trop gros.', episodes=[87], note="Le museau coincé dans le vase ; Paillette pouffe."),
-        dict(art='p6', caption='Il rentre chez lui.', episodes=[88, 89], note="Le renard rentre, la queue basse, tout rouge."),
-        dict(art='p7', caption='Un plat et un vase.', episodes=[90], note="La table du lendemain : un plat et un vase ; les deux mangent."),
+        dict(art='p6', caption='Le renard se tortille.', more=['Le renard a chaud aux oreilles.'], episodes=[88, 89], note='Le renard se tortille devant le vase ; il comprend la farce, il a chaud aux oreilles.'),
+        dict(art='p7', caption='Le renard est tout rouge.', episodes=[90], note=("Le lendemain : Maître Renard rentre chez lui, honteux, la queue serrée, l'oreille basse "
+             '; la cigogne le regarde partir.')),
     ],
     question="Et toi, qu'en penses-tu ? La cigogne a fait au renard la même farce que lui. A-t-elle eu raison de faire pareil ?",
     bedtime_end="C'est la fin de l'histoire. Bonne nuit !",
@@ -235,5 +270,10 @@ Attendez-vous à la pareille.""",
     moral="Trompeurs, c'est pour vous que j'écris : attendez-vous à la pareille.",
     checked="4 Dec 2026, line by line against an independent school transcription (ac-rennes.fr, école de Chavagne): same words in all 28 lines",
 )
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="Trompeurs, c'est pour vous que j'écris : Attendez-vous à la pareille.", tail='')
+
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

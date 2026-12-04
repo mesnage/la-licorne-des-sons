@@ -98,7 +98,6 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const fable = written[0];
     if (!fable || !stories) { box.append(el('p', 'p-small', 'Pas de fable dans cette version.')); return; }
     const mode = stories.mode(), states = stories.state();
-    const st = states.find(x => x.id === fable.id) || {};
     const chapters = content.chapters?.length ? content.chapters : written;
     box.append(el('h3', '', 'Les histoires des missions'),
       el('p', 'p-small', `Les missions racontent les fables de Jean de La Fontaine : une fable toutes les dix missions, un épisode par mission, et un album dans « Ma bibliothèque » à la fin de chaque fable. Sur sa carte, elle voit les ${chapters.length} fables ; les sept étapes de lecture restent dans « Ses progrès › Son parcours ». Ce que votre enfant lit ne change pas : mêmes sons, mêmes mots, mêmes phrases ; seule l’histoire racontée change.`));
@@ -109,13 +108,21 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       b.onclick = () => { if (mode !== id) { stories.setMode(id); line.textContent = 'D’accord : le jeu recommence avec ces histoires…'; } };
       sw.append(b);
     });
-    // the first fable's state (the pilot): the line the parents and the checks read
+    // UI F1 (alpha r1 bug 7): the state of ALL the fables, not the pilot's only
+    const waiting = states.filter(x => !x.active), shown = states.filter(x => x.active && !x.ready);
+    const title = id => written.find(f => f.id === id)?.title || id;
     const line = el('p', 'p-small p-stories-state', mode === 'paillette'
       ? 'Les missions racontent les histoires de Paillette, et sa carte montre les sept mondes.'
-      : st.active ? (st.ready ? 'Les missions racontent les fables.' : 'Mode test : la fable est montrée avec ses sous-titres (voix pas encore enregistrées).')
-        : `La fable attend ses voix (${st.missing} enregistrement${st.missing > 1 ? 's' : ''}) : en attendant, les missions racontent les histoires de Paillette.`);
+      : !waiting.length ? (shown.length ? `Mode test : ${shown.length > 1 ? `${shown.length} fables sont montrées` : 'une fable est montrée'} avec leurs sous-titres (voix pas encore enregistrées).` : `Les missions racontent les ${states.length} fables.`)
+        : waiting.length === 1 ? `La fable « ${title(waiting[0].id)} » attend ses voix (${waiting[0].missing} enregistrement${waiting[0].missing > 1 ? 's' : ''}) : en attendant, ses missions racontent les histoires de Paillette.`
+          : `${waiting.length} fables attendent leurs voix : en attendant, leurs missions racontent les histoires de Paillette.`);
     line.setAttribute('role', 'status');
     box.append(el('p', 'p-set-label', 'Histoires :'), sw, line);
+    // UI F1 (alpha r1 bug 2): told once: a mission begun before the update now tells its fable
+    if (p.toldResumed && !p.toldResumed.seen) {
+      box.append(el('p', 'p-small p-stories-resumed', `Après la mise à jour, la mission ${p.toldResumed.day}, commencée avant, a repris avec l’épisode de la fable : ses lectures et ses réponses sont gardées.`));
+      store.update(q => { if (q.toldResumed) q.toldResumed.seen = true; });
+    }
     if (p.current && written.some(f => p.current.session?.day >= f.days[0] && p.current.session?.day <= f.days[1])) box.append(el('p', 'p-small', 'Une mission commencée garde l’histoire avec laquelle elle a commencé.'));
     // the ten fables: written (with its state) or still being written
     const byId = new Map(written.map(f => [f.id, f])), stOf = new Map(states.map(x => [x.id, x]));
@@ -127,41 +134,55 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     if (chapters.some(c => !byId.has(c.id))) box.append(el('p', 'p-small', 'Une fable « à venir » est en cours d’écriture : ses missions racontent les histoires de Paillette, et son album arrivera dans la bibliothèque.'));
 
     const testing = /[?&](test|tout)\b/.test(location.search);
+    box.append(el('h3', '', 'Les albums et l’histoire du soir'),
+      el('p', 'p-small', 'L’histoire du soir raconte l’album d’un bout à l’autre, écran sombre, sans question à l’écran : posez la tablette et écoutez ensemble. Chaque histoire s’ouvre quand l’album rejoint « Ma bibliothèque » (pour ne pas raconter la fin avant). La question de chaque album se discute : toutes les réponses sont bonnes. Le texte de La Fontaine n’est jamais joué à l’enfant sans vous ; la langue du XVIIᵉ siècle est difficile à 5 ans : lisez-la-lui si elle le demande, pour la musique des vers.'));
     for (const f of written) {
       const open = !!p.done?.[f.unlock] || testing;
-      const sec = el('section', 'p-fable');
+      // UI F1 (design r1 §12): one compact row per fable (picture, title, state, « Histoire du soir »), which unfolds
+      // to show the question to talk about and La Fontaine's text
+      const sec = el('section', 'p-fable p-fable-row');
       sec.dataset.fable = f.id;
-      sec.append(el('h3', '', written.length > 1 ? `${esc(f.title)} : histoire du soir` : 'Histoire du soir'), el('p', 'p-small', open
-        ? `L’album raconté d’un bout à l’autre (environ ${bedtimeMinutes(f)} minutes), écran sombre, sans question à l’écran. Posez la tablette et écoutez ensemble.`
-        : `S’ouvre après la mission ${f.unlock}, quand l’album rejoint « Ma bibliothèque » (pour ne pas lui raconter la fin avant).`));
-      const bed = el('button', 'p-next', 'Écouter l’histoire du soir'); bed.type = 'button'; bed.disabled = !open; bed.dataset.bedtime = f.id;
+      const ch = chapters.find(c => c.id === f.id);
+      const pic = ch?.thumb?.[0] && open ? `<img src="${esc(ch.thumb[0])}" alt="" loading="lazy">` : '<img alt="">';
       const missing = [...albumKeys(f)].filter(k => !stories.usable(k)).length;
+      const head = el('div', 'p-fable-head', `${pic}<div><h3>${esc(f.title)}</h3><small>${open ? `Histoire du soir : environ ${bedtimeMinutes(f)} min` : `S’ouvre après la mission ${f.unlock}`}${missing ? ` · ${missing} voix à enregistrer` : ''}</small></div>`);
+      const bed = el('button', 'p-next', 'Histoire du soir ▶'); bed.type = 'button'; bed.disabled = !open; bed.dataset.bedtime = f.id;
+      bed.setAttribute('aria-label', `Écouter l’histoire du soir : ${f.title}`);
       bed.onclick = () => stories.bedtime(f).play();
-      sec.append(bed);
-      if (missing) sec.append(el('p', 'p-small', `${missing} voix de l’album ne sont pas encore enregistrées.`));
-      sec.append(el('p', 'p-small p-fable-question', '<b>Une question pour en parler :</b> ' + esc(f.album.question.t) + ' Toutes les réponses sont bonnes : c’est une conversation, pas un test.'));
-      const orig = el('details', 'p-fable-original', `<summary>La fable de La Fontaine (pour les grands)</summary><p class="p-small">${esc(f.original.source)} Le texte original n’est jamais joué à l’enfant sans vous ; la langue du XVIIᵉ siècle est difficile à 5 ans : lisez-la-lui si elle le demande, pour la musique des vers.</p><pre class="p-fable-text">${esc(f.original.t)}</pre>`);
+      head.append(bed);
+      const more = el('details', 'p-fable-more', '<summary>La question et la fable de La Fontaine</summary>');
+      more.append(el('p', 'p-small p-fable-question', '<b>Une question pour en parler :</b> ' + esc(f.album.question.t)));
+      const orig = el('details', 'p-fable-original', `<summary>La fable de La Fontaine (pour les grands)</summary><p class="p-small">${esc(f.original.source)}</p><pre class="p-fable-text">${esc(f.original.t)}</pre>`);
       const ok = stories.usable(f.original.a);
       const lis = el('button', 'p-next secondary', ok ? 'Écouter la fable de La Fontaine' : 'Écouter la fable (voix pas encore enregistrée)'); lis.type = 'button'; lis.disabled = !ok;
       lis.onclick = () => stories.original(f);
       orig.append(lis);
-      sec.append(orig);
+      more.append(orig);
+      // UI F1 (alpha r1 bug 8): no spoiler: the question and La Fontaine's text only once the album is open
+      sec.append(head);
+      if (open) sec.append(more);
       box.append(sec);
     }
 
-    // go / no-go of the pilot (the first fable): what the game counts, and four observations of the parents
-    const f = p.fables?.[fable.id] || {}, n = pilotNumbers(content, p, fable);
-    box.append(el('h3', '', 'Faut-il continuer avec les fables ?'),
-      el('p', 'p-small', `Missions ${fable.days[0]} à ${fable.days[1]} jouées : ${n.missions} / ${fable.days[1] - fable.days[0] + 1}${n.accuracy === null ? '' : ` · réponses justes du premier coup : ${Math.round(n.accuracy * 100)} %`} (comparez avec « Ses progrès » et le temps de la semaine).`),
+    // UI F1 (alpha r1 bug 7): what she lived in the fable of the moment (the last one she reached), not the pilot's
+    // go / no-go: its missions, the album opened and read, the bedtime story, and four observations kept per fable
+    const next = Math.min(100, store.nextDay ? store.nextDay() : 1);
+    let k = written.reduce((a, x, i) => (x.days[0] <= next ? i : a), 0);
+    if (k > 0 && !p.done?.[written[k].days[0]]) k--;   // not begun yet: the fable she has just finished
+    const now = written[k] || fable;
+    const f = p.fables?.[now.id] || {}, n = pilotNumbers(content, p, now);
+    box.append(el('h3', '', `Ce qu’elle vit dans « ${esc(now.title)} »`),
+      el('p', 'p-small', `Missions ${now.days[0]} à ${now.days[1]} jouées : ${n.missions} / ${now.days[1] - now.days[0] + 1}${n.accuracy === null ? '' : ` · réponses justes du premier coup : ${Math.round(n.accuracy * 100)} %`} (comparez avec « Ses progrès » et le temps de la semaine).`),
       el('ul', 'p-list p-fable-counts', Object.entries(EVENTS).map(([k, label]) => `<li>${esc(label[0].toUpperCase() + label.slice(1))} : ${(f[k] || []).length} fois</li>`).join('')));
     const obs = el('div', 'p-fable-obs');
+    obs.dataset.fable = now.id;
     OBSERVATIONS.forEach(o => {
       const r = el('label', 'p-set', `<span>${esc(o.label)}</span>`);
       const i = el('input'); i.type = 'checkbox'; i.checked = !!f.obs?.[o.id]; i.dataset.obs = o.id;
-      i.onchange = () => store.update(q => { const x = ((q.fables ||= {})[fable.id] ||= {}); (x.obs ||= {})[o.id] = i.checked; });
+      i.onchange = () => store.update(q => { const x = ((q.fables ||= {})[now.id] ||= {}); (x.obs ||= {})[o.id] = i.checked; });
       r.append(i); obs.append(r);
     });
-    box.append(obs, el('p', 'p-small', 'On continue avec la fable suivante si elle demande la suite ou rouvre l’album, si elle raconte au moins 3 des 4 étapes, et si ses réponses et le temps des missions restent stables.'));
+    box.append(obs, el('p', 'p-small', 'Des repères pour en parler avec elle, pas une note : chaque enfant entre dans les histoires à sa façon.'));
   }
 
   /** Notices for the parents that are not about a sound (B1: the wheel's migration notice was never shown). */

@@ -68,111 +68,153 @@ ALBUM_PLAN = [
 # fable 2 sits on the farm wall; Léon, the kind wolf of the Paillette layer, does not appear in the fable layer.
 EPISODES = {
  21: dict(
-    title="Un loup dans la neige",
-    hook="Dans la forêt pleine de neige, un loup tout maigre cherche à manger.",
-    frame="Près de ses traces, un Lumi dort. Tu aides Paillette à le trouver ?",
-    story=("C'est l'hiver. Loulou le loup est tout maigre : sous la neige, il ne trouve rien. Son ventre "
-           "gargouille. « Chut, mon chéri ! » lui chuchote Loulou. Momo a marché jusqu'au carrefour et voit ses "
-           "traces. Paillette frissonne."),
-    coda="Sur la page, le mot « chut » s'allume, et la cinquième lanterne aussi : /ch/ !",
-    q="Pourquoi Loulou est-il si maigre ?", a='il mange très peu', foils=['il court trop vite', "il n'aime pas la neige"],
-    qtype='inference', pics={'a': '🦴', 'foils': ['💨', '☃️']},
-    bridge="Dans la neige, le Lumi souffle tout doucement, comme pour un secret. Son chant s'écrit avec deux lettres."),
+    title='Un loup dans la neige',
+    hook='Dans la forêt pleine de neige, un loup tout maigre cherche à manger.',
+    frame='Une nouvelle page du Grand Livre est tombée dans la neige. Tu aides Paillette à réveiller ses mots ?',
+    bridge="Dans la neige, le Lumi souffle tout doucement, comme pour un secret. Son chant s'écrit avec deux lettres.",
+    story=("C'est l'hiver. Loulou le loup est tout maigre : sous la neige, il ne trouve rien. Il "
+           'grelotte, et son ventre gargouille. « Chut, mon ventre chéri ! » chuchote Loulou. Momo a '
+           'marché dans la neige avec Paillette : devant eux, des traces de loup.'),
+    coda="Sur la page, le mot « chut » s'allume, et son Lumi chante : /ch/ !",
+    q='Pourquoi Loulou est-il si maigre ?',
+    a='il ne trouve rien à manger',
+    foils=['il court trop vite', "il n'aime pas la neige"],
+    qtype='inference',
+    pics={'a': '🦴', 'foils': ['💨', '☃️']}),
  22: dict(
-    title="Un chien tout rond",
+    title='Un chou dans la neige',
     hook="Dans la neige, quelqu'un court après une grosse boule verte : qui est-ce ?",
     frame="Loulou s'approche sans bruit. Tu aides Paillette à trouver le Lumi ?",
-    story=("Un chou tombe de la ferme. Le chou a roulé dans la neige, et un chien tout rond court "
-           "derrière : c'est Filou ! Il se cogne dans les piquants d'un sapin, tout étourdi. Caché, Loulou regarde son poil "
-           "brillant. Paillette retient son souffle."),
-    coda="Sur la page, le mot « loup » s'allume, et la sixième lanterne aussi : /ou/ !",
-    q="Qui court après le chou ?", a='Filou le chien', foils=['Loulou le loup', 'Momo le caneton'],
-    qtype='literal', pics={'a': '🐶', 'foils': ['🐺', '🦆']},
-    bridge="Sur la page, un Lumi hurle comme un petit loup. Son chant s'écrit avec deux lettres."),
+    bridge="Sur la page, un Lumi hurle comme un petit loup. Son chant s'écrit avec deux lettres.",
+    story=('Un chou tombe de la ferme. Le chou a roulé dans la neige, et un chien tout rond court '
+           "derrière : c'est Filou ! Il se cogne contre un sapin, tout étourdi. Paillette retient son "
+           'souffle : caché, Loulou regarde le gros chien au poil brillant.'),
+    coda="Sur la page, le mot « loup » s'allume, et son Lumi chante : /ou/ !",
+    q='Qui court après le chou ?',
+    a='Filou le chien',
+    foils=['Loulou le loup', 'Momo le caneton'],
+    qtype='literal',
+    pics={'a': '🐶', 'foils': ['🐺', '🦆']}),
  23: dict(
-    title="Lulu ou Loulou ?",
-    hook="Filou parle de sa maison à la ferme, et Loulou ouvre de grands yeux !",
-    frame="Attention : Lulu et Loulou, ça se ressemble beaucoup ! Tu aides Paillette à bien écouter ?",
-    story=("« À la ferme, pour manger, j'ai de la soupe chaude, et une niche ! » dit Filou. Loulou en a l'eau à "
-           "la bouche. Sorti de sa cachette, Lulu l'ourson a roulé sur le chou. « Lulu ! » crie Momo. « Oui ? » "
-           "répond Loulou. Tout le monde rit, Paillette aussi."),
-    q="Qu'a Filou pour manger ?", a='de la soupe chaude', foils=['des carottes', 'du miel'],
-    qtype='literal', pics={'a': '🥣', 'foils': ['🥕', '🍯']}),
+    title='Lulu ou Loulou ?',
+    hook='Filou parle de sa maison à la ferme, et Loulou ouvre de grands yeux !',
+    frame='Attention : Lulu et Loulou, ça se ressemble beaucoup ! Tu aides Paillette à bien écouter ?',
+    story=("« À la ferme, pour manger, j'ai de la soupe chaude, et une niche ! » dit Filou. Loulou en "
+           "a l'eau à la bouche. Sorti de sa cachette, Lulu l'ourson a roulé sur le chou. Paillette "
+           'pouffe. « Lulu ! » crie Momo. « Oui ? » répond Loulou, et tout le monde rit.'),
+    q="Qu'a Filou pour manger ?",
+    a='de la soupe chaude',
+    foils=['des carottes', 'du miel'],
+    qtype='literal',
+    pics={'a': '🥣', 'foils': ['🥕', '🍯']}),
  24: dict(
-    title="Le rêve de Loulou",
+    title='Le rêve de Loulou',
     hook="Filou ramasse le gros chou : qu'en fera-t-on à la ferme ?",
-    frame="Loulou a le ventre tout vide. Tu aides Paillette à lire ?",
-    story=("Filou renifle le chou : « Le chou est mou, c'est bon dans la soupe ! » Loulou ferme les yeux et rêve "
-           "d'une soupe fumante, rien que pour lui. Il serait ravi ! Son ventre gargouille si fort que Momo "
-           "sursaute, encore tout étourdi. Paillette rit tout bas."),
-    q="Pourquoi Loulou rêve-t-il de soupe ?", a='il a très faim', foils=['il a trop chaud', 'il aime les choux'],
-    qtype='inference', pics={'a': '😋', 'foils': ['🥵', '🥬']}),
+    frame='Loulou a le ventre tout vide. Tu aides Paillette à lire ?',
+    story=("Filou renifle le chou : « Le chou est mou, c'est bon dans la soupe ! » Encore tout "
+           "étourdi, il se frotte la tête. Loulou ferme les yeux et rêve d'une soupe fumante, rien que"
+           ' pour lui. Comme il serait ravi ! Paillette rit tout bas : le ventre de Loulou gargouille '
+           'si fort que Momo sursaute.'),
+    q='Pourquoi Loulou rêve-t-il de soupe ?',
+    a='il a très faim',
+    foils=['il a trop chaud', 'il aime les choux'],
+    qtype='inference',
+    pics={'a': '😋', 'foils': ['🥵', '🥬']}),
  25: dict(
     title="L'invitation de Filou",
-    hook="Filou a une idée pour son nouvel ami : laquelle ?",
-    frame="Pour lire le panneau de la ferme, il faut lire chaque mot. Tu aides Paillette ?",
-    story=("« Viens chez mon maître : à manger tous les jours ! » C'est l'invitation de Filou, et Loulou est ravi. "
-           "Nina la cigale est sur le mur de la ferme et écoute. Lulu a lu le panneau, puis il l'a relu : il le "
-           "tenait à l'envers ! Paillette rit."),
-    q="Où Filou invite-t-il Loulou ?", a='chez son maître', foils=['dans la forêt', "au bord de l'étang"],
-    qtype='literal', pics={'a': '🏡', 'foils': ['🌲', '🏞️']}),
+    hook='Filou a une idée pour son nouvel ami : laquelle ?',
+    frame='Pour lire le panneau de la ferme, il faut lire chaque mot. Tu aides Paillette ?',
+    story=("« Viens chez mon maître : à manger tous les jours ! » C'est l'invitation de Filou, et "
+           'Loulou est ravi. Nina la cigale, réchauffée par le soleil, ne grelotte plus : elle est sur'
+           " le mur de la ferme et écoute. Paillette rit : Lulu a lu le panneau, puis il l'a relu… à "
+           "l'envers !"),
+    q='Où Filou invite-t-il Loulou ?',
+    a='chez son maître',
+    foils=['dans la forêt', "au bord de l'étang"],
+    qtype='literal',
+    pics={'a': '🏡', 'foils': ['🌲', '🏞️']}),
  26: dict(
-    title="En route",
+    title='En route',
     hook="Au bord du chemin, un grand cheval lave un vieux vélo : quelle drôle d'idée !",
-    frame="Un Lumi vibre quelque part. Tu aides Paillette à le trouver ?",
-    story=("En route ! Filou trotte devant, Loulou zigzague derrière lui. Au bord du chemin, le cheval a lavé le "
-           "vélo avec sa langue : beurk ! Loulou a vu Filou lui sourire. Bientôt la soupe ! Paillette les suit en "
-           "riant."),
-    coda="Sur la page, le mot « vélo » s'allume, et la septième lanterne aussi : /v/ !",
-    q="Pourquoi Loulou suit-il Filou ?", a='il veut de la soupe', foils=['il a peur du cheval', 'il veut le vélo'],
-    qtype='inference', pics={'a': '🥣', 'foils': ['🐴', '🚲']},
+    frame='Un Lumi vibre quelque part. Tu aides Paillette à le trouver ?',
+    story=('En route ! Filou trotte devant, Loulou zigzague derrière lui. Au bord du chemin, le cheval'
+           ' a lavé le vélo avec sa langue : beurk ! Loulou a vu Filou lui sourire. Paillette les suit'
+           ' en riant. Bientôt la soupe !'),
+    coda="Sur la page, le mot « vélo » s'allume, et son Lumi chante : /v/ !",
+    q='Pourquoi Loulou suit-il Filou ?',
+    a='il veut de la soupe',
+    foils=['il a peur du cheval', 'il veut le vélo'],
+    qtype='inference',
+    pics={'a': '🥣', 'foils': ['🐴', '🚲']},
     read=['Loulou a vu Filou.'],
     variants={'Loulou a vu Filou.': ['Loulou a bu Filou.', 'Lulu a vu Filou.']}),
  27: dict(
-    title="Le cou de Filou",
-    hook="Près de la ferme, Loulou remarque quelque chose de bizarre sur Filou.",
-    frame="Regarde bien, comme Loulou. Tu aides Paillette ?",
-    story=("Près de la mare, les grenouilles coassent. Momo a roulé dans la neige en zigzaguant : un vol plané ! "
-           "Loulou, lui, regarde le cou de Filou : le poil est tout usé. « Ce n'est rien, c'est mon collier. Le jour, "
-           "on m'attache. » Paillette ouvre de grands yeux."),
-    q="Pourquoi le poil de Filou est-il usé ?", a='à cause de son collier', foils=['il se gratte trop', 'il dort dans la neige'],
-    qtype='inference', pics={'a': '🔗', 'foils': ['🐾', '❄️']}),
+    title='Le cou de Filou',
+    hook='Près de la ferme, Loulou remarque quelque chose de bizarre sur Filou.',
+    frame='Regarde bien, comme Loulou. Tu aides Paillette ?',
+    story=('Sous la glace de la mare, les grenouilles dorment. Momo a roulé dans la neige après un vol'
+           ' plané. Paillette et Loulou, eux, regardent le cou de Filou : le poil est tout usé. « Ce '
+           "n'est rien, c'est mon collier. Le jour, on m'attache. » Attaché ? Loulou ne dit plus rien."),
+    q='Pourquoi le poil de Filou est-il usé ?',
+    a='à cause de son collier',
+    foils=['il se gratte trop', 'il dort dans la neige'],
+    qtype='inference',
+    pics={'a': '🔗', 'foils': ['🐾', '❄️']},
+    vocab=('un collier', "une bande qu'on attache autour du cou d'un chien", '🦮'),
+    riddle="C'est une bande qu'on attache autour du cou d'un chien. Touche son image !"),
  28: dict(
-    title="Loulou fait demi-tour",
-    hook="Filou attend la réponse de Loulou : que va-t-il dire ?",
-    frame="Pour le savoir, il faut lire tout le livre. Tu aides Paillette ?",
-    story=("« Attaché ? Alors garde ta soupe, Filou, et ton chou mou et salé servi à la louche ! C'est fini ! » "
-           "Loulou fait demi-tour et court vers sa forêt. Filou rentre dans sa niche. Au bord de la mare, les "
-           "grenouilles coassent. Paillette regarde Loulou partir."),
-    q="Que choisit Loulou ?", a='la forêt', foils=['la soupe chaude', 'la niche'],
-    qtype='inference', pics={'a': '🌲', 'foils': ['🥄', '🏠']},
-    q_told={'choisit': 'demi'}),
+    title='Loulou fait demi-tour',
+    hook='Filou attend la réponse de Loulou : que va-t-il dire ?',
+    frame='Pour le savoir, il faut lire tout le livre. Tu aides Paillette ?',
+    story=("« Attaché ? Alors garde ta soupe et ton chou mou et salé, Filou : c'est fini ! Moi, je "
+           'veux courir où je veux. » Loulou fait demi-tour et court vers sa forêt. Filou rentre dans '
+           'sa niche, son collier au cou. Paillette regarde Loulou partir. Il court, il court…'),
+    q='Que choisit Loulou ?',
+    a='la forêt',
+    foils=['la soupe chaude', 'la niche'],
+    qtype='inference',
+    pics={'a': '🌲', 'foils': ['🥄', '🏠']},
+    q_told={'choisit': 'demi'},
+    vocab=('faire demi-tour', "se retourner, et repartir par où l'on est venu", '↩️'),
+    riddle="C'est se retourner, et repartir par où l'on est venu. Touche son image !"),
  29: dict(
-    title="Libre !",
-    hook="Au bord de la rivière, Papa Ours pêche : qui arrive en courant ?",
+    title='Libre !',
+    hook='Au bord de la rivière, Papa Ours pêche : qui arrive en courant ?',
     frame="Plouf ! Quelque chose tombe dans l'eau. Tu aides Paillette à le découvrir ?",
     bridge="Dans l'eau, le Lumi fait plouf. Son chant commence par une lettre.",
-    story=("Loulou a filé en zigzaguant jusqu'à la rivière, maigre mais libre. Papa Ours y pêche, près d'une "
-           "pirogue. Plouf… loupé ! Papa a loupé tous les poissons, et il éclate de rire. Loulou rit avec lui. "
-           "Paillette les éclabousse."),
+    story=("Après son demi-tour, Loulou a couru jusqu'à la rivière, maigre mais libre. Papa Ours y "
+           'pêche. Plouf… loupé ! Papa a loupé tous les poissons. Papa a vu Loulou, et il éclate de '
+           'rire. Loulou rit avec lui, et Paillette les éclabousse.'),
     coda="Sur la page, le mot « plouf » s'allume, et son Lumi chante : {pa} {pa} {pa} !",
-    q="Où court Loulou ?", a='à la rivière', foils=['à la ferme', 'chez Papa Ours'],
-    qtype='literal', pics={'a': '🏞️', 'foils': ['🏡', '🐻']},
-    q_told={'court': 'filé'},
-    read=['Loulou a filé !'],
-    variants={'Loulou a filé !': ['Loulou a pilé !', 'Filou a filé !']}),
+    q='Où court Loulou ?',
+    a='à la rivière',
+    foils=['à la ferme', 'chez Papa Ours'],
+    qtype='literal',
+    pics={'a': '🏞️', 'foils': ['🏡', '🐻']},
+    q_told={'court': 'couru'},
+    vocab=('être libre', "pouvoir aller où l'on veut, quand on veut", '🕊️'),
+    riddle="C'est pouvoir aller où l'on veut, quand on veut. Touche son image !",
+    read=['Papa a vu Loulou.'],
+    variants={'Papa a vu Loulou.': ['Papi a vu Loulou.', 'Papa a vu Lulu.']}),
  30: dict(
-    title="Chacun sa vie",
-    hook="La nuit tombe sur la forêt : où dorment Loulou et Filou ?",
-    frame="Papi Ours ferme son livre. Tu aides Paillette à lire la fin ?",
-    story=("Le soir, Papi Ours a lu la dernière page et ferme son livre. Assis sur un galet, Loulou chante à la "
-           "lune : il a faim, mais il est libre. Là-bas, dans sa niche, Filou dort au chaud, son collier au cou. "
-           "Un pou le chatouille. Chacun sa vie ! Paillette bâille."),
-    q="Qui dort au chaud ?", a='Filou le chien', foils=['Loulou le loup', 'Papi Ours'],
-    qtype='literal', pics={'a': '🐕', 'foils': ['🐺', '🐻']},
-    home=("Ouvrez ensemble l'album « Le Loup et le Chien » (Ma bibliothèque). Elle lit les lignes en gros, vous "
-          "lisez le reste. Puis fermez l'album : elle vous raconte l'histoire avec ses mots. Qui a faim ? Que propose "
-          "Filou ? Que voit Loulou sur son cou ? Et toi, la soupe chaude ou la forêt ?")),
+    title='Chacun sa vie',
+    hook='La nuit tombe sur la forêt : où dorment Loulou et Filou ?',
+    frame='Papi Ours ferme son livre. Tu aides Paillette à lire la fin ?',
+    story=("Le soir, Papi Ours a lu la dernière page et ferme son livre. Loulou a filé jusqu'à la "
+           'colline. Sur un galet, il chante à la lune : il a faim, mais il est libre. Il ne regrette '
+           'pas son demi-tour ! Dans sa niche, Filou dort au chaud, son collier au cou. Chacun sa vie '
+           '!'),
+    q='Qui dort au chaud ?',
+    a='Filou le chien',
+    foils=['Loulou le loup', 'Papi Ours'],
+    qtype='literal',
+    pics={'a': '🐕', 'foils': ['🐺', '🐻']},
+    read=['Loulou a filé !'],
+    variants={'Loulou a filé !': ['Loulou a pilé !', 'Filou a filé !']},
+    home=("Ouvrez ensemble l'album « Le Loup et le Chien » (Ma bibliothèque). Elle lit les lignes en "
+          "gros, vous lisez le reste. Puis fermez l'album : elle vous raconte l'histoire avec ses "
+          'mots. Qui a faim ? Que propose Filou ? Que voit Loulou sur son cou ? Et toi, la soupe '
+          'chaude ou la forêt ?')),
 }
 
 LATER = {}
@@ -182,12 +224,19 @@ ALBUM = dict(
     intro="Le Loup et le Chien. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
     pages=[
         dict(art='p1', caption='Momo a marché.', episodes=[21], note="Loulou maigre dans la neige, des traces ; Momo au loin."),
-        dict(art='p2', caption='Le chou a roulé.', episodes=[22, 23], note="Filou court après le chou ; Loulou le regarde, caché."),
-        dict(art='p3', caption='Le chou est mou.', episodes=[24, 25], note="La ferme au loin, la soupe qui fume ; Nina sur le mur."),
-        dict(art='p4', caption='Loulou a vu Filou.', episodes=[26], note="Sur le chemin, le cheval et le vélo ; les deux nouveaux amis."),
-        dict(art='p5', caption='Il est fini !', episodes=[27, 28], note="Le collier ; Loulou fait demi-tour."),
-        dict(art='p6', caption='Loulou a filé !', episodes=[29], note="Loulou court au bord de la rivière ; Papa Ours rit."),
-        dict(art='p7', caption='Papi a lu.', episodes=[30], note="La lune ; Loulou chante sur un galet ; Filou dort dans sa niche."),
+        dict(art='p2', caption='Le chou a roulé.', episodes=[22, 23], note='Filou court après le chou ; Loulou le regarde, caché.', short=('Un chou roule dans la neige, et Filou, un chien tout rond, court derrière. Caché, '
+               "Loulou le regarde. « À la ferme, j'ai de la soupe chaude et une niche ! » dit Filou. "
+               "Loulou en a l'eau à la bouche.")),
+        dict(art='p3', caption='Le chou est mou.', episodes=[24, 25], note='La ferme au loin, la soupe qui fume ; Nina sur le mur.', short=("Loulou rêve d'une soupe fumante, rien que pour lui. « Viens chez mon maître : à manger"
+               ' tous les jours ! » dit Filou. Loulou est ravi. Sur le mur de la ferme, Nina la cigale'
+               ' écoute.')),
+        dict(art='p4', caption='Loulou a vu Filou.', episodes=[26], note='Sur le chemin, le cheval et le vélo ; les deux nouveaux amis.', short='En route ! Filou trotte devant, Loulou le suit. Bientôt la soupe ! Paillette les suit en riant.'),
+        dict(art='p5', caption='Le chou est mou et salé.', episodes=[27, 28], note='Le collier ; Loulou fait demi-tour.', short=("Loulou regarde le cou de Filou : le poil est tout usé. « C'est mon collier. Le jour, "
+               "on m'attache. » « Attaché ? Alors garde ta soupe : c'est fini ! » Loulou fait "
+               'demi-tour et court vers sa forêt.')),
+        dict(art='p6', caption='Papa a vu Loulou.', episodes=[29], note='Loulou court au bord de la rivière ; Papa Ours rit.', short=("Loulou court jusqu'à la rivière, maigre mais libre. Papa Ours, qui pêche, le voit "
+               'passer et rit avec lui.')),
+        dict(art='p7', caption='Loulou a filé !', episodes=[30], note='La lune ; Loulou, libre, chante sur un galet ; Filou dort dans sa niche, son collier au cou.'),
     ],
     question=("Et toi, qu'en penses-tu ? Filou a une soupe chaude, mais il porte un collier. Loulou a faim, mais il "
               "est libre. Toi, tu aurais choisi la soupe chaude ou la forêt ? Pourquoi ?"),
@@ -248,5 +297,10 @@ Cela dit, maître Loup s'enfuit, et court encor.""",
 )
 
 # M29's Paillette hook was the silent cascade (resolved in its last sentence); the fable's M29 hook is answered at once
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="Cela dit, maître Loup s'enfuit, et court encor.", tail='')
+
 HOOK_RESOLVED_SKIP = {29}
 WORLD_SPINE = None

@@ -66,126 +66,162 @@ ALBUM_PLAN = [
 # it prepares the ending.
 EPISODES = {
  31: dict(
-    title="La sieste du lion",
-    hook="Au bord de la rivière, un grand lion fait la sieste : qui vient le déranger ?",
-    frame="Un tout petit rat sort de son trou : c'est Ratou ! Tu aides Paillette à trouver le Lumi ?",
-    story=("Près du barrage, un grand lion fait la sieste. Ratou, un tout petit rat, sort de son trou "
-           "et court tout droit… sur le nez du lion ! Ratou a raté son chemin. Le lion ouvre un œil, et "
-           "Paillette ne bouge plus."),
+    title='La sieste du lion',
+    hook='Au bord de la rivière, un grand lion fait la sieste : qui vient le déranger ?',
+    frame='Une nouvelle page du Grand Livre est tombée près de la rivière. Tu aides Paillette à réveiller ses mots ?',
+    story=('Au bord de la rivière, un grand lion fait la sieste. Ratou, un tout petit rat, sort de son'
+           ' trou et trotte… sur le museau du lion ! Ratou a raté son chemin. Paillette ne bouge plus '
+           ': le lion ouvre un œil…'),
     coda="Sur la page, le mot « trotte » s'allume, et son Lumi chante : {ta} {ta} !",
-    q="Sur quoi Ratou court-il ?", a='sur le nez du lion', foils=['sur une pirogue', 'sur un galet'],
-    qtype='literal', pics={'a': '👃', 'foils': ['🛶', '🪨']},
+    q='Sur quoi Ratou trotte-t-il ?',
+    a='sur le museau du lion',
+    foils=['sur une grosse pierre', "sur un tronc d'arbre"],
+    qtype='literal',
+    pics={'a': '👃', 'foils': ['🪨', '🪵']},
+    vocab=('un museau', "le bout de la tête d'un animal, avec son nez et sa bouche", '🐽'),
     read=['Ratou a raté !'],
     variants={'Ratou a raté !': ['Ratou a tapé !', 'Lulu a raté !']}),
  32: dict(
-    title="La grosse patte",
+    title='La grosse patte',
     hook="Une énorme patte se pose sur Ratou : comment va-t-il s'en sortir ?",
-    frame="Pour le savoir, il faut lire chaque mot. Tu aides Paillette ?",
-    story=("Pof ! La grosse patte du lion se pose sur Ratou, tout étourdi. « Je vais te croquer ! Tu n'es pas plus gros qu'une "
-           "étiquette ! » Ratou a tiré, tiré : impossible de partir. « Laisse-moi partir ! Un jour, c'est moi qui "
-           "t'aiderai, promis ! » Paillette se cache les yeux."),
-    q="Que promet Ratou au lion ?", a="de l'aider un jour", foils=['de lui donner une mangue', 'de chanter pour lui'],
-    qtype='literal', pics={'a': '🤝', 'foils': ['🥭', '🎶']},
+    frame='Pour le savoir, il faut lire chaque mot. Tu aides Paillette ?',
+    story=('Pof ! La grosse patte du lion se pose sur Ratou. « Je vais te croquer ! » Paillette se '
+           'cache les yeux. Ratou a tiré, tiré : impossible de partir. Alors il supplie : « Laisse-moi'
+           " partir, s'il te plaît ! Un jour, c'est moi qui t'aiderai, promis ! »"),
+    q='Que promet Ratou au lion ?',
+    a="de l'aider un jour",
+    foils=['de ne jamais revenir', 'de chanter pour lui'],
+    qtype='literal',
+    pics={'a': '🤝', 'foils': ['👋', '🎶']},
     q_told={'promet': 'promis'},
+    vocab=('supplier', "demander très fort, plusieurs fois, en disant s'il te plaît", '🥺'),
     read=['Ratou a tiré, tiré.'],
     variants={'Ratou a tiré, tiré.': ['Ratou a tiré, raté.', 'Momo a tiré, tiré.']}),
  33: dict(
-    title="Le rire du lion",
-    hook="Le petit Ratou veut aider le grand lion : le lion va-t-il le croire ?",
-    frame="Écoute bien le lion. Tu aides Paillette à trouver un Lumi qui ne chante pas ?",
+    title='Le rire du lion',
+    hook='Le petit Ratou veut aider le grand lion : le lion va-t-il le croire ?',
+    frame='Écoute bien le lion. Tu aides Paillette à trouver un Lumi qui ne chante pas ?',
     story=("« Toi, si petit, m'aider ? » Le lion rit si fort que le reflet de la lune danse dans la "
-           "rivière. Puis il lève sa patte : « Va-t'en ! » Ratou file sur une liane, la tête à l'envers, plus vite que le vent. "
-           "Paillette souffle."),
+           "rivière. Mais Ratou a tant supplié qu'il lève sa patte : « Va-t'en ! » Paillette souffle. "
+           "Ratou file sur une liane, la tête à l'envers."),
     coda="Le mot « lune » s'allume, et son Lumi muet sourit sans rien dire : {lune} !",
-    q="Pourquoi le lion rit-il ?", a='Ratou est si petit', foils=['Paillette le chatouille', 'la lune danse'],
-    qtype='inference', pics={'a': '🐀', 'foils': ['🪶', '🌙']},
+    q='Pourquoi le lion rit-il ?',
+    a='Ratou est si petit',
+    foils=['Ratou fait le clown', 'Paillette le chatouille'],
+    qtype='inference',
+    pics={'a': '🐀', 'foils': ['🤡', '🪶']},
     read=['Ratou file sur une liane.'],
     variants={'Ratou file sur une liane.': ['Ratou file sous une liane.', 'Ratou file sur une lune.']}),
  34: dict(
-    title="Le filet caché",
-    hook="Les jours passent dans la jungle : que se cache-t-il entre deux arbres ?",
-    frame="Ouvre bien les yeux. Tu aides Paillette ?",
-    story=("Les jours passent. Chaque matin, Ratou file sur la route du barrage, gourmand de fruits sucrés. Le "
-           "lion a oublié le petit rat. Mais un soir, entre deux grands arbres, un filet de cordes est caché sous "
-           "les feuilles. Il attend sans bruit. Paillette frissonne."),
-    q="Qu'y a-t-il entre les deux arbres ?", a='un filet de cordes', foils=['une pirogue', 'un barrage'],
-    qtype='literal', pics={'a': '🕸️', 'foils': ['🛶', '🦫']},
+    title='Les jours passent',
+    hook='Les jours passent dans la jungle : que se cache-t-il entre deux arbres ?',
+    frame='Ouvre bien les yeux. Tu aides Paillette ?',
+    story=('Les jours passent. Chaque matin, Ratou file sur la route, gourmand de fruits sucrés. Le '
+           'lion a oublié le petit rat qui suppliait. Mais un soir, Paillette frissonne : entre deux '
+           'grands arbres, un filet de cordes est caché sous les feuilles. Il attend sans bruit.'),
+    q="Qu'y a-t-il entre les deux arbres ?",
+    a='un filet de cordes',
+    foils=['une liane', 'un nid'],
+    qtype='literal',
+    pics={'a': '🕸️', 'foils': ['🌿', '🐣']},
     read=['Ratou file sur la route.'],
     variants={'Ratou file sur la route.': ['Ratou file sur la roue.', 'Ratou vole sur la route.']}),
  35: dict(
-    title="Le piège",
-    hook="Le lion marche, la tête haute : va-t-il voir le filet ?",
-    frame="Un grand cri va résonner. Tu aides Paillette à trouver le Lumi ?",
-    story=("Le lion traverse le potager de Papi Ours, la tête haute. Crac ! Le filet tombe sur lui ! Plus il tire, "
-           "plus les cordes serrent. Le lion ! Le lion a mal ! Il rugit, et Paillette tremble."),
+    title='Le piège',
+    hook='Le lion marche, la tête haute : va-t-il voir le filet ?',
+    frame='Un grand cri va résonner. Tu aides Paillette à trouver le Lumi ?',
+    story=("Le lion traverse une clairière, la tête haute. Crac ! Le filet tombe sur lui : c'est un "
+           'piège ! Plus il tire, plus les cordes serrent. Le lion ! Le lion a mal ! Paillette '
+           'tremble. Le lion rugit, et son cri traverse la jungle.'),
     coda="Sur la page, le mot « lion » s'allume, et son Lumi rugit tout rond : /on/ !",
-    q="Pourquoi le lion ne peut-il pas sortir ?", a='les cordes le serrent', foils=['il dort', 'il a peur du noir'],
-    qtype='inference', pics={'a': '🪢', 'foils': ['😴', '🌑']},
+    q='Pourquoi le lion ne peut-il pas sortir ?',
+    a='les cordes le serrent',
+    foils=['il dort', 'il a peur du noir'],
+    qtype='inference',
+    pics={'a': '🪢', 'foils': ['😴', '🌑']},
     q_told={'sortir': 'tire'},
+    vocab=('un piège', 'un objet caché pour attraper un animal', '🪤'),
     read=['Le lion ! Le lion a mal.'],
     variants={'Le lion ! Le lion a mal.': ['Le lion ! Le lion a ri.', 'Le lion ! Le lion a bu.']}),
  36: dict(
-    title="Un cri dans la jungle",
-    hook="Un grand cri traverse la jungle : qui va oser venir ?",
-    frame="Écoute bien ce cri. Tu aides Paillette ?",
-    story=("Le cri traverse la jungle. « Un lion a mal ! » crient les singes, et ils s'enfuient. Les oiseaux "
-           "s'envolent, Julie la loutre plonge derrière un galet, Paillette, timide, recule. Un seul animal court vers le cri, de "
-           "toutes ses petites pattes : Ratou ! Il en rougit d'effort."),
-    q="Pourquoi Ratou court-il vers le lion ?", a="il a promis de l'aider", foils=['il a faim', 'il veut jouer'],
-    qtype='inference', pics={'a': '🤞', 'foils': ['🍽️', '🎲']},
+    title='Un cri dans la jungle',
+    hook='Un grand cri traverse la jungle : qui va oser venir ?',
+    frame='Écoute bien ce cri. Tu aides Paillette ?',
+    story=("« Un lion a mal ! Il est dans un piège ! » crient les singes, et ils s'enfuient. Les "
+           "oiseaux s'envolent, Paillette recule. Un seul animal court vers le cri, de toutes ses "
+           "petites pattes, si vite qu'il en rougit : Ratou !"),
+    q='Pourquoi Ratou court-il vers le lion ?',
+    a="il a promis de l'aider",
+    foils=['il a faim', 'il veut jouer'],
+    qtype='inference',
+    pics={'a': '🤞', 'foils': ['🍽️', '🎲']},
     read=['Un lion a mal.'],
     variants={'Un lion a mal.': ['Un lion a ri.', 'Un lion a filé.']}),
  37: dict(
-    title="Tu es venu ?",
-    hook="Ratou arrive près du filet : que va dire le lion ?",
-    frame="Le lion est tout fatigué. Tu aides Paillette à trouver le Lumi ?",
-    story=("Le lion a une joue sur le sol, épuisé. Il ouvre un œil : « Ratou ? Tu es venu ? » « Je "
-           "l'avais promis ! » Le lion ne rit plus du tout. Julie la loutre, qui jongle avec des galets comme "
-           "une acrobate, s'arrête net. Paillette sourit."),
+    title='Tu es venu ?',
+    hook='Ratou arrive près du filet : que va dire le lion ?',
+    frame='Le lion est tout fatigué. Tu aides Paillette à trouver le Lumi ?',
+    story=('Le lion a une joue sur le sol, épuisé. Il ouvre un œil : « Ratou ? Tu es venu ? » « Je '
+           "l'avais promis ! » Sur la rive, Julie la loutre, avec sa jolie jupe, arrête de jongler. "
+           'Paillette sourit. Le lion, lui, ne rit plus du tout.'),
     coda="Sur la page, le mot « joue » s'allume, et son Lumi chante : /j/ !",
-    q="Pourquoi le lion ne rit-il plus ?", a='Ratou tient sa promesse', foils=['il a sommeil', 'Julie le gronde'],
-    qtype='inference', pics={'a': '💛', 'foils': ['💤', '😠']},
+    q='Pourquoi le lion ne rit-il plus ?',
+    a='Ratou tient sa promesse',
+    foils=['il a sommeil', 'il a mal aux dents'],
+    qtype='inference',
+    pics={'a': '💛', 'foils': ['💤', '🦷']},
     read=['Le lion a une joue sur le sol.'],
     variants={'Le lion a une joue sur le sol.': ['Le lion a une roue sur le sol.', 'Le lion a une joue sur le seau.']}),
  38: dict(
-    title="Les petites dents de Ratou",
-    hook="Ratou veut sortir le lion du filet : comment faire, quand on est si petit ?",
+    title='Crr, crr !',
+    hook='Ratou veut sortir le lion du filet : comment faire, quand on est si petit ?',
     frame="C'est long, très long. Tu aides Paillette à encourager Ratou ?",
-    story=("Crr, crr ! De ses petites dents, Ratou ronge une corde, puis une autre. Une averse tombe sur la "
-           "jungle : il continue. C'est long, mais il ne s'arrête jamais. Enfin, Ratou a tiré le fil : un trou ! "
-           "Paillette, toute mouillée, hennit de joie."),
+    story=('Crr, crr ! De ses petites dents, Ratou ronge une corde du piège, puis une autre. Une '
+           "averse tombe sur la jungle, et Paillette est toute mouillée. Ratou continue : c'est long, "
+           "mais il ne s'arrête jamais. Enfin, Ratou a tiré le fil : un trou !"),
     coda="Sur la page, le mot « trou » s'allume, et son Lumi chante : {trou} !",
-    q="Avec quoi Ratou coupe-t-il les cordes ?", a='avec ses dents', foils=['avec ses griffes', 'avec un galet'],
-    qtype='literal', pics={'a': '🦷', 'foils': ['🐾', '🪨']},
+    q='Avec quoi Ratou coupe-t-il les cordes ?',
+    a='avec ses dents',
+    foils=['avec ses griffes', 'avec une pierre'],
+    qtype='literal',
+    pics={'a': '🦷', 'foils': ['🐾', '🪨']},
     q_told={'coupe': 'ronge'},
     read=['Ratou a tiré le fil : un trou !'],
     variants={'Ratou a tiré le fil : un trou !': ['Ratou a tiré le fil : un clou !', 'Ratou a tiré le fil : un loup !']}),
  39: dict(
-    title="Le lion est libre",
-    hook="Le trou grandit dans le filet : le lion pourra-t-il passer ?",
-    frame="Encore un petit effort ! Tu aides Paillette à trouver le Lumi ?",
-    story=("Le trou grandit, grandit. Le lion se glisse dehors et secoue sa crinière : il est libre ! Il dit à "
-           "Ratou : « Merci, petit ami. J'avais douté de toi, mais c'est fini ! » "
-           "Paillette leur apporte une mangue."),
+    title='Le lion est libre',
+    hook='Le trou grandit dans le filet : le lion pourra-t-il passer ?',
+    frame='Encore un petit effort ! Tu aides Paillette à trouver le Lumi ?',
+    story=("Le trou grandit, grandit. Le lion se glisse dehors et secoue sa crinière : Ratou l'a "
+           'libéré, il est libre ! Paillette danse de joie, et le lion dit à Ratou : « Merci, petit '
+           "ami. J'avais douté de toi, mais c'est fini ! »"),
     coda="Sur la page, le mot « douté » s'allume, et son Lumi chante : {do} {do} {do} !",
-    q="Que dit le lion à Ratou ?", a='merci', foils=["va-t'en", 'bonne nuit'],
-    qtype='literal', pics={'a': '🙏', 'foils': ['👋', '🌙']},
+    q='Que dit le lion à Ratou ?',
+    a='merci',
+    foils=["va-t'en", 'bonne nuit'],
+    qtype='literal',
+    pics={'a': '🙏', 'foils': ['👋', '🌙']},
+    vocab=('libérer', "rendre libre quelqu'un qui était attrapé ou enfermé", '🔓'),
     read=['Le lion a douté de Ratou.'],
     variants={'Le lion a douté de Ratou.': ['Le lion a douté de Julie.', 'Le loup a douté de Ratou.']}),
  40: dict(
-    title="Deux amis",
-    hook="Le soleil se couche sur la jungle : où sont le lion et Ratou ?",
-    frame="Toute la page brille. Tu aides Paillette à lire la fin ?",
-    story=("Le soir, le lion remercie encore Ratou. Puis il a dormi sur une dune, tranquille, et Ratou veille dans "
-           "sa crinière. Le lion a un ami : Ratou, le plus petit de la jungle ! Julie passe en pirogue près du barrage. Paillette "
-           "sourit : la page est complète."),
-    q="Pourquoi le lion a-t-il dormi tranquille ?", a='Ratou veille sur lui', foils=['il a trop mangé', 'la dune est chaude'],
-    qtype='inference', pics={'a': '👀', 'foils': ['🍖', '🏜️']},
+    title='Deux amis',
+    hook='Le soleil se couche sur la jungle : où sont le lion et Ratou ?',
+    frame='Toute la page brille. Tu aides Paillette à lire la fin ?',
+    story=("Le soir, le lion remercie encore Ratou, qui l'a libéré. Cette nuit-là, le lion a dormi sur"
+           ' une dune, tranquille : Ratou a veillé dans sa crinière. Le lion a un ami : Ratou, le plus'
+           ' petit de la jungle ! Paillette sourit : la page est complète.'),
+    q='Pourquoi le lion a-t-il dormi tranquille ?',
+    a='Ratou a veillé sur lui',
+    foils=['il a trop mangé', 'la dune est chaude'],
+    qtype='inference',
+    pics={'a': '👀', 'foils': ['🍖', '🏜️']},
     read=['Le lion a un ami : Ratou.'],
     variants={'Le lion a un ami : Ratou.': ['Le lion a un ami : Momo.', 'Le lion a un abri : Ratou.']},
-    home=("Ouvrez ensemble l'album « Le Lion et le Rat » (Ma bibliothèque). Elle lit les lignes en gros, vous "
-          "lisez le reste. Puis fermez l'album : elle vous raconte l'histoire avec ses mots. Que promet Ratou ? Qui "
-          "tombe dans le filet ? Qui vient l'aider, et comment ? Et toi, as-tu déjà aidé quelqu'un de plus grand ?")),
+    home=("Ouvrez ensemble l'album « Le Lion et le Rat » (Ma bibliothèque). Elle lit les lignes en "
+          "gros, vous lisez le reste. Puis fermez l'album : elle vous raconte l'histoire avec ses "
+          "mots. Que promet Ratou ? Qui tombe dans le filet ? Qui vient l'aider, et comment ? Et toi, "
+          "as-tu déjà aidé quelqu'un de plus grand ?")),
 }
 
 LATER = {}
@@ -236,6 +272,11 @@ Font plus que force ni que rage.""",
     checked=("4 Dec 2026, verse by verse against an independent school transcription (soutien67.fr, "
              "le lion et le rat_fontaine.pdf): same words in all 18 verses"),
 )
+
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="On a souvent besoin d'un plus petit que soi.", tail='')
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

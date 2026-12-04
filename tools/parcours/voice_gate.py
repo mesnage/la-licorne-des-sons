@@ -122,13 +122,17 @@ fable_report = []
 for fb in content.get('fables', []):
     layer, album = set(), set()
     for ep in fb.get('episodes', {}).values():
-        keys_in([ep.get('titleAudio'), ep.get('hookAudio'), ep.get('frame'), ep.get('narr'), ep.get('q'), ep.get('options'), ep.get('bridge')], layer)
+        # I2: the same fields as fables.js fableKeys (a fable's own read lines, its word of the day)
+        keys_in([ep.get('titleAudio'), ep.get('hookAudio'), ep.get('frame'), ep.get('narr'), ep.get('q'), ep.get('options'), ep.get('bridge'),
+                 ep.get('story'), ep.get('more'), ep.get('vocab')], layer)
+    keys_in(fb.get('revision'), layer)
     for x in fb.get('later', {}).values():
         keys_in(x.get('narr'), layer)
     al = fb['album']
     # a page's told text is its episodes' tales (the build does not repeat it in the album)
     told = lambda pg: pg.get('told') or [fb['episodes'][str(d)]['tale'] for d in pg['episodes']]
-    keys_in([al['intro'], [[pg['caption'], told(pg)] for pg in al['pages']], al['question'], al['end']], album)
+    # I2: as fables.js albumKeys: the page's other lines, short telling and reading note, and La Fontaine's moral
+    keys_in([al['intro'], [[pg['caption'], pg.get('more'), pg.get('short'), pg.get('hint'), told(pg)] for pg in al['pages']], al.get('moral'), al['question'], al['end']], album)
     miss_l, miss_a = sorted(k for k in layer if k not in usable), sorted(k for k in album - layer if k not in usable)
     orig = fb.get('original', {}).get('a')
     fable_report.append({'id': fb['id'], 'title': fb['title'], 'days': fb['days'], 'layerMissing': len(miss_l),

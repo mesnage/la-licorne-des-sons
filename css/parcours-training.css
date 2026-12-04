@@ -1,0 +1,69 @@
+/* « Entraînement » (owner, 4 Dec): the list screen (js/parcours/training.js). The cards follow the workshops' tiles
+ * (css/parcours-map.css .p-workshop): pale tone, white disc with a drawn picture, the title in the display font.
+ * The play itself uses the mission screen unchanged. Flat fills only (performance pass 19). */
+.p-training .p-sheet{padding-bottom:22px}
+.tr-groups{display:block}
+.tr-group{margin-top:16px}
+.tr-groups>.tr-group:first-child{margin-top:4px}
+.tr-singles .tr-card{min-height:96px}
+.tr-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tr-lists[data-group=mots]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tr-singles{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.tr-group+.tr-lists+.tr-singles{margin-top:18px}
+.tr-card{position:relative;display:flex;align-items:center;gap:12px;min-height:86px;padding:12px 14px;border:0;border-radius:24px;
+  background:var(--tile-bg,#fff4e6);box-shadow:0 4px 0 var(--tile-edge,#e7d3b4);color:var(--plum,#5b3f73);font:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tr-card:active:not([aria-disabled=true]){transform:translateY(3px);box-shadow:0 1px 0 var(--tile-edge,#e7d3b4)}
+.tr-card[data-tone=rose]{--tile-bg:#ffe2e9;--tile-edge:#f2b1c2}
+.tr-card[data-tone=mint]{--tile-bg:#daf3e6;--tile-edge:#9fd5bc}
+.tr-card[data-tone=sky]{--tile-bg:#dcedfc;--tile-edge:#a4c9ee}
+.tr-card[data-tone=lavender]{--tile-bg:#ebe3fb;--tile-edge:#c2b0ec}
+.tr-card[data-tone=sand]{--tile-bg:#fbeccd;--tile-edge:#e8cc8f}
+.tr-ico{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--tile-edge,#e7d3b4)}
+.tr-ico svg{width:38px;height:38px}
+.tr-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tr-copy b{font:600 19px/1.1 var(--display,inherit);color:var(--plum,#5b3f73)}
+.tr-copy small{font:500 13.5px/1.25 var(--display,inherit);color:#7b6a8a;overflow:hidden;text-overflow:ellipsis}
+/* the three levels of words: one, two, three gold dots under the picture */
+.tr-level{position:absolute;left:14px;bottom:7px;display:flex;justify-content:center;gap:3px;width:58px}
+.tr-level i{width:9px;height:9px;border-radius:50%;background:#ffd25e;box-shadow:0 0 0 1.5px #e0a630}
+.tr-lists[data-group=mots] .tr-card{flex-direction:column;justify-content:center;gap:6px;min-height:118px;padding:12px 8px 20px;text-align:center}
+.tr-lists[data-group=mots] .tr-copy{align-items:center}
+.tr-lists[data-group=mots] .tr-level{left:0;right:0;bottom:8px;width:auto}
+.tr-card.locked{--tile-bg:#f1ece3;--tile-edge:#dcd3c3;cursor:default}
+.tr-card.locked .tr-ico svg,.tr-card.locked .tr-copy{opacity:.5}
+.tr-lock{position:absolute;top:8px;right:8px;width:24px;height:24px;padding:3px;border-radius:50%;background:#fffaf1;box-shadow:0 1px 0 #d9c9a8;box-sizing:content-box}
+.tr-lock .p-ico{width:100%;height:100%}
+.tr-card.pm-nope{animation:pm-nope .45s ease}
+#trainingNote{margin:16px 4px 0}
+/* phones: words in one column of three narrow cards would truncate: the three levels stay side by side, smaller */
+@media (max-width:520px){
+  .tr-lists{gap:10px}
+  .tr-card{min-height:78px;gap:10px;padding:10px 10px}
+  .tr-ico{width:48px;height:48px}.tr-ico svg{width:32px;height:32px}
+  .tr-copy b{font-size:17px}.tr-copy small{font-size:12.5px}
+  .tr-lists[data-group=mots]{gap:8px}
+  .tr-lists[data-group=mots] .tr-card{min-height:104px;padding:10px 4px 18px}
+  .tr-lists[data-group=mots] .tr-copy small{display:none}
+  /* two cards a row: the picture above the title, so « Consonnes » is never cut */
+  .tr-lists[data-group=lettres] .tr-card{flex-direction:column;justify-content:center;gap:6px;min-height:112px;padding:10px 6px;text-align:center}
+  .tr-lists[data-group=lettres] .tr-copy{align-items:center}
+  .tr-singles{grid-template-columns:minmax(0,1fr)}
+}
+/* sideways phones: everything a little lower, four cards a row where there is room */
+@media (max-height:500px) and (orientation:landscape){
+  .tr-lists{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tr-card{min-height:66px;padding:8px 10px}
+  .tr-ico{width:44px;height:44px}.tr-ico svg{width:28px;height:28px}
+  .tr-lists[data-group=mots] .tr-card{min-height:88px}
+  .tr-group{margin:10px 4px 8px}
+}
+@media (prefers-reduced-motion:reduce){.tr-card.pm-nope{animation:none}.tr-card:active{transform:none}}
+/* the home's three round buttons (Ma bibliothèque, Ma chambre, Entraînement): discs never squeezed, closer together
+ * on sideways phones where the labels sit beside them */
+.p-home-foot .p-foot-ico{flex:none}
+.p-home-foot{gap:clamp(14px,5vw,34px)}
+@media (orientation:landscape) and (max-height:540px){
+  .p-home-foot{gap:12px;justify-content:space-between}
+  .p-home-foot .p-foot-btn{min-width:0;gap:6px;text-align:left}
+}

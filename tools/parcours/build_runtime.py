@@ -396,6 +396,8 @@ prompts = {
  'stop_mystery': "Des mots de licorne !", 'stop_story': "L'histoire !",
  'help_hint': "Si c'est difficile, touche l'ampoule.", 'num1': "Un", 'num2': "Deux", 'num3': "Trois", 'num4': "Quatre", 'num5': "Cinq", 'num6': "Six",
  'workshop': "Un atelier pour réviser. Quelques petits jeux, et c'est fini !",
+ # Fables F1 (teacher r1 P1-4): before the next episode when she comes back after two days or more (fables.js recapFor)
+ 'fable_recap': "Tu te souviens de l'histoire ? Écoute ce qui s'est passé la dernière fois.",
  # the opening of every mission: title, the story's hook (PK:), then what today's games are for (stories frame the drills)
  'frame_new': "Pour réveiller le Lumi, il faut trouver son chant. Tu aides Paillette ?",
  'frame': "Tu aides Paillette ? Chaque bonne réponse la fait avancer.",
@@ -423,6 +425,7 @@ OPTIONAL = {
  'nosound': None,      # played only when the sound fails (« pas de son » screen)
  # review E1: new instructions never lock a mission before the Mac records them (the dictation's line until then)
  'f6_order': 'f6', 'reread_listen': 'story', 'reread_together': None, 'reread_alone': None, 'reread_book': None,
+ 'fable_recap': None,   # Fables F1: the recap is skipped until it is recorded
  **{f'rev_w{i}': None for i in range(1, 8)}, 'rev_two': None, 'rev_one': None, 'rev_end1': 'praise1', 'rev_end2': 'praise5', 'rev_vocab': None,
  **{k: None for k in UI_PROMPTS},
 }
@@ -644,8 +647,21 @@ for FM in FB.written():
               'q': {'t': e['q'], 'a': need('PFQ:%03d' % d, e['q'], 'question')}, 'qtype': e['qtype'], 'options': _fable_options(e)}
         coda = spoken(e['coda'], 'PFC:%03d' % d, 'narration') if e.get('coda') else None
         ep['narr'] = {'t': FB.narration(FM, d), 'a': [ep['tale']['a'], *(coda if isinstance(coda, list) else [coda] if coda else [])]}
+        # owner's request (4 Dec, F1): the fable's last episode ends on La Fontaine's own moral, quoted exactly (PFM:NN)
+        if d == FM.FABLE['unlock'] and FB.moral_line(FM):
+            ml = FB.moral_line(FM)
+            ep['moral'] = {'t': ml, 'a': need(FB.moral_key(FM), ml, 'album')}
+            ep['narr'] = {'t': ep['narr']['t'] + ' ' + ml, 'a': [*ep['narr']['a'], ep['moral']['a']]}
         if e.get('bridge'):
             ep['bridge'] = {'t': e['bridge'], 'a': spoken(e['bridge'], 'PFB:%03d' % d, 'model')}
+        if e.get('vocab'):   # Fables F1: the fable's word of the day (PFV / PFVQ / PFVW, like PV / PVQ / PVW)
+            w, df, pic = e['vocab'][:3]
+            full = df[1:] if df.startswith('=') else None
+            vt = f"Le mot du jour : {w}. " + (full or f"{w[0].upper() + w[1:]}, c'est {df}.")
+            riddle = e.get('riddle') or f"Le mot de la dernière fois veut dire : {full or df}. Touche son image !"
+            ep['vocab'] = {'w': w, 'def': full or df, 'pic': pic, 'a': need('PFV:%03d' % d, vt, 'vocab'),
+                           'ra': need('PFVQ:%03d' % d, 'Tu te souviens du mot de la dernière fois ? ' + riddle if e.get('riddle') else riddle, 'vocab'),
+                           'wa': need('PFVW:%03d' % d, w, 'vocab')}
         if e.get('home'):
             ep['home'] = e['home']
         fresh = FB.new_read(FM, d, _validated)
@@ -671,9 +687,21 @@ for FM in FB.written():
         'id': FM.FABLE['id'], 'n': FM.FABLE['n'], 'title': FM.FABLE['title'], 'days': list(FM.FABLE['days']), 'unlock': FM.FABLE['unlock'],
         'habitat': FM.FABLE['habitat'], 'episodes': {str(d): ep for d, ep in _eps.items()}, 'later': {str(d): x for d, x in _later.items()},
         'album': {'intro': {'t': _al['intro'], 'a': need(FB.album_key(FM, 'intro'), _al['intro'], 'album')},
-                  'pages': [{'art': p['art'], 'caption': _caption(p), 'episodes': p['episodes'], 'note': p['note']} for p in _al['pages']],
+                  # Fables F1: `more` (a second line to read), `short` (the album's own telling, PFA:NN:pX), `hint` (a
+                  # reading note heard before the first try: the « œu » note in album 10)
+                  'pages': [{'art': p['art'], 'caption': _caption(p), 'episodes': p['episodes'], 'note': p['note'],
+                             **({'more': [_caption({'caption': x}) for x in p['more']]} if p.get('more') else {}),
+                             **({'short': {'t': p['short'], 'a': need(FB.album_key(FM, p['art']), p['short'], 'album')}} if p.get('short') else {}),
+                             **({'hint': {'t': NOTES[p['hint']][1], 'a': spoken(NOTES[p['hint']][1], 'PMN:%03d' % p['hint'], 'model')}} if p.get('hint') else {})}
+                            for p in _al['pages']],
+                  # owner's request (4 Dec, F1): La Fontaine's moral on the last page, before the open question
+                  **({'moral': {'t': FB.moral_line(FM), 'a': need(FB.moral_key(FM), FB.moral_line(FM), 'album')}} if FB.moral_line(FM) else {}),
                   'question': {'t': _al['question'], 'a': need(FB.album_key(FM, 'question'), _al['question'], 'album')},
                   'end': {'t': _al['bedtime_end'], 'a': need(FB.album_key(FM, 'end'), _al['bedtime_end'], 'album')}},
+        # Fables F1: the revisions of the fable's missions open and close on its page (fables.js fableRevision)
+        'revision': {k: {'t': t, 'a': need(f"PFR:{FM.FABLE['n']:02d}:{k}", t, 'prompt')} for k, t in FB.revision_lines(FM).items()},
+        # Fables F1: the fable's own pictures for sentences read anywhere in the path (Nina the cicada, not the owl)
+        **({'scenes': {k: {'ok': v[0], 'foils': list(v[1])} for k, v in FM.SCENES.items()}} if getattr(FM, 'SCENES', None) else {}),
         'original': {'source': FM.ORIGINAL['source'], 'moral': FM.ORIGINAL['moral'], 't': FM.ORIGINAL['text'],
                      'a': need(FB.original_key(FM), FM.ORIGINAL['text'], 'album', optional=True)}})
 # the ten chapters of the map (Fables mode): title, missions, habitat, and the album's pictures once drawn
@@ -729,6 +757,9 @@ for sk, day in SKILL_DAY.items():
             if alt and shown in STOPS:
                 GRAPHEMES[shown]['sylAlt'] = alt
 
+# « Entraînement » (owner, 4 Dec): the free practice lists; their clips join the voice plan and the captions
+import training_build as _TB
+TRAINING = _TB.build(need, item, EMOJI, MANIFEST, plan)
 SWORLDS = V.STORIES_V2.WORLDS
 if [SWORLDS[i + 1]['habitat'] for i in range(len(V.WORLDS))] != ['meadow', 'forest', 'jungle', 'ice', 'beach', 'peluches', 'fairy']:
     print('stories_v2.py WORLDS: the habitats must stay those of the painted worlds (js/meadow)'); sys.exit(1)
@@ -750,6 +781,7 @@ OUT_CONTENT = os.path.join(_DRY_DIR, 'parcours-v3.json') if DRY else os.path.joi
 OUT_TOOLS = _DRY_DIR if DRY else HERE
 os.makedirs(os.path.dirname(OUT_CONTENT), exist_ok=True)
 json.dump(out, open(OUT_CONTENT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_TB.write(TRAINING, os.path.dirname(OUT_CONTENT))
 json.dump({'note': 'Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.',
            'count': len(plan), 'characters': sum(len(p['text']) for p in plan.values()), 'clips': sorted(plan.values(), key=lambda p: p['key'])},
           open(os.path.join(OUT_TOOLS, 'voice-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

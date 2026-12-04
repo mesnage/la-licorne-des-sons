@@ -65,24 +65,33 @@ ALBUM_PLAN = [
 # the cook (a noise at the door): no cat, no trap. Paillette watches and follows; she never speaks in words.
 EPISODES = {
  41: dict(
-    title="La lettre de Ratou",
+    title='La lettre de Ratou',
     hook="Une lettre est arrivée à la cabane de Ratou le rat : qui l'a écrite ?",
-    frame="Il n'y a pas de nom dessous. Tu aides Paillette à trouver qui l'envoie ?",
-    story=("Dans sa cabane de la montagne, Ratou le rat des champs remue sa soupe avec sa louche. Paillette lui "
-           "apporte une lettre, venue par la rivière en pirogue. Ratou a lu : « Viens dîner chez moi ! » Pas de nom, "
-           "mais un indice : elle sent le fromage. Ratou devine, ravi : c'est Pacha, son cousin de la ville !"),
-    q="Comment Ratou devine-t-il qui a écrit ?", a='la lettre sent le fromage', foils=['Pacha a signé', 'Paillette le lui dit'],
-    qtype='inference', pics={'a': '🧀', 'foils': ['✍️', '🦄']},
-    read=['Ratou a lu.'], variants={'Ratou a lu.': ['Ratou a bu.', 'Ratou a ri.']}),
+    frame='Une nouvelle page du Grand Livre est tombée devant la cabane de Ratou. Tu aides Paillette à la lire ?',
+    story=("Depuis qu'il a libéré le lion, Ratou est rentré dans sa cabane, au bord des champs, au "
+           'pied de la montagne. Paillette lui apporte une lettre. Ratou a lu : « Viens dîner chez moi'
+           " ! » Pas de nom, mais un indice : elle sent le fromage. Ratou devine : c'est Pacha, son "
+           'cousin de la ville !'),
+    q='Comment Ratou devine-t-il qui a écrit ?',
+    a='la lettre sent le fromage',
+    foils=['Pacha a signé', 'Paillette le lui dit'],
+    qtype='inference',
+    pics={'a': '🧀', 'foils': ['✍️', '🦄']},
+    read=['Ratou a lu.'],
+    variants={'Ratou a lu.': ['Ratou a bu.', 'Ratou a ri.']}),
  42: dict(
-    title="Livre 3 : Le mouton malade",
-    hook="Avant de partir chez Pacha, Ratou lit un livre à Momo : quelle histoire ?",
+    title='Livre 3 : Le mouton malade',
+    hook='Avant de partir chez Pacha, Ratou lit un livre à Momo : quelle histoire ?',
     frame="C'est un livre des licornes. Tu le lis avec eux ?",
-    story=("Ratou prépare son sac. Momo le caneton est venu lui dire au revoir, et Ratou lui lit un livre : le mouton "
-           "de Julie est malade, il a une soupe, puis il dort et file sur la dune. L'histoire est douce comme une "
-           "berceuse : Momo s'endort ! Ratou rougit de plaisir et le couvre doucement. Paillette sourit."),
-    q="Pourquoi Momo s'endort-il ?", a="l'histoire est très douce", foils=['il a trop mangé', 'il est malade'],
-    qtype='inference', pics={'a': '😴', 'foils': ['🍰', '🤒']}),
+    story=('Ratou prépare son sac. Momo le caneton est venu lui dire au revoir, et Ratou lui lit un '
+           'livre : le mouton de Julie est malade, il a une soupe, puis il dort et file sur la dune. '
+           "L'histoire est douce comme une berceuse : Momo s'endort ! Paillette sourit, et Ratou le "
+           'couvre doucement.'),
+    q="Pourquoi Momo s'endort-il ?",
+    a="l'histoire est très douce",
+    foils=['il a trop mangé', 'il est malade'],
+    qtype='inference',
+    pics={'a': '😴', 'foils': ['🍰', '🤒']}),
  43: dict(
     title="La chanson de Ratou",
     hook="Pacha arrive à la cabane de Ratou : va-t-il aimer le petit repas ?",
@@ -96,15 +105,20 @@ EPISODES = {
     read=['Ratou a chanté pour Pacha.'],
     variants={'Ratou a chanté pour Pacha.': ['Ratou a sauté pour Pacha.', 'Ratou a chanté pour Momo.']}),
  44: dict(
-    title="Le beau pantalon de Pacha",
-    hook="Pacha veut montrer sa maison à Ratou : vont-ils partir ensemble ?",
-    frame="Pacha a mis ses plus beaux habits. Tu aides Paillette à les suivre ?",
-    story=("Le matin, Pacha a un pantalon rayé et lisse ses moustaches : il est très élégant ! « Chez moi, au "
-           "château, c'est bien mieux, tu verras ! » Ratou met ses sabots, ferme sa cabane, et les deux rats partent "
-           "ensemble. Momo crie « Au revoir ! », et l'écho répond. Paillette trotte derrière eux."),
-    q='Pourquoi les deux rats partent-ils ?', a='pour aller au château de Pacha', foils=['pour fuir la neige', 'pour chercher Momo'],
-    qtype='literal', pics={'a': '🏰', 'foils': ['❄️', '🐥']},
-    read=['Pacha a un pantalon.'], variants={'Pacha a un pantalon.': ['Pacha a un melon.', 'Momo a un pantalon.']}),
+    title='Le beau pantalon de Pacha',
+    hook='Pacha veut montrer sa maison à Ratou : vont-ils partir ensemble ?',
+    frame='Pacha a mis ses plus beaux habits. Tu aides Paillette à les suivre ?',
+    story=('Le matin, Pacha a un pantalon rayé et lisse ses moustaches : il est très élégant ! « Chez '
+           "moi, au château, c'est bien mieux, tu verras ! » Momo crie « Au revoir ! », et l'écho "
+           'répond. Paillette trotte derrière Ratou, qui ferme sa cabane : les deux rats partent pour '
+           'la ville.'),
+    q='Pourquoi les deux rats partent-ils ?',
+    a='pour aller au château de Pacha',
+    foils=['pour fuir la neige', 'pour chercher Momo'],
+    qtype='literal',
+    pics={'a': '🏰', 'foils': ['❄️', '🐥']},
+    read=['Pacha a un pantalon.'],
+    variants={'Pacha a un pantalon.': ['Pacha a un melon.', 'Momo a un pantalon.']}),
  45: dict(
     title="Le canapé de velours",
     hook="Après un long voyage, voici le château : par où les rats vont-ils entrer ?",
@@ -118,62 +132,84 @@ EPISODES = {
     read=['Ratou est sur le canapé.'],
     variants={'Ratou est sur le canapé.': ['Ratou est sous le canapé.', 'Lulu est sur le canapé.']}),
  46: dict(
-    title="Le festin sur le tapis",
-    hook="Sur le grand tapis de la cuisine, Pacha prépare une surprise : laquelle ?",
-    frame="Ouvre grand les yeux. Tu aides Paillette à tout voir ?",
-    story=("Sur le tapis, Pacha pose du fromage, de la crème et une tarte aux fraises. Ratou a vu une tarte, et il n'en "
-           "revient pas ! Il est curieux de tout : il renifle, il goûte. « Sers-toi, gourmand ! » rit Pacha, et il lui "
-           "verse une louche de crème. Paillette a l'eau à la bouche."),
-    q="Qu'y a-t-il sur le tapis ?", a='du fromage et une tarte', foils=['des graines et des prunes', 'du foin et des carottes'],
-    qtype='literal', pics={'a': '🥧', 'foils': ['🌰', '🥕']},
-    read=['Ratou a vu une tarte.'], variants={'Ratou a vu une tarte.': ['Lulu a vu une tarte.', 'Ratou a vu une carte.']}),
+    title='Le festin sur le tapis',
+    hook='Sur le grand tapis de la cuisine, Pacha prépare une surprise : laquelle ?',
+    frame='Ouvre grand les yeux. Tu aides Paillette à tout voir ?',
+    story=('Sur le tapis, Pacha pose du fromage, de la crème et une tarte aux fraises. Paillette a '
+           "l'eau à la bouche. Ratou a vu une tarte, et il n'en revient pas ! Il est curieux de tout :"
+           ' il renifle, il goûte. « Sers-toi, gourmand ! » rit Pacha, et il lui verse un bol de '
+           'crème.'),
+    q="Qu'y a-t-il sur le tapis ?",
+    a='du fromage et une tarte',
+    foils=['des graines et des prunes', 'du foin et des carottes'],
+    qtype='literal',
+    pics={'a': '🥧', 'foils': ['🌰', '🥕']},
+    read=['Ratou a vu une tarte.'],
+    variants={'Ratou a vu une tarte.': ['Lulu a vu une tarte.', 'Ratou a vu une carte.']}),
  47: dict(
-    title="Toc ! Un bruit à la porte",
-    hook="Quel est ce bruit derrière la porte de la cuisine ?",
-    frame="Ouvre bien tes oreilles. Tu aides Paillette ?",
-    story=("Toc ! Un bruit à la porte : la cuisinière ! Les deux rats courent vers le mur, par un petit chemin que "
-           "Pacha a creusé. Ratou a couru sur le chemin si vite qu'il laisse une trace de crème. Paillette retient son "
-           "souffle."),
+    title='Toc ! Un bruit à la porte',
+    hook='Quel est ce bruit derrière la porte de la cuisine ?',
+    frame='Ouvre bien tes oreilles. Tu aides Paillette ?',
+    story=('Toc ! Un bruit à la porte : la cuisinière ! Les deux rats courent vers le mur, par un '
+           'petit chemin que Pacha a creusé. Paillette retient son souffle. Ratou a couru sur le '
+           "chemin si vite qu'il laisse une trace de crème !"),
     coda="Sur la page, le mot « chemin » s'allume, et son Lumi chante : /in/ !",
-    q='Pourquoi les rats courent-ils ?', a='la cuisinière arrive', foils=['ils font la course', 'ils ont froid'],
-    qtype='inference', pics={'a': '🚪', 'foils': ['🏁', '🥶']},
+    q='Pourquoi les rats courent-ils ?',
+    a='la cuisinière arrive',
+    foils=['ils font la course', 'ils ont froid'],
+    qtype='inference',
+    pics={'a': '🚪', 'foils': ['🏁', '🥶']},
     read=['Ratou a couru sur le chemin.'],
     variants={'Ratou a couru sur le chemin.': ['Ratou a couru sur le sapin.', 'Lulu a couru sur le chemin.']}),
  48: dict(
-    title="Caché sous le buffet",
-    hook="Les deux rats sont bien cachés : la cuisinière va-t-elle les trouver ?",
-    frame="Chut ! Tu aides Paillette à attendre sans faire de bruit ?",
-    story=("Au bout du chemin creusé, sous le buffet, Ratou est caché, tout tremblant. Il entend des pas, puis plus "
-           "rien : la cuisinière est repartie. Pacha sort le museau et fait un clin d'œil : « Reviens, on continue le "
-           "festin ! » Ratou, lui, a le cœur qui bat très fort. Paillette aussi."),
-    q='Où les rats se cachent-ils ?', a='sous le buffet', foils=['dans la tarte', 'derrière la fenêtre'],
-    qtype='literal', pics={'a': '🗄️', 'foils': ['🥧', '🪟']},
-    read=['Ratou est caché.'], variants={'Ratou est caché.': ['Ratou est fâché.', 'Lulu est caché.']}),
+    title='Tout tremblant',
+    hook='Les deux rats sont bien cachés : la cuisinière va-t-elle les trouver ?',
+    frame='Chut ! Tu aides Paillette à attendre sans faire de bruit ?',
+    story=('Au bout du chemin creusé, sous le buffet, Ratou est caché, tout tremblant. Paillette, '
+           'cachée elle aussi, ne bouge pas. Des pas, puis plus rien : la cuisinière est repartie. '
+           "Pacha sort le museau et fait un clin d'œil : « Reviens, on continue le festin ! » Ratou, "
+           'lui, a le cœur qui bat très fort.'),
+    q='Où les rats se cachent-ils ?',
+    a='sous le buffet',
+    foils=['dans la tarte', 'derrière la fenêtre'],
+    qtype='literal',
+    pics={'a': '🗄️', 'foils': ['🥧', '🪟']},
+    read=['Ratou est caché.'],
+    variants={'Ratou est caché.': ['Ratou est fâché.', 'Lulu est caché.']}),
  49: dict(
-    title="Ratou dit bonsoir",
-    hook="Les rats sont revenus au festin, mais voilà encore un bruit !",
-    frame="Que va faire Ratou, cette fois ? Tu aides Paillette à le savoir ?",
-    story=("À peine revenus au festin… boum ! Encore un bruit. Cette fois, Ratou dit bonsoir : « Merci, cousin. Moi, "
-           "j'ai une cabane au sommet de la montagne. Viens demain : chez moi, on mange tranquille ! » Ratou a une "
-           "cabane, et il y rentre."),
-
+    title='Ratou dit bonsoir',
+    hook='Les rats sont revenus au festin, mais voilà encore un bruit !',
+    frame='Que va faire Ratou, cette fois ? Tu aides Paillette à le savoir ?',
+    story=('À peine revenus au festin… boum ! Encore un bruit. Cette fois, Ratou dit bonsoir : « '
+           "Merci, cousin. Moi, j'ai une cabane au bord des champs. Viens demain : chez moi, on mange "
+           'tranquille ! » Ratou a une cabane, et il y rentre.'),
     coda="Sur la page, le mot « cabane » s'allume, et son Lumi chante : {ba} {ba} {ba} !",
-    q='Pourquoi Ratou rentre-t-il chez lui ?', a='il veut manger tranquille', foils=['il a oublié son sac', 'il a trop chaud'],
-    qtype='inference', pics={'a': '🛖', 'foils': ['🎒', '🥵']},
-    read=['Ratou a une cabane.'], variants={'Ratou a une cabane.': ['Ratou a une banane.', 'Lulu a une cabane.']}),
+    q='Pourquoi Ratou rentre-t-il chez lui ?',
+    a='il veut manger tranquille',
+    foils=['il a oublié son sac', 'il a trop chaud'],
+    qtype='inference',
+    pics={'a': '🛖', 'foils': ['🎒', '🥵']},
+    vocab=('tranquille', 'calme, sans bruit et sans peur', '😌'),
+    read=['Ratou a une cabane.'],
+    variants={'Ratou a une cabane.': ['Ratou a une banane.', 'Lulu a une cabane.']}),
  50: dict(
-    title="Le dîner tranquille",
-    hook="Ratou est rentré au sommet de la montagne : comment se passe son dîner ?",
+    title='Le dîner tranquille',
+    hook='Ratou est rentré dans sa cabane : comment se passe son dîner ?',
     frame="C'est le dernier soir de l'histoire. Tu le lis avec Paillette ?",
-    story=("Dans sa cabane, Ratou a dîné de graines et de prunes, tranquille, sans peur. Il fait une partie de dominos "
-           "avec Paillette, puis chante une berceuse, et l'écho la chante avec lui. Au château, Pacha mange du "
-           "gâteau… mais il sursaute au moindre bruit et guette la porte."),
-    q='Pourquoi Pacha guette-t-il la porte ?', a='il a peur du bruit', foils=['il attend Ratou', 'il veut aller dehors'],
-    qtype='inference', pics={'a': '👂', 'foils': ['🐭', '🚶']},
-    read=['Ratou a dîné.'], variants={'Ratou a dîné.': ['Ratou a dansé.', 'Lulu a dîné.']},
-    home=("Ouvrez ensemble l'album « Le Rat de ville et le Rat des champs » (Ma bibliothèque). Elle lit les phrases en "
-          "gros, vous lisez le reste. Puis fermez l'album : elle vous raconte l'histoire. Qui invite ? Que se passe-t-il "
-          "pendant le festin ? Pourquoi Ratou rentre-t-il chez lui ?")),
+    story=('Dans sa cabane, Ratou a dîné de graines et de prunes, tranquille, sans peur. Il fait une '
+           "partie de dominos avec Paillette, puis chante une berceuse, et l'écho la chante avec lui. "
+           'Au château, Pacha mange du gâteau… mais il sursaute au moindre bruit et guette la porte.'),
+    q='Pourquoi Pacha guette-t-il la porte ?',
+    a='il a peur du bruit',
+    foils=['il attend Ratou', 'il veut aller dehors'],
+    qtype='inference',
+    pics={'a': '👂', 'foils': ['🐭', '🚶']},
+    read=['Ratou a dîné.'],
+    variants={'Ratou a dîné.': ['Ratou a dansé.', 'Lulu a dîné.']},
+    home=("Ouvrez ensemble l'album « Le Rat de ville et le Rat des champs » (Ma bibliothèque). Elle "
+          "lit les phrases en gros, vous lisez le reste. Puis fermez l'album : elle vous raconte "
+          "l'histoire. Qui invite ? Que se passe-t-il pendant le festin ? Pourquoi Ratou rentre-t-il "
+          'chez lui ?')),
 }
 
 LATER = {}          # no later mission names Ratou or Pacha
@@ -239,5 +275,10 @@ Que la crainte peut corrompre.""",
     checked=("4 Dec 2026, word by word against LiederNet Archive text 5705 (checked against a primary source; same words) "
              "and lacoccinelle.net (same words but one slip, « des ville »)"),
 )
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et chez La Fontaine, le rat des champs dit', quote='Adieu donc ; fi du plaisir Que la crainte peut corrompre.', tail='')
+
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

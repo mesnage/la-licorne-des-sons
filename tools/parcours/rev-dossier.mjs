@@ -1,5 +1,5 @@
 // Mission dossier for reviewers: every step of missions A..B as the child meets them, with what is said and by which
-// voice (G = Guillaume, R = Robin), what is shown, and the expected answer.
+// voice (G = told, R = read keys: both recorded by Guillaume since 1 Dec), what is shown, and the expected answer.
 //   node tools/parcours/rev-dossier.mjs 1 30 [seed] > revisions.md   (the two revisions of each mission)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { buildRevision } from '../../js/parcours/revision.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/parcours/parcours-v3.json')));
+// PARCOURS_CONTENT: another built content (build_runtime.py --dry-run); PARCOURS_STORIES=fables: the fables' told layer
+// (the parents' default switch), as dossier.mjs (Fables F1: the round-1 revisions dossier was the Paillette layer)
+const content = JSON.parse(fs.readFileSync(process.env.PARCOURS_CONTENT || path.join(ROOT, 'content/parcours/parcours-v3.json')));
+if (process.env.PARCOURS_STORIES === 'fables') (await import('../../js/parcours/fables.js')).applyStories(content, 'fables', { usable: () => true });
 const [a = 1, b = 30, seed = 1] = process.argv.slice(2).map(Number);
 const cap = content.captions;
 
@@ -65,4 +68,4 @@ for (let d = a; d <= b; d++) {
   });
   }
 }
-console.log(`# Dossier missions ${a}–${b} (graine ${seed})\nG = voix Guillaume, R = voix Robin.\n` + out.join('\n'));
+console.log(`# Dossier missions ${a}–${b} (graine ${seed})\nG = récit et consignes, R = ce que l’enfant lit (clés R : enregistrées elles aussi avec la voix Guillaume, une seule voix depuis le 1er déc.).\n` + out.join('\n'));

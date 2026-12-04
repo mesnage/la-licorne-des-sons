@@ -241,6 +241,22 @@ export function fableReadProblems(fabled, paillette, seeds = SEEDS) {
   return out;
 }
 
+/** Fables F1 (science review r1): in the Fables layer every new sound's mission from 31 keeps at least one scored
+ * reading of a word with the day's grapheme (F5 with voices, or F4 by picture), on every seed: a fable's line is added
+ * to the day's reading, it never pushes out the word that checks the day's lesson. */
+export function fableGraphemeProblems(fabled, seeds = SEEDS) {
+  const out = [];
+  const has = (w, k) => !!w && (w.gpc || (w.tiles || []).some(t => t.k === k));
+  for (const m of fabled.missions) {
+    if (m.day < 31 || m.kind !== 'NEW' || !m.new || !m.fable) continue;
+    for (const seed of seeds) {
+      const steps = buildMission(fabled, m.day, {}, { seed }).steps;
+      if (!steps.some(st => ['F4', 'F5'].includes(st.fmt) && has(st.word, m.new))) out.push(`D${m.day} seed ${seed}: no scored word with the day's grapheme (${m.new})`);
+    }
+  }
+  return out;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   // PARCOURS_CONTENT: another built content (build_runtime.py --dry-run)
@@ -255,5 +271,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const fab = fableReadProblems(fabled, content);
   console.log(`fables (team step I): every fable's new line read in its mission, ≤ 22 steps, 1-100: ${fab.length} problem(s)`);
   fab.forEach(x => console.log('  E', x));
-  process.exit(bad.length || fab.length ? 1 : 0);
+  const gra = fableGraphemeProblems(fabled);
+  console.log(`fables (F1): every new sound's mission from 31 reads a word with its grapheme, Fables layer: ${gra.length} problem(s)`);
+  gra.forEach(x => console.log('  E', x));
+  process.exit(bad.length || fab.length || gra.length ? 1 : 0);
 }

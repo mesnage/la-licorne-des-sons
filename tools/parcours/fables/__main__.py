@@ -38,6 +38,9 @@ def duties(m):
     lo, hi = m.FABLE['days']
     out = {d: [(S.STORIES[d]['vocab'][0], 'word of the day')] for d in range(lo, hi + 1)}
     for e in range(1, hi + 1):
+        # Fables F1: in the fable layer only the fables' own words (episode `vocab`) must come back twice
+        if e not in S.FABLE_VOCAB:
+            continue
         later = S.reuses(e)
         outside = [x for x in later if not lo <= x <= hi]
         need = 2 - len(outside) if e <= 98 else 0

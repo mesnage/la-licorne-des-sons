@@ -46,14 +46,14 @@ PAGES = {
                + g(hare('run'), 210, 690, 1.0) + snail(1100, 860, 1.4, flip=True, sash=True) + tufts(1100, 865, 160, 16)
                + paillette(470, 880, 1.05, flip=True) + sparkle(640, 480, 1.4) + sparkle(900, 520, 1.1) + sparkle(560, 560, .8)),
     # the cast, for the cover and the parents' page
-    'cast': page(g(hare('stand'), 380, 830, 2.0) + tufts(380, 835, 220, 17) + g(tortoise('walk'), 820, 840, 1.8) + tufts(820, 845, 300, 18)),
+    'cast': page(g(hare('stand'), 290, 830, 2.0) + tufts(290, 835, 220, 17) + g(tortoise('walk'), 570, 860, 1.5) + tufts(570, 865, 300, 18)),
 }
 
 
 # the painted meadows under each page (assets/storybook/meadow.jpg, and fond-champ.webp cut from meadow-game.jpg)
 ART = {
     # the map's thumbnail: this part of the cover (x0, y0, x1, y1 of the 1200 × 900 page, ratio 360:260)
-    'thumb': (190, 235, 1120, 907),
+    'thumb': (130, 220, 1060, 892),
     'cover': {'bg': _D + 'fond-champ.webp', 'x': 40, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': 'assets/storybook/meadow.jpg', 'x': 52, 'fg': _D + 'p1.svg'},

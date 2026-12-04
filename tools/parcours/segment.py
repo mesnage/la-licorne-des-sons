@@ -49,6 +49,7 @@ FUNCTION_WORDS = {'et': 24, 'est': 24, 'un': 36, 'les': 54, 'des': 54, "c'est": 
 # instead would make build_runtime.py offer an F1 grapheme card labelled « oe_u » in every wake-up from that day (its
 # card map has no entry for it), and would drill « œu » as a spelling of /eu/, more than the owner's short note.
 FUNCTION_WORDS['bœuf'] = 92
+FUNCTION_WORDS['sœur'] = 92   # Fables F1 (science review r1): a second word with « œu », named by the note, read in M94
 # words whose pronunciation the rules get wrong: explicit segmentation
 OVERRIDES = {
     'mer': [('m', 'm'), ('e', 'e_closed'), ('r', 'r')],
@@ -121,7 +122,7 @@ def segment(word):
                 return False
             return extra_ok
         took = False
-        for g, sk in (('eau', 'eau'), ('ain', 'ain'), ('ein', 'ein'), ('oin', 'oin')):
+        for g, sk in (('eau', 'eau'), ('ain', 'ain'), ('ein', 'ein'), ('aim', 'ain'), ('eim', 'ein'), ('oin', 'oin')):   # Fables F1: faim = f + aim (/ɛ̃/), never f + ai + m
             if rest.startswith(g) and (g == 'eau' or nasal(g, sk)):
                 out.append((g, sk)); i += len(g); took = True; break
         if took: continue

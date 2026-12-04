@@ -77,29 +77,36 @@ def frog(pose='sit', puff=1.0, sister=False):
 
 
 # ───────────────────────────── the ox ─────────────────────────────
-OX, OX_D, OX_L, OX_M = '#b98457', '#8a5d3a', '#f3e3cf', '#f1c9b3'
+# UI F1 (editor r1 P11): an OX, not a cow: one deep chestnut coat (no white patches, no udder), a massive hump over the
+# shoulders, thick short legs, a dewlap, wide forward horns and a curly dark forelock
+OX, OX_D, OX_L, OX_M = '#9a5634', '#6e3b22', '#b46c45', '#d9a98a'
 
 
 def ox(pose='stand', bandage=False, medal=False, wink=False):
     """The ox, big and calm. Origin: the ground under him, facing left. stand (looking at the frog), graze (head down)."""
-    legs = ''.join(f'<rect x="{lx}" y="-150" width="30" height="150" rx="12" fill="{OX}" {soft(OX_D)}/>'
-                   f'<rect x="{lx}" y="-22" width="30" height="22" rx="8" fill="#5a4030"/>' for lx in (-150, -100, 80, 126))
+    legs = ''.join(f'<rect x="{lx}" y="-160" width="44" height="160" rx="16" fill="{OX}" {soft(OX_D)}/>'
+                   f'<rect x="{lx}" y="-24" width="44" height="24" rx="8" fill="#3e2a1e"/>' for lx in (-170, -112, 70, 128))
     if bandage:
-        legs += '<rect x="-154" y="-96" width="38" height="26" rx="8" fill="#fff" stroke="#d9d4c8" stroke-width="3"/><path d="M-148-84h26" stroke="#f0a3a6" stroke-width="3"/>'
-    body = (f'<path d="M170-200C200-196 214-160 206-140C220-110 226-80 214-60" stroke="{OX_D}" stroke-width="8" fill="none" stroke-linecap="round"/>'
-            f'<circle cx="214" cy="-58" r="12" fill="#5a4030"/>'
-            f'<ellipse cx="0" cy="-200" rx="190" ry="96" fill="{OX}" {soft(OX_D)}/>'
-            f'<ellipse cx="40" cy="-238" rx="60" ry="34" fill="{OX_L}" opacity=".9"/><ellipse cx="-60" cy="-150" rx="50" ry="26" fill="{OX_L}" opacity=".8"/>')
-    hx, hy = (-200, -230) if pose == 'stand' else (-214, -110)
+        legs += '<rect x="-176" y="-100" width="56" height="28" rx="8" fill="#fff" stroke="#d9d4c8" stroke-width="3"/><path d="M-168-86h40" stroke="#f0a3a6" stroke-width="3"/>'
+    body = (f'<path d="M186-210C214-204 226-168 218-146C230-116 236-86 224-62" stroke="{OX_D}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+            f'<path d="M216-74c10 6 14 18 8 28c-10-2-18-12-16-24z" fill="#3e2a1e"/>'
+            # the body: long and heavy, the hump over the shoulders, the dewlap under the neck
+            f'<path d="M-210-150C-230-230-190-330-110-330C-60-330-30-300 20-296C110-290 200-280 214-200C226-140 200-112 150-104'
+            f'L-160-104C-200-108-214-124-210-150Z" fill="{OX}" {soft(OX_D)}/>'
+            f'<path d="M-200-150C-200-120-186-86-160-60C-150-90-150-120-160-140Z" fill="{OX}" {soft(OX_D)}/>'
+            f'<path d="M-150-300C-110-322-60-314-40-290C-80-300-120-298-150-286Z" fill="{OX_L}" opacity=".6"/>'
+            f'<path d="M-40-130C20-118 100-118 160-128" stroke="{OX_D}" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>')
+    hx, hy = (-214, -236) if pose == 'stand' else (-230, -110)
     tilt = 0
-    head = (f'<path d="M{hx - 40} {hy - 50}C{hx - 80} {hy - 80} {hx - 96} {hy - 120} {hx - 84} {hy - 140}C{hx - 70} {hy - 120} {hx - 50} {hy - 96} {hx - 20} {hy - 70}Z" fill="#fbf3dc" {soft("#b9ab8a")}/>'
-            f'<path d="M{hx + 40} {hy - 50}C{hx + 80} {hy - 80} {hx + 96} {hy - 120} {hx + 84} {hy - 140}C{hx + 70} {hy - 120} {hx + 50} {hy - 96} {hx + 20} {hy - 70}Z" fill="#fbf3dc" {soft("#b9ab8a")}/>'
-            f'<ellipse cx="{hx - 70}" cy="{hy - 34}" rx="30" ry="14" fill="{OX}" {soft(OX_D)} transform="rotate(20 {hx - 70} {hy - 34})"/>'
-            f'<ellipse cx="{hx + 70}" cy="{hy - 34}" rx="30" ry="14" fill="{OX}" {soft(OX_D)} transform="rotate(-20 {hx + 70} {hy - 34})"/>'
-            f'<ellipse cx="{hx}" cy="{hy}" rx="66" ry="70" fill="{OX}" {soft(OX_D)}/>'
-            f'<ellipse cx="{hx}" cy="{hy + 44}" rx="54" ry="36" fill="{OX_M}" {soft("#c9a08a")}/>'
-            f'<ellipse cx="{hx - 20}" cy="{hy + 46}" rx="8" ry="10" fill="#8a5a50"/><ellipse cx="{hx + 20}" cy="{hy + 46}" rx="8" ry="10" fill="#8a5a50"/>'
-            f'<path d="M{hx - 20} {hy - 64}q20-18 40 0" fill="{OX_L}"/>')
+    horn = lambda sx: (f'<path d="M{hx + sx * 44} {hy - 46}C{hx + sx * 110} {hy - 70} {hx + sx * 150} {hy - 60} {hx + sx * 160} {hy - 104}'
+                       f'C{hx + sx * 176} {hy - 70} {hx + sx * 130} {hy - 36} {hx + sx * 50} {hy - 26}Z" fill="#f4ead2" {soft("#b9ab8a")}/>')
+    head = (horn(-1) + horn(1)
+            + f'<ellipse cx="{hx - 72}" cy="{hy - 20}" rx="30" ry="13" fill="{OX}" {soft(OX_D)} transform="rotate(16 {hx - 72} {hy - 20})"/>'
+            + f'<ellipse cx="{hx + 72}" cy="{hy - 20}" rx="30" ry="13" fill="{OX}" {soft(OX_D)} transform="rotate(-16 {hx + 72} {hy - 20})"/>'
+            + f'<path d="M{hx - 60} {hy - 40}C{hx - 64} {hy + 30} {hx - 50} {hy + 60} {hx} {hy + 66}C{hx + 50} {hy + 60} {hx + 64} {hy + 30} {hx + 60} {hy - 40}C{hx + 40} {hy - 76} {hx - 40} {hy - 76} {hx - 60} {hy - 40}Z" fill="{OX}" {soft(OX_D)}/>'
+            + f'<ellipse cx="{hx}" cy="{hy + 52}" rx="58" ry="34" fill="{OX_M}" {soft("#b98a6a")}/>'
+            + f'<ellipse cx="{hx - 22}" cy="{hy + 54}" rx="9" ry="11" fill="#6a3c30"/><ellipse cx="{hx + 22}" cy="{hy + 54}" rx="9" ry="11" fill="#6a3c30"/>'
+            + ''.join(f'<circle cx="{hx + cx}" cy="{hy - 58 + abs(cx) * .12:g}" r="13" fill="{OX_D}"/>' for cx in (-30, -12, 6, 24)))
     if wink:
         eyes = eye(hx - 28, hy - 14, 9) + eye(hx + 28, hy - 14, 9, happy=True)
     elif pose == 'graze':
@@ -179,38 +186,38 @@ def stand_table(x, y, s=1.0):
 # ─────────────────────────────── the pages ───────────────────────────────
 PAGES = {
     # 91 the pond, the little frog on a water-lily; the huge ox grazing in the field; the last page on the water
-    'p1': page(pond(430, 830, 820) + g(frog('sit'), 330, 820, 1.4) + book_page(600, 860, .75, rot=10)
+    'p1': page(pond(430, 830, 820) + g(frog('sit'), 360, 826, .62) + book_page(600, 860, .75, rot=10)
                + g(ox('graze'), 1010, 870, 1.15) + paillette(120, 890, 1.0)),
     # 92 the frog on a stone, on tiptoe, looking at the ox; the bucket knocked over splashes Paillette
     'p2': page(pond(330, 850, 600) + '<ellipse cx="560" cy="806" rx="110" ry="42" fill="#a7a39a" stroke="#7c786f" stroke-opacity=".4" stroke-width="4"/>'
-               + g(frog('tiptoe'), 560, 796, 1.35) + g(ox('stand'), 1040, 870, 1.05) + bucket(250, 690, 1.0)
+               + g(frog('tiptoe'), 560, 800, .72) + g(ox('stand'), 1040, 870, 1.05) + bucket(250, 690, 1.0)
                + paillette(150, 890, 1.0) + splash(160, 690, 1.0)),
     # 93-94 she puffs herself up; her little sister shakes her head; Paillette's photo flash; the ox with his bandage
-    'p3': page(pond(420, 856, 720) + g(frog('puff', puff=1.6), 400, 836, 1.25) + g(frog('no', sister=True), 690, 870, .95)
+    'p3': page(pond(420, 856, 720) + g(frog('puff', puff=1.8), 420, 846, .8) + g(frog('no', sister=True), 650, 872, .55)
                + g(ox('stand', bandage=True, medal=True), 1060, 870, .95) + paillette(130, 890, 1.0)
                + sparkle(230, 600, 2.4, '#ffffff') + sparkle(275, 555, 1.1, '#ffffff')),
     # 95-96 round as a balloon; the frogs of the pond sing to stop her; the ox is bored
-    'p4': page(pond(470, 856, 880) + g(frog('puff', puff=2.4), 480, 836, 1.2)
-               + chorus_frog(170, 880, 1.15) + chorus_frog(790, 890, 1.0, flip=True) + chorus_frog(90, 820, .75)
+    'p4': page(pond(470, 856, 880) + g(frog('puff', puff=2.4), 480, 846, 1.0)
+               + chorus_frog(170, 880, .7) + chorus_frog(790, 890, .65, flip=True) + chorus_frog(90, 830, .5)
                + note(200, 680, 1.4) + note(790, 700, 1.2) + note(110, 620, 1.0)
                + g(ox('graze', bandage=True), 1100, 870, .85) + paillette(1000, 896, .85, flip=True)),
     # 97 pfffuit! she flies in the sky like a balloon, then falls back into the pond
     'p5': page(pond(520, 866, 800) + splash(520, 836, 1.4) + g(frog('fly'), 660, 300, 1.8) + air(480, 320, 1.6)
                + '<path d="M660 380C620 540 560 660 530 770" stroke="#fffbe0" stroke-width="7" fill="none" stroke-dasharray="2 18" stroke-linecap="round" opacity=".9"/>'
-               + g(frog('no', sister=True), 900, 890, .95) + paillette(150, 890, 1.0)),
+               + g(frog('no', sister=True), 900, 890, .55) + paillette(150, 890, 1.0)),
     # 98 back in the pond, small and happy; the ox winks; Lili and Lola clap; Paillette
-    'p6': page(pond(450, 856, 740) + g(frog('happy'), 420, 840, 1.3) + g(frog('happy', sister=True), 590, 866, .95)
+    'p6': page(pond(450, 856, 740) + g(frog('happy'), 430, 846, .68) + g(frog('happy', sister=True), 560, 870, .52)
                + g(ox('stand', wink=True), 1080, 870, .9)
                + g(hare('stand'), 150, 890, 1.15) + g(tortoise('walk'), 800, 896, 1.05) + paillette(1010, 900, .8, flip=True)),
     # 99-100 at the castle: the Grand Livre open on the table; the ten pages fly home; Paillette and Momo
     'p7': page(stand_table(600, 880, 1.0) + big_book(600, 712, 1.0) + paillette(170, 890, 1.15) + momo(1040, 890, 1.9, flip=True)
-               + g(frog('happy'), 860, 712, .55)),
+               + g(frog('happy'), 860, 712, .4)),
     # the cast, for the cover: the frog, a little puffed up, and the ox
-    'cast': page(pond(420, 856, 760) + g(frog('puff', puff=1.3), 420, 836, 1.4) + g(ox('stand'), 1030, 870, 1.1)),
+    'cast': page(pond(300, 860, 560) + g(frog('tiptoe'), 290, 846, .8) + g(ox('stand'), 650, 870, 1.0)),
 }
 
 ART = {
-    'thumb': (180, 210, 1120, 889),
+    'thumb': (80, 214, 1030, 900),
     'cover': {'bg': 'assets/storybook/meadow.jpg', 'x': 50, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': 'assets/storybook/meadow.jpg', 'x': 48, 'fg': _D + 'p1.svg'},

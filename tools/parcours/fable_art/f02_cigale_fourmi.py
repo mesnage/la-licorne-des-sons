@@ -256,19 +256,19 @@ PAGES = {
                + '<ellipse cx="840" cy="840" rx="130" ry="40" fill="#8b6542"/><ellipse cx="840" cy="828" rx="104" ry="28" fill="#c9a26c"/>'
                + hedgehog(840, 840, 1.15, leaves_on=True) + paillette(1110, 870, 1.05, flip=True) + tufts(520, 865, 160, 13)),
     # 19 the first snowflakes: Nina shivers; Rémi's feet in the snow, Paillette rubs them
-    'p6': page(winter(800, .15, 19) + g(cicada('shiver'), 290, 850, 1.45) + snow_tufts(290, 852, 240)
+    'p6': page(winter(780, .5, 19, pines=True) + g(cicada('shiver'), 290, 850, 1.45) + snow_tufts(290, 852, 240)
                + llama(790, 870, 1.45) + snow_tufts(790, 874, 320) + paillette(1060, 880, 1.45, flip=True) + snow_tufts(1060, 884, 260)),
     # 20 Fifi's door is shut; Nina dances in the snow to keep warm; Nono sleeps
-    'p7': page(winter(790, .2, 23, 54) + stump_house(860, 850, 1.3) + '<path d="M780 760q80-40 160 0" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/>'
+    'p7': page(winter(790, .5, 23, 54, pines=True) + stump_house(860, 850, 1.3) + '<path d="M780 760q80-40 160 0" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/>'
                + g(cicada('dance'), 360, 850, 1.5, rot=-8) + snow_tufts(360, 856, 240) + note(560, 470, 1.3, '#7a9cc4')
                + hedgehog(1060, 880, .95, sleep=True) + snow_tufts(1060, 884, 220) + zzz(1000, 720)),
     # the cast, for the cover
     'cast': page(flower(380, 870, 1.5) + g(cicada('sing'), 380, 650, 1.15) + note(560, 380, 1.2) + note(500, 300, .9, '#7a5cc4')
-                 + g(ant('walk', load=True), 820, 870, 1.4) + tufts(820, 875, 240, 17)),
+                 + g(ant('walk', load=True), 610, 870, 1.4) + tufts(610, 875, 240, 17)),
 }
 
 ART = {
-    'thumb': (150, 200, 1080, 872),
+    'thumb': (150, 215, 1060, 872),
     'cover': {'bg': background('forest')[0], 'x': 50, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': background('meadow')[0], 'x': 70, 'fg': _D + 'p1.svg'},
@@ -276,7 +276,7 @@ ART = {
         'p3': {'bg': background('forest')[0], 'x': 30, 'fg': _D + 'p3.svg'},
         'p4': {'bg': background('forest')[0], 'x': 75, 'fg': _D + 'p4.svg'},
         'p5': {'bg': background('forest')[0], 'x': 10, 'fg': _D + 'p5.svg'},
-        'p6': {'bg': background('ice')[0], 'x': 20, 'fg': _D + 'p6.svg'},
-        'p7': {'bg': background('ice')[0], 'x': 80, 'fg': _D + 'p7.svg'},
+        'p6': {'bg': background('forest')[0], 'x': 20, 'fg': _D + 'p6.svg'},
+        'p7': {'bg': background('forest')[0], 'x': 80, 'fg': _D + 'p7.svg'},
     },
 }

@@ -5,13 +5,36 @@
  * same recording as in the mission). Nothing plays by itself. The last page asks one open question for the family.
  * The bedtime story plays the album's told pages one after the other on a dark screen; the original fable is never
  * played here. Recorded voice only (voice.js), never the device's speech synthesis.
+ *
+ * Fables F1 (integration I2): with the child's profile a page opens as soon as its episodes are played (fables.js
+ * albumPages `locked`: « bientôt », no picture, no words, so nothing is told before its day); the question page waits
+ * for the fable's last mission. Each story page has the three-step « Je relis » (listen, read together, read alone: the
+ * check speaker stays locked until she has tried), its extra lines (`more`) after the caption and, before her first
+ * try, its reading note (`hint`, the œu of album 10). La Fontaine's own moral (`moral`, owner's request) has its own
+ * page, before the open question.
  */
 import { albumPages, toldOf } from './fables.js';
 import { icon } from './icons.js';
 
+/** The reader's pages: albumPages, with La Fontaine's moral on its own page before the question (owner, 4 Dec). */
+export function readerPages(fable, opts = {}) {
+  const out = [];
+  for (const p of albumPages(fable, fable.art, opts)) {
+    if (p.kind === 'question' && p.moral) {
+      out.push({ kind: 'moral', told: [p.moral], moral: p.moral, locked: p.locked });
+      out.push({ ...p, told: p.told.filter(t => t !== p.moral) });
+    } else out.push(p);
+  }
+  return out;
+}
+
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const art = (a, cls = 'alb-art') => (a ? `<figure class="${cls}"><img class="alb-bg" src="${esc(a.bg)}" alt="" style="object-position:${a.x}% 55%" decoding="async"><img class="alb-fg" src="${esc(a.fg)}" alt="" decoding="async"></figure>` : '');
 const LISTEN = icon('chapter-sounds');
+/** « Fin », drawn (flat path letters are not needed: a ribbon with the word in the display font, never read aloud). */
+const FIN = '<svg viewBox="0 0 220 70" aria-hidden="true"><path d="M14 18h192l-14 17 14 17H14l14-17z" fill="#f3d78a" stroke="#c9932f" stroke-width="3" stroke-linejoin="round"/>'
+  + '<text x="110" y="45" text-anchor="middle" font-family="Paillette Display, Fredoka, sans-serif" font-weight="700" font-size="28" fill="#7a4b0c">Fin</text>'
+  + '<path d="M28 10l4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1zM192 10l4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1z" fill="#ffd76a"/></svg>';
 
 function pageHtml(p, fable, { print = false } = {}) {
   const told = p.told.map(t => esc(t.t)).join(' ');
@@ -20,21 +43,54 @@ function pageHtml(p, fable, { print = false } = {}) {
       + `<p class="alb-by">d’après Jean de La Fontaine</p>${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter le début">${LISTEN}<span>Écouter</span></button>`}</div></article>`;
   }
   if (p.kind === 'question') {
-    return `<article class="alb-page alb-question" data-kind="question">${art(albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
-      + `<p class="alb-ask">${esc(told)}</p>${print ? '<p class="alb-print-note">Une question pour en parler ensemble, sans bonne ni mauvaise réponse.</p>' : `<button type="button" class="alb-listen" data-told aria-label="Écouter la question">${LISTEN}<span>Écouter</span></button>`}</div></article>`;
+    // UI F1: the last page: a drawn « Fin », the question in Paillette's bubble (she is the one who asks), then two big
+    // ways out: read again, or put the album back on the shelf (never a dead end)
+    return `<article class="alb-page alb-question" data-kind="question">${print ? '' : `<p class="alb-fin" aria-label="Fin">${FIN}</p>`}${art(albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
+      + `<div class="alb-bubble">${print ? '' : `<img class="alb-bubble-who" src="assets/storybook/paillette-peinte.svg" alt="">`}<p class="alb-ask">${esc(told)}</p></div>`
+      + (print ? '<p class="alb-print-note">Une question pour en parler ensemble, sans bonne ni mauvaise réponse.</p>'
+        : `<button type="button" class="alb-listen" data-told aria-label="Écouter la question">${LISTEN}<span>Écouter</span></button>`
+          + `<span class="alb-end"><button type="button" class="alb-again" data-again>${icon('back')}<span>Relire</span></button>`
+          + `<button type="button" class="alb-shelve" data-shelve>${icon('books')}<span>Ranger l’album</span></button></span>`)
+      + `</div></article>`;
   }
-  return `<article class="alb-page" data-kind="page" data-n="${p.n}">${art(p.art)}<div class="alb-text">`
-    + `<p class="alb-read${p.caption.pseudo ? ' alb-pseudo' : ''}"><span>${esc(p.caption.t)}</span>${print ? '' : `<button type="button" class="alb-check" data-caption aria-label="Écouter pour vérifier">${LISTEN}</button>`}</p>`
-    + `<div class="alb-told">${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter l’histoire de cette page">${LISTEN}<span>Écouter</span></button>`}<p>${esc(told)}</p></div>`
+  if (p.kind === 'moral') {
+    // La Fontaine's own words (owner, 4 Dec): told by the narrator, shown as a quote; never a line she must read
+    return `<article class="alb-page alb-moral" data-kind="moral">${art(albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
+      + `<p class="alb-moral-by">La morale de Jean de La Fontaine</p><blockquote class="alb-moral-q">${esc(told)}</blockquote>`
+      + `${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter la morale">${LISTEN}<span>Écouter</span></button>`}</div></article>`;
+  }
+  const lines = [p.caption, ...(p.more || [])];
+  const read = lines.map((l, k) => `<p class="alb-read${k ? ' alb-read-more' : ''}${l.pseudo ? ' alb-pseudo' : ''}" data-line="${k}"><span>${esc(l.t)}</span>`
+    + (k === 0 && !print ? `<button type="button" class="alb-check" data-caption aria-label="Écouter pour vérifier (après avoir essayé)" aria-disabled="true">${LISTEN}<span class="alb-check-lock">${icon('lock')}</span></button>` : '') + '</p>').join('');
+  // a long page (two lines to read, or one long sentence) reads a little smaller so the told text keeps its room
+  const long = lines.reduce((t, l) => t + l.t.length, 0) > 30;
+  return `<article class="alb-page${print ? '' : ' alb-has-rr'}" data-kind="page" data-n="${p.n}">${art(p.art)}<div class="alb-text">`
+    + `<div class="alb-lines${long ? ' alb-long' : ''}">${read}</div>`
+    + (print ? '' : `<div class="alb-rr" role="group" aria-label="Je relis">`
+      + `<button type="button" class="alb-rr-step" data-rr="listen" aria-label="Je relis, étape 1 : écouter"><b>1</b>${LISTEN}</button>`
+      + `<button type="button" class="alb-rr-step" data-rr="together" aria-label="Je relis, étape 2 : lire ensemble"><b>2</b>${icon('pair')}</button>`
+      + `<button type="button" class="alb-rr-step" data-rr="alone" aria-label="Je relis, étape 3 : lire toute seule"><b>3</b>${icon('book')}</button>`
+      + `<button type="button" class="alb-rr-tried" data-tried hidden disabled>${icon('check')}<span>J’ai essayé</span></button></div>`)
+    + `<div class="alb-told">${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter l’histoire de cette page">${LISTEN}<span>Écouter</span></button>`}<p>${esc(told)}</p>`
+    + `${print ? '' : `<button type="button" class="alb-more" aria-label="Lire la suite" tabindex="-1">${icon('next')}</button>`}</div>`
     + `${print ? `<span class="alb-folio">${p.n}</span>` : ''}</div></article>`;
+}
+
+/** A page she cannot open yet (its episode is still to play): no picture, no words, a padlock and « bientôt ». */
+function lockedHtml(p) {
+  const what = p.kind === 'page' ? `La page ${p.n}` : p.kind === 'moral' ? 'La morale' : 'La dernière page';
+  return `<article class="alb-page alb-locked" data-kind="locked" data-of="${p.kind}"><figure class="alb-art alb-art-small alb-art-locked">`
+    + `<span class="alb-locked-badge">${icon('lock')}</span></figure><div class="alb-text"><p class="alb-soon">Bientôt</p>`
+    + `<p class="alb-soon-note">${what} s’ouvrira quand l’histoire sera arrivée jusque-là.</p></div></article>`;
 }
 
 /**
  * Opens the album in `host` (an element shown over the books screen). speak / stop: voice.js; onEvent(kind) is told
  * 'opened' once and 'read' when she reaches the last page after the others; onClose when it closes.
  */
-export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClose = () => {}, start = 0 } = {}) {
-  const pages = albumPages(fable);
+export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClose = () => {}, start = 0, profile = null, all = false, prompts = {} } = {}) {
+  const pages = readerPages(fable, { profile, all });
+  const tried = new Set(), hinted = new Set();   // pages where she has read alone / heard the reading note
   let i = Math.max(0, Math.min(start, pages.length - 1));
   const seen = new Set();
   host.hidden = false;
@@ -45,14 +101,14 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
     + `<div class="alb-stage" aria-live="polite"></div>`
     + `<nav class="alb-nav"><button type="button" class="alb-arrow alb-prev" aria-label="Page d’avant">${icon('back')}</button>`
     + `<span class="alb-count"></span><button type="button" class="alb-arrow alb-next" aria-label="Page suivante">${icon('next')}</button></nav>`
-    + `<div class="alb-print-all" aria-hidden="true">${pages.map(p => pageHtml(p, fable, { print: true })).join('')}</div></div>`;
+    + `<div class="alb-print-all" aria-hidden="true">${pages.filter(p => !p.locked).map(p => pageHtml(p, fable, { print: true })).join('')}</div></div>`;
   const stage = host.querySelector('.alb-stage');
   const show = () => {
     stop();
     const p = pages[i];
-    stage.innerHTML = pageHtml(p, fable);
+    stage.innerHTML = p.locked ? lockedHtml(p) : pageHtml(p, fable);
     seen.add(i);
-    host.querySelectorAll('[data-dot]').forEach(d => d.classList.toggle('on', Number(d.dataset.dot) === i));
+    host.querySelectorAll('[data-dot]').forEach(d => { const k = Number(d.dataset.dot); d.classList.toggle('on', k === i); d.classList.toggle('shut', !!pages[k].locked); });
     host.querySelector('.alb-count').textContent = `${i + 1} / ${pages.length}`;
     host.querySelector('.alb-prev').disabled = i === 0;
     host.querySelector('.alb-next').disabled = i === pages.length - 1;
@@ -60,15 +116,82 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
       const b = e.currentTarget; b.classList.add('playing');
       speak(p.told.map(t => [t.a, 500]).flat()).then(() => b.classList.remove('playing'));
     });
-    stage.querySelector('[data-caption]')?.addEventListener('click', () => speak([p.caption.a]));
-    if (p.kind === 'question' && seen.size === pages.length) onEvent('read');
+    if (p.kind === 'page' && !p.locked) reread(p);
+    stage.querySelector('[data-again]')?.addEventListener('click', () => { i = 0; show(); });
+    stage.querySelector('[data-shelve]')?.addEventListener('click', () => close());
+    // UI F1: the told text is never cut without a sign: when it scrolls, a soft fade and an arrow say « there is more »
+    const box = stage.querySelector('.alb-told');
+    if (box) {
+      const more = () => box.classList.toggle('more', box.scrollHeight - box.clientHeight - box.scrollTop > 6);
+      box.addEventListener('scroll', more, { passive: true });
+      box.querySelector('.alb-more')?.addEventListener('click', () => box.scrollBy({ top: box.clientHeight * .7, behavior: 'smooth' }));
+      requestAnimationFrame(more); setTimeout(more, 400);
+      host.__more = more;
+    }
+    if (p.kind === 'question' && !p.locked && seen.size === pages.length) onEvent('read');
   };
+  /* « Je relis » (teacher r1, content F1): 1 the voice reads the page's lines (each one lit), 2 line by line with a pause
+     to say it again together, 3 she reads alone: the voice is quiet and the check speaker stays locked until she has
+     tried (« J'ai essayé » wakes up after about a second a word). The page's reading note is heard before her first try. */
+  function reread(p) {
+    const lines = [...stage.querySelectorAll('.alb-read')], parts = [p.caption, ...(p.more || [])];
+    const check = stage.querySelector('[data-caption]'), triedBtn = stage.querySelector('[data-tried]');
+    const steps = [...stage.querySelectorAll('[data-rr]')];
+    const words = parts.reduce((t, l) => t + l.t.split(/\s+/).length, 0);
+    const light = k => lines.forEach((n, j) => n.classList.toggle('lit', j === k));
+    const unlock = () => { check.setAttribute('aria-disabled', 'false'); check.classList.add('open'); check.setAttribute('aria-label', 'Écouter pour vérifier'); };
+    if (tried.has(i)) { unlock(); steps.forEach(b => b.classList.add('done')); }
+    check.addEventListener('click', () => {
+      if (!tried.has(i)) { check.classList.remove('nudge'); void check.offsetWidth; check.classList.add('nudge'); return; }
+      speak(parts.map(l => [l.a, 400]).flat());
+    });
+    let turn = 0;
+    const page = i;
+    const live = my => my === turn && page === i && stage.isConnected;
+    const run = async kind => {
+      const my = ++turn;
+      stop();
+      steps.forEach(b => b.classList.toggle('on', b.dataset.rr === kind));
+      triedBtn.hidden = true; triedBtn.disabled = true; light(-1);
+      const intro = [];
+      if (p.hint && !hinted.has(page)) { hinted.add(page); intro.push(p.hint.a, 500); }
+      if (kind === 'alone') {
+        lines.forEach(n => n.classList.add('lit-all'));
+        triedBtn.hidden = false;
+        await speak([...intro, prompts.reread_alone]);
+        if (!live(my)) return;
+        setTimeout(() => { if (live(my)) { triedBtn.disabled = false; triedBtn.classList.add('p-ready'); } }, Math.min(12000, 2500 + words * 700));
+        return;
+      }
+      lines.forEach(n => n.classList.remove('lit-all'));
+      if (!await speak([...intro, kind === 'listen' ? prompts.reread_listen : prompts.reread_together, 400]) || !live(my)) return;
+      for (const [k, l] of parts.entries()) {
+        light(k);
+        if (!await speak([l.a]) || !live(my)) return;
+        await speak([kind === 'together' ? 600 + l.t.split(/\s+/).length * 550 : 350]);
+        if (!live(my)) return;
+      }
+      light(-1);
+      steps.find(b => b.dataset.rr === kind)?.classList.add('done');
+    };
+    steps.forEach(b => b.addEventListener('click', () => run(b.dataset.rr)));
+    triedBtn.addEventListener('click', () => {
+      tried.add(page); turn++;
+      lines.forEach(n => n.classList.remove('lit-all'));
+      triedBtn.hidden = true;
+      steps.find(b => b.dataset.rr === 'alone')?.classList.add('done');
+      unlock(); check.classList.add('nudge');
+    });
+  }
   const go = d => { i = Math.max(0, Math.min(pages.length - 1, i + d)); show(); };
   host.querySelector('.alb-prev').addEventListener('click', () => go(-1));
   host.querySelector('.alb-next').addEventListener('click', () => go(1));
-  const close = () => { stop(); host.hidden = true; host.innerHTML = ''; window.removeEventListener('keydown', keys); onClose(); };
+  const resized = () => host.__more?.();
+  window.addEventListener('resize', resized);
   const keys = e => { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') close(); };
+  function close() { stop(); host.hidden = true; host.innerHTML = ''; host.__more = null; document.body.classList.remove('album-open'); window.removeEventListener('keydown', keys); window.removeEventListener('resize', resized); onClose(); }
   window.addEventListener('keydown', keys);
+  document.body.classList.add('album-open');
   host.querySelector('.alb-close').addEventListener('click', close);
   host.querySelector('.alb-print-btn').addEventListener('click', () => {
     stop();
@@ -78,7 +201,7 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
   });
   onEvent('opened');
   show();
-  return { go, close, get page() { return i; }, pages: pages.length };
+  return { go, close, get page() { return i; }, pages: pages.length, get kinds() { return pages.map(p => (p.locked ? 'locked' : p.kind)); } };
 }
 
 /**
@@ -105,7 +228,7 @@ export function openAlbumUnavailable(host, fable, { onClose = () => {}, picture 
 
 /** About how long the bedtime story lasts: the voice says about 13 characters a second, plus the pauses. */
 export function bedtimeMinutes(fable) {
-  const a = fable.album, chars = [a.intro, ...a.pages.flatMap(p => toldOf(fable, p)), a.question, a.end].reduce((t, x) => t + x.t.length, 0);
+  const a = fable.album, chars = [a.intro, ...a.pages.flatMap(p => (p.short ? [p.short] : toldOf(fable, p))), a.moral, a.question, a.end].filter(Boolean).reduce((t, x) => t + x.t.length, 0);
   return Math.max(1, Math.round((chars / 13 + 1.2 * (a.pages.length + 3)) / 60));
 }
 
@@ -118,7 +241,8 @@ export function openBedtime(dialog, fable, { speak, stop, onDone = () => {} } = 
   const parts = [];   // [page index, clip list]
   pages.forEach((p, k) => parts.push([k, p.told.map(t => [t.a, 1200]).flat()]));
   const a = fable.album;
-  parts.push([pages.length - 1, [a.question.a, 2400, a.end.a]]);
+  // owner (4 Dec, F1): La Fontaine's moral, then the question (fables.js bedtime keeps the same order)
+  parts.push([pages.length - 1, [...(a.moral ? [a.moral.a, 1200] : []), a.question.a, 2400, a.end.a]]);
   let at = 0, playing = false, alive = true;
   dialog.innerHTML = `<div class="bed"><div class="bed-art"></div><p class="bed-title">${esc(fable.title)}</p><p class="bed-where" aria-live="polite"></p>`
     + `<div class="bed-tools"><button type="button" class="bed-play" aria-label="Lecture">${icon('play')}</button>`
@@ -146,6 +270,13 @@ export function openBedtime(dialog, fable, { speak, stop, onDone = () => {} } = 
   const end = () => { alive = false; playing = false; stop(); if (dialog.open) dialog.close(); };
   dialog.querySelector('.bed-stop').addEventListener('click', end);
   dialog.addEventListener('close', () => { alive = false; playing = false; stop(); }, { once: true });
+  // UI F1: the buttons fade after 5 s without a touch (the screen stays calm); a touch brings them back
+  const bedBox = dialog.querySelector('.bed');
+  let idle = 0;
+  const wake = () => { bedBox.classList.remove('quiet'); clearTimeout(idle); idle = setTimeout(() => { if (alive) bedBox.classList.add('quiet'); }, 5000); };
+  dialog.addEventListener('pointerdown', wake); dialog.addEventListener('keydown', wake);
+  dialog.addEventListener('close', () => clearTimeout(idle), { once: true });
+  wake();
   if (!dialog.open) { try { dialog.showModal(); } catch (e) { dialog.setAttribute('open', ''); } }
   paint();
   return { play: run, stop: end, get at() { return at; }, get playing() { return playing; }, parts: parts.length };

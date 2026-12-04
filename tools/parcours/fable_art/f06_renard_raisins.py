@@ -33,16 +33,40 @@ def grapes(x, y, s=1.0, ripe=True):
 
 
 def arbour(x, y, s=1.0, n_bunches=5):
-    """The vine arbour (« la treille »): two posts, a beam, leaves and bunches hanging very high."""
+    """The vine arbour (« la treille »): two posts, a beam, leaves and bunches hanging VERY high (UI F1, editor r1 P11:
+    « tout là-haut » is the spring of the fable: the grapes hang more than twice as high as the fox standing)."""
+    H = 800
     leaves = ''.join(f'<path d="M{lx} {ly}q-20-26 0-44q20 18 0 44z" fill="{c}" transform="rotate({a} {lx} {ly})"/>'
-                     for lx, ly, a, c in [(-300 + i * 46, -520 + (i % 3) * 14, (i * 37) % 80 - 40, ('#5f9a4e', '#6aa955', '#78b25f')[i % 3]) for i in range(14)])
-    bunches = ''.join(grapes(-260 + i * (520 / max(1, n_bunches - 1)), -470 + (i % 2) * 16, 1.0) for i in range(n_bunches))
-    inner = ('<rect x="-320" y="-540" width="26" height="540" rx="8" fill="#9c7048" stroke="#6b4a2c" stroke-opacity=".4" stroke-width="3"/>'
-             '<rect x="294" y="-540" width="26" height="540" rx="8" fill="#9c7048" stroke="#6b4a2c" stroke-opacity=".4" stroke-width="3"/>'
-             '<rect x="-350" y="-560" width="700" height="26" rx="10" fill="#b0845a"/>'
-             '<path d="M-340-530Q-200-500 0-528Q200-500 340-530" stroke="#6b8a3a" stroke-width="8" fill="none"/>'
+                     for lx, ly, a, c in [(-300 + i * 46, -H + 20 + (i % 3) * 14, (i * 37) % 80 - 40, ('#5f9a4e', '#6aa955', '#78b25f')[i % 3]) for i in range(14)])
+    bunches = ''.join(grapes(-260 + i * (520 / max(1, n_bunches - 1)), -H + 70 + (i % 2) * 16, 1.0) for i in range(n_bunches))
+    inner = (f'<rect x="-320" y="{-H}" width="26" height="{H}" rx="8" fill="#9c7048" stroke="#6b4a2c" stroke-opacity=".4" stroke-width="3"/>'
+             f'<rect x="294" y="{-H}" width="26" height="{H}" rx="8" fill="#9c7048" stroke="#6b4a2c" stroke-opacity=".4" stroke-width="3"/>'
+             f'<rect x="-350" y="{-H - 20}" width="700" height="26" rx="10" fill="#b0845a"/>'
+             f'<path d="M-340 {-H + 10}Q-200 {-H + 40} 0 {-H + 12}Q200 {-H + 40} 340 {-H + 10}" stroke="#6b8a3a" stroke-width="8" fill="none"/>'
+             f'<path d="M-307 0C-330 {-H * .3:g}-290 {-H * .6:g}-307 {-H}M307 0C330 {-H * .3:g} 290 {-H * .6:g} 307 {-H}" stroke="#6b8a3a" stroke-width="6" fill="none"/>'
              + leaves + bunches)
     return g(inner, x, y, s)
+
+
+def garden_wall(y=700, x0=-20, x1=1220):
+    """The village garden's stone wall and two little white houses behind it (the garden is in the village by the sea)."""
+    stones = ''.join(f'<rect x="{x}" y="{y + (r % 2) * 0}" width="74" height="34" rx="10" fill="{("#d9cbb2", "#cdbd9f", "#e3d7c1")[(x // 74 + r) % 3]}" '
+                     f'stroke="#a8977a" stroke-opacity=".4" stroke-width="3" transform="translate(0 {r * 36})"/>'
+                     for r in range(3) for x in range(x0 + (r % 2) * 37, x1, 78))
+    houses = ('<rect x="40" y="{a}" width="200" height="150" fill="#fbf6ec" stroke="#c9bba3" stroke-opacity=".5" stroke-width="3"/><path d="M20 {b}L140 {c}L260 {b}Z" fill="#d97757"/>'
+              '<rect x="120" y="{d}" width="44" height="70" rx="20" fill="#5b8bb5"/><rect x="62" y="{e}" width="40" height="36" rx="6" fill="#9cc7e6"/>')
+    return (houses.format(a=y - 150, b=y - 150, c=y - 236, d=y - 70, e=y - 120)
+            + g(houses.format(a=y - 150, b=y - 150, c=y - 236, d=y - 70, e=y - 120), 960, 0)
+            + stones)
+
+
+def snowy_mountain():
+    """Up on the left, the snowy mountain Maître Renard comes down from (M51: « Au sommet, dans la neige blanche »)."""
+    return ('<path d="M-20 760L150 300L230 380L360 170L560 760Z" fill="#9aa3ad" stroke="#6f7781" stroke-opacity=".4" stroke-width="4"/>'
+            '<path d="M290 260L360 170L430 280L400 300L370 270L340 300L310 280Z" fill="#fbfdff"/>'
+            '<path d="M110 410L150 300L200 360L180 380L160 360L140 400Z" fill="#fbfdff"/>'
+            '<path d="M60 700L170 520L300 600L420 520L520 760Z" fill="#7f8a95" opacity=".55"/>'
+            '<path d="M240 640q40-30 80-10t70-10" stroke="#fbfdff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>')
 
 
 def cat_asleep(x, y, s=1.0):
@@ -128,44 +152,48 @@ def crocodile(x, y, s=1.0, flip=False):
     return g(inner, x, y, s, flip)
 
 
+def footprints_snow():
+    return ''.join(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="5" fill="#6f7781" opacity=".45"/>' for x, y in ((420, 740), (450, 762), (480, 786), (510, 812)))
+
+
 def sand(y=800):
     return f'<path d="M-20 {y}Q300 {y - 24} 600 {y - 6}Q900 {y - 26} 1220 {y}V900H-20Z" fill="#f2d7a6" opacity=".55"/>'
 
 
 PAGES = {
     # 51-52: in the village, the crocodile in his tie shows the way to the hungry fox; Paillette watches
-    'p1': page(g(fox('sad'), 360, 860, 1.25) + crocodile(800, 870, 1.35, flip=True) + paillette(1060, 880, .95, flip=True)
-               + tufts(360, 870, 220, 25)),
+    'p1': page(snowy_mountain() + g(fox('walk', 'sad'), 330, 700, .8, rot=18) + footprints_snow()
+               + crocodile(820, 870, 1.35, flip=True) + paillette(1080, 880, .95, flip=True) + tufts(640, 870, 220, 25)),
     # 53: the arbour very high; the fox in mid-jump; the cat asleep on its mat underneath
-    'p2': page(arbour(600, 860, 1.05) + mat(330, 846, 1.0) + cat_asleep(330, 846, 1.0)
-               + g(fox('jump'), 690, 790, 1.2) + tufts(160, 870, 200, 21) + tufts(1060, 870, 200, 22)),
+    'p2': page(garden_wall(700) + arbour(600, 860, 1.05) + mat(330, 846, 1.0) + cat_asleep(330, 846, 1.0)
+               + g(fox('jump'), 650, 800, 1.0) + tufts(160, 870, 200, 21) + tufts(1060, 870, 200, 22)),
     # 54: in the garden he jumps again (three jump marks); the rabbits' ears at the hut's window
-    'p3': page(arbour(380, 860, .9, 4) + hut(980, 830, 1.05)
-               + g(fox('jump'), 470, 770, 1.1)
+    'p3': page(garden_wall(700) + arbour(380, 860, .95, 4) + hut(980, 830, 1.05)
+               + g(fox('jump'), 440, 800, .95)
                + ''.join(f'<ellipse cx="{x}" cy="850" rx="44" ry="10" fill="#8a6a3a" opacity=".25"/>' for x in (300, 430, 560))
                + paillette(820, 880, 1.0, flip=True)),
     # 55: the bucket has slipped: the fox on his back, dizzy; three mice laugh on a little sofa
-    'p4': page(arbour(380, 860, .85, 4) + bucket(650, 850, 1.3, tipped=True) + g(fox('fallen'), 400, 860, 1.3)
+    'p4': page(garden_wall(700) + arbour(380, 860, .95, 4) + bucket(650, 850, 1.3, tipped=True) + g(fox('fallen'), 400, 860, 1.05)
                + stars(470, 680, 1.2)
                + '<rect x="780" y="690" width="320" height="110" rx="34" fill="#d4475e"/><rect x="760" y="640" width="360" height="90" rx="30" fill="#c4384f"/>'
                + '<rect x="790" y="800" width="20" height="50" fill="#7d4a2c"/><rect x="1070" y="800" width="20" height="50" fill="#7d4a2c"/>'
                + g(rat(MOUSE, 'sing', 'up', 'sit'), 840, 700, .62) + g(rat(MOUSE, 'sing', 'out', 'sit'), 940, 700, .62)
                + g(rat(MOUSE, 'sing', 'up', 'sit'), 1040, 700, .62, flip=True)),
     # 56-57: nose in the air, he trots away; Paillette and Momo with their book
-    'p5': page(arbour(240, 860, .7, 3) + g(fox('proud'), 760, 860, 1.35)
+    'p5': page(garden_wall(700) + arbour(240, 860, .85, 3) + g(fox('proud', 'vexed'), 760, 860, 1.2)
                + paillette(190, 880, 1.25) + momo(420, 880, 1.6, flip=True) + open_book(300, 800, .75)),
     # 58-59: Margot offers a bunch; the fox turns his head away
-    'p6': page(arbour(260, 860, .7, 3) + g(fox('sit', 'shut'), 470, 860, 1.4, flip=True)
+    'p6': page(garden_wall(700) + arbour(260, 860, .85, 3) + g(fox('sit', 'vexed'), 520, 860, 1.25, flip=True)
                + gull(820, 520, 1.5) + tufts(470, 870, 200, 23)),
     # 60: the evening: a grape has fallen; Paillette tastes it: it is sweet
-    'p7': page(sunset_glow() + arbour(600, 860, 1.0) + grapes(470, 820, .8)
+    'p7': page(sunset_glow() + garden_wall(700) + arbour(600, 860, 1.0) + grapes(470, 820, .8)
                + paillette(560, 880, 1.6) + '<circle cx="712" cy="712" r="16" fill="#8e5aa3"/><circle cx="706" cy="706" r="5" fill="#fff" opacity=".5"/>' + sparkle(740, 660, 1.4) + sparkle(760, 610, .9) + sparkle(640, 520, .8)),
     # the cast, for the cover: Maître Renard sitting under the arbour
-    'cast': page(arbour(600, 860, 1.05) + g(fox('sit'), 600, 870, 1.7) + tufts(600, 875, 260, 24)),
+    'cast': page(garden_wall(700) + arbour(470, 880, .9) + g(fox('sit'), 440, 880, 1.75) + tufts(440, 885, 260, 24)),
 }
 
 ART = {
-    'thumb': (180, 220, 1080, 870),
+    'thumb': (60, 160, 1085, 900),
     'cover': {'bg': 'assets/storybook/beach.webp', 'x': 60, 'fg': _D + 'cast.svg'},
     'pages': {
         'p1': {'bg': 'assets/storybook/beach.webp', 'x': 5, 'fg': _D + 'p1.svg'},

@@ -67,7 +67,8 @@ test('team step I: the albums are not installed; the game keeps an album when it
   // the page keeps them: at the album's first opening (or the friendly page without a connection), and ahead (keepAhead)
   const app = readFileSync(join(ROOT, 'js/parcours/app.js'), 'utf8');
   assert.match(app, /countKept\(files\)[\s\S]{0,400}openAlbumUnavailable/);
-  assert.match(app, /keepVoices\(albumFilesToKeep\(content, p, \{ next \}\)\)/);
+  // (UI F1: with the album page the next mission shows during its story)
+  assert.match(app, /keepVoices\(\[\.\.\.albumFilesToKeep\(content, p, \{ next \}\), \.\.\.pages\]\)/);
   assert.match(readFileSync(join(ROOT, 'js/parcours/album.js'), 'utf8'), /export function openAlbumUnavailable/);
 });
 

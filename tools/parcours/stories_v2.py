@@ -1349,7 +1349,8 @@ VOCAB_FORMS = {
     'une voile': r'\b(la|une|sa|à) voiles?\b', 'un bal': r'\bbal\b', 'un conte': r'\bcontes?\b', 'hennir': r'\bhenni',
     'arroser': r'\barros', 'remuer': r'\bremu', 'un klaxon': r'klaxon', 'renverser': r'renvers(e|ent|er|é|ée)\b',
     'une trace': r'\btraces?\b', 'une louche': r'\b(la|une|sa) louche\b', 'le sommet': r'\bsommets?\b',
-    'creuser': r'\bcreus(e|ent|er|é|ée|és)\b', 'danser': r'\bdans(e|es|ent|er|é|ée|era|ait)\b', 'briller': r'\bbrill(e|es|ent|er|ait|ant)\b', 'remercier': r'\bremerci', 'jongler': r'\bjongl(e|ent|er|é)\b'}
+    'creuser': r'\bcreus(e|ent|er|é|ée|és)\b', 'danser': r'\bdans(e|es|ent|er|é|ée|era|ait)\b', 'des provisions': r'\bprovisions?\b', 'se relever': r'\brel[eè]v', 'être honteux': r'\bhonteu',
+    'être perché': r'\bperch[ée]', 'être coincé': r'\bcoinc[ée]', 'être rusé': r'\brus[ée]', 'briller': r'\bbrill(e|es|ent|er|ait|ant)\b', 'remercier': r'\bremerci', 'jongler': r'\bjongl(e|ent|er|é)\b'}
 _ART = r"^(un |une |le |la |l'|les |être |se |s'|faire |marcher sur )"
 
 
@@ -1390,7 +1391,7 @@ def apply(missions):
 
 # Fables (tools/parcours/fables/, one module per fable): PARCOURS_STORIES=fables puts every written fable in place of
 # the told layer of its missions, so validate.py checks every one of its rules on the fable layer too.
-FABLE_MODE, FABLE_TITLES, FABLE_BRIDGES, HOOK_RESOLVED_SKIP, FABLE_READ = False, {}, {}, set(), {}
+FABLE_MODE, FABLE_TITLES, FABLE_BRIDGES, HOOK_RESOLVED_SKIP, FABLE_READ, FABLE_VOCAB = False, {}, {}, set(), {}, set()
 import os as _os
 if _os.environ.get('PARCOURS_STORIES') == 'fables':
     import sys as _sys

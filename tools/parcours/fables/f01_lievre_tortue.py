@@ -48,15 +48,18 @@ FABLE = dict(
 # M7 Lola and « or », M8 « Lili a ri ! », M9 Momo, ami, lama and « Momo a mal. », M10 Lola, Lara and « Lola a ri ! ».
 EPISODES = {
  1: dict(
-    title="Lili et Lola",
-    hook="Une page du Grand Livre est tombée dans la prairie : que raconte-t-elle ?",
-    frame="Ses mots se sont endormis. Tu aides Paillette à réveiller le premier ?",
-    story=("Dans la prairie, Paillette trouve une page du Grand Livre. Une histoire en sort ! Voici Lili le lièvre, "
-           "rapide comme le vent ! Et voici Lola, une petite tortue qui avance tout doucement, avec sa maison "
-           "sur le dos."),
-    coda="Sur la page, le mot « rapide » brille, et son Lumi chante : /a/ !",
-    q="Qui avance tout doucement ?", a='Lola la tortue', foils=['Lili le lièvre', 'Paillette'],
-    qtype='literal', pics={'a': '🐢', 'foils': ['🐇', '🦄']}),
+    title='La page de la prairie',
+    hook='Une page du Grand Livre est tombée dans la prairie : que raconte-t-elle ?',
+    frame='Le Grand Vent a soufflé sur le Grand Livre, et ses pages se sont envolées. Tu aides Paillette ?',
+    story=('Dans la prairie, Paillette trouve une page du Grand Livre. Une histoire en sort ! Voici '
+           'Lili le lièvre, rapide comme le vent ! Et voici Lola, une petite tortue qui avance tout '
+           'doucement, avec sa maison sur le dos.'),
+    coda='Sur la page, le mot « rapide » brille, et son Lumi chante : /a/ !',
+    q='Qui avance tout doucement ?',
+    a='Lola la tortue',
+    foils=['Lili le lièvre', 'Paillette'],
+    qtype='literal',
+    pics={'a': '🐢', 'foils': ['🐇', '🦄']}),
  2: dict(
     title="Lili se moque",
     hook="Pourquoi Lili rit-elle si fort en regardant Lola ?",
@@ -108,35 +111,44 @@ EPISODES = {
     qtype='vocabulary', pics={'a': '💦', 'foils': ['🌧️', '🌊']},
     bridge="Le Lumi chante un son. Il s'écrit avec une lettre."),
  7: dict(
-    title="Lola avance",
-    hook="Lola est si lente : peut-elle vraiment gagner ?",
-    frame="Pour le savoir, il faut suivre Lola pas à pas. Tu aides Paillette ?",
-    story=("Lola avance, sa maison sur le dos, un pas, puis un autre, sans jamais s'arrêter. Loin devant, Lili se retourne : Lola n'est plus "
-           "qu'un petit point ! Près du grand arbre, Ali le juge trace dans l'herbe un anneau tout brillant : c'est "
-           "l'arrivée."),
+    title='Un petit point au loin',
+    hook='Lola est si lente : peut-elle vraiment gagner ?',
+    frame='Pour le savoir, il faut suivre Lola pas à pas. Tu aides Paillette ?',
+    bridge="Le Lumi chante un son. Il s'écrit avec une lettre toute ronde.",
+    story=("Lola avance, sa maison sur le dos, un pas, puis un autre, sans jamais s'arrêter. Loin "
+           "devant, Lili se retourne : Lola n'est plus qu'un petit point ! Près du grand arbre, Ali le"
+           " juge trace dans l'herbe un anneau tout brillant : c'est l'arrivée."),
     coda="Le mot « dos » s'allume, et le cinquième Lumi chante : /o/ !",
-    q='Que fait Lola pendant que Lili est loin devant ?', a="elle avance sans s'arrêter",
+    q='Que fait Lola pendant que Lili est loin devant ?',
+    a="elle avance sans s'arrêter",
     foils=["elle dort dans l'herbe", 'elle rentre chez elle'],
-    qtype='inference', pics={'a': '👣', 'foils': ['😴', '🏡']},
-    bridge="Le Lumi chante un son. Il s'écrit avec une lettre toute ronde."),
+    qtype='inference',
+    pics={'a': '👣', 'foils': ['😴', '🏡']}),
  8: dict(
-    title="Lili a bien le temps",
-    hook="Lili est si loin devant : pourquoi se presser ?",
+    title='Si loin devant',
+    hook='Lili est si loin devant : pourquoi se presser ?',
     frame="Chaque bonne réponse fait avancer Lola d'un petit pas. Tu l'aides ?",
-    story=("Lili est si loin devant qu'elle s'arrête : « J'ai bien le temps ! » Elle file jusqu'à l'arbre comme une "
-           "étoile filante, fait des sauts d'acrobate devant Ali le juge, puis revient. Lili rit, mange du trèfle et "
-           "écoute le vent. Derrière, Lola avance toujours."),
-    q="Pourquoi Lili s'arrête-t-elle ?", a='elle croit avoir le temps', foils=['elle a mal à la patte', 'elle a soif'],
-    qtype='inference', pics={'a': '⏳', 'foils': ['🩹', '💧']}),
+    story=("Lili est si loin devant qu'elle s'arrête : « J'ai bien le temps ! » Elle file jusqu'à "
+           "l'arbre comme une étoile filante, fait des sauts d'acrobate devant Ali le juge, puis "
+           'revient. Lili rit, mange du trèfle et écoute le vent. Derrière, Lola avance toujours.'),
+    q="Pourquoi Lili s'arrête-t-elle ?",
+    a='elle croit avoir le temps',
+    foils=['elle a mal à la patte', 'elle a soif'],
+    qtype='inference',
+    pics={'a': '⏳', 'foils': ['🩹', '💧']}),
  9: dict(
-    title="La sieste de Lili",
+    title='Tout doucement',
     hook="Sous un arbre, quelqu'un ronfle très fort : qui est-ce ?",
-    frame="Chut ! Tu aides Paillette à trouver le Lumi sans faire de bruit ?",
-    story=("Sous un arbre, Lili fait la sieste et ronfle. Momo court voir Lola, se cogne contre une pierre et a mal à "
-           "la tête. Rémi le lama, son ami, lui fait un câlin. Et Lola passe devant Lili, tout doucement…"),
+    frame='Chut ! Tu aides Paillette à trouver le Lumi sans faire de bruit ?',
+    story=('Sous un arbre, Lili fait la sieste et ronfle. Momo court voir Lola, se cogne contre une '
+           'pierre et a mal à la tête. Rémi le lama, son ami, lui fait un câlin. Et Lola passe devant '
+           'Lili, tout doucement…'),
     coda="Lili rêve de carottes : miam ! Le mot « miam » s'allume, et le sixième Lumi chante : /m/ !",
-    q='Pourquoi Lola passe-t-elle devant Lili ?', a='Lili fait la sieste', foils=["Lili l'attend", 'Lili a mal'],
-    qtype='inference', pics={'a': '💤', 'foils': ['⏰', '🤕']}),
+    q='Pourquoi Lola passe-t-elle devant Lili ?',
+    a='Lili fait la sieste',
+    foils=["Lili l'attend", 'Lili a mal'],
+    qtype='inference',
+    pics={'a': '💤', 'foils': ['⏰', '🤕']}),
  10: dict(
     title="Qui arrive la première ?",
     hook="Lili se réveille enfin : peut-elle encore rattraper Lola ?",
@@ -146,7 +158,7 @@ EPISODES = {
            "gagné avec ma maison sur le dos ! » Et Paillette hennit de joie."),
     q='Pourquoi Lola a-t-elle gagné ?', a="elle ne s'est jamais arrêtée", foils=['elle court plus vite', "Lili l'a portée"],
     qtype='inference', pics={'a': '🐢', 'foils': ['💨', '🐇']},
-    home=("Ouvrez ensemble l'album « Le Lièvre et la Tortue » (Mes livres). Elle lit les mots en gros, vous lisez le "
+    home=("Ouvrez ensemble l'album « Le Lièvre et la Tortue » (Ma bibliothèque). Elle lit les mots en gros, vous lisez le "
           "reste. Puis fermez l'album : elle vous raconte l'histoire avec ses mots. Qui ? Quel pari ? Que fait Lili ? "
           "Qui gagne, et pourquoi ?")),
 }
@@ -232,6 +244,11 @@ Si vous portiez une maison ? »""",
 
 
 # M9's hook was the mill that stopped (resolved in the last sentence); the fable's M9 hook is answered at once
+# Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
+# joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
+# open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
+MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote='Rien ne sert de courir ; il faut partir à point.', tail='')
+
 HOOK_RESOLVED_SKIP = {9}
 # the meadow's story spine (world 1) in the fable layer
 WORLD_SPINE = (1, FABLE['spine'])
