@@ -111,7 +111,8 @@ with sync_playwright() as p:
         check(f'{tag} mission 14 keeps its book stone', pg.evaluate("() => !!document.querySelector('#mapTrail .pm-row[data-day=\"14\"] .pm-stone.k-book')"))
         check(f'{tag} chests on stones 15 and 20', pg.evaluate("() => ['15', '20'].every(d => document.querySelector(`#mapTrail .pm-row[data-day=\"${d}\"] .pm-chest`))"))
         alb = pg.evaluate("() => { const r = document.querySelector('#mapTrail .pm-row.pm-album'); return r && { last: r === document.querySelector('#mapTrail .pm-stones').lastElementChild || r.nextElementSibling?.classList.contains('pm-arrival'), locked: !!r.querySelector('.pm-stone.locked'), label: r.querySelector('.pm-stone').getAttribute('aria-label') } }")
-        check(f'{tag} the album stone closes the chapter, « bientôt » (fable 2 not written yet)', alb and alb['last'] and alb['locked'] and 'bientôt' in alb['label'], alb)
+        # team step I: fable 2 is written, its album waits for mission 20 (« bientôt » is only for a fable still to write)
+        check(f'{tag} the album stone closes the chapter, locked until mission 20', alb and alb['last'] and alb['locked'] and 'mission 20' in alb['label'] and 'bientôt' not in alb['label'], alb)
         pg.evaluate("() => document.querySelector('#mapTrail .pm-row.pm-album .pm-stone').scrollIntoView({ block: 'center' })"); settle(pg, 300)
         pg.locator('#mapTrail .pm-row.pm-album .pm-stone').click(); settle(pg, 300)
         check(f'{tag} a locked album stone shakes and stays on the map', pg.evaluate("() => document.body.dataset.pscreen") == 'screenMap')
@@ -139,7 +140,7 @@ with sync_playwright() as p:
           albums: [...document.querySelectorAll('#booksList [data-album]')].map(b => ({ id: b.dataset.album, open: !b.disabled, soon: b.classList.contains('soon') })),
           books: document.querySelectorAll('#booksList [data-book]').length })""")
         check(f'{tag} « Ma bibliothèque »: its title and two shelves', lib['title'].endswith('Ma bibliothèque') and len(lib['shelves']) == 2, lib['shelves'])
-        check(f'{tag} ten albums: fable 1 open, the nine others « bientôt »', len(lib['albums']) == 10 and lib['albums'][0]['open'] and all(a['soon'] and not a['open'] for a in lib['albums'][1:]), lib['albums'][:3])
+        check(f'{tag} ten albums: fable 1 open, the nine others written and locked', len(lib['albums']) == 10 and lib['albums'][0]['open'] and all(not a['soon'] and not a['open'] for a in lib['albums'][1:]), lib['albums'][:3])
         check(f'{tag} seven reading books', lib['books'] == 7, lib['books'])
         check(f'{tag} library: no overflow, pictures loaded', no_overflow(pg) and imgs_loaded(pg, '#booksList img'))
         pg.screenshot(path=f'{SH}/{tag}-library.png')

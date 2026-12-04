@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { ROOT, OUTPUT, collectFiles, render } from './offline_files.mjs';
+import { ROOT, OUTPUT, collectFiles, render, lazyAlbumFiles } from './offline_files.mjs';
 
 const listed = () => {
   const text = readFileSync(join(ROOT, OUTPUT), 'utf8');
@@ -42,6 +42,33 @@ test('it holds the page, every parcours module, the content and the voice manife
     assert.ok(existsSync(join(ROOT, f)), f);
     assert.equal(hash, createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 12), f);
   }
+});
+
+test('team step I: the albums are not installed; the game keeps an album when it opens, and says so kindly offline', () => {
+  const names = new Set(listed().files.map(([f]) => f));
+  const content = JSON.parse(readFileSync(join(ROOT, 'content/parcours/parcours-v3.json')));
+  const lazy = lazyAlbumFiles(content);
+  let drawings = 0;
+  for (const c of content.chapters) {
+    const art = c.art || {};
+    for (const a of [art.cover, ...Object.values(art.pages || {})].filter(Boolean)) {
+      assert.ok(existsSync(join(ROOT, a.fg)) && existsSync(join(ROOT, a.bg)), a.fg);
+      assert.ok(lazy.has(a.fg) && !names.has(a.fg), `${a.fg}: kept when the album opens, not at install`);
+      drawings++;
+    }
+    for (const t of c.thumb || []) assert.ok(!names.has(t) && existsSync(join(ROOT, t)), t);
+    // a habitat painting an album draws over is still installed when the page itself uses it
+    if (art.cover && /^assets\/storybook\//.test(art.cover.bg)) assert.ok(names.has(art.cover.bg), art.cover.bg);
+  }
+  assert.ok(drawings >= 80, `${drawings} album pictures`);
+  assert.ok(![...names].some(f => f.startsWith('assets/fables/')), 'no fable picture at install');
+  // the habitat thumbnails a chapter falls back to are installed
+  for (const c of content.chapters) assert.ok([...names].some(f => f.startsWith('assets/parcours/mondes/' + c.habitat)), c.habitat);
+  // the page keeps them: at the album's first opening (or the friendly page without a connection), and ahead (keepAhead)
+  const app = readFileSync(join(ROOT, 'js/parcours/app.js'), 'utf8');
+  assert.match(app, /countKept\(files\)[\s\S]{0,400}openAlbumUnavailable/);
+  assert.match(app, /keepVoices\(albumFilesToKeep\(content, p, \{ next \}\)\)/);
+  assert.match(readFileSync(join(ROOT, 'js/parcours/album.js'), 'utf8'), /export function openAlbumUnavailable/);
 });
 
 test('sw.js reads the list, keeps it in its own versioned cache and never prunes it while current', () => {

@@ -217,6 +217,30 @@ function p10Problems(content) {
   return out;
 }
 
+/* Team step I (fables 2-10), missions 1-100 in the Fables layer (`fabled`: applyStories done), same seeds:
+ *  - a fable's own new decoded line (its episode's `more`) is read in its own mission (F8, F8P, READ or a reread of the text);
+ *  - the mission's first sentence, read in the Paillette layer, is still read (the line is added, nothing replaced);
+ *  - no mission is longer than 22 steps. `paillette`: the same content in the Paillette layer. */
+export function fableReadProblems(fabled, paillette, seeds = SEEDS) {
+  const out = [];
+  const reads = (st, t) => (['F8', 'F8P', 'READ'].includes(st.fmt) && st.sentence?.t === t) || (st.fmt === 'REREAD' && (st.pages || []).some(p => p.t === t));
+  const own = new Map();   // day -> the fable's new lines (content.fables: episodes' `more`)
+  for (const f of fabled.fables || []) for (const [d, e] of Object.entries(f.episodes || {})) if (e.more?.length) own.set(Number(d), e.more.map(x => x.t));
+  for (const m of fabled.missions) {
+    const lines = m.fable ? own.get(m.day) || [] : [];
+    if (!lines.length) continue;
+    const first = paillette.missions[m.day - 1].story?.[0]?.t;
+    for (const seed of seeds) {
+      const steps = buildMission(fabled, m.day, {}, { seed }).steps;
+      if (steps.length > 22) out.push(`D${m.day} seed ${seed}: ${steps.length} steps (22 at most)`);
+      for (const t of lines) if (!steps.some(st => reads(st, t))) out.push(`D${m.day} seed ${seed}: the fable's line « ${t} » is not read`);
+      const before = buildMission(paillette, m.day, {}, { seed }).steps.some(st => reads(st, first));
+      if (first && before && !steps.some(st => reads(st, first))) out.push(`D${m.day} seed ${seed}: the mission's sentence « ${first} » is no longer read`);
+    }
+  }
+  return out;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   // PARCOURS_CONTENT: another built content (build_runtime.py --dry-run)
@@ -228,5 +252,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const bad = [...sessionProblems(content), ...sessionProblems(fabled).map(x => 'fables: ' + x)];
   console.log(`session rules of missions 1-30 (review p6), Paillette and Fables layers: ${bad.length} problem(s)`);
   bad.forEach(x => console.log('  E', x));
-  process.exit(bad.length ? 1 : 0);
+  const fab = fableReadProblems(fabled, content);
+  console.log(`fables (team step I): every fable's new line read in its mission, ≤ 22 steps, 1-100: ${fab.length} problem(s)`);
+  fab.forEach(x => console.log('  E', x));
+  process.exit(bad.length || fab.length ? 1 : 0);
 }

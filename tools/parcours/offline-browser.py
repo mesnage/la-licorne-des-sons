@@ -7,6 +7,9 @@ parcours' own offline list is installed.
      recorded clip mission 58 can play is there, mission 58 is played to the end; zero failed requests
 The pages use the debug-only voice fixture (?debug&voiced): clips still to record count as recorded and are silent,
 so the missions open for the child while the recordings wait; every real recording is fetched and kept as usual.
+  2b. albums (team step I): their pictures are not installed; albums 1-5 (missions 1-57 done) were kept online, so
+     offline album 1 opens with every picture; album 6, opened offline before it was ever kept, shows the friendly
+     « not on this device yet » page, never a broken page
   3. a deployment (new list version, one file changed): the new worker copies unchanged files, prunes the old cache;
      server stopped again: the parcours still boots and plays
 
@@ -30,6 +33,7 @@ results, failures = {}, []
 
 def check(name, ok, detail=''):
     results[name] = 'ok' if ok else f'FAIL {detail}'
+    print(name, results[name], flush=True)
     if not ok:
         failures.append(f'{name}: {detail}')
 
@@ -137,6 +141,7 @@ try:
         check('install.parcours_cache', name in caches and sorted(caches[name]) == sorted(f for f, _ in listed['files']),
               f'{list(caches)} {len(caches.get(name, []))}/{len(listed["files"])}')
         check('install.no_voice_at_install', not any(f.endswith('.mp3') for f in caches.get(name, [])))
+        check('install.no_album_picture_at_install', not any(f.startswith('assets/fables/') for f in caches.get(name, [])))
         r1 = wait_kept(pg)
         check('keep.first_missions', bool(r1) and r1['failed'] == 0 and r1['total'] > 100, json.dumps(r1))
         pg.evaluate("() => { window.__parcours.store.update(p => { for (let d = 1; d <= 57; d++) p.done[d] = { at: Date.now(), placed: true }; }); document.querySelector('[data-home]').click(); }")
@@ -163,6 +168,25 @@ try:
         check('offline.mission58_played', ok58)
         check('offline.zero_failed_requests', not failed, str(failed[:5]))
 
+        # ---- 2b. albums offline: kept ones open whole, a never-kept one says so kindly
+        ALBUM = """async id => { window.__parcours.books(); await window.__parcours.readAlbum(id);
+          const box = document.querySelector('#albumReader'); await new Promise(r => setTimeout(r, 600));
+          const imgs = [...box.querySelectorAll('img')].filter(i => getComputedStyle(i).visibility !== 'hidden');
+          const out = { open: !box.hidden, offline: !!box.querySelector('.alb-offline'), pages: window.__parcours.album?.pages || 0,
+            broken: imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')), text: box.innerText.slice(0, 160) };
+          box.querySelector('.alb-close')?.click(); return out; }"""
+        a1 = pg.evaluate(ALBUM, 'lievre-tortue')
+        check('offline.album1_kept_opens_whole', a1['open'] and not a1['offline'] and a1['pages'] >= 9 and not a1['broken'], json.dumps(a1, ensure_ascii=False))
+        a1p = pg.evaluate("""async () => { const box = document.querySelector('#albumReader'); window.__parcours.books(); await window.__parcours.readAlbum('lievre-tortue');
+          const bad = []; for (let k = 0; k < 10; k++) { await new Promise(r => setTimeout(r, 250)); box.querySelectorAll('.alb-stage img').forEach(i => { if (!i.naturalWidth) bad.push(i.getAttribute('src')); });
+          box.querySelector('.alb-next')?.click(); } box.querySelector('.alb-close')?.click(); return bad; }""")
+        check('offline.album1_every_page_picture', not a1p, str(a1p[:3]))
+        pg.evaluate("() => window.__parcours.store.update(p => { for (let d = 58; d <= 60; d++) p.done[d] = { at: Date.now(), placed: true }; })")
+        a6 = pg.evaluate(ALBUM, 'renard-raisins')
+        check('offline.album6_never_kept_friendly_page', a6['open'] and a6['offline'] and not a6['broken'] and 'Internet' in a6['text'], json.dumps(a6, ensure_ascii=False))
+        pg.evaluate("() => window.__parcours.store.update(p => { for (let d = 58; d <= 60; d++) delete p.done[d]; })")
+        failed.clear()
+
         # ---- 3. a deployment, then offline again
         server.start()
         STATE['bump'] = True
@@ -186,7 +210,10 @@ try:
         check('update.new_cache_old_pruned', swapped and len(caches.get(new, [])) == len(listed['files']), str({k: len(v) for k, v in caches.items()}))
         server.stop()
         failed.clear()
-        pg.goto(BASE + '/parcours.html?debug&voiced&pwa=1&fast', wait_until='load')
+        try:   # a load that never ends is reported as a failed check below, with the results so far (not a crash)
+            pg.goto(BASE + '/parcours.html?debug&voiced&pwa=1&fast', wait_until='load')
+        except Exception:
+            pass
         try:
             pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'", timeout=20000)
             booted = True

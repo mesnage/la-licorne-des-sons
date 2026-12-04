@@ -35,7 +35,8 @@ ENT_NOUNS = {'dent', 'vent', 'serpent', 'lentement', 'souvent', 'argent', 'momen
 
 def tokens(sentence):
     s = sentence.replace('+', '§')
-    return [t.replace('§', '+') for t in re.findall(r"[A-Za-zÀ-ÿ'§]+", s)]
+    # « œ » (bœuf, sœur, cœur) is outside À-ÿ: without it « bœuf » was cut into « b » + « uf » (team step I)
+    return [t.replace('§', '+') for t in re.findall(r"[A-Za-zÀ-ÿœŒæÆ'§]+", s)]
 
 errors, warnings = [], []
 # oral games: two « non » words for first/last-sound games, a blending game in missions 1-30 (oral_check.complete)

@@ -44,6 +44,11 @@ NOTE_PROPOSAL = {'oe_u': 91, 'et_final': 82, 'h_muet': 99}
 
 # Function words taught as whole units (exceptions) before they are decodable.
 FUNCTION_WORDS = {'et': 24, 'est': 24, 'un': 36, 'les': 54, 'des': 54, "c'est": 55, 'dans': 54, 'avec': 45}   # review E1: c'est on 55
+# Fables (owner, 4 Dec 2026): « bœuf » is read in fable 10 after a short « œu = eu » note (content_w5_w7.NOTES[92], the
+# first sentence that reads it). Taught as this one whole word, like the exceptions above: putting `oe_u` in SKILL_DAY
+# instead would make build_runtime.py offer an F1 grapheme card labelled « oe_u » in every wake-up from that day (its
+# card map has no entry for it), and would drill « œu » as a spelling of /eu/, more than the owner's short note.
+FUNCTION_WORDS['bœuf'] = 92
 # words whose pronunciation the rules get wrong: explicit segmentation
 OVERRIDES = {
     'mer': [('m', 'm'), ('e', 'e_closed'), ('r', 'r')],

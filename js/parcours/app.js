@@ -11,7 +11,7 @@ import { initVoice, speak, warm, stop, sfx, setTestMode, setFast, coverage, isTa
 import { keysIn, missionNeeds, firstLocked, sessionNeeds } from './voicecheck.js';
 import { openParent } from './parent.js';
 import { logDiag, logSound } from './diag.js';
-import { registerOffline, keepVoices, persistStorage, onOfflineChange } from './offline.js';
+import { registerOffline, keepVoices, countKept, persistStorage, onOfflineChange } from './offline.js';
 import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
 import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
@@ -19,8 +19,8 @@ import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniS
 import { plushArt, costumeArt, prizeArt } from './art.js';
 import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
-import { applyStories, storyMode, albums, logEvent, EVENTS } from './fables.js';
-import { openAlbum, openBedtime } from './album.js';
+import { applyStories, storyMode, albums, logEvent, EVENTS, chapters, albumFiles, albumFilesToKeep } from './fables.js';
+import { openAlbum, openAlbumUnavailable, openBedtime } from './album.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -219,6 +219,15 @@ async function boot() {
   testOn = testMode(store.profile); setTestMode(testOn);
   // Fables pilot: the told layer the parents chose (Fables by default), once every clip of it can be played
   storiesNow = applyStories(content, storyMode(store.profile), { usable: k => usableFiles().has(k), preview: testOn });
+  // a fable picture not on the device yet (offline, see readAlbum): a chapter's thumbnail falls back to its habitat's,
+  // any other drawing is hidden, so nothing shows a broken image
+  document.addEventListener('error', e => {
+    const img = e.target, src = img?.getAttribute?.('src') || '';
+    if (img?.tagName !== 'IMG' || img.dataset.fallback || !src.startsWith('assets/fables/')) return;
+    img.dataset.fallback = '1';
+    const ch = chapters(content).find(c => c.thumb?.includes(src));
+    if (ch) img.src = thumb(ch.habitat); else img.style.visibility = 'hidden';
+  }, true);
   // voices of the missions to come are kept on the device as soon as the offline worker takes over
   onOfflineChange(s => { if (s.worker === 'ready' && document.body.dataset.pscreen === 'screenHome') keepAhead(); });
   renderer = createRenderer({
@@ -587,7 +596,8 @@ function keepAhead(first = []) {
   const keys = new Set([...first, ...missionNeeds(content, next), ...Object.values(content.prompts)]);
   content.missions.slice(0, upTo).forEach(x => keysIn(x, keys));
   Object.values(content.graphemes).forEach(g => { if (g.s && g.day <= upTo) keys.add(g.s); });
-  keeping = keepVoices(clipFiles(keys));
+  // then the pictures of the albums she has opened and the thumbnails of the chapters she has reached (not installed)
+  keeping = keepVoices(clipFiles(keys)).then(async r => { await keepVoices(albumFilesToKeep(content, p, { next })); return r; });
   return keeping;
 }
 
@@ -1413,9 +1423,25 @@ function books() {
     booksShelf.append(b);
   });
 }
-/** The album reader over the library (js/parcours/album.js); its events go to the parents' tracker. */
-let albumView = null;
+/** The album reader over the library (js/parcours/album.js); its events go to the parents' tracker.
+ * An album's pictures are not installed (≤ 6 MB list): they are kept once its fable's last mission is done (keepAhead)
+ * or here, at its first opening with a connection. Not kept and no connection: a friendly page, never a broken one. */
+let albumView = null, albumOpening = null;
 function readAlbum(fable) {
+  if (!fable) return null;
+  const files = albumFiles(content, fable.id);
+  if (!files.length || typeof caches === 'undefined' || !navigator.serviceWorker?.controller) return openReader(fable);
+  if (albumOpening) return albumOpening;
+  albumOpening = countKept(files).then(async n => {
+    if (n < files.length && (navigator.onLine === false || (await keepVoices(files, { width: 4 })).failed)) {
+      const ch = chapters(content).find(c => c.id === fable.id);
+      return (albumView = openAlbumUnavailable($('#albumReader'), fable, { picture: thumb(ch?.habitat || 'meadow'), onClose: () => { albumView = null; } }));
+    }
+    return openReader(fable);
+  }).catch(() => openReader(fable)).finally(() => { albumOpening = null; });
+  return albumOpening;
+}
+function openReader(fable) {
   albumView = openAlbum($('#albumReader'), fable, {
     speak, stop,
     onEvent: kind => { try { store.update(q => { logEvent(q, fable.id, kind); }); } catch (e) { /* never blocks */ } track(FABLE_TRACK(kind), 'complete'); },

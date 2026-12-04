@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 2846,
- "characters": 108707,
+ "count": 3782,
+ "characters": 168125,
  "clips": [
   {
    "key": "PA:029",
@@ -190,6 +190,120 @@
    "day": 30
   },
   {
+   "key": "PFA:02:intro",
+   "text": "La Cigale et la Fourmi. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 20
+  },
+  {
+   "key": "PFA:02:question",
+   "text": "Et toi, qu'en penses-tu ? Fifi a travaillé tout l'été, Nina a chanté. Aurais-tu partagé tes graines avec Nina ? Pourquoi ?",
+   "kind": "album",
+   "day": 20
+  },
+  {
+   "key": "PFA:03:intro",
+   "text": "Le Loup et le Chien. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 30
+  },
+  {
+   "key": "PFA:03:question",
+   "text": "Et toi, qu'en penses-tu ? Filou a une soupe chaude, mais il porte un collier. Loulou a faim, mais il est libre. Toi, tu aurais choisi la soupe chaude ou la forêt ? Pourquoi ?",
+   "kind": "album",
+   "day": 30
+  },
+  {
+   "key": "PFA:04:intro",
+   "text": "Le Lion et le Rat. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 40
+  },
+  {
+   "key": "PFA:04:question",
+   "text": "Et toi, qu'en penses-tu ? Le lion riait de Ratou, si petit. Et c'est Ratou qui l'a sauvé. As-tu déjà aidé quelqu'un de plus grand que toi ?",
+   "kind": "album",
+   "day": 40
+  },
+  {
+   "key": "PFA:05:intro",
+   "text": "Le Rat de ville et le Rat des champs. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 50
+  },
+  {
+   "key": "PFA:05:question",
+   "text": "Et toi, qu'en penses-tu ? Tu préfères un grand festin où l'on a peur, ou un petit repas tranquille ? Pourquoi ?",
+   "kind": "album",
+   "day": 50
+  },
+  {
+   "key": "PFA:06:intro",
+   "text": "Le Renard et les Raisins. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 60
+  },
+  {
+   "key": "PFA:06:question",
+   "text": "Et toi, qu'en penses-tu ? Le renard dit-il la vérité sur les raisins ? Pourquoi dit-il qu'ils sont trop verts ?",
+   "kind": "album",
+   "day": 60
+  },
+  {
+   "key": "PFA:07:intro",
+   "text": "Le Chêne et le Roseau. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 70
+  },
+  {
+   "key": "PFA:07:question",
+   "text": "Et toi, qu'en penses-tu ? Le chêne était si grand et si fort. Pourquoi le petit roseau n'est-il pas tombé ?",
+   "kind": "album",
+   "day": 70
+  },
+  {
+   "key": "PFA:08:intro",
+   "text": "Le Corbeau et le Renard. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 80
+  },
+  {
+   "key": "PFA:08:question",
+   "text": "Et toi, qu'en penses-tu ? Le renard pensait-il vraiment que le corbeau chantait bien ? Pourquoi lui a-t-il dit tout ça ?",
+   "kind": "album",
+   "day": 80
+  },
+  {
+   "key": "PFA:09:intro",
+   "text": "Le Renard et la Cigogne. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 90
+  },
+  {
+   "key": "PFA:09:question",
+   "text": "Et toi, qu'en penses-tu ? La cigogne a fait au renard la même farce que lui. A-t-elle eu raison de faire pareil ?",
+   "kind": "album",
+   "day": 90
+  },
+  {
+   "key": "PFA:10:end",
+   "text": "C'est la fin de l'histoire, et la fin du Grand Livre. Bonne nuit !",
+   "kind": "album",
+   "day": 100
+  },
+  {
+   "key": "PFA:10:intro",
+   "text": "La Grenouille qui veut se faire aussi grosse que le Bœuf. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
+   "kind": "album",
+   "day": 100
+  },
+  {
+   "key": "PFA:10:question",
+   "text": "Et toi, qu'en penses-tu ? Pourquoi la grenouille voulait-elle être aussi grosse que le bœuf ? Et toi, tu aimes ta taille ?",
+   "kind": "album",
+   "day": 100
+  },
+  {
    "key": "PFA:end",
    "text": "C'est la fin de l'histoire. Bonne nuit !",
    "kind": "album",
@@ -212,6 +326,48 @@
    "text": "Le Lumi chante un son. Il s'écrit avec une lettre toute ronde.",
    "kind": "model",
    "day": 7
+  },
+  {
+   "key": "PFB:011",
+   "text": "Sur la page, le Lumi de l'été sourit. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 11
+  },
+  {
+   "key": "PFB:012",
+   "text": "Sur la page, un Lumi s'éveille. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 12
+  },
+  {
+   "key": "PFB:015",
+   "text": "Sur la page, le Lumi siffle comme Sami. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 15
+  },
+  {
+   "key": "PFB:019",
+   "text": "Dans la neige, un tout petit Lumi chante. Son chant s'écrit avec une lettre.",
+   "kind": "model",
+   "day": 19
+  },
+  {
+   "key": "PFB:021",
+   "text": "Dans la neige, le Lumi souffle tout doucement, comme pour un secret. Son chant s'écrit avec deux lettres.",
+   "kind": "model",
+   "day": 21
+  },
+  {
+   "key": "PFB:022",
+   "text": "Sur la page, un Lumi hurle comme un petit loup. Son chant s'écrit avec deux lettres.",
+   "kind": "model",
+   "day": 22
+  },
+  {
+   "key": "PFB:029",
+   "text": "Dans l'eau, le Lumi fait plouf. Son chant commence par une lettre.",
+   "kind": "model",
+   "day": 29
   },
   {
    "key": "PFC:001",
@@ -248,6 +404,270 @@
    "text": "Lili rêve de carottes : miam ! Le mot « miam » s'allume, et le sixième Lumi chante :",
    "kind": "narration",
    "day": 9
+  },
+  {
+   "key": "PFC:011",
+   "text": "Sur la page, le mot « été » s'allume, et le septième Lumi chante :",
+   "kind": "narration",
+   "day": 11
+  },
+  {
+   "key": "PFC:012",
+   "text": "Le mot « lune » s'allume, et le huitième Lumi chante :",
+   "kind": "narration",
+   "day": 12
+  },
+  {
+   "key": "PFC:015",
+   "text": "Sur la page, le mot « souche » s'allume, et la première lanterne aussi :",
+   "kind": "narration",
+   "day": 15
+  },
+  {
+   "key": "PFC:016",
+   "text": "Sur la page, le mot « file » s'allume, et la deuxième lanterne aussi :",
+   "kind": "narration",
+   "day": 16
+  },
+  {
+   "key": "PFC:018",
+   "text": "Sur la page, le mot « nid » s'allume, et la troisième lanterne aussi :",
+   "kind": "narration",
+   "day": 18
+  },
+  {
+   "key": "PFC:019",
+   "text": "Le petit mot « le » s'allume, et la quatrième lanterne aussi :",
+   "kind": "narration",
+   "day": 19
+  },
+  {
+   "key": "PFC:021",
+   "text": "Sur la page, le mot « chut » s'allume, et la cinquième lanterne aussi :",
+   "kind": "narration",
+   "day": 21
+  },
+  {
+   "key": "PFC:022",
+   "text": "Sur la page, le mot « loup » s'allume, et la sixième lanterne aussi :",
+   "kind": "narration",
+   "day": 22
+  },
+  {
+   "key": "PFC:026",
+   "text": "Sur la page, le mot « vélo » s'allume, et la septième lanterne aussi :",
+   "kind": "narration",
+   "day": 26
+  },
+  {
+   "key": "PFC:029",
+   "text": "Sur la page, le mot « plouf » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 29
+  },
+  {
+   "key": "PFC:031",
+   "text": "Sur la page, le mot « trotte » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 31
+  },
+  {
+   "key": "PFC:033",
+   "text": "Le mot « lune » s'allume, et son Lumi muet sourit sans rien dire :",
+   "kind": "narration",
+   "day": 33
+  },
+  {
+   "key": "PFC:035",
+   "text": "Sur la page, le mot « lion » s'allume, et son Lumi rugit tout rond :",
+   "kind": "narration",
+   "day": 35
+  },
+  {
+   "key": "PFC:037",
+   "text": "Sur la page, le mot « joue » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 37
+  },
+  {
+   "key": "PFC:038",
+   "text": "Sur la page, le mot « trou » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 38
+  },
+  {
+   "key": "PFC:039",
+   "text": "Sur la page, le mot « douté » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 39
+  },
+  {
+   "key": "PFC:043",
+   "text": "Sur la page, le mot « chanson » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 43
+  },
+  {
+   "key": "PFC:045",
+   "text": "Le mot « canapé » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 45
+  },
+  {
+   "key": "PFC:047",
+   "text": "Sur la page, le mot « chemin » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 47
+  },
+  {
+   "key": "PFC:049",
+   "text": "Sur la page, le mot « cabane » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 49
+  },
+  {
+   "key": "PFC:051",
+   "text": "Le mot « blanc » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 51
+  },
+  {
+   "key": "PFC:053",
+   "text": "Le mot « renard » s'allume : son d ne se dit pas, et son Lumi chuchote :",
+   "kind": "narration",
+   "day": 53
+  },
+  {
+   "key": "PFC:057",
+   "text": "Le mot « galop » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 57
+  },
+  {
+   "key": "PFC:058",
+   "text": "Le mot « qui » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 58
+  },
+  {
+   "key": "PFC:059",
+   "text": "Le mot « moi » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 59
+  },
+  {
+   "key": "PFC:061",
+   "text": "Le mot « chêne » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 61
+  },
+  {
+   "key": "PFC:063",
+   "text": "Le mot « fier » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 63
+  },
+  {
+   "key": "PFC:065",
+   "text": "Le mot « chaud » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 65
+  },
+  {
+   "key": "PFC:067",
+   "text": "Sur la page, le mot « vent » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 67
+  },
+  {
+   "key": "PFC:071",
+   "text": "Sur la page, le mot « Maître » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 71
+  },
+  {
+   "key": "PFC:073",
+   "text": "Le mot « corbeau » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 73
+  },
+  {
+   "key": "PFC:075",
+   "text": "Le mot « oiseau » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 75
+  },
+  {
+   "key": "PFC:077",
+   "text": "Le mot « douce » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 77
+  },
+  {
+   "key": "PFC:079",
+   "text": "Le mot « fromage » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 79
+  },
+  {
+   "key": "PFC:081",
+   "text": "Le mot « feu » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 81
+  },
+  {
+   "key": "PFC:082",
+   "text": "Le mot « dîner » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 82
+  },
+  {
+   "key": "PFC:085",
+   "text": "Le mot « lundi » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 85
+  },
+  {
+   "key": "PFC:086",
+   "text": "Le mot « cigogne » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 86
+  },
+  {
+   "key": "PFC:088",
+   "text": "Le mot « tortille » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 88
+  },
+  {
+   "key": "PFC:091",
+   "text": "Le mot « main » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 91
+  },
+  {
+   "key": "PFC:092",
+   "text": "Le mot « tremble » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 92
+  },
+  {
+   "key": "PFC:094",
+   "text": "Le mot « photo » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 94
+  },
+  {
+   "key": "PFC:095",
+   "text": "Le mot « loin » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 95
+  },
+  {
+   "key": "PFC:096",
+   "text": "Le mot « chantent » s'allume, et son Lumi chante :",
+   "kind": "narration",
+   "day": 96
   },
   {
    "key": "PFF:001",
@@ -310,6 +730,546 @@
    "day": 10
   },
   {
+   "key": "PFF:011",
+   "text": "Ses mots dorment encore. Tu aides Paillette à réveiller le premier ?",
+   "kind": "hook",
+   "day": 11
+  },
+  {
+   "key": "PFF:012",
+   "text": "Qui fait tout ce vacarme ? Tu aides Paillette à le découvrir ?",
+   "kind": "hook",
+   "day": 12
+  },
+  {
+   "key": "PFF:013",
+   "text": "Pour le savoir, il faut lire chaque mot. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 13
+  },
+  {
+   "key": "PFF:014",
+   "text": "Pour la fête, il faut lire le livre de l'été. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 14
+  },
+  {
+   "key": "PFF:015",
+   "text": "Les lanternes de la forêt sont éteintes. Tu aides Paillette à en allumer une ?",
+   "kind": "hook",
+   "day": 15
+  },
+  {
+   "key": "PFF:016",
+   "text": "Vite ! Tu aides Paillette à trouver le Lumi du vent ?",
+   "kind": "hook",
+   "day": 16
+  },
+  {
+   "key": "PFF:017",
+   "text": "Sami le serpent a une drôle d'idée. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 17
+  },
+  {
+   "key": "PFF:018",
+   "text": "Un Lumi dort peut-être tout au fond. Tu aides Paillette à le trouver ?",
+   "kind": "hook",
+   "day": 18
+  },
+  {
+   "key": "PFF:019",
+   "text": "Un tout petit Lumi a froid, lui aussi. Tu aides Paillette à le trouver ?",
+   "kind": "hook",
+   "day": 19
+  },
+  {
+   "key": "PFF:020",
+   "text": "Dans la neige, chaque mot compte. Tu aides Paillette à lire ?",
+   "kind": "hook",
+   "day": 20
+  },
+  {
+   "key": "PFF:021",
+   "text": "Près de ses traces, un Lumi dort. Tu aides Paillette à le trouver ?",
+   "kind": "hook",
+   "day": 21
+  },
+  {
+   "key": "PFF:022",
+   "text": "Loulou s'approche sans bruit. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 22
+  },
+  {
+   "key": "PFF:023",
+   "text": "Attention : Lulu et Loulou, ça se ressemble beaucoup ! Tu aides Paillette à bien écouter ?",
+   "kind": "hook",
+   "day": 23
+  },
+  {
+   "key": "PFF:024",
+   "text": "Loulou a le ventre tout vide. Tu aides Paillette à lire ?",
+   "kind": "hook",
+   "day": 24
+  },
+  {
+   "key": "PFF:025",
+   "text": "Pour lire le panneau de la ferme, il faut lire chaque mot. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 25
+  },
+  {
+   "key": "PFF:026",
+   "text": "Un Lumi vibre quelque part. Tu aides Paillette à le trouver ?",
+   "kind": "hook",
+   "day": 26
+  },
+  {
+   "key": "PFF:027",
+   "text": "Regarde bien, comme Loulou. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 27
+  },
+  {
+   "key": "PFF:028",
+   "text": "Pour le savoir, il faut lire tout le livre. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 28
+  },
+  {
+   "key": "PFF:029",
+   "text": "Plouf ! Quelque chose tombe dans l'eau. Tu aides Paillette à le découvrir ?",
+   "kind": "hook",
+   "day": 29
+  },
+  {
+   "key": "PFF:030",
+   "text": "Papi Ours ferme son livre. Tu aides Paillette à lire la fin ?",
+   "kind": "hook",
+   "day": 30
+  },
+  {
+   "key": "PFF:031",
+   "text": "Un tout petit rat sort de son trou : c'est Ratou ! Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 31
+  },
+  {
+   "key": "PFF:032",
+   "text": "Pour le savoir, il faut lire chaque mot. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 32
+  },
+  {
+   "key": "PFF:033",
+   "text": "Écoute bien le lion. Tu aides Paillette à trouver un Lumi qui ne chante pas ?",
+   "kind": "hook",
+   "day": 33
+  },
+  {
+   "key": "PFF:034",
+   "text": "Ouvre bien les yeux. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 34
+  },
+  {
+   "key": "PFF:035",
+   "text": "Un grand cri va résonner. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 35
+  },
+  {
+   "key": "PFF:036",
+   "text": "Écoute bien ce cri. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 36
+  },
+  {
+   "key": "PFF:037",
+   "text": "Le lion est tout fatigué. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 37
+  },
+  {
+   "key": "PFF:038",
+   "text": "C'est long, très long. Tu aides Paillette à encourager Ratou ?",
+   "kind": "hook",
+   "day": 38
+  },
+  {
+   "key": "PFF:039",
+   "text": "Encore un petit effort ! Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 39
+  },
+  {
+   "key": "PFF:040",
+   "text": "Toute la page brille. Tu aides Paillette à lire la fin ?",
+   "kind": "hook",
+   "day": 40
+  },
+  {
+   "key": "PFF:041",
+   "text": "Il n'y a pas de nom dessous. Tu aides Paillette à trouver qui l'envoie ?",
+   "kind": "hook",
+   "day": 41
+  },
+  {
+   "key": "PFF:042",
+   "text": "C'est un livre des licornes. Tu le lis avec eux ?",
+   "kind": "hook",
+   "day": 42
+  },
+  {
+   "key": "PFF:043",
+   "text": "Écoute bien la chanson de Ratou. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 43
+  },
+  {
+   "key": "PFF:044",
+   "text": "Pacha a mis ses plus beaux habits. Tu aides Paillette à les suivre ?",
+   "kind": "hook",
+   "day": 44
+  },
+  {
+   "key": "PFF:045",
+   "text": "Entre avec eux, sans faire de bruit. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 45
+  },
+  {
+   "key": "PFF:046",
+   "text": "Ouvre grand les yeux. Tu aides Paillette à tout voir ?",
+   "kind": "hook",
+   "day": 46
+  },
+  {
+   "key": "PFF:047",
+   "text": "Ouvre bien tes oreilles. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 47
+  },
+  {
+   "key": "PFF:048",
+   "text": "Chut ! Tu aides Paillette à attendre sans faire de bruit ?",
+   "kind": "hook",
+   "day": 48
+  },
+  {
+   "key": "PFF:049",
+   "text": "Que va faire Ratou, cette fois ? Tu aides Paillette à le savoir ?",
+   "kind": "hook",
+   "day": 49
+  },
+  {
+   "key": "PFF:050",
+   "text": "C'est le dernier soir de l'histoire. Tu le lis avec Paillette ?",
+   "kind": "hook",
+   "day": 50
+  },
+  {
+   "key": "PFF:051",
+   "text": "Il s'appelle Maître Renard. Tu aides Paillette à le suivre ?",
+   "kind": "hook",
+   "day": 51
+  },
+  {
+   "key": "PFF:052",
+   "text": "Le renard a si faim ! Tu aides Paillette à trouver à manger ?",
+   "kind": "hook",
+   "day": 52
+  },
+  {
+   "key": "PFF:053",
+   "text": "Va-t-il les attraper ? Tu aides Paillette à le savoir ?",
+   "kind": "hook",
+   "day": 53
+  },
+  {
+   "key": "PFF:054",
+   "text": "Compte bien ses sauts. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 54
+  },
+  {
+   "key": "PFF:055",
+   "text": "Attention, ça glisse ! Tu aides Paillette à regarder ?",
+   "kind": "hook",
+   "day": 55
+  },
+  {
+   "key": "PFF:056",
+   "text": "C'est un livre des licornes. Tu le lis avec eux ?",
+   "kind": "hook",
+   "day": 56
+  },
+  {
+   "key": "PFF:057",
+   "text": "Écoute bien sa grosse voix. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 57
+  },
+  {
+   "key": "PFF:058",
+   "text": "Est-ce qu'il dit la vérité ? Tu aides Paillette à le savoir ?",
+   "kind": "hook",
+   "day": 58
+  },
+  {
+   "key": "PFF:059",
+   "text": "Le renard a si faim ! Tu aides Paillette à voir ce qu'il va faire ?",
+   "kind": "hook",
+   "day": 59
+  },
+  {
+   "key": "PFF:060",
+   "text": "C'est le dernier soir de l'histoire. Tu goûtes avec Paillette ?",
+   "kind": "hook",
+   "day": 60
+  },
+  {
+   "key": "PFF:061",
+   "text": "Une nouvelle page du Grand Livre s'ouvre. Tu aides Paillette à réveiller ses mots ?",
+   "kind": "hook",
+   "day": 61
+  },
+  {
+   "key": "PFF:062",
+   "text": "Le chêne a une très grosse voix. Tu aides Paillette à l'écouter ?",
+   "kind": "hook",
+   "day": 62
+  },
+  {
+   "key": "PFF:063",
+   "text": "Écoute bien la réponse du roseau. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 63
+  },
+  {
+   "key": "PFF:064",
+   "text": "Il fait beau. Tu aides Paillette à jouer avec eux ?",
+   "kind": "hook",
+   "day": 64
+  },
+  {
+   "key": "PFF:065",
+   "text": "Regarde bien le ciel. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 65
+  },
+  {
+   "key": "PFF:066",
+   "text": "Lève les yeux. Tu aides Paillette à voir ce que c'est ?",
+   "kind": "hook",
+   "day": 66
+  },
+  {
+   "key": "PFF:067",
+   "text": "Tiens-toi bien ! Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 67
+  },
+  {
+   "key": "PFF:068",
+   "text": "Regarde-les bien tous les deux. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 68
+  },
+  {
+   "key": "PFF:069",
+   "text": "Ouvre bien les yeux. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 69
+  },
+  {
+   "key": "PFF:070",
+   "text": "Le village fait la fête. Tu lis le livre avec Paillette ?",
+   "kind": "hook",
+   "day": 70
+  },
+  {
+   "key": "PFF:071",
+   "text": "Ses mots se sont endormis. Tu aides Paillette à réveiller le Lumi de la page ?",
+   "kind": "hook",
+   "day": 71
+  },
+  {
+   "key": "PFF:072",
+   "text": "Une ombre noire passe dans le ciel. Tu aides Paillette à la suivre ?",
+   "kind": "hook",
+   "day": 72
+  },
+  {
+   "key": "PFF:073",
+   "text": "Regarde bien ses plumes. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 73
+  },
+  {
+   "key": "PFF:074",
+   "text": "Lève bien la tête. Tu aides Paillette à le suivre des yeux ?",
+   "kind": "hook",
+   "day": 74
+  },
+  {
+   "key": "PFF:075",
+   "text": "Chut, quelqu'un approche. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 75
+  },
+  {
+   "key": "PFF:076",
+   "text": "Écoute bien ce qu'il va dire. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 76
+  },
+  {
+   "key": "PFF:077",
+   "text": "Il parle tout bas, d'un air gentil. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 77
+  },
+  {
+   "key": "PFF:078",
+   "text": "Bouche tes oreilles si tu veux ! Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 78
+  },
+  {
+   "key": "PFF:079",
+   "text": "Ouvre bien les yeux. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 79
+  },
+  {
+   "key": "PFF:080",
+   "text": "C'est la fin de l'histoire. Tu aides Paillette à la lire jusqu'au bout ?",
+   "kind": "hook",
+   "day": 80
+  },
+  {
+   "key": "PFF:081",
+   "text": "Une histoire de dîner commence. Tu aides Paillette à réveiller le Lumi de la page ?",
+   "kind": "hook",
+   "day": 81
+  },
+  {
+   "key": "PFF:082",
+   "text": "Regarde bien ce qu'il pose sur la nappe. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 82
+  },
+  {
+   "key": "PFF:083",
+   "text": "Écoute bien le bruit de son bec. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 83
+  },
+  {
+   "key": "PFF:084",
+   "text": "Paillette la suit sans bruit. Tu l'aides à lire le livre ?",
+   "kind": "hook",
+   "day": 84
+  },
+  {
+   "key": "PFF:085",
+   "text": "Le renard est ravi. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 85
+  },
+  {
+   "key": "PFF:086",
+   "text": "Le renard a très faim. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 86
+  },
+  {
+   "key": "PFF:087",
+   "text": "Il tourne, il tourne autour. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 87
+  },
+  {
+   "key": "PFF:088",
+   "text": "Il a toujours le ventre vide. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 88
+  },
+  {
+   "key": "PFF:089",
+   "text": "Il réfléchit très fort. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 89
+  },
+  {
+   "key": "PFF:090",
+   "text": "C'est la fin de l'histoire. Tu aides Paillette à la lire jusqu'au bout ?",
+   "kind": "hook",
+   "day": 90
+  },
+  {
+   "key": "PFF:091",
+   "text": "L'eau de l'étang brille au soleil. Tu aides Paillette à réveiller le Lumi de la page ?",
+   "kind": "hook",
+   "day": 91
+  },
+  {
+   "key": "PFF:092",
+   "text": "Elle se met sur la pointe des pattes. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 92
+  },
+  {
+   "key": "PFF:093",
+   "text": "Respire bien fort avec elle. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 93
+  },
+  {
+   "key": "PFF:094",
+   "text": "Sa petite sœur la regarde. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 94
+  },
+  {
+   "key": "PFF:095",
+   "text": "Elle est toute ronde. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 95
+  },
+  {
+   "key": "PFF:096",
+   "text": "Toutes les grenouilles sortent de l'eau. Tu aides Paillette à trouver le Lumi ?",
+   "kind": "hook",
+   "day": 96
+  },
+  {
+   "key": "PFF:097",
+   "text": "Accroche-toi bien ! Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 97
+  },
+  {
+   "key": "PFF:098",
+   "text": "Toute la prairie la regarde. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 98
+  },
+  {
+   "key": "PFF:099",
+   "text": "Pour ranger les pages, il faut lire des mots tout neufs. Tu aides Paillette ?",
+   "kind": "hook",
+   "day": 99
+  },
+  {
+   "key": "PFF:100",
+   "text": "Toutes les histoires attendent. Tu lis le livre avec eux ?",
+   "kind": "hook",
+   "day": 100
+  },
+  {
    "key": "PFK:001",
    "text": "Une page du Grand Livre est tombée dans la prairie : que raconte-t-elle ?",
    "kind": "hook",
@@ -368,6 +1328,546 @@
    "text": "Lili se réveille enfin : peut-elle encore rattraper Lola ?",
    "kind": "hook",
    "day": 10
+  },
+  {
+   "key": "PFK:011",
+   "text": "Une nouvelle page du Grand Livre tombe près de l'étang : quelle histoire raconte-t-elle ?",
+   "kind": "hook",
+   "day": 11
+  },
+  {
+   "key": "PFK:012",
+   "text": "Lulu l'ourson veut lire tranquille sous l'arbre, mais quelqu'un fait beaucoup de bruit !",
+   "kind": "hook",
+   "day": 12
+  },
+  {
+   "key": "PFK:013",
+   "text": "Fifi la fourmi a besoin d'aide : Nina va-t-elle l'aider ?",
+   "kind": "hook",
+   "day": 13
+  },
+  {
+   "key": "PFK:014",
+   "text": "C'est la grande fête de l'été au bord de l'étang : tout le monde vient ?",
+   "kind": "hook",
+   "day": 14
+  },
+  {
+   "key": "PFK:015",
+   "text": "Dans la forêt d'automne, Sami le serpent suit Fifi : où va-t-elle ?",
+   "kind": "hook",
+   "day": 15
+  },
+  {
+   "key": "PFK:016",
+   "text": "Le vent se lève, et de gros nuages arrivent : Fifi aura-t-elle le temps ?",
+   "kind": "hook",
+   "day": 16
+  },
+  {
+   "key": "PFK:017",
+   "text": "Il n'y a plus une seule fleur dans la forêt : que va manger Nina ?",
+   "kind": "hook",
+   "day": 17
+  },
+  {
+   "key": "PFK:018",
+   "text": "Nono le hérisson ramasse des feuilles sèches : que prépare-t-il ?",
+   "kind": "hook",
+   "day": 18
+  },
+  {
+   "key": "PFK:019",
+   "text": "Les premiers flocons tombent sur la forêt : où est passée la chanson de Nina ?",
+   "kind": "hook",
+   "day": 19
+  },
+  {
+   "key": "PFK:020",
+   "text": "Nina a froid et faim : qui va lui ouvrir sa porte ?",
+   "kind": "hook",
+   "day": 20
+  },
+  {
+   "key": "PFK:021",
+   "text": "Dans la forêt pleine de neige, un loup tout maigre cherche à manger.",
+   "kind": "hook",
+   "day": 21
+  },
+  {
+   "key": "PFK:022",
+   "text": "Dans la neige, quelqu'un court après une grosse boule verte : qui est-ce ?",
+   "kind": "hook",
+   "day": 22
+  },
+  {
+   "key": "PFK:023",
+   "text": "Filou parle de sa maison à la ferme, et Loulou ouvre de grands yeux !",
+   "kind": "hook",
+   "day": 23
+  },
+  {
+   "key": "PFK:024",
+   "text": "Filou ramasse le gros chou : qu'en fera-t-on à la ferme ?",
+   "kind": "hook",
+   "day": 24
+  },
+  {
+   "key": "PFK:025",
+   "text": "Filou a une idée pour son nouvel ami : laquelle ?",
+   "kind": "hook",
+   "day": 25
+  },
+  {
+   "key": "PFK:026",
+   "text": "Au bord du chemin, un grand cheval lave un vieux vélo : quelle drôle d'idée !",
+   "kind": "hook",
+   "day": 26
+  },
+  {
+   "key": "PFK:027",
+   "text": "Près de la ferme, Loulou remarque quelque chose de bizarre sur Filou.",
+   "kind": "hook",
+   "day": 27
+  },
+  {
+   "key": "PFK:028",
+   "text": "Filou attend la réponse de Loulou : que va-t-il dire ?",
+   "kind": "hook",
+   "day": 28
+  },
+  {
+   "key": "PFK:029",
+   "text": "Au bord de la rivière, Papa Ours pêche : qui arrive en courant ?",
+   "kind": "hook",
+   "day": 29
+  },
+  {
+   "key": "PFK:030",
+   "text": "La nuit tombe sur la forêt : où dorment Loulou et Filou ?",
+   "kind": "hook",
+   "day": 30
+  },
+  {
+   "key": "PFK:031",
+   "text": "Au bord de la rivière, un grand lion fait la sieste : qui vient le déranger ?",
+   "kind": "hook",
+   "day": 31
+  },
+  {
+   "key": "PFK:032",
+   "text": "Une énorme patte se pose sur Ratou : comment va-t-il s'en sortir ?",
+   "kind": "hook",
+   "day": 32
+  },
+  {
+   "key": "PFK:033",
+   "text": "Le petit Ratou veut aider le grand lion : le lion va-t-il le croire ?",
+   "kind": "hook",
+   "day": 33
+  },
+  {
+   "key": "PFK:034",
+   "text": "Les jours passent dans la jungle : que se cache-t-il entre deux arbres ?",
+   "kind": "hook",
+   "day": 34
+  },
+  {
+   "key": "PFK:035",
+   "text": "Le lion marche, la tête haute : va-t-il voir le filet ?",
+   "kind": "hook",
+   "day": 35
+  },
+  {
+   "key": "PFK:036",
+   "text": "Un grand cri traverse la jungle : qui va oser venir ?",
+   "kind": "hook",
+   "day": 36
+  },
+  {
+   "key": "PFK:037",
+   "text": "Ratou arrive près du filet : que va dire le lion ?",
+   "kind": "hook",
+   "day": 37
+  },
+  {
+   "key": "PFK:038",
+   "text": "Ratou veut sortir le lion du filet : comment faire, quand on est si petit ?",
+   "kind": "hook",
+   "day": 38
+  },
+  {
+   "key": "PFK:039",
+   "text": "Le trou grandit dans le filet : le lion pourra-t-il passer ?",
+   "kind": "hook",
+   "day": 39
+  },
+  {
+   "key": "PFK:040",
+   "text": "Le soleil se couche sur la jungle : où sont le lion et Ratou ?",
+   "kind": "hook",
+   "day": 40
+  },
+  {
+   "key": "PFK:041",
+   "text": "Une lettre est arrivée à la cabane de Ratou le rat : qui l'a écrite ?",
+   "kind": "hook",
+   "day": 41
+  },
+  {
+   "key": "PFK:042",
+   "text": "Avant de partir chez Pacha, Ratou lit un livre à Momo : quelle histoire ?",
+   "kind": "hook",
+   "day": 42
+  },
+  {
+   "key": "PFK:043",
+   "text": "Pacha arrive à la cabane de Ratou : va-t-il aimer le petit repas ?",
+   "kind": "hook",
+   "day": 43
+  },
+  {
+   "key": "PFK:044",
+   "text": "Pacha veut montrer sa maison à Ratou : vont-ils partir ensemble ?",
+   "kind": "hook",
+   "day": 44
+  },
+  {
+   "key": "PFK:045",
+   "text": "Après un long voyage, voici le château : par où les rats vont-ils entrer ?",
+   "kind": "hook",
+   "day": 45
+  },
+  {
+   "key": "PFK:046",
+   "text": "Sur le grand tapis de la cuisine, Pacha prépare une surprise : laquelle ?",
+   "kind": "hook",
+   "day": 46
+  },
+  {
+   "key": "PFK:047",
+   "text": "Quel est ce bruit derrière la porte de la cuisine ?",
+   "kind": "hook",
+   "day": 47
+  },
+  {
+   "key": "PFK:048",
+   "text": "Les deux rats sont bien cachés : la cuisinière va-t-elle les trouver ?",
+   "kind": "hook",
+   "day": 48
+  },
+  {
+   "key": "PFK:049",
+   "text": "Les rats sont revenus au festin, mais voilà encore un bruit !",
+   "kind": "hook",
+   "day": 49
+  },
+  {
+   "key": "PFK:050",
+   "text": "Ratou est rentré au sommet de la montagne : comment se passe son dîner ?",
+   "kind": "hook",
+   "day": 50
+  },
+  {
+   "key": "PFK:051",
+   "text": "Un renard descend de la montagne, le ventre vide : où va-t-il ?",
+   "kind": "hook",
+   "day": 51
+  },
+  {
+   "key": "PFK:052",
+   "text": "Au village, un crocodile en cravate aide Maître Renard : que lui montre-t-il ?",
+   "kind": "hook",
+   "day": 52
+  },
+  {
+   "key": "PFK:053",
+   "text": "Dans un jardin, Maître Renard voit des raisins, tout là-haut !",
+   "kind": "hook",
+   "day": 53
+  },
+  {
+   "key": "PFK:054",
+   "text": "Maître Renard ne veut pas abandonner : comment va-t-il atteindre les raisins ?",
+   "kind": "hook",
+   "day": 54
+  },
+  {
+   "key": "PFK:055",
+   "text": "Maître Renard trouve un vieux seau : va-t-il enfin attraper les raisins ?",
+   "kind": "hook",
+   "day": 55
+  },
+  {
+   "key": "PFK:056",
+   "text": "Maître Renard s'assoit, tout essoufflé : quelle histoire Paillette et Momo lisent-ils ?",
+   "kind": "hook",
+   "day": 56
+  },
+  {
+   "key": "PFK:057",
+   "text": "Maître Renard regarde une dernière fois les raisins : que va-t-il dire ?",
+   "kind": "hook",
+   "day": 57
+  },
+  {
+   "key": "PFK:058",
+   "text": "Dans le village, Maître Renard parle des raisins à tout le monde : que dit-il ?",
+   "kind": "hook",
+   "day": 58
+  },
+  {
+   "key": "PFK:059",
+   "text": "Margot la mouette vole jusqu'à la treille : que rapporte-t-elle au renard ?",
+   "kind": "hook",
+   "day": 59
+  },
+  {
+   "key": "PFK:060",
+   "text": "Le soir, un grain de raisin tombe de la treille : est-il vert ?",
+   "kind": "hook",
+   "day": 60
+  },
+  {
+   "key": "PFK:061",
+   "text": "Au bord de la rivière, qui est le plus grand : le chêne ou le roseau ?",
+   "kind": "hook",
+   "day": 61
+  },
+  {
+   "key": "PFK:062",
+   "text": "Le chêne regarde le petit roseau de haut : que va-t-il lui dire ?",
+   "kind": "hook",
+   "day": 62
+  },
+  {
+   "key": "PFK:063",
+   "text": "Le chêne veut protéger le roseau : le roseau va-t-il accepter ?",
+   "kind": "hook",
+   "day": 63
+  },
+  {
+   "key": "PFK:064",
+   "text": "Les jours sont calmes au bord de la rivière : que font les enfants ?",
+   "kind": "hook",
+   "day": 64
+  },
+  {
+   "key": "PFK:065",
+   "text": "Il fait très chaud, et le ciel devient lourd : que se passe-t-il ?",
+   "kind": "hook",
+   "day": 65
+  },
+  {
+   "key": "PFK:066",
+   "text": "Au bout de la rivière, quelque chose de gros et de noir arrive !",
+   "kind": "hook",
+   "day": 66
+  },
+  {
+   "key": "PFK:067",
+   "text": "Les enfants campent près du chêne, mais le ciel gronde : que va-t-il arriver ?",
+   "kind": "hook",
+   "day": 67
+  },
+  {
+   "key": "PFK:068",
+   "text": "Le vent souffle de plus en plus fort : que font le chêne et le roseau ?",
+   "kind": "hook",
+   "day": 68
+  },
+  {
+   "key": "PFK:069",
+   "text": "Le vent redouble : le grand chêne va-t-il tenir bon ?",
+   "kind": "hook",
+   "day": 69
+  },
+  {
+   "key": "PFK:070",
+   "text": "Le lendemain matin, la tempête est finie : qui est encore debout ?",
+   "kind": "hook",
+   "day": 70
+  },
+  {
+   "key": "PFK:071",
+   "text": "Dans la forêt, une nouvelle page du Grand Livre s'ouvre : qui a si faim ?",
+   "kind": "hook",
+   "day": 71
+  },
+  {
+   "key": "PFK:072",
+   "text": "Au bord de la forêt, il y a une ferme : que voit-on à sa fenêtre ?",
+   "kind": "hook",
+   "day": 72
+  },
+  {
+   "key": "PFK:073",
+   "text": "L'ombre noire se pose sur la fenêtre de la ferme : qui est-ce ?",
+   "kind": "hook",
+   "day": 73
+  },
+  {
+   "key": "PFK:074",
+   "text": "Le corbeau vole avec le fromage : où va-t-il se poser ?",
+   "kind": "hook",
+   "day": 74
+  },
+  {
+   "key": "PFK:075",
+   "text": "Une bonne odeur flotte dans la forêt : qui va trouver le corbeau ?",
+   "kind": "hook",
+   "day": 75
+  },
+  {
+   "key": "PFK:076",
+   "text": "Le renard ne sait pas grimper : comment va-t-il avoir le fromage ?",
+   "kind": "hook",
+   "day": 76
+  },
+  {
+   "key": "PFK:077",
+   "text": "Le renard a encore une idée : que va-t-il demander au corbeau ?",
+   "kind": "hook",
+   "day": 77
+  },
+  {
+   "key": "PFK:078",
+   "text": "Le corbeau veut montrer sa belle voix à toute la forêt !",
+   "kind": "hook",
+   "day": 78
+  },
+  {
+   "key": "PFK:079",
+   "text": "Le corbeau chante, le bec grand ouvert : et son fromage ?",
+   "kind": "hook",
+   "day": 79
+  },
+  {
+   "key": "PFK:080",
+   "text": "Le renard a le fromage : que va faire le corbeau ?",
+   "kind": "hook",
+   "day": 80
+  },
+  {
+   "key": "PFK:081",
+   "text": "Maître Renard a fait un feu dans sa maison : qui va-t-il inviter ?",
+   "kind": "hook",
+   "day": 81
+  },
+  {
+   "key": "PFK:082",
+   "text": "La cigogne arrive chez le renard : que va-t-il lui servir ?",
+   "kind": "hook",
+   "day": 82
+  },
+  {
+   "key": "PFK:083",
+   "text": "La cigogne a un très long bec : peut-elle manger dans un plat ?",
+   "kind": "hook",
+   "day": 83
+  },
+  {
+   "key": "PFK:084",
+   "text": "La cigogne rentre chez elle, le ventre vide : à quoi pense-t-elle ?",
+   "kind": "hook",
+   "day": 84
+  },
+  {
+   "key": "PFK:085",
+   "text": "La cigogne envoie une invitation au renard : que dit-elle ?",
+   "kind": "hook",
+   "day": 85
+  },
+  {
+   "key": "PFK:086",
+   "text": "Chez la cigogne, ça sent très bon : qu'y a-t-il pour dîner ?",
+   "kind": "hook",
+   "day": 86
+  },
+  {
+   "key": "PFK:087",
+   "text": "Le renard a très faim, mais comment manger dans un vase ?",
+   "kind": "hook",
+   "day": 87
+  },
+  {
+   "key": "PFK:088",
+   "text": "La cigogne a fini son dîner : et le renard, que fait-il ?",
+   "kind": "hook",
+   "day": 88
+  },
+  {
+   "key": "PFK:089",
+   "text": "Chez lui, le renard repense au dîner de la cigogne : que comprend-il ?",
+   "kind": "hook",
+   "day": 89
+  },
+  {
+   "key": "PFK:090",
+   "text": "Le lendemain, le renard invite encore la cigogne : que va-t-il servir ?",
+   "kind": "hook",
+   "day": 90
+  },
+  {
+   "key": "PFK:091",
+   "text": "La dernière page s'envole jusqu'à l'étang de la prairie : qui vit là ?",
+   "kind": "hook",
+   "day": 91
+  },
+  {
+   "key": "PFK:092",
+   "text": "La grenouille regarde le bœuf : de quoi rêve-t-elle ?",
+   "kind": "hook",
+   "day": 92
+  },
+  {
+   "key": "PFK:093",
+   "text": "La grenouille a une idée pour devenir aussi grosse que le bœuf !",
+   "kind": "hook",
+   "day": 93
+  },
+  {
+   "key": "PFK:094",
+   "text": "La grenouille a gonflé : est-elle aussi grosse que le bœuf ?",
+   "kind": "hook",
+   "day": 94
+  },
+  {
+   "key": "PFK:095",
+   "text": "La grenouille gonfle encore : cette fois, est-elle assez grosse ?",
+   "kind": "hook",
+   "day": 95
+  },
+  {
+   "key": "PFK:096",
+   "text": "La grenouille est ronde comme un ballon : qui va l'arrêter ?",
+   "kind": "hook",
+   "day": 96
+  },
+  {
+   "key": "PFK:097",
+   "text": "La grenouille a beaucoup trop gonflé : que va-t-il lui arriver ?",
+   "kind": "hook",
+   "day": 97
+  },
+  {
+   "key": "PFK:098",
+   "text": "La grenouille est retombée dans l'étang : comment se sent-elle ?",
+   "kind": "hook",
+   "day": 98
+  },
+  {
+   "key": "PFK:099",
+   "text": "Au château, la reine attend Paillette avec les pages du Grand Livre !",
+   "kind": "hook",
+   "day": 99
+  },
+  {
+   "key": "PFK:100",
+   "text": "Aujourd'hui, Paillette et Momo rangent les dix pages dans le Grand Livre !",
+   "kind": "hook",
+   "day": 100
   },
   {
    "key": "PFN:001",
@@ -430,10 +1930,550 @@
    "day": 10
   },
   {
+   "key": "PFN:011",
+   "text": "C'est l'été. Sur une fleur, Nina la cigale chante toute la journée : cri-cri ! Sur l'étang, Momo a ramé dans sa barque. Et voici Fifi la fourmi, une graine plus grosse qu'elle sur le dos. Paillette hennit pour dire bonjour.",
+   "kind": "narration",
+   "day": 11
+  },
+  {
+   "key": "PFN:012",
+   "text": "Sous l'arbre, contre le vieux mur, Lulu l'ourson a lu trois pages. Mais Nina chante si fort qu'on l'entend jusqu'à la lune ! Lulu se bouche les oreilles. Paillette éternue dans le pollen : atchoum ! Et Fifi porte une graine, puis une autre.",
+   "kind": "narration",
+   "day": 12
+  },
+  {
    "key": "PFN:013",
    "text": "Les Lumis ont besoin d'une phrase pour chanter ensemble. Lili le lièvre la lit tout haut, mot après mot : « Rémi rame sur l'étang. » Momo, lui, mime la phrase : il fait le lama qui rame, avec de grandes oreilles ! Tout le monde rit, et les Lumis, un peu moins timides, répètent la phrase.",
    "kind": "narration",
    "day": 13
+  },
+  {
+   "key": "PFN:013#2",
+   "text": "« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » répond Nina en riant. Sous l'arbre, Lili le lièvre a lu l'affiche de la grande fête de l'été. Momo a mimé Rémi le lama qui danse, avec de grandes oreilles. Paillette rit aux éclats.",
+   "kind": "narration",
+   "day": 13
+  },
+  {
+   "key": "PFN:014",
+   "text": "C'est la fête au bord de l'étang ! Nina chante, et tout le monde danse. Momo le caneton et Rémi rament dans la barque, Lulu lit l'histoire de l'été, et les Lumis filent comme des étoiles filantes. Paillette danse aussi. Mais Fifi, elle, passe avec une graine de plus.",
+   "kind": "narration",
+   "day": 14
+  },
+  {
+   "key": "PFN:015",
+   "text": "C'est l'automne. Les feuilles tombent sur le sol de la forêt. Sami le serpent salue Fifi, qui passe avec ses graines. Elle les range sous une vieille souche, bien au sec. Paillette accroche une lanterne à une branche, pour l'éclairer.",
+   "kind": "narration",
+   "day": 15
+  },
+  {
+   "key": "PFN:016",
+   "text": "Le vent se lève, de gros nuages arrivent. Fifi se dépêche : elle a filé chercher sa dernière graine. Le vent l'emporte dans la crinière de Paillette ! Fifi s'accroche à un fil et rentre juste avant la pluie. Nina, elle, chante le vent.",
+   "kind": "narration",
+   "day": 16
+  },
+  {
+   "key": "PFN:017",
+   "text": "Il n'y a plus de fleurs. Nina a un peu faim, mais elle rit et chante encore. Sami le serpent la mime : il ouvre une bouche immense… et il a sali son nez dans la boue ! Paillette rit. Sur le sentier, de toutes petites traces passent : Fifi travaille.",
+   "kind": "narration",
+   "day": 17
+  },
+  {
+   "key": "PFN:018",
+   "text": "« Fini ! » crie Fifi : sa maison est pleine de graines. Nono le hérisson, un peu timide, prépare son nid pour l'hiver. Les feuilles restent piquées sur ses piquants ! Paillette l'aide à les décrocher. Nina, elle, chante sans rien ranger.",
+   "kind": "narration",
+   "day": 18
+  },
+  {
+   "key": "PFN:019",
+   "text": "Les premiers flocons tombent. Nina grelotte et cherche à manger : rien, plus une graine. Rémi le lama a mal aux pattes dans la neige : Paillette les lui masse. Lulu a relu l'affiche de la fête de l'été, en soupirant.",
+   "kind": "narration",
+   "day": 19
+  },
+  {
+   "key": "PFN:020",
+   "text": "Au carrefour, Nina frappe chez Fifi : « Prête-moi des graines ! » Fifi demande : « Qu'as-tu fait cet été ? » « Je chantais. » Fifi dit non et ferme sa porte. Alors Nina danse dans la neige pour se réchauffer. Paillette la regarde, inquiète. Nono a fini son nid : il dort, roulé sur ses piquants.",
+   "kind": "narration",
+   "day": 20
+  },
+  {
+   "key": "PFN:021",
+   "text": "C'est l'hiver. Loulou le loup est tout maigre : sous la neige, il ne trouve rien. Son ventre gargouille. « Chut, mon chéri ! » lui chuchote Loulou. Momo a marché jusqu'au carrefour et voit ses traces. Paillette frissonne.",
+   "kind": "narration",
+   "day": 21
+  },
+  {
+   "key": "PFN:022",
+   "text": "Un chou tombe de la ferme. Le chou a roulé dans la neige, et un chien tout rond court derrière : c'est Filou ! Il se cogne dans les piquants d'un sapin, tout étourdi. Caché, Loulou regarde son poil brillant. Paillette retient son souffle.",
+   "kind": "narration",
+   "day": 22
+  },
+  {
+   "key": "PFN:023",
+   "text": "« À la ferme, pour manger, j'ai de la soupe chaude, et une niche ! » dit Filou. Loulou en a l'eau à la bouche. Sorti de sa cachette, Lulu l'ourson a roulé sur le chou. « Lulu ! » crie Momo. « Oui ? » répond Loulou. Tout le monde rit, Paillette aussi.",
+   "kind": "narration",
+   "day": 23
+  },
+  {
+   "key": "PFN:024",
+   "text": "Filou renifle le chou : « Le chou est mou, c'est bon dans la soupe ! » Loulou ferme les yeux et rêve d'une soupe fumante, rien que pour lui. Il serait ravi ! Son ventre gargouille si fort que Momo sursaute, encore tout étourdi. Paillette rit tout bas.",
+   "kind": "narration",
+   "day": 24
+  },
+  {
+   "key": "PFN:025",
+   "text": "« Viens chez mon maître : à manger tous les jours ! » C'est l'invitation de Filou, et Loulou est ravi. Nina la cigale est sur le mur de la ferme et écoute. Lulu a lu le panneau, puis il l'a relu : il le tenait à l'envers ! Paillette rit.",
+   "kind": "narration",
+   "day": 25
+  },
+  {
+   "key": "PFN:026",
+   "text": "En route ! Filou trotte devant, Loulou zigzague derrière lui. Au bord du chemin, le cheval a lavé le vélo avec sa langue : beurk ! Loulou a vu Filou lui sourire. Bientôt la soupe ! Paillette les suit en riant.",
+   "kind": "narration",
+   "day": 26
+  },
+  {
+   "key": "PFN:027",
+   "text": "Près de la mare, les grenouilles coassent. Momo a roulé dans la neige en zigzaguant : un vol plané ! Loulou, lui, regarde le cou de Filou : le poil est tout usé. « Ce n'est rien, c'est mon collier. Le jour, on m'attache. » Paillette ouvre de grands yeux.",
+   "kind": "narration",
+   "day": 27
+  },
+  {
+   "key": "PFN:028",
+   "text": "« Attaché ? Alors garde ta soupe, Filou, et ton chou mou et salé servi à la louche ! C'est fini ! » Loulou fait demi-tour et court vers sa forêt. Filou rentre dans sa niche. Au bord de la mare, les grenouilles coassent. Paillette regarde Loulou partir.",
+   "kind": "narration",
+   "day": 28
+  },
+  {
+   "key": "PFN:029",
+   "text": "Loulou a filé en zigzaguant jusqu'à la rivière, maigre mais libre. Papa Ours y pêche, près d'une pirogue. Plouf… loupé ! Papa a loupé tous les poissons, et il éclate de rire. Loulou rit avec lui. Paillette les éclabousse.",
+   "kind": "narration",
+   "day": 29
+  },
+  {
+   "key": "PFN:030",
+   "text": "Le soir, Papi Ours a lu la dernière page et ferme son livre. Assis sur un galet, Loulou chante à la lune : il a faim, mais il est libre. Là-bas, dans sa niche, Filou dort au chaud, son collier au cou. Un pou le chatouille. Chacun sa vie ! Paillette bâille.",
+   "kind": "narration",
+   "day": 30
+  },
+  {
+   "key": "PFN:031",
+   "text": "Près du barrage, un grand lion fait la sieste. Ratou, un tout petit rat, sort de son trou et court tout droit… sur le nez du lion ! Ratou a raté son chemin. Le lion ouvre un œil, et Paillette ne bouge plus.",
+   "kind": "narration",
+   "day": 31
+  },
+  {
+   "key": "PFN:032",
+   "text": "Pof ! La grosse patte du lion se pose sur Ratou, tout étourdi. « Je vais te croquer ! Tu n'es pas plus gros qu'une étiquette ! » Ratou a tiré, tiré : impossible de partir. « Laisse-moi partir ! Un jour, c'est moi qui t'aiderai, promis ! » Paillette se cache les yeux.",
+   "kind": "narration",
+   "day": 32
+  },
+  {
+   "key": "PFN:033",
+   "text": "« Toi, si petit, m'aider ? » Le lion rit si fort que le reflet de la lune danse dans la rivière. Puis il lève sa patte : « Va-t'en ! » Ratou file sur une liane, la tête à l'envers, plus vite que le vent. Paillette souffle.",
+   "kind": "narration",
+   "day": 33
+  },
+  {
+   "key": "PFN:034",
+   "text": "Les jours passent. Chaque matin, Ratou file sur la route du barrage, gourmand de fruits sucrés. Le lion a oublié le petit rat. Mais un soir, entre deux grands arbres, un filet de cordes est caché sous les feuilles. Il attend sans bruit. Paillette frissonne.",
+   "kind": "narration",
+   "day": 34
+  },
+  {
+   "key": "PFN:035",
+   "text": "Le lion traverse le potager de Papi Ours, la tête haute. Crac ! Le filet tombe sur lui ! Plus il tire, plus les cordes serrent. Le lion ! Le lion a mal ! Il rugit, et Paillette tremble.",
+   "kind": "narration",
+   "day": 35
+  },
+  {
+   "key": "PFN:036",
+   "text": "Le cri traverse la jungle. « Un lion a mal ! » crient les singes, et ils s'enfuient. Les oiseaux s'envolent, Julie la loutre plonge derrière un galet, Paillette, timide, recule. Un seul animal court vers le cri, de toutes ses petites pattes : Ratou ! Il en rougit d'effort.",
+   "kind": "narration",
+   "day": 36
+  },
+  {
+   "key": "PFN:037",
+   "text": "Le lion a une joue sur le sol, épuisé. Il ouvre un œil : « Ratou ? Tu es venu ? » « Je l'avais promis ! » Le lion ne rit plus du tout. Julie la loutre, qui jongle avec des galets comme une acrobate, s'arrête net. Paillette sourit.",
+   "kind": "narration",
+   "day": 37
+  },
+  {
+   "key": "PFN:038",
+   "text": "Crr, crr ! De ses petites dents, Ratou ronge une corde, puis une autre. Une averse tombe sur la jungle : il continue. C'est long, mais il ne s'arrête jamais. Enfin, Ratou a tiré le fil : un trou ! Paillette, toute mouillée, hennit de joie.",
+   "kind": "narration",
+   "day": 38
+  },
+  {
+   "key": "PFN:039",
+   "text": "Le trou grandit, grandit. Le lion se glisse dehors et secoue sa crinière : il est libre ! Il dit à Ratou : « Merci, petit ami. J'avais douté de toi, mais c'est fini ! » Paillette leur apporte une mangue.",
+   "kind": "narration",
+   "day": 39
+  },
+  {
+   "key": "PFN:040",
+   "text": "Le soir, le lion remercie encore Ratou. Puis il a dormi sur une dune, tranquille, et Ratou veille dans sa crinière. Le lion a un ami : Ratou, le plus petit de la jungle ! Julie passe en pirogue près du barrage. Paillette sourit : la page est complète.",
+   "kind": "narration",
+   "day": 40
+  },
+  {
+   "key": "PFN:041",
+   "text": "Dans sa cabane de la montagne, Ratou le rat des champs remue sa soupe avec sa louche. Paillette lui apporte une lettre, venue par la rivière en pirogue. Ratou a lu : « Viens dîner chez moi ! » Pas de nom, mais un indice : elle sent le fromage. Ratou devine, ravi : c'est Pacha, son cousin de la ville !",
+   "kind": "narration",
+   "day": 41
+  },
+  {
+   "key": "PFN:042",
+   "text": "Ratou prépare son sac. Momo le caneton est venu lui dire au revoir, et Ratou lui lit un livre : le mouton de Julie est malade, il a une soupe, puis il dort et file sur la dune. L'histoire est douce comme une berceuse : Momo s'endort ! Ratou rougit de plaisir et le couvre doucement. Paillette sourit.",
+   "kind": "narration",
+   "day": 42
+  },
+  {
+   "key": "PFN:043",
+   "text": "Pacha vient chercher son cousin. Ratou lui sert des graines et des prunes de son potager. Puis Ratou a chanté pour Pacha au coin du feu, et l'écho de la montagne répète la chanson. Pacha fait la moue : « Pas de gâteau ? »",
+   "kind": "narration",
+   "day": 43
+  },
+  {
+   "key": "PFN:044",
+   "text": "Le matin, Pacha a un pantalon rayé et lisse ses moustaches : il est très élégant ! « Chez moi, au château, c'est bien mieux, tu verras ! » Ratou met ses sabots, ferme sa cabane, et les deux rats partent ensemble. Momo crie « Au revoir ! », et l'écho répond. Paillette trotte derrière eux.",
+   "kind": "narration",
+   "day": 44
+  },
+  {
+   "key": "PFN:045",
+   "text": "Les deux rats entrent dans la cuisine du château par un petit trou. Partout, des miettes de gâteau et des pelures de mangue ! Pacha saute sur un canapé de velours. Ratou est sur le canapé, et il sursaute : c'est tout mou !",
+   "kind": "narration",
+   "day": 45
+  },
+  {
+   "key": "PFN:046",
+   "text": "Sur le tapis, Pacha pose du fromage, de la crème et une tarte aux fraises. Ratou a vu une tarte, et il n'en revient pas ! Il est curieux de tout : il renifle, il goûte. « Sers-toi, gourmand ! » rit Pacha, et il lui verse une louche de crème. Paillette a l'eau à la bouche.",
+   "kind": "narration",
+   "day": 46
+  },
+  {
+   "key": "PFN:047",
+   "text": "Toc ! Un bruit à la porte : la cuisinière ! Les deux rats courent vers le mur, par un petit chemin que Pacha a creusé. Ratou a couru sur le chemin si vite qu'il laisse une trace de crème. Paillette retient son souffle.",
+   "kind": "narration",
+   "day": 47
+  },
+  {
+   "key": "PFN:048",
+   "text": "Au bout du chemin creusé, sous le buffet, Ratou est caché, tout tremblant. Il entend des pas, puis plus rien : la cuisinière est repartie. Pacha sort le museau et fait un clin d'œil : « Reviens, on continue le festin ! » Ratou, lui, a le cœur qui bat très fort. Paillette aussi.",
+   "kind": "narration",
+   "day": 48
+  },
+  {
+   "key": "PFN:049",
+   "text": "À peine revenus au festin… boum ! Encore un bruit. Cette fois, Ratou dit bonsoir : « Merci, cousin. Moi, j'ai une cabane au sommet de la montagne. Viens demain : chez moi, on mange tranquille ! » Ratou a une cabane, et il y rentre.",
+   "kind": "narration",
+   "day": 49
+  },
+  {
+   "key": "PFN:050",
+   "text": "Dans sa cabane, Ratou a dîné de graines et de prunes, tranquille, sans peur. Il fait une partie de dominos avec Paillette, puis chante une berceuse, et l'écho la chante avec lui. Au château, Pacha mange du gâteau… mais il sursaute au moindre bruit et guette la porte.",
+   "kind": "narration",
+   "day": 50
+  },
+  {
+   "key": "PFN:051",
+   "text": "Au sommet, dans la neige blanche, Maître Renard n'a rien mangé depuis deux jours. Il descend, il escalade les rochers jusqu'au village de la plage. Là, un crabe est sur la table d'un café. Le renard se lèche les babines. Paillette le regarde passer.",
+   "kind": "narration",
+   "day": 51
+  },
+  {
+   "key": "PFN:052",
+   "text": "Au village, le crocodile a une cravate à pois : il est très élégant, et il est drôle ! Il tient une invitation pour la fête et montre au renard le chemin du marché. Maître Renard court, court… Le marché est fermé ! Plus une miette. Paillette a de la peine pour lui.",
+   "kind": "narration",
+   "day": 52
+  },
+  {
+   "key": "PFN:053",
+   "text": "Sous une treille, le petit chat dort sur le tapis. Le renard passe sur la pointe des pieds. Là-haut pendent des grappes violettes. Il saute… Le renard a raté ! Le chat sursaute, puis se rendort.",
+   "kind": "narration",
+   "day": 53
+  },
+  {
+   "key": "PFN:054",
+   "text": "Il est dans le jardin, et il saute encore : une fois, deux fois, trois fois ! Raté. Les lapins sont dans la cabane du jardin, en pleine partie de cartes. « Je peux emprunter votre échelle ? » demande le renard. Les lapins ont peur : ils filent sous les lits ! Paillette soupire.",
+   "kind": "narration",
+   "day": 54
+  },
+  {
+   "key": "PFN:055",
+   "text": "Le renard pose le seau sous la treille et grimpe dessus. Mais le seau est mouillé : il glisse, et le renard atterrit sur le dos, boum ! Il se masse les fesses : « C'est trop dur ! » Sur un canapé, trois souris rient : « C'est drôle ! » Paillette, elle, ne rit pas.",
+   "kind": "narration",
+   "day": 55
+  },
+  {
+   "key": "PFN:056",
+   "text": "Le renard s'assoit à l'ombre, tout essoufflé. Près de lui, Paillette et Momo lisent un livre : toc, toc, toc, c'est le loup chez les petits lapins ! Il veut juste du sucre, et ils font un festin ensemble. Le ventre du renard gargouille très fort.",
+   "kind": "narration",
+   "day": 56
+  },
+  {
+   "key": "PFN:057",
+   "text": "Le renard lève le nez vers la treille et dit très fort : « Ils sont trop verts ! » Puis il s'en va au galop vers le port. Un tigre au grand gant colle des étiquettes sur des caisses. Le renard est parti.",
+   "kind": "narration",
+   "day": 57
+  },
+  {
+   "key": "PFN:058",
+   "text": "Au carrefour du marché, entre les mangues, le renard répète à tout le monde : « Ces raisins ne valent rien ! » Le crocodile lui propose une échelle. Le renard a dit non. Paillette mène l'enquête : qui dit vrai ?",
+   "kind": "narration",
+   "day": 58
+  },
+  {
+   "key": "PFN:059",
+   "text": "Margot la mouette rapporte une grappe de la treille. Le renard a l'eau à la bouche, mais il refuse et dit : « Pas pour moi ! » Tut, tut ! La voiture noire du roi klaxonne, et le renard se cogne au mur. Paillette rit.",
+   "kind": "narration",
+   "day": 59
+  },
+  {
+   "key": "PFN:060",
+   "text": "Le soir, un grain tombe de la treille, juste devant Paillette. Elle le goûte : il est tout sucré ! Le renard a dit « trop verts, pas mûrs », mais ce n'était pas vrai. Au loin, un klaxon : le crocodile part à la fête avec son invitation. Margot s'inquiète : le renard a toujours faim.",
+   "kind": "narration",
+   "day": 60
+  },
+  {
+   "key": "PFN:061",
+   "text": "Paillette, curieuse, suit Biquette la chèvre jusqu'à la fête. Au bord de la rivière, un chêne immense touche presque le ciel. À ses pieds pousse un roseau, mince comme un fil. Biquette éternue à cause du pollen, puis elle bêle : « Que le chêne est grand ! »",
+   "kind": "narration",
+   "day": 61
+  },
+  {
+   "key": "PFN:062",
+   "text": "« Pauvre roseau ! dit le chêne. Un oiseau se pose sur toi, et tu plies. Moi, j'ai une tête de roi, et mes feuilles sont ma cape ! » Dessous, Papa Canard, le père de Momo, fait sauter une crêpe, qui atterrit sur sa tête. Le roseau rougit, mais il ne dit rien.",
+   "kind": "narration",
+   "day": 62
+  },
+  {
+   "key": "PFN:063",
+   "text": "Le chêne est fier : « Viens pousser à mes pieds, je te protégerai du vent ! » Sur le roseau, une goutte d'eau brille comme une belle perle. « Merci, répond le roseau. Je plie, mais je ne casse pas. » Là-haut, un écureuil croque un gland, et Paillette écoute.",
+   "kind": "narration",
+   "day": 63
+  },
+  {
+   "key": "PFN:064",
+   "text": "Les jours passent, tout calmes. Les enfants pique-niquent à l'ombre du chêne et font une partie de ballon. Une petite fille a une pelle et une balle : elle va à la mer. Le roseau danse au soleil : c'est la cachette de Momo. Le lendemain soir, une étoile filante passe : Paillette fait un vœu.",
+   "kind": "narration",
+   "day": 64
+  },
+  {
+   "key": "PFN:065",
+   "text": "Aujourd'hui, il fait très chaud. Le chêne a chaud, le roseau a soif. Zaza l'autruche galope vers la rivière et saute sur une auto jaune : tut, le klaxon ! Puis plus rien. Le ciel devient lourd, et les oiseaux se taisent. Paillette lève la tête.",
+   "kind": "narration",
+   "day": 65
+  },
+  {
+   "key": "PFN:066",
+   "text": "La taupe a chaud : elle sort de son trou et saute dans la mare pour se rafraîchir. Plouf ! Elle éclabousse le roseau. Dans l'eau, Paillette voit un reflet tout noir. Elle lève la tête : de gros nuages noirs arrivent du bout de la rivière ! Le roseau frissonne. Le chêne, lui, rit.",
+   "kind": "narration",
+   "day": 66
+  },
+  {
+   "key": "PFN:067",
+   "text": "Les enfants campent près du chêne. Leur berceuse s'arrête net : le vent arrive ! C'est la tempête. Un serpent entre dans la tente pour se mettre à l'abri. Paillette s'inquiète pour le petit roseau.",
+   "kind": "narration",
+   "day": 67
+  },
+  {
+   "key": "PFN:068",
+   "text": "Le vent souffle sur la tente, une averse tombe, et les enfants qui campent ont froid : ils se blottissent contre Paillette. Le vent souffle sur le chêne. Le roseau plie, plie jusqu'à l'eau. Le chêne, lui, ne plie pas : il résiste, il résiste…",
+   "kind": "narration",
+   "day": 68
+  },
+  {
+   "key": "PFN:069",
+   "text": "Le vent souffle encore plus fort. Crac ! Le grand chêne, si fier, se couche dans l'herbe, ses racines en l'air. Le chêne est par terre. Puis, d'un coup, le vent est parti. Le roseau est toujours là. Dans la tente, un enfant fait semblant de dormir et chuchote : « Il est tombé ! »",
+   "kind": "narration",
+   "day": 69
+  },
+  {
+   "key": "PFN:070",
+   "text": "Le lendemain, tout est calme. Le roseau se relève. Près du chêne couché, un petit gland a germé. Les bateaux à voile rentrent au port, et le village fait un festin : Biquette bêle, le roi arrive en voiture. Paillette s'approche du roseau sur la pointe des pieds.",
+   "kind": "narration",
+   "day": 70
+  },
+  {
+   "key": "PFN:071",
+   "text": "Paillette campe dans la forêt. Une page du Grand Livre l'accueille avec une histoire : voici Maître Renard ! Depuis l'histoire des raisins, il n'a rien croqué. Son ventre gargouille. Il cherche à manger sous chaque feuille : « J'ai faim, si faim ! »",
+   "kind": "narration",
+   "day": 71
+  },
+  {
+   "key": "PFN:072",
+   "text": "Paillette galope jusqu'à une ferme, au bord de la forêt. Dans la cour, une chèvre bêle près du jet d'eau. À la fenêtre, un gros fromage se rafraîchit. Paillette voit son reflet dans la vitre. Soudain, une ombre noire passe, très vite ! Et le renard ? Il a très faim.",
+   "kind": "narration",
+   "day": 72
+  },
+  {
+   "key": "PFN:073",
+   "text": "Comme dans un conte, l'ombre noire se pose sur la fenêtre : c'est un corbeau, beau et tout noir. Il prend le fromage dans son bec. L'emprunter ? Non, le garder ! Et il s'envole au-dessus du jet d'eau. Paillette n'en revient pas.",
+   "kind": "narration",
+   "day": 73
+  },
+  {
+   "key": "PFN:074",
+   "text": "Le corbeau navigue dans le ciel, ses ailes grandes ouvertes, comme un bateau à voile qui rentre au port. Il atterrit et se pose au sommet d'un grand arbre. Le corbeau est sur une branche, le fromage dans le bec. Paillette, tout en bas, lève la tête : c'est si haut !",
+   "kind": "narration",
+   "day": 74
+  },
+  {
+   "key": "PFN:075",
+   "text": "Les abeilles bourdonnent, et une odeur de fromage chatouille le museau du renard : un indice ! Il mène l'enquête sur la pointe des pieds jusqu'au grand arbre. Il ne sait pas l'escalader. Il lève le nez et voit l'oiseau, tout en haut. Paillette se cache.",
+   "kind": "narration",
+   "day": 75
+  },
+  {
+   "key": "PFN:076",
+   "text": "Voici le chapitre le plus malin du conte. Le renard s'assoit, élégant comme un prince, et lui dit : « Bonjour, Monsieur du Corbeau ! Que vous êtes joli ! Quel bel oiseau ! » Le corbeau gonfle ses plumes. Une mouche bourdonne. Paillette, cachée, ouvre de grands yeux.",
+   "kind": "narration",
+   "day": 76
+  },
+  {
+   "key": "PFN:077",
+   "text": "« Votre voix doit être aussi douce que vos plumes : vous êtes le roi de la forêt ! Chante, bel oiseau ! » demande le renard. Le corbeau gonfle ses plumes comme une voile. Il fond, tout content, comme une glace au soleil. Paillette s'inquiète : et le fromage ?",
+   "kind": "narration",
+   "day": 77
+  },
+  {
+   "key": "PFN:078",
+   "text": "Le corbeau, tout fier, veut montrer sa belle voix. Il ouvre un large bec : « Croa ! Croa ! » Sa voix est acide comme un citron ! Au loin, une pie applaudit pour rire. Paillette, dans sa cachette, sursaute et se bouche les oreilles. Le corbeau chante, chante… mais il a oublié une chose.",
+   "kind": "narration",
+   "day": 78
+  },
+  {
+   "key": "PFN:079",
+   "text": "Le fromage chute du bec, comme un livre qui glisse d'une étagère ! Le renard l'attrape au vol et le croque. Miam, il fond sur sa langue ! Le renard a le fromage ! Il remercie le corbeau en riant. Paillette reste bouche bée.",
+   "kind": "narration",
+   "day": 79
+  },
+  {
+   "key": "PFN:080",
+   "text": "Le renard fait un clin d'œil : « Merci pour le concert… et pour le fromage ! » Fin du chapitre : il s'en va. Le corbeau a perdu son fromage. Il frissonne, tout honteux, et crie d'une voix acide : « On ne m'y prendra plus ! » Paillette lui fait un câlin.",
+   "kind": "narration",
+   "day": 80
+  },
+  {
+   "key": "PFN:081",
+   "text": "Une nouvelle page s'ouvre dans la chambre des peluches. Revoici Maître Renard ! Il a fait un feu dans sa maison, et les étincelles dansent. Les peluches qui frissonnent se blottissent près du feu. Le renard invite la cigogne à dîner. Paillette se demande pourquoi il sourit.",
+   "kind": "narration",
+   "day": 81
+  },
+  {
+   "key": "PFN:082",
+   "text": "Le renard accueille la cigogne. Il jongle avec ses cuillères et suit sa recette : une soupe claire, un peu acide. Il la sert dans un plat, un plat tout plat ! « À table, nous allons dîner ! » Paillette et Momo regardent par la fenêtre.",
+   "kind": "narration",
+   "day": 82
+  },
+  {
+   "key": "PFN:083",
+   "text": "Toc, toc ! Le long bec de la cigogne tape le plat : elle ne peut rien manger. Trois petits pois naviguent dans la soupe. Le renard, gourmand, lape tout, sans laisser une trace. Puis il s'ennuie et bâille. La cigogne fait semblant de sourire. Paillette fronce les sourcils : c'est un indice !",
+   "kind": "narration",
+   "day": 83
+  },
+  {
+   "key": "PFN:084",
+   "text": "La cigogne rentre chez elle, le ventre vide. Elle ne s'ennuie pas : elle réfléchit. Sur son étagère, elle est la gardienne de grands vases, chacun avec son étiquette. Elle ouvre un vieux conte et frissonne de joie : elle a une idée ! Paillette mène l'enquête : quelle idée ?",
+   "kind": "narration",
+   "day": 84
+  },
+  {
+   "key": "PFN:085",
+   "text": "La cigogne envoie une invitation : « Lundi, viens dîner chez moi ! » Le renard danse comme à un bal et met sa cape à l'envers, des étincelles plein les yeux. Lundi, il va chez elle. Paillette et Momo, curieux, le suivent.",
+   "kind": "narration",
+   "day": 85
+  },
+  {
+   "key": "PFN:086",
+   "text": "La cigogne accueille le renard. Sa recette est un festin magnifique, qui fond sur la langue ! Mais elle sert le repas dans un vase au long cou. Elle y plonge son bec : miam ! Le renard, lui, regarde le vase, la bouche ouverte.",
+   "kind": "narration",
+   "day": 86
+  },
+  {
+   "key": "PFN:087",
+   "text": "Le renard galope autour du vase et jongle avec. Rien ! Il pousse son museau dedans : coincé ! Le nez du renard est trop gros. Il tire… plop ! Il se masse le nez. La cigogne fait semblant de ne rien voir et mange tout : elle mérite une médaille. Paillette pouffe.",
+   "kind": "narration",
+   "day": 87
+  },
+  {
+   "key": "PFN:088",
+   "text": "Le renard se tortille, le ventre vide. Il rentre chez lui, la queue basse et la cape de travers. Près d'une ruche, les abeilles pleines de pollen bourdonnent comme si elles riaient. Paillette le regarde partir.",
+   "kind": "narration",
+   "day": 88
+  },
+  {
+   "key": "PFN:089",
+   "text": "Dans son potager, le renard s'arrose le museau pour se rafraîchir. Il se creuse la tête : le plat tout plat, le bec qui faisait toc, toc… La cigogne lui a joué le même tour ! Il mime le long bec. Le renard est tout rouge. Près de la ruche, Paillette sourit.",
+   "kind": "narration",
+   "day": 89
+  },
+  {
+   "key": "PFN:090",
+   "text": "Le lendemain, le renard emprunte un vase sur l'étagère de la cigogne. Sur une nappe magnifique, avec des fleurs de la jardinière et du miel de la ruche, il pose un plat et un vase. Le renard a compris : chacun mange à sa façon. La cigogne le remercie, et Paillette se blottit contre Momo.",
+   "kind": "narration",
+   "day": 90
+  },
+  {
+   "key": "PFN:091",
+   "text": "La dernière page navigue sur l'étang comme une barque. Une petite grenouille en saute et coasse. Elle regarde un bœuf qui broute dans le pré : il est immense ! Près de lui, Paillette et la cuisinière, une recette à la main, ont l'air toutes petites.",
+   "kind": "narration",
+   "day": 91
+  },
+  {
+   "key": "PFN:092",
+   "text": "« Moi aussi, je veux être grande comme lui ! » La grenouille escalade une pierre, tremble… et renverse le seau de la jardinière, qui arrose Paillette : plouf ! Elle veut être grande comme le bœuf, si grande qu'elle toucherait le ciel.",
+   "kind": "narration",
+   "day": 92
+  },
+  {
+   "key": "PFN:093",
+   "text": "La grenouille prend une grande inspiration. Elle gonfle ses joues, son ventre, son dos ! Le bœuf, un bandage à la patte et une médaille au cou, la regarde sans comprendre. La jardinière en renverse presque son panier. Elle gonfle, gonfle… Paillette retient son souffle.",
+   "kind": "narration",
+   "day": 93
+  },
+  {
+   "key": "PFN:094",
+   "text": "« Regarde, ma sœur ! Suis-je grosse comme le bœuf ? » Sa petite sœur, qui joue une partie de saute-mouton, reste immobile, puis répond : « Non. » Paillette prend une photo magnifique, clic ! Le bœuf, avec son bandage, mâche tranquillement.",
+   "kind": "narration",
+   "day": 94
+  },
+  {
+   "key": "PFN:095",
+   "text": "« Et maintenant ? » Sa sœur remue la tête : « Non, pas du tout ! » Alors la grenouille gonfle encore. Au loin, le bœuf s'ennuie, immobile, son bandage à la patte. Paillette s'inquiète : ça ne peut pas durer !",
+   "kind": "narration",
+   "day": 95
+  },
+  {
+   "key": "PFN:096",
+   "text": "Les grenouilles de l'étang chantent pour l'arrêter : « Arrête ! » Mais elle gonfle, gonfle, ronde comme un ballon. La cuisinière renverse son panier, les libellules tourbillonnent comme au bal, et le bœuf en perd sa médaille. Paillette se cache les yeux.",
+   "kind": "narration",
+   "day": 96
+  },
+  {
+   "key": "PFN:097",
+   "text": "Pfffuit ! L'air sort d'un coup. La grenouille se dégonfle, file comme un ballon et tourbillonne : elle vole dans le ciel ! Puis plouf, elle retombe dans l'étang, plate comme une enveloppe. Une averse arrose la cuisinière. Sa sœur remue la patte : ouf, elle va bien !",
+   "kind": "narration",
+   "day": 97
+  },
+  {
+   "key": "PFN:098",
+   "text": "La grenouille sort de l'eau dans un petit jet d'eau. Elle a retrouvé sa taille et remue ses pattes, toute légère. Le bœuf lui fait un clin d'œil. Lili le lièvre et Lola la tortue, la gagnante de l'anneau, applaudissent. Elle est petite, et c'est bien ! Paillette rapporte la page.",
+   "kind": "narration",
+   "day": 98
+  },
+  {
+   "key": "PFN:099",
+   "text": "Paillette arrive au château avec l'enveloppe des pages rapportées. La reine, en robe de bal, gardienne du Grand Livre, lance un défi : pour les ranger, il faut lire des mots tout neufs. Paillette reste immobile… Elle a lu tant d'histoires qu'elle mélange tous ses mots de licorne ! Elle se tourne vers toi.",
+   "kind": "narration",
+   "day": 99
+  },
+  {
+   "key": "PFN:100",
+   "text": "La reine, gardienne du Grand Livre, ouvre l'enveloppe. Momo place les pages rapportées dans le livre. Une lumière jaillit, pleine d'étincelles ! Les Lumis tourbillonnent, et chaque chapitre brille : Lili et Lola, le corbeau, la cigogne, la grenouille… C'est toi qui as relevé le défi avec Paillette !",
+   "kind": "narration",
+   "day": 100
   },
   {
    "key": "PFQ:001",
@@ -482,6 +2522,534 @@
    "text": "Pourquoi Lola a-t-elle gagné ?",
    "kind": "question",
    "day": 10
+  },
+  {
+   "key": "PFQ:011",
+   "text": "Que fait Nina toute la journée ?",
+   "kind": "question",
+   "day": 11
+  },
+  {
+   "key": "PFQ:012",
+   "text": "Pourquoi Lulu se bouche-t-il les oreilles ?",
+   "kind": "question",
+   "day": 12
+  },
+  {
+   "key": "PFQ:013",
+   "text": "Que répond Nina à Fifi ?",
+   "kind": "question",
+   "day": 13
+  },
+  {
+   "key": "PFQ:014",
+   "text": "Qui travaille pendant la fête ?",
+   "kind": "question",
+   "day": 14
+  },
+  {
+   "key": "PFQ:015",
+   "text": "Où Fifi range-t-elle ses graines ?",
+   "kind": "question",
+   "day": 15
+  },
+  {
+   "key": "PFQ:016",
+   "text": "Pourquoi Fifi se dépêche-t-elle ?",
+   "kind": "question",
+   "day": 16
+  },
+  {
+   "key": "PFQ:017",
+   "text": "Qui Sami imite-t-il ?",
+   "kind": "question",
+   "day": 17
+  },
+  {
+   "key": "PFQ:018",
+   "text": "Pourquoi Nono prépare-t-il son nid ?",
+   "kind": "question",
+   "day": 18
+  },
+  {
+   "key": "PFQ:019",
+   "text": "Pourquoi Nina cherche-t-elle à manger ?",
+   "kind": "question",
+   "day": 19
+  },
+  {
+   "key": "PFQ:020",
+   "text": "Pourquoi Fifi ne prête-t-elle pas ses graines ?",
+   "kind": "question",
+   "day": 20
+  },
+  {
+   "key": "PFQ:021",
+   "text": "Pourquoi Loulou est-il si maigre ?",
+   "kind": "question",
+   "day": 21
+  },
+  {
+   "key": "PFQ:022",
+   "text": "Qui court après le chou ?",
+   "kind": "question",
+   "day": 22
+  },
+  {
+   "key": "PFQ:023",
+   "text": "Qu'a Filou pour manger ?",
+   "kind": "question",
+   "day": 23
+  },
+  {
+   "key": "PFQ:024",
+   "text": "Pourquoi Loulou rêve-t-il de soupe ?",
+   "kind": "question",
+   "day": 24
+  },
+  {
+   "key": "PFQ:025",
+   "text": "Où Filou invite-t-il Loulou ?",
+   "kind": "question",
+   "day": 25
+  },
+  {
+   "key": "PFQ:026",
+   "text": "Pourquoi Loulou suit-il Filou ?",
+   "kind": "question",
+   "day": 26
+  },
+  {
+   "key": "PFQ:027",
+   "text": "Pourquoi le poil de Filou est-il usé ?",
+   "kind": "question",
+   "day": 27
+  },
+  {
+   "key": "PFQ:028",
+   "text": "Que choisit Loulou ?",
+   "kind": "question",
+   "day": 28
+  },
+  {
+   "key": "PFQ:029",
+   "text": "Où court Loulou ?",
+   "kind": "question",
+   "day": 29
+  },
+  {
+   "key": "PFQ:030",
+   "text": "Qui dort au chaud ?",
+   "kind": "question",
+   "day": 30
+  },
+  {
+   "key": "PFQ:031",
+   "text": "Sur quoi Ratou court-il ?",
+   "kind": "question",
+   "day": 31
+  },
+  {
+   "key": "PFQ:032",
+   "text": "Que promet Ratou au lion ?",
+   "kind": "question",
+   "day": 32
+  },
+  {
+   "key": "PFQ:033",
+   "text": "Pourquoi le lion rit-il ?",
+   "kind": "question",
+   "day": 33
+  },
+  {
+   "key": "PFQ:034",
+   "text": "Qu'y a-t-il entre les deux arbres ?",
+   "kind": "question",
+   "day": 34
+  },
+  {
+   "key": "PFQ:035",
+   "text": "Pourquoi le lion ne peut-il pas sortir ?",
+   "kind": "question",
+   "day": 35
+  },
+  {
+   "key": "PFQ:036",
+   "text": "Pourquoi Ratou court-il vers le lion ?",
+   "kind": "question",
+   "day": 36
+  },
+  {
+   "key": "PFQ:037",
+   "text": "Pourquoi le lion ne rit-il plus ?",
+   "kind": "question",
+   "day": 37
+  },
+  {
+   "key": "PFQ:038",
+   "text": "Avec quoi Ratou coupe-t-il les cordes ?",
+   "kind": "question",
+   "day": 38
+  },
+  {
+   "key": "PFQ:039",
+   "text": "Que dit le lion à Ratou ?",
+   "kind": "question",
+   "day": 39
+  },
+  {
+   "key": "PFQ:040",
+   "text": "Pourquoi le lion a-t-il dormi tranquille ?",
+   "kind": "question",
+   "day": 40
+  },
+  {
+   "key": "PFQ:041",
+   "text": "Comment Ratou devine-t-il qui a écrit ?",
+   "kind": "question",
+   "day": 41
+  },
+  {
+   "key": "PFQ:042",
+   "text": "Pourquoi Momo s'endort-il ?",
+   "kind": "question",
+   "day": 42
+  },
+  {
+   "key": "PFQ:043",
+   "text": "Pourquoi Pacha fait-il la moue ?",
+   "kind": "question",
+   "day": 43
+  },
+  {
+   "key": "PFQ:044",
+   "text": "Pourquoi les deux rats partent-ils ?",
+   "kind": "question",
+   "day": 44
+  },
+  {
+   "key": "PFQ:045",
+   "text": "Où entrent les deux rats ?",
+   "kind": "question",
+   "day": 45
+  },
+  {
+   "key": "PFQ:046",
+   "text": "Qu'y a-t-il sur le tapis ?",
+   "kind": "question",
+   "day": 46
+  },
+  {
+   "key": "PFQ:047",
+   "text": "Pourquoi les rats courent-ils ?",
+   "kind": "question",
+   "day": 47
+  },
+  {
+   "key": "PFQ:048",
+   "text": "Où les rats se cachent-ils ?",
+   "kind": "question",
+   "day": 48
+  },
+  {
+   "key": "PFQ:049",
+   "text": "Pourquoi Ratou rentre-t-il chez lui ?",
+   "kind": "question",
+   "day": 49
+  },
+  {
+   "key": "PFQ:050",
+   "text": "Pourquoi Pacha guette-t-il la porte ?",
+   "kind": "question",
+   "day": 50
+  },
+  {
+   "key": "PFQ:051",
+   "text": "Pourquoi le renard descend-il ?",
+   "kind": "question",
+   "day": 51
+  },
+  {
+   "key": "PFQ:052",
+   "text": "Qui montre le chemin au renard ?",
+   "kind": "question",
+   "day": 52
+  },
+  {
+   "key": "PFQ:053",
+   "text": "Que voit le renard sous la treille ?",
+   "kind": "question",
+   "day": 53
+  },
+  {
+   "key": "PFQ:054",
+   "text": "Pourquoi les lapins filent-ils sous les lits ?",
+   "kind": "question",
+   "day": 54
+  },
+  {
+   "key": "PFQ:055",
+   "text": "Pourquoi le renard glisse-t-il ?",
+   "kind": "question",
+   "day": 55
+  },
+  {
+   "key": "PFQ:056",
+   "text": "Pourquoi le ventre du renard gargouille-t-il ?",
+   "kind": "question",
+   "day": 56
+  },
+  {
+   "key": "PFQ:057",
+   "text": "Que dit le renard des raisins ?",
+   "kind": "question",
+   "day": 57
+  },
+  {
+   "key": "PFQ:058",
+   "text": "À qui le renard parle-t-il des raisins ?",
+   "kind": "question",
+   "day": 58
+  },
+  {
+   "key": "PFQ:059",
+   "text": "Pourquoi le renard refuse-t-il la grappe ?",
+   "kind": "question",
+   "day": 59
+  },
+  {
+   "key": "PFQ:060",
+   "text": "Les raisins étaient-ils verts ?",
+   "kind": "question",
+   "day": 60
+  },
+  {
+   "key": "PFQ:061",
+   "text": "Qui est le plus grand ?",
+   "kind": "question",
+   "day": 61
+  },
+  {
+   "key": "PFQ:062",
+   "text": "Que pense le chêne du roseau ?",
+   "kind": "question",
+   "day": 62
+  },
+  {
+   "key": "PFQ:063",
+   "text": "Où le chêne veut-il que le roseau pousse ?",
+   "kind": "question",
+   "day": 63
+  },
+  {
+   "key": "PFQ:064",
+   "text": "Que font les enfants sous le chêne ?",
+   "kind": "question",
+   "day": 64
+  },
+  {
+   "key": "PFQ:065",
+   "text": "Pourquoi les oiseaux se taisent-ils ?",
+   "kind": "question",
+   "day": 65
+  },
+  {
+   "key": "PFQ:066",
+   "text": "Qu'est-ce qui arrive au bout de la rivière ?",
+   "kind": "question",
+   "day": 66
+  },
+  {
+   "key": "PFQ:067",
+   "text": "Pourquoi le serpent entre-t-il dans la tente ?",
+   "kind": "question",
+   "day": 67
+  },
+  {
+   "key": "PFQ:068",
+   "text": "Que fait le roseau dans le vent ?",
+   "kind": "question",
+   "day": 68
+  },
+  {
+   "key": "PFQ:069",
+   "text": "Pourquoi le chêne tombe-t-il ?",
+   "kind": "question",
+   "day": 69
+  },
+  {
+   "key": "PFQ:070",
+   "text": "Qui est encore debout ?",
+   "kind": "question",
+   "day": 70
+  },
+  {
+   "key": "PFQ:071",
+   "text": "Pourquoi le renard cherche-t-il à manger ?",
+   "kind": "question",
+   "day": 71
+  },
+  {
+   "key": "PFQ:072",
+   "text": "Qu'y a-t-il à la fenêtre ?",
+   "kind": "question",
+   "day": 72
+  },
+  {
+   "key": "PFQ:073",
+   "text": "Qui prend le fromage ?",
+   "kind": "question",
+   "day": 73
+  },
+  {
+   "key": "PFQ:074",
+   "text": "Pourquoi le corbeau se pose-t-il si haut ?",
+   "kind": "question",
+   "day": 74
+  },
+  {
+   "key": "PFQ:075",
+   "text": "Comment le renard trouve-t-il le corbeau ?",
+   "kind": "question",
+   "day": 75
+  },
+  {
+   "key": "PFQ:076",
+   "text": "Que dit le renard au corbeau ?",
+   "kind": "question",
+   "day": 76
+  },
+  {
+   "key": "PFQ:077",
+   "text": "Que demande le renard ?",
+   "kind": "question",
+   "day": 77
+  },
+  {
+   "key": "PFQ:078",
+   "text": "Pourquoi le corbeau ouvre-t-il le bec ?",
+   "kind": "question",
+   "day": 78
+  },
+  {
+   "key": "PFQ:079",
+   "text": "Pourquoi le fromage chute-t-il ?",
+   "kind": "question",
+   "day": 79
+  },
+  {
+   "key": "PFQ:080",
+   "text": "Pourquoi le corbeau est-il honteux ?",
+   "kind": "question",
+   "day": 80
+  },
+  {
+   "key": "PFQ:081",
+   "text": "Qui le renard invite-t-il ?",
+   "kind": "question",
+   "day": 81
+  },
+  {
+   "key": "PFQ:082",
+   "text": "Dans quoi le renard sert-il la soupe ?",
+   "kind": "question",
+   "day": 82
+  },
+  {
+   "key": "PFQ:083",
+   "text": "La cigogne a-t-elle mangé la soupe ?",
+   "kind": "question",
+   "day": 83
+  },
+  {
+   "key": "PFQ:084",
+   "text": "Pourquoi la cigogne a-t-elle le ventre vide ?",
+   "kind": "question",
+   "day": 84
+  },
+  {
+   "key": "PFQ:085",
+   "text": "Quand le renard va-t-il dîner chez la cigogne ?",
+   "kind": "question",
+   "day": 85
+  },
+  {
+   "key": "PFQ:086",
+   "text": "Dans quoi la cigogne sert-elle le repas ?",
+   "kind": "question",
+   "day": 86
+  },
+  {
+   "key": "PFQ:087",
+   "text": "Pourquoi le renard ne mange-t-il pas ?",
+   "kind": "question",
+   "day": 87
+  },
+  {
+   "key": "PFQ:088",
+   "text": "Comment rentre le renard ?",
+   "kind": "question",
+   "day": 88
+  },
+  {
+   "key": "PFQ:089",
+   "text": "Pourquoi le renard est-il tout rouge ?",
+   "kind": "question",
+   "day": 89
+  },
+  {
+   "key": "PFQ:090",
+   "text": "Qu'a compris le renard ?",
+   "kind": "question",
+   "day": 90
+  },
+  {
+   "key": "PFQ:091",
+   "text": "Qui la grenouille regarde-t-elle ?",
+   "kind": "question",
+   "day": 91
+  },
+  {
+   "key": "PFQ:092",
+   "text": "Que veut la grenouille ?",
+   "kind": "question",
+   "day": 92
+  },
+  {
+   "key": "PFQ:093",
+   "text": "Pourquoi la grenouille gonfle-t-elle ?",
+   "kind": "question",
+   "day": 93
+  },
+  {
+   "key": "PFQ:094",
+   "text": "Que répond la sœur ?",
+   "kind": "question",
+   "day": 94
+  },
+  {
+   "key": "PFQ:095",
+   "text": "Pourquoi la grenouille gonfle-t-elle encore ?",
+   "kind": "question",
+   "day": 95
+  },
+  {
+   "key": "PFQ:096",
+   "text": "Pourquoi les grenouilles chantent-elles ?",
+   "kind": "question",
+   "day": 96
+  },
+  {
+   "key": "PFQ:097",
+   "text": "Pourquoi la grenouille vole-t-elle dans le ciel ?",
+   "kind": "question",
+   "day": 97
+  },
+  {
+   "key": "PFQ:098",
+   "text": "Comment se sent la grenouille à la fin ?",
+   "kind": "question",
+   "day": 98
   },
   {
    "key": "PFT:001",
@@ -542,6 +3110,591 @@
    "text": "Qui arrive la première ?",
    "kind": "title",
    "day": 10
+  },
+  {
+   "key": "PFT:011",
+   "text": "L'été de Nina",
+   "kind": "title",
+   "day": 11
+  },
+  {
+   "key": "PFT:012",
+   "text": "Nina chante si fort",
+   "kind": "title",
+   "day": 12
+  },
+  {
+   "key": "PFT:013",
+   "text": "J'ai bien le temps !",
+   "kind": "title",
+   "day": 13
+  },
+  {
+   "key": "PFT:014",
+   "text": "La fête de l'été",
+   "kind": "title",
+   "day": 14
+  },
+  {
+   "key": "PFT:015",
+   "text": "L'automne dans la forêt",
+   "kind": "title",
+   "day": 15
+  },
+  {
+   "key": "PFT:016",
+   "text": "La dernière graine",
+   "kind": "title",
+   "day": 16
+  },
+  {
+   "key": "PFT:017",
+   "text": "Plus de fleurs",
+   "kind": "title",
+   "day": 17
+  },
+  {
+   "key": "PFT:018",
+   "text": "La maison pleine",
+   "kind": "title",
+   "day": 18
+  },
+  {
+   "key": "PFT:019",
+   "text": "Les premiers flocons",
+   "kind": "title",
+   "day": 19
+  },
+  {
+   "key": "PFT:020",
+   "text": "La porte de Fifi",
+   "kind": "title",
+   "day": 20
+  },
+  {
+   "key": "PFT:021",
+   "text": "Un loup dans la neige",
+   "kind": "title",
+   "day": 21
+  },
+  {
+   "key": "PFT:022",
+   "text": "Un chien tout rond",
+   "kind": "title",
+   "day": 22
+  },
+  {
+   "key": "PFT:023",
+   "text": "Lulu ou Loulou ?",
+   "kind": "title",
+   "day": 23
+  },
+  {
+   "key": "PFT:024",
+   "text": "Le rêve de Loulou",
+   "kind": "title",
+   "day": 24
+  },
+  {
+   "key": "PFT:025",
+   "text": "L'invitation de Filou",
+   "kind": "title",
+   "day": 25
+  },
+  {
+   "key": "PFT:026",
+   "text": "En route",
+   "kind": "title",
+   "day": 26
+  },
+  {
+   "key": "PFT:027",
+   "text": "Le cou de Filou",
+   "kind": "title",
+   "day": 27
+  },
+  {
+   "key": "PFT:028",
+   "text": "Loulou fait demi-tour",
+   "kind": "title",
+   "day": 28
+  },
+  {
+   "key": "PFT:029",
+   "text": "Libre !",
+   "kind": "title",
+   "day": 29
+  },
+  {
+   "key": "PFT:030",
+   "text": "Chacun sa vie",
+   "kind": "title",
+   "day": 30
+  },
+  {
+   "key": "PFT:031",
+   "text": "La sieste du lion",
+   "kind": "title",
+   "day": 31
+  },
+  {
+   "key": "PFT:032",
+   "text": "La grosse patte",
+   "kind": "title",
+   "day": 32
+  },
+  {
+   "key": "PFT:033",
+   "text": "Le rire du lion",
+   "kind": "title",
+   "day": 33
+  },
+  {
+   "key": "PFT:034",
+   "text": "Le filet caché",
+   "kind": "title",
+   "day": 34
+  },
+  {
+   "key": "PFT:035",
+   "text": "Le piège",
+   "kind": "title",
+   "day": 35
+  },
+  {
+   "key": "PFT:036",
+   "text": "Un cri dans la jungle",
+   "kind": "title",
+   "day": 36
+  },
+  {
+   "key": "PFT:037",
+   "text": "Tu es venu ?",
+   "kind": "title",
+   "day": 37
+  },
+  {
+   "key": "PFT:038",
+   "text": "Les petites dents de Ratou",
+   "kind": "title",
+   "day": 38
+  },
+  {
+   "key": "PFT:039",
+   "text": "Le lion est libre",
+   "kind": "title",
+   "day": 39
+  },
+  {
+   "key": "PFT:040",
+   "text": "Deux amis",
+   "kind": "title",
+   "day": 40
+  },
+  {
+   "key": "PFT:041",
+   "text": "La lettre de Ratou",
+   "kind": "title",
+   "day": 41
+  },
+  {
+   "key": "PFT:043",
+   "text": "La chanson de Ratou",
+   "kind": "title",
+   "day": 43
+  },
+  {
+   "key": "PFT:044",
+   "text": "Le beau pantalon de Pacha",
+   "kind": "title",
+   "day": 44
+  },
+  {
+   "key": "PFT:045",
+   "text": "Le canapé de velours",
+   "kind": "title",
+   "day": 45
+  },
+  {
+   "key": "PFT:046",
+   "text": "Le festin sur le tapis",
+   "kind": "title",
+   "day": 46
+  },
+  {
+   "key": "PFT:047",
+   "text": "Toc ! Un bruit à la porte",
+   "kind": "title",
+   "day": 47
+  },
+  {
+   "key": "PFT:048",
+   "text": "Caché sous le buffet",
+   "kind": "title",
+   "day": 48
+  },
+  {
+   "key": "PFT:049",
+   "text": "Ratou dit bonsoir",
+   "kind": "title",
+   "day": 49
+  },
+  {
+   "key": "PFT:050",
+   "text": "Le dîner tranquille",
+   "kind": "title",
+   "day": 50
+  },
+  {
+   "key": "PFT:051",
+   "text": "Le renard descend de la montagne",
+   "kind": "title",
+   "day": 51
+  },
+  {
+   "key": "PFT:052",
+   "text": "Le crocodile en cravate",
+   "kind": "title",
+   "day": 52
+  },
+  {
+   "key": "PFT:053",
+   "text": "Les raisins de la treille",
+   "kind": "title",
+   "day": 53
+  },
+  {
+   "key": "PFT:054",
+   "text": "Un, deux, trois sauts",
+   "kind": "title",
+   "day": 54
+  },
+  {
+   "key": "PFT:055",
+   "text": "Le seau qui glisse",
+   "kind": "title",
+   "day": 55
+  },
+  {
+   "key": "PFT:057",
+   "text": "Ils sont trop verts !",
+   "kind": "title",
+   "day": 57
+  },
+  {
+   "key": "PFT:058",
+   "text": "Ces raisins ne valent rien",
+   "kind": "title",
+   "day": 58
+  },
+  {
+   "key": "PFT:059",
+   "text": "Pas pour moi !",
+   "kind": "title",
+   "day": 59
+  },
+  {
+   "key": "PFT:060",
+   "text": "Le grain tout sucré",
+   "kind": "title",
+   "day": 60
+  },
+  {
+   "key": "PFT:061",
+   "text": "Le chêne et le petit roseau",
+   "kind": "title",
+   "day": 61
+  },
+  {
+   "key": "PFT:062",
+   "text": "Une tête de roi",
+   "kind": "title",
+   "day": 62
+  },
+  {
+   "key": "PFT:063",
+   "text": "Je plie, mais je ne casse pas",
+   "kind": "title",
+   "day": 63
+  },
+  {
+   "key": "PFT:064",
+   "text": "Les jours calmes",
+   "kind": "title",
+   "day": 64
+  },
+  {
+   "key": "PFT:065",
+   "text": "Le ciel devient lourd",
+   "kind": "title",
+   "day": 65
+  },
+  {
+   "key": "PFT:066",
+   "text": "Les nuages noirs",
+   "kind": "title",
+   "day": 66
+  },
+  {
+   "key": "PFT:067",
+   "text": "La tempête",
+   "kind": "title",
+   "day": 67
+  },
+  {
+   "key": "PFT:068",
+   "text": "Le roseau plie",
+   "kind": "title",
+   "day": 68
+  },
+  {
+   "key": "PFT:069",
+   "text": "Crac !",
+   "kind": "title",
+   "day": 69
+  },
+  {
+   "key": "PFT:071",
+   "text": "Maître Renard a faim",
+   "kind": "title",
+   "day": 71
+  },
+  {
+   "key": "PFT:072",
+   "text": "Un fromage à la fenêtre",
+   "kind": "title",
+   "day": 72
+  },
+  {
+   "key": "PFT:073",
+   "text": "Le corbeau prend le fromage",
+   "kind": "title",
+   "day": 73
+  },
+  {
+   "key": "PFT:074",
+   "text": "Sur une branche",
+   "kind": "title",
+   "day": 74
+  },
+  {
+   "key": "PFT:075",
+   "text": "Le renard voit l'oiseau",
+   "kind": "title",
+   "day": 75
+  },
+  {
+   "key": "PFT:076",
+   "text": "Bonjour, Monsieur du Corbeau !",
+   "kind": "title",
+   "day": 76
+  },
+  {
+   "key": "PFT:077",
+   "text": "Chante, bel oiseau !",
+   "kind": "title",
+   "day": 77
+  },
+  {
+   "key": "PFT:078",
+   "text": "Le corbeau chante",
+   "kind": "title",
+   "day": 78
+  },
+  {
+   "key": "PFT:079",
+   "text": "Le fromage chute",
+   "kind": "title",
+   "day": 79
+  },
+  {
+   "key": "PFT:080",
+   "text": "Le corbeau a perdu son fromage",
+   "kind": "title",
+   "day": 80
+  },
+  {
+   "key": "PFT:081",
+   "text": "Le feu du renard",
+   "kind": "title",
+   "day": 81
+  },
+  {
+   "key": "PFT:082",
+   "text": "Une soupe dans un plat",
+   "kind": "title",
+   "day": 82
+  },
+  {
+   "key": "PFT:083",
+   "text": "Toc, toc, le long bec",
+   "kind": "title",
+   "day": 83
+  },
+  {
+   "key": "PFT:084",
+   "text": "La cigogne a une idée",
+   "kind": "title",
+   "day": 84
+  },
+  {
+   "key": "PFT:085",
+   "text": "Lundi, chez la cigogne",
+   "kind": "title",
+   "day": 85
+  },
+  {
+   "key": "PFT:086",
+   "text": "Le vase au long cou",
+   "kind": "title",
+   "day": 86
+  },
+  {
+   "key": "PFT:087",
+   "text": "Le nez dans le vase",
+   "kind": "title",
+   "day": 87
+  },
+  {
+   "key": "PFT:088",
+   "text": "Le renard rentre chez lui",
+   "kind": "title",
+   "day": 88
+  },
+  {
+   "key": "PFT:089",
+   "text": "Le renard est tout rouge",
+   "kind": "title",
+   "day": 89
+  },
+  {
+   "key": "PFT:090",
+   "text": "Un plat et un vase",
+   "kind": "title",
+   "day": 90
+  },
+  {
+   "key": "PFT:091",
+   "text": "La grenouille et le bœuf",
+   "kind": "title",
+   "day": 91
+  },
+  {
+   "key": "PFT:092",
+   "text": "Grande comme le bœuf",
+   "kind": "title",
+   "day": 92
+  },
+  {
+   "key": "PFT:093",
+   "text": "Elle gonfle",
+   "kind": "title",
+   "day": 93
+  },
+  {
+   "key": "PFT:094",
+   "text": "Regarde, ma sœur !",
+   "kind": "title",
+   "day": 94
+  },
+  {
+   "key": "PFT:095",
+   "text": "Pas du tout !",
+   "kind": "title",
+   "day": 95
+  },
+  {
+   "key": "PFT:096",
+   "text": "Les grenouilles chantent",
+   "kind": "title",
+   "day": 96
+  },
+  {
+   "key": "PFT:097",
+   "text": "Elle vole dans le ciel",
+   "kind": "title",
+   "day": 97
+  },
+  {
+   "key": "PFT:098",
+   "text": "Petite, et c'est bien",
+   "kind": "title",
+   "day": 98
+  },
+  {
+   "key": "PFT:099",
+   "text": "Le défi de la reine",
+   "kind": "title",
+   "day": 99
+  },
+  {
+   "key": "PFT:100",
+   "text": "Toutes les fables dans le Grand Livre",
+   "kind": "title",
+   "day": 100
+  },
+  {
+   "key": "PFX:02",
+   "text": "La Cigale, ayant chanté\nTout l'été,\nSe trouva fort dépourvue\nQuand la bise fut venue :\nPas un seul petit morceau\nDe mouche ou de vermisseau.\nElle alla crier famine\nChez la Fourmi sa voisine,\nLa priant de lui prêter\nQuelque grain pour subsister\nJusqu'à la saison nouvelle.\n« Je vous paierai, lui dit-elle,\nAvant l'Oût, foi d'animal,\nIntérêt et principal. »\nLa Fourmi n'est pas prêteuse :\nC'est là son moindre défaut.\n« Que faisiez-vous au temps chaud ?\nDit-elle à cette emprunteuse.\n— Nuit et jour à tout venant\nJe chantais, ne vous déplaise.\n— Vous chantiez ? j'en suis fort aise :\nEh bien ! dansez maintenant. »",
+   "kind": "album",
+   "day": 20,
+   "optional": true
+  },
+  {
+   "key": "PFX:03",
+   "text": "Un Loup n'avait que les os et la peau,\nTant les chiens faisaient bonne garde.\nCe Loup rencontre un Dogue aussi puissant que beau,\nGras, poli, qui s'était fourvoyé par mégarde.\nL'attaquer, le mettre en quartiers,\nSire Loup l'eût fait volontiers ;\nMais il fallait livrer bataille,\nEt le Mâtin était de taille\nÀ se défendre hardiment.\nLe Loup donc l'aborde humblement,\nEntre en propos, et lui fait compliment\nSur son embonpoint, qu'il admire.\n« Il ne tiendra qu'à vous, beau sire,\nD'être aussi gras que moi, lui repartit le Chien.\nQuittez les bois, vous ferez bien :\nVos pareils y sont misérables,\nCancres, hères, et pauvres diables,\nDont la condition est de mourir de faim.\nCar quoi ? rien d'assuré : point de franche lippée :\nTout à la pointe de l'épée.\nSuivez-moi : vous aurez un bien meilleur destin. »\nLe Loup reprit : « Que me faudra-t-il faire ?\n— Presque rien, dit le Chien : donner la chasse aux gens\nPortants bâtons, et mendiants ;\nFlatter ceux du logis, à son maître complaire :\nMoyennant quoi votre salaire\nSera force reliefs de toutes les façons :\nOs de poulets, os de pigeons,\nSans parler de mainte caresse. »\nLe Loup déjà se forge une félicité\nQui le fait pleurer de tendresse.\nChemin faisant, il vit le col du Chien pelé.\n« Qu'est-ce là ? lui dit-il. — Rien. — Quoi ? rien ? — Peu de chose.\n— Mais encor ? — Le collier dont je suis attaché\nDe ce que vous voyez est peut-être la cause.\n— Attaché ? dit le Loup : vous ne courez donc pas\nOù vous voulez ? — Pas toujours ; mais qu'importe ?\n— Il importe si bien, que de tous vos repas\nJe ne veux en aucune sorte,\nEt ne voudrais pas même à ce prix un trésor. »\nCela dit, maître Loup s'enfuit, et court encor.",
+   "kind": "album",
+   "day": 30,
+   "optional": true
+  },
+  {
+   "key": "PFX:04",
+   "text": "Il faut, autant qu'on peut, obliger tout le monde :\nOn a souvent besoin d'un plus petit que soi.\nDe cette vérité deux Fables feront foi,\nTant la chose en preuves abonde.\nEntre les pattes d'un Lion\nUn Rat sortit de terre assez à l'étourdie.\nLe Roi des animaux, en cette occasion,\nMontra ce qu'il était, et lui donna la vie.\nCe bienfait ne fut pas perdu.\nQuelqu'un aurait-il jamais cru\nQu'un Lion d'un Rat eût affaire ?\nCependant il advint qu'au sortir des forêts\nCe Lion fut pris dans des rets,\nDont ses rugissements ne le purent défaire.\nSire Rat accourut, et fit tant par ses dents\nQu'une maille rongée emporta tout l'ouvrage.\nPatience et longueur de temps\nFont plus que force ni que rage.",
+   "kind": "album",
+   "day": 40,
+   "optional": true
+  },
+  {
+   "key": "PFX:05",
+   "text": "Autrefois le Rat de ville\nInvita le Rat des champs,\nD'une façon fort civile,\nÀ des reliefs d'Ortolans.\n\nSur un Tapis de Turquie\nLe couvert se trouva mis.\nJe laisse à penser la vie\nQue firent ces deux amis.\n\nLe régal fut fort honnête,\nRien ne manquait au festin ;\nMais quelqu'un troubla la fête\nPendant qu'ils étaient en train.\n\nÀ la porte de la salle\nIls entendirent du bruit :\nLe Rat de ville détale ;\nSon camarade le suit.\n\nLe bruit cesse, on se retire :\nRats en campagne aussitôt ;\nEt le citadin de dire :\nAchevons tout notre rôt.\n\n— C'est assez, dit le rustique ;\nDemain vous viendrez chez moi :\nCe n'est pas que je me pique\nDe tous vos festins de Roi ;\n\nMais rien ne vient m'interrompre :\nJe mange tout à loisir.\nAdieu donc ; fi du plaisir\nQue la crainte peut corrompre.",
+   "kind": "album",
+   "day": 50,
+   "optional": true
+  },
+  {
+   "key": "PFX:06",
+   "text": "Certain Renard gascon, d'autres disent normand,\nMourant presque de faim, vit au haut d'une treille\nDes raisins mûrs apparemment,\nEt couverts d'une peau vermeille.\nLe galant en eût fait volontiers un repas ;\nMais comme il n'y pouvait atteindre :\n« Ils sont trop verts, dit-il, et bons pour des goujats. »\nFit-il pas mieux que de se plaindre ?",
+   "kind": "album",
+   "day": 60,
+   "optional": true
+  },
+  {
+   "key": "PFX:07",
+   "text": "Le Chêne un jour dit au Roseau :\n« Vous avez bien sujet d'accuser la Nature ;\nUn Roitelet pour vous est un pesant fardeau.\nLe moindre vent, qui d'aventure\nFait rider la face de l'eau,\nVous oblige à baisser la tête :\nCependant que mon front, au Caucase pareil,\nNon content d'arrêter les rayons du soleil,\nBrave l'effort de la tempête.\nTout vous est Aquilon, tout me semble Zéphyr.\nEncor si vous naissiez à l'abri du feuillage\nDont je couvre le voisinage,\nVous n'auriez pas tant à souffrir :\nJe vous défendrais de l'orage ;\nMais vous naissez le plus souvent\nSur les humides bords des Royaumes du vent.\nLa Nature envers vous me semble bien injuste.\n— Votre compassion, lui répondit l'Arbuste,\nPart d'un bon naturel ; mais quittez ce souci.\nLes vents me sont moins qu'à vous redoutables.\nJe plie, et ne romps pas. Vous avez jusqu'ici\nContre leurs coups épouvantables\nRésisté sans courber le dos ;\nMais attendons la fin. » Comme il disait ces mots,\nDu bout de l'horizon accourt avec furie\nLe plus terrible des enfants\nQue le Nord eût portés jusque-là dans ses flancs.\nL'Arbre tient bon ; le Roseau plie.\nLe vent redouble ses efforts,\nEt fait si bien qu'il déracine\nCelui de qui la tête au Ciel était voisine,\nEt dont les pieds touchaient à l'Empire des Morts.",
+   "kind": "album",
+   "day": 70,
+   "optional": true
+  },
+  {
+   "key": "PFX:08",
+   "text": "Maître Corbeau, sur un arbre perché,\nTenait en son bec un fromage.\nMaître Renard, par l'odeur alléché,\nLui tint à peu près ce langage :\n« Hé ! bonjour, Monsieur du Corbeau.\nQue vous êtes joli ! que vous me semblez beau !\nSans mentir, si votre ramage\nSe rapporte à votre plumage,\nVous êtes le Phénix des hôtes de ces bois. »\nÀ ces mots le Corbeau ne se sent pas de joie ;\nEt pour montrer sa belle voix,\nIl ouvre un large bec, laisse tomber sa proie.\nLe Renard s'en saisit, et dit : « Mon bon Monsieur,\nApprenez que tout flatteur\nVit aux dépens de celui qui l'écoute :\nCette leçon vaut bien un fromage, sans doute. »\nLe Corbeau, honteux et confus,\nJura, mais un peu tard, qu'on ne l'y prendrait plus.",
+   "kind": "album",
+   "day": 80,
+   "optional": true
+  },
+  {
+   "key": "PFX:09",
+   "text": "Compère le Renard se mit un jour en frais,\nEt retint à dîner commère la Cigogne.\nLe régal fut petit et sans beaucoup d'apprêts :\nLe galant pour toute besogne\nAvait un brouet clair ; il vivait chichement.\nCe brouet fut par lui servi sur une assiette :\nLa Cigogne au long bec n'en put attraper miette ;\nEt le drôle eut lapé le tout en un moment.\nPour se venger de cette tromperie,\nÀ quelque temps de là, la Cigogne le prie.\n« Volontiers, lui dit-il ; car avec mes amis\nJe ne fais point cérémonie. »\nÀ l'heure dite, il courut au logis\nDe la Cigogne son hôtesse ;\nLoua très fort la politesse ;\nTrouva le dîner cuit à point :\nBon appétit surtout ; Renards n'en manquent point.\nIl se réjouissait à l'odeur de la viande\nMise en menus morceaux, et qu'il croyait friande.\nOn servit, pour l'embarrasser,\nEn un vase à long col et d'étroite embouchure.\nLe bec de la Cigogne y pouvait bien passer ;\nMais le museau du sire était d'autre mesure.\nIl lui fallut à jeun retourner au logis,\nHonteux comme un renard qu'une poule aurait pris,\nSerrant la queue, et portant bas l'oreille.\nTrompeurs, c'est pour vous que j'écris :\nAttendez-vous à la pareille.",
+   "kind": "album",
+   "day": 90,
+   "optional": true
+  },
+  {
+   "key": "PFX:10",
+   "text": "Une Grenouille vit un Bœuf\nQui lui sembla de belle taille.\nElle, qui n'était pas grosse en tout comme un œuf,\nEnvieuse, s'étend, et s'enfle, et se travaille,\nPour égaler l'animal en grosseur,\nDisant : « Regardez bien, ma sœur ;\nEst-ce assez ? dites-moi ; n'y suis-je point encore ?\n— Nenni. — M'y voici donc ? — Point du tout. — M'y voilà ?\n— Vous n'en approchez point. » La chétive pécore\nS'enfla si bien qu'elle creva.\nLe monde est plein de gens qui ne sont pas plus sages :\nTout bourgeois veut bâtir comme les grands seigneurs,\nTout petit prince a des ambassadeurs,\nTout marquis veut avoir des pages.",
+   "kind": "album",
+   "day": 100,
+   "optional": true
   },
   {
    "key": "PFX:original",
@@ -2561,6 +5714,12 @@
    "day": 65
   },
   {
+   "key": "PMN:092",
+   "text": "Regarde ce mot : le o et le e sont collés. Ensemble, ils chantent comme dans le mot feu. On lit bœuf, comme dans sœur et dans cœur.",
+   "kind": "model",
+   "day": 92
+  },
+  {
    "key": "PN:001",
    "text": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ses Lumis, les petites étoiles qui portent les sons, dorment dans l'herbe. Paillette en trouve un, roulé en boule sous une fleur. Elle souffle doucement dessus. Le Lumi ouvre un œil, il brille, et il se met à chanter :",
    "kind": "narration",
@@ -3197,6 +6356,12 @@
    "day": 51
   },
   {
+   "key": "PO:086be853ab",
+   "text": "la lune danse",
+   "kind": "option",
+   "day": 33
+  },
+  {
    "key": "PO:08a3088705",
    "text": "il devient tout rouge",
    "kind": "option",
@@ -3215,16 +6380,52 @@
    "day": 73
   },
   {
+   "key": "PO:0ae0ea74d1",
+   "text": "ils ont froid",
+   "kind": "option",
+   "day": 47
+  },
+  {
+   "key": "PO:0b12ee3610",
+   "text": "chez Papa Ours",
+   "kind": "option",
+   "day": 29
+  },
+  {
    "key": "PO:0b4da3af25",
    "text": "dans la crinière de Paillette",
    "kind": "option",
    "day": 16
   },
   {
+   "key": "PO:0bc379c045",
+   "text": "un bœuf",
+   "kind": "option",
+   "day": 91
+  },
+  {
+   "key": "PO:0c7f3d98e0",
+   "text": "Paillette la licorne",
+   "kind": "option",
+   "day": 17
+  },
+  {
    "key": "PO:0cad61d23b",
    "text": "près du lac",
    "kind": "option",
    "day": 21
+  },
+  {
+   "key": "PO:0d1fe705a8",
+   "text": "oui, tout verts",
+   "kind": "option",
+   "day": 60
+  },
+  {
+   "key": "PO:0de9ea2a32",
+   "text": "le chemin de la ferme",
+   "kind": "option",
+   "day": 77
   },
   {
    "key": "PO:0eb2c207b0",
@@ -3257,6 +6458,18 @@
    "day": 1
   },
   {
+   "key": "PO:1095f62444",
+   "text": "il suit l'odeur du fromage",
+   "kind": "option",
+   "day": 75
+  },
+  {
+   "key": "PO:109f52ac7e",
+   "text": "des enfants",
+   "kind": "option",
+   "day": 66
+  },
+  {
    "key": "PO:11f2ef8558",
    "text": "ils courent partout",
    "kind": "option",
@@ -3273,6 +6486,18 @@
    "text": "avoir plus faim",
    "kind": "option",
    "day": 66
+  },
+  {
+   "key": "PO:12b7962ec6",
+   "text": "à ses pieds",
+   "kind": "option",
+   "day": 63
+  },
+  {
+   "key": "PO:137605f54a",
+   "text": "elle a perdu sa voix",
+   "kind": "option",
+   "day": 19
   },
   {
    "key": "PO:143e4121e9",
@@ -3303,6 +6528,12 @@
    "text": "il mange un gâteau",
    "kind": "option",
    "day": 2
+  },
+  {
+   "key": "PO:15c7741693",
+   "text": "le vent souffle fort",
+   "kind": "option",
+   "day": 79
   },
   {
    "key": "PO:16d223233c",
@@ -3341,6 +6572,12 @@
    "day": 81
   },
   {
+   "key": "PO:19a67b7fdc",
+   "text": "un pique-nique",
+   "kind": "option",
+   "day": 64
+  },
+  {
    "key": "PO:19f65dbb4f",
    "text": "sur la lune",
    "kind": "option",
@@ -3353,10 +6590,40 @@
    "day": 4
   },
   {
+   "key": "PO:1ad0d8a49b",
+   "text": "il plie jusqu'à l'eau",
+   "kind": "option",
+   "day": 68
+  },
+  {
+   "key": "PO:1af510e38e",
+   "text": "Julie le gronde",
+   "kind": "option",
+   "day": 37
+  },
+  {
+   "key": "PO:1afbc5d166",
+   "text": "pour chercher Momo",
+   "kind": "option",
+   "day": 44
+  },
+  {
+   "key": "PO:1b9ebec37e",
+   "text": "l'histoire parle d'un festin",
+   "kind": "option",
+   "day": 56
+  },
+  {
    "key": "PO:1be1c300c0",
    "text": "il ne veut pas cuire",
    "kind": "option",
    "day": 76
+  },
+  {
+   "key": "PO:1c24150948",
+   "text": "les cordes le serrent",
+   "kind": "option",
+   "day": 35
   },
   {
    "key": "PO:1c2d0385d2",
@@ -3375,6 +6642,12 @@
    "text": "elle mélange les mots",
    "kind": "option",
    "day": 99
+  },
+  {
+   "key": "PO:1d504071c6",
+   "text": "du foin et des carottes",
+   "kind": "option",
+   "day": 46
   },
   {
    "key": "PO:1e4cd570c3",
@@ -3407,10 +6680,28 @@
    "day": 8
   },
   {
+   "key": "PO:20bc61ba0b",
+   "text": "il aime les choux",
+   "kind": "option",
+   "day": 24
+  },
+  {
    "key": "PO:20de19034d",
    "text": "un gros nuage",
    "kind": "option",
    "day": 38
+  },
+  {
+   "key": "PO:2165e8de5d",
+   "text": "le corbeau",
+   "kind": "option",
+   "day": 73
+  },
+  {
+   "key": "PO:21dd6593de",
+   "text": "en dansant",
+   "kind": "option",
+   "day": 88
   },
   {
    "key": "PO:222577befa",
@@ -3485,10 +6776,28 @@
    "day": 45
   },
   {
+   "key": "PO:24ddf4f010",
+   "text": "la dune est chaude",
+   "kind": "option",
+   "day": 40
+  },
+  {
    "key": "PO:24f614ee81",
    "text": "il pleut",
    "kind": "option",
    "day": 6
+  },
+  {
+   "key": "PO:2570c99db6",
+   "text": "des carottes",
+   "kind": "option",
+   "day": 23
+  },
+  {
+   "key": "PO:2594225bf3",
+   "text": "chez son maître",
+   "kind": "option",
+   "day": 25
   },
   {
    "key": "PO:25a4918ff6",
@@ -3497,10 +6806,22 @@
    "day": 59
   },
   {
+   "key": "PO:25c3d9276f",
+   "text": "être grande comme le bœuf",
+   "kind": "option",
+   "day": 92
+  },
+  {
    "key": "PO:2613ebd467",
    "text": "il pleut très fort",
    "kind": "option",
    "day": 15
+  },
+  {
+   "key": "PO:26c27e90c5",
+   "text": "le chêne",
+   "kind": "option",
+   "day": 61
   },
   {
    "key": "PO:2707eadc10",
@@ -3515,16 +6836,64 @@
    "day": 26
   },
   {
+   "key": "PO:28a80f90d4",
+   "text": "à personne",
+   "kind": "option",
+   "day": 58
+  },
+  {
+   "key": "PO:28b696afb6",
+   "text": "la niche",
+   "kind": "option",
+   "day": 28
+  },
+  {
    "key": "PO:2958523788",
    "text": "Papa Ours chante",
    "kind": "option",
    "day": 29
   },
   {
+   "key": "PO:29613303ee",
+   "text": "pour chanter",
+   "kind": "option",
+   "day": 78
+  },
+  {
+   "key": "PO:29c61e9e3b",
+   "text": "pour se mettre à l'abri",
+   "kind": "option",
+   "day": 67
+  },
+  {
    "key": "PO:2a2b13cf92",
    "text": "le cri de Paillette",
    "kind": "option",
    "day": 86
+  },
+  {
+   "key": "PO:2b27146b11",
+   "text": "qu'il chante faux",
+   "kind": "option",
+   "day": 76
+  },
+  {
+   "key": "PO:2b2a5c8b6a",
+   "text": "la soupe chaude",
+   "kind": "option",
+   "day": 28
+  },
+  {
+   "key": "PO:2b7f788d86",
+   "text": "elle dit non",
+   "kind": "option",
+   "day": 94
+  },
+  {
+   "key": "PO:2ca1f97091",
+   "text": "non, elle n'a pas faim",
+   "kind": "option",
+   "day": 83
   },
   {
    "key": "PO:2d4928a52a",
@@ -3539,10 +6908,22 @@
    "day": 57
   },
   {
+   "key": "PO:2dfdd8dcfa",
+   "text": "pour aller au château de Pacha",
+   "kind": "option",
+   "day": 44
+  },
+  {
    "key": "PO:2f76385dfc",
    "text": "elle a faim",
    "kind": "option",
    "day": 23
+  },
+  {
+   "key": "PO:2fb84cd328",
+   "text": "l'hiver va arriver",
+   "kind": "option",
+   "day": 18
   },
   {
    "key": "PO:2fe71cadc9",
@@ -3551,10 +6932,28 @@
    "day": 46
   },
   {
+   "key": "PO:308fc899d4",
+   "text": "un château de neige",
+   "kind": "option",
+   "day": 64
+  },
+  {
+   "key": "PO:3113a02938",
+   "text": "de chanter pour lui",
+   "kind": "option",
+   "day": 32
+  },
+  {
    "key": "PO:31687e21f9",
    "text": "son bec est tout sucré",
    "kind": "option",
    "day": 82
+  },
+  {
+   "key": "PO:32f4969162",
+   "text": "elle porte des graines",
+   "kind": "option",
+   "day": 11
   },
   {
    "key": "PO:333eb71c73",
@@ -3567,6 +6966,12 @@
    "text": "elle s'endort",
    "kind": "option",
    "day": 4
+  },
+  {
+   "key": "PO:33fb857965",
+   "text": "il a peur du loup",
+   "kind": "option",
+   "day": 56
   },
   {
    "key": "PO:3430869cc1",
@@ -3599,10 +7004,28 @@
    "day": 91
   },
   {
+   "key": "PO:35f31da7ee",
+   "text": "il dort",
+   "kind": "option",
+   "day": 35
+  },
+  {
+   "key": "PO:36d0bfd2d5",
+   "text": "il mange très peu",
+   "kind": "option",
+   "day": 21
+  },
+  {
    "key": "PO:3704902997",
    "text": "très fatigué",
    "kind": "option",
    "day": 48
+  },
+  {
+   "key": "PO:37ce2c2541",
+   "text": "il a honte",
+   "kind": "option",
+   "day": 89
   },
   {
    "key": "PO:37d40f1132",
@@ -3611,16 +7034,58 @@
    "day": 93
   },
   {
+   "key": "PO:38b196a3fe",
+   "text": "pour dormir avec Biquette",
+   "kind": "option",
+   "day": 67
+  },
+  {
    "key": "PO:3b665f6838",
    "text": "les sabots font du bruit",
    "kind": "option",
    "day": 53
   },
   {
+   "key": "PO:3b774ad56a",
+   "text": "le roseau",
+   "kind": "option",
+   "day": 61
+  },
+  {
+   "key": "PO:3bd2314ba9",
+   "text": "ils sont à la mer",
+   "kind": "option",
+   "day": 65
+  },
+  {
+   "key": "PO:3bf327d02a",
+   "text": "un filet de cordes",
+   "kind": "option",
+   "day": 34
+  },
+  {
+   "key": "PO:3c2327e752",
+   "text": "chacun mange à sa façon",
+   "kind": "option",
+   "day": 90
+  },
+  {
    "key": "PO:3ca440a285",
    "text": "la pelle est énorme",
    "kind": "option",
    "day": 64
+  },
+  {
+   "key": "PO:3d1057c39a",
+   "text": "du fromage et une tarte",
+   "kind": "option",
+   "day": 46
+  },
+  {
+   "key": "PO:3df9afee30",
+   "text": "il le trouve trop faible",
+   "kind": "option",
+   "day": 62
   },
   {
    "key": "PO:3e33d4cac6",
@@ -3641,16 +7106,40 @@
    "day": 88
   },
   {
+   "key": "PO:3fbab67f3d",
+   "text": "dans la cabane de Ratou",
+   "kind": "option",
+   "day": 45
+  },
+  {
    "key": "PO:3ff5df3a2b",
    "text": "il fait le lama qui rame",
    "kind": "option",
    "day": 13
   },
   {
+   "key": "PO:40089b24fb",
+   "text": "il a peur du noir",
+   "kind": "option",
+   "day": 35
+  },
+  {
+   "key": "PO:40339058eb",
+   "text": "sous le buffet",
+   "kind": "option",
+   "day": 48
+  },
+  {
    "key": "PO:405d58b639",
    "text": "il a très froid",
    "kind": "option",
    "day": 97
+  },
+  {
+   "key": "PO:4080b25266",
+   "text": "il veut le vélo",
+   "kind": "option",
+   "day": 26
   },
   {
    "key": "PO:413abb3f2d",
@@ -3689,6 +7178,12 @@
    "day": 40
   },
   {
+   "key": "PO:4641862b98",
+   "text": "le serpent",
+   "kind": "option",
+   "day": 70
+  },
+  {
    "key": "PO:46795a4a82",
    "text": "dans la forêt",
    "kind": "option",
@@ -3719,16 +7214,40 @@
    "day": 10
   },
   {
+   "key": "PO:4aad64e02a",
+   "text": "dormir sur une pierre",
+   "kind": "option",
+   "day": 92
+  },
+  {
    "key": "PO:4b43fa688f",
    "text": "elle entend un loup",
    "kind": "option",
    "day": 89
   },
   {
+   "key": "PO:4b72809910",
+   "text": "ils jouent à cache-cache",
+   "kind": "option",
+   "day": 54
+  },
+  {
    "key": "PO:4cfd107b2f",
    "text": "le roi",
    "kind": "option",
    "day": 100
+  },
+  {
+   "key": "PO:4d15ac6949",
+   "text": "Nina chante trop fort",
+   "kind": "option",
+   "day": 12
+  },
+  {
+   "key": "PO:4d415cfeeb",
+   "text": "il a oublié son sac",
+   "kind": "option",
+   "day": 49
   },
   {
    "key": "PO:4d8c0dbf0a",
@@ -3741,6 +7260,12 @@
    "text": "il veut dormir",
    "kind": "option",
    "day": 4
+  },
+  {
+   "key": "PO:4da9f5f077",
+   "text": "le corbeau a ouvert le bec",
+   "kind": "option",
+   "day": 79
   },
   {
    "key": "PO:4db1d9d4af",
@@ -3779,6 +7304,24 @@
    "day": 20
   },
   {
+   "key": "PO:4fbe266cd2",
+   "text": "oui, toute la soupe",
+   "kind": "option",
+   "day": 83
+  },
+  {
+   "key": "PO:5039aec502",
+   "text": "il a peur de lui",
+   "kind": "option",
+   "day": 62
+  },
+  {
+   "key": "PO:5072169705",
+   "text": "qu'il est très joli",
+   "kind": "option",
+   "day": 76
+  },
+  {
    "key": "PO:516a741ba4",
    "text": "la tarte est enfin cuite",
    "kind": "option",
@@ -3809,6 +7352,12 @@
    "day": 5
   },
   {
+   "key": "PO:54100318d4",
+   "text": "non, ils étaient sucrés",
+   "kind": "option",
+   "day": 60
+  },
+  {
    "key": "PO:54319c2aa9",
    "text": "Nina la chouette",
    "kind": "option",
@@ -3819,6 +7368,18 @@
    "text": "Papa Ours",
    "kind": "option",
    "day": 41
+  },
+  {
+   "key": "PO:54b55fb690",
+   "text": "pour faire la fête",
+   "kind": "option",
+   "day": 96
+  },
+  {
+   "key": "PO:561d2f0bdd",
+   "text": "avec ses griffes",
+   "kind": "option",
+   "day": 38
   },
   {
    "key": "PO:564423c2d4",
@@ -3839,6 +7400,12 @@
    "day": 20
   },
   {
+   "key": "PO:575bc369d2",
+   "text": "la branche casse",
+   "kind": "option",
+   "day": 79
+  },
+  {
    "key": "PO:577773514c",
    "text": "le roi les appelle",
    "kind": "option",
@@ -3849,6 +7416,24 @@
    "text": "une seule fenêtre",
    "kind": "option",
    "day": 96
+  },
+  {
+   "key": "PO:58144db1e1",
+   "text": "un gros poisson",
+   "kind": "option",
+   "day": 53
+  },
+  {
+   "key": "PO:58bb5d08cc",
+   "text": "l'air sort d'un coup",
+   "kind": "option",
+   "day": 97
+  },
+  {
+   "key": "PO:5bbbf57a3d",
+   "text": "il n'aime pas ça",
+   "kind": "option",
+   "day": 87
   },
   {
    "key": "PO:5c1c56a21c",
@@ -3869,6 +7454,24 @@
    "day": 69
   },
   {
+   "key": "PO:5f05d67ebf",
+   "text": "ce soir",
+   "kind": "option",
+   "day": 85
+  },
+  {
+   "key": "PO:5f4b023606",
+   "text": "de gros nuages noirs",
+   "kind": "option",
+   "day": 66
+  },
+  {
+   "key": "PO:5f6367d31c",
+   "text": "à tout le monde",
+   "kind": "option",
+   "day": 58
+  },
+  {
    "key": "PO:5f72e47a05",
    "text": "avec une écharpe",
    "kind": "option",
@@ -3879,6 +7482,12 @@
    "text": "oui, elle tremble",
    "kind": "option",
    "day": 71
+  },
+  {
+   "key": "PO:5fe363750f",
+   "text": "il a couru",
+   "kind": "option",
+   "day": 89
   },
   {
    "key": "PO:60a7adb336",
@@ -3905,6 +7514,18 @@
    "day": 90
   },
   {
+   "key": "PO:61c3fad37b",
+   "text": "elle veut danser",
+   "kind": "option",
+   "day": 19
+  },
+  {
+   "key": "PO:623189f569",
+   "text": "ils ont peur du renard",
+   "kind": "option",
+   "day": 54
+  },
+  {
    "key": "PO:628f783213",
    "text": "il devient très fort",
    "kind": "option",
@@ -3917,10 +7538,34 @@
    "day": 31
   },
   {
+   "key": "PO:651352e5ea",
+   "text": "pour bâiller",
+   "kind": "option",
+   "day": 78
+  },
+  {
+   "key": "PO:6541e5a201",
+   "text": "sur une pirogue",
+   "kind": "option",
+   "day": 31
+  },
+  {
    "key": "PO:664e3a6430",
    "text": "le tigre",
    "kind": "option",
    "day": 58
+  },
+  {
+   "key": "PO:66ca2f4490",
+   "text": "un gros fromage",
+   "kind": "option",
+   "day": 72
+  },
+  {
+   "key": "PO:66fe420de1",
+   "text": "il n'aime pas la neige",
+   "kind": "option",
+   "day": 21
   },
   {
    "key": "PO:6858be5d48",
@@ -3947,16 +7592,46 @@
    "day": 25
   },
   {
+   "key": "PO:69f8d7b7b9",
+   "text": "de l'aider un jour",
+   "kind": "option",
+   "day": 32
+  },
+  {
+   "key": "PO:6af79be7e8",
+   "text": "il ne plie pas",
+   "kind": "option",
+   "day": 69
+  },
+  {
    "key": "PO:6bbc30146d",
    "text": "un Lumi bouchait son bec",
    "kind": "option",
    "day": 75
   },
   {
+   "key": "PO:6bcddf9a6a",
+   "text": "il se gratte trop",
+   "kind": "option",
+   "day": 27
+  },
+  {
    "key": "PO:6bce9b7450",
    "text": "il y avait du vent",
    "kind": "option",
    "day": 61
+  },
+  {
+   "key": "PO:6c9c43bc4b",
+   "text": "il s'envole",
+   "kind": "option",
+   "day": 68
+  },
+  {
+   "key": "PO:6d6407769d",
+   "text": "il a peur du cheval",
+   "kind": "option",
+   "day": 26
   },
   {
    "key": "PO:6dafa7d39c",
@@ -3983,6 +7658,12 @@
    "day": 64
   },
   {
+   "key": "PO:706e1f353c",
+   "text": "bonne nuit",
+   "kind": "option",
+   "day": 39
+  },
+  {
    "key": "PO:70b7f8b051",
    "text": "il avait froid",
    "kind": "option",
@@ -3995,10 +7676,22 @@
    "day": 48
   },
   {
+   "key": "PO:73af6bb8aa",
+   "text": "la cuisinière arrive",
+   "kind": "option",
+   "day": 47
+  },
+  {
    "key": "PO:7427a6e920",
    "text": "elle a perdu la clé",
    "kind": "option",
    "day": 99
+  },
+  {
+   "key": "PO:743d728504",
+   "text": "il veut manger tranquille",
+   "kind": "option",
+   "day": 49
   },
   {
    "key": "PO:748e9a5365",
@@ -4007,10 +7700,28 @@
    "day": 4
   },
   {
+   "key": "PO:74ac7b85c3",
+   "text": "Paillette lui montre",
+   "kind": "option",
+   "day": 75
+  },
+  {
+   "key": "PO:74c0c375ff",
+   "text": "il entend le corbeau",
+   "kind": "option",
+   "day": 75
+  },
+  {
    "key": "PO:74c674e949",
    "text": "un Lumi",
    "kind": "option",
    "day": 49
+  },
+  {
+   "key": "PO:754a1ea258",
+   "text": "il a très faim",
+   "kind": "option",
+   "day": 24
   },
   {
    "key": "PO:754e071346",
@@ -4031,6 +7742,18 @@
    "day": 87
   },
   {
+   "key": "PO:772cbdd50e",
+   "text": "il attend Ratou",
+   "kind": "option",
+   "day": 50
+  },
+  {
+   "key": "PO:784e57a9b4",
+   "text": "dans un grand bol",
+   "kind": "option",
+   "day": 82
+  },
+  {
    "key": "PO:7869ab3523",
    "text": "la queue du chien",
    "kind": "option",
@@ -4043,6 +7766,12 @@
    "day": 97
   },
   {
+   "key": "PO:7a4628759d",
+   "text": "Filou le chien",
+   "kind": "option",
+   "day": 22
+  },
+  {
    "key": "PO:7a7fb96a51",
    "text": "Rémi le lama le tenait",
    "kind": "option",
@@ -4053,6 +7782,12 @@
    "text": "avec un seau",
    "kind": "option",
    "day": 26
+  },
+  {
+   "key": "PO:7ad5afaa39",
+   "text": "un oiseau l'emporte",
+   "kind": "option",
+   "day": 97
   },
   {
    "key": "PO:7b77217770",
@@ -4103,10 +7838,28 @@
    "day": 59
   },
   {
+   "key": "PO:7d6b21c0d9",
+   "text": "il cherche Paillette",
+   "kind": "option",
+   "day": 51
+  },
+  {
    "key": "PO:7d784266f3",
    "text": "elle va pleurer",
    "kind": "option",
    "day": 72
+  },
+  {
+   "key": "PO:7d9c73a0fb",
+   "text": "elle a bien le temps",
+   "kind": "option",
+   "day": 13
+  },
+  {
+   "key": "PO:7dcad77dc7",
+   "text": "Paillette le lui dit",
+   "kind": "option",
+   "day": 41
   },
   {
    "key": "PO:7e5df74fa5",
@@ -4127,10 +7880,34 @@
    "day": 44
   },
   {
+   "key": "PO:803040f19f",
+   "text": "un petit chat",
+   "kind": "option",
+   "day": 72
+  },
+  {
+   "key": "PO:80ba683e81",
+   "text": "Nina la poursuit",
+   "kind": "option",
+   "day": 16
+  },
+  {
+   "key": "PO:83006642a9",
+   "text": "le seau est mouillé",
+   "kind": "option",
+   "day": 55
+  },
+  {
    "key": "PO:830d77750e",
    "text": "oui, elle crie",
    "kind": "option",
    "day": 92
+  },
+  {
+   "key": "PO:83513a6b67",
+   "text": "il a déjà mangé",
+   "kind": "option",
+   "day": 59
   },
   {
    "key": "PO:83db1a2726",
@@ -4151,10 +7928,34 @@
    "day": 94
   },
   {
+   "key": "PO:856da81e02",
+   "text": "la lettre sent le fromage",
+   "kind": "option",
+   "day": 41
+  },
+  {
    "key": "PO:85fdf484cf",
    "text": "c'est Léon, le loup gentil",
    "kind": "option",
    "day": 54
+  },
+  {
+   "key": "PO:861eeb3f21",
+   "text": "pour appeler la pluie",
+   "kind": "option",
+   "day": 96
+  },
+  {
+   "key": "PO:86818228da",
+   "text": "elle dort",
+   "kind": "option",
+   "day": 11
+  },
+  {
+   "key": "PO:87e82da06d",
+   "text": "elle a tout donné",
+   "kind": "option",
+   "day": 84
   },
   {
    "key": "PO:88feec45b6",
@@ -4163,10 +7964,64 @@
    "day": 76
   },
   {
+   "key": "PO:8bfa3132ad",
+   "text": "pour fuir la neige",
+   "kind": "option",
+   "day": 44
+  },
+  {
+   "key": "PO:8c1e3311f8",
+   "text": "un orage se prépare",
+   "kind": "option",
+   "day": 65
+  },
+  {
+   "key": "PO:8cefa479f8",
+   "text": "le renard l'a trompé",
+   "kind": "option",
+   "day": 80
+  },
+  {
+   "key": "PO:8d140cdbd9",
+   "text": "il le trouve très beau",
+   "kind": "option",
+   "day": 62
+  },
+  {
    "key": "PO:8d2cdc49c9",
    "text": "une page dorée",
    "kind": "option",
    "day": 8
+  },
+  {
+   "key": "PO:8e042a7cc4",
+   "text": "le renard",
+   "kind": "option",
+   "day": 73
+  },
+  {
+   "key": "PO:8e44c6e586",
+   "text": "une plume du corbeau",
+   "kind": "option",
+   "day": 77
+  },
+  {
+   "key": "PO:8e5ddd3938",
+   "text": "une course de vélos",
+   "kind": "option",
+   "day": 64
+  },
+  {
+   "key": "PO:8ede180ba0",
+   "text": "elle veut chanter",
+   "kind": "option",
+   "day": 95
+  },
+  {
+   "key": "PO:8fbf6af882",
+   "text": "sur le nez du lion",
+   "kind": "option",
+   "day": 31
   },
   {
    "key": "PO:8fdf468016",
@@ -4181,6 +8036,12 @@
    "day": 54
   },
   {
+   "key": "PO:912a883ea5",
+   "text": "mardi",
+   "kind": "option",
+   "day": 85
+  },
+  {
    "key": "PO:913760e5d9",
    "text": "Rubis l'a rattrapée",
    "kind": "option",
@@ -4191,6 +8052,18 @@
    "text": "avec une éponge",
    "kind": "option",
    "day": 26
+  },
+  {
+   "key": "PO:93141c3492",
+   "text": "un enfant l'a poussé",
+   "kind": "option",
+   "day": 69
+  },
+  {
+   "key": "PO:938b9f4da7",
+   "text": "la forêt",
+   "kind": "option",
+   "day": 28
   },
   {
    "key": "PO:9488472910",
@@ -4211,10 +8084,22 @@
    "day": 65
   },
   {
+   "key": "PO:94df74002b",
+   "text": "son nez ne passe pas",
+   "kind": "option",
+   "day": 87
+  },
+  {
    "key": "PO:9510072201",
    "text": "avec une feuille",
    "kind": "option",
    "day": 93
+  },
+  {
+   "key": "PO:9582d3e468",
+   "text": "il dort dans la neige",
+   "kind": "option",
+   "day": 27
   },
   {
    "key": "PO:958d041f47",
@@ -4223,16 +8108,76 @@
    "day": 58
   },
   {
+   "key": "PO:95f269f3f0",
+   "text": "ils font la course",
+   "kind": "option",
+   "day": 47
+  },
+  {
+   "key": "PO:96a61ce874",
+   "text": "il a froid aux pattes",
+   "kind": "option",
+   "day": 43
+  },
+  {
    "key": "PO:97d0176988",
    "text": "pour sécher la page",
    "kind": "option",
    "day": 74
   },
   {
+   "key": "PO:985d8f8f2b",
+   "text": "ils vont dormir",
+   "kind": "option",
+   "day": 54
+  },
+  {
+   "key": "PO:986b41233d",
+   "text": "en chantant fort",
+   "kind": "option",
+   "day": 88
+  },
+  {
    "key": "PO:991f3657ec",
    "text": "elle lui chante une chanson",
    "kind": "option",
    "day": 19
+  },
+  {
+   "key": "PO:99236795d7",
+   "text": "il a bu trop d'eau",
+   "kind": "option",
+   "day": 56
+  },
+  {
+   "key": "PO:998768e6e4",
+   "text": "heureuse et légère",
+   "kind": "option",
+   "day": 98
+  },
+  {
+   "key": "PO:998a6b0799",
+   "text": "sous une souche",
+   "kind": "option",
+   "day": 15
+  },
+  {
+   "key": "PO:99d62fd7d6",
+   "text": "dans une tasse",
+   "kind": "option",
+   "day": 82
+  },
+  {
+   "key": "PO:9b7857656a",
+   "text": "sur un galet",
+   "kind": "option",
+   "day": 31
+  },
+  {
+   "key": "PO:9c722092bb",
+   "text": "il a peur du bruit",
+   "kind": "option",
+   "day": 50
   },
   {
    "key": "PO:9cce9bc06f",
@@ -4265,6 +8210,30 @@
    "day": 13
   },
   {
+   "key": "PO:9e931426ad",
+   "text": "l'histoire est très douce",
+   "kind": "option",
+   "day": 42
+  },
+  {
+   "key": "PO:9e9c975d6d",
+   "text": "derrière la fenêtre",
+   "kind": "option",
+   "day": 48
+  },
+  {
+   "key": "PO:9ec6b6b412",
+   "text": "une tarte aux fraises",
+   "kind": "option",
+   "day": 53
+  },
+  {
+   "key": "PO:9edba0124d",
+   "text": "la cigogne",
+   "kind": "option",
+   "day": 81
+  },
+  {
    "key": "PO:9f06a1a9a0",
    "text": "Paillette ne sait pas nager",
    "kind": "option",
@@ -4275,6 +8244,30 @@
    "text": "un énorme gâteau",
    "kind": "option",
    "day": 56
+  },
+  {
+   "key": "PO:9f762fece4",
+   "text": "ils sont délicieux",
+   "kind": "option",
+   "day": 57
+  },
+  {
+   "key": "PO:9f98291e44",
+   "text": "merci",
+   "kind": "option",
+   "day": 39
+  },
+  {
+   "key": "PO:a0294fc57f",
+   "text": "Nina a chanté tout l'été",
+   "kind": "option",
+   "day": 20
+  },
+  {
+   "key": "PO:a02f220f7e",
+   "text": "les vases sont jolis",
+   "kind": "option",
+   "day": 90
   },
   {
    "key": "PO:a111066681",
@@ -4307,6 +8300,12 @@
    "day": 97
   },
   {
+   "key": "PO:a3f05eaca0",
+   "text": "non, son bec est trop long",
+   "kind": "option",
+   "day": 83
+  },
+  {
    "key": "PO:a40be5ce64",
    "text": "oui, elle boude",
    "kind": "option",
@@ -4317,6 +8316,24 @@
    "text": "la souris était cachée",
    "kind": "option",
    "day": 69
+  },
+  {
+   "key": "PO:a45d16e611",
+   "text": "il est trop fier",
+   "kind": "option",
+   "day": 59
+  },
+  {
+   "key": "PO:a47ffc4c74",
+   "text": "un bateau rouge",
+   "kind": "option",
+   "day": 66
+  },
+  {
+   "key": "PO:a4c4c5801e",
+   "text": "un seau plein d'eau",
+   "kind": "option",
+   "day": 92
   },
   {
    "key": "PO:a4c8e89317",
@@ -4331,6 +8348,12 @@
    "day": 51
   },
   {
+   "key": "PO:a55a69f146",
+   "text": "dans une barque",
+   "kind": "option",
+   "day": 15
+  },
+  {
    "key": "PO:a685adf4d3",
    "text": "au grand arbre",
    "kind": "option",
@@ -4343,10 +8366,28 @@
    "day": 98
   },
   {
+   "key": "PO:a75a9f68fa",
+   "text": "dans un plat tout plat",
+   "kind": "option",
+   "day": 82
+  },
+  {
+   "key": "PO:a770446757",
+   "text": "dans un vase au long cou",
+   "kind": "option",
+   "day": 86
+  },
+  {
    "key": "PO:a781b3af4c",
    "text": "Paillette l'a surprise",
    "kind": "option",
    "day": 27
+  },
+  {
+   "key": "PO:a9ad614a1a",
+   "text": "Loulou le loup",
+   "kind": "option",
+   "day": 22
   },
   {
    "key": "PO:a9b5ffccd4",
@@ -4359,6 +8400,12 @@
    "text": "elle devient toute molle",
    "kind": "option",
    "day": 77
+  },
+  {
+   "key": "PO:aa2e4a1962",
+   "text": "Ratou est si petit",
+   "kind": "option",
+   "day": 33
   },
   {
    "key": "PO:aa6d3cf09b",
@@ -4379,10 +8426,28 @@
    "day": 80
   },
   {
+   "key": "PO:ab9b7e3a2a",
+   "text": "du miel",
+   "kind": "option",
+   "day": 23
+  },
+  {
+   "key": "PO:ab9c667b99",
+   "text": "va-t'en",
+   "kind": "option",
+   "day": 39
+  },
+  {
    "key": "PO:ac9cda44be",
    "text": "Rubis a froid",
    "kind": "option",
    "day": 40
+  },
+  {
+   "key": "PO:ae5276ae75",
+   "text": "un petit crabe",
+   "kind": "option",
+   "day": 52
   },
   {
    "key": "PO:aef506ba27",
@@ -4391,10 +8456,34 @@
    "day": 85
   },
   {
+   "key": "PO:af1d46a1f6",
+   "text": "elle dit oui",
+   "kind": "option",
+   "day": 94
+  },
+  {
+   "key": "PO:af1dad6f30",
+   "text": "des graines et des prunes",
+   "kind": "option",
+   "day": 46
+  },
+  {
+   "key": "PO:af3298fe20",
+   "text": "triste et fâchée",
+   "kind": "option",
+   "day": 98
+  },
+  {
    "key": "PO:b05bf5ffbc",
    "text": "elle lui donne du lait",
    "kind": "option",
    "day": 19
+  },
+  {
+   "key": "PO:b11200d20c",
+   "text": "au bord de l'étang",
+   "kind": "option",
+   "day": 25
   },
   {
    "key": "PO:b17837df3d",
@@ -4427,10 +8516,22 @@
    "day": 67
   },
   {
+   "key": "PO:b4b7083d3e",
+   "text": "elle a mal au dos",
+   "kind": "option",
+   "day": 13
+  },
+  {
    "key": "PO:b54e39ebb7",
    "text": "un chaton",
    "kind": "option",
    "day": 35
+  },
+  {
+   "key": "PO:b5d45c365b",
+   "text": "de lui donner une mangue",
+   "kind": "option",
+   "day": 32
   },
   {
    "key": "PO:b605b5e496",
@@ -4451,6 +8552,12 @@
    "day": 3
   },
   {
+   "key": "PO:b682343453",
+   "text": "pour dormir",
+   "kind": "option",
+   "day": 74
+  },
+  {
    "key": "PO:b7862b85a7",
    "text": "oui, elle pleure",
    "kind": "option",
@@ -4463,10 +8570,34 @@
    "day": 81
   },
   {
+   "key": "PO:b92f3b299c",
+   "text": "au bord de la mer",
+   "kind": "option",
+   "day": 45
+  },
+  {
    "key": "PO:ba809c0f24",
    "text": "un Lumi s'est réveillé",
    "kind": "option",
    "day": 29
+  },
+  {
+   "key": "PO:bb3a18ad45",
+   "text": "Paillette le chatouille",
+   "kind": "option",
+   "day": 33
+  },
+  {
+   "key": "PO:bc326222fa",
+   "text": "un lapin",
+   "kind": "option",
+   "day": 91
+  },
+  {
+   "key": "PO:bc782da52a",
+   "text": "avec un galet",
+   "kind": "option",
+   "day": 38
   },
   {
    "key": "PO:bc7c6ce03b",
@@ -4493,6 +8624,18 @@
    "day": 36
   },
   {
+   "key": "PO:bdf9bad727",
+   "text": "seulement au chat",
+   "kind": "option",
+   "day": 58
+  },
+  {
+   "key": "PO:be153a666d",
+   "text": "qu'il a faim",
+   "kind": "option",
+   "day": 76
+  },
+  {
    "key": "PO:bedc4cac6b",
    "text": "non, elle rit",
    "kind": "option",
@@ -4517,6 +8660,42 @@
    "day": 2
   },
   {
+   "key": "PO:c136d4d808",
+   "text": "Paillette le pousse",
+   "kind": "option",
+   "day": 55
+  },
+  {
+   "key": "PO:c1ae4cdec0",
+   "text": "pour qu'elle s'arrête",
+   "kind": "option",
+   "day": 96
+  },
+  {
+   "key": "PO:c1e5236c34",
+   "text": "Nina la cigale",
+   "kind": "option",
+   "day": 14
+  },
+  {
+   "key": "PO:c20bef5071",
+   "text": "elle a des ailes",
+   "kind": "option",
+   "day": 97
+  },
+  {
+   "key": "PO:c2e7883a64",
+   "text": "il veut aller dehors",
+   "kind": "option",
+   "day": 50
+  },
+  {
+   "key": "PO:c328fda86a",
+   "text": "oui, et très durs",
+   "kind": "option",
+   "day": 60
+  },
+  {
    "key": "PO:c49ec5a7d0",
    "text": "le loup est parti",
    "kind": "option",
@@ -4535,10 +8714,34 @@
    "day": 34
   },
   {
+   "key": "PO:c55e8dc344",
+   "text": "à cause de son collier",
+   "kind": "option",
+   "day": 27
+  },
+  {
+   "key": "PO:c630dbecd6",
+   "text": "sur sa tête",
+   "kind": "option",
+   "day": 63
+  },
+  {
    "key": "PO:c74c3a0f20",
    "text": "toi",
    "kind": "option",
    "day": 100
+  },
+  {
+   "key": "PO:c85677902f",
+   "text": "il court trop vite",
+   "kind": "option",
+   "day": 21
+  },
+  {
+   "key": "PO:c9ab4321ea",
+   "text": "de la soupe chaude",
+   "kind": "option",
+   "day": 23
   },
   {
    "key": "PO:c9bf76f913",
@@ -4565,10 +8768,28 @@
    "day": 67
   },
   {
+   "key": "PO:ca8efd7075",
+   "text": "Pacha a signé",
+   "kind": "option",
+   "day": 41
+  },
+  {
+   "key": "PO:cb6eae0fe7",
+   "text": "pour voir la mer",
+   "kind": "option",
+   "day": 74
+  },
+  {
    "key": "PO:cb752ee51f",
    "text": "que c'est un Lumi",
    "kind": "option",
    "day": 10
+  },
+  {
+   "key": "PO:cb8b1b0b3d",
+   "text": "elle se trouve trop petite",
+   "kind": "option",
+   "day": 95
   },
   {
    "key": "PO:cbc6472303",
@@ -4613,10 +8834,40 @@
    "day": 7
   },
   {
+   "key": "PO:cfdfb9b3c7",
+   "text": "ils dorment tous",
+   "kind": "option",
+   "day": 65
+  },
+  {
+   "key": "PO:cfefb27fe0",
+   "text": "une grosse pomme",
+   "kind": "option",
+   "day": 72
+  },
+  {
    "key": "PO:d01b856543",
    "text": "elle est fatiguée de courir",
    "kind": "option",
    "day": 65
+  },
+  {
+   "key": "PO:d04f40e5dc",
+   "text": "ils sont trop verts",
+   "kind": "option",
+   "day": 57
+  },
+  {
+   "key": "PO:d082668e23",
+   "text": "il veut jouer",
+   "kind": "option",
+   "day": 18
+  },
+  {
+   "key": "PO:d1b65c777f",
+   "text": "dans la cuisine du château",
+   "kind": "option",
+   "day": 45
   },
   {
    "key": "PO:d1bd2ebc9d",
@@ -4625,10 +8876,40 @@
    "day": 10
   },
   {
+   "key": "PO:d1d8d717b2",
+   "text": "Biquette la chèvre",
+   "kind": "option",
+   "day": 61
+  },
+  {
+   "key": "PO:d1ff0df84d",
+   "text": "Ratou tient sa promesse",
+   "kind": "option",
+   "day": 37
+  },
+  {
+   "key": "PO:d243c57fc6",
+   "text": "les peluches",
+   "kind": "option",
+   "day": 81
+  },
+  {
+   "key": "PO:d2b1825fe5",
+   "text": "Fifi la fourmi",
+   "kind": "option",
+   "day": 14
+  },
+  {
    "key": "PO:d3c8c20fa2",
    "text": "le manteau est trop long",
    "kind": "option",
    "day": 80
+  },
+  {
+   "key": "PO:d4d0794ab9",
+   "text": "avec ses dents",
+   "kind": "option",
+   "day": 38
   },
   {
    "key": "PO:d4d6d61978",
@@ -4655,16 +8936,52 @@
    "day": 14
   },
   {
+   "key": "PO:d6bb877aa9",
+   "text": "Ratou veille sur lui",
+   "kind": "option",
+   "day": 40
+  },
+  {
+   "key": "PO:d753078509",
+   "text": "pour manger les biscuits",
+   "kind": "option",
+   "day": 67
+  },
+  {
+   "key": "PO:d77452e144",
+   "text": "elle va aider Fifi",
+   "kind": "option",
+   "day": 13
+  },
+  {
+   "key": "PO:d8d4200476",
+   "text": "dans la tarte",
+   "kind": "option",
+   "day": 48
+  },
+  {
    "key": "PO:d90ee63846",
    "text": "un Lumi était caché dedans",
    "kind": "option",
    "day": 61
   },
   {
+   "key": "PO:d9265fa773",
+   "text": "dans une boîte",
+   "kind": "option",
+   "day": 86
+  },
+  {
    "key": "PO:d942441cbe",
    "text": "elle mange une pomme",
    "kind": "option",
    "day": 4
+  },
+  {
+   "key": "PO:d94502f211",
+   "text": "la chèvre",
+   "kind": "option",
+   "day": 73
   },
   {
    "key": "PO:d9c31960db",
@@ -4683,6 +9000,12 @@
    "text": "elle a mal entendu",
    "kind": "option",
    "day": 23
+  },
+  {
+   "key": "PO:daa207df15",
+   "text": "la pluie va tomber",
+   "kind": "option",
+   "day": 16
   },
   {
    "key": "PO:dae9f8720f",
@@ -4727,10 +9050,34 @@
    "day": 6
   },
   {
+   "key": "PO:de121b45d9",
+   "text": "il voudrait du gâteau",
+   "kind": "option",
+   "day": 43
+  },
+  {
+   "key": "PO:de23adaa61",
+   "text": "lundi",
+   "kind": "option",
+   "day": 85
+  },
+  {
    "key": "PO:de3c6bb6c8",
    "text": "Papi Ours",
    "kind": "option",
    "day": 35
+  },
+  {
+   "key": "PO:e0e9a11893",
+   "text": "la soupe est trop chaude",
+   "kind": "option",
+   "day": 90
+  },
+  {
+   "key": "PO:e13c53dc50",
+   "text": "elle n'a rien mangé",
+   "kind": "option",
+   "day": 84
   },
   {
    "key": "PO:e153abe766",
@@ -4757,10 +9104,52 @@
    "day": 57
   },
   {
+   "key": "PO:e26d5959b9",
+   "text": "il a promis de l'aider",
+   "kind": "option",
+   "day": 36
+  },
+  {
+   "key": "PO:e36463fc50",
+   "text": "pour manger",
+   "kind": "option",
+   "day": 78
+  },
+  {
    "key": "PO:e4b4f36e4f",
    "text": "le lion",
    "kind": "option",
    "day": 41
+  },
+  {
+   "key": "PO:e50eb9ee8a",
+   "text": "ils sont trop gros",
+   "kind": "option",
+   "day": 57
+  },
+  {
+   "key": "PO:e59d288859",
+   "text": "à la rivière",
+   "kind": "option",
+   "day": 29
+  },
+  {
+   "key": "PO:e5eb1469e6",
+   "text": "il a mal aux dents",
+   "kind": "option",
+   "day": 43
+  },
+  {
+   "key": "PO:e6750ebd03",
+   "text": "un crocodile en cravate",
+   "kind": "option",
+   "day": 52
+  },
+  {
+   "key": "PO:e67f0c62b8",
+   "text": "pour garder son fromage",
+   "kind": "option",
+   "day": 74
   },
   {
    "key": "PO:e6eedabfa9",
@@ -4781,6 +9170,12 @@
    "day": 31
   },
   {
+   "key": "PO:e8a1aa2ae8",
+   "text": "à la ferme",
+   "kind": "option",
+   "day": 29
+  },
+  {
    "key": "PO:eaaa00a5c2",
    "text": "elle voit un poisson",
    "kind": "option",
@@ -4797,6 +9192,18 @@
    "text": "un oiseau",
    "kind": "option",
    "day": 8
+  },
+  {
+   "key": "PO:ebec863108",
+   "text": "elle a mal au ventre",
+   "kind": "option",
+   "day": 93
+  },
+  {
+   "key": "PO:ec94344b44",
+   "text": "dans la mer",
+   "kind": "option",
+   "day": 63
   },
   {
    "key": "PO:ecb0274225",
@@ -4817,6 +9224,18 @@
    "day": 12
   },
   {
+   "key": "PO:ee9aaab4bc",
+   "text": "Fifi a perdu sa clé",
+   "kind": "option",
+   "day": 20
+  },
+  {
+   "key": "PO:efc26b6228",
+   "text": "il a froid aux oreilles",
+   "kind": "option",
+   "day": 12
+  },
+  {
    "key": "PO:efea4043d6",
    "text": "dans la rivière",
    "kind": "option",
@@ -4827,6 +9246,12 @@
    "text": "pour cuire le pain",
    "kind": "option",
    "day": 83
+  },
+  {
+   "key": "PO:f065d1bc50",
+   "text": "pour ressembler au bœuf",
+   "kind": "option",
+   "day": 93
   },
   {
    "key": "PO:f25096012c",
@@ -4847,6 +9272,24 @@
    "day": 86
   },
   {
+   "key": "PO:f4ac7011dd",
+   "text": "il a sommeil",
+   "kind": "option",
+   "day": 37
+  },
+  {
+   "key": "PO:f4da86401b",
+   "text": "il est perdu",
+   "kind": "option",
+   "day": 71
+  },
+  {
+   "key": "PO:f5b31b946f",
+   "text": "la queue basse",
+   "kind": "option",
+   "day": 88
+  },
+  {
    "key": "PO:f61144ce31",
    "text": "avoir très faim",
    "kind": "option",
@@ -4859,6 +9302,18 @@
    "day": 69
   },
   {
+   "key": "PO:f69839e0ef",
+   "text": "une abeille le pique",
+   "kind": "option",
+   "day": 12
+  },
+  {
+   "key": "PO:f69d143bce",
+   "text": "il veut de la soupe",
+   "kind": "option",
+   "day": 26
+  },
+  {
    "key": "PO:f6dd7e92f9",
    "text": "elle joue à cache-cache",
    "kind": "option",
@@ -4869,6 +9324,18 @@
    "text": "que c'est une chanson",
    "kind": "option",
    "day": 10
+  },
+  {
+   "key": "PO:f7c4789f00",
+   "text": "il casse",
+   "kind": "option",
+   "day": 68
+  },
+  {
+   "key": "PO:f85086f24a",
+   "text": "que le corbeau chante",
+   "kind": "option",
+   "day": 77
   },
   {
    "key": "PO:f858a7e86c",
@@ -4895,6 +9362,12 @@
    "day": 98
   },
   {
+   "key": "PO:fa1238b263",
+   "text": "il n'aime pas les fruits",
+   "kind": "option",
+   "day": 59
+  },
+  {
    "key": "PO:fafa31fb73",
    "text": "elle est triste",
    "kind": "option",
@@ -4913,16 +9386,34 @@
    "day": 65
   },
   {
+   "key": "PO:fc2f96f6b7",
+   "text": "le grand chêne",
+   "kind": "option",
+   "day": 70
+  },
+  {
    "key": "PO:fc8894869e",
    "text": "dans un arbre",
    "kind": "option",
    "day": 21
   },
   {
+   "key": "PO:fc8c4ba107",
+   "text": "des raisins tout là-haut",
+   "kind": "option",
+   "day": 53
+  },
+  {
    "key": "PO:fd37b1bc6b",
    "text": "pour éteindre une bougie",
    "kind": "option",
    "day": 74
+  },
+  {
+   "key": "PO:fd45316992",
+   "text": "Fifi dort déjà",
+   "kind": "option",
+   "day": 20
   },
   {
    "key": "PO:fe066579b8",
@@ -4965,6 +9456,12 @@
    "text": "il s'est mis à pleuvoir",
    "kind": "option",
    "day": 29
+  },
+  {
+   "key": "PO:ff3474815c",
+   "text": "il est trop petit",
+   "kind": "option",
+   "day": 69
   },
   {
    "key": "PO:ff7a4253cb",
@@ -8433,10 +12930,22 @@
    "day": 52
   },
   {
+   "key": "RS3:02e2292a4a",
+   "text": "Le renard voit l'oiseau.",
+   "kind": "sentence",
+   "day": 75
+  },
+  {
    "key": "RS3:0326537c19",
    "text": "Momo est sur le canapé avec Lulu.",
    "kind": "sentence",
    "day": 45
+  },
+  {
+   "key": "RS3:0370629a55",
+   "text": "Le renard a un plat.",
+   "kind": "sentence",
+   "day": 82
   },
   {
    "key": "RS3:03755e8add",
@@ -8457,6 +12966,18 @@
    "day": 97
   },
   {
+   "key": "RS3:0476fcfdc0",
+   "text": "Ratou a tiré, raté.",
+   "kind": "variant",
+   "day": 32
+  },
+  {
+   "key": "RS3:048a7d1541",
+   "text": "Le corbeau danse.",
+   "kind": "variant",
+   "day": 78
+  },
+  {
    "key": "RS3:05216fcdc0",
    "text": "Le cochon a caché le café.",
    "kind": "sentence",
@@ -8469,10 +12990,46 @@
    "day": 93
   },
   {
+   "key": "RS3:05aa230715",
+   "text": "Le renard est sorti.",
+   "kind": "variant",
+   "day": 57
+  },
+  {
+   "key": "RS3:05f281d86b",
+   "text": "Le banc arrive.",
+   "kind": "variant",
+   "day": 67
+  },
+  {
+   "key": "RS3:068408f2e5",
+   "text": "Le vent est sorti.",
+   "kind": "variant",
+   "day": 69
+  },
+  {
+   "key": "RS3:069a9d3576",
+   "text": "Elle vole dans le ciel.",
+   "kind": "sentence",
+   "day": 97
+  },
+  {
+   "key": "RS3:06ecbaa52a",
+   "text": "Le nez du canard est trop gros.",
+   "kind": "variant",
+   "day": 87
+  },
+  {
    "key": "RS3:08e8724551",
    "text": "Le vent souffle sur la tente.",
    "kind": "sentence",
    "day": 68
+  },
+  {
+   "key": "RS3:09076d162e",
+   "text": "Le chêne a froid.",
+   "kind": "variant",
+   "day": 65
   },
   {
    "key": "RS3:091c93b727",
@@ -8491,6 +13048,18 @@
    "text": "Le pantalon de maman est sur le mouton.",
    "kind": "sentence",
    "day": 44
+  },
+  {
+   "key": "RS3:09f63f1223",
+   "text": "Elle est grise ?",
+   "kind": "variant",
+   "day": 94
+  },
+  {
+   "key": "RS3:0a0b59f7a9",
+   "text": "Le chameau chante.",
+   "kind": "variant",
+   "day": 78
   },
   {
    "key": "RS3:0a6d53d49f",
@@ -8523,10 +13092,22 @@
    "day": 12
   },
   {
+   "key": "RS3:0bb33d944d",
+   "text": "Ratou file sur la roue.",
+   "kind": "variant",
+   "day": 34
+  },
+  {
    "key": "RS3:0d16f85812",
    "text": "Les éléphants ont froid.",
    "kind": "variant",
    "day": 68
+  },
+  {
+   "key": "RS3:0dab0533db",
+   "text": "Ratou a tiré le fil : un clou !",
+   "kind": "variant",
+   "day": 38
   },
   {
    "key": "RS3:0dc24c09f7",
@@ -8545,6 +13126,12 @@
    "text": "Le livre est sur une étagère.",
    "kind": "sentence",
    "day": 84
+  },
+  {
+   "key": "RS3:0ec6df2ffd",
+   "text": "Le canard est tout rouge.",
+   "kind": "variant",
+   "day": 89
   },
   {
    "key": "RS3:0fdb2ac2aa",
@@ -8577,10 +13164,34 @@
    "day": 76
   },
   {
+   "key": "RS3:12735e5ac2",
+   "text": "Le renard voit l'ourson.",
+   "kind": "variant",
+   "day": 75
+  },
+  {
    "key": "RS3:12c9698192",
    "text": "Ils marchent très loin.",
    "kind": "sentence",
    "day": 98
+  },
+  {
+   "key": "RS3:13036e195d",
+   "text": "Elle veut être blonde comme le bœuf.",
+   "kind": "variant",
+   "day": 92
+  },
+  {
+   "key": "RS3:13316a4a83",
+   "text": "Le lion ! Le lion a bu.",
+   "kind": "variant",
+   "day": 35
+  },
+  {
+   "key": "RS3:134bf504d0",
+   "text": "Filou a filé !",
+   "kind": "variant",
+   "day": 29
   },
   {
    "key": "RS3:13799bfc53",
@@ -8589,16 +13200,34 @@
    "day": 39
   },
   {
+   "key": "RS3:144cab908e",
+   "text": "Il a très froid.",
+   "kind": "variant",
+   "day": 72
+  },
+  {
    "key": "RS3:146ed20e68",
    "text": "Momo et Lulu dorment.",
    "kind": "oral",
    "day": 24
   },
   {
+   "key": "RS3:1478a11ffc",
+   "text": "Le lion a douté de Julie.",
+   "kind": "variant",
+   "day": 39
+  },
+  {
    "key": "RS3:1509fea698",
    "text": "Il ne fait pas peur !",
    "kind": "sentence",
    "day": 81
+  },
+  {
+   "key": "RS3:1516992261",
+   "text": "Le lion a un ami : Momo.",
+   "kind": "variant",
+   "day": 40
   },
   {
    "key": "RS3:1574d0da92",
@@ -8625,6 +13254,18 @@
    "day": 77
   },
   {
+   "key": "RS3:178d140057",
+   "text": "Le renard a dit oui.",
+   "kind": "variant",
+   "day": 58
+  },
+  {
+   "key": "RS3:18265b4a95",
+   "text": "La grenouille est partie.",
+   "kind": "variant",
+   "day": 91
+  },
+  {
    "key": "RS3:18d6c092f4",
    "text": "Fifi a filé !",
    "kind": "sentence",
@@ -8649,6 +13290,12 @@
    "day": 37
   },
   {
+   "key": "RS3:1c25832fc4",
+   "text": "Le vent est parti.",
+   "kind": "sentence",
+   "day": 69
+  },
+  {
    "key": "RS3:1d208e4fd0",
    "text": "Les mondes chantent ensemble.",
    "kind": "sentence",
@@ -8667,6 +13314,12 @@
    "day": 15
   },
   {
+   "key": "RS3:1fd3c2b4d3",
+   "text": "Le canard a raté !",
+   "kind": "variant",
+   "day": 53
+  },
+  {
    "key": "RS3:20223df5a4",
    "text": "Le pompier joue du tambour dans la chambre.",
    "kind": "sentence",
@@ -8679,10 +13332,22 @@
    "day": 96
   },
   {
+   "key": "RS3:2032ab2118",
+   "text": "La cigale a un vase.",
+   "kind": "variant",
+   "day": 86
+  },
+  {
    "key": "RS3:20ad6f893d",
    "text": "Le vent souffle sur la tête.",
    "kind": "variant",
    "day": 68
+  },
+  {
+   "key": "RS3:21b06a96a6",
+   "text": "Le canard voit l'oiseau.",
+   "kind": "variant",
+   "day": 75
   },
   {
    "key": "RS3:21be5f14a9",
@@ -8695,6 +13360,12 @@
    "text": "Elle aime la terre.",
    "kind": "variant",
    "day": 72
+  },
+  {
+   "key": "RS3:22851ce119",
+   "text": "Le lion a une roue sur le sol.",
+   "kind": "variant",
+   "day": 37
   },
   {
    "key": "RS3:2309eedcff",
@@ -8727,6 +13398,12 @@
    "day": 50
   },
   {
+   "key": "RS3:262e2cbb93",
+   "text": "Danse, bel oiseau !",
+   "kind": "variant",
+   "day": 77
+  },
+  {
    "key": "RS3:26382b208f",
    "text": "La baleine est très grosse.",
    "kind": "variant",
@@ -8751,6 +13428,12 @@
    "day": 24
   },
   {
+   "key": "RS3:295fb2ecef",
+   "text": "Ratou a raté !",
+   "kind": "sentence",
+   "day": 31
+  },
+  {
    "key": "RS3:29e40a78c5",
    "text": "L'autruche saute sur une moto jaune.",
    "kind": "variant",
@@ -8769,6 +13452,12 @@
    "day": 42
   },
   {
+   "key": "RS3:2b8a14e1f5",
+   "text": "Le renard est tout rouge.",
+   "kind": "sentence",
+   "day": 89
+  },
+  {
    "key": "RS3:2bbbb588ce",
    "text": "Le vent souffle sur les tentes.",
    "kind": "sentence",
@@ -8779,6 +13468,18 @@
    "text": "Le lapin a chanté sur le chemin.",
    "kind": "variant",
    "day": 48
+  },
+  {
+   "key": "RS3:2c53802afd",
+   "text": "Le chêne est par terre.",
+   "kind": "sentence",
+   "day": 69
+  },
+  {
+   "key": "RS3:2dcbe73389",
+   "text": "Mardi, il va chez elle.",
+   "kind": "variant",
+   "day": 85
   },
   {
    "key": "RS3:2de02f389f",
@@ -8797,6 +13498,12 @@
    "text": "Le roi a une voile noire.",
    "kind": "variant",
    "day": 59
+  },
+  {
+   "key": "RS3:2e34aa8da7",
+   "text": "Lundi, il va chez Lili.",
+   "kind": "variant",
+   "day": 85
   },
   {
    "key": "RS3:2e45ab8730",
@@ -8847,10 +13554,28 @@
    "day": 8
   },
   {
+   "key": "RS3:2fd54e869a",
+   "text": "Le corbeau a perdu son chapeau.",
+   "kind": "variant",
+   "day": 80
+  },
+  {
+   "key": "RS3:2ff155a58d",
+   "text": "Le renard a un chat.",
+   "kind": "variant",
+   "day": 82
+  },
+  {
    "key": "RS3:3077feb414",
    "text": "Le gâteau est sur l'eau.",
    "kind": "variant",
    "day": 74
+  },
+  {
+   "key": "RS3:30bdb8357d",
+   "text": "Le vent souffle sur le chêne.",
+   "kind": "sentence",
+   "day": 68
   },
   {
    "key": "RS3:30ee05b9dd",
@@ -8869,6 +13594,12 @@
    "text": "Un crabe est sous la table.",
    "kind": "variant",
    "day": 51
+  },
+  {
+   "key": "RS3:32ac413237",
+   "text": "Ratou file sous une liane.",
+   "kind": "variant",
+   "day": 33
   },
   {
    "key": "RS3:32f87ce2b1",
@@ -8931,10 +13662,34 @@
    "day": 97
   },
   {
+   "key": "RS3:35fc3d1534",
+   "text": "Le chien est par terre.",
+   "kind": "variant",
+   "day": 69
+  },
+  {
+   "key": "RS3:369e52c82b",
+   "text": "Lulu est caché.",
+   "kind": "variant",
+   "day": 48
+  },
+  {
    "key": "RS3:36a4257c33",
    "text": "Un lutin a couru sur le chemin.",
    "kind": "variant",
    "day": 47
+  },
+  {
+   "key": "RS3:36d8682f95",
+   "text": "Le renard est parti.",
+   "kind": "sentence",
+   "day": 57
+  },
+  {
+   "key": "RS3:36f6786fae",
+   "text": "Lulu est sur le canapé.",
+   "kind": "variant",
+   "day": 45
   },
   {
    "key": "RS3:374f6f8808",
@@ -8949,10 +13704,34 @@
    "day": 82
   },
   {
+   "key": "RS3:378f978a78",
+   "text": "Le vent arrive.",
+   "kind": "sentence",
+   "day": 67
+  },
+  {
    "key": "RS3:37d0786d21",
    "text": "Le chaton est sous le melon.",
    "kind": "variant",
    "day": 35
+  },
+  {
+   "key": "RS3:37f80e7e4e",
+   "text": "Le corbeau a perdu son fromage.",
+   "kind": "sentence",
+   "day": 80
+  },
+  {
+   "key": "RS3:384b7e877c",
+   "text": "Le canard a un plat.",
+   "kind": "variant",
+   "day": 82
+  },
+  {
+   "key": "RS3:39a9df3e1c",
+   "text": "Elle vole dans le lit.",
+   "kind": "variant",
+   "day": 97
   },
   {
    "key": "RS3:39ad54e33a",
@@ -8991,6 +13770,12 @@
    "day": 19
   },
   {
+   "key": "RS3:3e0373b769",
+   "text": "Le renard a un jeu dans sa maison.",
+   "kind": "variant",
+   "day": 81
+  },
+  {
    "key": "RS3:3f9062aba3",
    "text": "Le lion a une prune.",
    "kind": "sentence",
@@ -9009,6 +13794,18 @@
    "day": 61
   },
   {
+   "key": "RS3:400887c084",
+   "text": "La cigogne a un vase.",
+   "kind": "sentence",
+   "day": 86
+  },
+  {
+   "key": "RS3:4018183555",
+   "text": "Loulou a vu Filou.",
+   "kind": "sentence",
+   "day": 26
+  },
+  {
    "key": "RS3:409f3498ce",
    "text": "Elle a une belle poire.",
    "kind": "variant",
@@ -9021,10 +13818,28 @@
    "day": 23
   },
   {
+   "key": "RS3:41c52ecc14",
+   "text": "Le fromage chute.",
+   "kind": "sentence",
+   "day": 79
+  },
+  {
+   "key": "RS3:4230eeae54",
+   "text": "Le canard a faim.",
+   "kind": "variant",
+   "day": 71
+  },
+  {
    "key": "RS3:4232cea331",
    "text": "Lulu a mal.",
    "kind": "variant",
    "day": 9
+  },
+  {
+   "key": "RS3:428e33c6dc",
+   "text": "Le lion ! Le lion a ri.",
+   "kind": "variant",
+   "day": 35
   },
   {
    "key": "RS3:42a9ada841",
@@ -9043,6 +13858,12 @@
    "text": "Momo a marché.",
    "kind": "sentence",
    "day": 21
+  },
+  {
+   "key": "RS3:449d72bdb0",
+   "text": "Le renard a faim.",
+   "kind": "sentence",
+   "day": 71
   },
   {
    "key": "RS3:4562b84477",
@@ -9075,6 +13896,12 @@
    "day": 97
   },
   {
+   "key": "RS3:46be0d5f8b",
+   "text": "Ratou a tiré, tiré.",
+   "kind": "sentence",
+   "day": 32
+  },
+  {
    "key": "RS3:4723903308",
    "text": "La chenille est sur la quille.",
    "kind": "sentence",
@@ -9105,16 +13932,40 @@
    "day": 8
   },
   {
+   "key": "RS3:4890121a70",
+   "text": "Ratou est fâché.",
+   "kind": "variant",
+   "day": 48
+  },
+  {
    "key": "RS3:4902c11293",
    "text": "Le roi a un beau chapeau.",
    "kind": "sentence",
    "day": 73
   },
   {
+   "key": "RS3:496c51631a",
+   "text": "Le renard a dit : pas dur !",
+   "kind": "variant",
+   "day": 60
+  },
+  {
    "key": "RS3:4ae4ce2e33",
    "text": "des chats",
    "kind": "oral",
    "day": 53
+  },
+  {
+   "key": "RS3:4af3567b12",
+   "text": "Le corbeau est sur une planche.",
+   "kind": "variant",
+   "day": 74
+  },
+  {
+   "key": "RS3:4c30b7242e",
+   "text": "Le renard a dit non.",
+   "kind": "sentence",
+   "day": 58
   },
   {
    "key": "RS3:4c3feaced6",
@@ -9147,10 +13998,22 @@
    "day": 20
   },
   {
+   "key": "RS3:4d82b2e097",
+   "text": "Elle veut être grande comme le bœuf.",
+   "kind": "sentence",
+   "day": 92
+  },
+  {
    "key": "RS3:4e0ff006bf",
    "text": "Lulu a ramé.",
    "kind": "variant",
    "day": 11
+  },
+  {
+   "key": "RS3:4e1669e8a4",
+   "text": "Non, pas du tout !",
+   "kind": "sentence",
+   "day": 95
   },
   {
    "key": "RS3:4e9275a1f9",
@@ -9183,6 +14046,12 @@
    "day": 78
   },
   {
+   "key": "RS3:4fd570ff8b",
+   "text": "Ratou file sur une lune.",
+   "kind": "variant",
+   "day": 33
+  },
+  {
    "key": "RS3:5030f52d45",
    "text": "Une plume est sur le lit.",
    "kind": "variant",
@@ -9195,10 +14064,22 @@
    "day": 70
   },
   {
+   "key": "RS3:519d80f870",
+   "text": "Le renard a un feu dans sa maison.",
+   "kind": "sentence",
+   "day": 81
+  },
+  {
    "key": "RS3:51ebc74cec",
    "text": "Elle va à la ferme.",
    "kind": "variant",
    "day": 64
+  },
+  {
+   "key": "RS3:522c923aaa",
+   "text": "Ratou a couru sur le sapin.",
+   "kind": "variant",
+   "day": 47
   },
   {
    "key": "RS3:5251e3c38c",
@@ -9213,6 +14094,18 @@
    "day": 38
   },
   {
+   "key": "RS3:5355639576",
+   "text": "Le renard a raté !",
+   "kind": "sentence",
+   "day": 53
+  },
+  {
+   "key": "RS3:53602dae0a",
+   "text": "C'est trop mûr !",
+   "kind": "variant",
+   "day": 55
+  },
+  {
    "key": "RS3:536d2ff8bd",
    "text": "Le tout petit Lumi dort.",
    "kind": "oral",
@@ -9225,6 +14118,18 @@
    "day": 12
   },
   {
+   "key": "RS3:55186682d9",
+   "text": "Il a très faim.",
+   "kind": "sentence",
+   "day": 72
+  },
+  {
+   "key": "RS3:5627a26916",
+   "text": "Il est dans le lapin.",
+   "kind": "variant",
+   "day": 54
+  },
+  {
    "key": "RS3:570113e141",
    "text": "Les souris sont sur le tapis.",
    "kind": "variant",
@@ -9235,6 +14140,18 @@
    "text": "Le lapin a mal.",
    "kind": "variant",
    "day": 19
+  },
+  {
+   "key": "RS3:57c7771b0b",
+   "text": "Il est dans le chemin.",
+   "kind": "variant",
+   "day": 54
+  },
+  {
+   "key": "RS3:582804d92a",
+   "text": "Quel bel oiseau !",
+   "kind": "sentence",
+   "day": 76
   },
   {
    "key": "RS3:58595a4f2a",
@@ -9273,6 +14190,12 @@
    "day": 61
   },
   {
+   "key": "RS3:5a9dcd965a",
+   "text": "Un chat et un vase.",
+   "kind": "variant",
+   "day": 90
+  },
+  {
    "key": "RS3:5ac5d702e7",
    "text": "Le lutin a vu un sapin.",
    "kind": "variant",
@@ -9283,6 +14206,12 @@
    "text": "La chèvre est à la ferme.",
    "kind": "variant",
    "day": 61
+  },
+  {
+   "key": "RS3:5bef5bfe8d",
+   "text": "Loulou a filé !",
+   "kind": "sentence",
+   "day": 29
   },
   {
    "key": "RS3:5c6eaa1c72",
@@ -9297,10 +14226,34 @@
    "day": 23
   },
   {
+   "key": "RS3:5d0c3e5e13",
+   "text": "La citrouille est petite.",
+   "kind": "variant",
+   "day": 91
+  },
+  {
    "key": "RS3:5d2a4748c2",
    "text": "Momo a ramé, ramé, ramé !",
    "kind": "sentence",
    "day": 14
+  },
+  {
+   "key": "RS3:5d652e93fd",
+   "text": "Le canard est parti.",
+   "kind": "variant",
+   "day": 57
+  },
+  {
+   "key": "RS3:5d9b73b781",
+   "text": "Elle gonfle.",
+   "kind": "sentence",
+   "day": 93
+  },
+  {
+   "key": "RS3:5da1765e2f",
+   "text": "Le long bec est dans le sac.",
+   "kind": "variant",
+   "day": 83
   },
   {
    "key": "RS3:5dd98f9c77",
@@ -9327,6 +14280,18 @@
    "day": 37
   },
   {
+   "key": "RS3:5ecb19e681",
+   "text": "La grenouille est petite.",
+   "kind": "sentence",
+   "day": 91
+  },
+  {
+   "key": "RS3:5f16a8365b",
+   "text": "C'est trop dur !",
+   "kind": "sentence",
+   "day": 55
+  },
+  {
    "key": "RS3:5f58652ca7",
    "text": "Le vent a pris les pages.",
    "kind": "sentence",
@@ -9339,10 +14304,22 @@
    "day": 63
   },
   {
+   "key": "RS3:604918bb85",
+   "text": "Le chêne a faim.",
+   "kind": "variant",
+   "day": 65
+  },
+  {
    "key": "RS3:61c62172fa",
    "text": "Elle lit à la reine.",
    "kind": "sentence",
    "day": 84
+  },
+  {
+   "key": "RS3:621b0aaf97",
+   "text": "Le chêne est blanc.",
+   "kind": "variant",
+   "day": 61
   },
   {
    "key": "RS3:622526ad77",
@@ -9355,6 +14332,24 @@
    "text": "Le tutu est pour Fifi.",
    "kind": "sentence",
    "day": 32
+  },
+  {
+   "key": "RS3:624329052b",
+   "text": "Momo a tiré, tiré.",
+   "kind": "variant",
+   "day": 32
+  },
+  {
+   "key": "RS3:6283d3037a",
+   "text": "Ratou a sauté pour Pacha.",
+   "kind": "variant",
+   "day": 43
+  },
+  {
+   "key": "RS3:635a44ef99",
+   "text": "Le renard a fini.",
+   "kind": "variant",
+   "day": 71
   },
   {
    "key": "RS3:637a74d568",
@@ -9375,6 +14370,18 @@
    "day": 71
   },
   {
+   "key": "RS3:6563fd86b4",
+   "text": "Lulu a dîné.",
+   "kind": "variant",
+   "day": 50
+  },
+  {
+   "key": "RS3:659b94b5a4",
+   "text": "Elle est grosse ?",
+   "kind": "sentence",
+   "day": 94
+  },
+  {
    "key": "RS3:66595867ea",
    "text": "Trois rois sont sous la voiture.",
    "kind": "variant",
@@ -9391,6 +14398,12 @@
    "text": "Une plume est dans la prairie.",
    "kind": "variant",
    "day": 98
+  },
+  {
+   "key": "RS3:677509479e",
+   "text": "Ratou a une cabane.",
+   "kind": "sentence",
+   "day": 49
   },
   {
    "key": "RS3:67c7efed6b",
@@ -9453,6 +14466,18 @@
    "day": 68
   },
   {
+   "key": "RS3:6c2be9f2b6",
+   "text": "Il est dans le jardin.",
+   "kind": "sentence",
+   "day": 54
+  },
+  {
+   "key": "RS3:6c7d8c43af",
+   "text": "Un lion a filé.",
+   "kind": "variant",
+   "day": 36
+  },
+  {
    "key": "RS3:6cb5a6d7f4",
    "text": "Un crabe est sur la tarte.",
    "kind": "variant",
@@ -9495,10 +14520,34 @@
    "day": 39
   },
   {
+   "key": "RS3:6e7b7dc80d",
+   "text": "Ratou a une banane.",
+   "kind": "variant",
+   "day": 49
+  },
+  {
+   "key": "RS3:6e8a2da258",
+   "text": "Ratou a chanté pour Pacha.",
+   "kind": "sentence",
+   "day": 43
+  },
+  {
+   "key": "RS3:6f329ac601",
+   "text": "Le chêne est fin.",
+   "kind": "variant",
+   "day": 63
+  },
+  {
    "key": "RS3:6f58b9f77a",
    "text": "Lulu a salué.",
    "kind": "variant",
    "day": 15
+  },
+  {
+   "key": "RS3:6fb515ffb7",
+   "text": "Le renard dit : « Pas pour moi ! »",
+   "kind": "sentence",
+   "day": 59
   },
   {
    "key": "RS3:6fcf915c1d",
@@ -9543,10 +14592,22 @@
    "day": 58
   },
   {
+   "key": "RS3:749de4d031",
+   "text": "Ratou file sur une liane.",
+   "kind": "sentence",
+   "day": 33
+  },
+  {
    "key": "RS3:74ddcb06a7",
    "text": "Il est gros !",
    "kind": "variant",
    "day": 52
+  },
+  {
+   "key": "RS3:75f09f1af0",
+   "text": "Elle est grande ?",
+   "kind": "variant",
+   "day": 94
   },
   {
    "key": "RS3:768ee0823e",
@@ -9561,10 +14622,22 @@
    "day": 31
   },
   {
+   "key": "RS3:77ecc3414a",
+   "text": "Le lion ! Le lion a mal.",
+   "kind": "sentence",
+   "day": 35
+  },
+  {
    "key": "RS3:77fc44d01f",
    "text": "Une moule est sur la tarte.",
    "kind": "variant",
    "day": 34
+  },
+  {
+   "key": "RS3:78d1c738ac",
+   "text": "Le chêne a une tête de rat.",
+   "kind": "variant",
+   "day": 62
   },
   {
    "key": "RS3:78e41494fc",
@@ -9585,6 +14658,18 @@
    "day": 100
   },
   {
+   "key": "RS3:7b628e333a",
+   "text": "Elle est petite, et c'est bien.",
+   "kind": "sentence",
+   "day": 98
+  },
+  {
+   "key": "RS3:7b8687f3bf",
+   "text": "Le lion a une joue sur le seau.",
+   "kind": "variant",
+   "day": 37
+  },
+  {
    "key": "RS3:7b923ea682",
    "text": "Un oiseau est sur la maison.",
    "kind": "sentence",
@@ -9595,6 +14680,12 @@
    "text": "Merci pour la crêpe au citron !",
    "kind": "variant",
    "day": 78
+  },
+  {
+   "key": "RS3:7bcde0ce0c",
+   "text": "Ratou a chanté pour Momo.",
+   "kind": "variant",
+   "day": 43
   },
   {
    "key": "RS3:7bf8259377",
@@ -9663,10 +14754,28 @@
    "day": 59
   },
   {
+   "key": "RS3:827e739adf",
+   "text": "Pacha a un pantalon.",
+   "kind": "sentence",
+   "day": 44
+  },
+  {
    "key": "RS3:8290e89ec4",
    "text": "Un lion a vu un mouton.",
    "kind": "sentence",
    "day": 36
+  },
+  {
+   "key": "RS3:8319d547a8",
+   "text": "Le chameau est sur une branche.",
+   "kind": "variant",
+   "day": 74
+  },
+  {
+   "key": "RS3:83b5c6a2ae",
+   "text": "Lulu a raté !",
+   "kind": "variant",
+   "day": 31
   },
   {
    "key": "RS3:83effcff4d",
@@ -9711,6 +14820,12 @@
    "day": 24
   },
   {
+   "key": "RS3:891526908d",
+   "text": "Ratou vole sur la route.",
+   "kind": "variant",
+   "day": 34
+  },
+  {
    "key": "RS3:89345b11ef",
    "text": "Lulu va chez le boulanger.",
    "kind": "variant",
@@ -9721,6 +14836,12 @@
    "text": "Papi a bu.",
    "kind": "variant",
    "day": 30
+  },
+  {
+   "key": "RS3:8965802bd7",
+   "text": "Le chêne est vert.",
+   "kind": "variant",
+   "day": 63
   },
   {
    "key": "RS3:89be968928",
@@ -9747,6 +14868,12 @@
    "day": 100
   },
   {
+   "key": "RS3:8a72573c2b",
+   "text": "Le vent souffle sous le chêne.",
+   "kind": "variant",
+   "day": 68
+  },
+  {
    "key": "RS3:8aa374b2b7",
    "text": "Nina est sous le mur.",
    "kind": "variant",
@@ -9757,6 +14884,12 @@
    "text": "Le pompier a mal à la main.",
    "kind": "variant",
    "day": 93
+  },
+  {
+   "key": "RS3:8bcfdfaccb",
+   "text": "C'est trop lourd !",
+   "kind": "variant",
+   "day": 55
   },
   {
    "key": "RS3:8d37c107c2",
@@ -9813,6 +14946,12 @@
    "day": 57
   },
   {
+   "key": "RS3:8f7ce62d5a",
+   "text": "Lulu a vu Filou.",
+   "kind": "variant",
+   "day": 26
+  },
+  {
    "key": "RS3:8fbea79e13",
    "text": "Papa a loupé !",
    "kind": "sentence",
@@ -9837,6 +14976,18 @@
    "day": 25
   },
   {
+   "key": "RS3:912733c80a",
+   "text": "Le lion a un abri : Ratou.",
+   "kind": "variant",
+   "day": 40
+  },
+  {
+   "key": "RS3:912f085231",
+   "text": "Ratou a vu une carte.",
+   "kind": "variant",
+   "day": 46
+  },
+  {
    "key": "RS3:91d4515fd8",
    "text": "Un lapin a couru sur le chemin.",
    "kind": "sentence",
@@ -9847,6 +14998,12 @@
    "text": "Nina est sur le mur.",
    "kind": "sentence",
    "day": 25
+  },
+  {
+   "key": "RS3:921df0cd3b",
+   "text": "Les grenouilles chantent.",
+   "kind": "sentence",
+   "day": 96
   },
   {
    "key": "RS3:9241f48da8",
@@ -9903,6 +15060,12 @@
    "day": 50
   },
   {
+   "key": "RS3:965ec83234",
+   "text": "Un plat et un verre.",
+   "kind": "variant",
+   "day": 90
+  },
+  {
    "key": "RS3:969bd1967a",
    "text": "Une mouche est sur la tarte.",
    "kind": "sentence",
@@ -9919,6 +15082,18 @@
    "text": "Le bateau est sur l'eau.",
    "kind": "sentence",
    "day": 74
+  },
+  {
+   "key": "RS3:97724e7414",
+   "text": "Le fromage chante.",
+   "kind": "variant",
+   "day": 79
+  },
+  {
+   "key": "RS3:97838f6f6f",
+   "text": "Quel bel anneau !",
+   "kind": "variant",
+   "day": 76
   },
   {
    "key": "RS3:98694b4e35",
@@ -9939,10 +15114,22 @@
    "day": 96
   },
   {
+   "key": "RS3:992ca1396d",
+   "text": "Lulu a vu une tarte.",
+   "kind": "variant",
+   "day": 46
+  },
+  {
    "key": "RS3:9a02b66ff4",
    "text": "Un mouton a vu une plume et une prune.",
    "kind": "sentence",
    "day": 41
+  },
+  {
+   "key": "RS3:9a25b61e2c",
+   "text": "Le corbeau est sur une branche.",
+   "kind": "sentence",
+   "day": 74
   },
   {
    "key": "RS3:9a4e6a9bfe",
@@ -9999,6 +15186,12 @@
    "day": 81
   },
   {
+   "key": "RS3:9eaae64441",
+   "text": "Le chêne est grand.",
+   "kind": "sentence",
+   "day": 61
+  },
+  {
    "key": "RS3:9ec4ba6368",
    "text": "Les chats chantent.",
    "kind": "variant",
@@ -10035,10 +15228,22 @@
    "day": 46
   },
   {
+   "key": "RS3:a1ed51ae2f",
+   "text": "Le nez du renard est trop long.",
+   "kind": "variant",
+   "day": 87
+  },
+  {
    "key": "RS3:a28b07f7f2",
    "text": "Il ne fait pas chaud !",
    "kind": "variant",
    "day": 81
+  },
+  {
+   "key": "RS3:a2cf3756f4",
+   "text": "Le vent arrête.",
+   "kind": "variant",
+   "day": 67
   },
   {
    "key": "RS3:a2eec5c9ce",
@@ -10065,10 +15270,22 @@
    "day": 74
   },
   {
+   "key": "RS3:a5e7469502",
+   "text": "Le corbeau est beau.",
+   "kind": "sentence",
+   "day": 73
+  },
+  {
    "key": "RS3:a62aec64ce",
    "text": "Le boulanger a un gros nez rouge.",
    "kind": "sentence",
    "day": 83
+  },
+  {
+   "key": "RS3:a63c9ded69",
+   "text": "Ratou a dîné.",
+   "kind": "sentence",
+   "day": 50
   },
   {
    "key": "RS3:a789e4cbf3",
@@ -10083,10 +15300,22 @@
    "day": 62
   },
   {
+   "key": "RS3:a84596fee3",
+   "text": "Non, pas du loup !",
+   "kind": "variant",
+   "day": 95
+  },
+  {
    "key": "RS3:a8a0f3d00e",
    "text": "La fille est sur la quille.",
    "kind": "variant",
    "day": 88
+  },
+  {
+   "key": "RS3:a922476a08",
+   "text": "Le chêne a une tête de loup.",
+   "kind": "variant",
+   "day": 62
   },
   {
    "key": "RS3:a9a577351e",
@@ -10119,6 +15348,12 @@
    "day": 41
   },
   {
+   "key": "RS3:ae7eaf1a6f",
+   "text": "Il rentre chez lui.",
+   "kind": "sentence",
+   "day": 88
+  },
+  {
    "key": "RS3:b02975f714",
    "text": "Le roi a une voiture noire.",
    "kind": "sentence",
@@ -10149,6 +15384,24 @@
    "day": 98
   },
   {
+   "key": "RS3:b1db4a1131",
+   "text": "Ratou a ri.",
+   "kind": "variant",
+   "day": 41
+  },
+  {
+   "key": "RS3:b3c2f03cb5",
+   "text": "Chante, bel ourson !",
+   "kind": "variant",
+   "day": 77
+  },
+  {
+   "key": "RS3:b4471a17e0",
+   "text": "La cigogne a un vélo.",
+   "kind": "variant",
+   "day": 86
+  },
+  {
    "key": "RS3:b51bc2358a",
    "text": "La taupe a chaud.",
    "kind": "sentence",
@@ -10167,6 +15420,18 @@
    "day": 83
   },
   {
+   "key": "RS3:b777a2ec5d",
+   "text": "Le chêne est par là.",
+   "kind": "variant",
+   "day": 69
+  },
+  {
+   "key": "RS3:b7c7025b28",
+   "text": "Le canard dit : « Pas pour moi ! »",
+   "kind": "variant",
+   "day": 59
+  },
+  {
    "key": "RS3:b825500d7d",
    "text": "Mon copain a du pain dans la main.",
    "kind": "sentence",
@@ -10177,6 +15442,12 @@
    "text": "La girafe a le livre !",
    "kind": "sentence",
    "day": 84
+  },
+  {
+   "key": "RS3:b8d7ad642a",
+   "text": "Loulou a bu Filou.",
+   "kind": "variant",
+   "day": 26
   },
   {
    "key": "RS3:b96f59695e",
@@ -10215,10 +15486,22 @@
    "day": 54
   },
   {
+   "key": "RS3:bc1956cc89",
+   "text": "Le canard a un feu dans sa maison.",
+   "kind": "variant",
+   "day": 81
+  },
+  {
    "key": "RS3:bc77b21f66",
    "text": "Momo est sur le canapé avec Lili.",
    "kind": "variant",
    "day": 45
+  },
+  {
+   "key": "RS3:bd3edf46c4",
+   "text": "Elle est petite, et c'est rien.",
+   "kind": "variant",
+   "day": 98
   },
   {
    "key": "RS3:bd62135f8e",
@@ -10233,6 +15516,12 @@
    "day": 95
   },
   {
+   "key": "RS3:bdbc05574c",
+   "text": "Ratou est sous le canapé.",
+   "kind": "variant",
+   "day": 45
+  },
+  {
    "key": "RS3:be7da814af",
    "text": "Lulu a relu.",
    "kind": "sentence",
@@ -10243,6 +15532,18 @@
    "text": "Nono a dit !",
    "kind": "variant",
    "day": 20
+  },
+  {
+   "key": "RS3:be9bb8c249",
+   "text": "Elle gronde.",
+   "kind": "variant",
+   "day": 93
+  },
+  {
+   "key": "RS3:befc4a072a",
+   "text": "Le vent souffle sur le chien.",
+   "kind": "variant",
+   "day": 68
   },
   {
    "key": "RS3:bf3248d5b4",
@@ -10273,6 +15574,18 @@
    "text": "Le chat est loin.",
    "kind": "variant",
    "day": 95
+  },
+  {
+   "key": "RS3:c0b39f989b",
+   "text": "Lulu a couru sur le chemin.",
+   "kind": "variant",
+   "day": 47
+  },
+  {
+   "key": "RS3:c1beb749b3",
+   "text": "Lulu a une cabane.",
+   "kind": "variant",
+   "day": 49
   },
   {
    "key": "RS3:c1e52faefc",
@@ -10329,6 +15642,12 @@
    "day": 53
   },
   {
+   "key": "RS3:c511e6430a",
+   "text": "Ratou a vu une tarte.",
+   "kind": "sentence",
+   "day": 46
+  },
+  {
    "key": "RS3:c556a885e5",
    "text": "Une pierre est dans la rivière.",
    "kind": "variant",
@@ -10359,16 +15678,40 @@
    "day": 70
   },
   {
+   "key": "RS3:c659b3a834",
+   "text": "Elle est partie, et c'est bien.",
+   "kind": "variant",
+   "day": 98
+  },
+  {
    "key": "RS3:c66ae74472",
    "text": "Nono est sur le fil",
    "kind": "oral",
    "day": 24
   },
   {
+   "key": "RS3:c6aee1208b",
+   "text": "Le canard a dit : pas mûr !",
+   "kind": "variant",
+   "day": 60
+  },
+  {
    "key": "RS3:c7056c4c0a",
    "text": "La fille a trouvé une bille sous la feuille.",
    "kind": "sentence",
    "day": 90
+  },
+  {
+   "key": "RS3:c724b99b97",
+   "text": "Le long bec est dans le plat.",
+   "kind": "sentence",
+   "day": 83
+  },
+  {
+   "key": "RS3:c80edcf4ef",
+   "text": "Le loup a douté de Ratou.",
+   "kind": "variant",
+   "day": 39
   },
   {
    "key": "RS3:c85f889e46",
@@ -10395,6 +15738,18 @@
    "day": 36
   },
   {
+   "key": "RS3:ca32967024",
+   "text": "Le nez du renard est trop gros.",
+   "kind": "sentence",
+   "day": 87
+  },
+  {
+   "key": "RS3:caa2b0df24",
+   "text": "Ratou est caché.",
+   "kind": "sentence",
+   "day": 48
+  },
+  {
    "key": "RS3:cac2e1eecc",
    "text": "Le boucher a un gros nez rouge.",
    "kind": "variant",
@@ -10405,6 +15760,12 @@
    "text": "Le pantalon de mamie est sur le mouton.",
    "kind": "variant",
    "day": 44
+  },
+  {
+   "key": "RS3:cbe58ab0b3",
+   "text": "Le renard est tout rond.",
+   "kind": "variant",
+   "day": 89
   },
   {
    "key": "RS3:cc01f6fffa",
@@ -10437,10 +15798,34 @@
    "day": 98
   },
   {
+   "key": "RS3:cc8c6c8336",
+   "text": "Le lion a douté de Ratou.",
+   "kind": "sentence",
+   "day": 39
+  },
+  {
    "key": "RS3:cc93be4030",
    "text": "Le bébé a un dé et une cabane.",
    "kind": "variant",
    "day": 50
+  },
+  {
+   "key": "RS3:cc99d07b81",
+   "text": "Ratou a couru sur le chemin.",
+   "kind": "sentence",
+   "day": 47
+  },
+  {
+   "key": "RS3:ccf37ca526",
+   "text": "Le canard a dit non.",
+   "kind": "variant",
+   "day": 58
+  },
+  {
+   "key": "RS3:cd44f34092",
+   "text": "Le renard a sauté !",
+   "kind": "variant",
+   "day": 53
   },
   {
    "key": "RS3:cd6b874698",
@@ -10461,6 +15846,18 @@
    "day": 69
   },
   {
+   "key": "RS3:cdf8eda2a8",
+   "text": "Ratou a tapé !",
+   "kind": "variant",
+   "day": 31
+  },
+  {
+   "key": "RS3:ce0bcd414a",
+   "text": "Momo a un pantalon.",
+   "kind": "variant",
+   "day": 44
+  },
+  {
    "key": "RS3:ceaeaec379",
    "text": "L'autruche saute sur une auto jaune.",
    "kind": "sentence",
@@ -10471,6 +15868,12 @@
    "text": "Il est très fier.",
    "kind": "sentence",
    "day": 69
+  },
+  {
+   "key": "RS3:d07a3045da",
+   "text": "Les grenouilles mangent.",
+   "kind": "variant",
+   "day": 96
   },
   {
    "key": "RS3:d186e7d03c",
@@ -10495,6 +15898,12 @@
    "text": "Lulu est sur le mur",
    "kind": "oral",
    "day": 24
+  },
+  {
+   "key": "RS3:d212c80438",
+   "text": "Le corbeau est gros.",
+   "kind": "variant",
+   "day": 73
   },
   {
    "key": "RS3:d29133e426",
@@ -10545,10 +15954,34 @@
    "day": 98
   },
   {
+   "key": "RS3:d63c93b9a7",
+   "text": "Ratou est sur le canapé.",
+   "kind": "sentence",
+   "day": 45
+  },
+  {
+   "key": "RS3:d64d0c8d5b",
+   "text": "Lundi, il va chez elle.",
+   "kind": "sentence",
+   "day": 85
+  },
+  {
+   "key": "RS3:d674ff8d8b",
+   "text": "Elle peut être grande comme le bœuf.",
+   "kind": "variant",
+   "day": 92
+  },
+  {
    "key": "RS3:d6b71a767f",
    "text": "Lulu a lu et relu.",
    "kind": "sentence",
    "day": 25
+  },
+  {
+   "key": "RS3:d70a4f4d55",
+   "text": "Le chêne est gros.",
+   "kind": "variant",
+   "day": 61
   },
   {
    "key": "RS3:d73d9b822d",
@@ -10569,6 +16002,18 @@
    "day": 73
   },
   {
+   "key": "RS3:d9308fc242",
+   "text": "Le renard dit : « Pas pour toi ! »",
+   "kind": "variant",
+   "day": 59
+  },
+  {
+   "key": "RS3:d953f6c659",
+   "text": "Un lion a ri.",
+   "kind": "variant",
+   "day": 36
+  },
+  {
    "key": "RS3:d9cd4d6f2a",
    "text": "Le chat chante.",
    "kind": "variant",
@@ -10581,16 +16026,46 @@
    "day": 70
   },
   {
+   "key": "RS3:db37f9bbdc",
+   "text": "Le corbeau chante.",
+   "kind": "sentence",
+   "day": 78
+  },
+  {
+   "key": "RS3:db56cd996b",
+   "text": "Pacha a un melon.",
+   "kind": "variant",
+   "day": 44
+  },
+  {
+   "key": "RS3:db62772d4d",
+   "text": "Loulou a pilé !",
+   "kind": "variant",
+   "day": 29
+  },
+  {
    "key": "RS3:dbabab3e8a",
    "text": "Le roi a perdu une lettre.",
    "kind": "sentence",
    "day": 97
   },
   {
+   "key": "RS3:dbea013859",
+   "text": "Non, pas du jus !",
+   "kind": "variant",
+   "day": 95
+  },
+  {
    "key": "RS3:dcc8e084bc",
    "text": "Lulu a marché.",
    "kind": "variant",
    "day": 21
+  },
+  {
+   "key": "RS3:dd130994eb",
+   "text": "Ratou file sur la route.",
+   "kind": "sentence",
+   "day": 34
   },
   {
    "key": "RS3:dd16e41609",
@@ -10617,6 +16092,12 @@
    "day": 79
   },
   {
+   "key": "RS3:de4d125bc9",
+   "text": "Ratou a tiré le fil : un loup !",
+   "kind": "variant",
+   "day": 38
+  },
+  {
    "key": "RS3:dee6b79076",
    "text": "Le lama a mal.",
    "kind": "sentence",
@@ -10635,10 +16116,22 @@
    "day": 68
   },
   {
+   "key": "RS3:e0a0612c31",
+   "text": "Un lion a mal.",
+   "kind": "sentence",
+   "day": 36
+  },
+  {
    "key": "RS3:e1236b7ab9",
    "text": "La girafe mange une éponge.",
    "kind": "variant",
    "day": 79
+  },
+  {
+   "key": "RS3:e214dd2b05",
+   "text": "Quel bel agneau !",
+   "kind": "variant",
+   "day": 76
   },
   {
    "key": "RS3:e2345de7fa",
@@ -10653,10 +16146,28 @@
    "day": 82
   },
   {
+   "key": "RS3:e373462fa9",
+   "text": "Ratou a tiré le fil : un trou !",
+   "kind": "sentence",
+   "day": 38
+  },
+  {
    "key": "RS3:e3a6cfede0",
    "text": "Le crocodile a une cravate.",
    "kind": "sentence",
    "day": 52
+  },
+  {
+   "key": "RS3:e3c176e2bd",
+   "text": "Ratou a dansé.",
+   "kind": "variant",
+   "day": 50
+  },
+  {
+   "key": "RS3:e47842f732",
+   "text": "Un plat et un vase.",
+   "kind": "sentence",
+   "day": 90
   },
   {
    "key": "RS3:e4abef82c6",
@@ -10677,10 +16188,22 @@
    "day": 80
   },
   {
+   "key": "RS3:e5501c2b80",
+   "text": "Ratou a lu.",
+   "kind": "sentence",
+   "day": 41
+  },
+  {
    "key": "RS3:e5c9530c3a",
    "text": "Elle saute dans la mer.",
    "kind": "variant",
    "day": 66
+  },
+  {
+   "key": "RS3:e5dc0835f9",
+   "text": "Le corbeau a vendu son fromage.",
+   "kind": "variant",
+   "day": 80
   },
   {
    "key": "RS3:e61169eebb",
@@ -10701,6 +16224,18 @@
    "day": 24
   },
   {
+   "key": "RS3:e6401133b8",
+   "text": "Ratou a bu.",
+   "kind": "variant",
+   "day": 41
+  },
+  {
+   "key": "RS3:e7b74a5d57",
+   "text": "Le nuage chute.",
+   "kind": "variant",
+   "day": 79
+  },
+  {
    "key": "RS3:e7e9faed1f",
    "text": "C'est drôle !",
    "kind": "sentence",
@@ -10713,10 +16248,22 @@
    "day": 35
   },
   {
+   "key": "RS3:ea120904f2",
+   "text": "Le renard a dit : pas mûr !",
+   "kind": "sentence",
+   "day": 60
+  },
+  {
    "key": "RS3:ea7db9769d",
    "text": "Momo a aimé Rémi.",
    "kind": "variant",
    "day": 13
+  },
+  {
+   "key": "RS3:eb4725a722",
+   "text": "Il rentre chez Lili.",
+   "kind": "variant",
+   "day": 88
   },
   {
    "key": "RS3:eba65a5eae",
@@ -10743,6 +16290,12 @@
    "day": 97
   },
   {
+   "key": "RS3:ed039b55d0",
+   "text": "Le lion a une joue sur le sol.",
+   "kind": "sentence",
+   "day": 37
+  },
+  {
    "key": "RS3:ed29055f56",
    "text": "Le cochon a caché le cadeau.",
    "kind": "variant",
@@ -10767,16 +16320,34 @@
    "day": 83
   },
   {
+   "key": "RS3:eecc8e2b90",
+   "text": "Le chêne a une tête de roi.",
+   "kind": "sentence",
+   "day": 62
+  },
+  {
    "key": "RS3:efd94e9443",
    "text": "Lulu a mimé Rémi.",
    "kind": "variant",
    "day": 13
   },
   {
+   "key": "RS3:f01eead363",
+   "text": "Il reste chez lui.",
+   "kind": "variant",
+   "day": 88
+  },
+  {
    "key": "RS3:f02dc28d05",
    "text": "Le pantalon de maman est sous le mouton.",
    "kind": "variant",
    "day": 44
+  },
+  {
+   "key": "RS3:f07d4a4d07",
+   "text": "Le chat est parti.",
+   "kind": "variant",
+   "day": 69
   },
   {
    "key": "RS3:f0b5fefdcd",
@@ -10821,6 +16392,12 @@
    "day": 28
   },
   {
+   "key": "RS3:f39774ebed",
+   "text": "Le chêne a chaud.",
+   "kind": "sentence",
+   "day": 65
+  },
+  {
    "key": "RS3:f39a2f2567",
    "text": "Le petit chat dort sous le tapis.",
    "kind": "variant",
@@ -10833,6 +16410,12 @@
    "day": 64
   },
   {
+   "key": "RS3:f505d70fa5",
+   "text": "Il a très soif.",
+   "kind": "variant",
+   "day": 72
+  },
+  {
    "key": "RS3:f51414f46f",
    "text": "Le lion a dormi sur une lune.",
    "kind": "variant",
@@ -10843,6 +16426,12 @@
    "text": "Le cheval a volé le vélo.",
    "kind": "variant",
    "day": 26
+  },
+  {
+   "key": "RS3:f56bd05269",
+   "text": "Chante, bel oiseau !",
+   "kind": "sentence",
+   "day": 77
   },
   {
    "key": "RS3:f665a407fc",
@@ -10863,10 +16452,22 @@
    "day": 95
   },
   {
+   "key": "RS3:f727221f58",
+   "text": "Le long nez est dans le plat.",
+   "kind": "variant",
+   "day": 83
+  },
+  {
    "key": "RS3:f84c13923b",
    "text": "Le vent souffle sous la tente.",
    "kind": "variant",
    "day": 68
+  },
+  {
+   "key": "RS3:f8c41100d7",
+   "text": "Elle roule dans le ciel.",
+   "kind": "variant",
+   "day": 97
   },
   {
    "key": "RS3:f8d36a041a",
@@ -10879,6 +16480,12 @@
    "text": "Le matin, ils ont toutes les pages.",
    "kind": "variant",
    "day": 98
+  },
+  {
+   "key": "RS3:f938706724",
+   "text": "Le chêne est fier.",
+   "kind": "sentence",
+   "day": 63
   },
   {
    "key": "RS3:fa6d3cab36",
@@ -10911,6 +16518,18 @@
    "day": 29
   },
   {
+   "key": "RS3:fc85dffbb9",
+   "text": "Les grenouilles dansent.",
+   "kind": "variant",
+   "day": 96
+  },
+  {
+   "key": "RS3:fcd9e85a6c",
+   "text": "Le lion a un ami : Ratou.",
+   "kind": "sentence",
+   "day": 40
+  },
+  {
    "key": "RS3:fd28564cfc",
    "text": "Le cheval a lavé le veau.",
    "kind": "variant",
@@ -10921,6 +16540,12 @@
    "text": "Un lion a vu un bouton.",
    "kind": "variant",
    "day": 36
+  },
+  {
+   "key": "RS3:fdf85e6baa",
+   "text": "Elle souffle.",
+   "kind": "variant",
+   "day": 93
   },
   {
    "key": "RS3:fe41167b98",

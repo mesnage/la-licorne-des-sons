@@ -738,7 +738,10 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   // 6. story: the sentences (with pictures whenever they can be), the story question, the word of the day
   // review E1 (B12): the sentence missions put their last sentence in order (heard, then the word stones), after the
   // dictation; that sentence is not read again with voices or pictures (the answer would come from memory)
-  const ordered = ORDER_DAYS.has(day) && m.story.length >= 2 ? [...m.story].reverse().map(x => orderStep(x, R)).find(Boolean) || null : null;
+  // Fables (team step I): a fable's own new decoded line (`fable`, js/parcours/fables.js) is the point of its episode:
+  // it is read on its day, right after the mission's first sentence, and never becomes the sentence put in order
+  const own = m.story.filter(x => !x.fable), fableLines = m.story.filter(x => x.fable);
+  const ordered = ORDER_DAYS.has(day) && own.length >= 2 ? [...own].reverse().map(x => orderStep(x, R)).find(Boolean) || null : null;
   if (ordered) push('build', ordered, 9.6);
   // review E1 (B10): every book first rereads the previous book, alone (the same pages, a few days later)
   if (m.kind === 'BOOK') {
@@ -749,11 +752,14 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   else if (allowed('F8', day)) {
     const later = ['SENTENCE', 'FLUENCY'].includes(m.kind) ? 5.5 : 3;
     // review E1 (B10): a fluency mission reads two of its sentences with pictures, then the whole text three times
-    m.story.slice(0, m.kind === 'FLUENCY' ? 2 : 3).filter(s => s !== ordered?.sentence).forEach((s, i) => {
+    const read = own.slice(0, m.kind === 'FLUENCY' ? 2 : 3).filter(s => s !== ordered?.sentence);
+    read.splice(Math.min(1, read.length), 0, ...fableLines);
+    read.forEach((s, i) => {
       const pic = allowed('F8P', day) ? f8p(s, b, R, day) : null, heard = pic ? null : f8(s, R);
       // `alt`: read it alone and listen to check, if the mission runs out of voices
       const alone = { fmt: 'READ', prompt: 'ui_read', sentence: s, skills: [] };
-      push('story', pic || (heard && { ...heard, alt: alone }) || alone, i ? later : 8);
+      // the fable's line is kept just after the mission's first sentence (cut only if nothing lower is left)
+      push('story', pic || (heard && { ...heard, alt: alone }) || alone, i === 0 ? 8 : s.fable ? 7.4 : later);
     });
   }
   // from world 3: an earlier sentence with a picture is read again (more in a short mission), and one or two

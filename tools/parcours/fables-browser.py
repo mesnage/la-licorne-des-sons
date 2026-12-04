@@ -165,7 +165,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f'{SH}/{tag}-parents-stories.png', full_page=True)
         check(f'{tag} parents: the switch shows Fables', pg.evaluate("() => document.querySelector('[data-stories=fables]')?.getAttribute('aria-checked')") == 'true')
         check(f'{tag} parents: La Fontaine\'s text is there, folded', pg.evaluate("() => { const d = document.querySelector('.p-fable-original'); return !!d && !d.open && /Rien ne sert de courir/.test(d.textContent) }"))
-        pg.locator('[data-bedtime]').click()
+        pg.locator('[data-bedtime="lievre-tortue"]').click()
         pg.wait_for_selector('#bedtimeDialog[open] .bed-play')
         pg.wait_for_timeout(300)
         pg.screenshot(path=f'{SH}/{tag}-bedtime.png')

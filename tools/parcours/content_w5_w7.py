@@ -397,4 +397,6 @@ NOTES = {
     56: ('dîné', "Regarde : le petit chapeau est sur le i. On le lit comme un i : dîné."),
     59: ('voilà', "Regarde la fin de ce mot : sur le a, il y a un petit accent. Il ne change pas son chant : on lit voilà."),
     65: ("l'autruche", "Regarde : la petite virgule en haut remplace une lettre. On ne dit pas la autruche, on dit l'autruche."),
+    # Fables (owner, 4 Dec 2026): « œu = eu », where « bœuf » is first read (fable 10, segment.SKILL_DAY['oe_u'] = 92)
+    92: ('bœuf', "Regarde ce mot : le o et le e sont collés. Ensemble, ils chantent comme dans le mot feu. On lit bœuf, comme dans sœur et dans cœur."),
 }

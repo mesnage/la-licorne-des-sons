@@ -7,7 +7,10 @@
  *
  * The list follows what the page really loads: its stylesheets and scripts, the module graph of js/parcours/app.js
  * (static and dynamic imports, new URL(…, import.meta.url)), the painted world's page and its own graph, fetch()ed
- * JSON, images named in the code, in the built content (the fables' pictures) and url() in the stylesheets. Voices (MP3) are never in it: the game keeps the clips
+ * JSON, images named in the code, in the built content (the fables' pictures) and url() in the stylesheets.
+ * The albums' pictures are NOT in it (team step I, 4 Dec 2026: ten albums would take the list past 6 MB): an album's
+ * drawings and its own backgrounds, and the chapters' thumbnails, are kept by the game once the album
+ * opens or the chapter is reached (js/parcours/app.js keepAhead / readAlbum; lazyAlbumFiles() below lists them). Voices (MP3) are never in it: the game keeps the clips
  * of the missions to come once they are needed (js/parcours/offline.js). Each file carries the hash of its bytes, so
  * a new version of the list downloads only the files that changed. */
 import { createHash } from 'node:crypto';
@@ -31,6 +34,20 @@ function resolveFrom(from, spec) {
   const base = spec.startsWith('/') ? '' : dirname(from);
   const path = normalize(join(base, clean(spec.replace(/^\//, '')))).replace(/\\/g, '/');
   return path.startsWith('..') ? null : path;
+}
+
+/** The fables' pictures the game keeps when they are needed instead of at install: every album's cover and pages
+ * (drawing and painted background) and the chapters' thumbnails (the worker keeps one the first time the map shows it;
+ * without it the map shows the habitat's thumbnail, which is installed). A file also named elsewhere (a habitat's
+ * painting the page itself uses) is still installed through that other reference. */
+export function lazyAlbumFiles(content = JSON.parse(readFileSync(join(ROOT, 'content/parcours/parcours-v3.json'), 'utf8'))) {
+  const out = new Set();
+  for (const c of content.chapters || []) {
+    const art = c.art || {};
+    for (const a of [art.cover, ...Object.values(art.pages || {})]) if (a) { if (a.bg) out.add(a.bg); if (a.fg) out.add(a.fg); }
+    (c.thumb || []).forEach(f => out.add(f));
+  }
+  return out;
 }
 
 let assetIndex = null;
@@ -59,7 +76,9 @@ export function collectFiles() {
     const file = queue.shift();
     // the built content names the fables' pictures (content.chapters: album pages, covers, the map's thumbnails)
     if (file.startsWith('content/parcours/') && file.endsWith('.json')) {
-      for (const [, spec] of readFileSync(join(ROOT, file), 'utf8').matchAll(/"(assets\/[A-Za-z0-9_.\/-]+\.(?:webp|jpe?g|png|svg))"/g)) add(spec);
+      const text = readFileSync(join(ROOT, file), 'utf8');
+      const lazy = lazyAlbumFiles(JSON.parse(text));
+      for (const [, spec] of text.matchAll(/"(assets\/[A-Za-z0-9_.\/-]+\.(?:webp|jpe?g|png|svg))"/g)) if (!lazy.has(spec)) add(spec);
       continue;
     }
     if (!/\.(html|js|mjs|css|webmanifest)$/.test(file)) continue;

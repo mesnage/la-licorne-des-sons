@@ -6,7 +6,7 @@
  * The bedtime story plays the album's told pages one after the other on a dark screen; the original fable is never
  * played here. Recorded voice only (voice.js), never the device's speech synthesis.
  */
-import { albumPages } from './fables.js';
+import { albumPages, toldOf } from './fables.js';
 import { icon } from './icons.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -81,9 +81,31 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
   return { go, close, get page() { return i; }, pages: pages.length };
 }
 
+/**
+ * The album cannot open: its pictures are not on this device yet and there is no connection (they are kept once the
+ * album opens with a connection). A friendly page for the grown-up next to her, with the cover's painting and a way
+ * back; never a broken page. No voice (nothing to record): the close button is the usual one.
+ */
+export function openAlbumUnavailable(host, fable, { onClose = () => {}, picture = '' } = {}) {
+  host.hidden = false;
+  host.innerHTML = `<div class="alb alb-away" role="dialog" aria-modal="true" aria-label="Album : ${esc(fable.title)}">`
+    + `<header class="alb-top"><button type="button" class="p-icon-btn alb-close" aria-label="Fermer l’album">${icon('back')}</button></header>`
+    + `<div class="alb-stage"><article class="alb-page alb-offline" data-kind="offline">`
+    + `<figure class="alb-art alb-art-small">${picture ? `<img class="alb-bg" src="${esc(picture)}" alt="" decoding="async">` : ''}<span class="alb-offline-badge">${icon('book')}</span></figure>`
+    + `<div class="alb-text"><h1 class="alb-title">${esc(fable.title)}</h1>`
+    + `<p class="alb-offline-note">Les images de cet album ne sont pas encore sur cet appareil. Reconnectez-vous à Internet une fois et rouvrez-le : il restera ensuite disponible, même sans connexion.</p>`
+    + `<button type="button" class="alb-listen alb-offline-ok">D’accord</button></div></article></div></div>`;
+  const close = () => { host.hidden = true; host.innerHTML = ''; window.removeEventListener('keydown', keys); onClose(); };
+  const keys = e => { if (e.key === 'Escape') close(); };
+  window.addEventListener('keydown', keys);
+  host.querySelector('.alb-close').addEventListener('click', close);
+  host.querySelector('.alb-offline-ok').addEventListener('click', close);
+  return { close, offline: true };
+}
+
 /** About how long the bedtime story lasts: the voice says about 13 characters a second, plus the pauses. */
 export function bedtimeMinutes(fable) {
-  const a = fable.album, chars = [a.intro, ...a.pages.flatMap(p => p.told), a.question, a.end].reduce((t, x) => t + x.t.length, 0);
+  const a = fable.album, chars = [a.intro, ...a.pages.flatMap(p => toldOf(fable, p)), a.question, a.end].reduce((t, x) => t + x.t.length, 0);
   return Math.max(1, Math.round((chars / 13 + 1.2 * (a.pages.length + 3)) / 60));
 }
 

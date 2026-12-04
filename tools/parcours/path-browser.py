@@ -145,8 +145,10 @@ with sync_playwright() as pw:
         # play today's mission from its stone's ▶, then back on the path: Paillette walks to stone 19
         pg.click('#btnContinue'); pg.wait_for_selector('#screenMission:not([hidden])')
         po = pg.evaluate("""() => { const p = document.querySelector('#pPoster'); return { shown: !p.hidden, title: document.querySelector('#posterTitle').textContent,
-          forest: getComputedStyle(p).backgroundImage.includes('forest'), art: !!p.querySelector('img[src*="paillette-et-caneton"]') }; }""")
-        check(f'{size}.loading_poster_first', po['shown'] and po['title'] == 'Le nid de Nono' and po['forest'] and po['art'], json.dumps(po, ensure_ascii=False))
+          forest: getComputedStyle(p).backgroundImage.includes('forest'), art: !!p.querySelector('img[src*="paillette-et-caneton"]'),
+          want: window.__parcours.content.missions[17].title }; }""")
+        # the title of mission 18 in the active stories (Fables by default since fable 2 is written: « La maison pleine »)
+        check(f'{size}.loading_poster_first', po['shown'] and po['title'] == po['want'] and po['title'] in ('Le nid de Nono', 'La maison pleine') and po['forest'] and po['art'], json.dumps(po, ensure_ascii=False))
         pg.wait_for_function(f"() => {P}.sceneHere", timeout=30000); pg.wait_for_timeout(500)
         check(f'{size}.loading_poster_gone_with_the_scene', pg.evaluate("() => document.querySelector('#pPoster').hidden && !document.querySelector('#pWorld iframe').contentDocument.getElementById('load')?.offsetWidth"))
         hud = pg.evaluate("() => ({ groups: document.querySelectorAll('#mStops .stop').length, gems: document.querySelectorAll('#mStops .gem').length, emoji: /[\\u2600-\\u27bf\\u{1F300}-\\u{1FAFF}]/u.test(document.querySelector('.p-mission-head').textContent + document.querySelector('#adventureHud').textContent) })")

@@ -28,15 +28,18 @@ function keysOf(value, into = new Set()) {
 export function fableKeys(fable) {
   const keys = new Set();
   // a fable's own decoded lines are recorded with the fable (the mission's other sentences are the mission's)
-  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story], keys);
+  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story, ep.more], keys);
   for (const x of Object.values(fable.later || {})) keysOf(x.narr, keys);
   return keys;
 }
 /** Clips of the album: its intro, captions, told pages, question and the bedtime ending (not the original). */
 export function albumKeys(fable) {
   const a = fable.album;
-  return keysOf([a.intro, a.pages.map(p => [p.caption, p.told]), a.question, a.end]);
+  return keysOf([a.intro, a.pages.map(p => [p.caption, toldOf(fable, p)]), a.question, a.end]);
 }
+/** What an album page tells: its episodes' own tales (the build does not repeat them in the album; an older content
+ * carries them as `told`). */
+export const toldOf = (fable, p) => p.told || (p.episodes || []).map(d => fable.episodes?.[d]?.tale).filter(Boolean);
 
 /**
  * Puts the chosen told layer into content.missions (in place; the Paillette fields are kept aside once).
@@ -57,6 +60,9 @@ export function applyStories(content, mode, { usable = () => true, preview = fal
       // the Paillette layer is kept aside, not enumerable: voicecheck.keysIn(m) must see the active layer only
       if (!m._paillette) Object.defineProperty(m, '_paillette', { value: { ...Object.fromEntries(FIELDS.map(k => [k, m[k]])), bridge: m.model?.bridge ?? null } });
       const src = active ? { ...m._paillette, ...layer } : m._paillette;
+      // a fable's own decoded lines (`more`) come after the mission's sentences (an older content: the whole `story`)
+      // marked `fable`: the session reads them on their day (session.js), they are the point of the episode
+      if (active && layer.more) src.story = [...(m._paillette.story || []), ...layer.more.map(x => ({ ...x, fable: true }))];
       for (const k of FIELDS) if (src[k] !== undefined) m[k] = src[k];
       if (m.model) {
         const bridge = active && layer.bridge ? layer.bridge : m._paillette.bridge;
@@ -84,6 +90,25 @@ export function artOf(content, id) {
   return chapters(content).find(c => c.id === id)?.art || null;
 }
 
+/** The files of a fable's album: the painted backgrounds and the drawings of its cover and pages (not the map's
+ * thumbnail). They are not in the install list (js/parcours/offline-files.js keeps ≤ 6 MB): the device keeps them once
+ * the album opens (its fable's last mission done) or when it is first read with a connection. */
+export function albumFiles(content, id) {
+  const art = artOf(content, id), out = new Set();
+  for (const a of art ? [art.cover, ...Object.values(art.pages || {})] : []) if (a) { if (a.bg) out.add(a.bg); if (a.fg) out.add(a.fg); }
+  return [...out];
+}
+/** What the device should keep now: the pictures of every album she has opened (the fable's last mission done) and the
+ * thumbnails of the chapters she has reached (`next`: the next mission). */
+export function albumFilesToKeep(content, profile, { next = 1, all = false } = {}) {
+  const out = new Set();
+  for (const c of chapters(content)) {
+    if (c.thumb && (all || (c.days?.[0] ?? 1) <= next)) c.thumb.forEach(f => out.add(f));
+    if (c.written && (all || profile?.done?.[c.unlock])) albumFiles(content, c.id).forEach(f => out.add(f));
+  }
+  return [...out];
+}
+
 /** The library's albums: one per chapter; `ready` once the fable is written, `open` once its last mission is done
  * (the adults' test mode opens every written one). A fable still to write is « bientôt ». */
 export function albums(content, profile, { all = false } = {}) {
@@ -99,7 +124,7 @@ export function albumPages(fable, art = fable.art || { pages: {} }) {
   art = art || { pages: {} };
   return [
     { kind: 'cover', title: fable.title, art: art.cover, told: [fable.album.intro] },
-    ...fable.album.pages.map((p, i) => ({ kind: 'page', n: i + 1, art: art.pages[p.art], caption: p.caption, told: p.told, episodes: p.episodes })),
+    ...fable.album.pages.map((p, i) => ({ kind: 'page', n: i + 1, art: art.pages[p.art], caption: p.caption, told: toldOf(fable, p), episodes: p.episodes })),
     { kind: 'question', told: [fable.album.question] }
   ];
 }
@@ -107,7 +132,7 @@ export function albumPages(fable, art = fable.art || { pages: {} }) {
 /** The bedtime story: the album's told pages in a row, quiet pauses between them, no question to answer on screen. */
 export function bedtime(fable, { gap = 1200 } = {}) {
   const a = fable.album, list = [a.intro.a, gap];
-  a.pages.forEach(p => p.told.forEach(t => list.push(t.a, gap)));
+  a.pages.forEach(p => toldOf(fable, p).forEach(t => list.push(t.a, gap)));
   list.push(a.question.a, gap * 2, a.end.a);
   return list.flat();
 }

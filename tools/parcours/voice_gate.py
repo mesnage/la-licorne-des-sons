@@ -126,7 +126,9 @@ for fb in content.get('fables', []):
     for x in fb.get('later', {}).values():
         keys_in(x.get('narr'), layer)
     al = fb['album']
-    keys_in([al['intro'], [[pg['caption'], pg['told']] for pg in al['pages']], al['question'], al['end']], album)
+    # a page's told text is its episodes' tales (the build does not repeat it in the album)
+    told = lambda pg: pg.get('told') or [fb['episodes'][str(d)]['tale'] for d in pg['episodes']]
+    keys_in([al['intro'], [[pg['caption'], told(pg)] for pg in al['pages']], al['question'], al['end']], album)
     miss_l, miss_a = sorted(k for k in layer if k not in usable), sorted(k for k in album - layer if k not in usable)
     orig = fb.get('original', {}).get('a')
     fable_report.append({'id': fb['id'], 'title': fb['title'], 'days': fb['days'], 'layerMissing': len(miss_l),

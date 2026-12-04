@@ -10,12 +10,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyStories, storyMode, fableKeys, albumKeys, albums, albumPages, bedtime, logEvent, pilotNumbers, artOf, chapters, EVENTS, OBSERVATIONS } from '../../js/parcours/fables.js';
+import { applyStories, storyMode, fableKeys, albumKeys, albums, albumPages, bedtime, logEvent, pilotNumbers, artOf, chapters, toldOf, albumFiles, albumFilesToKeep, EVENTS, OBSERVATIONS } from '../../js/parcours/fables.js';
 import { missionNeeds, keysIn } from '../../js/parcours/voicecheck.js';
 import { buildMission } from '../../js/parcours/session.js';
 import { buildRevision, revisionAudio } from '../../js/parcours/revision.js';
 import { createStore, sanitize } from '../../js/parcours/store.js';
-import { sessionProblems, scoredSignature } from './session_check.mjs';
+import { sessionProblems, scoredSignature, fableReadProblems } from './session_check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const load = () => JSON.parse(readFileSync(join(ROOT, 'content/parcours/parcours-v3.json'), 'utf8'));
@@ -112,7 +112,8 @@ test('the album rereads what she read: captions are recordings of missions 1-10,
   for (const m of content.missions.slice(0, 10)) keysIn([m.words.map(w => w.a), m.pseudo.map(w => w.a), m.story.map(s => s.a)], read);
   for (const p of fable.album.pages) {
     assert.ok(read.has(p.caption.a), `caption « ${p.caption.t} » (${p.caption.a}) was read in 1-10`);
-    assert.deepEqual(p.told.map(t => t.a), p.episodes.map(d => fable.episodes[d].tale.a));
+    assert.ok(!p.told, 'the build does not repeat the told text in the album (offline size)');
+    assert.deepEqual(toldOf(fable, p).map(t => t.a), p.episodes.map(d => fable.episodes[d].tale.a));
   }
   const pages = albumPages(fable, artOf(content, fable.id));
   assert.deepEqual(pages.map(p => p.kind), ['cover', ...Array(8).fill('page'), 'question']);
@@ -219,4 +220,38 @@ test('a fable\'s own decoded line swaps in with its layer and out again (the mis
   assert.ok(fableKeys(c.fables.at(-1)).has('RS3:test'));
   applyStories(c, 'paillette');
   assert.equal(JSON.stringify(c.missions), before, 'back to Paillette exactly');
+});
+
+test('team step I: album pictures are kept when the album opens, not installed; a fable line is stored once (`more`)', () => {
+  const c = load();
+  const f2 = chapters(c).find(x => x.n === 2);
+  const files = albumFiles(c, f2.id);
+  assert.ok(files.length >= 8 && files.some(f => f.endsWith('/cast.svg')) && files.some(f => /\/p1\.svg$/.test(f)), files.join(' '));
+  // nothing before the album opens but the thumbnails of the chapters reached
+  const none = albumFilesToKeep(c, { done: {} }, { next: 1 });
+  assert.deepEqual(none, chapters(c)[0].thumb || []);
+  const p = { done: Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i + 1, { at: 1 }])) };
+  const keep = new Set(albumFilesToKeep(c, p, { next: 21 }));
+  for (const f of [...albumFiles(c, chapters(c)[0].id), ...files, ...(chapters(c)[2].thumb || [])]) assert.ok(keep.has(f), f);
+  assert.ok(!albumFiles(c, chapters(c)[2].id).some(f => f.startsWith('assets/fables/') && keep.has(f)), 'album 3 waits for mission 30');
+  // the new decoded lines: only the new sentences in the content, after the mission's sentences in the fable layer
+  const withMore = c.fables.flatMap(f => Object.entries(f.episodes).filter(([, e]) => e.more).map(([d, e]) => [Number(d), e]));
+  assert.ok(withMore.length >= 50 && withMore.every(([, e]) => !e.story), 'every new line is stored as `more` only');
+  const before = c.missions.map(m => m.story.map(x => x.t));
+  applyStories(c, 'fables');
+  for (const [d, e] of withMore) assert.deepEqual(c.missions[d - 1].story.map(x => x.t), [...before[d - 1], ...e.more.map(x => x.t)], `D${d}`);
+  applyStories(c, 'paillette');
+  for (const [d] of withMore) assert.deepEqual(c.missions[d - 1].story.map(x => x.t), before[d - 1], `D${d} back`);
+});
+
+test('team step I: every fable\'s new line is read on its own day (12 seeds), the mission\'s first sentence stays, ≤ 22 steps', () => {
+  const plain = load(), fabled = load();
+  applyStories(fabled, 'fables', { usable: () => true });
+  const seeds = Array.from({ length: 12 }, (_, i) => i + 1);
+  assert.deepEqual(fableReadProblems(fabled, plain, seeds), []);
+  // the rule bites: without the mark the line comes last with a low priority and is cut on some days (26, 33, 96…)
+  const unmarked = JSON.parse(JSON.stringify(fabled));
+  delete unmarked._index;   // session.js's cached index (Maps) does not survive the copy
+  unmarked.missions.forEach(m => (m.story || []).forEach(x => { delete x.fable; }));
+  assert.ok(fableReadProblems(unmarked, plain, [1, 2]).some(x => /not read/.test(x)));
 });

@@ -612,7 +612,9 @@ for m in V.MISSIONS:
 # episode's story (also the album's told text and the bedtime story), PFC the Lumi's coda, PFQ question, PO options
 # (shared with the Paillette layer when the text is the same), PFB bridge, PFA album lines (« PFA:intro » for fable 1,
 # « PFA:02:intro » after), PFX the original (optional). A fable's new decoded line (`read`) becomes a sentence of its
-# mission in the fable layer only (`story` of the episode = the mission's sentences + the new ones, recorded by Robin).
+# mission in the fable layer only (`more` of the episode = the new ones, recorded by Robin; js/parcours/fables.js adds
+# them after the mission's sentences. Team step I: not the whole `story` again, nor the album pages' told text, which
+# is the episodes' `tale`: the content is installed offline and must stay small).
 # A skeleton (no episodes) is not in `fables`: its missions keep the Paillette layer; `chapters` lists all ten for the map.
 import fables as FB
 import fable_art as FA
@@ -649,7 +651,7 @@ for FM in FB.written():
         fresh = FB.new_read(FM, d, _validated)
         if fresh:
             from content_variants import VARIANTS as _VAR
-            ep['story'] = list(_out_by_day[d]['story']) + [_new_sentence(s, (e.get('variants') or {}).get(s) or _VAR[s.replace('+', '')]) for s in fresh]
+            ep['more'] = [_new_sentence(s, (e.get('variants') or {}).get(s) or _VAR[s.replace('+', '')]) for s in fresh]
         _eps[d] = ep
     _later = {}
     for d, x in FM.LATER.items():
@@ -669,8 +671,7 @@ for FM in FB.written():
         'id': FM.FABLE['id'], 'n': FM.FABLE['n'], 'title': FM.FABLE['title'], 'days': list(FM.FABLE['days']), 'unlock': FM.FABLE['unlock'],
         'habitat': FM.FABLE['habitat'], 'episodes': {str(d): ep for d, ep in _eps.items()}, 'later': {str(d): x for d, x in _later.items()},
         'album': {'intro': {'t': _al['intro'], 'a': need(FB.album_key(FM, 'intro'), _al['intro'], 'album')},
-                  'pages': [{'art': p['art'], 'caption': _caption(p), 'episodes': p['episodes'], 'note': p['note'],
-                             'told': [_eps[d]['tale'] for d in p['episodes']]} for p in _al['pages']],
+                  'pages': [{'art': p['art'], 'caption': _caption(p), 'episodes': p['episodes'], 'note': p['note']} for p in _al['pages']],
                   'question': {'t': _al['question'], 'a': need(FB.album_key(FM, 'question'), _al['question'], 'album')},
                   'end': {'t': _al['bedtime_end'], 'a': need(FB.album_key(FM, 'end'), _al['bedtime_end'], 'album')}},
         'original': {'source': FM.ORIGINAL['source'], 'moral': FM.ORIGINAL['moral'], 't': FM.ORIGINAL['text'],
