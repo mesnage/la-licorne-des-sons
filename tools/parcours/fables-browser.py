@@ -4,7 +4,7 @@ routed to a silent file (the debug voice fixture `?debug&voiced` counts planned 
 
   - the fable's told layer is on by default: mission 1's title, opening and story are the fable's; what she reads in
     missions 1-10 is the same as with Paillette's stories;
-  - « Mes livres »: the album is locked before mission 10, opens after it; cover, the eight pages and the question
+  - « Ma bibliothèque »: the album is locked before mission 10, opens after it; cover, the eight pages and the question
     (screenshots), the caption is big and inside the screen, the arrows answer, the speaker plays the episode's clip;
     reading to the end is logged for the parents (profile and licorne.suivi.v1);
   - the print view: an A5 PDF of ten pages (cover, eight pages, question);
@@ -105,14 +105,14 @@ with sync_playwright() as p:
         pg.evaluate("() => document.querySelector('[data-home]')?.click()"); pg.wait_for_timeout(200)
         done_upto(pg, 9)
         pg.evaluate(f'{P}.books()'); pg.wait_for_timeout(300)
-        locked = pg.evaluate("() => document.querySelector('[data-album=\"lievre-tortue\"]')?.disabled")
+        locked = pg.evaluate("() => document.querySelector('#booksList [data-album=\"lievre-tortue\"]')?.disabled")
         check(f'{tag} the album is locked before mission 10', locked is True, locked)
         pg.screenshot(path=f'{SH}/{tag}-books-locked.png')
         done_upto(pg, 10)
         pg.evaluate(f'{P}.books()'); pg.wait_for_timeout(400)
-        check(f'{tag} the album opens after mission 10', pg.evaluate("() => document.querySelector('[data-album=\"lievre-tortue\"]')?.disabled") is False)
+        check(f'{tag} the album opens after mission 10', pg.evaluate("() => document.querySelector('#booksList [data-album=\"lievre-tortue\"]')?.disabled") is False)
         pg.screenshot(path=f'{SH}/{tag}-books.png')
-        pg.locator('[data-album="lievre-tortue"]').click()
+        pg.locator('#booksList [data-album="lievre-tortue"]').click()
         pg.wait_for_selector('#albumReader .alb-page')
         pg.wait_for_timeout(500)
         n_pages = pg.evaluate(f'{P}.album.pages')

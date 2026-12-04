@@ -7,7 +7,7 @@
  *
  * The list follows what the page really loads: its stylesheets and scripts, the module graph of js/parcours/app.js
  * (static and dynamic imports, new URL(…, import.meta.url)), the painted world's page and its own graph, fetch()ed
- * JSON, images named in the code and url() in the stylesheets. Voices (MP3) are never in it: the game keeps the clips
+ * JSON, images named in the code, in the built content (the fables' pictures) and url() in the stylesheets. Voices (MP3) are never in it: the game keeps the clips
  * of the missions to come once they are needed (js/parcours/offline.js). Each file carries the hash of its bytes, so
  * a new version of the list downloads only the files that changed. */
 import { createHash } from 'node:crypto';
@@ -57,6 +57,11 @@ export function collectFiles() {
   ALWAYS.forEach(add);
   while (queue.length) {
     const file = queue.shift();
+    // the built content names the fables' pictures (content.chapters: album pages, covers, the map's thumbnails)
+    if (file.startsWith('content/parcours/') && file.endsWith('.json')) {
+      for (const [, spec] of readFileSync(join(ROOT, file), 'utf8').matchAll(/"(assets\/[A-Za-z0-9_.\/-]+\.(?:webp|jpe?g|png|svg))"/g)) add(spec);
+      continue;
+    }
     if (!/\.(html|js|mjs|css|webmanifest)$/.test(file)) continue;
     const text = readFileSync(join(ROOT, file), 'utf8');
     const page = file.endsWith('.html');

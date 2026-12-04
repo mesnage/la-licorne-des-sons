@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Les Fables enchantées — pilot (3 Dec 2026): « Le Lièvre et la Tortue » told over missions 1-10.
+"""Fable 1 — « Le Lièvre et la Tortue » (missions 1-10): the pilot, recorded and live. THE WORKED EXAMPLE for writers.
 
-Owner's plan: /home/claude/fables/PILOT-PLAN.md; bible of the ten fables: /home/claude/fables/BIBLE.md.
+Owner's plan: /home/claude/fables/PILOT-PLAN.md; bible of the ten fables: /home/claude/fables/BIBLE.md; how to write a
+fable module: /home/claude/fables/team/WRITER-GUIDE.md. The package tools/parcours/fables/__init__.py loads every
+fable module (f01 … f10) and applies the generic rules; this file holds only this fable's data.
 
 The fable replaces ONLY the told layer of missions 1-10 (title, hook, second opening line, narration, story question
 and its options, three bridge lines) and adds an album. Everything the child reads (words, syllables, invented words,
@@ -9,10 +11,11 @@ sentences, dictations), the models, the listening games, the words of the day an
 the roles of the fable go to the names she already reads in 1-10 (Lili the hare, Lola the tortoise; Momo, Ali, Lara
 and Rémi watch the race), so the reading layer reviewed 10/10 does not change.
 
+    python3 tools/parcours/fables check 1                       # the generic fable rules, fast
     PARCOURS_STORIES=fables python3 tools/parcours/validate.py   # every rule of validate.py on the fable layer
 
-stories_v2.py calls overlay() when PARCOURS_STORIES=fables; build_runtime.py writes `fables` into the content (the
-game swaps the layer behind the parents' switch « Histoires : Fables / Paillette », js/parcours/fables.js).
+stories_v2.py calls fables.overlay() when PARCOURS_STORIES=fables; build_runtime.py writes `fables` into the content
+(the game swaps the layer behind the parents' switch « Histoires : Fables / Paillette », js/parcours/fables.js).
 
 Each narration is `story` + `coda`: the story is the album's told text and the bedtime story (one clip per episode),
 the coda is the Lumi of a new sound lighting a word of the page (missions with a new letter only). Paillette is a
@@ -23,8 +26,13 @@ attributed to La Fontaine; the original verse is an optional listening bonus on 
 
 FABLE = dict(
     id='lievre-tortue', n=1, title='Le Lièvre et la Tortue', days=(1, 10), habitat='meadow', unlock=10,
-    cast=[('Lili', 'F', "le lièvre, la plus rapide de la prairie, fière et rieuse"),
-          ('Lola', 'F', "la tortue, lente, timide, têtue ; elle porte sa maison sur le dos")],
+    settings='la prairie',
+    # (name as told, gender, role, day the name is decodable, common noun, day the noun is decodable)
+    cast=[('Lili', 'F', "le lièvre, la plus rapide de la prairie, fière et rieuse", 3, 'lièvre', 61),
+          ('Lola', 'F', "la tortue, lente, timide, têtue ; elle porte sa maison sur le dos", 7, 'tortue', 33)],
+    book='Livre VI, fable 10',
+    keywords={'tortue': 33, 'lièvre': 61, 'course': 45, 'arbre': 51, 'sieste': 63, 'arrivée': 63, 'gagné': 86},
+    status='ready',
     witnesses="Paillette (témoin, ne change jamais la fin), Momo le caneton (lance le départ, invente un cri de clown), "
               "Ali l'escargot (le juge, si lent qu'il part la veille), Lara la libellule (survole la course), Rémi le lama",
     spine=("Un matin, le Grand Vent a éternué sur le Grand Livre des licornes : ses pages se sont envolées, et leurs mots "
@@ -219,63 +227,11 @@ De quoi vous sert votre vitesse ?
 Moi l'emporter ! et que serait-ce
 Si vous portiez une maison ? »""",
     moral="Rien ne sert de courir ; il faut partir à point.",
+    checked="3 Dec 2026, line by line against an independent school transcription (soutien67.fr): same words in all 35 lines",
 )
 
 
-def narration(d):
-    e = EPISODES[d]
-    return e['story'] + (' ' + e['coda'] if e.get('coda') else '')
-
-
-def overlay(S):
-    """Replace the Paillette layer of stories_v2 (module S) by the fable for missions 1-10 (validate.py fable mode)."""
-    for d, e in EPISODES.items():
-        s = S.STORIES[d]
-        s.update(hook=e['hook'], narr=narration(d), q=e['q'], a=e['a'], foils=list(e['foils']), qtype=e['qtype'],
-                 pics=e['pics'], **({'home': e['home']} if e.get('home') else {}))
-        S.FRAMES[d] = e['frame']
-    for d, x in LATER.items():
-        S.STORIES[d].update(x)
-    S.WORLDS[1]['spine'] = FABLE['spine']
-    S.WORLDS[1]['characters'] = [(n, g, t) for n, g, t in S.WORLDS[1]['characters'] if n not in ('Lili', 'Lola')] + \
-        [('Lili', 'F', 'le lièvre de la fable'), ('Lola', 'F', 'la tortue de la fable')]
-    S.FABLE_TITLES = {d: e['title'] for d, e in EPISODES.items()}
-    S.FABLE_BRIDGES = {d: e['bridge'] for d, e in EPISODES.items() if e.get('bridge')}
-    # M9's hook was the mill that stopped (resolved in the last sentence); the fable's M9 hook is answered at once
-    S.HOOK_RESOLVED_SKIP = {9}
-    S.FABLE_MODE = True
-
-
-def caption_checks(available_day, read_by_day):
-    """Album captions: decodable on the unlock day, and read (word, invented word or sentence) in missions 1-10."""
-    import re
-    errs = []
-    lo, hi = FABLE['days']
-    seen = set()
-    for d in range(lo, hi + 1):
-        seen |= {x.lower() for x in read_by_day.get(d, [])}
-    for p in ALBUM['pages']:
-        c = p['caption']
-        toks = [t for t in re.findall(r"[\wÀ-ÿ']+", c)]
-        late = [t for t in toks if available_day(t) > FABLE['unlock']]
-        if late:
-            errs.append(f"album page {p['art']}: « {c} » is not decodable on mission {FABLE['unlock']} ({late})")
-        if c.lower() not in seen:
-            errs.append(f"album page {p['art']}: « {c} » was not read in missions {lo}-{hi} (the album rereads what she read)")
-        for d in p['episodes']:
-            if d not in EPISODES:
-                errs.append(f"album page {p['art']}: no episode {d}")
-    told = sorted(d for p in ALBUM['pages'] for d in p['episodes'])
-    if told != list(range(lo, hi + 1)):
-        errs.append(f'album pages must tell each episode once, in order: {told}')
-    if not 6 <= len(ALBUM['pages']) <= 8:
-        errs.append(f"the album has {len(ALBUM['pages'])} pages (6-8)")
-    return errs
-
-
-if __name__ == '__main__':
-    import re
-    words = lambda s: [t for t in s.split() if re.search(r'\w', t)]
-    for d, e in EPISODES.items():
-        n = narration(d)
-        print(f"M{d:2}  narr {len(words(n)):2} w {len(n):3} c | story {len(e['story']):3} c | hook {len(words(e['hook'])):2} w | frame {len(words(e['frame'])):2} w | {e['title']}")
+# M9's hook was the mill that stopped (resolved in the last sentence); the fable's M9 hook is answered at once
+HOOK_RESOLVED_SKIP = {9}
+# the meadow's story spine (world 1) in the fable layer
+WORLD_SPINE = (1, FABLE['spine'])

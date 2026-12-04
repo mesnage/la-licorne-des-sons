@@ -15,7 +15,7 @@ import { registerOffline, keepVoices, persistStorage, onOfflineChange } from './
 import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
 import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
-import { worldModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama } from './map.js';
+import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama } from './map.js';
 import { plushArt, costumeArt, prizeArt } from './art.js';
 import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
@@ -370,11 +370,11 @@ function home() {
   $('#homeStorage').hidden = store.persistent && !store.problem;
   if (store.problem) $('#homeStorage').textContent = '⚠️ Pour les parents : la progression enregistrée n’a pas pu être lue. Une copie a été gardée : voir Parents › Réglages › Sauvegarde.';
   $('#homeAvatar').innerHTML = avatarPicture(p.avatar) || esc(p.avatar);
-  // the gold tile: her world, its stones; « Monde 2 · La Forêt » and the mission's name are for the adult
-  $('#homeThumb').src = thumb(w.habitat);
+  // the gold tile: her world (Fables: her fable), its stones; « Monde 2 · La Forêt » and the mission's name are for the adult
+  $('#homeThumb').src = w.thumbs?.[0] || thumb(w.habitat);
   // B1 (alpha): after mission 100 the tile says the path is finished (revisions and books stay open on the path)
   const complete = store.finished();
-  $('#homeWorld').textContent = complete ? 'Les 100 missions sont finies !' : `Monde ${w.n} · ${w.name || w.title}`;
+  $('#homeWorld').textContent = complete ? 'Les 100 missions sont finies !' : `${w.label || 'Monde ' + w.n} · ${w.name || w.title}`;
   $('#homeMission').textContent = complete ? 'Parcours terminé : les révisions et les livres restent ouverts.' : `Mission ${d} · ${m.title}`;
   $('#homeStones').innerHTML = miniStones(w);
   $('#homeTired').hidden = !(tired || voiceless);
@@ -416,7 +416,18 @@ addEventListener('resize', () => requestAnimationFrame(placeZz));
 /* ---------- the path: « Les 7 mondes » and one world's winding path (js/parcours/map.js) ---------- */
 /** Adults' tests open every stone and world (?tout, ?test: their own progress, see ISOLATED). */
 const mapOpen = () => ALL || QS.has('test');
-const pathModel = () => worldModel(content, store.profile, { next: store.nextDay(), open: mapOpen() });
+/** Fables mode (the parents' switch, default): the path is ten chapters of ten stones, one per fable (owner, 3 Dec);
+ * « Paillette » keeps the seven worlds. The parents' « Son parcours » always shows the seven worlds (the milestones). */
+// ?debug&mondes: the seven-world map whatever the stories (the older browser suites of the world map: path, b1)
+const chaptersOn = () => !(QS.has('debug') && QS.has('mondes')) && storyMode(store.profile) === 'fables' && (content.chapters || []).length > 0;
+const pathModel = () => (chaptersOn() ? chapterModel : worldModel)(content, store.profile, { next: store.nextDay(), open: mapOpen() });
+/** The path's own words: « Fable 3 », « Les fables », or the worlds'. */
+function pathLabels() {
+  const f = chaptersOn();
+  $('#worldsList').setAttribute('aria-label', f ? 'Les dix fables' : 'Les sept mondes');
+  $('#btnWorlds').setAttribute('aria-label', f ? 'Les dix fables' : 'Les sept mondes');
+  $('#btnWorlds .p-icon-label').textContent = f ? 'Les fables' : 'Les mondes';
+}
 /** Why the next mission cannot start now: today's mission is done (or the time is used up), or its voices are missing. */
 function dayState(d = store.nextDay()) {
   const tired = !ALL && store.resting();
@@ -434,7 +445,8 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false, gre
   mapWorld = w.n;
   const p = store.profile, { tired, voiceless } = dayState();
   paint('#screenMap', w.habitat);
-  $('#mapLabel').textContent = `Monde ${w.n}`;
+  $('#mapLabel').textContent = w.label || `Monde ${w.n}`;
+  pathLabels();
   $('#mapTitle').textContent = w.name || w.title;
   $('#mapLumis').innerHTML = lumiStars(w) + `<small class="pm-lumis-n">${w.lumis.on} / ${w.lumis.total} Lumis · ${w.done} / ${w.total} missions</small>`;
   const half = p.current && !p.current.finished && p.current.session?.day && p.current.session.day !== store.nextDay();
@@ -471,7 +483,9 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false, gre
       if (tired || voiceless) return speak([content.prompts.sleep]);
       const m = mission(store.nextDay()); if (m?.titleAudio) speak([m.titleAudio]);
     },
-    onNextWorld: next => openMap(next)
+    onNextWorld: next => openMap(next),
+    // Fables: the chapter's album stone (open once the fable's last mission is done) opens the album over the library
+    onAlbum: id => { const f = (content.fables || []).find(x => x.id === id); if (!f) return sfx.boing(); releaseWorld(); books(); readAlbum(f); }
   });
   // the ▶ of today's stone: off while Paillette sleeps (a tap on the moon still says why: the card listens, onCard)
   const go = $('#btnContinue');
@@ -551,6 +565,7 @@ function openWorlds() {
   $('#worldsContinue').classList.toggle('asleep', blocked);
   $('#worldsContinue .p-gold-dot').innerHTML = icon(blocked ? 'moon' : 'next');
   renderWorlds($('#worldsList'), model, { onWorld: n => openMap(n) });
+  pathLabels();
   show('screenWorlds');
 }
 window.addEventListener('resize', () => {
@@ -1196,7 +1211,8 @@ async function finishMission() {
       // done; only a mission whose revisions came first (adults' tests) can open one here
       chest = openChest(q, d);
       // B1 (alpha): the end of a world is celebrated on the path even if she plays the book's revisions first
-      if (mission(d)?.kind === 'BOOK' && d < 100) q.ceremonyDue = d;
+      // Fables: the end of a chapter (missions 10, 20 … 90) is celebrated on its album stone
+      if (chaptersOn() ? d % 10 === 0 && d < 100 : mission(d)?.kind === 'BOOK' && d < 100) q.ceremonyDue = d;
     }
     if (q.settings.wheel && q.wheelDay !== dayKey()) { q.wheelDay = dayKey(); spin = true; }
     // kept until it is shown: leaving during the walk or reloading still shows this ending once
@@ -1364,29 +1380,40 @@ function withGrown(m) {
 }
 
 /* ---------- books and bedroom ---------- */
+/** « Ma bibliothèque » (owner, 3 Dec): the ten albums of the fables first (a closed padlock until the fable's last
+ * mission, « bientôt » while the fable is still being written), then the reading books of the path (Livres 1-7). */
 function books() {
   const model = pathModel();
   paint('#screenBooks', currentWorld(model).habitat);
   show('screenBooks');
   const p = store.profile, box = $('#booksList'); box.replaceChildren();
-  // Fables pilot: the album of each fable, open once its last mission is done (« Le Lièvre et la Tortue » at 10)
+  const shelf = (title, cls) => { const h = el('h2', 'p-section books-shelf ' + cls, esc(title)); box.append(h); const g = el('div', 'books ' + cls); box.append(g); return g; };
+  const albumsShelf = shelf('Les albums des fables', 'books-albums');
   albums(content, p, { all: testOn }).forEach(a => {
-    const b = el('button', 'book-card album-card' + (a.open ? '' : ' locked'), `<span class="book-cover album-cover"><img class="alb-bg" src="assets/fables/lievre-tortue/fond-champ.webp" alt="" loading="lazy" style="object-position:40% 55%"><img class="alb-fg" src="assets/fables/lievre-tortue/cast.svg" alt="" loading="lazy">${a.open ? icon('book', 'book-badge') : icon('lock', 'book-badge')}</span><span class="book-n">Album ${a.n}</span><span class="book-t">${esc(a.title)}</span>`);
+    const cover = a.art?.cover;
+    const pic = a.open && cover
+      ? `<img class="alb-bg" src="${esc(cover.bg)}" alt="" loading="lazy" style="object-position:${cover.x}% 55%"><img class="alb-fg" src="${esc(cover.fg)}" alt="" loading="lazy">`
+      : `<img class="alb-bg" src="${esc(thumb(a.habitat, true))}" alt="" loading="lazy">`;
+    const state = a.open ? '' : a.ready ? ` · après la mission ${a.unlock}` : ' · bientôt';
+    const b = el('button', 'book-card album-card' + (a.open ? '' : ' locked') + (a.ready ? '' : ' soon'), `<span class="book-cover album-cover">${pic}${a.open ? icon('book', 'book-badge') : icon('lock', 'book-badge')}</span><span class="book-n">Album ${a.n}${a.ready ? '' : ' · bientôt'}</span><span class="book-t">${esc(a.title)}</span>`);
     b.type = 'button'; b.disabled = !a.open; b.dataset.album = a.id;
-    if (!a.open) b.setAttribute('aria-label', `${a.title} : s’ouvre après la mission ${a.unlock}`);
+    b.setAttribute('aria-label', `Album ${a.n} : ${a.title}${a.open ? '' : a.ready ? ` (s’ouvre après la mission ${a.unlock})` : ' (bientôt)'}`);
+    if (state) b.title = a.title + state;
     b.addEventListener('click', () => readAlbum(a.fable));
-    box.append(b);
+    albumsShelf.append(b);
   });
   // one cover per world: its painting, the book's title; a book not read yet is a pale cover with a padlock
+  const booksShelf = shelf('Mes livres de lecture', 'books-reading');
+  const worlds = worldModel(content, p, { next: store.nextDay() });
   content.missions.filter(m => m.kind === 'BOOK').forEach((m, i) => {
-    const open = p.done[m.day], w = model[i] || model[0];
+    const open = p.done[m.day], w = worlds[i] || worlds[0];
     const b = el('button', 'book-card' + (open ? '' : ' locked'), `<span class="book-cover"><img src="${thumb(w.habitat, !open)}" alt="" loading="lazy">${open ? icon('book', 'book-badge') : icon('lock', 'book-badge')}</span><span class="book-n">Livre ${i + 1}</span><span class="book-t">${esc(m.title.replace(/^Livre \d+ : /, ''))}</span>`);
-    b.type = 'button'; b.disabled = !open;
+    b.type = 'button'; b.disabled = !open; b.dataset.book = m.day;
     b.addEventListener('click', () => readBook(m));
-    box.append(b);
+    booksShelf.append(b);
   });
 }
-/** Fables pilot: the album reader over the books screen (js/parcours/album.js); its events go to the parents' tracker. */
+/** The album reader over the library (js/parcours/album.js); its events go to the parents' tracker. */
 let albumView = null;
 function readAlbum(fable) {
   albumView = openAlbum($('#albumReader'), fable, {

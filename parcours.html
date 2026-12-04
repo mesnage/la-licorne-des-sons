@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/parcours-parent.css?v=r5-1">
 <link rel="stylesheet" href="css/parcours-map.css?v=b1-1">
 <link rel="stylesheet" href="css/parcours-rev.css?v=rev-1">
-<link rel="stylesheet" href="css/parcours-album.css?v=fables-1">
+<link rel="stylesheet" href="css/parcours-album.css?v=fables-2">
 <script src="js/parcours/support.js?v=e1"></script>
 </head>
 <body class="painted-game parcours">
@@ -57,7 +57,7 @@
     <h2 id="ateliersTitle" class="p-section">Les ateliers</h2>
     <div id="homeWorkshops" class="p-workshops" role="group" aria-labelledby="ateliersTitle"></div>
     <nav class="p-home-foot" aria-label="Mes trésors">
-      <button id="btnBooks" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Mes livres</span></button>
+      <button id="btnBooks" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma bibliothèque</span></button>
       <button id="btnRoom" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma chambre</span></button>
     </nav>
     <p id="homeAudio" class="p-test" hidden></p>
@@ -65,7 +65,7 @@
   </section>
 </main>
 
-<!-- « Mon parcours de lecture »: the seven worlds -->
+<!-- « Mon parcours de lecture »: the ten fables (Fables mode, js/parcours/map.js chapterModel) or the seven worlds -->
 <main id="screenWorlds" data-screen hidden class="p-screen p-painted p-worlds">
   <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
   <section class="p-sheet pm-hero">
@@ -79,7 +79,7 @@
   <nav id="worldsList" class="pm-worlds" aria-label="Les sept mondes"></nav>
 </main>
 
-<!-- One world: the winding path, Paillette on today's stone -->
+<!-- One fable (or world): the winding path, Paillette on today's stone, the album at the end -->
 <main id="screenMap" data-screen hidden class="p-screen p-painted p-map">
   <header class="p-sheet pm-head">
     <button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button>
@@ -131,8 +131,8 @@
 <main id="screenBooks" data-screen hidden class="p-screen p-painted p-list-screen">
   <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
   <section class="p-sheet">
-    <h1 class="p-title p-title-ico" id="booksTitle">Mes livres</h1>
-    <div id="booksList" class="books"></div>
+    <h1 class="p-title p-title-ico" id="booksTitle">Ma bibliothèque</h1>
+    <div id="booksList" class="books-library"></div>
   </section>
   <div id="bookReader" class="book-reader" hidden></div>
   <div id="albumReader" class="album-reader" hidden></div>
@@ -188,6 +188,6 @@
 <dialog id="grownDialog" class="p-dialog"><div class="grown-gate"></div><div class="grown-body" hidden><h2>Avec un grand</h2><p>Votre enfant lit chaque mot à voix haute. Touchez ✓ quand un mot est bien lu. S’il bloque, lisez-le ensemble : ce n’est pas un test.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></div></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=fables-1"></script>
+<script type="module" src="js/parcours/app.js?v=fables-2"></script>
 </body>
 </html>

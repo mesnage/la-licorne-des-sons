@@ -1,6 +1,9 @@
 /* The path of the 100 missions as the child sees it (UX r1 plan, items 3–4): « Les 7 mondes » (one card per world,
  * painted thumbnail, filled stones) and one world's winding path (one stone per mission, Paillette standing on
- * today's stone, the world's book at the end). Ported from the first curriculum's map (js/prototype/curriculum-map.js:
+ * today's stone, the world's book at the end). Fables mode (owner, 3 Dec: the parents' switch « Histoires : Fables »,
+ * the default): the same views show ten chapters of ten stones, one per fable (chapterModel: the cover's thumbnail,
+ * the fable's title, its album stone after the tenth stone); the seven worlds stay the pedagogical milestones of the
+ * parents' view (Son parcours) and the map of the « Paillette » mode. Ported from the first curriculum's map (js/prototype/curriculum-map.js:
  * chapterCard, chapterView, placeTraveler, the [22, 32, 24, 15] % stops and the « M … C … » road), on the
  * parcours' own content. DOM and one small SVG per row only: no scene, no canvas.
  * worldModel() is pure (tools/parcours/map.test.mjs); the two views only draw a model and report taps. */
@@ -21,6 +24,10 @@ export const thumb = (habitat, asleep = false) => `assets/parcours/mondes/${(THU
 export const PANORAMA = { meadow: 'meadow.jpg', forest: 'forest.webp', jungle: 'jungle.webp', beach: 'beach.webp', ice: 'ice.webp', peluches: 'peluches.webp', fairy: 'fairy.webp' };
 export const panorama = habitat => `assets/storybook/${PANORAMA[habitat] || 'meadow.jpg'}`;
 
+/** A chapter's thumbnail: its album cover once drawn (tools/parcours/fable_art --thumbs), else its habitat's; a chapter
+ * still asleep shows its habitat's grey copy (prepared file, no CSS filter; the cover stays a surprise). */
+export const chapterThumb = (ch, asleep = false) => (ch.thumb && !asleep ? ch.thumb[0] : thumb(ch.habitat, asleep));
+
 /** The letter a NEW mission wakes up (« ch », « ou »), or null when the correspondence has no single spelling. */
 export function letterOf(content, m) {
   if (!m || m.kind !== 'NEW' || !m.new) return null;
@@ -36,21 +43,45 @@ export function letterOf(content, m) {
  * {g, greens, done, open}). World state: 'done' (every mission finished), 'current' (holds today's stone) or 'asleep'.
  */
 export function worldModel(content, profile, { next = 1, open = false } = {}) {
+  const finishedAll = content.missions.every(m => profile?.done?.[m.day]);
+  return content.worlds.map(w => ({ ...group(content, profile, w.missions, { next, open, finishedAll }), n: w.n, title: w.title, name: w.name, habitat: w.habitat, landmark: w.landmark,
+    kind: 'world', label: `Monde ${w.n}`, thumbs: [thumb(w.habitat), thumb(w.habitat, true)] }));
+}
+
+/** The stones of a list of missions, and what they add up to (shared by the worlds and the chapters). */
+function group(content, profile, days, { next, open, finishedAll }) {
   const done = profile?.done || {};
-  const finishedAll = content.missions.every(m => done[m.day]);
-  return content.worlds.map(w => {
-    const stones = w.missions.map(day => {
-      const m = content.missions[day - 1];
-      const status = done[day] ? 'done' : day === next && !finishedAll ? 'current' : 'future';
-      const chest = day === chestDay(chestOf(day)) ? chestState(profile, chestOf(day)) : null;
-      return { day, kind: m.kind, title: m.title, titleAudio: m.titleAudio, letter: letterOf(content, m), status, picture: KIND_PICTURES[m.kind] || 'star',
-        revs: revCount(profile, day), green: isGreen(profile, day), chest };
-    });
-    const count = stones.filter(s => s.status === 'done').length;
-    const lumis = stones.filter(s => s.kind === 'NEW');
-    const state = count === stones.length ? 'done' : stones.some(s => s.status === 'current') ? 'current' : 'asleep';
-    return { n: w.n, title: w.title, name: w.name, habitat: w.habitat, landmark: w.landmark, stones, done: count, total: stones.length, green: stones.filter(s => s.green).length,
-      lumis: { on: lumis.filter(s => s.status === 'done').length, total: lumis.length }, state, open: open || state !== 'asleep' };
+  const stones = days.map(day => {
+    const m = content.missions[day - 1];
+    const status = done[day] ? 'done' : day === next && !finishedAll ? 'current' : 'future';
+    const chest = day === chestDay(chestOf(day)) ? chestState(profile, chestOf(day)) : null;
+    return { day, kind: m.kind, title: m.title, titleAudio: m.titleAudio, letter: letterOf(content, m), status, picture: KIND_PICTURES[m.kind] || 'star',
+      revs: revCount(profile, day), green: isGreen(profile, day), chest };
+  });
+  const count = stones.filter(s => s.status === 'done').length;
+  const lumis = stones.filter(s => s.kind === 'NEW');
+  const state = count === stones.length ? 'done' : stones.some(s => s.status === 'current') ? 'current' : 'asleep';
+  return { stones, done: count, total: stones.length, green: stones.filter(s => s.green).length,
+    lumis: { on: lumis.filter(s => s.status === 'done').length, total: lumis.length }, state, open: open || state !== 'asleep' };
+}
+
+/**
+ * Fables mode (owner, 3 Dec): ten chapters of ten stones, one per fable (content.chapters), in the same shape as the
+ * worlds, so the same views draw them. Each chapter carries its fable (`id`, its title as `name`), its habitat (the
+ * painting behind the map), its thumbnails (the album cover once drawn, else the habitat's) and its album stone after
+ * the tenth stone: `album` {ready: the fable is written, open: its last mission is done (test mode: every written one)}.
+ * The missions' book days (14, 28 … 100) keep their day and their BOOK stone inside the chapters. Pure.
+ */
+export function chapterModel(content, profile, { next = 1, open = false, chapters = content.chapters || [] } = {}) {
+  const finishedAll = content.missions.every(m => profile?.done?.[m.day]);
+  const written = new Set((content.fables || []).map(f => f.id));
+  return chapters.map(c => {
+    const days = Array.from({ length: c.days[1] - c.days[0] + 1 }, (_, i) => c.days[0] + i);
+    const g = group(content, profile, days, { next, open, finishedAll });
+    const ready = written.has(c.id) && c.album !== false;
+    return { ...g, n: c.n, id: c.id, title: c.title, name: c.title, habitat: c.habitat, kind: 'fable', label: `Fable ${c.n}`,
+      thumbs: [chapterThumb(c), chapterThumb(c, true)], written: written.has(c.id),
+      album: { ready, open: ready && (open || !!profile?.done?.[c.unlock]), unlock: c.unlock } };
   });
 }
 
@@ -95,12 +126,14 @@ export function renderWorlds(host, model, { onWorld }) {
     const asleep = !w.open;
     const card = el('button', `pm-world ${w.state}${asleep ? ' locked' : ''}`);
     card.type = 'button'; card.disabled = asleep; card.dataset.world = w.n;
-    card.setAttribute('aria-label', `Monde ${w.n} : ${w.name || w.title}${asleep ? ' (pas encore)' : ''}`);
+    card.setAttribute('aria-label', `${w.label || 'Monde ' + w.n} : ${w.name || w.title}${asleep ? ' (pas encore)' : ''}`);
     const badge = w.state === 'done' ? `<span class="pm-badge done">${icon('book')}</span>`
       : asleep ? `<span class="pm-badge lock">${icon('lock')}</span>` : '';
     const here = w.state === 'current' ? '<span class="pm-here" aria-hidden="true"></span>' : '';
-    card.innerHTML = `<span class="pm-thumb"><img src="${thumb(w.habitat, asleep)}" alt="" loading="lazy" decoding="async">${badge}${here}</span>
-      <span class="pm-world-copy"><span class="pm-label">Monde ${w.n}</span><strong>${esc(w.name || w.title)}</strong>${miniStones(w)}<small>${w.done} / ${w.total} missions</small></span>`;
+    const pic = w.thumbs ? w.thumbs[asleep ? 1 : 0] : thumb(w.habitat, asleep);
+    card.innerHTML = `<span class="pm-thumb"><img src="${pic}" alt="" loading="lazy" decoding="async">${badge}${here}</span>
+      <span class="pm-world-copy"><span class="pm-label">${esc(w.label || 'Monde ' + w.n)}</span><strong>${esc(w.name || w.title)}</strong>${miniStones(w)}<small>${w.done} / ${w.total} missions</small></span>`;
+    if (w.kind === 'fable') card.classList.add('pm-fable');
     card.addEventListener('click', () => onWorld(w.n));
     return card;
   }));
@@ -117,7 +150,8 @@ const stateOf = s => (s.status !== 'done' ? STATUS[s.status] : s.green ? 'Termin
  * Draws the winding path of `world` into `host`. `opts`: {phone, open (test mode), tired, selected (day), hopFrom (day
  * she finished just before: Paillette walks from that stone)}. Handlers: onPlay(day) (today's stone or a replay),
  * onSelect(day) (a finished stone: its card and ▶ appear, its title is said), onRevise(day) (the card's « Révision »:
- * a yellow stone's next revision; any stone in test mode), onFuture(day), onTraveler(), onNextWorld(n).
+ * a yellow stone's next revision; any stone in test mode), onFuture(day), onTraveler(), onNextWorld(n), onAlbum(id)
+ * (a chapter's album stone, once open).
  * `opts.greening` (day): that stone has just turned green (it grows green on screen). Returns {traveler, centre()}.
  */
 export function renderPath(host, world, model, opts, handlers) {
@@ -133,10 +167,12 @@ export function renderPath(host, world, model, opts, handlers) {
   const selected = opts.selected && world.stones.find(s => s.day === opts.selected && s.status === 'done') || null;
   const finished = world.state === 'done';
   let travelerRow = null;
+  // a chapter (Fables mode) ends on its album stone, one row after its tenth stone (the world's book was its last stone)
+  const rows = world.stones.length + (world.album ? 1 : 0);
+  const end = opts.phone ? 34 : 24;   // the book (the album) sits in the middle of the stones' column
   world.stones.forEach((s, i) => {
-    const last = i === world.stones.length - 1;
-    const end = opts.phone ? 34 : 24;   // the book sits in the middle of the stones' column
-    const stop = last ? end : stopAt(i), nextStop = i >= world.stones.length - 2 ? end : stopAt(i + 1);
+    const last = i === rows - 1;
+    const stop = last ? end : stopAt(i), nextStop = i >= rows - 2 ? end : stopAt(i + 1);
     const li = el('li', `pm-row ${s.status}${s.green ? ' green' : ''}${s.kind === 'BOOK' ? ' book' : ''}${selected === s ? ' selected' : ''}`);
     li.style.setProperty('--stop', stop + '%');
     li.dataset.day = s.day;
@@ -192,13 +228,41 @@ export function renderPath(host, world, model, opts, handlers) {
     if (s === current || (!current && finished && last)) travelerRow = li;
     list.append(li);
   });
+  if (world.album) {
+    // the album stone: the fable's book, closed (padlock) until its last mission is done, « bientôt » while unwritten
+    const a = world.album, li = el('li', `pm-row pm-album book${a.open ? ' open' : ''}${finished ? ' done' : ' future'}`);
+    li.style.setProperty('--stop', end + '%');
+    li.dataset.album = world.id;
+    const label = !a.ready ? 'L’album arrive bientôt' : a.open ? 'Ouvrir l’album' : `L’album s’ouvre après la mission ${a.unlock}`;
+    const stone = el('button', `pm-stone k-album${a.open ? ' open' : ' locked'}`, `<img class="pm-album-cover" src="${esc(world.thumbs[a.open ? 0 : 1])}" alt="" loading="lazy" decoding="async">${icon(a.open ? 'book' : 'lock', 'pm-album-badge')}`);
+    stone.type = 'button'; stone.dataset.album = world.id;
+    stone.setAttribute('aria-label', `Album : ${world.name} · ${label}`);
+    const card = el('div', `pm-card pm-album-card${a.open ? ' open' : ''}`, `<span class="pm-card-copy"><strong>${esc(world.name)}</strong><small>${label}</small></span>`);
+    const tap = () => {
+      if (a.open) return handlers.onAlbum?.(world.id);
+      stone.classList.remove('pm-nope'); void stone.offsetWidth; stone.classList.add('pm-nope');
+      handlers.onFuture?.(null);
+    };
+    if (a.open) {
+      const go = el('button', 'pm-play again pm-album-go', icon('book')); go.type = 'button'; go.setAttribute('aria-label', 'Ouvrir l’album');
+      go.addEventListener('click', e => { e.stopPropagation(); tap(); });
+      card.append(go);
+    }
+    stone.addEventListener('click', tap);
+    card.addEventListener('click', e => { if (!e.target.closest('button')) tap(); });
+    if (opts.ceremony) li.insertAdjacentHTML('beforeend', `<i class="pm-rays" aria-hidden="true">${raysArt()}</i>`);
+    li.append(stone, card);
+    if (!current && finished) travelerRow = li;
+    list.append(li);
+  }
   // once the world's book is read: the next world waits at the end of the path
   const nextWorld = model[world.n];
   if (finished && nextWorld) {
     const li = el('li', 'pm-row pm-arrival');
     li.style.setProperty('--stop', '50%');
     // the next world's picture wakes up from grey to colour when the world has just been finished (the ceremony)
-    const go = el('button', 'pm-nextworld' + (opts.ceremony ? ' ceremony' : ''), `<span class="pm-next-pic"><img src="${thumb(nextWorld.habitat, true)}" alt="" class="asleep"><img src="${thumb(nextWorld.habitat)}" alt="" class="awake"></span><span><small>Monde suivant</small><strong>${esc(nextWorld.name || nextWorld.title)}</strong></span>${icon('next', 'pm-go')}`);
+    const [awake, asleep] = nextWorld.thumbs || [thumb(nextWorld.habitat), thumb(nextWorld.habitat, true)];
+    const go = el('button', 'pm-nextworld' + (opts.ceremony ? ' ceremony' : ''), `<span class="pm-next-pic"><img src="${asleep}" alt="" class="asleep"><img src="${awake}" alt="" class="awake"></span><span><small>${nextWorld.kind === 'fable' ? 'Fable suivante' : 'Monde suivant'}</small><strong>${esc(nextWorld.name || nextWorld.title)}</strong></span>${icon('next', 'pm-go')}`);
     go.type = 'button'; go.addEventListener('click', () => handlers.onNextWorld(nextWorld.n));
     li.append(go); list.append(li);
   }
@@ -207,7 +271,7 @@ export function renderPath(host, world, model, opts, handlers) {
     const li = el('li', 'pm-row pm-arrival pm-complete');
     li.style.setProperty('--stop', '50%');
     const box = el('div', 'pm-finished', `${icon('star')}<span>Les 100 missions sont finies : bravo !</span>`);
-    const books = el('button', 'p-next', `${icon('books')} Mes livres`); books.type = 'button';
+    const books = el('button', 'p-next', `${icon('books')} Ma bibliothèque`); books.type = 'button';
     books.addEventListener('click', () => handlers.onBooks?.());
     box.append(books); li.append(box); list.append(li);
   }
@@ -235,7 +299,8 @@ export function renderPath(host, world, model, opts, handlers) {
     },
     /** End of a world (UX r3 plan, item 15): the path scrolls to the book, Paillette hops, the next world wakes up. */
     ceremony() {
-      const arrival = list.querySelector('.pm-arrival'), book = list.querySelector('.pm-row.book');
+      // the chapter's album stone (Fables), else the world's book (its last stone)
+      const arrival = list.querySelector('.pm-arrival'), book = list.querySelector('.pm-row.pm-album') || [...list.querySelectorAll('.pm-row.book')].pop();
       if (!arrival) return;
       this.centre(arrival);
       // ≈ 4 s, CSS (UX r5 plan, item 10): the book grows in its gold rays (0 s), the world's Lumis fly to the header
@@ -263,7 +328,7 @@ export function renderPath(host, world, model, opts, handlers) {
     /** Paillette walks from yesterday's stone to today's (transform only, ≤ 1.4 s; nothing in reduced motion). */
     hop(fromDay) {
       if (!travelerRow || !fromDay || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const rows = [...list.querySelectorAll('.pm-row[data-day]')];
+      const rows = [...list.querySelectorAll('.pm-row[data-day], .pm-row.pm-album')];
       const from = rows.findIndex(r => Number(r.dataset.day) === fromDay), to = rows.indexOf(travelerRow);
       if (from < 0 || to <= from) return;
       const here = travelerRow.querySelector('.pm-stone').getBoundingClientRect();

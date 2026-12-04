@@ -46,6 +46,7 @@ run "path (home, worlds, winding path, ending, Paillette walks, isolated test mo
 run "door taps (real touches on every door format, missions and revisions, 390×844, 844×390, 1024×768)" python3 tools/parcours/door-taps-browser.py --url "$URL" --browser-path "$BROWSER"
 run "bug fixes B1 (saves, map, world end, after 100, spin, daily time, suivi, parents)" python3 tools/parcours/b1-browser.py --url "$URL" --browser-path "$BROWSER"
 run "fables pilot (fable layer, album at three sizes, A5 print, bedtime, switch)" python3 tools/parcours/fables-browser.py --url "$URL" --browser-path "$BROWSER" --shots /tmp/parcours-fables
+run "ten fables (10-chapter map, album stones, end of a chapter, Ma bibliothèque, Paillette mode; three sizes)" python3 tools/parcours/fables-map-browser.py --url "$URL" --browser-path "$BROWSER" --shots /tmp/parcours-fables-map
 run "presence (taps, lanterns, music buses, beats)" python3 tools/parcours/presence-browser.py --url "$URL" --browser-path "$BROWSER"
 if [ "${FULL:-0}" = 1 ]; then
 run "stress (all scenarios)" python3 tools/parcours/stress-browser.py --url "$URL" --browser-path "$BROWSER"

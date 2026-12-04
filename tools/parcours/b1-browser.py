@@ -42,7 +42,7 @@ def context(b, w=390, h=844, missing=()):
     ctx.route('**/*.mp3', mp3)
     return ctx
 
-def page(ctx, query='debug&voiced&fast', saved=None, clock=None):
+def page(ctx, query='debug&voiced&fast&mondes', saved=None, clock=None):
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e) + ' @ ' + (e.stack or '').split('\n')[1:3].__str__()))
     if clock: pg.clock.install(time=clock)
@@ -53,7 +53,7 @@ def page(ctx, query='debug&voiced&fast', saved=None, clock=None):
     pg.wait_for_function("['screenSetup', 'screenHome', 'screenEnd'].includes(document.body.dataset.pscreen)", timeout=30000)
     return pg
 
-def fresh(ctx, done=0, query='debug&voiced&fast', clock=None, **settings):
+def fresh(ctx, done=0, query='debug&voiced&fast&mondes', clock=None, **settings):
     pg = page(ctx, query, clock=clock)
     if pg.locator('#setupStart').is_visible(): pg.locator('#setupStart').click()
     pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'")

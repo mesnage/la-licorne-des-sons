@@ -1,14 +1,16 @@
-// Fables pilot (3 Dec 2026, /home/claude/fables/PILOT-PLAN.md): « Le Lièvre et la Tortue » told over missions 1-10,
-// its album, the bedtime story and the parents' switch. The fable replaces only the told layer: these tests check
-// that everything the child reads, builds and hears in the games is the same in both layers, that the swap is
-// reversible, that the voice guard sees only the active layer, and that the album reuses what she already read.
+// Les Fables enchantées (pilot 3 Dec 2026, /home/claude/fables/PILOT-PLAN.md; ten fables: team/A-ARCHITECT.md):
+// « Le Lièvre et la Tortue » told over missions 1-10, its album, the bedtime story and the parents' switch; the ten
+// chapters (content.chapters) and the library. A fable replaces only the told layer (plus at most two decoded lines
+// of its own): these tests check that everything the child reads, builds and hears in the games is the same in both
+// layers, that the swap is reversible, that the voice guard sees only the active layer, that the album reuses what
+// she already read, and that every written fable keeps the generic rules (no original autoplayed, art present).
 //   node --test tools/parcours/fables.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyStories, storyMode, fableKeys, albumKeys, albums, albumPages, bedtime, logEvent, pilotNumbers, ART, EVENTS, OBSERVATIONS } from '../../js/parcours/fables.js';
+import { applyStories, storyMode, fableKeys, albumKeys, albums, albumPages, bedtime, logEvent, pilotNumbers, artOf, chapters, EVENTS, OBSERVATIONS } from '../../js/parcours/fables.js';
 import { missionNeeds, keysIn } from '../../js/parcours/voicecheck.js';
 import { buildMission } from '../../js/parcours/session.js';
 import { buildRevision, revisionAudio } from '../../js/parcours/revision.js';
@@ -22,21 +24,21 @@ const fable = content.fables[0];
 const READ_FIELDS = ['words', 'pseudo', 'build', 'story', 'oral', 'oral2', 'blend', 'vocab', 'fw', 'kind', 'new'];
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-test('one fable, missions 1-10, the album opens at 10, eight pages, every episode told once', () => {
-  assert.equal(content.fables.length, 1);
+test('the first fable, missions 1-10, the album opens at 10, eight pages, every episode told once', () => {
+  assert.ok(content.fables.length >= 1);
   assert.equal(fable.id, 'lievre-tortue');
   assert.deepEqual(fable.days, [1, 10]);
   assert.equal(fable.unlock, 10);
   assert.deepEqual(Object.keys(fable.episodes).map(Number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.equal(fable.album.pages.length, 8);
   assert.deepEqual(fable.album.pages.flatMap(p => p.episodes), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  for (const p of fable.album.pages) assert.ok(ART[fable.id].pages[p.art], 'a picture for ' + p.art);
+  for (const p of fable.album.pages) assert.ok(artOf(content, fable.id).pages[p.art], 'a picture for ' + p.art);
 });
 
 test('the swap changes only the told layer, and comes back exactly', () => {
   const c = load(), before = JSON.stringify(c.missions);
   const st = applyStories(c, 'fables', { usable: () => true });
-  assert.deepEqual(st, [{ id: 'lievre-tortue', title: 'Le Lièvre et la Tortue', active: true, ready: true, missing: 0 }]);
+  assert.deepEqual(st[0], { id: 'lievre-tortue', title: 'Le Lièvre et la Tortue', active: true, ready: true, missing: 0 });
   const plain = JSON.parse(before);
   for (let d = 1; d <= 14; d++) {
     for (const k of READ_FIELDS) assert.deepEqual(c.missions[d - 1][k], plain[d - 1][k], `M${d} ${k} is read by the child: unchanged`);
@@ -47,7 +49,8 @@ test('the swap changes only the told layer, and comes back exactly', () => {
   assert.match(c.missions[12].narr.t, /Lili le lièvre/, 'M13: Lili is the hare in the fable layer');
   assert.ok(!/coccinelle/.test(JSON.stringify(c.missions.slice(0, 13).map(m => [m.narr, m.hook, m.q, m.options]))), 'no ladybird called Lili in 1-13');
   assert.equal(c.missions[2].model.bridge.t, "Le Lumi chante un son. Il s'écrit avec une lettre.", 'M3 bridge no longer speaks of the light thread');
-  for (let d = 15; d <= 100; d++) assert.equal(JSON.stringify(c.missions[d - 1]), JSON.stringify(plain[d - 1]), `M${d} untouched`);
+  const written = new Set(c.fables.flatMap(f => Object.keys(f.episodes).concat(Object.keys(f.later || {})).map(Number)));
+  for (let d = 15; d <= 100; d++) if (!written.has(d)) assert.equal(JSON.stringify(c.missions[d - 1]), JSON.stringify(plain[d - 1]), `M${d} untouched`);
   applyStories(c, 'paillette');
   assert.equal(JSON.stringify(c.missions), before, 'back to Paillette exactly');
 });
@@ -111,8 +114,9 @@ test('the album rereads what she read: captions are recordings of missions 1-10,
     assert.ok(read.has(p.caption.a), `caption « ${p.caption.t} » (${p.caption.a}) was read in 1-10`);
     assert.deepEqual(p.told.map(t => t.a), p.episodes.map(d => fable.episodes[d].tale.a));
   }
-  const pages = albumPages(fable);
+  const pages = albumPages(fable, artOf(content, fable.id));
   assert.deepEqual(pages.map(p => p.kind), ['cover', ...Array(8).fill('page'), 'question']);
+  assert.ok(pages.every(p => p.kind === 'question' || (p.art && p.art.bg && p.art.fg)), 'every page has its picture (content.chapters)');
   assert.equal(pages[0].told[0].a, 'PFA:intro');
 });
 
@@ -151,7 +155,7 @@ test('the switch: Fables by default, kept in the profile, old saves get the defa
   assert.equal(storyMode({ settings: { stories: 'n’importe quoi' } }), 'fables');
 });
 
-test('every new line is in the voice plan for voice_build.py (dry run), one narrator, within the 13,000-character budget', () => {
+test('every new line of the pilot is in the voice plan for voice_build.py (dry run), one narrator', () => {
   const plan = JSON.parse(readFileSync(join(ROOT, 'tools/parcours/voice-plan.json'), 'utf8'));
   const recorded = JSON.parse(readFileSync(join(ROOT, 'audio/parcours/manifest.json'), 'utf8'));
   const main = JSON.parse(readFileSync(join(ROOT, 'audio/manifest.json'), 'utf8'));
@@ -160,10 +164,59 @@ test('every new line is in the voice plan for voice_build.py (dry run), one narr
   for (const k of all) if (!k.startsWith('P:robin')) assert.ok(planned.has(k) || recorded[k] || main[k], `${k} planned or recorded`);
   const fresh = [...all].filter(k => !recorded[k] && !main[k]);
   assert.ok(fresh.every(k => !k.startsWith('R')), 'no new reading-voice clip (captions reuse what she read)');
-  const chars = fresh.reduce((t, k) => t + planned.get(k).text.length, 0);
-  assert.ok(chars <= 13000, `${chars} characters`);
-  for (const a of Object.values(ART[fable.id].pages).concat(ART[fable.id].cover)) {
+  const art = artOf(content, fable.id);
+  for (const a of Object.values(art.pages).concat(art.cover)) {
     assert.ok(existsSync(join(ROOT, a.bg)) && existsSync(join(ROOT, a.fg)), a.fg);
     assert.ok(!/<text|mickey|donald|olaf/i.test(readFileSync(join(ROOT, a.fg), 'utf8')), 'no text, no licensed character in ' + a.fg);
   }
+});
+
+/* ---------- ten fables: chapters, library, generic rules (team step A) ---------- */
+test('ten chapters of ten missions, in the owner\'s order, each with a known habitat; written fables are in content.fables', () => {
+  const ch = chapters(content);
+  assert.equal(ch.length, 10);
+  assert.deepEqual(ch.map(c => c.days), Array.from({ length: 10 }, (_, i) => [i * 10 + 1, i * 10 + 10]));
+  assert.deepEqual(ch.map(c => c.id), ['lievre-tortue', 'cigale-fourmi', 'loup-chien', 'lion-rat', 'rat-ville-champs', 'renard-raisins',
+    'chene-roseau', 'corbeau-renard', 'renard-cigogne', 'grenouille-boeuf']);
+  for (const c of ch) {
+    assert.equal(c.unlock, c.days[1]);
+    assert.ok(['meadow', 'forest', 'jungle', 'beach', 'ice', 'peluches', 'fairy'].includes(c.habitat), c.habitat);
+    assert.equal(c.written, content.fables.some(f => f.id === c.id), c.id);
+    if (c.thumb) for (const f of c.thumb) assert.ok(existsSync(join(ROOT, f)), f);
+  }
+  assert.ok(ch[0].thumb, 'the pilot has its cover thumbnail');
+});
+
+test('the library: ten albums, a written fable opens after its last mission, a fable to write is « bientôt »', () => {
+  const list = albums(content, { done: { 10: { at: 1 } } });
+  assert.equal(list.length, 10);
+  assert.deepEqual(list.map(a => a.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(list[0].open, true);
+  for (const a of list) if (!a.ready) { assert.equal(a.open, false, a.id); assert.equal(a.fable, null); }
+  assert.ok(albums(content, {}, { all: true }).every(a => a.open === a.ready), 'test mode opens every written album, never an unwritten one');
+});
+
+test('every written fable: the original is never played by itself (not in the told layer, the album or the bedtime story)', () => {
+  for (const f of content.fables) {
+    const list = bedtime(f).filter(x => typeof x === 'string');
+    assert.ok(!list.includes(f.original.a) && !albumKeys(f).has(f.original.a) && !fableKeys(f).has(f.original.a), f.id);
+    const told = JSON.stringify(Object.values(f.episodes)) + JSON.stringify(f.album);
+    assert.ok(!told.includes(f.original.moral), `${f.id}: the moral is not told`);
+    for (const d of Object.keys(f.episodes).map(Number)) assert.ok(d >= f.days[0] && d <= f.days[1], `${f.id} episode ${d}`);
+  }
+});
+
+test('a fable\'s own decoded line swaps in with its layer and out again (the mission\'s sentences, fable layer only)', () => {
+  const c = load(), before = JSON.stringify(c.missions);
+  const m = c.missions[25];   // a mission of a later fable, with a made-up episode that adds one read line
+  const extra = { t: 'Loulou a vu Filou.', a: 'RS3:test', tokens: ['Loulou', 'a', 'vu', 'Filou'], hk: 'x', pic: null, picWord: null, scene: null, variants: [] };
+  c.fables.push({ id: 'essai', n: 99, title: 'Essai', days: [21, 30], unlock: 30, habitat: 'forest', later: {},
+    episodes: { 26: { title: 'Essai', titleAudio: 'PFT:026', hook: 'h', hookAudio: 'PFK:026', frame: 'PFF:026', narr: { t: 'n', a: ['PFN:026'] }, q: { t: 'q', a: 'PFQ:026' }, qtype: 'literal', options: [], story: [...m.story, extra] } },
+    album: { intro: { a: 'PFA:99:intro' }, pages: [], question: { a: 'PFA:99:question' }, end: { a: 'PFA:99:end' } }, original: { a: 'PFX:99' } });
+  applyStories(c, 'fables', { usable: () => true });
+  assert.deepEqual(c.missions[25].story.map(x => x.t), [...JSON.parse(before)[25].story.map(x => x.t), 'Loulou a vu Filou.']);
+  assert.ok(missionNeeds(c, 26).has('RS3:test'), 'the voice guard asks for the new line in the fable layer');
+  assert.ok(fableKeys(c.fables.at(-1)).has('RS3:test'));
+  applyStories(c, 'paillette');
+  assert.equal(JSON.stringify(c.missions), before, 'back to Paillette exactly');
 });

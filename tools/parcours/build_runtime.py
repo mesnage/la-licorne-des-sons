@@ -1,6 +1,10 @@
 """Build the runtime content of the parcours (tiles, sounds, pictures, audio keys) and the voice plan.
 
     python3 tools/parcours/build_runtime.py            # writes content/parcours/parcours-v3.json + tools/parcours/voice-plan.json
+    python3 tools/parcours/build_runtime.py --dry-run [DIR]
+        # everything (validate.py, both layers, session_check.mjs on the result) but the files go to DIR
+        # (/tmp/parcours-dry by default): the fable writers' build, which never touches the shared generated files;
+        # it lists the fables' clips to record (key, text) and how to look at the result (dossier.mjs)
 
 Inputs: validated sources (validate.py), audio/manifest.json (clips reused when they exist), emoji.json.
 Every spoken line gets a key. A key that already exists in audio/manifest.json is reused; the others are listed
@@ -602,13 +606,18 @@ for m in V.MISSIONS:
         'frame': spoken(m['frame'], 'PF:%03d' % d, 'hook') if m.get('frame') else PROMPTS['frame_new' if m['kind'] == 'NEW' else 'frame'],
         'vocab': vocab, 'home': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['home'])})
 
-# ---- Fables pilot (3 Dec, tools/parcours/fables.py): the told layer of « Le Lièvre et la Tortue » for missions 1-10,
+# ---- Fables (tools/parcours/fables/, one module per fable): the told layer of each written fable for its ten missions,
 # its album and the bedtime story. The game swaps the layer behind the parents' switch (js/parcours/fables.js): the
 # mission keeps every child-read item and its recordings. Keys: PFT title, PFK hook, PFF second line, PFN the
 # episode's story (also the album's told text and the bedtime story), PFC the Lumi's coda, PFQ question, PO options
-# (shared with the Paillette layer when the text is the same), PFB bridge, PFA album lines, PFX the original (optional).
+# (shared with the Paillette layer when the text is the same), PFB bridge, PFA album lines (« PFA:intro » for fable 1,
+# « PFA:02:intro » after), PFX the original (optional). A fable's new decoded line (`read`) becomes a sentence of its
+# mission in the fable layer only (`story` of the episode = the mission's sentences + the new ones, recorded by Robin).
+# A skeleton (no episodes) is not in `fables`: its missions keep the Paillette layer; `chapters` lists all ten for the map.
 import fables as FB
+import fable_art as FA
 _validated = {m['day']: m for m in V.MISSIONS}
+_out_by_day = {mo['day']: mo for mo in missions_out}
 def _fable_options(e):
     opts = [{'t': x, 'a': need('PO:' + h(x), x, 'option'), 'pic': None, 'ok': i == 0} for i, x in enumerate([e['a']] + e['foils'])]
     pics = [e['pics']['a'], *e['pics']['foils']]
@@ -616,44 +625,65 @@ def _fable_options(e):
         for o, pc in zip(opts, pics):
             o['pic'] = pc
     return opts
+def _new_sentence(s, variants):
+    """A fable's new decoded line, built like a mission sentence (no picture key: it is read, then heard among voices)."""
+    clean = s.replace('+', '')
+    return {'t': clean, 'a': say_sentence(clean), 'tokens': [t.rstrip('+') for t in V.tokens(s)], 'hk': sentence_key(s),
+            'pic': None, 'picWord': None, 'scene': None,
+            'variants': [{'t': v, 'a': say_sentence(v, 'variant'), 'hk': sentence_key(v)} for v in variants]}
 FABLES_OUT = []
-_eps = {}
-for d, e in FB.EPISODES.items():
-    CUR_DAY = d
-    ep = {'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', e['title']), 'titleAudio': spoken(e['title'], 'PFT:%03d' % d, 'title'),
-          'hook': e['hook'], 'hookAudio': spoken(e['hook'], 'PFK:%03d' % d, 'hook'), 'frame': spoken(e['frame'], 'PFF:%03d' % d, 'hook'),
-          'tale': {'t': e['story'], 'a': need('PFN:%03d' % d, e['story'], 'narration')},
-          'q': {'t': e['q'], 'a': need('PFQ:%03d' % d, e['q'], 'question')}, 'qtype': e['qtype'], 'options': _fable_options(e)}
-    coda = spoken(e['coda'], 'PFC:%03d' % d, 'narration') if e.get('coda') else None
-    ep['narr'] = {'t': FB.narration(d), 'a': [ep['tale']['a'], *(coda if isinstance(coda, list) else [coda] if coda else [])]}
-    if e.get('bridge'):
-        ep['bridge'] = {'t': e['bridge'], 'a': spoken(e['bridge'], 'PFB:%03d' % d, 'model')}
-    if e.get('home'):
-        ep['home'] = e['home']
-    _eps[d] = ep
-_later = {}
-for d, x in FB.LATER.items():
-    CUR_DAY = d
-    _later[d] = {'narr': {'t': x['narr'], 'a': spoken(x['narr'], 'PFN:%03d' % d, 'narration')}}
-CUR_DAY = FB.FABLE['unlock']
-def _caption(p):
-    t = p['caption']
-    if p.get('pseudo'):
-        return {'t': t, 'a': need('PX:' + t.lower(), t, 'invented'), 'pseudo': True}
-    if len(V.tokens(t)) > 1:
-        return {'t': t, 'a': say_sentence(t)}
-    return {'t': t, 'a': word_key(t)}
-_al = FB.ALBUM
-FABLES_OUT.append({
-    'id': FB.FABLE['id'], 'n': FB.FABLE['n'], 'title': FB.FABLE['title'], 'days': list(FB.FABLE['days']), 'unlock': FB.FABLE['unlock'],
-    'habitat': FB.FABLE['habitat'], 'episodes': {str(d): ep for d, ep in _eps.items()}, 'later': {str(d): x for d, x in _later.items()},
-    'album': {'intro': {'t': _al['intro'], 'a': need('PFA:intro', _al['intro'], 'album')},
-              'pages': [{'art': p['art'], 'caption': _caption(p), 'episodes': p['episodes'], 'note': p['note'],
-                         'told': [_eps[d]['tale'] for d in p['episodes']]} for p in _al['pages']],
-              'question': {'t': _al['question'], 'a': need('PFA:question', _al['question'], 'album')},
-              'end': {'t': _al['bedtime_end'], 'a': need('PFA:end', _al['bedtime_end'], 'album')}},
-    'original': {'source': FB.ORIGINAL['source'], 'moral': FB.ORIGINAL['moral'], 't': FB.ORIGINAL['text'],
-                 'a': need('PFX:original', FB.ORIGINAL['text'], 'album', optional=True)}})
+for FM in FB.written():
+    _eps = {}
+    for d, e in FM.EPISODES.items():
+        CUR_DAY = d
+        ep = {'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', e['title']), 'titleAudio': spoken(e['title'], 'PFT:%03d' % d, 'title'),
+              'hook': e['hook'], 'hookAudio': spoken(e['hook'], 'PFK:%03d' % d, 'hook'), 'frame': spoken(e['frame'], 'PFF:%03d' % d, 'hook'),
+              'tale': {'t': e['story'], 'a': need('PFN:%03d' % d, e['story'], 'narration')},
+              'q': {'t': e['q'], 'a': need('PFQ:%03d' % d, e['q'], 'question')}, 'qtype': e['qtype'], 'options': _fable_options(e)}
+        coda = spoken(e['coda'], 'PFC:%03d' % d, 'narration') if e.get('coda') else None
+        ep['narr'] = {'t': FB.narration(FM, d), 'a': [ep['tale']['a'], *(coda if isinstance(coda, list) else [coda] if coda else [])]}
+        if e.get('bridge'):
+            ep['bridge'] = {'t': e['bridge'], 'a': spoken(e['bridge'], 'PFB:%03d' % d, 'model')}
+        if e.get('home'):
+            ep['home'] = e['home']
+        fresh = FB.new_read(FM, d, _validated)
+        if fresh:
+            from content_variants import VARIANTS as _VAR
+            ep['story'] = list(_out_by_day[d]['story']) + [_new_sentence(s, (e.get('variants') or {}).get(s) or _VAR[s.replace('+', '')]) for s in fresh]
+        _eps[d] = ep
+    _later = {}
+    for d, x in FM.LATER.items():
+        CUR_DAY = d
+        _later[d] = {'narr': {'t': x['narr'], 'a': spoken(x['narr'], 'PFN:%03d' % d, 'narration')}}
+    CUR_DAY = FM.FABLE['unlock']
+    _reads = {t.replace('+', '') for e in FM.EPISODES.values() for t in (e.get('read') or [])}
+    def _caption(p):
+        t = p['caption']
+        if p.get('pseudo'):
+            return {'t': t, 'a': need('PX:' + t.lower(), t, 'invented'), 'pseudo': True}
+        if len(V.tokens(t)) > 1 or t in _reads:
+            return {'t': t, 'a': say_sentence(t)}
+        return {'t': t, 'a': word_key(t)}
+    _al = FM.ALBUM
+    FABLES_OUT.append({
+        'id': FM.FABLE['id'], 'n': FM.FABLE['n'], 'title': FM.FABLE['title'], 'days': list(FM.FABLE['days']), 'unlock': FM.FABLE['unlock'],
+        'habitat': FM.FABLE['habitat'], 'episodes': {str(d): ep for d, ep in _eps.items()}, 'later': {str(d): x for d, x in _later.items()},
+        'album': {'intro': {'t': _al['intro'], 'a': need(FB.album_key(FM, 'intro'), _al['intro'], 'album')},
+                  'pages': [{'art': p['art'], 'caption': _caption(p), 'episodes': p['episodes'], 'note': p['note'],
+                             'told': [_eps[d]['tale'] for d in p['episodes']]} for p in _al['pages']],
+                  'question': {'t': _al['question'], 'a': need(FB.album_key(FM, 'question'), _al['question'], 'album')},
+                  'end': {'t': _al['bedtime_end'], 'a': need(FB.album_key(FM, 'end'), _al['bedtime_end'], 'album')}},
+        'original': {'source': FM.ORIGINAL['source'], 'moral': FM.ORIGINAL['moral'], 't': FM.ORIGINAL['text'],
+                     'a': need(FB.original_key(FM), FM.ORIGINAL['text'], 'album', optional=True)}})
+# the ten chapters of the map (Fables mode): title, missions, habitat, and the album's pictures once drawn
+# (fable_art: cover and pages over a painted background; `thumb` = the cover's thumbnail for the map, grey copy)
+CHAPTERS_OUT = []
+for ch in FB.chapters():
+    art = FA.BY_N.get(ch['n'])
+    have = getattr(art, 'ART', None) if art else None
+    thumbs = FA.thumbs(ch['n']) if art else None
+    CHAPTERS_OUT.append({**ch, 'art': have if have and ch['album'] else None,
+                         'thumb': thumbs if thumbs and all(os.path.exists(os.path.join(ROOT, x)) for x in thumbs) else None})
 
 # review p4: in missions 1-30 a word read again on a later day gets two voices it never had (session.js freshPair):
 # every listing of a word carries the first day it was read and all the voices it was read with in 1-30
@@ -707,22 +737,28 @@ out = {'version': '3.1.0', 'status': 'pending_specialist_review', 'skills': SKIL
                    'name': SWORLDS[i + 1]['name'], 'landmark': SWORLDS[i + 1]['landmark'], 'spine': SWORLDS[i + 1]['spine']}
                   for i, w in enumerate(V.WORLDS)],
        'graphemes': GRAPHEMES, 'prompts': PROMPTS, 'voiceOptional': VOICE_OPTIONAL, 'positive': POSITIVE, 'missions': missions_out,
-       # Fables pilot: the fable's told layer, album and original (js/parcours/fables.js swaps it in for the parents' switch)
-       'fables': FABLES_OUT,
+       # Fables: each written fable's told layer, album and original (js/parcours/fables.js swaps it in for the parents'
+       # switch); the ten chapters of the map (js/parcours/map.js chapterModel), written or not
+       'fables': FABLES_OUT, 'chapters': CHAPTERS_OUT,
        'heldout': json.load(open(os.path.join(HERE, 'heldout.json'), encoding='utf-8')),
        'captions': {**{k: p['text'] for k, p in plan.items()}, **{GLIDE_KEY + g: x['caption'] for g, x in GLIDES.items()}}}
-os.makedirs(os.path.join(ROOT, 'content', 'parcours'), exist_ok=True)
-json.dump(out, open(os.path.join(ROOT, 'content', 'parcours', 'parcours-v3.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# --dry-run [DIR]: the same build, written elsewhere (fable writers work in parallel and never rewrite shared files)
+DRY = '--dry-run' in sys.argv
+_DRY_DIR = os.path.abspath((sys.argv[sys.argv.index('--dry-run') + 1:] + ['/tmp/parcours-dry'])[0]) if DRY else None
+OUT_CONTENT = os.path.join(_DRY_DIR, 'parcours-v3.json') if DRY else os.path.join(ROOT, 'content', 'parcours', 'parcours-v3.json')
+OUT_TOOLS = _DRY_DIR if DRY else HERE
+os.makedirs(os.path.dirname(OUT_CONTENT), exist_ok=True)
+json.dump(out, open(OUT_CONTENT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'note': 'Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.',
            'count': len(plan), 'characters': sum(len(p['text']) for p in plan.values()), 'clips': sorted(plan.values(), key=lambda p: p['key'])},
-          open(os.path.join(HERE, 'voice-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          open(os.path.join(OUT_TOOLS, 'voice-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump({'note': ('Held glides (written by build_runtime.py). glides.py assembles every one of them from the approved sounds; '
                     '`source` says which version the game plays: « assembled » (P:robin:glide:<spec>) or « tts » (the Robin '
                     'take RB:<spec>). Set `source` by ear (A/B), then rebuild: the choice is kept.'),
            'count': len(GLIDES), 'missing': sorted(GLIDE_KEY + g for g, x in GLIDES.items() if x['source'] == 'assembled' and GLIDE_KEY + g not in MANIFEST),
            'sources': {k: sum(1 for x in GLIDES.values() if x['source'] == k) for k in ('tts', 'assembled')},
            'glides': sorted(GLIDES.values(), key=lambda x: (x['days'][0], x['spec']))},
-          open(os.path.join(HERE, 'glides-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          open(os.path.join(OUT_TOOLS, 'glides-plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # a sheet for the parents to check every picture once (emoji can be ambiguous)
 import html as _html
 seen_pic = {}
@@ -732,7 +768,7 @@ for mo in missions_out:
             seen_pic[w['t'].lower()] = (w['pic'], mo['day'])
 rows = ''.join(f'<tr><td>{d}</td><td class="e">{p}</td><td>{_html.escape(t)}</td><td><input type="checkbox" aria-label="à changer"></td></tr>'
                for t, (p, d) in sorted(seen_pic.items(), key=lambda x: (x[1][1], x[0])))
-open(os.path.join(HERE, 'pictures.html'), 'w', encoding='utf-8').write(
+open(os.path.join(OUT_TOOLS, 'pictures.html'), 'w', encoding='utf-8').write(
     '<!doctype html><meta charset="utf-8"><title>Images du parcours à vérifier</title><style>body{font:16px system-ui;margin:20px}'
     'td{padding:4px 10px;border-bottom:1px solid #ddd}.e{font-size:34px}</style><h1>Images du parcours</h1>'
     '<p>Cochez les images qui ne font pas penser tout de suite au mot. Mission = première mission où l’image apparaît.</p>'
@@ -754,7 +790,28 @@ print('sentences with a picture key word', sum(1 for m in missions_out for x in 
 # review p6: the rules of missions 1-30 that only built sessions show (three real reading items from mission 4, nothing
 # read the day before, no sentence again within three missions, voices one sound away): node session_check.mjs
 import subprocess as _sp
-_r = _sp.run(['node', os.path.join(HERE, 'session_check.mjs')], capture_output=True, text=True)
+_r = _sp.run(['node', os.path.join(HERE, 'session_check.mjs')], capture_output=True, text=True, env={**os.environ, 'PARCOURS_CONTENT': OUT_CONTENT})
 print(_r.stdout.strip() or _r.stderr.strip())
 if _r.returncode:
     sys.exit(1)
+# the fables' clips (written fables): what to record, and in the dry run where to look
+def _keys_in(x, into):
+    if isinstance(x, str):
+        if x in plan:
+            into.add(x)
+    elif isinstance(x, dict):
+        for v in x.values():
+            _keys_in(v, into)
+    elif isinstance(x, list):
+        for v in x:
+            _keys_in(v, into)
+    return into
+_fk = sorted((plan[k] for k in _keys_in(FABLES_OUT, set()) - _keys_in(missions_out, set())), key=lambda p: (p['day'], p['key']))
+print(f"fables: {len(FABLES_OUT)} written of {len(CHAPTERS_OUT)} ({', '.join(str(f['n']) for f in FABLES_OUT)}); "
+      f"{len(_fk)} fable clips in the voice plan (voice_build.py skips those already recorded), {sum(len(p['text']) for p in _fk)} characters")
+if DRY or '--fable-lines' in sys.argv:
+    for p in _fk:
+        print(f"  M{p['day']:<3} {p['key']:<18} {'Robin' if p['key'].startswith('R') else 'Guillaume'} {p['text']}")
+if DRY:
+    print(f'DRY RUN: nothing in the repository was written. Content: {OUT_CONTENT}; voice plan: {os.path.join(OUT_TOOLS, "voice-plan.json")}')
+    print(f'  look at the missions: PARCOURS_CONTENT={OUT_CONTENT} PARCOURS_STORIES=fables node tools/parcours/dossier.mjs <first> <last>')

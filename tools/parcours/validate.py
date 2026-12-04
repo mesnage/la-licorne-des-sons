@@ -806,7 +806,9 @@ for _d in sorted(SW):
     if _gap:
         errors.append(f"D{_d:03d} the story question relies on « {', '.join(_gap)} », not told in the day's story: {SW[_d]['q']}")
 # the rule catches the p8 regression itself (M28 told without « Paillette en reprend trois fois »)
-assert question_gaps(28, {**SW[28], 'narr': SW[28]['narr'].replace('Paillette en reprend trois fois : miam ! ', '')}) == ['Paillette', 'reprend', 'trois'], 'question rule'
+# (on the Paillette layer: in the fable layer M28 tells fable 3)
+if 'Paillette en reprend trois fois : miam ! ' in SW[28]['narr']:
+    assert question_gaps(28, {**SW[28], 'narr': SW[28]['narr'].replace('Paillette en reprend trois fois : miam ! ', '')}) == ['Paillette', 'reprend', 'trois'], 'question rule'
 HOOK_RESOLVED = {9: 'moulin', 29: 'cascade'}   # hooks asking about something that must be set right at the end
 for m in MISSIONS[:30]:
     d = m['day']
@@ -1129,11 +1131,14 @@ for m in MISSIONS[:30]:
     if len(_words(f)) > 21:
         errors.append(f"D{m['day']:03d} the opening's second line has {len(_words(f))} words (21 at most)")
 
-# ---- Fables pilot (3 Dec, tools/parcours/fables.py): the album's captions are read by the child (decodable on the
-# unlock day, and read before in the fable's missions); the fable layer of missions 1-10 passes every rule above:
-# validate.py runs itself again with PARCOURS_STORIES=fables (errors are reported here, prefixed « fables: »)
+# ---- Fables (tools/parcours/fables/, one module per fable): the generic fable rules (schema, ≈ 300 characters, the
+# Lumi's coda on new sounds, no death, the moral never told, read lines decodable on their day and names told before,
+# questions answerable from what was told, albums of 6-8 pages whose captions she read); then the fable layer of the
+# missions passes every rule above: validate.py runs itself again with PARCOURS_STORIES=fables (errors « fables: … »)
 import fables as _FABLES
-errors += _FABLES.caption_checks(available_day, {m['day']: [strip(w.rstrip('+')) for w in m['words'] + m['pseudo']] + [x.replace('+', '') for x in m['story']] for m in MISSIONS})
+_fe, _fw = _FABLES.checks(MISSIONS, available_day, with_warnings=True)
+errors += _fe
+warnings += _fw
 if not STORIES_V2.FABLE_MODE and not os.environ.get('PARCOURS_NO_FABLES'):
     import subprocess as _sp
     _fr = _sp.run([sys.executable, os.path.abspath(__file__)], env={**os.environ, 'PARCOURS_STORIES': 'fables'}, capture_output=True, text=True)

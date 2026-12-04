@@ -1381,12 +1381,16 @@ def apply(missions):
         if FABLE_MODE:
             m['title'] = FABLE_TITLES.get(m['day'], m['title'])
             m['bridge'] = FABLE_BRIDGES.get(m['day'], m.get('bridge'))
+            # a fable's new decoded line (its `read`, when the mission does not read it already) is read in that
+            # mission in the fable layer only: every rule of validate.py applies to it like any read sentence
+            own = {x.replace('+', '') for x in m['story']}
+            m['story'] = list(m['story']) + [x for x in FABLE_READ.get(m['day'], []) if x.replace('+', '') not in own]
     return missions
 
 
-# Fables pilot (3 Dec, tools/parcours/fables.py): PARCOURS_STORIES=fables puts « Le Lièvre et la Tortue » in place of
-# the told layer of missions 1-10, so validate.py checks every one of its rules on the fable layer too.
-FABLE_MODE, FABLE_TITLES, FABLE_BRIDGES, HOOK_RESOLVED_SKIP = False, {}, {}, set()
+# Fables (tools/parcours/fables/, one module per fable): PARCOURS_STORIES=fables puts every written fable in place of
+# the told layer of its missions, so validate.py checks every one of its rules on the fable layer too.
+FABLE_MODE, FABLE_TITLES, FABLE_BRIDGES, HOOK_RESOLVED_SKIP, FABLE_READ = False, {}, {}, set(), {}
 import os as _os
 if _os.environ.get('PARCOURS_STORIES') == 'fables':
     import sys as _sys

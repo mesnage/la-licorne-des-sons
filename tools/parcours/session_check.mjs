@@ -219,8 +219,9 @@ function p10Problems(content) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-  const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/parcours/parcours-v3.json')));
-  // Fables pilot (3 Dec): the same rules with the fable's told layer in missions 1-10 (the parents' default)
+  // PARCOURS_CONTENT: another built content (build_runtime.py --dry-run)
+  const content = JSON.parse(fs.readFileSync(process.env.PARCOURS_CONTENT || path.join(ROOT, 'content/parcours/parcours-v3.json')));
+  // Fables: the same rules with the fables' told layer (the parents' default)
   const { applyStories } = await import('../../js/parcours/fables.js');
   const fabled = JSON.parse(JSON.stringify(content));
   applyStories(fabled, 'fables', { usable: () => true });

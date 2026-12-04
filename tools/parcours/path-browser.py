@@ -81,7 +81,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=args.browser_path, args=['--autoplay-policy=no-user-gesture-required'])
     for size in SIZES:
         ctx = context(b, size)
-        pg = page(ctx, 'debug&voiced&fast')
+        pg = page(ctx, 'debug&voiced&fast&mondes')
         pg.wait_for_selector('#screenSetup:not([hidden])')
         check(f'{size}.setup_start_in_view', pg.evaluate(IN_VIEW, '#setupStart'))
         pg.click('#setupStart'); pg.wait_for_selector('#screenHome:not([hidden])')
@@ -265,7 +265,7 @@ with sync_playwright() as pw:
         child = pg.evaluate("() => localStorage.getItem('licorne.parcours.v3')")
         pg.close()
         # adults' tests: their own progress, a badge, every stone open; the child's progress is untouched
-        pg = page(ctx, 'tout&debug&fast')
+        pg = page(ctx, 'tout&debug&fast&mondes')
         if pg.is_visible('#setupStart'): pg.click('#setupStart')
         pg.wait_for_selector('#screenHome:not([hidden])')
         check(f'{size}.test_badge', pg.is_visible('#testBadge'))
@@ -284,7 +284,7 @@ with sync_playwright() as pw:
         check(f'{size}.test_journal_isolated', jr['child'] and jr['test'], json.dumps(jr))
         pg.close()
         # arriving on the path (no fast mode): the open header first, then the path rolls to today's stone (UX r5, item 1)
-        pg = page(ctx, 'debug&voiced'); pg.wait_for_selector('#screenHome:not([hidden])')
+        pg = page(ctx, 'debug&voiced&mondes'); pg.wait_for_selector('#screenHome:not([hidden])')
         pg.evaluate(f"() => {P}.store.update({DONE % 40})"); pg.evaluate("() => document.querySelector('[data-home]').click()"); pg.wait_for_timeout(300)
         pg.click('#btnAdventure'); pg.wait_for_timeout(500)
         first = pg.evaluate("() => ({ y: scrollY, stuck: document.querySelector('#screenMap .pm-head').classList.contains('is-stuck') })")
@@ -308,7 +308,7 @@ with sync_playwright() as pw:
         check(f'{size}.parents_yellow_green_legend', 'jaune = mission faite (' in lg and 'vert = révisions faites (' in lg, lg)
         pg.close()
         # ---------- revisions (2 Dec): mission -> ending -> two revisions -> green stone, chest opened by five green stones
-        pg = page(ctx, 'debug&voiced&fast'); pg.wait_for_selector('#screenHome:not([hidden])')
+        pg = page(ctx, 'debug&voiced&fast&mondes'); pg.wait_for_selector('#screenHome:not([hidden])')
         pg.evaluate(f"""() => {P}.store.update(p => {{ p.done = {{}}; p.rev = {{}}; for (let d = 1; d < 20; d++) {{ p.done[d] = {{ at: Date.now() - 864e5 * (40 - d), firstOk: 4, scored: 5 }}; p.rev[d] = d >= 16 ? {{ 1: 1, 2: 1 }} : {{}}; }}
           p.chests = [0, 1, 2]; p.roomSeen = [0, 1, 2]; p.welcomed = true; p.demoDone = true; p.helpHinted = true; p.current = null; p.revision = null; p.pendingEnd = null; p.settings.limit = 999; p.extraToday = []; p.minutes = {{}}; }})""")
         pg.evaluate("() => document.querySelector('[data-home]').click()"); pg.wait_for_timeout(300)
@@ -364,7 +364,7 @@ with sync_playwright() as pw:
         check(f'{size}.rev_room_next_chest_green_notches', rg == {'green': 3, 'yellow': 1, 'plush': 4}, json.dumps(rg))
         pg.close()
         # an older save (version 2): its missions done stay done (yellow), its chests stay received
-        pg = page(ctx, 'debug&voiced&fast'); pg.wait_for_selector('#screenHome:not([hidden])')
+        pg = page(ctx, 'debug&voiced&fast&mondes'); pg.wait_for_selector('#screenHome:not([hidden])')
         pg.evaluate("""() => { const s = JSON.parse(localStorage.getItem('licorne.parcours.v3')); s.version = 2; const p = s.profiles[0];
           p.done = {}; for (let d = 1; d < 8; d++) p.done[d] = { at: Date.now() - 864e5 * (20 - d) }; p.chests = [0]; p.roomSeen = [0]; delete p.rev; delete p.revision; p.current = null; p.pendingEnd = null;
           localStorage.setItem('licorne.parcours.v3', JSON.stringify(s)); }""")
@@ -377,7 +377,7 @@ with sync_playwright() as pw:
         pg.close()
         if size == 'tablet':
             # the parents' « Mode test » button reloads into the isolated profile (never a badge on the child's)
-            pg = page(ctx, 'debug&voiced&fast'); pg.wait_for_selector('#screenHome:not([hidden])')
+            pg = page(ctx, 'debug&voiced&fast&mondes'); pg.wait_for_selector('#screenHome:not([hidden])')
             check('child_profile_no_badge', not pg.is_visible('#testBadge'))
             pg.click('#btnParent'); pg.wait_for_timeout(300)
             num = pg.evaluate("""async () => { const { frenchNumber } = await import('./js/parcours/insights.js'); const q = document.querySelector('.gate-q')?.innerText || '';

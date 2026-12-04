@@ -1,14 +1,33 @@
-/* Fables pilot (3 Dec 2026): the album reader of « Mes livres », its A5 print view and the bedtime story.
+/* Les Fables enchantées: the album reader of « Ma bibliothèque », its A5 print view, the bedtime story, the library's
+ * two shelves and the map's chapters (album stone, chapter cards). Since 3 Dec 2026.
  * The line SHE reads is big, in Andika (the reading font of the path); what Paillette tells is smaller, in the display
  * font, next to its speaker: never presented as text to read. Phones (portrait and landscape) and tablets. */
 
-/* ---------- « Mes livres »: the album's cover card ---------- */
+/* ---------- « Ma bibliothèque »: two shelves (the albums of the fables, the reading books) ---------- */
+.books-library{display:block}
+.books-library .books-shelf{margin-top:8px}
+.books-library .books-shelf:first-child{margin-top:0}
+.album-card.soon .book-badge{opacity:.55}
+.album-card.soon .book-t{font-size:15px}
+
+/* ---------- the map in Fables mode: the album stone after a chapter's tenth stone ---------- */
+.pm-stone.k-album{width:112px;height:86px;border:0;border-radius:14px;padding:0;overflow:visible;background:#fff8e9;box-shadow:0 0 0 4px #fff,0 6px 0 #d5c7a6,0 9px 12px -4px #2c3f2b66}
+.pm-stone.k-album .pm-album-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+.pm-stone.k-album .pm-album-badge{position:absolute;right:-12px;bottom:-12px;width:40px;height:40px;padding:7px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:0 2px 0 #d5c7a6;color:#8a7a5a}
+.pm-stone.k-album.open{box-shadow:0 0 0 4px #ffe08a,0 0 22px 6px #ffd76a8c,0 6px 0 #c9a550}
+.pm-stone.k-album.open .pm-album-badge{background:#ffe08a;color:#7a4b0c}
+.pm-album-card .pm-album-go{width:66px;height:66px}
+.pm-album-card .pm-album-go svg{margin-left:0}
+@media (max-width:699px){ .pm-stone.k-album{width:96px;height:74px} }
+
+/* ---------- the album's cover card ---------- */
 .album-card .album-cover{position:relative;overflow:hidden}
 .album-cover .alb-bg,.album-cover .alb-fg{position:absolute;inset:0;width:100%;height:100%}
 .album-cover .alb-bg{object-fit:cover}
 .album-cover .alb-fg{object-fit:contain}
 .album-card .book-badge{z-index:1}
-.album-card.locked .album-cover img{filter:grayscale(.75) brightness(1.08);opacity:.55}
+/* a closed album shows its prepared grey picture (no CSS filter, like the map's sleeping worlds) */
+.album-card.locked .album-cover img{filter:none;opacity:1}
 
 /* ---------- the reader ---------- */
 .album-reader{position:fixed;inset:0;z-index:30;background:#fbf3e4}

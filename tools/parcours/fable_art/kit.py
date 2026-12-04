@@ -1,21 +1,23 @@
 # -*- coding: utf-8 -*-
-"""Fables pilot: the album pictures of « Le Lièvre et la Tortue » (development tool, not loaded by the game).
-
-    python3 tools/parcours/fable_art.py        # writes assets/fables/lievre-tortue/p1.svg … p8.svg and cast.svg
+"""Shared drawing kit of the fable albums (development tool, not loaded by the game).
 
 Original flat drawings in the style of the painted path (assets/storybook/paillette-et-caneton.svg: flat fills, a
-soft outline at 30 % opacity, pink cheeks, round eyes with a light dot). The hare is built like the rabbit kit of
-js/meadow/fauna.js (long ears, big hind foot, bob tail) with a hare's long legs and black ear tips; the tortoise like
-its turtle kit (dome, rim, stubby legs). Momo and Paillette are the path's own drawings. Each page is a transparent
-foreground (viewBox 1200 × 900, ground at about y = 780) laid over a crop of a painted meadow of assets/storybook
-(js/parcours/fables.js says which painting and where). No licensed character; no text in the pictures (a five-year-old
-reads only the caption under the picture).
+soft outline at 30 % opacity, pink cheeks, round eyes with a light dot). Each album page is a transparent foreground
+(viewBox 1200 × 900, ground at about y = 780, `page()`) laid over a crop of a painted habitat of assets/storybook
+(`background()`, chosen per page in the fable's art module). No licensed character; no text in the pictures (a
+five-year-old reads only the caption under the picture). Keep to path / ellipse / circle / rect with flat fills: no
+filters, gradients or patterns (performance rules of CLAUDE.md, and the print view).
+
+Characters: Lili the hare (`hare`, built like the rabbit of js/meadow/fauna.js), Lola the tortoise (`tortoise`, like its
+turtle), the path's friends as witnesses (`paillette`, `momo` the duckling, `snail` Ali, `dragonfly` Lara, `llama` Rémi).
+Scenery: `big_tree`, `clover_crown`, `finish_ring`, `stream`, `splash`, `book_page` (the Grand Livre's page), `sparkle`,
+`zzz`, `tufts` / `grass_front` (so characters stand IN the painted grass). Add a new character kit here when two
+fables share it (Maître Renard: fables 6, 8, 9; Ratou: 4, 5), otherwise in the fable's own module.
 """
 import math, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-OUT = os.path.join(ROOT, 'assets', 'fables', 'lievre-tortue')
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 
 SOFT = 'stroke="{c}" stroke-opacity=".32" stroke-width="3" stroke-linejoin="round"'
 INK, BLUSH = '#3a3835', '#f0a3a6'
@@ -354,48 +356,15 @@ def page(inner):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">{inner}</svg>\n'
 
 
-# ───────────────────────────── the eight pages ─────────────────────────────
-PAGES = {
-    # 1 Paillette finds the page in the grass; Lili zooms past, Lola walks slowly
-    'p1': page(book_page(330, 800, 1.25) + paillette(150, 840, 1.45) + tufts(150, 845, 200, 2)
-               + g(tortoise('walk'), 900, 830, 1.5) + tufts(900, 835, 260, 4)
-               + g(hare('run'), 640, 600, 1.35) + sparkle(250, 560, 1.4) + sparkle(420, 600, 1.0)),
-    # 2-3 Lili rolls with laughter; Lola, head out, makes her bet; Momo frowns
-    'p2': page(g(hare('roll'), 360, 830, 1.65) + tufts(360, 835, 300, 3)
-               + g(tortoise('walk'), 820, 850, 1.45) + tufts(820, 855, 260, 5) + momo(1120, 760, 1.8, flip=True, frown=True) + tufts(1120, 765, 120, 19)),
-    # 4 the clover crown on the big tree; Ali, the judge, already sets off
-    'p3': page(big_tree(830, 840, 1.3) + snail(260, 850, 1.9, sash=True) + tufts(260, 855, 200, 6)
-               + '<path d="M400 800q80-12 160-4q80 8 150-2" stroke="#fffbe0" stroke-width="7" fill="none" stroke-dasharray="2 16" stroke-linecap="round" opacity=".85"/>'
-               + momo(1090, 820, 1.7, flip=True) + tufts(1090, 825, 140, 7)),
-    # 5 Momo the clown on one foot; Lola peeks out of her house; Paillette laughs
-    'p4': page(momo(600, 800, 3.0, rot=-14, clown=True) + tufts(600, 815, 200, 8) + g(tortoise('peek'), 880, 850, 1.6) + tufts(880, 855, 280, 9)
-               + paillette(210, 850, 1.55) + tufts(210, 855, 220, 10) + sparkle(560, 440, 1.6) + sparkle(700, 400, 1.1) + sparkle(470, 500, .8)),
-    # 6 the start: Lili jumps the stream and splashes Lara; Lola sets off; Momo calls « Partez ! »
-    'p5': page(stream(690, 100) + splash(660, 745, 1.3) + g(hare('run'), 640, 640, 1.35, rot=-12) + dragonfly(980, 330, 1.6, rot=-8, wet=True)
-               + g(tortoise('walk'), 330, 880, 1.25) + tufts(330, 885, 240, 11) + momo(100, 890, 1.8, megaphone=True)),
-    # 7-8 Lili far ahead munches clover; Lola is a little dot far behind
-    'p6': page(g(tortoise('walk'), 180, 600, .42) + g(hare('graze'), 720, 850, 1.75) + tufts(720, 855, 300, 12)
-               + big_tree(1120, 690, .6, crown=True) + sparkle(160, 520, .8)),
-    # 9 Lili asleep under the tree; Momo with his bump, hugged by Rémi; Lola passes by
-    'p7': page(big_tree(270, 790, 1.1, crown=False) + g(hare('sleep'), 300, 840, 1.45) + tufts(300, 845, 300, 13) + zzz(420, 620)
-               + llama(1040, 850, 1.3, flip=True, hug=True) + momo(900, 850, 1.9, bump=True) + tufts(960, 855, 240, 14)
-               + g(tortoise('walk'), 650, 880, 1.15) + tufts(650, 885, 220, 15)),
-    # 10 Lola in the shining ring, the crown on her head; Lili arrives too late; Ali declares the winner
-    'p8': page(big_tree(900, 700, .95, crown=False) + finish_ring(760, 820, 1.35) + g(tortoise('win', crown=True), 760, 830, 1.6)
-               + g(hare('run'), 210, 690, 1.0) + snail(1100, 860, 1.4, flip=True, sash=True) + tufts(1100, 865, 160, 16)
-               + paillette(470, 880, 1.05, flip=True) + sparkle(640, 480, 1.4) + sparkle(900, 520, 1.1) + sparkle(560, 560, .8)),
-    # the cast, for the cover and the parents' page
-    'cast': page(g(hare('stand'), 380, 830, 2.0) + tufts(380, 835, 220, 17) + g(tortoise('walk'), 820, 840, 1.8) + tufts(820, 845, 300, 18)),
-}
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    for name, svg in PAGES.items():
-        with open(os.path.join(OUT, name + '.svg'), 'w', encoding='utf-8') as f:
-            f.write(svg)
-    print('wrote', len(PAGES), 'pictures to', os.path.relpath(OUT, ROOT), '(', sum(len(s) for s in PAGES.values()) // 1024, 'KB )')
+# ───────────────────────────── backgrounds (the painted habitats of the path) ─────────────────────────────
+# the full paintings behind the album pages (assets/storybook); x = horizontal crop in % (object-position x% 55%)
+BACKGROUNDS = {'meadow': 'assets/storybook/meadow.jpg', 'forest': 'assets/storybook/forest.webp', 'jungle': 'assets/storybook/jungle.webp',
+               'beach': 'assets/storybook/beach.webp', 'ice': 'assets/storybook/ice.webp', 'peluches': 'assets/storybook/peluches.webp',
+               'fairy': 'assets/storybook/fairy.webp'}
 
 
-if __name__ == '__main__':
-    main()
+def background(habitat_or_path, x=50):
+    """A page's painted background: a habitat name (BACKGROUNDS) or a file of the fable's own folder."""
+    return BACKGROUNDS.get(habitat_or_path, habitat_or_path), x

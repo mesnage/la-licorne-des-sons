@@ -1,11 +1,13 @@
-/* Les Fables enchantées — pilot (3 Dec 2026): « Le Lièvre et la Tortue » told over missions 1-10.
+/* Les Fables enchantées: ten La Fontaine fables told over the 100 missions, one fable per ten missions.
  *
- * content.fables (tools/parcours/fables.py through build_runtime.py) holds the fable's told layer for its missions
- * (title, hook, second opening line, narration, question and options, a few bridge lines), the album and La Fontaine's
- * original. applyStories() swaps that layer into content.missions when the parents' switch says « Fables » (the
- * default) and every clip of it can be played; otherwise the missions keep Paillette's stories. Only told text moves:
- * what the child reads, the models and the games never change, so a session built in either mode reads the same
- * items. Pure functions (Node tests), no DOM.
+ * content.fables (tools/parcours/fables/, one module per fable, through build_runtime.py) holds each WRITTEN fable's
+ * told layer for its missions (title, hook, second opening line, narration, question and options, a few bridge
+ * lines; and, when the fable adds a decoded line of its own, the mission's sentences), the album and La Fontaine's
+ * original. content.chapters lists the ten chapters of the map, written or not, with the album's pictures (`art`) and
+ * the cover's thumbnail (`thumb`). applyStories() swaps each fable's layer into content.missions when the parents'
+ * switch says « Fables » (the default) and every clip of it can be played; otherwise its missions keep Paillette's
+ * stories. What the child reads, the models and the games never change, except a fable's own decoded line (at most
+ * two a mission, checked by validate.py and session_check.mjs). Pure functions (Node tests), no DOM.
  */
 
 export const MODES = ['fables', 'paillette'];
@@ -13,7 +15,7 @@ export const MODES = ['fables', 'paillette'];
 export const storyMode = profile => (profile?.settings?.stories === 'paillette' ? 'paillette' : 'fables');
 
 /** Mission fields a fable episode replaces (the bridge lives in the model, the rest on the mission). */
-const FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home'];
+const FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home', 'story'];
 const KEY_RE = /^([PR][A-Z0-9]*|W|w|n|u|SY):/;
 function keysOf(value, into = new Set()) {
   if (typeof value === 'string') { if (KEY_RE.test(value)) into.add(value); }
@@ -25,7 +27,8 @@ function keysOf(value, into = new Set()) {
 /** Every clip the fable's told layer needs in the missions (not the album, not the optional original). */
 export function fableKeys(fable) {
   const keys = new Set();
-  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge], keys);
+  // a fable's own decoded lines are recorded with the fable (the mission's other sentences are the mission's)
+  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story], keys);
   for (const x of Object.values(fable.later || {})) keysOf(x.narr, keys);
   return keys;
 }
@@ -43,6 +46,8 @@ export function albumKeys(fable) {
 export function applyStories(content, mode, { usable = () => true, preview = false } = {}) {
   const out = [];
   for (const fable of content.fables || []) {
+    // the album's pictures travel with the fable (album.js), from its chapter (not enumerable: the content stays as built)
+    if (!Object.prototype.hasOwnProperty.call(fable, 'art')) Object.defineProperty(fable, 'art', { value: artOf(content, fable.id), configurable: true, writable: true });
     const missing = [...fableKeys(fable)].filter(k => !usable(k));
     const ready = missing.length === 0;
     const active = mode === 'fables' && (ready || preview);
@@ -68,32 +73,30 @@ export function applyStories(content, mode, { usable = () => true, preview = fal
   return out;
 }
 
-/* ---------- the album ---------- */
-/** Pictures of the album: a painted meadow of the path (cropped at `x` %) under a flat foreground. */
-export const ART = {
-  'lievre-tortue': {
-    cover: { bg: 'assets/fables/lievre-tortue/fond-champ.webp', x: 40, fg: 'assets/fables/lievre-tortue/cast.svg' },
-    pages: {
-      p1: { bg: 'assets/storybook/meadow.jpg', x: 52, fg: 'assets/fables/lievre-tortue/p1.svg' },
-      p2: { bg: 'assets/storybook/meadow.jpg', x: 30, fg: 'assets/fables/lievre-tortue/p2.svg' },
-      p3: { bg: 'assets/fables/lievre-tortue/fond-champ.webp', x: 18, fg: 'assets/fables/lievre-tortue/p3.svg' },
-      p4: { bg: 'assets/storybook/meadow.jpg', x: 64, fg: 'assets/fables/lievre-tortue/p4.svg' },
-      p5: { bg: 'assets/fables/lievre-tortue/fond-champ.webp', x: 55, fg: 'assets/fables/lievre-tortue/p5.svg' },
-      p6: { bg: 'assets/fables/lievre-tortue/fond-champ.webp', x: 92, fg: 'assets/fables/lievre-tortue/p6.svg' },
-      p7: { bg: 'assets/storybook/meadow.jpg', x: 78, fg: 'assets/fables/lievre-tortue/p7.svg' },
-      p8: { bg: 'assets/storybook/meadow.jpg', x: 96, fg: 'assets/fables/lievre-tortue/p8.svg' }
-    }
-  }
-};
+/* ---------- the chapters and the album ---------- */
+/** The ten chapters of the map (content.chapters, written or not); an older content without them: its fables. */
+export function chapters(content) {
+  if (content.chapters?.length) return content.chapters;
+  return (content.fables || []).map(f => ({ n: f.n, id: f.id, title: f.title, days: f.days, unlock: f.unlock, habitat: f.habitat, written: true, album: true, art: null, thumb: null }));
+}
+/** The album pictures of a fable (its chapter's `art`: a painted background cropped at `x` % under a flat drawing). */
+export function artOf(content, id) {
+  return chapters(content).find(c => c.id === id)?.art || null;
+}
 
-/** The albums of « Mes livres »: open once the fable's last mission is done (the adults' test mode opens them all). */
+/** The library's albums: one per chapter; `ready` once the fable is written, `open` once its last mission is done
+ * (the adults' test mode opens every written one). A fable still to write is « bientôt ». */
 export function albums(content, profile, { all = false } = {}) {
-  return (content.fables || []).map(f => ({ id: f.id, n: f.n, title: f.title, unlock: f.unlock, open: all || !!profile?.done?.[f.unlock], fable: f }));
+  const written = new Map((content.fables || []).map(f => [f.id, f]));
+  return chapters(content).map(c => {
+    const fable = written.get(c.id) || null, ready = !!fable && c.album !== false;
+    return { id: c.id, n: c.n, title: c.title, unlock: c.unlock, ready, open: ready && (all || !!profile?.done?.[c.unlock]), fable, art: c.art || null, thumb: c.thumb || null, habitat: c.habitat };
+  });
 }
 
 /** The album's pages in reading order: cover, the story pages, the question page. */
-export function albumPages(fable) {
-  const art = ART[fable.id] || { pages: {} };
+export function albumPages(fable, art = fable.art || { pages: {} }) {
+  art = art || { pages: {} };
   return [
     { kind: 'cover', title: fable.title, art: art.cover, told: [fable.album.intro] },
     ...fable.album.pages.map((p, i) => ({ kind: 'page', n: i + 1, art: art.pages[p.art], caption: p.caption, told: p.told, episodes: p.episodes })),

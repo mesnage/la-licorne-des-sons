@@ -1,4 +1,4 @@
-/* Fables pilot: the album reader (« Mes livres »), its A5 print view and the bedtime story (« Espace des parents »).
+/* Les Fables: the album reader (« Ma bibliothèque »), its A5 print view and the bedtime story (« Espace des parents »).
  *
  * A page shows a picture, the line SHE reads (big, Andika, the same words she read in the fable's missions; a small
  * speaker lets her check afterwards) and what Paillette tells (smaller, with « Écouter » : the episode's own clip, the

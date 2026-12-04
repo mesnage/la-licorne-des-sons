@@ -10,7 +10,7 @@ import { adultGate } from './gate.js';
 import { avatarPicture } from './icons.js';
 import { WORKSHOPS } from './session.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
-import { EVENTS, OBSERVATIONS, pilotNumbers, albumKeys } from './fables.js';
+import { EVENTS, OBSERVATIONS, pilotNumbers, albumKeys, storyMode } from './fables.js';
 import { bedtimeMinutes } from './album.js';
 
 const $ = s => document.querySelector(s);
@@ -89,15 +89,19 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     if (adult.length) box.append(el('ul', 'p-list', adult.map(a => `<li>${date(a.at)}${a.day ? ` · mission ${a.day}` : ''} : ${a.items.filter(x => x.ok).length} mots bien lus sur ${a.items.length}</li>`).join('')));
   }
 
-  /** Fables pilot: « Histoires ». The switch Fables / Paillette, the bedtime story, La Fontaine's text (for the
-   * grown-ups, never played by itself) and what to watch for the go / no-go of the pilot. */
+  /** « Histoires »: the switch Fables / Paillette, each written fable (its state, its bedtime story, La Fontaine's text
+   * for the grown-ups, never played by itself, and the question to talk about) and what to watch for the go / no-go
+   * (counted on the first fable, the pilot). Fables still being written are listed as such. */
   function storiesTab(box) {
     const p = store.profile;
-    const fable = (content.fables || [])[0];
+    const written = content.fables || [];
+    const fable = written[0];
     if (!fable || !stories) { box.append(el('p', 'p-small', 'Pas de fable dans cette version.')); return; }
-    const mode = stories.mode(), st = stories.state().find(x => x.id === fable.id) || {};
+    const mode = stories.mode(), states = stories.state();
+    const st = states.find(x => x.id === fable.id) || {};
+    const chapters = content.chapters?.length ? content.chapters : written;
     box.append(el('h3', '', 'Les histoires des missions'),
-      el('p', 'p-small', `Essai : les missions ${fable.days[0]} à ${fable.days[1]} racontent « ${esc(fable.title)} », une fable de Jean de La Fontaine, un épisode par mission. Ce que votre enfant lit ne change pas : mêmes sons, mêmes mots, mêmes phrases ; seule l’histoire racontée change. Lili est le lièvre, Lola la tortue ; Paillette et ses amis regardent la course.`));
+      el('p', 'p-small', `Les missions racontent les fables de Jean de La Fontaine : une fable toutes les dix missions, un épisode par mission, et un album dans « Ma bibliothèque » à la fin de chaque fable. Sur sa carte, elle voit les ${chapters.length} fables ; les sept étapes de lecture restent dans « Ses progrès › Son parcours ». Ce que votre enfant lit ne change pas : mêmes sons, mêmes mots, mêmes phrases ; seule l’histoire racontée change.`));
     const sw = el('div', 'chips p-stories-switch'); sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', 'Histoires');
     [['fables', 'Fables'], ['paillette', 'Paillette']].forEach(([id, label]) => {
       const b = el('button', 'chip' + (mode === id ? ' on' : ''), label); b.type = 'button'; b.dataset.stories = id;
@@ -105,33 +109,47 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       b.onclick = () => { if (mode !== id) { stories.setMode(id); line.textContent = 'D’accord : le jeu recommence avec ces histoires…'; } };
       sw.append(b);
     });
+    // the first fable's state (the pilot): the line the parents and the checks read
     const line = el('p', 'p-small p-stories-state', mode === 'paillette'
-      ? 'Les missions racontent les histoires de Paillette (celles d’avant l’essai).'
-      : st.active ? (st.ready ? 'Les missions racontent la fable.' : 'Mode test : la fable est montrée avec ses sous-titres (voix pas encore enregistrées).')
+      ? 'Les missions racontent les histoires de Paillette, et sa carte montre les sept mondes.'
+      : st.active ? (st.ready ? 'Les missions racontent les fables.' : 'Mode test : la fable est montrée avec ses sous-titres (voix pas encore enregistrées).')
         : `La fable attend ses voix (${st.missing} enregistrement${st.missing > 1 ? 's' : ''}) : en attendant, les missions racontent les histoires de Paillette.`);
     line.setAttribute('role', 'status');
     box.append(el('p', 'p-set-label', 'Histoires :'), sw, line);
-    if (p.current && p.current.session?.day >= fable.days[0] && p.current.session?.day <= fable.days[1]) box.append(el('p', 'p-small', 'Une mission commencée garde l’histoire avec laquelle elle a commencé.'));
+    if (p.current && written.some(f => p.current.session?.day >= f.days[0] && p.current.session?.day <= f.days[1])) box.append(el('p', 'p-small', 'Une mission commencée garde l’histoire avec laquelle elle a commencé.'));
+    // the ten fables: written (with its state) or still being written
+    const byId = new Map(written.map(f => [f.id, f])), stOf = new Map(states.map(x => [x.id, x]));
+    box.append(el('ol', 'p-list p-fable-list', chapters.map(c => {
+      const f = byId.get(c.id), x = stOf.get(c.id);
+      const state = !f ? 'à venir' : mode === 'paillette' ? 'écrite' : x?.active ? (x.ready ? 'racontée' : 'montrée en mode test') : `attend ${x?.missing || 0} voix`;
+      return `<li data-fable="${esc(c.id)}"><b>${esc(c.title)}</b> · missions ${c.days[0]}-${c.days[1]} · ${esc(state)}</li>`;
+    }).join('')));
+    if (chapters.some(c => !byId.has(c.id))) box.append(el('p', 'p-small', 'Une fable « à venir » est en cours d’écriture : ses missions racontent les histoires de Paillette, et son album arrivera dans la bibliothèque.'));
 
-    const open = !!p.done?.[fable.unlock] || /[?&](test|tout)\b/.test(location.search);
-    box.append(el('h3', '', 'Histoire du soir'), el('p', 'p-small', open
-      ? `L’album raconté d’un bout à l’autre (environ ${bedtimeMinutes(fable)} minutes), écran sombre, sans question à l’écran. Posez la tablette et écoutez ensemble.`
-      : `S’ouvre après la mission ${fable.unlock}, quand l’album rejoint « Mes livres » (pour ne pas lui raconter la fin avant).`));
-    const bed = el('button', 'p-next', 'Écouter l’histoire du soir'); bed.type = 'button'; bed.disabled = !open; bed.dataset.bedtime = fable.id;
-    const missing = [...albumKeys(fable)].filter(k => !stories.usable(k)).length;
-    bed.onclick = () => stories.bedtime(fable).play();
-    box.append(bed);
-    if (missing) box.append(el('p', 'p-small', `${missing} voix de l’album ne sont pas encore enregistrées.`));
+    const testing = /[?&](test|tout)\b/.test(location.search);
+    for (const f of written) {
+      const open = !!p.done?.[f.unlock] || testing;
+      const sec = el('section', 'p-fable');
+      sec.dataset.fable = f.id;
+      sec.append(el('h3', '', written.length > 1 ? `${esc(f.title)} : histoire du soir` : 'Histoire du soir'), el('p', 'p-small', open
+        ? `L’album raconté d’un bout à l’autre (environ ${bedtimeMinutes(f)} minutes), écran sombre, sans question à l’écran. Posez la tablette et écoutez ensemble.`
+        : `S’ouvre après la mission ${f.unlock}, quand l’album rejoint « Ma bibliothèque » (pour ne pas lui raconter la fin avant).`));
+      const bed = el('button', 'p-next', 'Écouter l’histoire du soir'); bed.type = 'button'; bed.disabled = !open; bed.dataset.bedtime = f.id;
+      const missing = [...albumKeys(f)].filter(k => !stories.usable(k)).length;
+      bed.onclick = () => stories.bedtime(f).play();
+      sec.append(bed);
+      if (missing) sec.append(el('p', 'p-small', `${missing} voix de l’album ne sont pas encore enregistrées.`));
+      sec.append(el('p', 'p-small p-fable-question', '<b>Une question pour en parler :</b> ' + esc(f.album.question.t) + ' Toutes les réponses sont bonnes : c’est une conversation, pas un test.'));
+      const orig = el('details', 'p-fable-original', `<summary>La fable de La Fontaine (pour les grands)</summary><p class="p-small">${esc(f.original.source)} Le texte original n’est jamais joué à l’enfant sans vous ; la langue du XVIIᵉ siècle est difficile à 5 ans : lisez-la-lui si elle le demande, pour la musique des vers.</p><pre class="p-fable-text">${esc(f.original.t)}</pre>`);
+      const ok = stories.usable(f.original.a);
+      const lis = el('button', 'p-next secondary', ok ? 'Écouter la fable de La Fontaine' : 'Écouter la fable (voix pas encore enregistrée)'); lis.type = 'button'; lis.disabled = !ok;
+      lis.onclick = () => stories.original(f);
+      orig.append(lis);
+      sec.append(orig);
+      box.append(sec);
+    }
 
-    box.append(el('h3', '', 'Une question pour en parler'), el('p', 'p-small', esc(fable.album.question.t) + ' Toutes les réponses sont bonnes : c’est une conversation, pas un test.'));
-    const orig = el('details', 'p-fable-original', `<summary>La fable de La Fontaine (pour les grands)</summary><p class="p-small">${esc(fable.original.source)} Le texte original n’est jamais joué à l’enfant sans vous ; la langue du XVIIᵉ siècle est difficile à 5 ans : lisez-la-lui si elle le demande, pour la musique des vers.</p><pre class="p-fable-text">${esc(fable.original.t)}</pre>`);
-    const ok = stories.usable(fable.original.a);
-    const lis = el('button', 'p-next secondary', ok ? 'Écouter la fable de La Fontaine' : 'Écouter la fable (voix pas encore enregistrée)'); lis.type = 'button'; lis.disabled = !ok;
-    lis.onclick = () => stories.original(fable);
-    orig.append(lis);
-    box.append(orig);
-
-    // go / no-go: what the game counts, and four observations of the parents (ticked here, kept on this device)
+    // go / no-go of the pilot (the first fable): what the game counts, and four observations of the parents
     const f = p.fables?.[fable.id] || {}, n = pilotNumbers(content, p, fable);
     box.append(el('h3', '', 'Faut-il continuer avec les fables ?'),
       el('p', 'p-small', `Missions ${fable.days[0]} à ${fable.days[1]} jouées : ${n.missions} / ${fable.days[1] - fable.days[0] + 1}${n.accuracy === null ? '' : ` · réponses justes du premier coup : ${Math.round(n.accuracy * 100)} %`} (comparez avec « Ses progrès » et le temps de la semaine).`),
@@ -163,6 +181,8 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const m = content.missions[next - 1];
     const box = el('section', 'p-pathmap');
     box.append(el('h3', '', 'Son parcours'), el('p', 'p-week-line', `Mission ${next} / 100 · Monde ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
+    // Fables mode: her map shows the ten fables; the seven worlds are the reading milestones, here for the grown-ups
+    if (storyMode(store.profile) === 'fables' && content.chapters?.length) box.append(el('p', 'p-small p-path-milestones', `Sur sa carte, elle voit les ${content.chapters.length} fables de La Fontaine (dix missions chacune) ; ici, les sept étapes de lecture du parcours.`));
     const rows = el('div', 'p-pathmap-rows');
     for (const w of model) {
       rows.append(el('div', 'p-pathmap-row', `<span>${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.green ? ' green' : ''}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}${s.status === 'done' ? (s.green ? ' · révisions faites' : ` · révisions ${s.revs} / 2`) : ''}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
