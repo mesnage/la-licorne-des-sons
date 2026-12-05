@@ -1,4 +1,4 @@
-// node --test tools/parcours/training.test.mjs — « Entraînement » (owner, 4 Dec): the free practice lists
+// node --test tools/parcours/training.test.mjs — « La roue des trésors » (owner, 4–5 Dec; first « Entraînement »): the free practice lists
 // (content/parcours/training.json, tools/parcours/training_build.py) and their sessions (js/parcours/training.js):
 // sizes and levels, the main game's card rules on every question, Guillaume's clips only (each one recorded or in the
 // voice plan, and in the captions for the voice guard), letters and syllables said in a full sentence, deterministic
@@ -6,7 +6,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildTraining, questionProblems, trainingKeys, trainingTrack, createHistory, sessionItems, listOf, TRAINING_STOPS, wordsClose, wordsNested, listState, listForToday, readable, trainingVoiced, itemKeys } from '../../js/parcours/training.js';
+import { buildTraining, questionProblems, trainingKeys, trainingTrack, createHistory, sessionItems, listOf, TRAINING_STOPS, wordsClose, wordsNested, listState, listForToday, readable, trainingVoiced, itemKeys,
+  createRound, checkpointFor, gagFor, createWorldMemory, ROUND, PER_WORLD, REFUGE, TRAINING_NAME, TRAINING_ICON } from '../../js/parcours/training.js';
+import { GAG_IDS, gagById, fitsHabitat } from '../../js/meadow/gags.js';
+import { PAINTED_WORLDS } from '../../js/meadow/themes.js';
 import { sessionNeeds } from '../../js/parcours/voicecheck.js';
 import { region } from '../../js/parcours/layout.js';
 
@@ -26,7 +29,7 @@ test('the lists: three headed groups, every list open from the start, enough ite
     assert.ok(l.items.length >= (l.id.startsWith('mots-') ? 30 : 15), `${l.id}: ${l.items.length} items`);
     assert.ok(!('after' in l) && !('unlock' in l), `${l.id} never waits for the path`);
   }
-  assert.ok(data.session >= 10 && data.session <= 15);
+  assert.equal(data.session, 20, 'twenty questions a round, like the online phonics modes');
   // the owner's examples are there
   const has = (id, f) => listOf(data, id).items.some(f);
   for (const s of ['fa', 'cha', 'do', 'lo', 'zo', 'co', 'pu']) assert.ok(has('syllabes', x => x.g === s), s);
@@ -139,9 +142,9 @@ test('apart from the path: its own tracker line, no mission day', () => {
   const s = buildTraining(data, 'mots-3', { seed: 9 });
   const t = trainingTrack(data, s);
   assert.equal(t.id, 'entrainement:mots-3');
-  assert.equal(t.info.label, 'Entraînement · Mots · Niveau 3');
-  assert.equal(trainingTrack(data, buildTraining(data, 'voyelles', { seed: 1 })).info.label, 'Entraînement · Lettres · Voyelles');
-  assert.equal(trainingTrack(data, buildTraining(data, 'syllabes', { seed: 1 })).info.label, 'Entraînement · Sons · Syllabes');
+  assert.equal(t.info.label, 'La roue des trésors · Mots · Niveau 3');
+  assert.equal(trainingTrack(data, buildTraining(data, 'voyelles', { seed: 1 })).info.label, 'La roue des trésors · Lettres · Voyelles');
+  assert.equal(trainingTrack(data, buildTraining(data, 'syllabes', { seed: 1 })).info.label, 'La roue des trésors · Sons · Syllabes');
   assert.equal(s.day, 0);
   assert.ok(s.steps.every(x => x.id.startsWith('Tmots-3-')));
 });
@@ -198,4 +201,87 @@ test('r2: no emoji newer than Unicode 13.1 in the lists (nid, roue are drawn)', 
   for (const l of data.lists) for (const it of l.items) if (it.pic) assert.ok(!tooNew(it.pic), `${l.id}: ${it.t} ${it.pic}`);
   assert.ok(listOf(data, 'muettes').items.find(x => x.t === 'nid').pic.startsWith('<svg'));
   assert.ok(listOf(data, 'mots-2').items.find(x => x.t === 'roue').pic.startsWith('<svg'));
+});
+
+/* ---------- « La roue des trésors » (owner, 5 Dec): the online adventure ---------- */
+test('the new name everywhere the child or the parents see it', () => {
+  assert.equal(TRAINING_NAME, 'La roue des trésors');
+  const html = readFileSync(new URL('../../parcours.html', import.meta.url), 'utf8');
+  assert.match(html, /id="btnTraining"[^>]*>.*<span>La roue des trésors<\/span>/);
+  assert.match(html, /id="trainingTitle">La roue des trésors</);
+  assert.ok(!/>Entraînement</.test(html), 'no « Entraînement » label left');
+  const app = readFileSync(new URL('../../js/parcours/app.js', import.meta.url), 'utf8');
+  assert.ok(!/Autre liste|listes d’entraînement/.test(app));
+  assert.ok(TRAINING_ICON.startsWith('<svg') && !/[\u{1F000}-\u{1FAFF}]/u.test(TRAINING_ICON), 'a drawn wheel, no emoji');
+});
+
+test('a round is the online adventure: 20 crystals, refuge at 5, mistakes go back to the refuge or the world start', () => {
+  assert.equal(ROUND, 20); assert.equal(PER_WORLD, 10); assert.equal(REFUGE, 5);
+  assert.deepEqual([0, 3, 4, 5, 9, 10, 14, 15, 19].map(checkpointFor), [0, 0, 0, 5, 5, 10, 10, 15, 15]);
+  const r = createRound(20);
+  for (let i = 0; i < 7; i++) { assert.deepEqual(r.grade(true), { correct: true, firstTry: true, firstCompletion: true, last: false }); assert.ok(r.next()); }
+  assert.equal(r.index, 7); assert.equal(r.inWorld, 7); assert.equal(r.world, 0);
+  // a mistake at question 7 → back to the refuge, its questions asked again
+  assert.deepEqual(r.grade(false), { correct: false, firstMistake: true, checkpoint: 5, from: 7 });
+  assert.equal(r.phase, 'returning'); assert.equal(r.checkpoint, 5);
+  assert.equal(r.grade(true), null, 'no answer while walking back');
+  assert.ok(r.recover()); assert.equal(r.index, 5); assert.equal(r.phase, 'question');
+  // replayed questions are no new first-try credit; the missed one is not first-try any more
+  r.grade(true); r.next(); r.grade(true); r.next();
+  const again = r.grade(true); assert.equal(again.firstTry, false); r.next();
+  assert.equal(r.score, 7, 'seven first-try answers (0-6), never counted twice');
+  // second world: a mistake before its refuge goes back to its start (10), never to the first world
+  while (r.index < 12) { r.grade(true); r.next(); }
+  assert.equal(r.world, 1); assert.equal(r.inWorld, 2);
+  const miss = r.grade(false); assert.deepEqual(miss, { correct: false, firstMistake: true, checkpoint: 10, from: 12 });
+  r.recover();
+  assert.equal(r.grade(false).firstMistake, true, 'question 10 missed for the first time');
+  r.recover(); assert.equal(r.index, 10);
+  while (!r.finished) { const g = r.grade(true); if (r.index === 19) assert.ok(g.last); r.next(); }
+  assert.equal(r.index, 20); assert.equal(r.inWorld, 10); assert.equal(r.world, 1); assert.equal(r.grade(true), null);
+});
+
+test('the online comic beats on the walks fit each painted world', () => {
+  for (const t of PAINTED_WORLDS) for (let c = 1; c <= 20; c++) {
+    const g = gagFor(c, t.habitat);
+    if (!g) continue;
+    assert.ok(GAG_IDS.includes(g), g);
+    assert.ok(fitsHabitat(gagById(g), t.habitat), `${g} in ${t.habitat}`);
+  }
+  assert.equal(gagFor(2, 'meadow'), 'prout'); assert.equal(gagFor(6, 'moon'), 'moonhop'); assert.equal(gagFor(16, 'beach'), 'splash');
+  assert.equal(gagFor(10, 'meadow'), null, 'the portal walk has no beat');
+  assert.equal(PAINTED_WORLDS.length, 11);
+});
+
+test('the chosen world is kept (the online game\'s key), else the next world after those crossed', () => {
+  const m = new Map(), storage = { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const w = createWorldMemory(storage);
+  assert.equal(w.start, 0);
+  w.complete(2); assert.equal(w.completed, 2); assert.equal(w.start, 2);
+  w.complete(2); w.complete(2); w.complete(2); w.complete(2); w.complete(2); assert.equal(w.start, 12 % 11);
+  w.choose(10); assert.equal(m.get('licorne.world-choice.v1'), '10'); assert.equal(w.start, 10, 'her choice wins');
+  w.choose(11); w.choose(-1); w.choose(2.5); assert.equal(w.chosen, 10, 'never a world that does not exist');
+  m.set('licorne.world-choice.v1', '"x"'); assert.equal(w.chosen, null);
+  const t = createWorldMemory(storage, { suffix: '.test' }); t.choose(3);
+  assert.equal(m.get('licorne.world-choice.v1.test'), '3'); assert.equal(createWorldMemory(storage).chosen, null, 'adults\' tests keep their own');
+  assert.equal(createWorldMemory({ getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } }).start, 0);
+});
+
+test('the round\'s own lines are Guillaume\'s, planned, captioned, optional (never needed to open a list)', () => {
+  const names = ['roue-menu', 'refuge', 'retour-refuge', 'retour-debut', 'monde', 'fin', 'fin-roue'];
+  assert.deepEqual(Object.keys(data.lines).sort(), [...names].sort());
+  assert.equal(data.menu, data.lines['roue-menu']);
+  for (const k of Object.values(data.lines)) {
+    assert.match(k, /^PE:i:/);
+    assert.ok(planned.has(k) || k in recorded, `${k} in the voice plan`);
+    assert.ok(content.captions[k], `${k} captioned`);
+    assert.ok(data.keys.includes(k));
+  }
+  assert.match(content.captions[data.lines['fin-roue']], /roue des trésors/);
+  for (const l of data.lists) {
+    const s = buildTraining(data, l.id, { seed: 3 });
+    const needs = sessionNeeds(content, s);
+    for (const k of Object.values(data.lines)) assert.ok(!needs.has(k), `${l.id}: ${k} would lock the round until recorded`);
+    assert.ok(trainingVoiced(data, l.id, k => !Object.values(data.lines).includes(k)), `${l.id} opens without the new lines`);
+  }
 });

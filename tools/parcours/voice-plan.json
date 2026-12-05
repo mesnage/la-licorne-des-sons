@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 4062,
- "characters": 183062,
+ "count": 4068,
+ "characters": 183377,
  "clips": [
   {
    "key": "PA:029",
@@ -626,8 +626,22 @@
    "training": true
   },
   {
-   "key": "PE:i:menu",
-   "text": "Choisis ton entraînement !",
+   "key": "PE:i:fin",
+   "text": "Bravo ! Tu as réuni les vingt cristaux !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:fin-roue",
+   "text": "Bravo ! Tu as réuni les vingt cristaux ! Tourne la roue des trésors !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:monde",
+   "text": "Youpi ! Un nouveau monde !",
    "kind": "training",
    "day": 0,
    "training": true
@@ -641,7 +655,35 @@
   },
   {
    "key": "PE:i:open",
-   "text": "On s’entraîne ! Écoute bien, et choisis la bonne réponse.",
+   "text": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:refuge",
+   "text": "Le refuge ! Tes cinq cristaux sont bien gardés.",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:retour-debut",
+   "text": "Oups ! On retourne au début de ce monde. On réessaie !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:retour-refuge",
+   "text": "Oups ! On retourne au refuge. Tes cristaux sont gardés.",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:roue-menu",
+   "text": "La roue des trésors ! Choisis ton jeu.",
    "kind": "training",
    "day": 0,
    "training": true

@@ -104,8 +104,8 @@ def check_lists():
     for k, n in sizes.items():
         if n < 15:
             errors.append(f'{k}: {n} items (15 at least)')
-    if not 10 <= T.SESSION <= 15:
-        errors.append('SESSION: 10 to 15 questions')
+    if T.SESSION != 20:
+        errors.append('SESSION: 20 questions (two worlds of ten crystals, like the online game)')
     return errors, sizes
 
 
@@ -201,7 +201,10 @@ def build(need, item, emoji, manifest, plan):
         lists[f'mots-{n}'] = [word(w) for w in words]
     kind = {'voyelles': 'letter', 'consonnes': 'letter', 'syllabes': 'syllable', 'nasales': 'nasal', 'muettes': 'word'}
     out = {'version': 1, 'note': 'Written by tools/parcours/training_build.py (build_runtime.py). Do not edit by hand.',
-           'session': T.SESSION, 'opening': say('i:open', T.LINES['open']), 'menu': say('i:menu', T.LINES['menu']), 'mot': mot,
+           'session': T.SESSION, 'opening': say('i:open', T.LINES['open']), 'mot': mot,
+           # « La roue des trésors »: optional lines (said once recorded); `menu` opens the list screen
+           'lines': {k: say('i:' + k, t) for k, t in T.ROUE_LINES.items()},
+           'menu': say('i:roue-menu', T.ROUE_LINES['roue-menu']),
            'groups': T.GROUPS, 'soonBelow': T.SOON_BELOW, 'notFirst': sorted(T.NOT_FIRST),
            'lists': [{'id': lid, 'group': next(g['id'] for g in T.GROUPS if lid in g['lists']), **T.LISTS[lid],
                       'kind': kind.get(lid, 'word'), 'items': lists[lid]} for g in T.GROUPS for lid in g['lists']]}

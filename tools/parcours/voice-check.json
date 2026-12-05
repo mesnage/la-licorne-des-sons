@@ -57512,12 +57512,12 @@
   "problems": []
  },
  "PE:i:open": {
-  "file": "parcours/a174936a6fbda4c6b039.mp3",
-  "text": "On s’entraîne ! Écoute bien, et choisis la bonne réponse.",
+  "file": "parcours/71741e4ef7837982dd45.mp3",
+  "text": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
   "kind": "training",
   "day": 0,
-  "seconds": 3.55,
-  "heard": "On s'entraîne, écoute bien et choisis la bonne réponse.",
+  "seconds": 4.13,
+  "heard": "En route vers les trésors ! Écoute bien et choisis la bonne réponse !",
   "similarity": 1.0,
   "problems": []
  },
@@ -60143,6 +60143,76 @@
   "seconds": 2.43,
   "heard": "C'est toi qui a relevé le défi avec Payette.",
   "similarity": 0.94,
+  "problems": []
+ },
+ "PE:i:monde": {
+  "file": "parcours/f49f5d5c738f570ffd5d.mp3",
+  "text": "Youpi ! Un nouveau monde !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.12,
+  "heard": "Yopi, un nouveau monde !",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PE:i:fin": {
+  "file": "parcours/9a70ad35c6f2c9f0144d.mp3",
+  "text": "Bravo ! Tu as réuni les vingt cristaux !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.77,
+  "heard": "Bravo, tu as réuni les 20 cristaux!",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "PE:i:fin-roue": {
+  "file": "parcours/336e8e3e6584673ea8ac.mp3",
+  "text": "Bravo ! Tu as réuni les vingt cristaux ! Tourne la roue des trésors !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 4.36,
+  "heard": "Bravo, tu as réuni les 20 cristaux. Tourne la roue des trésors.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PE:i:refuge": {
+  "file": "parcours/e14af90f48c58223b0a6.mp3",
+  "text": "Le refuge ! Tes cinq cristaux sont bien gardés.",
+  "kind": "training",
+  "day": 0,
+  "seconds": 3.32,
+  "heard": "Le refuge des 5 cristaux sont bien gardés.",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PE:i:retour-debut": {
+  "file": "parcours/20c9d07618a06c7ddae1.mp3",
+  "text": "Oups ! On retourne au début de ce monde. On réessaie !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 3.47,
+  "heard": "Oups ! On retourne au début de ce monde. On réessaie.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:i:retour-refuge": {
+  "file": "parcours/94831217f339299a9246.mp3",
+  "text": "Oups ! On retourne au refuge. Tes cristaux sont gardés.",
+  "kind": "training",
+  "day": 0,
+  "seconds": 3.47,
+  "heard": "Oups ! On retourne au refuge, tes cristaux sont gardés.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:i:roue-menu": {
+  "file": "parcours/027e6ca54212bb284bbf.mp3",
+  "text": "La roue des trésors ! Choisis ton jeu.",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.59,
+  "heard": "La roue des trésors, choisis ton jeu.",
+  "similarity": 1.0,
   "problems": []
  }
 }

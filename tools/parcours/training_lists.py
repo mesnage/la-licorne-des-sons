@@ -17,10 +17,21 @@ as in the live game (letter, then « w:<word> »). Words are said alone (their v
 
 # ---------- the lines of the activity (PE: = parcours entraînement; recorded by voice_build.py) ----------
 LINES = {
-    'open': 'On s’entraîne ! Écoute bien, et choisis la bonne réponse.',
-    'menu': 'Choisis ton entraînement !',            # optional: said when the list screen opens, once recorded
+    'open': 'En route vers les trésors ! Écoute bien, et choisis la bonne réponse.',
     'comme': 'Comme dans…',
     'mot': 'Trouve le mot…',
+}
+# « La roue des trésors » (owner, 5 Dec: the section's new name, and the online game's adventure in it). These lines are
+# optional: each one is said only once it is recorded (never a caption or device speech in its place), so the mode
+# plays before they are. Key = 'PE:i:' + name.
+ROUE_LINES = {
+    'roue-menu': 'La roue des trésors ! Choisis ton jeu.',                      # the list screen opens
+    'refuge': 'Le refuge ! Tes cinq cristaux sont bien gardés.',                # 5 crystals in a world (online: « Refuge atteint ! »)
+    'retour-refuge': 'Oups ! On retourne au refuge. Tes cristaux sont gardés.',  # a mistake after the refuge
+    'retour-debut': 'Oups ! On retourne au début de ce monde. On réessaie !',    # a mistake before it
+    'monde': 'Youpi ! Un nouveau monde !',                                     # ten crystals: the portal to the next world
+    'fin': 'Bravo ! Tu as réuni les vingt cristaux !',                          # the round's end (family wheel off)
+    'fin-roue': 'Bravo ! Tu as réuni les vingt cristaux ! Tourne la roue des trésors !',  # the round's end, one spin won
 }
 
 # ---------- Lettres ----------
@@ -141,5 +152,5 @@ LISTS = {
 }
 # a list with fewer readable items than this at the mission she has reached says « Bientôt : après la mission N »
 SOON_BELOW = 6
-# questions in one session (owner's plan: 10-15)
-SESSION = 12
+# questions in one round: 20, like the online game's phonics modes (owner, 5 Dec: two worlds of ten crystals)
+SESSION = 20

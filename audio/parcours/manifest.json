@@ -4312,7 +4312,7 @@
  "PE:i:menu": "parcours/2c569924ee6ccb5d430b.mp3",
  "PE:i:mot": "parcours/20163af904f9e08d7f13.mp3",
  "RW:bobo": "parcours/391fa6233792efa83a5e.mp3",
- "PE:i:open": "parcours/a174936a6fbda4c6b039.mp3",
+ "PE:i:open": "parcours/71741e4ef7837982dd45.mp3",
  "PI:fable_recap": "parcours/bf992a15bdb4567c9e10.mp3",
  "RW:caca": "parcours/fa605a3401fb0fc6661c.mp3",
  "RW:dodu": "parcours/80998b7c0e9a36fb34ef.mp3",
@@ -4574,5 +4574,12 @@
  "PO:53fefe992c": "parcours/926b6e7201f95bb78504.mp3",
  "PO:8b03bd7a46": "parcours/d4c08ddeb0fd510b95e2.mp3",
  "PO:1dd57fbaf5": "parcours/f3b4246c5cff3721e872.mp3",
- "PFE:100": "parcours/ee2df43d4257d83904ab.mp3"
+ "PFE:100": "parcours/ee2df43d4257d83904ab.mp3",
+ "PE:i:monde": "parcours/f49f5d5c738f570ffd5d.mp3",
+ "PE:i:fin": "parcours/9a70ad35c6f2c9f0144d.mp3",
+ "PE:i:fin-roue": "parcours/336e8e3e6584673ea8ac.mp3",
+ "PE:i:refuge": "parcours/e14af90f48c58223b0a6.mp3",
+ "PE:i:retour-debut": "parcours/20c9d07618a06c7ddae1.mp3",
+ "PE:i:retour-refuge": "parcours/94831217f339299a9246.mp3",
+ "PE:i:roue-menu": "parcours/027e6ca54212bb284bbf.mp3"
 }

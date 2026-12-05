@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/parcours-map.css?v=b1-1">
 <link rel="stylesheet" href="css/parcours-rev.css?v=rev-1">
 <link rel="stylesheet" href="css/parcours-album.css?v=r2-u">
-<link rel="stylesheet" href="css/parcours-training.css?v=tr-1">
+<link rel="stylesheet" href="css/parcours-training.css?v=roue-1">
 <script src="js/parcours/support.js?v=e1"></script>
 </head>
 <body class="painted-game parcours">
@@ -60,7 +60,7 @@
     <nav class="p-home-foot" aria-label="Mes trésors">
       <button id="btnBooks" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma bibliothèque</span></button>
       <button id="btnRoom" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma chambre</span></button>
-      <button id="btnTraining" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Entraînement</span></button>
+      <button id="btnTraining" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>La roue des trésors</span></button>
     </nav>
     <p id="homeAudio" class="p-test" hidden></p>
     <p id="homeStorage" class="p-test" hidden>⚠️ La progression ne peut pas être enregistrée sur cet appareil (navigation privée ou stockage plein). Les missions de ce soir seront perdues à la fermeture.</p>
@@ -95,6 +95,7 @@
 <main id="screenMission" data-screen hidden class="p-mission">
   <header class="adventure-header p-mission-head">
     <button id="btnPause" class="p-round" type="button" aria-label="Pause"></button>
+    <button id="btnWorld" class="p-round p-world-btn" type="button" aria-label="Choisir un monde" hidden></button>
     <button id="btnReplay" class="p-round" type="button" aria-label="Réécouter"></button>
   </header>
   <div id="adventureHud" class="p-hud">
@@ -152,11 +153,12 @@
   </section>
 </main>
 
-<!-- « Entraînement » (owner, 4 Dec): free practice lists, open from the start (js/parcours/training.js) -->
+<!-- « La roue des trésors » (owner, 4–5 Dec; first « Entraînement »): free practice lists, open from the start,
+     each played as the online adventure (js/parcours/training.js) -->
 <main id="screenTraining" data-screen hidden class="p-screen p-painted p-list-screen p-training">
   <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
   <section class="p-sheet">
-    <h1 class="p-title p-title-ico" id="trainingTitle">Entraînement</h1>
+    <h1 class="p-title p-title-ico" id="trainingTitle">La roue des trésors</h1>
     <div id="trainingLists" class="tr-groups"></div>
     <p id="trainingNote" class="p-test" hidden></p>
   </section>
@@ -186,6 +188,12 @@
   <div class="p-pause-art" aria-hidden="true"><img src="assets/storybook/paillette-et-caneton.svg" alt=""><span>💤</span></div>
   <button id="pauseResume" class="p-pause-play" type="button" aria-label="Reprendre"><span aria-hidden="true" class="p-ico-slot" data-ico="play"></span></button>
   <button id="pauseQuit" class="p-pause-home" type="button" aria-label="Retour à la maison"><span aria-hidden="true" class="p-ico-slot" data-ico="house"></span></button>
+  <button id="pauseWorld" class="p-pause-world" type="button" aria-label="Choisir un monde" hidden></button>
+</dialog>
+<!-- « La roue des trésors »: the online game's world picker (the eleven painted worlds; the round keeps its question) -->
+<dialog id="worldDialog" class="p-dialog p-world-dialog" aria-label="Choisis ton monde">
+  <div id="worldChoices" class="p-world-choices"></div>
+  <button id="worldClose" class="p-next big p-end-home p-world-close" type="button" aria-label="Continuer"></button>
 </dialog>
 <!-- The adults' gate (js/parcours/gate.js builds it in .gate-host; the same gate guards « Lire avec un grand ») -->
 <dialog id="gateDialog" class="p-dialog p-gate"><div class="gate-host"></div><form method="dialog"><button class="p-next secondary">Annuler</button></form></dialog>
@@ -200,6 +208,6 @@
 <dialog id="grownDialog" class="p-dialog"><div class="grown-gate"></div><div class="grown-body" hidden><h2>Avec un grand</h2><p>Votre enfant lit chaque mot à voix haute. Touchez ✓ quand un mot est bien lu. S’il bloque, lisez-le ensemble : ce n’est pas un test.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></div></dialog>
 <p id="caption" class="p-caption" hidden></p>
 <noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
-<script type="module" src="js/parcours/app.js?v=f1-i2"></script>
+<script type="module" src="js/parcours/app.js?v=roue-1"></script>
 </body>
 </html>

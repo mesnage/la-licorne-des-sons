@@ -15,7 +15,8 @@ import { registerOffline, keepVoices, countKept, persistStorage, onOfflineChange
 import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
 import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
-import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama } from './map.js';
+import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama, PANORAMA } from './map.js';
+const PANORAMA_OF = h => !!PANORAMA[h];
 import { plushArt, costumeArt, prizeArt } from './art.js';
 import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
@@ -23,7 +24,9 @@ import { keepPlaced } from './gl-page.js';
 import { applyStories, storyMode, albums, logEvent, EVENTS, chapters, albumFiles, albumFilesToKeep, fableRevision, chapterHabitat, artOf, recapFor, albumKeys } from './fables.js';
 import { openAlbum, openAlbumUnavailable, openBedtime } from './album.js';
 import { drawnPics } from './fable-pics.js';
-import { loadTraining, buildTraining, trainingVoiced, trainingTrack, renderTrainingScreen, createHistory, sessionItems, listOf, listIcon, TRAINING_ICON, HISTORY_KEY } from './training.js';
+import { loadTraining, buildTraining, trainingVoiced, trainingTrack, renderTrainingScreen, createHistory, sessionItems, listOf, listIcon, TRAINING_ICON, HISTORY_KEY,
+  createRound, gagFor, createWorldMemory, PER_WORLD, REFUGE } from './training.js';
+import { PAINTED_WORLDS } from '../meadow/themes.js?v=monde-21';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -350,6 +353,13 @@ function wire() {
   $('#btnTraining .p-foot-ico').innerHTML = TRAINING_ICON;
   $('#trainingTitle').insertAdjacentHTML('afterbegin', TRAINING_ICON);
   $('#btnTraining').addEventListener('click', once(() => { releaseWorld(); openTraining(); }));
+  // « La roue des trésors »: the world's button (and the pause's), the picker
+  $('#btnWorld').addEventListener('click', () => openWorldPicker());
+  $('#pauseWorld').innerHTML = icon('worlds');
+  $('#pauseWorld').addEventListener('click', () => { if (!run?.adv || run.walking || run.locked) return sfx.boing(); leaving = true; pickerFromPause = true; $('#pauseDialog').close(); openWorldPicker(); });
+  $('#worldClose').innerHTML = icon('play');
+  $('#worldClose').addEventListener('click', () => $('#worldDialog').close());
+  $('#worldDialog').addEventListener('close', () => closedWorldPicker());
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
   $('#screenHome .p-hero-art').addEventListener('load', () => placeZz());
   $('#btnPause').addEventListener('click', () => openPause());
@@ -848,6 +858,9 @@ function enterMission(cur, notice) {
   setPaused(false);
   resetFailures();
   run = { ...cur, slot: slotOf(cur.session), crystals: cur.crystals || 0, tickAt: Date.now(), tries: 0, assisted: false, lastStop: null, locked: false };
+  // « La roue des trésors » (owner, 5 Dec): the online adventure, in her chosen world (or the next one after the last
+  // worlds crossed, like the online game)
+  if (cur.session.kind === 'TRAINING') { run.adv = createRound(cur.session.steps.length); run.theme = worldMemory.start; }
   show('screenMission');
   const d = cur.session.day, m = d ? mission(d) : null;
   const ws = WORKSHOPS.find(w => w.id === cur.session.workshop);
@@ -856,7 +869,7 @@ function enterMission(cur, notice) {
   // the scene stays alive during the opening: its camera settles on Paillette before anything stands still
   calm = false;
   $('#posterTitle').textContent = m && cur.session.kind !== 'REMEDIAL' ? m.title : ws ? ws.title : cur.session.kind === 'TRAINING' ? cur.session.title : '';
-  const place = sceneOf(d || Math.min(100, store.nextDay() || 1));
+  const place = run.adv ? { habitat: (PAINTED_WORLDS[run.theme] || PAINTED_WORLDS[0]).habitat } : sceneOf(d || Math.min(100, store.nextDay() || 1));
   mountWorld(place.habitat);
   ambience.mission(run, place);
   // review E1 (C15): a revision opens on its world's Lumis (« Les Lumis de la prairie veulent rejouer avec toi ! ») and
@@ -959,18 +972,29 @@ function mountWorld(habitat) {
   poster(!sceneHere());
   if (NOWORLD) { $('#pWorld').classList.add('pilot-world-static'); poster(false); return; }
   const target = HABITAT_ID[habitat] ?? 0;
-  const at = STOPS.indexOf(run.session.steps[run.index]?.stop ?? 'warm');
-  if (world) { world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(false); if (sceneHere()) poster(false); return; }
+  const track = worldTrack();
+  if (world) { world.reset(track.length, target, track.at); world.setPaused(false); if (sceneHere()) poster(false); return; }
   const host = $('#pWorld');
   import('../meadow/world.js?v=monde-21').then(({ createWorld }) => {
     if (world) return;
     world = createWorld(host, {
       initial: target,
-      onReady() { worldReady = true; world.reset(STOPS.length + 1, target, Math.max(0, at)); world.setPaused(paused); if (sceneHabitat === wantHabitat) sceneArrived(); },
-      onBiome(b) { sceneHabitat = b.habitat; if (worldReady && b.habitat === wantHabitat) sceneArrived(); },
+      onReady() { const t = run?.adv ? worldTrack() : track; worldReady = true; world.reset(t.length, HABITAT_ID[wantHabitat] ?? target, t.at); world.setPaused(paused); if (sceneHabitat === wantHabitat) sceneArrived(); },
+      onBiome(b) {
+        sceneHabitat = b.habitat;
+        // « La roue des trésors »: the world changes during the round (the portal at ten crystals, the picker)
+        if (run?.adv && document.body.dataset.pscreen === 'screenMission') { wantHabitat = b.habitat; trainingBiome(b); }
+        if (worldReady && b.habitat === wantHabitat) sceneArrived();
+      },
       onError() { host.classList.add('pilot-world-static'); poster(false); }
     });
   }).catch(() => { host.classList.add('pilot-world-static'); poster(false); });
+}
+/** Where Paillette stands on the scene's road: a mission walks between its stops; a « roue des trésors » round walks
+ * one step per crystal, twenty in all (the online adventure). */
+function worldTrack() {
+  if (run?.adv) return { length: run.adv.total, at: run.adv.index };
+  return { length: STOPS.length + 1, at: Math.max(0, STOPS.indexOf(run?.session.steps[run.index]?.stop ?? 'warm')) };
 }
 /** The live scene of today's world is in place: the poster fades, and a question already on cards (the scene was
  * not there to hold doors) moves onto the doors. */
@@ -1056,13 +1080,15 @@ if (window.MutationObserver) new window.MutationObserver(() => requestAnimationF
  * each stop has its drawn picture (today's in full size on a pink disc, the past ones ticked) and one small diamond
  * per scored question, filled when she found it at the first try. No text, no number. */
 function hud() {
+  $('#screenMission').classList.toggle('tr-round', !!run.adv);
+  if (run.adv) return hudTraining();
+  $('#btnWorld').hidden = true; $('#pauseWorld').hidden = true;
   const steps = run.session.steps, step = steps[run.index];
   const box = $('#mStops');
   const stopsHere = STOPS.filter(s => steps.some(x => x.stop === s));
   const at = step ? stopsHere.indexOf(step.stop) : stopsHere.length;
   const key = stopsHere.join() + '|' + at;
-  // « Entraînement »: three plain stops, not the mission's sun / book / horn (design r2)
-  box.classList.toggle('tr-hud', run.session.kind === 'TRAINING');
+  box.classList.remove('tr-hud');
   if (box.dataset.key !== key) {
     box.dataset.key = key;
     box.replaceChildren(...stopsHere.map((s, i) => {
@@ -1177,6 +1203,7 @@ function answer(value, button) {
   const step = run.session.steps[run.index];
   // locked during feedback only: after a miss she can tap another answer at once
   if (!step || run.locked) return false;
+  if (run.adv) return trainingAnswer(step, value, button);
   const token = run;
   const ok = check(step, value);
   run.tries++;
@@ -1184,8 +1211,7 @@ function answer(value, button) {
   // a guess made while the item could not be heard is not practice: nothing is recorded (the item comes back with sound)
   if (run.tries === 1 && step.scored && !run.results[step.id] && !run.silent) {
     const rev = run.session.kind === 'REVISION' ? run.session.rev : undefined;
-    // « Entraînement »: never evidence for the path (mastery, gates, the parents' answer log): the tracker only
-    if (run.session.kind !== 'TRAINING') store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined, rev });
+    store.answer(step, ok, { assisted: run.assisted, sessionId: run.sessionId, day: run.session.day, ms: Date.now() - run.shownAt, chose: typeof value === 'string' ? value : undefined, rev });
     if (!run.assisted) track(trackOf(run.session), 'record', ok);
     run.results[step.id] = { ok, assisted: run.assisted, ms: Date.now() - run.shownAt };
     if (step.testout && ok) run.testOk = (run.testOk || 0) + 1;
@@ -1195,9 +1221,6 @@ function answer(value, button) {
   // the comment above promised; it earns no crystal (its diamond stays off: the counter and the bar agree)
   if (run.tries === 1 && step.scored && run.silent && !run.results[step.id] && !step.retry)
     run.session.steps.splice(Math.min(run.session.steps.length, run.index + 4), 0, { ...step, id: step.id + 's', scored: false, retry: true, intro: false });
-  // « Entraînement »: the last question answered (right, or shown after a second miss) completes the round, even if
-  // she leaves during the praise (alpha r2 bug 4)
-  if (run.session.kind === 'TRAINING' && (ok || run.tries >= 2) && run.index === run.session.steps.length - 1) trainingDone(run);
   if (ok) {
     run.locked = true;
     button?.classList.add('ok');
@@ -1334,6 +1357,8 @@ async function retrySound() {
     logDiag('pas de son : question passée (fichier de voix absent)', where());
     closeNoSound(); resetFailures(); run.missed = 0;
     setPaused(false); run.tickAt = Date.now(); world?.setPaused(calm);
+    // « La roue des trésors »: the question is passed as the adventure passes one (a step on, nothing recorded)
+    if (run.adv) { const g = run.adv.grade(true); if (!g) return; if (g.last) trainingDone(run); run.locked = true; hud(); return trainingForward(run); }
     return advance();
   }
   closeNoSound(); resetFailures(); run.missed = 0;
@@ -1504,7 +1529,8 @@ const spinWaiting = () => document.body.dataset.pscreen === 'screenEnd' && !$('#
 function spinWheel() {
   const r = rewards.spin();
   $('#endSpin').hidden = true;
-  if (store.profile?.pendingEnd) store.update(q => { q.pendingEnd = null; });
+  // a « roue des trésors » spin leaves a mission's pending ending alone (it is shown, with its own spin, later)
+  if (store.profile?.pendingEnd && !$('#screenEnd').classList.contains('tr-end')) store.update(q => { q.pendingEnd = null; });
   if (!r) return afterSpin();
   const box = $('#endWheel'), n = SEGMENTS.length, slice = 360 / n;
   box.hidden = false; $('#wheelClose').hidden = true;
@@ -1539,6 +1565,8 @@ function afterSpin() {
   next.hidden = false; next.classList.add('p-after-spin');
   $('#endHouse').hidden = next.classList.contains('p-end-workshop');
   if (endRevise) $('#endRevise').hidden = false;
+  // « La roue des trésors »: « Encore » and « Autre jeu » once the wheel has turned (no house: design r2)
+  if ($('#screenEnd').classList.contains('tr-end')) { $('#endHouse').hidden = true; const o = $('#trOther'); if (o) o.hidden = false; }
 }
 
 /* ---------- reading aloud with an adult (F10) ---------- */
@@ -1564,9 +1592,11 @@ function withGrown(m) {
   speak([content.prompts.ui_grown_call]);
 }
 
-/* ---------- « Entraînement » (owner, 4 Dec): free practice lists, js/parcours/training.js ---------- */
+/* ---------- « La roue des trésors » (owner, 4–5 Dec; first « Entraînement »): free practice lists, js/parcours/training.js ---------- */
 let trainingData = null, trainingAgain = null;
 const trainingHistory = createHistory(safeStorage(), ISOLATED ? HISTORY_KEY + '.test' : HISTORY_KEY);
+/** Her chosen painted world and the worlds crossed (the online game's keys; the adults' tests keep their own). */
+const worldMemory = createWorldMemory(safeStorage(), { worlds: PAINTED_WORLDS.length, suffix: ISOLATED ? '.test' : '' });
 const voicedNow = k => usableFiles().has(k);
 /** A list waits (padlock) only while its own lines or most of its items are not recorded; an item whose clips are not
  * there yet is simply left out of the rounds (a new take never closes a whole list). */
@@ -1586,7 +1616,7 @@ async function openTraining() {
   const box = $('#trainingLists'), note = $('#trainingNote');
   try { trainingData = trainingData || await loadTraining(); } catch (e) {
     logDiag('entraînement : ' + (e.message || e), where());
-    note.hidden = false; note.textContent = 'Pour les parents : les listes d’entraînement n’ont pas pu se charger. Rechargez la page avec une connexion.';
+    note.hidden = false; note.textContent = 'Pour les parents : les jeux de la roue des trésors n’ont pas pu se charger. Rechargez la page avec une connexion.';
     return;
   }
   if (document.body.dataset.pscreen !== 'screenTraining') return;
@@ -1596,13 +1626,14 @@ async function openTraining() {
   });
   const off = trainingData.lists.filter(l => trainingLocked(l.id)).length;
   note.hidden = !off;
-  note.textContent = `Pour les parents : les voix de ${off} liste${off > 1 ? 's' : ''} ne sont pas encore enregistrées (voix de Guillaume). Elles s’ouvriront dès qu’elles seront ajoutées au jeu.`;
+  note.textContent = `Pour les parents : les voix de ${off} jeu${off > 1 ? 'x' : ''} ne sont pas encore enregistrées (voix de Guillaume). Ils s’ouvriront dès qu’elles seront ajoutées au jeu.`;
   if (usableFiles().has(trainingData.menu)) speak([trainingData.menu]);
 }
 /** A list that cannot open answers like a locked workshop: a little shake and the « boing ». */
 function nope(b) { b.classList.remove('pm-nope'); void b.offsetWidth; b.classList.add('pm-nope'); sfx.boing(); }
 /** Owner (4 Dec, r2): the lists are independent of the path. A round never uses the missions' daily time (its minutes
- * are kept apart, for the parents) and is never closed by it; it changes no mission, stone, chest or wheel. */
+ * are kept apart, for the parents) and is never closed by it; it changes no mission, stone or chest, and its spin of
+ * the family wheel is its own (one per finished round, never the missions' once-a-day spin). */
 function startTraining(id, seed = newSeed()) {
   if (!trainingData || !store.profile) return null;
   if (trainingLocked(id)) { sfx.boing(); return null; }
@@ -1613,11 +1644,16 @@ function startTraining(id, seed = newSeed()) {
   begin(session);
   return session;
 }
-/** The round is complete (its last question answered): the parents' tracker counts it once. */
+/** The round is complete (its last question answered right): the parents' tracker counts it once, the worlds crossed
+ * are kept (the next round starts in the following world when none was chosen) and, when the parents turned the
+ * family wheel on, one spin is earned at once (the online game: every completed game earns one spin), so leaving
+ * during the last walk or the ending never loses it. With the wheel off she keeps her crystals, as in the missions. */
 function trainingDone(token) {
   if (!token || token.trainingDone) return;
   token.trainingDone = true;
   track(trainingTrack(trainingData, token.session), 'complete');
+  worldMemory.complete(Math.ceil(token.session.steps.length / PER_WORLD));
+  if (store.profile?.settings?.wheel) { rewards.earn(); token.spin = true; }
 }
 /** Leaving a round (pause → house, « pas de son » → house): nothing to keep; once its last question was answered (the
  * final praise or walk) it still ends with its « Bravo ! » (alpha r2 bug 4). */
@@ -1629,18 +1665,22 @@ function leaveTraining() {
   run = null;
   home();
 }
-/** The end of a round (design r2): one centred column, Paillette, « Bravo ! », the list done (its picture, its name and
- * a tick), her crystals, then ▶ « Encore » (the same list again) and « Autre liste » (back to the lists). No stone, no
- * chest, no wheel, and a mission's pending ending is left untouched (never endScreen()). */
+/** The end of a round (design r2, owner 5 Dec): one centred column, Paillette, « Bravo ! », her twenty crystals, the list
+ * done (its picture, its name and a tick); the family wheel's big button first when a spin was earned (as after a
+ * mission), then ▶ « Encore » (the same list again) and « Autre jeu » (back to the lists). No stone, no chest, and a
+ * mission's pending ending is left untouched (never endScreen()). */
 function finishTraining(token) {
-  const crystals = token.crystals, list = listOf(trainingData, token.session.list);
+  const crystals = token.session.steps.length, list = listOf(trainingData, token.session.list);
   trainingDone(token);
   run = null;
-  paint('#screenEnd', currentWorld(pathModel()).habitat);
+  // the painting of the world she finished in (her path's world when that one has no painting here)
+  paint('#screenEnd', PANORAMA_OF(wantHabitat) ? wantHabitat : currentWorld(pathModel()).habitat);
   show('screenEnd');
   const scr = $('#screenEnd');
   scr.classList.remove('p-offer', 'p-rev-end', 'p-spin-first', 'p-has-chest');
   scr.classList.add('tr-end');
+  const spin = !!token.spin;
+  scr.classList.toggle('p-spin-first', spin);
   $('#endTitle').textContent = 'Bravo !';
   const gems = $('#endCrystals'), n = Math.min(24, crystals || 0);
   gems.replaceChildren(...Array.from({ length: n }, (_, i) => { const g = el('i', 'p-end-gem', icon('gem')); g.style.animationDelay = (0.5 + i * 0.08) + 's'; return g; }));
@@ -1648,25 +1688,185 @@ function finishTraining(token) {
   const strip = $('#endStrip');
   strip.hidden = !list;
   strip.innerHTML = list ? `<span class="tr-done" data-tone="${esc(list.tone || 'rose')}"><span class="tr-ico">${listIcon(list)}</span><b>${esc(list.title)}</b><i class="tr-tick">${icon('check')}</i></span>` : '';
-  $('#endChest').hidden = true; $('#endSpin').hidden = true; $('#endWheel').hidden = true; $('#endRevise').hidden = true;
+  $('#endChest').hidden = true; $('#endWheel').hidden = true; $('#endRevise').hidden = true;
+  $('#endSpin').hidden = !spin;
+  $('#endSpin').onclick = once(() => spinWheel());
   const next = $('#endNext');
   next.innerHTML = `${icon('play')}<span class="tr-btn-label">Encore</span>`;
   next.setAttribute('aria-label', 'Encore : la même liste');
   next.classList.remove('p-tomorrow-night', 'p-end-workshop', 'p-after-spin');
-  next.hidden = false;
+  next.hidden = spin;
   let other = $('#trOther');
   if (!other) {
-    other = el('button', 'p-icon-btn tr-other', `${TRAINING_ICON}<span class="tr-btn-label">Autre liste</span>`);
-    other.id = 'trOther'; other.type = 'button'; other.setAttribute('aria-label', 'Choisir une autre liste');
+    other = el('button', 'p-icon-btn tr-other', `${TRAINING_ICON}<span class="tr-btn-label">Autre jeu</span>`);
+    other.id = 'trOther'; other.type = 'button'; other.setAttribute('aria-label', 'Choisir un autre jeu');
     other.addEventListener('click', once(() => openTraining()));
     $('#screenEnd .p-end-actions').append(other);
   }
-  other.hidden = false;
+  other.hidden = spin;
   $('#endHouse').hidden = true;
   endTarget = 'training-again'; endRevise = null;
   trainingAgain = token.session.list;
-  speak([content.positive[crystals % content.positive.length]]);
+  // the online ending: a fanfare, then « Bravo ! Tu as réuni les vingt cristaux ! » (« … Tourne la roue ! » with a spin)
+  sfx.fanfare();
+  const line = trainingLine(spin ? 'fin-roue' : 'fin') || trainingLine('fin');
+  setTimeout(() => { if (document.body.dataset.pscreen === 'screenEnd' && scr.classList.contains('tr-end')) speak([line || content.positive[crystals % content.positive.length]]); }, FAST ? 0 : 700);
 }
+/** A « roue des trésors » line (training.json `lines`), only once it is recorded: never a caption or device speech. */
+function trainingLine(name) {
+  const k = trainingData?.lines?.[name];
+  return k && (testOn || usableFiles().has(k)) ? k : null;
+}
+
+/* The online adventure inside the parcours scene (owner, 5 Dec; js/prototype/app.js answer(), ask(), progress()). */
+/** The HUD of a round: ten crystals of this world (the fifth ringed: the refuge) and one dot per world of the round
+ * (no text, no number: she counts the crystals); the world's button beside « Réécouter ». */
+function hudTraining() {
+  const box = $('#mStops'), adv = run.adv, worlds = Math.ceil(adv.total / PER_WORLD);
+  box.classList.add('tr-hud');
+  if (box.dataset.key !== 'roue') {
+    box.dataset.key = 'roue';
+    box.innerHTML = `<span class="tr-worlds">${'<i></i>'.repeat(worlds)}</span><span class="tr-gems">${Array.from({ length: PER_WORLD }, (_, i) => `<b class="gem${i === REFUGE - 1 ? ' refuge' : ''}"></b>`).join('')}</span>`;
+  }
+  const k = adv.inWorld;
+  box.querySelectorAll('.tr-gems .gem').forEach((g, i) => {
+    const on = i < k;
+    if (on && !g.classList.contains('on') && box.dataset.ready) { g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop'); }
+    g.classList.toggle('on', on);
+  });
+  box.querySelectorAll('.tr-worlds i').forEach((d, i) => { d.className = i < adv.world || adv.finished ? 'past' : i === adv.world ? 'cur' : ''; });
+  box.setAttribute('aria-label', `Monde ${adv.world + 1} sur ${worlds} : ${k} cristaux sur ${PER_WORLD}, refuge à ${REFUGE}`);
+  $('#mGems').textContent = adv.index;
+  box.dataset.ready = '1';
+  const busy = !!(run.walking || run.locked);
+  const theme = PAINTED_WORLDS.find(t => t.habitat === wantHabitat) || PAINTED_WORLDS[0];
+  const btn = $('#btnWorld');
+  btn.hidden = false; btn.disabled = busy;
+  if (btn.dataset.habitat !== theme.habitat) { btn.dataset.habitat = theme.habitat; btn.innerHTML = illustration(theme.icon, 'p-ico'); btn.style.setProperty('--world-sky', theme.sky); }
+  btn.setAttribute('aria-label', 'Choisir un monde. Monde actuel : ' + theme.name);
+  $('#pauseWorld').hidden = false; $('#pauseWorld').disabled = busy;
+}
+/** A new world arrived (the portal at ten crystals, or her choice): its music, its button. */
+function trainingBiome(b) {
+  ambience.habitat(b.habitat);
+  if (run?.adv) hud();
+}
+/** One answer of a round, as the online game grades it: right, Paillette walks one step (the crystal lands when she
+ * arrives; the tenth opens the portal to the next world); wrong, the door rattles and she goes back to the refuge or
+ * to the world's start, whose questions come again (the crystals lost come back as she answers them). A question
+ * missed twice shows its answer first (the parcours' « Regarde, c'est celui-là ») so a round never loops. */
+function trainingAnswer(step, value, button) {
+  const token = run, adv = run.adv, ok = check(step, value);
+  const r = adv.grade(ok);
+  if (!r) return false;
+  run.tries++;
+  // the parents' tracker counts every answer given with the sound (online: tracker.record at every answer)
+  if (!run.silent && !run.assisted) track(trackOf(run.session), 'record', ok);
+  tick();
+  run.locked = true; hud();
+  if (ok) {
+    button?.classList.add('ok');
+    ambience.right(step, run); world?.react('proud');
+    if (r.last) trainingDone(run);
+    const praise = content.positive[(adv.index + run.tries) % content.positive.length];
+    speak([praise]).then(() => wait(FAST ? 0 : 250)).then(whenRunning).then(() => trainingForward(token));
+    return true;
+  }
+  button?.classList.add('no');
+  setTimeout(() => button?.classList.remove('no'), 600);
+  world?.react('encouraging'); ambience.wrong(step, run);
+  const reveal = !r.firstMistake;
+  if (reveal) {
+    document.querySelectorAll('#pChoices .p-choice, [data-road-door]').forEach(b => { if (b.dataset.id === step.answer) b.classList.add('ok', 'shown'); });
+    run.handlers?.reveal?.();
+  }
+  const target = step.word?.a || step.sound;
+  const first = reveal ? speak([content.prompts.show, 300, ...[].concat(target || [])]) : wait(FAST ? 0 : world?.forked ? 900 : 500);
+  first.then(() => wait(FAST ? 0 : 250)).then(whenRunning).then(async () => {
+    if (!alive(token)) return;
+    if (r.checkpoint !== r.from) {
+      const line = trainingLine(r.checkpoint % PER_WORLD === REFUGE ? 'retour-refuge' : 'retour-debut');
+      const [, walked] = await Promise.all([line ? speak([line]) : null, trainingWalk(token, r.checkpoint, { returning: true })]);
+      if (!walked || !alive(token)) return;
+    }
+    adv.recover(); run.index = adv.index; run.crystals = adv.index;
+    run.locked = false; hud();
+    renderStep();
+  });
+  return false;
+}
+/** After a right answer (or a question passed because its voice file cannot load): one step on, the crystal lands,
+ * the refuge or the new world is said, then the next question or the ending. */
+async function trainingForward(token) {
+  const adv = run?.adv;
+  if (!adv || !alive(token) || !(await trainingWalk(token, adv.index + 1))) return;
+  adv.next(); run.index = adv.index; run.crystals = adv.index;
+  sfx.gem();
+  run.locked = false; hud();
+  if (adv.finished) return finishMission();
+  // the portal opened onto a new world, or the refuge is reached (online: « Refuge atteint ! »)
+  const line = adv.inWorld === 0 ? trainingLine('monde') : adv.inWorld === REFUGE ? trainingLine('refuge') : null;
+  if (line) { run.walking = true; hud(); await speak([line]); await whenRunning(); if (!alive(token)) return; run.walking = false; }
+  renderStep();
+}
+/** Paillette walks to crystal `to` (back to a checkpoint with `returning`), with the online game's comic beat of that
+ * crystal on the way; the tenth crystal's walk ends in the next world (js/meadow/world.js opens its portal). */
+async function trainingWalk(token, to, opts = {}) {
+  renderer.clear(); $('#btnHelp').hidden = true; panelState();
+  run.walking = true; sceneCalm(false); hud();
+  const gag = opts.returning ? null : gagFor(to, sceneHabitat || wantHabitat);
+  if (gag && !matchMedia('(prefers-reduced-motion: reduce)').matches) ambience.beat(gag);
+  // a world still loading (just chosen) is waited for by world.js itself, so her place on the road stays right
+  const moving = worldReady && world ? world.moveTo(to, opts) : wait(FAST ? 20 : 900);
+  // never stuck on a walk (a scene that cannot load): at most nine seconds, a new world's loading included
+  await Promise.race([moving, wait(FAST ? 60 : 9000)]);
+  await whenRunning();
+  if (!alive(token)) return false;
+  run.walking = false;
+  return true;
+}
+/* The world picker (online: the world's name → « Choisis ton monde », js/prototype/app.js openWorldPicker): the eleven
+ * painted worlds, the current one ticked. Changing world keeps the question, the crystals and the round; never during
+ * a walk or an answer's feedback. Her choice is kept (licorne.world-choice.v1) for the next rounds. */
+let pickerFromPause = false;
+function openWorldPicker() {
+  if (!run?.adv || document.body.dataset.pscreen !== 'screenMission' || run.walking || run.locked || noSound) { sfx.boing(); return; }
+  if (!paused) { setPaused(true); pausedAt = Date.now(); tick(); run.tickAt = null; stop(); world?.setPaused(true); ambience.pause(); }
+  const current = HABITAT_ID[wantHabitat] ?? 0;
+  const box = $('#worldChoices');
+  if (!box.children.length) {
+    for (const t of PAINTED_WORLDS) {
+      const b = el('button', 'p-world-option', `<span class="p-world-pic" aria-hidden="true">${illustration(t.icon, 'p-ico')}</span><b>${esc(t.name)}</b><i class="p-world-tick" aria-hidden="true">${icon('check')}</i>`);
+      b.type = 'button'; b.dataset.world = t.id; b.dataset.habitat = t.habitat; b.style.setProperty('--world-sky', t.sky);
+      b.addEventListener('click', () => chooseWorld(t.id));
+      box.append(b);
+    }
+  }
+  for (const b of box.children) b.setAttribute('aria-pressed', String(Number(b.dataset.world) === current));
+  openDialog($('#worldDialog'));
+  $('#worldDialog').scrollTop = 0;
+}
+function chooseWorld(id) {
+  const t = PAINTED_WORLDS.find(x => x.id === id);
+  if (!t || !run?.adv) return;
+  if (t.habitat !== wantHabitat) {
+    if (world && worldReady) world.setTheme(id); else mountWorld(t.habitat);
+    wantHabitat = t.habitat; run.theme = id;
+  }
+  worldMemory.choose(id);
+  hud();
+  $('#worldDialog').close();
+}
+/** The picker closes (its ▶, a world chosen, Escape): the round goes on, the question is heard again. */
+function closedWorldPicker() {
+  if (!paused || !run) return;
+  if (pickerFromPause) { pickerFromPause = false; }
+  setPaused(false);
+  run.tickAt = Date.now(); world?.setPaused(calm); ambience.resume();
+  if (run.shownAt) run.shownAt += Date.now() - pausedAt;
+  if (!run.locked) replay();
+}
+
 /** Any other ending (or the lists) takes the end card back to the missions' own layout. */
 function trainingEndOff() {
   $('#screenEnd')?.classList.remove('tr-end');
@@ -1805,7 +2005,9 @@ if (new URLSearchParams(location.search).has('debug')) {
     storiesApi,
     start(day) { store.update(p => { for (let d = 1; d < day; d++) if (!p.done[d]) p.done[d] = { at: Date.now(), placed: true }; p.current = null; p.settings.limit = 999; }); startMission(day); },
     revise(day, n) { startRevision(day, n); },
-    training(id, seed) { return id ? startTraining(id, seed) : openTraining(); }, get trainingData() { return trainingData; }, revision(day, n, seed = 1) { return buildRevision(content, day, n, store.profile, { seed }); },
+    training(id, seed) { return id ? startTraining(id, seed) : openTraining(); }, get trainingData() { return trainingData; },
+    round() { const a = run?.adv; return a ? { index: a.index, total: a.total, phase: a.phase, world: a.world, inWorld: a.inWorld, score: a.score, habitat: wantHabitat, scene: sceneHabitat, theme: world?.state?.().theme ?? null, walking: !!run.walking, locked: !!run.locked } : null; },
+    pickWorld(id) { openWorldPicker(); chooseWorld(id); }, worldMemory: () => ({ chosen: worldMemory.chosen, completed: worldMemory.completed, start: worldMemory.start }), revision(day, n, seed = 1) { return buildRevision(content, day, n, store.profile, { seed }); },
     green(day) { return isGreen(store.profile, day); },
     correct() {
       const step = run?.session.steps[run.index];

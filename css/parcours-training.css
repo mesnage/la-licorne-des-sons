@@ -1,4 +1,4 @@
-/* « Entraînement » (owner, 4 Dec): the list screen (js/parcours/training.js). The cards follow the workshops' tiles
+/* « La roue des trésors » (owner, 4–5 Dec; first « Entraînement »): the list screen (js/parcours/training.js). The cards follow the workshops' tiles
  * (css/parcours-map.css .p-workshop): pale tone, white disc with a drawn picture, the title in the display font.
  * The play itself uses the mission screen unchanged. Flat fills only (performance pass 19). */
 .p-training .p-sheet{padding-bottom:22px}
@@ -62,16 +62,77 @@
   .tr-group{margin:4px 4px 4px;font-size:13px}
   .tr-star{top:-8px;right:-4px;padding:1px 3px}.tr-star em{display:none}.tr-star svg{width:20px;height:20px}
 }
-/* the HUD of a round: three plain stops (design r2), not the mission's sun, book and horn */
-#mStops.tr-hud .stop-ico>svg{visibility:hidden}
-#mStops.tr-hud .stop-ico{position:relative}
-#mStops.tr-hud .stop-ico::before{content:"";position:absolute;inset:28%;border-radius:50%;background:#f59ab8;box-shadow:0 0 0 3px #fff}
+/* « La roue des trésors » (owner, 5 Dec): the online adventure's HUD. Ten crystals of this world (the fifth ringed: the
+ * refuge) and one dot per world of the round; no text, no number. Flat fills only. */
+#mStops.tr-hud{display:flex;align-items:center;justify-content:center;gap:10px}
+.tr-worlds{display:flex;flex-direction:column;gap:4px;flex:none}
+.tr-worlds i{display:block;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #d6c3da}
+.tr-worlds i.cur{background:#f59ab8;box-shadow:0 0 0 2px #c96b80}
+.tr-worlds i.past{background:#ffd25e;box-shadow:0 0 0 2px #e0a630}
+.parcours .p-hud .tr-gems{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;max-width:none}
+.parcours .p-hud .tr-gems .gem{width:13px;height:13px;margin:3px;flex:none}
+.parcours .p-hud .tr-gems .gem.refuge{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc94d}
+/* the mission screen of a round: the world's button sits beside « Réécouter », the HUD makes room for it */
+.p-mission-head .p-world-btn{margin-left:auto;background:var(--world-sky,#fffaf1)}
+.p-mission-head .p-world-btn .p-ico{width:36px;height:36px}
+.p-mission-head .p-world-btn:disabled{opacity:.55;cursor:default}
+.parcours #screenMission.tr-round .p-hud{right:148px}
+@media (max-width:560px){
+  .parcours .p-hud .tr-gems{gap:2px}
+  .parcours .p-hud .tr-gems .gem{width:9px;height:9px;margin:2px}
+  .parcours .p-hud .tr-gems .gem.refuge{box-shadow:0 0 0 2px #fff,0 0 0 4px #ffc94d}
+  .parcours #screenMission.tr-round .p-hud{left:74px;right:140px;padding:3px 6px}
+  #mStops.tr-hud{gap:6px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .parcours #screenMission.tr-round .p-hud{right:calc(50% + 8px)}
+}
+/* the pause's third button (a round only): the worlds */
+.p-pause-world{display:inline-grid;place-items:center;width:64px;height:64px;margin-left:14px;border-radius:50%;border:2px solid var(--edge,#e2d3b8);background:#fff;cursor:pointer;vertical-align:top}
+.p-pause-world[hidden]{display:none}
+.p-pause-world .p-ico{width:36px;height:36px}
+.p-pause-world:disabled{opacity:.5}
+/* the world picker: the eleven painted worlds as tiles of their sky with their picture (the name for the adult) */
+.p-world-dialog[open]{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(14px,env(safe-area-inset-top)) 14px 14px;background:#fffaf1;overflow:auto}
+.p-world-dialog::backdrop{background:#fffaf1}
+.p-world-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;width:min(820px,100%)}
+.p-world-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;padding:10px 6px 8px;border:0;border-radius:22px;
+  background:var(--world-sky,#fff4e6);box-shadow:0 4px 0 #0000001f;color:var(--plum,#5b3f73);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.p-world-option:active{transform:translateY(3px);box-shadow:0 1px 0 #0000001f}
+.p-world-pic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fffffff0}
+.p-world-pic .p-ico{width:44px;height:44px}
+.p-world-option b{font:600 13px/1.15 var(--display,inherit);max-width:100%;padding:2px 6px;border-radius:10px;background:#fffffff0}
+.p-world-option[data-habitat=moon] b{color:#3b2f5a}
+.p-world-tick{position:absolute;top:6px;right:6px;display:none;place-items:center;width:26px;height:26px;border-radius:50%;background:#3f9a5c;color:#fff;box-shadow:0 0 0 3px #fff}
+.p-world-tick .p-ico{width:16px;height:16px}
+.p-world-option[aria-pressed=true]{box-shadow:0 4px 0 #0000001f,0 0 0 4px #ffd25e}
+.p-world-option[aria-pressed=true] .p-world-tick{display:grid}
+.p-world-dialog .p-world-close{width:80px;height:80px;min-width:80px;min-height:80px;margin:0;flex:none}
+.p-world-dialog .p-world-close svg{width:40px;height:40px;margin-left:5px}
+@media (max-width:560px){
+  .p-world-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .p-world-option{min-height:92px;padding:8px 4px 6px;border-radius:18px}
+  .p-world-pic{width:48px;height:48px}.p-world-pic .p-ico{width:36px;height:36px}
+  .p-world-option b{font-size:11.5px;padding:1px 4px}
+}
+/* sideways phones: two rows of six beside the ▶ */
+@media (orientation:landscape) and (max-height:540px){
+  .p-world-dialog[open]{flex-direction:row;gap:12px;padding:10px 14px}
+  .p-world-choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .p-world-option{min-height:0;height:min(42dvh,150px);padding:6px 4px}
+  .p-world-pic{width:46px;height:46px}.p-world-pic .p-ico{width:34px;height:34px}
+  .p-world-option b{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.p-world-option:active{transform:none}}
 /* the end of a round (design r2): one centred column, the list done, « Encore » and « Autre liste » */
 /* (the mission's two-column card of the wider screens, css/parcours-map.css, uses !important: so does this) */
 #screenEnd.tr-end .p-end-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(480px,100%);padding:26px 22px 16px!important;row-gap:10px!important;text-align:center}
 #screenEnd.tr-end .p-end-card>*{grid-column:auto!important;grid-row:auto!important;margin-inline:auto}
 #screenEnd.tr-end .p-end-art{position:static!important;translate:none!important;width:150px!important;margin:0 auto}
 #screenEnd.tr-end h1{margin:0}
+/* the round's twenty crystals: two rows of ten (one per world) */
+#screenEnd.tr-end .p-end-gems{display:grid;grid-template-columns:repeat(10,auto);justify-content:center}
 #screenEnd.tr-end .p-end-gems,#screenEnd.tr-end .p-end-stones,#screenEnd.tr-end .p-end-actions{justify-content:center}
 .tr-done{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:40px;background:var(--tile-bg,#fff4e6);box-shadow:0 3px 0 var(--tile-edge,#e7d3b4)}
 .tr-done .tr-ico{width:52px;height:52px}.tr-done .tr-ico svg{width:34px;height:34px}.tr-done .tr-glyph{font-size:20px}
@@ -94,7 +155,7 @@
   #screenEnd.tr-end .p-end-gems{margin-bottom:4px}
 }
 @media (prefers-reduced-motion:reduce){.tr-card.pm-nope{animation:none}.tr-card:active{transform:none}}
-/* the home's three round buttons (Ma bibliothèque, Ma chambre, Entraînement): discs never squeezed, closer together
+/* the home's three round buttons (Ma bibliothèque, Ma chambre, La roue des trésors): discs never squeezed, closer together
  * on sideways phones where the labels sit beside them */
 .p-home-foot .p-foot-ico{flex:none}
 .p-home-foot{gap:clamp(14px,5vw,34px)}

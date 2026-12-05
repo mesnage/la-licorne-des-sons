@@ -4312,7 +4312,7 @@
 "PE:i:menu": "Choisis ton entraînement !",
 "PE:i:mot": "Trouve le mot…",
 "RW:bobo": "bobo",
-"PE:i:open": "On s’entraîne ! Écoute bien, et choisis la bonne réponse.",
+"PE:i:open": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
 "PI:fable_recap": "Tu te souviens de l'histoire ? Écoute ce qui s'est passé la dernière fois.",
 "RW:caca": "caca",
 "RW:dodu": "dodu",
@@ -4574,5 +4574,12 @@
 "PO:53fefe992c": "l'histoire de la girafe",
 "PO:8b03bd7a46": "le feu du renard",
 "PO:1dd57fbaf5": "il a mangé un piment",
-"PFE:100": "C'est toi qui as relevé le défi avec Paillette !"
+"PFE:100": "C'est toi qui as relevé le défi avec Paillette !",
+"PE:i:monde": "Youpi ! Un nouveau monde !",
+"PE:i:fin": "Bravo ! Tu as réuni les vingt cristaux !",
+"PE:i:fin-roue": "Bravo ! Tu as réuni les vingt cristaux ! Tourne la roue des trésors !",
+"PE:i:refuge": "Le refuge ! Tes cinq cristaux sont bien gardés.",
+"PE:i:retour-debut": "Oups ! On retourne au début de ce monde. On réessaie !",
+"PE:i:retour-refuge": "Oups ! On retourne au refuge. Tes cristaux sont gardés.",
+"PE:i:roue-menu": "La roue des trésors ! Choisis ton jeu."
 }

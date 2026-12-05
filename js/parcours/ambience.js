@@ -6,7 +6,7 @@ import { audio, setOutputs } from '../audio.js?v=review-16';
 import { createMusic, quietStep, audioSettings, motifIndex, motifMidi, midiHz } from './music.js';
 import { createSfx, rateLimiter } from './sfx.js';
 import { STOPS } from './session.js';
-import { nextGag, gagById, REDUCED_CUES, REACTION_SOUND } from '../meadow/gags.js?v=monde-21';
+import { nextGag, gagById, fitsHabitat, REDUCED_CUES, REACTION_SOUND } from '../meadow/gags.js?v=monde-21';
 
 export const music = createMusic({ context: () => audio() });
 export const fx = createSfx({ context: () => audio(), out: () => music.buses()?.fx ?? null, enabled: () => settings.effects });
@@ -93,6 +93,8 @@ export const ambience = {
     if (!current || current.run !== run || !step) return;
     if (current.stop !== step.stop) {
       current.stop = step.stop;
+      // « La roue des trésors » walks one step per crystal: no lantern post (its crystals are in the HUD)
+      if (run.session?.kind === 'TRAINING') { current.total = 0; current.lit = 0; music.silence(quietStep(step)); return; }
       const L = stopLanterns(run.session.steps, step.stop, run.index, current.done);
       deps.world()?.lanterns?.(L.total, L.lit, Math.max(0, STOPS.indexOf(step.stop)));
       current.lit = L.lit; current.total = L.total;
@@ -123,7 +125,7 @@ export const ambience = {
   /** The answer was shown after two tries: the item is done, so its lantern lights too (effort counts). */
   shown(step, run) { this.solved(step, run, 700); },
   solved(step, run, delay) {
-    if (!current || current.run !== run || !step?.scored || current.done.has(step.id) || step.stop !== current.stop) return;
+    if (!current || current.run !== run || !step?.scored || !current.total || current.done.has(step.id) || step.stop !== current.stop) return;
     current.done.add(step.id);
     const n = Math.min(current.total, (current.lit || 0) + 1), total = current.total;
     current.lit = n;
@@ -133,6 +135,22 @@ export const ambience = {
       sound(['sfx', 'lantern'], 0.05);
       fx.note(midiHz(motifMidi(current.habitat, motifIndex(n, total))), 0.12);
     });
+  },
+  /** « La roue des trésors »: a walk's comic beat (training.js gagFor, the online schedule), with its sounds; never
+   * written into her profile (the missions' rotation of beats stays theirs). */
+  beat(id) {
+    const g = gagById(id);
+    if (!deps || !current || !g || !fitsHabitat(g, current.habitat)) return false;
+    const shown = deps.world()?.gag?.(id), cues = shown ? g.cues : REDUCED_CUES;
+    for (const [t, kind, name] of cues) later(t * 1000, () => { if (!deps.talking()) sound([kind, name]); });
+    stats.gags.push(id);
+    return !!shown;
+  },
+  /** The world changed during a round (portal, picker): its own music. */
+  habitat(h) {
+    if (!current || !h || current.habitat === h) return;
+    current.habitat = h;
+    music.start(h, { layers: 0 });
   },
   pause() { clearLater(); fx.stopAll(); music.pause(); },
   resume() { music.resume(); },

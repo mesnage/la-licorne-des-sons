@@ -1,5 +1,9 @@
-"""« Entraînement » in a real browser: home → the round button next to « Ma chambre » → the list screen → one list of
-each kind played to the end → back, at 390×844, 844×390 and 1024×768, MP3s answered with silence.
+"""« La roue des trésors » (first « Entraînement ») in a real browser: home → the round button next to « Ma chambre » →
+the list screen → one list of each kind played to the end → back, at 390×844, 844×390 and 1024×768, MP3s answered
+with silence. Then, at each size, a round as the online adventure (owner, 5 Dec): twenty crystals, the HUD's ten
+crystals and refuge, a mistake back to the refuge (twice: the answer shown), the portal to the next world at ten, the
+world picker mid-round (and from the pause), disabled during walks, the choice kept, the family wheel at the end
+(one spin a round, never the missions' daily one; a mission's pending ending untouched), « Encore » in the chosen world.
 
     python3 tools/parcours/training_browser.py [--url http://localhost:8080/parcours.html] [--browser-path CHROME] [--shots DIR]
 
@@ -68,13 +72,13 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
     wait_screen(pg, 'screenMission')
     pg.wait_for_function(f"{P}.run && {P}.run.session.kind === 'TRAINING' && !{P}.run.walking && document.querySelector('#pChoices').children.length > 0", timeout=20000)
     s = pg.evaluate(f"() => {{ const s = {P}.run.session; return {{ n: s.steps.length, list: s.list, stops: [...new Set(s.steps.map(x => x.stop))], fmts: [...new Set(s.steps.map(x => x.fmt))] }}; }}")
-    if s['list'] != lid or not 10 <= s['n'] <= 15:
+    if s['list'] != lid or s['n'] != 20:
         fail(f'{tag} {lid}: session {s}')
     pg.wait_for_timeout(700)
     pg.screenshot(path=f'{args.shots}/{tag}-{lid}-q1.png')
-    hud = pg.evaluate("() => document.querySelectorAll('#mStops .stop').length")
-    if hud != 3:
-        fail(f'{tag} {lid}: {hud} HUD groups (3 expected)')
+    hud = pg.evaluate("() => ({ gems: document.querySelectorAll('#mStops .tr-gems .gem').length, refuge: [...document.querySelectorAll('#mStops .tr-gems .gem')].findIndex(g => g.classList.contains('refuge')), worlds: document.querySelectorAll('#mStops .tr-worlds i').length, btn: !document.querySelector('#btnWorld').hidden })")
+    if hud != {'gems': 10, 'refuge': 4, 'worlds': 2, 'btn': True}:
+        fail(f'{tag} {lid}: HUD {hud}')
     n, shots, wrong_done = 0, set(), False
     for _ in range(400):
         scr = pg.evaluate('document.body.dataset.pscreen')
@@ -97,6 +101,7 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
             pg.evaluate(f'() => {P}.wrong()')
             pg.wait_for_timeout(900)
             pg.screenshot(path=f'{args.shots}/{tag}-{lid}-wrong.png')
+            continue
         if real_taps and st['fmt'] in ('F1', 'F4'):
             # a real tap on the right door (or card) the child would touch
             loc = pg.locator(f'[data-id="{st["answer"]}"]').first
@@ -119,11 +124,180 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
         centred: Math.abs((t.left + t.right) / 2 - (card.left + card.right) / 2) < 6, gems: document.querySelectorAll('#endCrystals .p-end-gem').length,
         inView: [...document.querySelectorAll('#endNext, #trOther')].every(b => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; }) }; }""")
     title = pg.evaluate(f"() => {P}.trainingData.lists.find(l => l.id === '{lid}').title")
-    if end['spin'] or end['revise'] or end['chest'] or end['house'] or end['next'] != 'Encore : la même liste' or not end['other'] or end['done'] != title or not end['tick'] or not end['centred'] or not end['inView']:
+    if end['spin'] or end['revise'] or end['chest'] or end['house'] or end['next'] != 'Encore : la même liste' or not end['other'] or end['done'] != title or not end['tick'] or not end['centred'] or not end['inView'] or end['gems'] != 20:
         fail(f'{tag} {lid}: ending {end}')
     pg.locator('#trOther').click()
     wait_screen(pg, 'screenTraining')
     return n, end['gems']
+
+
+def roue_ready(pg, ms=60000):
+    pg.wait_for_function(f"() => {{ const r = {P}.run; return document.body.dataset.pscreen === 'screenEnd' || (r && r.adv && !r.walking && !r.locked && document.querySelector('#pChoices').children.length > 0); }}", timeout=ms)
+
+
+def roue(b, size):
+    W, H = map(int, size.split('x'))
+    tag = 'roue-' + size
+    reduced = W != 1024
+    ctx = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, is_mobile=W < 900, has_touch=True, reduced_motion='reduce' if reduced else 'no-preference')
+    ctx.route('**/*', route)
+    ctx.add_init_script("window.__tts = 0; if (window.speechSynthesis) speechSynthesis.speak = () => { window.__tts++ }; window.__heard = [];")
+    pg = ctx.new_page()
+    errors = []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.on('console', lambda m: errors.append('console: ' + m.text) if m.type == 'error' else None)
+    pg.goto(URL + '?debug&voiced', wait_until='domcontentloaded')
+    pg.evaluate('() => localStorage.clear()')
+    pg.reload(wait_until='domcontentloaded')
+    pg.wait_for_selector('#setupStart:visible', timeout=30000)
+    pg.locator('#setupStart').click()
+    wait_screen(pg, 'screenHome')
+    # the parents turned the family wheel on; a mission's ending with its spin is waiting (it must stay untouched)
+    pg.evaluate(f"""() => {P}.store.update(p => {{ for (let d = 1; d <= 30; d++) p.done[d] = {{ at: Date.now() - 864e5 * (40 - d), firstOk: 4, scored: 5 }};
+      p.welcomed = true; p.demoDone = true; p.helpHinted = true; p.settings.wheel = true; p.wheelDay = 'x';
+      p.pendingEnd = {{ title: 'Bravo !', sticker: true, chest: null, spin: true, day: 30, crystals: 9 }}; }})""")
+    before = json.loads(path_state(pg))
+    rw0 = json.loads(pg.evaluate("() => localStorage.getItem('licorne.rewards.v1') || 'null'") or 'null')
+    # (the home now shows that pending ending first, as it should: the lists are opened directly)
+    pg.evaluate(f'() => {P}.training()')
+    wait_screen(pg, 'screenTraining')
+    pg.wait_for_selector('.tr-card')
+    title = pg.evaluate("() => document.querySelector('#trainingTitle').textContent.trim()")
+    label = pg.evaluate("() => document.querySelector('#btnTraining').textContent.trim()")
+    if title != 'La roue des trésors' or label != 'La roue des trésors':
+        fail(f'{tag}: the name {title!r} / {label!r}')
+    pg.locator('.tr-card[data-list="voyelles"]').click()
+    wait_screen(pg, 'screenMission')
+    roue_ready(pg)
+    st = pg.evaluate(f'() => {P}.round()')
+    start = st['habitat']
+    if st['index'] != 0 or st['total'] != 20 or start != 'meadow':
+        fail(f'{tag}: round start {st}')
+    snap = lambda: pg.evaluate(f"""() => ({{ r: {P}.round(), lit: document.querySelectorAll('#mStops .tr-gems .gem.on').length, btn: !document.querySelector('#btnWorld').hidden,
+      off: document.querySelector('#btnWorld').disabled, step: {P}.step()?.id, picker: document.querySelector('#worldDialog').open, paused: {P}.paused }})""")
+
+    def right(n=1):
+        for _ in range(n):
+            roue_ready(pg)
+            i = pg.evaluate(f'() => {P}.round().index')
+            pg.evaluate(f'() => {P}.correct()')
+            pg.wait_for_function(f"() => !{P}.run || {P}.round().index !== {i} || document.body.dataset.pscreen === 'screenEnd'", timeout=60000)
+    right(7)
+    roue_ready(pg)
+    s7 = snap()
+    if s7['r']['index'] != 7 or s7['lit'] != 7 or not s7['btn'] or s7['off']:
+        fail(f'{tag}: after seven right answers {s7}')
+    # a mistake after the refuge: back to the refuge (5), the world's button disabled on the way
+    pg.evaluate(f'() => {P}.wrong()')
+    pg.wait_for_timeout(300)
+    walking = snap()
+    pg.wait_for_timeout(500)
+    pg.screenshot(path=f'{args.shots}/{tag}-back-to-refuge.png')
+    if not walking['off']:
+        fail(f'{tag}: the world button stays active during the mistake {walking}')
+    pg.locator('#btnWorld').click(force=True)
+    if pg.evaluate("() => document.querySelector('#worldDialog').open"):
+        fail(f'{tag}: the picker opened during a walk')
+    roue_ready(pg)
+    s5 = snap()
+    if s5['r']['index'] != 5 or s5['lit'] != 5:
+        fail(f'{tag}: a mistake at 7 should go back to the refuge {s5}')
+    # the same question missed twice: its answer is shown before going back (it stays at the refuge)
+    pg.evaluate(f'() => {P}.wrong()')
+    roue_ready(pg)
+    pg.evaluate(f'() => {P}.wrong()')
+    pg.wait_for_timeout(250)
+    shown = pg.evaluate("() => document.querySelectorAll('.shown').length")
+    if not shown:
+        fail(f'{tag}: a question missed twice does not show its answer')
+    roue_ready(pg)
+    if pg.evaluate(f'() => {P}.round().index') != 5:
+        fail(f'{tag}: a mistake on the refuge question stays at the refuge')
+    right(5)  # 5 → 10: the portal to the next world
+    roue_ready(pg)
+    s10 = snap()
+    pg.wait_for_timeout(400)
+    pg.screenshot(path=f'{args.shots}/{tag}-world2.png')
+    if s10['r']['index'] != 10 or s10['r']['habitat'] == start or s10['r']['habitat'] != s10['r']['scene'] or s10['r']['theme'] != 1 or s10['lit'] != 0 or s10['r']['world'] != 1:
+        fail(f'{tag}: the portal at ten crystals {s10}')
+    right(2)
+    roue_ready(pg)
+    s12 = snap()
+    # the picker mid-round: the round pauses; a new world keeps the question and the crystals
+    pg.locator('#btnWorld').click()
+    pg.wait_for_function("() => document.querySelector('#worldDialog').open")
+    pg.wait_for_timeout(300)
+    pg.screenshot(path=f'{args.shots}/{tag}-picker.png')
+    pk = pg.evaluate(f"""() => ({{ n: document.querySelectorAll('#worldChoices .p-world-option').length, cur: [...document.querySelectorAll('#worldChoices [aria-pressed=true]')].map(b => b.dataset.habitat),
+      paused: {P}.paused, inView: [...document.querySelectorAll('#worldChoices .p-world-option, #worldClose')].every(b => {{ const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; }}) }})""")
+    if pk['n'] != 11 or pk['cur'] != [s12['r']['habitat']] or not pk['paused'] or not pk['inView']:
+        fail(f'{tag}: the picker {pk}')
+    pg.locator('.p-world-option[data-habitat="peluches"]').click()
+    pg.wait_for_function("() => !document.querySelector('#worldDialog').open")
+    pg.wait_for_function(f"() => {P}.round().scene === 'peluches'", timeout=20000)
+    roue_ready(pg)
+    pg.wait_for_timeout(600)
+    pg.screenshot(path=f'{args.shots}/{tag}-peluches.png')
+    sp = snap()
+    if sp['r']['index'] != 12 or sp['step'] != s12['step'] or sp['lit'] != 2 or sp['paused'] or sp['r']['habitat'] != 'peluches' or pg.evaluate("() => localStorage.getItem('licorne.world-choice.v1')") != '10':
+        fail(f'{tag}: after choosing a world {sp}')
+    doors = pg.evaluate("() => document.querySelectorAll('[data-road-door]').length")
+    if W != 844 and doors != 3:
+        fail(f'{tag}: {doors} doors after the world change')
+    # from the pause: its world button opens the picker; ▶ goes back to the same question
+    pg.locator('#btnPause').click()
+    pg.wait_for_function("() => document.querySelector('#pauseDialog').open")
+    if pg.evaluate("() => document.querySelector('#pauseWorld').hidden"):
+        fail(f'{tag}: no world button in the pause')
+    pg.screenshot(path=f'{args.shots}/{tag}-pause.png')
+    pg.locator('#pauseWorld').click()
+    pg.wait_for_function("() => document.querySelector('#worldDialog').open && !document.querySelector('#pauseDialog').open")
+    pg.locator('#worldClose').click()
+    pg.wait_for_function(f"() => !document.querySelector('#worldDialog').open && !{P}.paused")
+    if snap()['step'] != s12['step']:
+        fail(f'{tag}: the pause\'s picker changed the question')
+    right(8)
+    wait_screen(pg, 'screenEnd')
+    pg.wait_for_timeout(1500)
+    pg.screenshot(path=f'{args.shots}/{tag}-end.png')
+    end = pg.evaluate("""() => { const v = s => { const n = document.querySelector(s); return !!n && !n.hidden && n.getBoundingClientRect().width > 0; };
+      return { spin: v('#endSpin'), next: v('#endNext'), other: v('#trOther'), house: v('#endHouse'), gems: document.querySelectorAll('#endCrystals .p-end-gem').length,
+        habitat: document.querySelector('#screenEnd').dataset.habitat }; }""")
+    if end != {'spin': True, 'next': False, 'other': False, 'house': False, 'gems': 20, 'habitat': 'peluches'}:
+        fail(f'{tag}: the ending with a spin {end}')
+    pg.locator('#endSpin').click()
+    pg.wait_for_function("() => !document.querySelector('#wheelClose').hidden", timeout=15000)
+    pg.wait_for_timeout(500)
+    pg.screenshot(path=f'{args.shots}/{tag}-wheel.png')
+    pg.locator('#wheelClose').click()
+    pg.wait_for_timeout(500)
+    pg.screenshot(path=f'{args.shots}/{tag}-end-after.png')
+    after_spin = pg.evaluate("""() => { const v = s => { const n = document.querySelector(s); return !!n && !n.hidden && n.getBoundingClientRect().width > 0; };
+      return { next: v('#endNext'), other: v('#trOther'), house: v('#endHouse') }; }""")
+    if after_spin != {'next': True, 'other': True, 'house': False}:
+        fail(f'{tag}: after the spin {after_spin}')
+    rw = json.loads(pg.evaluate("() => localStorage.getItem('licorne.rewards.v1')"))
+    if sum(rw['counts']) - (sum(rw0['counts']) if rw0 else 0) != 1 or rw['pending'] != (rw0['pending'] if rw0 else 0):
+        fail(f'{tag}: one spin, one prize {rw0} → {rw}')
+    after = json.loads(path_state(pg))
+    for k in ('rewards', 'rewardsTest'):
+        before.pop(k, None); after.pop(k, None)
+    if after != before:
+        fail(f'{tag}: the path changed (pending ending, wheel day…)\n  before {before}\n  after  {after}')
+    # « Encore »: the same list again, in the world she chose
+    pg.locator('#endNext').click()
+    wait_screen(pg, 'screenMission')
+    roue_ready(pg)
+    again = pg.evaluate(f'() => {P}.round()')
+    if again['index'] != 0 or again['habitat'] != 'peluches':
+        fail(f'{tag}: « Encore » {again}')
+    heard = pg.evaluate('() => window.__heard')
+    if pg.evaluate('window.__tts'):
+        fail(f'{tag}: device speech used')
+    report[tag] = {'portal': s10['r']['habitat'], 'prize': rw['counts'], 'heard': len(heard), 'adventure': pg.evaluate("() => localStorage.getItem('licorne.adventure.v1')")}
+    if errors:
+        fail(f'{tag}: page errors {errors[:5]}')
+    ctx.close()
 
 
 with sync_playwright() as p:
@@ -280,7 +454,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('.tr-card')
     pg.locator('.tr-card[data-list="voyelles"]').click()
     wait_screen(pg, 'screenMission')
-    for _ in range(200):
+    for _ in range(1500):
         r = pg.evaluate(f"() => {{ const r = {P}.run; return r ? {{ i: r.index, n: r.session.steps.length, ok: !r.locked && !r.walking && document.querySelector('#pChoices').children.length > 0 }} : null; }}")
         if r and r['ok']:
             if r['i'] == r['n'] - 1:
@@ -329,6 +503,9 @@ with sync_playwright() as p:
     if errors:
         fail(f'real-speed errors {errors[:3]}')
     ctx.close()
+    # « La roue des trésors » as the online adventure, at each size (normal motion at 1024, reduced elsewhere: faster)
+    for size in args.sizes.split(','):
+        roue(b, size)
     # adults' test mode (?tout): own progress, nothing in the parents' tracker, own variety history
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     ctx.route('**/*', route)

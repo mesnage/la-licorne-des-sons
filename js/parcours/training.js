@@ -1,23 +1,31 @@
-/* « Entraînement » (owner's request, 4 Dec): free practice lists next to « Ma chambre », open from the start and
- * independent of the 100 missions. The exercises are those of the live game (the voice says a letter, a sound or a
- * word; the child picks one of three doors), played inside the parcours: its painted scene, doors, HUD and feedback,
- * with the parcours' own step formats (F1 « listen, find it written », F4 « read, touch the picture », F5 « read, touch
- * the voice that says it »).
+/* « La roue des trésors » (owner, 4–5 Dec; first called « Entraînement »): free practice lists next to « Ma chambre »,
+ * open from the start and independent of the 100 missions. The exercises are those of the live game (the voice says a
+ * letter, a sound or a word; the child picks one of three doors), played inside the parcours: its painted scene, doors
+ * and feedback, with the parcours' own step formats (F1 « listen, find it written », F4 « read, touch the picture », F5
+ * « read, touch the voice that says it »).
+ *
+ * Owner, 5 Dec: a round is the online game's adventure (js/prototype/app.js, model.js AdventureSession): twenty
+ * questions, Paillette walks one step at every right answer, ten crystals a world and then the portal to the next
+ * world, a refuge at five; a mistake takes her back to the refuge or to the world's start, and the questions from there
+ * are asked again. Every finished round earns one spin of the family wheel (when the parents turned it on). The world
+ * can be chosen and changed during the round (the online game's world picker and its saved choice).
  *
  * The lists come from content/parcours/training.json (tools/parcours/training_build.py, checked with segment.py).
  * Everything is said by Guillaume; letters and syllables inside a full sentence (« Trouve la lettre, M ! »).
- * A training session never changes the path: no mastery evidence, no mission, revision, stone or chest; its answers
- * go to the parents' tracker under « entrainement:<list> » only, and it earns crystals but no spin of the wheel.
+ * A round never changes the path: no mastery evidence, no mission, revision, stone or chest; its answers go to the
+ * parents' tracker under « entrainement:<list> » only (the id kept from the first name, so earlier counts stay).
  *
- * buildTraining() is pure and deterministic for (list, seed, history) (tools/parcours/training.test.mjs).
+ * buildTraining() and createRound() are pure and deterministic (tools/parcours/training.test.mjs).
  * The card rules of the main game hold on every question: never two cards with the same sound, never two « e »
  * family cards, no two close sounds side by side (p/b, f/v, i/u…), a wrong card is never a letter or sound of the
  * target's word, and a wrong word is never inside the target (or the target inside it). */
 import { rng, shuffle } from './rng.js';
 
 export const TRAINING_URL = 'content/parcours/training.json';
-/** Three small groups of questions (HUD stops), so a session has two short walks, like a revision. */
-export const TRAINING_STOPS = ['warm', 'read', 'mystery'];
+/** The section's name (owner, 5 Dec), on the home button, its screen, the parents' tracker and the labels. */
+export const TRAINING_NAME = 'La roue des trésors';
+/** One stop: a round walks one step per right answer (the online adventure), never between groups of questions. */
+export const TRAINING_STOPS = ['warm'];
 export const HISTORY_KEY = 'licorne.entrainement.v1';
 
 // sounds a five-year-old may confuse (revision.js): never on two doors of the same question
@@ -202,8 +210,11 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
     if (ra !== rb) return rb - ra;
     return ra ? times(a) - times(b) : (a.day ?? 0) - (b.day ?? 0) || times(a) - times(b);
   });
-  // a letter at most twice (a few readable consonants still fill a round)
-  const groups = new Set(list.items.map(x => x.g ?? itemId(x))).size, most = Math.max(2, Math.ceil(n / groups));
+  // a letter at most twice (a few readable consonants still fill a round); twenty questions on three readable nasal
+  // spellings may take one up to four times, so half the round stays something she can read
+  const groups = new Set(list.items.map(x => x.g ?? itemId(x))).size;
+  const readGroups = new Set(list.items.filter(x => readable(x, reached)).map(x => x.g ?? itemId(x))).size;
+  const most = Math.max(2, Math.ceil(n / groups), Math.min(4, Math.ceil(n / 2 / Math.max(1, readGroups))));
   const per = new Map(), chosen = [];
   for (const it of ranked) {
     if (chosen.length >= n) break;
@@ -220,6 +231,14 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
   const bad = o => o.some((x, i) => i && x.g && x.g === o[i - 1].g) || notFirst.has(o[0]?.t);
   let order = arrange();
   for (let tries = 0; tries < 30 && bad(order); tries++) order = arrange();
+  // twenty questions on seven vowels: still the same letter twice in a row? swap in a later one of the same kind
+  // (readable with readable, « listen and find » with its own), so the readable-first order holds
+  for (let i = 1; i < order.length; i++) {
+    if (!order[i].g || order[i].g !== order[i - 1].g) continue;
+    const r = readable(order[i], reached);
+    const j = order.findIndex((x, k) => k > i && readable(x, reached) === r && x.g !== order[i - 1].g && (k + 1 >= order.length || order[k + 1].g !== order[i].g) && (k - 1 === i || order[k - 1].g !== order[i].g));
+    if (j > 0) [order[i], order[j]] = [order[j], order[i]];
+  }
   if (notFirst.has(order[0]?.t)) { const j = order.findIndex(x => !notFirst.has(x.t)); if (j > 0) [order[0], order[j]] = [order[j], order[0]]; }
   const formats = shuffle(['F1', 'F4', 'F5'], R);
   const steps = [];
@@ -229,10 +248,9 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
   });
   // the first question of each format says how it works (the parcours' own instructions for F4 and F5)
   const met = new Set();
-  const per3 = Math.ceil(steps.length / TRAINING_STOPS.length);
   return {
     day: 0, seed, kind: 'TRAINING', list: list.id, title: list.title, opening: data.opening,
-    steps: steps.map((s, i) => { const intro = !met.has(s.prompt); met.add(s.prompt); return { ...s, intro, stop: TRAINING_STOPS[Math.min(TRAINING_STOPS.length - 1, Math.floor(i / per3))], id: `T${list.id}-${i}`, scored: true }; })
+    steps: steps.map((s, i) => { const intro = !met.has(s.prompt); met.add(s.prompt); return { ...s, intro, stop: TRAINING_STOPS[0], id: `T${list.id}-${i}`, scored: true }; })
   };
 }
 /** Every clip a list may say (its items, the words of its doors, its lines). */
@@ -252,13 +270,14 @@ export function trainingVoiced(data, listId, usable) {
   const ok = list.items.filter(it => [...itemKeys(it)].every(usable)).length;
   return ok >= Math.min(list.items.length, Math.max(data.session || 12, 12));
 }
-/** The parents' tracker line of a list (« Entraînement · Voyelles »): never a mission's or a revision's. */
+/** The parents' tracker line of a list (« La roue des trésors · Lettres · Voyelles »): never a mission's or a revision's.
+ * Its id keeps the first name (« entrainement:<list> »), so the counts kept before the new name stay on the same line. */
 export function trainingTrack(data, session) {
   const list = listOf(data, session?.list);
   const group = data?.groups?.find(g => g.id === list?.group);
   const gt = group?.title.replace(/^(Les|La|Le) /, '');
   const label = list && group && gt !== list.title ? `${gt[0].toUpperCase() + gt.slice(1)} · ${list.title}` : list?.title || session?.list;
-  return { id: 'entrainement:' + session?.list, info: { label: 'Entraînement · ' + label, category: 'path' } };
+  return { id: 'entrainement:' + session?.list, info: { label: TRAINING_NAME + ' · ' + label, category: 'path' } };
 }
 
 /* ---------- what she met (variety from one session to the next), kept apart from her path ---------- */
@@ -277,11 +296,12 @@ export function createHistory(storage, key = HISTORY_KEY) {
 export const sessionItems = session => session.steps.map(s => s.options.find(o => o.id === s.answer)?.item).filter(Boolean);
 
 /* ---------- the screen ---------- */
-/** The round button's picture: a target with a star (drawn, flat fills like js/parcours/icons.js). */
-export const TRAINING_ICON = '<svg class="p-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
-  + '<circle cx="32" cy="34" r="24" fill="#fff" stroke="#c96b80" stroke-width="3"/><circle cx="32" cy="34" r="17" fill="#f59ab8"/>'
-  + '<circle cx="32" cy="34" r="10" fill="#fff"/><circle cx="32" cy="34" r="4.5" fill="#f59ab8"/>'
-  + '<path d="m46 4 3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.4 7.6-1.1Z" fill="#ffd25e" stroke="#e0a630" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+/** The round button's picture (« La roue des trésors »): a pastel wheel with a crystal on its hub and its pointer
+ * (drawn, flat fills like js/parcours/icons.js). */
+export const TRAINING_ICON = '<svg class="p-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="35" r="26" fill="#fff" stroke="#c96b80" stroke-width="3"/>'
+  + ['#f59ab8', '#ffd25e', '#8cc0e8', '#a6dcb6', '#c9a2ef', '#f7b27a', '#f59ab8', '#8cc0e8'].map((c, i) => { const a = i * Math.PI / 4, b = (i + 1) * Math.PI / 4, p = t => `${(32 + 22.5 * Math.sin(t)).toFixed(1)} ${(35 - 22.5 * Math.cos(t)).toFixed(1)}`; return `<path d="M32 35L${p(a)}A22.5 22.5 0 0 1 ${p(b)}Z" fill="${c}"/>`; }).join('')
+  + '<circle cx="32" cy="35" r="9.5" fill="#fff" stroke="#c96b80" stroke-width="2"/><path d="M32 28.5l5 6.5-5 7-5-7Z" fill="#b98ad6" stroke="#7d5a99" stroke-width="1.4" stroke-linejoin="round"/>'
+  + '<path d="M32 3.5l6.5 9.5h-13Z" fill="#5b3f73"/></svg>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /** The picture of a list: its content itself in the white disc (design r2: « a é », « b m », « ma », « on », « cha » +
  * a pale « t »), or one, two, three small stacked books for the three levels of words (drawn, flat fills). */
@@ -326,4 +346,61 @@ export function renderTrainingScreen(box, data, { locked = () => false, onPick, 
       grid.append(b);
     }
   }
+}
+
+/* ---------- the online adventure (owner, 5 Dec): js/prototype/model.js AdventureSession, checkpointFor, gagFor ---------- */
+/** Twenty questions, ten crystals a world, a refuge at five (the online game's phonics modes). */
+export const ROUND = 20, PER_WORLD = 10, REFUGE = 5;
+/** Where a mistake takes her back: the refuge (5, 15) or the start of the world (0, 10). */
+export const checkpointFor = n => Math.floor(Math.max(0, Math.floor(n)) / REFUGE) * REFUGE;
+/** One round as the online adventure plays it. `index` is both the question on screen and her crystals so far (she
+ * walks one step per right answer). grade(ok) → a right answer {correct, firstTry, firstCompletion, last} (then next()),
+ * or a mistake {correct: false, firstMistake, checkpoint, from} (then recover(): back to the checkpoint, its questions
+ * asked again). A question replayed after a mistake never counts twice (`score`: right at the first try, once). */
+export function createRound(total = ROUND) {
+  const mistakes = new Set(), credited = new Set();
+  let index = 0, phase = total > 0 ? 'question' : 'finished', back = null, score = 0;
+  return {
+    get index() { return index; }, get total() { return total; }, get phase() { return phase; }, get score() { return score; },
+    get finished() { return phase === 'finished'; }, get checkpoint() { return back; },
+    /** The world of the round she is in (0, 1) and her crystals in it (0–10). */
+    get world() { return Math.min(Math.ceil(total / PER_WORLD) - 1, Math.floor(index / PER_WORLD)); },
+    get inWorld() { return index >= total ? Math.min(PER_WORLD, total - Math.floor((total - 1) / PER_WORLD) * PER_WORLD) : index % PER_WORLD; },
+    missed: i => mistakes.has(i),
+    grade(ok) {
+      if (phase !== 'question') return null;
+      if (!ok) {
+        const firstMistake = !mistakes.has(index);
+        mistakes.add(index); back = checkpointFor(index); phase = 'returning';
+        return { correct: false, firstMistake, checkpoint: back, from: index };
+      }
+      const firstCompletion = !credited.has(index), firstTry = !mistakes.has(index);
+      if (firstCompletion && firstTry) score++;
+      credited.add(index); phase = 'feedback';
+      return { correct: true, firstTry, firstCompletion, last: index === total - 1 };
+    },
+    next() { if (phase !== 'feedback') return false; index++; phase = index >= total ? 'finished' : 'question'; return true; },
+    recover() { if (phase !== 'returning') return false; index = back; back = null; phase = 'question'; return true; }
+  };
+}
+/** The comic beat of a walk (online gagFor, with the parcours' beats of js/meadow/gags.js): a colored prout, the
+ * rainbow, the habitat's own beat at the sixth crystal, the trampoline and the magic hat; null on the other walks. */
+export function gagFor(crystal, habitat) {
+  if (crystal % 10 === 6 && habitat) return { meadow: 'butterfly', forest: 'crown', jungle: 'crown', beach: 'splash', ice: 'bubble', clouds: 'bubble', moon: 'moonhop', prehistoric: 'boing', desert: 'butterfly', fairy: 'bubble', peluches: 'boing' }[habitat] || null;
+  return [null, 'prout', null, 'rainbow', null, null, 'boing', null, 'hat', null][(crystal - 1 + 10) % 10] || null;
+}
+/** The painted world chosen in the picker (shared with the online game: licorne.world-choice.v1) and the worlds
+ * completed (licorne.adventure.v1, which gives the next starting world when none was chosen), like the online game. */
+export const WORLD_CHOICE_KEY = 'licorne.world-choice.v1', JOURNEY_KEY = 'licorne.adventure.v1';
+export function createWorldMemory(storage, { worlds = 11, suffix = '' } = {}) {
+  const get = k => { try { return JSON.parse(storage?.getItem(k + suffix) ?? 'null'); } catch (e) { return null; } };
+  const set = (k, v) => { try { storage?.setItem(k + suffix, JSON.stringify(v)); } catch (e) { /* the choice is only a preference */ } };
+  return {
+    get chosen() { const v = get(WORLD_CHOICE_KEY); return Number.isInteger(v) && v >= 0 && v < worlds ? v : null; },
+    get completed() { const v = get(JOURNEY_KEY); return Number.isSafeInteger(v?.worldsCompleted) && v.worldsCompleted >= 0 ? v.worldsCompleted : 0; },
+    /** The world a round starts in: her choice, else the next one after the worlds already crossed. */
+    get start() { return this.chosen ?? this.completed % worlds; },
+    choose(id) { if (Number.isInteger(id) && id >= 0 && id < worlds) set(WORLD_CHOICE_KEY, id); },
+    complete(n) { set(JOURNEY_KEY, { worldsCompleted: this.completed + Math.max(0, n | 0) }); }
+  };
 }
