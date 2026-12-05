@@ -83,14 +83,12 @@ EPISODES = {
     title='Une tête de roi',
     hook='Le chêne regarde le petit roseau de haut : que va-t-il lui dire ?',
     frame="Le chêne a une très grosse voix. Tu aides Paillette à l'écouter ?",
-    story=("« Pauvre roseau ! dit le chêne. Un oiseau se pose sur toi, et tu plies. Moi, j'ai une tête"
-           " de roi ! » Qu'il est fier ! Dessous, le père de Momo fait sauter une crêpe, qui retombe "
-           'sur sa tête. Paillette rit. Le roseau, lui, ne dit rien.'),
+    story="« Pauvre roseau ! dit le chêne. Un oiseau se pose sur toi, et tu plies. Moi, j'ai une tête de roi ! » Qu'il est fier ! Paillette fronce le nez. Le roseau, lui, ne dit rien.",
     q='Que pense le chêne du roseau ?',
     a='il le trouve trop faible',
     foils=['il le trouve très beau', 'il a peur de lui'],
     qtype='inference',
-    pics={'a': '🌾', 'foils': ['😍', '😨']},
+    pics={'a': '🌾', 'foils': ['😍', '😨']}, pic_style='emoji',
     q_told={'pense': 'pauvre'},
     vocab=('être fier', 'être très content de soi, et se croire le plus beau ou le plus fort', '🦚'),
     read=['Le chêne a une tête de roi.'],
@@ -114,27 +112,23 @@ EPISODES = {
     title='Les jours calmes',
     hook='Les jours sont calmes au bord de la rivière : que font les enfants ?',
     frame='Il fait beau. Tu aides Paillette à jouer avec eux ?',
-    story=("Les jours passent, tout calmes. Les enfants pique-niquent à l'ombre du chêne. Une petite "
-           'fille a une pelle et une balle : elle va à la mer. Le roseau danse au soleil, et Paillette'
-           ' fait la sieste. Le lendemain, pareil. Le chêne, lui, se croit le plus fort du monde.'),
+    story="Les jours passent, tout calmes. Les enfants pique-niquent à l'ombre du chêne. Le roseau danse au soleil, et Paillette fait la sieste. Le lendemain, pareil. Le chêne, lui, se croit le plus fort du monde.",
     q='Que font les enfants sous le chêne ?',
     a='un pique-nique',
     foils=['une course de vélos', 'un château de neige'],
     qtype='literal',
-    pics={'a': '🧺', 'foils': ['🚲', '⛄']}),
+    pics={'a': '🧺', 'foils': ['🚲', '⛄']}, pic_style='emoji'),
  65: dict(
     title='Le ciel devient lourd',
     hook='Il fait très chaud, et le ciel devient lourd : que se passe-t-il ?',
     frame='Regarde bien le ciel. Tu aides Paillette ?',
-    story=("Aujourd'hui, il fait très chaud. Le chêne a chaud, le roseau a soif. Zaza l'autruche "
-           'galope vers la rivière et saute sur une auto jaune. Puis plus rien. Paillette lève la tête'
-           ' : le ciel devient lourd, et les oiseaux se taisent.'),
+    story="Aujourd'hui, il fait très chaud. Le chêne a chaud, le roseau a soif. Paillette galope jusqu'à la rivière pour boire. Plus un bruit, plus un souffle de vent. Paillette lève la tête : le ciel devient lourd, et les oiseaux se taisent.",
     coda="Le mot « chaud » s'allume, et son Lumi chante : /o/ !",
     q='Pourquoi les oiseaux se taisent-ils ?',
     a='un orage se prépare',
     foils=['ils dorment tous', 'ils sont à la mer'],
     qtype='inference',
-    pics={'a': '⛈️', 'foils': ['😴', '🏖️']},
+    pics={'a': '⛈️', 'foils': ['😴', '🏖️']}, pic_style='emoji',
     read=['Le chêne a chaud.'],
     variants={'Le chêne a chaud.': ['Le chêne a faim.', 'Le chêne a froid.']}),
  66: dict(
@@ -149,7 +143,7 @@ EPISODES = {
     a='de gros nuages noirs',
     foils=['un bateau rouge', 'des enfants'],
     qtype='literal',
-    pics={'a': '☁️', 'foils': ['⛵', '🧒']}),
+    pics={'a': '☁️', 'foils': ['⛵', '🧒']}, pic_style='emoji'),
  67: dict(
     title='La tempête',
     hook='Les enfants campent près du chêne, mais le ciel gronde : que va-t-il arriver ?',
@@ -162,7 +156,7 @@ EPISODES = {
     a='le vent arrive',
     foils=['ils ont sommeil', 'Sami a peur'],
     qtype='inference',
-    pics={'a': '🌬️', 'foils': ['😴', '🐍']},
+    pics={'a': '🌬️', 'foils': ['😴', '🐍']}, pic_style='emoji',
     read=['Le vent arrive.'],
     variants={'Le vent arrive.': ['Le vent arrête.', 'Le banc arrive.']}),
  68: dict(
@@ -176,7 +170,7 @@ EPISODES = {
     a="il plie jusqu'à l'eau",
     foils=['il casse', "il s'envole"],
     qtype='literal',
-    pics={'a': '🌾', 'foils': ['💥', '🪁']},
+    pics={'a': '🌾', 'foils': ['💥', '🪁']}, pic_style='emoji',
     read=['Le vent souffle sur le chêne.'],
     variants={'Le vent souffle sur le chêne.': ['Le vent souffle sous le chêne.', 'Le vent souffle sur le chien.']}),
  69: dict(
@@ -191,18 +185,15 @@ EPISODES = {
     a='il ne plie pas',
     foils=['il est trop petit', "un enfant l'a poussé"],
     qtype='inference',
-    pics={'a': '🌳', 'foils': ['🌱', '🧒']},
+    pics={'a': '🌳', 'foils': ['🌱', '🧒']}, pic_style='emoji',
     vocab=('déraciner', 'arracher un arbre ou une plante du sol, avec ses racines', '🪵'),
     read=['Le chêne est par terre.', 'Le vent est parti.'],
     variants={'Le chêne est par terre.': ['Le chêne est par là.', 'Le chien est par terre.'], 'Le vent est parti.': ['Le vent est sorti.', 'Le chat est parti.']}),
  70: dict(
-    title='Livre 5 : La fête du village',
+    title='Le roseau se relève',
     hook='Le lendemain matin, la tempête est finie : qui est encore debout ?',
     frame='Le village fait la fête. Tu lis le livre avec Paillette ?',
-    story=('Le lendemain, tout est calme. Le roseau se relève. Près du chêne déraciné, un gland est '
-           "tombé dans l'herbe : au printemps, un petit chêne poussera. Au village, c'est la fête : "
-           "Biquette bêle, le roi arrive en voiture. Paillette s'approche du roseau tout doucement : "
-           'la page est complète.'),
+    story="Le lendemain, tout est calme. Le roseau se relève. Près du chêne déraciné, un gland est tombé dans l'herbe : au printemps, un petit chêne poussera. Au village, c'est la fête, comme dans le Livre 5. Paillette s'approche du roseau tout doucement : la page est complète.",
     q='Qui est encore debout ?',
     a='le roseau',
     foils=['le grand chêne', 'le serpent'],
@@ -226,14 +217,14 @@ ALBUM = dict(
                " et tu plies. Moi, j'ai une tête de roi ! »")),
         dict(art='p2', caption='Le chêne est fier.', episodes=[63, 64], note="Le chêne parle ; le roseau et sa perle ; pique-nique sous l'arbre.", short=('« Viens pousser à mes pieds, je te protégerai du vent ! » dit le chêne. « Merci, '
                'répond le roseau. Je plie, mais je ne casse pas. » Les jours passent, tout calmes.')),
-        dict(art='p3', caption='Le chêne a chaud.', more=['La taupe a chaud.'], episodes=[65, 66], note='Soleil lourd ; de gros nuages noirs au bout de la rivière.', short=('Il fait très chaud. Le chêne a chaud, le roseau a soif, et les oiseaux se taisent. Au '
+        dict(art='p3', caption='Le chêne a chaud.', episodes=[65, 66], note='Soleil lourd ; de gros nuages noirs au bout de la rivière.', short=('Il fait très chaud. Le chêne a chaud, le roseau a soif, et les oiseaux se taisent. Au '
                'bout de la rivière, de gros nuages noirs arrivent. Le chêne, lui, rit.')),
         dict(art='p4', caption='Le vent arrive.', more=['Le serpent entre dans la tente.'], episodes=[67], note='La tempête se lève ; la tente des enfants ; Paillette inquiète.', short=("La nuit, le vent arrive : c'est la tempête ! Les enfants qui campent font une place à "
                "Sami le serpent, tout mouillé. Et le petit roseau, seul au bord de l'eau ?")),
         dict(art='p5', caption='Le vent souffle sur le chêne.', more=['Les enfants ont froid.'], episodes=[68], note="Le roseau plié jusqu'à l'eau, le chêne tout raide."),
         dict(art='p6', caption='Le chêne est par terre.', episodes=[69], note="Le chêne couché dans l'herbe, ses racines en l'air ; le roseau plié.", short=('Le vent souffle encore plus fort. Crac ! Le grand chêne ne plie pas : il est déraciné '
                "! Il est couché dans l'herbe, ses racines en l'air. Le roseau, lui, est toujours là.")),
-        dict(art='p7', caption='Le vent est parti.', more=["C'est la fête !"], episodes=[70], note='Le matin : le roseau debout, le petit gland, le soleil.', short=('Le lendemain, tout est calme. Le roseau se relève. Près du chêne couché, un gland est '
+        dict(art='p7', caption='Le vent est parti.', episodes=[70], note='Le matin : le roseau debout, le petit gland, le soleil.', short=('Le lendemain, tout est calme. Le roseau se relève. Près du chêne couché, un gland est '
                "tombé dans l'herbe : au printemps, un petit chêne poussera.")),
     ],
     question="Et toi, qu'en penses-tu ? Le chêne était si grand et si fort. Pourquoi le petit roseau n'est-il pas tombé ?",
@@ -284,7 +275,9 @@ Et dont les pieds touchaient à l'Empire des Morts.""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="L'Arbre tient bon ; le Roseau plie. Le vent redouble ses efforts, Et fait si bien qu'il déracine Celui de qui la tête au Ciel était voisine", tail='…')
+# Round 2 (editor r2 P1-2): the fable states no moral; its words for the child are the reed's own line, « Je plie, et
+# ne romps pas. » (heard in M63 as « Je plie, mais je ne casse pas »), introduced honestly as the reed's (kind 'words').
+MORAL_TOLD = dict(intro='Et chez La Fontaine, le roseau dit', quote='Je plie, et ne romps pas.', tail='', kind='words')
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

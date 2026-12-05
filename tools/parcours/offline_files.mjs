@@ -101,7 +101,7 @@ export function collectFiles() {
       // fetch(), importScripts() and page links: relative to the page (every page of the game sits at the root)
       for (const [, spec] of text.matchAll(/\b(?:fetch|importScripts|register)\(\s*['"]([^'"]+)['"]/g)) add(resolveFrom(ENTRY, spec));
       for (const [, spec] of text.matchAll(/['"`]((?:assets|content|audio|css|js)\/[A-Za-z0-9_.\/-]+\.(?:json|webp|jpe?g|png|svg|woff2?|css|js))['"`?]/g)) add(spec);
-      // images named by file name only (« STORYBOOK = { meadow: 'meadow.jpg' } »): the asset with that name
+      // images named by file name only (« STORYBOOK = { meadow: 'meadow.webp' } »): the asset with that name
       for (const [, name] of text.matchAll(/['"]([A-Za-z0-9_-]+\.(?:webp|jpe?g|png|svg))['"]/g)) (assetsByName().get(name) || []).forEach(add);
     }
     if (file.endsWith('.css') || page) {

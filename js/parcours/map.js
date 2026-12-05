@@ -21,8 +21,8 @@ const THUMBS = { meadow: ['meadow.webp', 'meadow-gris.webp'], forest: ['forest.w
 /* (file names written out: tools/parcours/offline_files.mjs finds the pictures the page needs offline by name) */
 export const thumb = (habitat, asleep = false) => `assets/parcours/mondes/${(THUMBS[habitat] || THUMBS.meadow)[asleep ? 1 : 0]}`;
 /** The full painting of a world, behind the home, the map and the ending (the same file the mission shows first). */
-export const PANORAMA = { meadow: 'meadow.jpg', forest: 'forest.webp', jungle: 'jungle.webp', beach: 'beach.webp', ice: 'ice.webp', peluches: 'peluches.webp', fairy: 'fairy.webp' };
-export const panorama = habitat => `assets/storybook/${PANORAMA[habitat] || 'meadow.jpg'}`;
+export const PANORAMA = { meadow: 'meadow.webp', forest: 'forest.webp', jungle: 'jungle.webp', beach: 'beach.webp', ice: 'ice.webp', peluches: 'peluches.webp', fairy: 'fairy.webp' };
+export const panorama = habitat => `assets/storybook/${PANORAMA[habitat] || 'meadow.webp'}`;
 
 /** A chapter's thumbnail: its album cover once drawn (tools/parcours/fable_art --thumbs), else its habitat's; a chapter
  * still asleep shows its habitat's grey copy (prepared file, no CSS filter; the cover stays a surprise). */

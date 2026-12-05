@@ -13,7 +13,7 @@
  * try, its reading note (`hint`, the œu of album 10). La Fontaine's own moral (`moral`, owner's request) has its own
  * page, before the open question.
  */
-import { albumPages, toldOf } from './fables.js';
+import { albumPages, toldOf, moralView } from './fables.js';
 import { icon } from './icons.js';
 
 /** The reader's pages: albumPages, with La Fontaine's moral on its own page before the question (owner, 4 Dec). */
@@ -29,15 +29,21 @@ export function readerPages(fable, opts = {}) {
 }
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** Round 2 (design r2 P3-10): French spacing that never breaks: a no-break space before ! ? : ; » and after « (no
+ * orphan « ! » at the start of a line, album 6 p3). Display only: the words she reads are unchanged. */
+export const nbsp = s => String(s ?? '').replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const txt = s => esc(nbsp(s));
 const art = (a, cls = 'alb-art') => (a ? `<figure class="${cls}"><img class="alb-bg" src="${esc(a.bg)}" alt="" style="object-position:${a.x}% 55%" decoding="async"><img class="alb-fg" src="${esc(a.fg)}" alt="" decoding="async"></figure>` : '');
 const LISTEN = icon('chapter-sounds');
+const END = `<span class="alb-end"><button type="button" class="alb-again" data-again>${icon('back')}<span>Relire</span></button>`
+  + `<button type="button" class="alb-shelve" data-shelve>${icon('books')}<span>Ranger l’album</span></button></span>`;
 /** « Fin », drawn (flat path letters are not needed: a ribbon with the word in the display font, never read aloud). */
 const FIN = '<svg viewBox="0 0 220 70" aria-hidden="true"><path d="M14 18h192l-14 17 14 17H14l14-17z" fill="#f3d78a" stroke="#c9932f" stroke-width="3" stroke-linejoin="round"/>'
   + '<text x="110" y="45" text-anchor="middle" font-family="Paillette Display, Fredoka, sans-serif" font-weight="700" font-size="28" fill="#7a4b0c">Fin</text>'
   + '<path d="M28 10l4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1zM192 10l4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1z" fill="#ffd76a"/></svg>';
 
-function pageHtml(p, fable, { print = false } = {}) {
-  const told = p.told.map(t => esc(t.t)).join(' ');
+function pageHtml(p, fable, { print = false, last = true } = {}) {
+  const told = p.told.map(t => txt(t.t)).join(' ');
   if (p.kind === 'cover') {
     return `<article class="alb-page alb-cover" data-kind="cover">${art(p.art)}<div class="alb-text"><h1 class="alb-title">${esc(fable.title)}</h1>`
       + `<p class="alb-by">d’après Jean de La Fontaine</p>${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter le début">${LISTEN}<span>Écouter</span></button>`}</div></article>`;
@@ -45,26 +51,32 @@ function pageHtml(p, fable, { print = false } = {}) {
   if (p.kind === 'question') {
     // UI F1: the last page: a drawn « Fin », the question in Paillette's bubble (she is the one who asks), then two big
     // ways out: read again, or put the album back on the shelf (never a dead end)
-    return `<article class="alb-page alb-question" data-kind="question">${print ? '' : `<p class="alb-fin" aria-label="Fin">${FIN}</p>`}${art(albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
-      + `<div class="alb-bubble">${print ? '' : `<img class="alb-bubble-who" src="assets/storybook/paillette-peinte.svg" alt="">`}<p class="alb-ask">${esc(told)}</p></div>`
+    // round 2: when an epilogue page follows (album 10), « Fin » and the two ways out move to that page
+    return `<article class="alb-page alb-question${last ? '' : ' alb-not-last'}" data-kind="question">${print || !last ? '' : `<p class="alb-fin" aria-label="Fin">${FIN}</p>`}${art(albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
+      + `<div class="alb-bubble">${print ? '' : `<img class="alb-bubble-who" src="assets/storybook/paillette-peinte.svg" alt="">`}<p class="alb-ask">${told}</p></div>`
       + (print ? '<p class="alb-print-note">Une question pour en parler ensemble, sans bonne ni mauvaise réponse.</p>'
         : `<button type="button" class="alb-listen" data-told aria-label="Écouter la question">${LISTEN}<span>Écouter</span></button>`
-          + `<span class="alb-end"><button type="button" class="alb-again" data-again>${icon('back')}<span>Relire</span></button>`
-          + `<button type="button" class="alb-shelve" data-shelve>${icon('books')}<span>Ranger l’album</span></button></span>`)
+          + (last ? END : ''))
       + `</div></article>`;
   }
   if (p.kind === 'moral') {
     // La Fontaine's own words (owner, 4 Dec): told by the narrator, shown as a quote; never a line she must read
-    return `<article class="alb-page alb-moral" data-kind="moral">${art(albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
-      + `<p class="alb-moral-by">La morale de Jean de La Fontaine</p><blockquote class="alb-moral-q">${esc(told)}</blockquote>`
-      + `${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter la morale">${LISTEN}<span>Écouter</span></button>`}</div></article>`;
+    // round 2 (design r2 P2-4, editor r2 P2-1): the title says « morale » only where it is one; the attribution sits
+    // apart from the quote; one verse a line; the picture is the fable's last story page, not the cover again
+    const m = moralView(p.moral), last = albumPages(fable).filter(x => x.kind === 'page' && !x.epilogue).pop();
+    return `<article class="alb-page alb-moral" data-kind="moral">${art(last?.art || albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
+      + `<p class="alb-moral-title">${esc(m.title)}</p><p class="alb-moral-by">${txt(m.by)}</p>`
+      + `<blockquote class="alb-moral-q">${m.verses.map(v => `<span class="alb-verse">${txt(v)}</span>`).join('')}</blockquote>`
+      + (p.moral?.meaning ? `<p class="alb-moral-meaning"><b>Ce que cela veut dire :</b> ${txt(p.moral.meaning.t || p.moral.meaning)}</p>` : '')
+      + `${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter ${m.isMoral ? 'la morale' : 'les mots de La Fontaine'}">${LISTEN}<span>Écouter</span></button>`}</div></article>`;
   }
   const lines = [p.caption, ...(p.more || [])];
-  const read = lines.map((l, k) => `<p class="alb-read${k ? ' alb-read-more' : ''}${l.pseudo ? ' alb-pseudo' : ''}" data-line="${k}"><span>${esc(l.t)}</span>`
+  const read = lines.map((l, k) => `<p class="alb-read${k ? ' alb-read-more' : ''}${l.pseudo ? ' alb-pseudo' : ''}" data-line="${k}"><span>${txt(l.t)}</span>`
     + (k === 0 && !print ? `<button type="button" class="alb-check" data-caption aria-label="Écouter pour vérifier (après avoir essayé)" aria-disabled="true">${LISTEN}<span class="alb-check-lock">${icon('lock')}</span></button>` : '') + '</p>').join('');
   // a long page (two lines to read, or one long sentence) reads a little smaller so the told text keeps its room
   const long = lines.reduce((t, l) => t + l.t.length, 0) > 30;
-  return `<article class="alb-page${print ? '' : ' alb-has-rr'}" data-kind="page" data-n="${p.n}">${art(p.art)}<div class="alb-text">`
+  const epi = p.epilogue && last && !print;
+  return `<article class="alb-page${print ? '' : ' alb-has-rr'}${epi ? ' alb-epilogue' : ''}" data-kind="page" data-n="${p.n}">${epi ? `<p class="alb-fin" aria-label="Fin">${FIN}</p>` : ''}${art(p.art)}<div class="alb-text">`
     + `<div class="alb-lines${long ? ' alb-long' : ''}">${read}</div>`
     + (print ? '' : `<div class="alb-rr" role="group" aria-label="Je relis">`
       + `<button type="button" class="alb-rr-step" data-rr="listen" aria-label="Je relis, étape 1 : écouter"><b>1</b>${LISTEN}</button>`
@@ -73,12 +85,12 @@ function pageHtml(p, fable, { print = false } = {}) {
       + `<button type="button" class="alb-rr-tried" data-tried hidden disabled>${icon('check')}<span>J’ai essayé</span></button></div>`)
     + `<div class="alb-told">${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter l’histoire de cette page">${LISTEN}<span>Écouter</span></button>`}<p>${esc(told)}</p>`
     + `${print ? '' : `<button type="button" class="alb-more" aria-label="Lire la suite" tabindex="-1">${icon('next')}</button>`}</div>`
-    + `${print ? `<span class="alb-folio">${p.n}</span>` : ''}</div></article>`;
+    + `${print ? `<span class="alb-folio">${p.n}</span>` : ''}${epi ? END : ''}</div></article>`;
 }
 
 /** A page she cannot open yet (its episode is still to play): no picture, no words, a padlock and « bientôt ». */
 function lockedHtml(p) {
-  const what = p.kind === 'page' ? `La page ${p.n}` : p.kind === 'moral' ? 'La morale' : 'La dernière page';
+  const what = p.kind === 'page' ? `La page ${p.n}` : p.kind === 'moral' ? (moralView(p.moral)?.isMoral ? 'La morale' : 'La page des mots de La Fontaine') : 'La dernière page';
   return `<article class="alb-page alb-locked" data-kind="locked" data-of="${p.kind}"><figure class="alb-art alb-art-small alb-art-locked">`
     + `<span class="alb-locked-badge">${icon('lock')}</span></figure><div class="alb-text"><p class="alb-soon">Bientôt</p>`
     + `<p class="alb-soon-note">${what} s’ouvrira quand l’histoire sera arrivée jusque-là.</p></div></article>`;
@@ -106,12 +118,16 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
   const show = () => {
     stop();
     const p = pages[i];
-    stage.innerHTML = p.locked ? lockedHtml(p) : pageHtml(p, fable);
+    stage.innerHTML = p.locked ? lockedHtml(p) : pageHtml(p, fable, { last: i === pages.length - 1 });
     seen.add(i);
     host.querySelectorAll('[data-dot]').forEach(d => { const k = Number(d.dataset.dot); d.classList.toggle('on', k === i); d.classList.toggle('shut', !!pages[k].locked); });
     host.querySelector('.alb-count').textContent = `${i + 1} / ${pages.length}`;
     host.querySelector('.alb-prev').disabled = i === 0;
     host.querySelector('.alb-next').disabled = i === pages.length - 1;
+    // round 2 (design r2 P1-3): on the last page « Relire » / « Ranger l'album » take the arrows' row (sideways phones)
+    host.querySelector('.alb').classList.toggle('alb-at-end', i === pages.length - 1 && !p.locked);
+    // round 2: an epilogue as last page (album 10): its Relire / Ranger take the arrows' row at every size
+    host.querySelector('.alb').classList.toggle('alb-end-row', i === pages.length - 1 && !p.locked && !!p.epilogue);
     stage.querySelector('[data-told]')?.addEventListener('click', e => {
       const b = e.currentTarget; b.classList.add('playing');
       speak(p.told.map(t => [t.a, 500]).flat()).then(() => b.classList.remove('playing'));
@@ -128,7 +144,7 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
       requestAnimationFrame(more); setTimeout(more, 400);
       host.__more = more;
     }
-    if (p.kind === 'question' && !p.locked && seen.size === pages.length) onEvent('read');
+    if (i === pages.length - 1 && !p.locked && seen.size === pages.length) onEvent('read');
   };
   /* « Je relis » (teacher r1, content F1): 1 the voice reads the page's lines (each one lit), 2 line by line with a pause
      to say it again together, 3 she reads alone: the voice is quiet and the check speaker stays locked until she has
@@ -239,10 +255,16 @@ export function bedtimeMinutes(fable) {
 export function openBedtime(dialog, fable, { speak, stop, onDone = () => {} } = {}) {
   const pages = albumPages(fable).filter(p => p.kind !== 'question');
   const parts = [];   // [page index, clip list]
-  pages.forEach((p, k) => parts.push([k, p.told.map(t => [t.a, 1200]).flat()]));
+  const story = pages.filter(p => !p.epilogue), epilogue = pages.filter(p => p.epilogue);
+  story.forEach(p => parts.push([pages.indexOf(p), p.told.map(t => [t.a, 1200]).flat()]));
   const a = fable.album;
-  // owner (4 Dec, F1): La Fontaine's moral, then the question (fables.js bedtime keeps the same order)
-  parts.push([pages.length - 1, [...(a.moral ? [a.moral.a, 1200] : []), a.question.a, 2400, a.end.a]]);
+  // owner (4 Dec, F1): La Fontaine's moral, then the question (fables.js bedtime keeps the same order); round 2: an
+  // epilogue page (album 10) after the question, then the goodnight
+  if (!epilogue.length) parts.push([pages.indexOf(story[story.length - 1]), [...(a.moral ? [a.moral.a, 1200] : []), a.question.a, 2400, a.end.a]]);
+  else {
+    parts.push([pages.indexOf(story[story.length - 1]), [...(a.moral ? [a.moral.a, 1200] : []), a.question.a, 2400]]);
+    epilogue.forEach((p, k) => parts.push([pages.indexOf(p), [...p.told.map(t => [t.a, 1200]).flat(), ...(k === epilogue.length - 1 ? [a.end.a] : [])]]));
+  }
   let at = 0, playing = false, alive = true;
   dialog.innerHTML = `<div class="bed"><div class="bed-art"></div><p class="bed-title">${esc(fable.title)}</p><p class="bed-where" aria-live="polite"></p>`
     + `<div class="bed-tools"><button type="button" class="bed-play" aria-label="Lecture">${icon('play')}</button>`
@@ -252,7 +274,7 @@ export function openBedtime(dialog, fable, { speak, stop, onDone = () => {} } = 
   const paint = () => {
     const p = pages[parts[Math.min(at, parts.length - 1)][0]];
     artBox.innerHTML = art(p.art);
-    where.textContent = p.kind === 'cover' ? 'Le début' : `Page ${p.n} sur ${pages.length - 1}`;
+    where.textContent = p.kind === 'cover' ? 'Le début' : `Page ${p.n} sur ${pages.length - 1}`;   // n: the album's own page number
     btn.innerHTML = icon(playing ? 'pause' : 'play'); btn.setAttribute('aria-label', playing ? 'Pause' : 'Lecture');
   };
   const run = async () => {

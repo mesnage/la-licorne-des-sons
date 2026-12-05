@@ -179,7 +179,22 @@
 @media (min-width:900px){
   .p-gl-page{top:clamp(150px,22dvh,200px);left:calc((100vw - 544px) / 2);width:min(440px,calc(100vw - 600px))}
 }
-@media (prefers-reduced-motion:reduce){ .p-gl-page{transition:none} }
+/* round 2: moved by gl-page.js off the doors */
+.p-gl-page.p-gl-free{transform:rotate(-1.5deg) scale(.94)}
+.p-gl-page.p-gl-free.on{transform:rotate(-1.5deg) scale(1)}
+.p-gl-page.p-gl-free.gone{transform:rotate(-1.5deg) scale(.94)}
+.p-gl-page.p-gl-nospace{visibility:hidden;pointer-events:none}
+/* round 2: La Fontaine's words while their clip plays; never takes a tap */
+.p-moral-band{position:fixed;z-index:6;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;
+  margin:0;padding:8px 16px 10px;border:3px solid #e2bf6a;border-left-width:6px;border-radius:8px 16px 16px 8px;background:#fff8ec;
+  box-shadow:0 4px 0 #d5c19a,0 10px 24px -8px rgba(70,48,20,.45);pointer-events:none;opacity:0;transition:opacity .3s ease;
+  font:italic 500 20px/1.3 Georgia,'Times New Roman',serif;color:#4b3160;text-align:left}
+.p-moral-band.on{opacity:1}
+.p-moral-band b{display:block;font:italic 600 15px/1.3 Georgia,'Times New Roman',serif;color:#7a5a2e;margin-bottom:2px}
+.p-moral-band span{display:block}
+.p-moral-band.small{font-size:17px}
+@media (orientation:landscape) and (max-height:540px){ .p-moral-band{font-size:17px;padding:5px 12px 7px} .p-moral-band b{font-size:13px} }
+@media (prefers-reduced-motion:reduce){ .p-gl-page,.p-moral-band{transition:none} }
 
 /* ---------- UI F1: album reader, library, bedtime, parents, map header ---------- */
 /* the told text: a sign when there is more (fade + arrow), never silently cut */
@@ -248,6 +263,8 @@ body.album-open .p-test-badge{top:max(6px,env(safe-area-inset-top))!important;bo
 .bed-tools,.bed-note,.bed-where{transition:opacity 1.2s ease}
 .bed.quiet .bed-tools,.bed.quiet .bed-note{opacity:.08}
 @media (orientation:landscape) and (max-height:520px){ .bed-art{width:calc((100dvh - 44px) * 4 / 3)} }
+/* round 2: bedtime picture up to 300 px at 844×390 */
+@media (orientation:landscape) and (max-height:520px){ .bed-art{width:calc(min(70dvh,300px) * 4 / 3)} .bed-art .alb-art{width:100%;max-width:none;max-height:min(70dvh,300px)} .bed{justify-content:center} }
 
 /* parents « Histoires »: one compact row per fable that unfolds */
 .p-fable-row{margin:8px 0;border:1px solid var(--edge);border-radius:16px;background:#fffaf1;overflow:hidden}
@@ -256,6 +273,7 @@ body.album-open .p-test-badge{top:max(6px,env(safe-area-inset-top))!important;bo
 .p-fable-head h3{margin:0;font-size:16px;line-height:1.2}
 .p-fable-head small{display:block;color:#7a6c57;font-size:13px}
 .p-fable-head .p-next{min-height:48px;margin:0;padding:6px 14px;font-size:15px;white-space:nowrap}
+.p-stories-more>summary{min-height:48px;box-sizing:border-box;display:flex;align-items:center;padding:4px 0;cursor:pointer;font-weight:600;color:#7a5a2e}
 .p-fable-more>summary{min-height:48px;box-sizing:border-box;display:flex;align-items:center;padding:6px 12px;cursor:pointer;font-weight:600;border-top:1px dashed var(--edge)}
 .p-fable-more[open]>summary{background:#fff3dc}
 .p-fable-more>.p-small,.p-fable-more>.p-fable-original{margin:8px 12px}
@@ -364,11 +382,21 @@ body.album-open .p-test-badge{top:max(6px,env(safe-area-inset-top))!important;bo
 .alb-rr-tried[hidden]{display:none}
 .alb-has-rr .alb-art{max-width:min(860px,calc((100dvh - 380px) * 4 / 3))}
 /* La Fontaine's moral, his own words, on its own page before the question */
-.alb-moral-by{margin:0;font:600 15px var(--display);color:#8a6a3a;letter-spacing:.02em;text-transform:uppercase}
+.alb-moral-title{margin:0;font:600 15px var(--display);color:#8a6a3a;letter-spacing:.02em;text-transform:uppercase}
+/* round 2: the attribution, apart from the quote */
+.alb-moral-by{margin:0;font:italic 500 clamp(15px,3.6vw,18px)/1.3 Georgia,'Times New Roman',serif;color:#7a5a2e}
+.alb-verse{display:block}
+.alb-verse + .alb-verse{margin-top:.15em}
+.alb-moral-meaning{margin:0;max-width:640px;font:500 15px/1.4 var(--display,sans-serif);color:#6b5a44}
 .alb-moral-q{margin:0;max-width:640px;padding:12px 18px;border-left:6px solid #c9932f;border-radius:6px 16px 16px 6px;background:#fff8ec;
   font:italic 500 clamp(19px,4.8vw,26px)/1.4 Georgia,'Times New Roman',serif;color:#4b3160}
 .alb-moral .alb-art-small{max-height:30dvh;max-width:calc(30dvh * 4 / 3)}
 .p-recap-page{z-index:5;cursor:pointer}
+/* round 2: « La dernière fois… » ribbon */
+.p-recap-ribbon{position:absolute;left:50%;top:-18px;transform:translateX(-50%) rotate(1.5deg);padding:5px 26px 6px;white-space:nowrap;
+  background:#f3d78a;border:3px solid #c9932f;border-radius:4px;font:700 18px/1 var(--display,sans-serif);color:#7a4b0c;
+  clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);box-shadow:none}
+@media (min-width:900px){ .p-recap-page:not(.p-gl-free){top:calc(clamp(150px,22dvh,200px) - 40px)} }
 @media (orientation:landscape) and (max-height:520px){
   .alb-lines{align-items:flex-start}
   .alb-read-more{font-size:clamp(24px,6vh,34px)!important}
@@ -377,7 +405,7 @@ body.album-open .p-test-badge{top:max(6px,env(safe-area-inset-top))!important;bo
   .alb-rr-tried{min-height:46px}
   .alb-has-rr .alb-art{max-width:calc((100dvh - 76px) * 4 / 3)}
   .alb-moral .alb-art-small{max-height:calc(100dvh - 80px);max-width:calc((100dvh - 80px) * 4 / 3)}
-  .alb-moral-by,.alb-soon,.alb-soon-note{text-align:left}
+  .alb-moral-title,.alb-moral-by,.alb-soon,.alb-soon-note{text-align:left}
   .alb-moral-q{font-size:clamp(17px,4.4vh,22px)}
 }
 @media (min-width:900px) and (min-height:700px){ .alb-has-rr .alb-art{max-width:min(760px,calc((100dvh - 440px) * 4 / 3))} }
@@ -392,3 +420,55 @@ body.album-open .p-test-badge{top:max(6px,env(safe-area-inset-top))!important;bo
 .alb-has-rr .alb-told{min-height:84px}
 @media (min-width:900px) and (min-height:700px){ .alb-has-rr .alb-told{min-height:104px} }
 @media (orientation:landscape) and (max-height:520px){ .alb-lines.alb-long .alb-read{font-size:clamp(34px,7.4vh,40px)} .alb-has-rr .alb-told{min-height:60px} }
+
+/* round 2 (design r2 P1-3): the album at 844×390: « Je relis » and Relire / Ranger in the arrows' row */
+@media (orientation:landscape) and (max-height:520px){
+  .alb,.alb-page{grid-template-columns:minmax(0,1fr) minmax(300px,54%)}
+  .alb-art,.alb-art-small,.alb-has-rr .alb-art{max-width:calc((100dvh - 90px) * 4 / 3);max-height:calc(100dvh - 90px)}
+  .alb-count{visibility:hidden}
+  .alb-text{position:relative}
+  .alb-has-rr .alb-text{justify-content:flex-start;gap:8px;padding-top:4px}
+  .alb-lines.alb-long .alb-read{font-size:clamp(28px,7vh,40px)}
+  .alb-lines.alb-long .alb-read-more{font-size:clamp(24px,6vh,32px)!important}
+  .alb-rr{position:absolute;left:64px;right:64px;bottom:6px;z-index:2;justify-content:center;gap:6px;flex-wrap:nowrap}
+  .alb-rr-step{width:50px;height:46px}
+  .alb-rr-tried{min-height:46px;padding:2px 12px 2px 8px;font-size:15px}
+  .alb-has-rr .alb-told{flex:1 1 auto;min-height:96px;flex-direction:row;align-items:flex-start;padding:8px 10px}
+  .alb-has-rr .alb-told .alb-listen{align-self:flex-start;flex:none}
+  .alb-has-rr .alb-told p{font-size:14px;line-height:1.4}
+  /* the last page: the bubble under the top bar, a smaller question, the two buttons in place of the arrows */
+  .alb-question .alb-text{justify-content:flex-start;padding-top:4px;gap:8px}
+  .alb-question .alb-ask{font-size:18px;line-height:1.3}
+  .alb-question .alb-bubble-who{display:none}
+  .alb-question .alb-bubble::after{display:none}
+  .alb-at-end .alb-next{visibility:hidden}
+  .alb-end{position:absolute;left:64px;right:0;bottom:6px;z-index:2;flex-wrap:nowrap;justify-content:flex-end;gap:8px}
+  .alb-again,.alb-shelve{min-height:52px;font-size:15px;padding:4px 14px 4px 8px}
+  .alb-epilogue .alb-fin{position:absolute;top:56px;left:20px;width:130px;z-index:1}
+}
+
+.alb-epilogue .alb-end{margin-top:4px}
+@media (min-width:900px) and (min-height:700px){ .alb-moral .alb-art-small{max-height:40dvh;max-width:calc(40dvh * 4 / 3)} }
+/* round 2: La Fontaine's page and the epilogue at 844×390 */
+@media (orientation:landscape) and (max-height:520px){
+  .alb-moral .alb-text{position:relative;justify-content:flex-start;padding-top:4px;gap:6px}
+  .alb-moral .alb-text>.alb-listen{position:absolute;top:0;right:0}
+  .alb-moral-title,.alb-moral .alb-moral-by{padding-right:140px}
+  .alb-moral-by{font-size:14px}
+  .alb-moral .alb-moral-q{font-size:clamp(15px,4vh,18px);padding:8px 14px}
+  .alb-moral-meaning{font-size:13px}
+  .alb-epilogue .alb-rr{position:static;justify-content:flex-start}
+}
+/* round 2: the epilogue as last page (album 10) at 390 and 1024: Relire / Ranger in the arrows' row (the page's own
+   column keeps the picture, the line, « Je relis » and the told text), a smaller picture so nothing is clipped */
+@media (orientation:portrait), (min-height:521px){
+  .alb-end-row .alb-next,.alb-end-row .alb-count{visibility:hidden}
+  .alb-end-row .alb-epilogue .alb-end{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));margin:0;flex-wrap:nowrap;width:max-content}
+  .alb-epilogue .alb-fin{width:min(130px,30vw)}
+  .alb-epilogue{gap:8px}
+  .alb-has-rr.alb-epilogue .alb-art{max-height:30dvh;max-width:calc(30dvh * 4 / 3)}
+}
+@media (max-width:699px) and (orientation:portrait){
+  .alb-end-row .alb-prev{visibility:hidden}
+  .alb-has-rr.alb-epilogue .alb-art{max-height:24dvh;max-width:calc(24dvh * 4 / 3)}
+}

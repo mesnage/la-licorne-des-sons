@@ -962,6 +962,10 @@ for m in MISSIONS[:30]:
     _earlier = {_nb(x) for e in MISSIONS[:d - 1] if e['kind'] != 'BOOK' and _world_of[e['day']] == _world_of[d] for x in e['story']}
     if True:
         for sent in (m['story'] if m['kind'] != 'BOOK' else [x for x in m['story'] if _nb(x) not in _earlier]):
+            # round 2 (editor r2 § 5, teacher r2 P1-3): in the Fables layer a picture sentence of the Paillette layer (a
+            # scene, F8P) needs no telling: the picture gives it its meaning; a fable's own line still says its episode
+            if STORIES_V2.FABLE_MODE and sent in SCENES and sent not in (getattr(STORIES_V2, 'FABLE_READ', {}).get(d) or []):
+                continue
             for tok in tokens(sent):
                 w = _deacc(strip(tok.rstrip('+')))
                 if w in FUNCTION_WORDS or w in ('a', 'il', 'sur', 'le', 'la', 'et', 'est'):

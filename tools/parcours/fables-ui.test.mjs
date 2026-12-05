@@ -43,3 +43,19 @@ test('the offline list stays ≤ 6 MB: the 512 px install icons are left to the 
   const bytes = files.reduce((a, f) => a + readFileSync(join(ROOT, f)).length, 0);
   assert.ok(bytes <= 6e6, `${(bytes / 1e6).toFixed(2)} MB`);
 });
+
+// Round 2 (design r2 P1-2): a story question is all drawn or all emoji. The content holds the rule (C); this lists the
+// questions that still mix, for the content developer, without failing (fable-pics.js canDraw).
+test('story questions that still mix drawings and emoji (reported)', async t => {
+  const { canDraw } = await import('../../js/parcours/fable-pics.js');
+  const c = JSON.parse(readFileSync(join(ROOT, 'content/parcours/parcours-v3.json'), 'utf8'));
+  const mixed = [];
+  for (const f of c.fables || []) for (const [d, ep] of Object.entries(f.episodes || {})) {
+    if (ep.picStyle === 'emoji') continue;
+    const pics = (ep.options || []).map(o => o.pic || '');
+    const drawn = pics.map(p => canDraw(p, { fable: f.id }) && [...p].some(ch => FABLE_PICS[ch]));
+    if (drawn.some(Boolean) && !pics.every(p => canDraw(p, { fable: f.id }))) mixed.push(Number(d));
+  }
+  t.diagnostic(`mixed story questions: ${mixed.length} (${mixed.join(', ')})`);
+  assert.ok(Array.isArray(mixed));
+});

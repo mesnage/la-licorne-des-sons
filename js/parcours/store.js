@@ -28,7 +28,9 @@ export function emptyProfile(id, avatar) {
     stickers: [],        // days with a sticker
     chests: [],          // chest numbers opened (chest g = missions 5g+1…5g+5 all green; one received earlier stays)
     adult: [],           // {day, at, items:[{t, ok}]} reading aloud scored by an adult
-    minutes: {},         // dayKey -> minutes
+    minutes: {},         // dayKey -> minutes (missions, revisions, workshops: the parents' daily time)
+    trainingMinutes: {}, // dayKey -> minutes of « Entraînement »: kept apart, never in the daily time (owner, r2)
+    training: null,      // never kept: a free practice round is not resumed (an older save's slot is dropped)
     log: [],             // last 400 first answers {day, fmt, ok, assisted, at, skills, t?, c?, o?}
     flags: [],           // parent notices
     audio: [],           // last sound failures {at, key, where} (parents' area)
@@ -114,6 +116,9 @@ export function sanitize(p) {
   out.rev = Object.fromEntries(Object.entries(out.rev).filter(([d, v]) => /^\d+$/.test(d) && isObj(v)));
   out.skills = Object.fromEntries(Object.entries(out.skills).filter(([, v]) => isObj(v)));
   out.minutes = Object.fromEntries(Object.entries(out.minutes).filter(([, v]) => Number.isFinite(v)));
+  out.trainingMinutes = Object.fromEntries(Object.entries(out.trainingMinutes).filter(([, v]) => Number.isFinite(v)));
+  // « Entraînement » rounds are never resumed: the slot an earlier version left in the save goes (alpha r2 bug 4)
+  out.training = null;
   for (const k of ['log', 'flags', 'audio', 'adult']) out[k] = out[k].filter(isObj);
   for (const k of ['stickers', 'chests']) out[k] = out[k].filter(Number.isInteger);
   if (out.extraToday !== undefined && !Array.isArray(out.extraToday)) delete out.extraToday;
@@ -233,6 +238,9 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
       return false;
     },
     addMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.minutes[k] = Math.round(((p.minutes[k] || 0) + min) * 10) / 10; }); },
+    /** « Entraînement » (owner, r2): its minutes are kept apart and never close a mission or a revision (kept to the
+     * thousandth: a tick between two answers is short and would round to 0). */
+    addTrainingMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.trainingMinutes = p.trainingMinutes || {}; p.trainingMinutes[k] = Math.round(((p.trainingMinutes[k] || 0) + min) * 1000) / 1000; }); },
     minutesToday() { return api.profile?.minutes[dayKey(new Date(now()))] || 0; },
     /** One mission a day: after today's mission (or the time limit), Paillette sleeps until tomorrow, unless a parent
      * granted one more today (each grant opens one more mission and lifts the time limit). */

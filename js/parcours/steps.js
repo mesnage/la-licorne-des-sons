@@ -3,6 +3,9 @@
 import { speak as voice, stop, sfx } from './voice.js';
 import { adultGate } from './gate.js';
 import { clapArt } from './art.js';
+import { keepPlaced } from './gl-page.js';
+import { moralView } from './fables.js';
+import { nbsp } from './album.js';
 
 /* What a step says when it opens and when 👂 is touched, kept for the automated crawl (voice matches screen). */
 let heardKeys = null;
@@ -54,7 +57,7 @@ export function createRenderer(ctx) {
   if (window.ResizeObserver) new ResizeObserver(() => { const w = stim.clientWidth; if (w !== lastW) { lastW = w; requestAnimationFrame(refit); } }).observe(stim);
   document.fonts?.addEventListener?.('loadingdone', () => requestAnimationFrame(refit));
 
-  function clear() { pageBox?.remove(); pageBox = null; stop(); stim.replaceChildren(); choices.replaceChildren(); actions.replaceChildren(); choices.className = 'p-choices'; ctx.doors([]); }
+  function clear() { pageBox?.remove(); pageBox = null; band?.remove(); band = null; stop(); stim.replaceChildren(); choices.replaceChildren(); actions.replaceChildren(); choices.className = 'p-choices'; ctx.doors([]); }
 
   /** The child's « go on » button: a big arrow (she cannot read « On continue »; the adult hears the label). */
   function continueButton(label = 'On continue', onClick = () => ctx.next()) {
@@ -141,13 +144,15 @@ export function createRenderer(ctx) {
     // UX r3 plan, item 13: after the instruction the three answers are heard one after the other, each door lighting
     // up while its answer plays and keeping its « heard » mark; a tap (or any other speech) stops the sequence
     if (lead) {
+      const mySeq = seq;
       (async () => {
-        const told = await speak(lead);
+        const told = await sayMarked(lead);
         afterLead?.();
         if (!told) return;
         for (const [i, w] of wraps.entries()) {
           // B1: the story passes a copy of its step (labels hidden): the same item is the same id
-          if (current?.id !== step.id || !w.isConnected) return;
+          // round 2: the fable's curtain (La Fontaine's words after the answer) ends the answers' sequence
+          if (current?.id !== step.id || !w.isConnected || mySeq !== seq) return;
           const o = step.options[i];
           heard.add(o.id); lit = o.id; w.classList.add('heard');
           wraps.forEach(x => { x.classList.toggle('playing', x === w); x.classList.toggle('lit', x === w); });
@@ -175,7 +180,7 @@ export function createRenderer(ctx) {
   /** UI F1: « une page du Grand Livre » over the world: the album's picture (painted background + drawing) in a cream
    * page with gold corners. It fades in (300 ms), leaves at a tap or when its words are said, and is removed with the
    * step (clear). Never blocks an answer: it sits above the scene but under the header and the doors' signs. */
-  let pageBox = null;
+  let pageBox = null, band = null, seq = 0;   // seq: bumped to end a door-answers sequence (the curtain)
   function bookPage(art) {
     pageBox?.remove();
     const box = el('figure', 'p-gl-page', `<span class="p-gl-sheet"><img class="p-gl-bg" src="${esc(art.bg)}" alt="" style="object-position:${Number(art.x) || 50}% 55%" decoding="async">`
@@ -185,13 +190,47 @@ export function createRenderer(ctx) {
     box.querySelectorAll('img').forEach(img => img.addEventListener('error', () => box.remove(), { once: true }));
     (ctx.pageHost || document.body).append(box);
     pageBox = box;
+    let unplace = null;
     const api = {
-      show() { if (!box.isConnected) (ctx.pageHost || document.body).append(box); box.classList.remove('gone'); requestAnimationFrame(() => box.classList.add('on')); },
-      hide() { box.classList.remove('on'); box.classList.add('gone'); }
+      show() {
+        if (!box.isConnected) (ctx.pageHost || document.body).append(box);
+        box.classList.remove('gone'); requestAnimationFrame(() => box.classList.add('on'));
+        // round 2 (design r2 P1-1): never over a door (gl-page.js), re-checked while it is on
+        unplace?.(); unplace = keepPlaced(box);
+      },
+      hide() { box.classList.remove('on'); box.classList.add('gone'); unplace?.(); unplace = null; }
     };
-    box.addEventListener('click', () => api.hide());
+    // a tap hides the page; should a door be under that point anyway, the tap goes on to the door (alpha r2 bug 6)
+    box.addEventListener('click', e => {
+      api.hide();
+      const under = document.elementFromPoint?.(e.clientX, e.clientY)?.closest?.('[data-road-door] .p-pick, [data-road-door]');
+      (under?.matches?.('[data-road-door]') ? under.querySelector('.p-pick') : under)?.click();
+    });
     api.show();
     return api;
+  }
+  /** Round 2 (design r2 P2-5): La Fontaine's words on screen while their clip plays: « La Fontaine dit : » and the
+   * verses, in the album's serif, on a band that never takes a tap. */
+  function moralBand(view) {
+    band?.remove();
+    const long = view.verses.join(' ').length > 110;
+    // the band's head stays short (« La Fontaine dit : »); a long attribution (M100's) is for the album page
+    const by = view.by.length > 44 ? 'La Fontaine dit :' : view.by;
+    band = el('div', 'p-moral-band' + (long ? ' small' : ''), `<b>${esc(nbsp(by))}</b>${view.verses.map(v => `<span>${esc(nbsp(v))}</span>`).join('')}`);
+    band.setAttribute('aria-hidden', 'true');
+    (ctx.pageHost || document.body).append(band);
+    const b = band;
+    requestAnimationFrame(() => b.classList.add('on'));
+    return () => { b.classList.remove('on'); setTimeout(() => b.remove(), 350); if (band === b) band = null; };
+  }
+  /** speak() with markers: a function in the list runs when the voice reaches it (the moral band inside a narration). */
+  async function sayMarked(list) {
+    let seg = [];
+    for (const x of list) {
+      if (typeof x === 'function') { if (seg.length && !await speak(seg)) return false; seg = []; x(); }
+      else seg.push(x);
+    }
+    return speak(seg);
   }
   const R = {
     /** The story's hook opens the mission, then what today's games are for; the arrow is there at once. */
@@ -314,12 +353,12 @@ export function createRenderer(ctx) {
     },
     F7(step) { const r = R.F5(step); stim.querySelector('.p-read')?.classList.add('p-invented'); return r; },
     F8(step) {
-      stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(step.sentence.t)}</span>`));
+      stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(nbsp(step.sentence.t))}</span>`));
       makeChoices(step, { listenFirst: true, lead: voiceIntro(step) });
       return { replay: () => speak([prompts.f8, 300, listenLine()]) };
     },
     F8P(step) {
-      stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(step.sentence.t)}</span>`));
+      stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(nbsp(step.sentence.t))}</span>`));
       makeChoices(step);
       speak([intro(step)]);
       return { replay: () => speak([prompts.f8p]) };
@@ -395,12 +434,31 @@ export function createRenderer(ctx) {
       const page = ctx.bookPage?.('story');
       stim.append(el('div', 'p-story', `<img src="assets/storybook/paillette-et-caneton.svg" alt="">`));
       const book = page ? bookPage(page) : null;
+      // round 2: La Fontaine's words on the fable's last day (C-NOTES: `moral` {a, by, verses, at}). `at: 'narr'`
+      // (M100): inside the narration, the band shown while its clip plays; otherwise after the question is answered
+      // (handlers.curtain, app.js), never in the narration (an older content that still has it there: taken out)
+      const raw = step.moral || ctx.moral?.(step) || null, mv = raw?.a ? moralView(raw) : null;
+      const inNarr = !!mv && raw.at === 'narr';
+      const narrKeys = [step.narr.a].flat().filter(k => !(mv && !inNarr && k === mv.a));
+      let hideBand = null;
+      const narr = inNarr ? narrKeys.flatMap(k => (k === mv.a ? [() => { hideBand = moralBand(mv); }, k, () => { hideBand?.(); hideBand = null; }] : [k])) : narrKeys;
       // spoken options, as in every « listen to three » item: heard on the door's sign, chosen with the door (she
       // cannot read them, so the written answer stays off the child's screen)
       const first = !explained; explained = true;
       // the page leaves once the story and its question are said, when the doors' answers are heard one by one
-      makeChoices({ ...step, options: step.options.map(o => ({ ...o, label: '' })) }, { listenFirst: true, lead: [prompts.story, 300, step.narr.a, 600, step.q.a, ...(first ? [300, prompts.ui_listen] : [])], afterLead: () => book?.hide() });
-      return { replay: () => { book?.show(); const said = speak([step.narr.a, 500, step.q.a]); said.then(() => book?.hide()); return said; } };   // the 👂 tells the story again
+      makeChoices({ ...step, options: step.options.map(o => ({ ...o, label: '' })) }, { listenFirst: true, lead: [prompts.story, 300, ...narr, 600, step.q.a, ...(first ? [300, prompts.ui_listen] : [])], afterLead: () => { book?.hide(); hideBand?.(); hideBand = null; } });
+      return {
+        replay: () => { book?.show(); const said = sayMarked([...narr, 500, step.q.a]); said.then(() => { book?.hide(); hideBand?.(); hideBand = null; }); return said; },   // the 👂 tells the story again
+        // after the answer: the fable's curtain, La Fontaine's words with the page and the band (fables 1-9)
+        curtain: mv && !inNarr ? async () => {
+          seq++; choices.querySelectorAll('.lit, .playing').forEach(x => x.classList.remove('lit', 'playing'));
+          book?.show();
+          const off = moralBand(mv);
+          const said = await speak([300, mv.a]);
+          off(); book?.hide();
+          return said;
+        } : null
+      };
     },
     VOCAB(step) {
       stim.append(el('div', 'p-vocab', `<span class="p-emoji huge">${step.vocab.pic || '⭐'}</span><span class="p-vocab-text"><b class="p-vocab-word">${esc(step.vocab.w)}</b><small>${esc(step.vocab.def || '')}</small></span>`));
@@ -418,7 +476,7 @@ export function createRenderer(ctx) {
     },
     /** A sentence to read alone (no options): read, listen to check, then the arrow. */
     READ(step) {
-      stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(step.sentence.t)}</span>`));
+      stim.append(el('div', 'p-read p-sentence', `<span class="p-word">${esc(nbsp(step.sentence.t))}</span>`));
       const check = checkButton([step.sentence.a], 'Écouter la phrase pour vérifier');
       actions.append(check);
       const go = continueButton('J’ai lu');
@@ -431,7 +489,7 @@ export function createRenderer(ctx) {
      * reads it alone (no voice: « J'ai essayé »). A book's previous book is only reread alone. */
     REREAD(step) {
       const box = el('div', 'p-book p-reread');
-      box.innerHTML = step.pages.map((p, i) => `<p class="p-book-page p-reread-line" data-i="${i}">${esc(p.t)}</p>`).join('');
+      box.innerHTML = step.pages.map((p, i) => `<p class="p-book-page p-reread-line" data-i="${i}">${esc(nbsp(p.t))}</p>`).join('');
       stim.append(box);
       const lines = [...box.querySelectorAll('.p-reread-line')];
       const size = step.pages.length > 5 ? 'clamp(17px, 4.4vw, 26px)' : step.pages.length > 2 ? 'clamp(19px, 5vw, 30px)' : 'clamp(22px, 6vw, 34px)';
@@ -472,7 +530,7 @@ export function createRenderer(ctx) {
       const show = () => {
         const p = step.pages[page];
         const dots = step.pages.map((_, i) => `<i class="${i === page ? 'on' : ''}"></i>`).join('');
-        box.innerHTML = `<p class="p-book-page">${esc(p.t)}</p><p class="p-book-count" aria-label="Page ${page + 1} sur ${step.pages.length}">${dots}</p>`;
+        box.innerHTML = `<p class="p-book-page">${esc(nbsp(p.t))}</p><p class="p-book-count" aria-label="Page ${page + 1} sur ${step.pages.length}">${dots}</p>`;
         actions.replaceChildren();
         const check = checkButton([p.a], 'Écouter la page pour vérifier');
         actions.append(check);

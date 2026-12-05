@@ -16,7 +16,9 @@ export const storyMode = profile => (profile?.settings?.stories === 'paillette' 
 
 /** Mission fields a fable episode replaces (the bridge lives in the model, the rest on the mission). */
 // Fables F1: `vocab`, a word of the fable as the word of the day (said after the story, recalled the next day)
-const FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home', 'story', 'vocab'];
+// round 2: `picStyle` ('emoji': the story question keeps its emoji, not the album drawings; C-NOTES.md) and `moral`, La Fontaine's words on the fable's last mission (said after the story question; C-NOTES.md)
+const FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home', 'story', 'vocab', 'moral', 'picStyle'];
+const FABLE_ONLY = new Set(['moral', 'picStyle']);
 const KEY_RE = /^([PR][A-Z0-9]*|W|w|n|u|SY):/;
 function keysOf(value, into = new Set()) {
   if (typeof value === 'string') { if (KEY_RE.test(value)) into.add(value); }
@@ -29,7 +31,7 @@ function keysOf(value, into = new Set()) {
 export function fableKeys(fable) {
   const keys = new Set();
   // a fable's own decoded lines are recorded with the fable (the mission's other sentences are the mission's)
-  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story, ep.more, ep.vocab], keys);
+  for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story, ep.more, ep.vocab, ep.moral?.a, ep.ending], keys);
   keysOf(fable.revision, keys);
   for (const x of Object.values(fable.later || {})) keysOf(x.narr, keys);
   return keys;
@@ -65,7 +67,8 @@ export function applyStories(content, mode, { usable = () => true, preview = fal
       // a fable's own decoded lines (`more`) come after the mission's sentences (an older content: the whole `story`)
       // marked `fable`: the session reads them on their day (session.js), they are the point of the episode
       if (active && layer.more) src.story = [...(m._paillette.story || []), ...layer.more.map(x => ({ ...x, fable: true }))];
-      for (const k of FIELDS) if (src[k] !== undefined) m[k] = src[k];
+      // round 2: the fable-only fields go away with the fable's layer (the Paillette layer has no moral)
+      for (const k of FIELDS) if (src[k] !== undefined) m[k] = src[k]; else if (FABLE_ONLY.has(k)) delete m[k];
       if (m.model) {
         const bridge = active && layer.bridge ? layer.bridge : m._paillette.bridge;
         if (bridge) m.model.bridge = bridge; else delete m.model.bridge;
@@ -177,10 +180,11 @@ export function openPages(fable, profile, { all = false } = {}) {
  * the previous mission is done. `now` and the profile's dates (done[].at, minutes' day keys) are in ms / YYYY-MM-DD. */
 export const RECAP_GAP_DAYS = 2;
 const dayStart = t => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+/** When she last heard an episode: the last mission played (first play or replay). Round 2 (alpha r2 bug 3): the
+ * daily minutes are not used any more, so a revision or an « Entraînement » round in between does not cancel the recap. */
 export function lastPlayed(profile) {
   let last = 0;
-  for (const v of Object.values(profile?.done || {})) last = Math.max(last, v?.at || 0, v?.last?.at || 0);
-  for (const k of Object.keys(profile?.minutes || {})) { const [y, mo, d] = k.split('-').map(Number); if (y && mo && d) last = Math.max(last, new Date(y, mo - 1, d).getTime()); }
+  for (const v of Object.values(profile?.done || {})) if (!v?.placed) last = Math.max(last, v?.at || 0, v?.last?.at || 0);
   return last || null;
 }
 export function recapFor(content, profile, day, { now = Date.now() } = {}) {
@@ -195,6 +199,23 @@ export function recapFor(content, profile, day, { now = Date.now() } = {}) {
   return { day: day - 1, intro, tale: prev.tale.a, text: prev.tale.t, clips: intro ? [intro, 300, prev.tale.a] : [prev.tale.a] };
 }
 
+/** Round 2: La Fontaine's words as shown on screen, whatever the content's age: {a, t, by, verses[], title, isMoral}.
+ * An older content has only {t, a} (« Et La Fontaine conclut : « … » »): the attribution is cut out of the quote and the
+ * verses are cut where a capital starts a verse inside the sentence. */
+export function moralView(m) {
+  if (!m) return null;
+  if (typeof m === 'string') m = { t: m };
+  if (Array.isArray(m.verses) && m.verses.length) {
+    return { a: m.a || null, t: m.t || '', by: m.by || (m.intro ? m.intro.replace(/^Et\s+/, '').replace(/\s*:?\s*$/, ' :').replace(/^./, c => c.toUpperCase()) : 'La Fontaine dit :'),
+      verses: m.verses, title: m.title || (m.isMoral === false ? 'Les mots de Jean de La Fontaine' : 'La morale de Jean de La Fontaine'), isMoral: m.isMoral !== false, at: m.at || null };
+  }
+  const t = String(m.t || ''), q = t.match(/^(.*?)\s*:\s*«\s*([\s\S]*?)\s*»\s*$/);
+  const by = q ? q[1].replace(/^Et\s+/, '').replace(/^./, c => c.toUpperCase()) + ' :' : 'La Fontaine dit :';
+  const quote = q ? q[2] : t;
+  const verses = quote.split(/(?<=[^.!?…]) (?=(?:Eh|Et|Que|Vit|Cette|Attendez|Celui|Le|Tout|Font)\b)/);
+  return { a: m.a || null, t, by, verses, title: 'Les mots de Jean de La Fontaine', isMoral: false, at: m.at || null };
+}
+
 /** The album's pages in reading order: cover, the story pages, the question page. */
 /** Fables F1: with `profile`, a page whose episodes are not all played is `locked` (and the question page until the
  * fable's last mission); `more` = the page's other lines to read (fables 7-10), `short` = the album's shorter telling
@@ -203,12 +224,15 @@ export function recapFor(content, profile, day, { now = Date.now() } = {}) {
 export function albumPages(fable, art = fable.art || { pages: {} }, { profile = null, all = false } = {}) {
   art = art || { pages: {} };
   const open = profile ? openPages(fable, profile, { all: all || !!profile?.done?.[fable.unlock] }) : null;
+  const pages = fable.album.pages.map((p, i) => ({ kind: 'page', n: i + 1, art: art.pages[p.art], caption: p.caption, more: p.more || [], hint: p.hint || null,
+    told: p.short ? [p.short] : toldOf(fable, p), full: toldOf(fable, p), episodes: p.episodes, locked: open ? !open.has(i) : false, ...(p.epilogue ? { epilogue: true } : {}) }));
   return [
     { kind: 'cover', title: fable.title, art: art.cover, told: [fable.album.intro] },
-    ...fable.album.pages.map((p, i) => ({ kind: 'page', n: i + 1, art: art.pages[p.art], caption: p.caption, more: p.more || [], hint: p.hint || null,
-      told: p.short ? [p.short] : toldOf(fable, p), full: toldOf(fable, p), episodes: p.episodes, locked: open ? !open.has(i) : false })),
+    ...pages.filter(p => !p.epilogue),
     // owner's request (4 Dec, F1): La Fontaine's own moral, then the open question
-    { kind: 'question', told: [fable.album.moral, fable.album.question].filter(Boolean), moral: fable.album.moral || null, locked: profile ? !(all || profile?.done?.[fable.unlock]) : false }
+    { kind: 'question', told: [fable.album.moral, fable.album.question].filter(Boolean), moral: fable.album.moral || null, locked: profile ? !(all || profile?.done?.[fable.unlock]) : false },
+    // round 2 (editor r2 P1-1): an epilogue page (album 10 p7, the Grand Livre) comes after the moral and the question
+    ...pages.filter(p => p.epilogue)
   ];
 }
 
@@ -216,9 +240,12 @@ export function albumPages(fable, art = fable.art || { pages: {} }, { profile = 
 export function bedtime(fable, { gap = 1200 } = {}) {
   const a = fable.album, list = [a.intro.a, gap];
   // Fables F1 (editor r1 P2): the album's shorter telling where a page has one (no side gags at bedtime)
-  a.pages.forEach(p => (p.short ? [p.short] : toldOf(fable, p)).forEach(t => list.push(t.a, gap)));
+  const told = p => (p.short ? [p.short] : toldOf(fable, p)).forEach(t => list.push(t.a, gap));
+  a.pages.filter(p => !p.epilogue).forEach(told);
   if (a.moral) list.push(a.moral.a, gap);   // owner's request (4 Dec, F1): La Fontaine's moral before the question
-  list.push(a.question.a, gap * 2, a.end.a);
+  list.push(a.question.a, gap * 2);
+  a.pages.filter(p => p.epilogue).forEach(told);   // round 2: the epilogue (album 10: the Grand Livre) after the question
+  list.push(a.end.a);
   return list.flat();
 }
 

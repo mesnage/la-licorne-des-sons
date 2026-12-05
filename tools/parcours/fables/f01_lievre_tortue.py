@@ -40,7 +40,7 @@ FABLE = dict(
            "une histoire d'animaux d'un vieux conteur, Jean de La Fontaine. Lili le lièvre se moque de Lola la tortue, "
            "si lente ; Lola parie qu'elle arrivera la première au grand arbre. Chaque Lumi réveillé rallume un mot de la "
            "page, et la course reprend vie sous les yeux de Paillette et de ses amis. À la mission 10, Lola gagne, la "
-           "page est complète, et l'album rejoint « Mes livres »."),
+           "page est complète, et l'album rejoint « Ma bibliothèque »."),
 )
 
 # ─────────────────────────── the ten episodes (told layer of missions 1-10) ───────────────────────────
@@ -69,7 +69,7 @@ EPISODES = {
            "tête et réfléchit."),
     coda="Sur la page, le mot « rit » s'allume, et son Lumi chante : /i/ !",
     q="Pourquoi Lili rit-elle de Lola ?", a='elle la trouve trop lente', foils=['Lola fait le clown', 'Lola la chatouille'],
-    qtype='inference', pics={'a': '🐌', 'foils': ['🤡', '🪶']}),
+    qtype='inference', pics={'a': '🐌', 'foils': ['🤡', '🪶']}, pic_style='emoji'),
  3: dict(
     title="Le pari de Lola",
     hook="Lola sort la tête de sa maison : que va-t-elle dire à Lili ?",
@@ -89,7 +89,7 @@ EPISODES = {
            "grand arbre : c'est le prix du gagnant. Ali l'escargot sera le juge. Il part tout de suite vers l'arbre… "
            "pour arriver à temps demain !"),
     q="Pourquoi Ali part-il tout de suite ?", a='il est très lent', foils=['il a froid', 'il veut dormir'],
-    qtype='inference', pics={'a': '🐌', 'foils': ['🥶', '😴']}),
+    qtype='inference', pics={'a': '🐌', 'foils': ['🥶', '😴']}, pic_style='emoji'),
  5: dict(
     title="Le cri de Momo",
     hook="Le jour de la course, Lola est si timide qu'elle reste cachée dans sa maison !",
@@ -108,7 +108,7 @@ EPISODES = {
            "pour tout voir."),
     coda="Sur la page, le mot « partez » s'allume, et le quatrième Lumi chante : /r/ !",
     q='Pourquoi Lara est-elle toute mouillée ?', a="Lili l'a éclaboussée", foils=['il pleut', "elle est tombée à l'eau"],
-    qtype='vocabulary', pics={'a': '💦', 'foils': ['🌧️', '🌊']},
+    qtype='literal', pics={'a': '💦', 'foils': ['🌧️', '🌊']},
     bridge="Le Lumi chante un son. Il s'écrit avec une lettre."),
  7: dict(
     title='Un petit point au loin',
@@ -123,7 +123,7 @@ EPISODES = {
     a="elle avance sans s'arrêter",
     foils=["elle dort dans l'herbe", 'elle rentre chez elle'],
     qtype='inference',
-    pics={'a': '👣', 'foils': ['😴', '🏡']}),
+    pics={'a': '👣', 'foils': ['😴', '🏡']}, pic_style='emoji'),
  8: dict(
     title='Si loin devant',
     hook='Lili est si loin devant : pourquoi se presser ?',
@@ -173,7 +173,7 @@ LATER = {
                 "Tout le monde rit, et les Lumis, un peu moins timides, répètent la phrase.")),
 }
 
-# ─────────────────────────────── the album (Mes livres, from mission 10) ───────────────────────────────
+# ─────────────────────────────── the album (Ma bibliothèque, from mission 10) ───────────────────────────────
 # Each page: an illustration (assets/fables/lievre-tortue/), a line the child reads (big, already read in missions 1-10,
 # recorded in the reading voice), the told text (the episodes' stories, said by their own clips: the album needs no new
 # narration) and a short note for the illustrator. The captions are checked by validate.py (decodable on the unlock
@@ -247,7 +247,7 @@ Si vous portiez une maison ? »""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote='Rien ne sert de courir ; il faut partir à point.', tail='')
+MORAL_TOLD = dict(intro='Et La Fontaine nous dit', quote='Rien ne sert de courir ; il faut partir à point.', tail='', kind='moral')
 
 HOOK_RESOLVED_SKIP = {9}
 # the meadow's story spine (world 1) in the fable layer

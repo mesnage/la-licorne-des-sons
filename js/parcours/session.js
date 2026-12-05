@@ -574,7 +574,10 @@ export const listenCap = m => {
   // filler, became a third invented word): two more listening items
   // Fables F1: a mission that reads a fable's own line (js/parcours/fables.js, `fable`) keeps one more: the line is
   // added to the day's reading, it does not take the place of the day's word with voices
-  const fable = m.day > 30 && (m.story || []).some(x => x.fable) ? 1 : 0;
+  // Round 2 (teacher r2 § 6, missions ≤ 7 min): no more extra listening item; the fable's line is read alone and
+  // checked by ear (READ) when the mission has no listening item left (fit: it gives way first), so the day's words
+  // keep their voices
+  const fable = 0;
   return (m.kind === 'TRANSFER' && m.day <= 30 ? base + 2 : base) + fable;
 };
 const F9_OPTIONS = [{ id: 'vrai', label: '📖', audio: 'PI:vrai' }, { id: 'licorne', label: '🦄', audio: 'PI:licorne' }];
@@ -821,7 +824,10 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   for (const x of m.kind === 'FLUENCY' ? [] : reread) if (kept.filter(willScore).length < 16 && kept.filter(y => y.stop === 'story' && y.fmt === 'F8P').length < 3) { const at = kept.findIndex(y => y.stop === 'story'); kept.splice(at < 0 ? kept.length : at, 0, x); }
   if (day <= 30) return finish(varyLetters(arrange(early1to30(kept, content, m, b, R)), content, day, R), m, seed);
   // review E1: a fluency mission reads its whole text three times: it keeps fewer other items (≈ 8 min at a child's pace)
-  return finish(capSteps(varyLetters(arrange(kept), content, day, R), m.kind === 'FLUENCY' ? MAX_STEPS - 5 : MAX_STEPS), m, seed);
+  // round 2 (science r2 § 1): in the Fables layer a new sound's mission from 31 keeps its two guided blends (F3): the
+  // fable's line pushes out one of the Paillette layer's picture sentences (F8P), never a blend of the day
+  const fableNew = !!(m.fable && day >= 31 && m.kind === 'NEW');
+  return finish(capSteps(varyLetters(arrange(kept), content, day, R), m.kind === 'FLUENCY' ? MAX_STEPS - 5 : MAX_STEPS, { keepFable: !!m.fable, ...(fableNew ? { blends: 2, grapheme: m.new } : {}) }), m, seed);
 }
 
 /** A word whose voices include one that starts and ends like it (or a word too short to guess from its ends): a
@@ -982,12 +988,17 @@ function early1to30(kept, content, m, b, R) {
  * the rereading, the sentence in order, the last dictation or the last five reading items). */
 export const MAX_STEPS = 22;
 const ESSENTIAL = new Set(['HOOK', 'MODEL', 'STORY', 'VOCAB', 'VOCABR', 'BOOK', 'HELDOUT', 'REREAD']);
-function capSteps(steps, most = MAX_STEPS) {
+function capSteps(steps, most = MAX_STEPS, { blends = 0, grapheme = null, keepFable = false } = {}) {
   let out = steps.filter((s, i) => !(i && s.fmt === 'F1' && !s.fw && !s.testout && steps[i - 1].fmt === 'F1' && !steps[i - 1].fw && steps[i - 1].answer === s.answer));
+  // round 2: with `blends`, the first `blends` guided blends are kept, and a Paillette picture sentence (F8P, not a
+  // fable's line, not the mission's first sentence; one without the day's grapheme first) goes before any other scored
+  // item; with `keepFable`, a fable's own line is never cut (it is the point of the episode)
+  const paillettePic = s => blends && s.fmt === 'F8P' && s.stop === 'story' && !s.sentence?.fable && (s.prio ?? 5) < 8;
+  const withGrapheme = s => !!grapheme && (s.sentence?.tokens || []).some(t => String(t).toLowerCase().includes(String(grapheme).replace(/_.*/, '')));
   while (out.length > most) {
-    const f6 = out.filter(s => s.fmt === 'F6' && !s.order).length, reads = out.filter(isReading).length;
-    const cands = out.map((s, i) => ({ s, i })).filter(({ s }) => !ESSENTIAL.has(s.fmt) && s.fmt !== 'F9' && !s.order && !s.lead && !(s.fmt === 'F6' && f6 <= 1) && !(isReading(s) && reads <= EARLY.readsLate))
-      .sort((a, b) => (willScore(a.s) - willScore(b.s)) || ((a.s.prio ?? 5) - (b.s.prio ?? 5)) || b.i - a.i);
+    const f6 = out.filter(s => s.fmt === 'F6' && !s.order).length, reads = out.filter(isReading).length, f3 = out.filter(s => s.fmt === 'F3').length;
+    const cands = out.map((s, i) => ({ s, i })).filter(({ s }) => !ESSENTIAL.has(s.fmt) && s.fmt !== 'F9' && !s.order && !s.lead && !(s.fmt === 'F6' && f6 <= 1) && !(isReading(s) && reads <= EARLY.readsLate) && !(s.fmt === 'F3' && f3 <= blends) && !(keepFable && s.sentence?.fable))
+      .sort((a, b) => (willScore(a.s) - willScore(b.s)) || (paillettePic(b.s) - paillettePic(a.s)) || (paillettePic(a.s) && (withGrapheme(a.s) - withGrapheme(b.s))) || ((a.s.prio ?? 5) - (b.s.prio ?? 5)) || b.i - a.i);
     if (!cands.length) break;
     out.splice(cands[0].i, 1);
   }
@@ -1028,7 +1039,8 @@ function varyLetters(steps, content, day0, R) {
 }
 
 function storyStep(m, R) {
-  return { fmt: 'STORY', prompt: 'story', narr: m.narr, q: m.q, options: shuffle(m.options, R).map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, pic: o.pic || null, audio: o.a })), answer: 'ok', skills: ['ORAL'] };
+  // round 2: on a fable's last mission, La Fontaine's words (`moral`, C-NOTES.md): `at: 'after'` = said after the answer
+  return { fmt: 'STORY', prompt: 'story', narr: m.narr, q: m.q, options: shuffle(m.options, R).map(o => ({ id: o.ok ? 'ok' : o.t, label: o.t, pic: o.pic || null, audio: o.a })), answer: 'ok', skills: ['ORAL'], ...(m.moral ? { moral: m.moral } : {}), ...(m.picStyle ? { picStyle: m.picStyle } : {}) };
 }
 
 /** Words already seen or heard in these steps (a « vrai mot ? » word must be fresh). */
@@ -1038,7 +1050,8 @@ const willScore = s => SCORED.has(s.fmt) || !!s.testout;
  * blended, an invented word becomes « vrai mot ? » or goes), then any scored item, lowest priority and latest first. */
 function fit(steps, cap, listen, day = 99) {
   const out = [...steps];
-  const victims = pred => out.map((s, i) => ({ s, i })).filter(x => pred(x.s)).sort((a, b) => a.s.prio - b.s.prio || b.i - a.i);
+  const victims = pred => out.map((s, i) => ({ s, i })).filter(x => pred(x.s))// round 2: from 31 a fable's line gives way first (read alone, checked by ear)
+    .sort((a, b) => (day > 30 && (!!b.s.sentence?.fable - !!a.s.sentence?.fable)) || a.s.prio - b.s.prio || b.i - a.i);
   let l3 = out.filter(s => LISTEN3.has(s.fmt)).length, blends = out.filter(s => s.fmt === 'F3').length;
   for (const { s } of victims(x => LISTEN3.has(x.fmt) && x.fmt !== 'STORY')) {
     if (l3 <= listen) break;

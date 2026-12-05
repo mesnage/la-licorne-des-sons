@@ -80,15 +80,13 @@ EPISODES = {
     a='il ne trouve rien à manger',
     foils=['il court trop vite', "il n'aime pas la neige"],
     qtype='inference',
-    pics={'a': '🦴', 'foils': ['💨', '☃️']}),
+    pics={'a': '🦴', 'foils': ['💨', '☃️']}, pic_style='emoji'),
  22: dict(
     title='Un chou dans la neige',
     hook="Dans la neige, quelqu'un court après une grosse boule verte : qui est-ce ?",
     frame="Loulou s'approche sans bruit. Tu aides Paillette à trouver le Lumi ?",
     bridge="Sur la page, un Lumi hurle comme un petit loup. Son chant s'écrit avec deux lettres.",
-    story=('Un chou tombe de la ferme. Le chou a roulé dans la neige, et un chien tout rond court '
-           "derrière : c'est Filou ! Il se cogne contre un sapin, tout étourdi. Paillette retient son "
-           'souffle : caché, Loulou regarde le gros chien au poil brillant.'),
+    story="Un chou tombe de la ferme. Le chou a roulé dans la neige, et un chien tout rond court derrière : c'est Filou ! Il se cogne contre un sapin, tout étourdi. Paillette retient son souffle : caché, Loulou regarde le gros chien au poil brillant.",
     coda="Sur la page, le mot « loup » s'allume, et son Lumi chante : /ou/ !",
     q='Qui court après le chou ?',
     a='Filou le chien',
@@ -111,15 +109,15 @@ EPISODES = {
     title='Le rêve de Loulou',
     hook="Filou ramasse le gros chou : qu'en fera-t-on à la ferme ?",
     frame='Loulou a le ventre tout vide. Tu aides Paillette à lire ?',
-    story=("Filou renifle le chou : « Le chou est mou, c'est bon dans la soupe ! » Encore tout "
-           "étourdi, il se frotte la tête. Loulou ferme les yeux et rêve d'une soupe fumante, rien que"
-           ' pour lui. Comme il serait ravi ! Paillette rit tout bas : le ventre de Loulou gargouille '
-           'si fort que Momo sursaute.'),
+    story="Filou renifle le chou : « Le chou est mou, c'est bon dans la soupe ! » Encore tout étourdi, il rentre à la ferme. Loulou a marché derrière lui, sans bruit. Il rêve d'une soupe fumante, rien que pour lui. Comme il serait ravi ! Son ventre gargouille si fort que Paillette sursaute.",
     q='Pourquoi Loulou rêve-t-il de soupe ?',
     a='il a très faim',
     foils=['il a trop chaud', 'il aime les choux'],
     qtype='inference',
-    pics={'a': '😋', 'foils': ['🥵', '🥬']}),
+    pics={'a': '😋', 'foils': ['🥵', '🥬']},
+    # round 2 (teacher/editor r2): the album opens on the wolf (p1): « Loulou a marché. »
+    read=['Loulou a marché.'],
+    variants={'Loulou a marché.': ['Filou a marché.', 'Loulou a marqué.']}),
  25: dict(
     title="L'invitation de Filou",
     hook='Filou a une idée pour son nouvel ami : laquelle ?',
@@ -173,7 +171,7 @@ EPISODES = {
     a='la forêt',
     foils=['la soupe chaude', 'la niche'],
     qtype='inference',
-    pics={'a': '🌲', 'foils': ['🥄', '🏠']},
+    pics={'a': '🌲', 'foils': ['🥄', '🏠']}, pic_style='emoji',
     q_told={'choisit': 'demi'},
     vocab=('faire demi-tour', "se retourner, et repartir par où l'on est venu", '↩️'),
     riddle="C'est se retourner, et repartir par où l'on est venu. Touche son image !"),
@@ -223,7 +221,7 @@ LATER = {}
 ALBUM = dict(
     intro="Le Loup et le Chien. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
     pages=[
-        dict(art='p1', caption='Momo a marché.', episodes=[21], note="Loulou maigre dans la neige, des traces ; Momo au loin."),
+        dict(art='p1', caption='Loulou a marché.', episodes=[21], note="Loulou maigre dans la neige, des traces ; Momo au loin."),
         dict(art='p2', caption='Le chou a roulé.', episodes=[22, 23], note='Filou court après le chou ; Loulou le regarde, caché.', short=('Un chou roule dans la neige, et Filou, un chien tout rond, court derrière. Caché, '
                "Loulou le regarde. « À la ferme, j'ai de la soupe chaude et une niche ! » dit Filou. "
                "Loulou en a l'eau à la bouche.")),
@@ -300,7 +298,7 @@ Cela dit, maître Loup s'enfuit, et court encor.""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="Cela dit, maître Loup s'enfuit, et court encor.", tail='')
+MORAL_TOLD = dict(intro='Et La Fontaine finit son histoire ainsi', quote="Cela dit, maître Loup s'enfuit, et court encor.", tail='', kind='words', meaning='Le loup préfère avoir faim et rester libre.')
 
 HOOK_RESOLVED_SKIP = {29}
 WORLD_SPINE = None

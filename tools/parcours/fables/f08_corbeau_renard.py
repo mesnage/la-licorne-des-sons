@@ -74,7 +74,7 @@ EPISODES = {
     a="il n'a rien mangé",
     foils=['il a perdu son chapeau', 'il a trop chaud'],
     qtype='inference',
-    pics={'a': '🍽️', 'foils': ['🎩', '🥵']},
+    pics={'a': '🍽️', 'foils': ['🎩', '🥵']}, pic_style='emoji',
     read=['Maître Renard fait la tête.'],
     variants={'Maître Renard fait la tête.': ['Maître Renard fait la fête.', 'Maître Corbeau fait la tête.']}),
  72: dict(
@@ -118,7 +118,7 @@ EPISODES = {
     a='pour garder son fromage',
     foils=['pour voir la mer', 'pour dormir'],
     qtype='inference',
-    pics={'a': '🧀', 'foils': ['🌊', '😴']},
+    pics={'a': '🧀', 'foils': ['🌊', '😴']}, pic_style='emoji',
     vocab=('être perché', 'être posé tout en haut, sur une branche ou sur un mur', '🌲'),
     read=['Le corbeau est sur une branche.'],
     variants={'Le corbeau est sur une branche.': ['Le corbeau est sur une planche.', 'Le chameau est sur une branche.']}),
@@ -134,7 +134,7 @@ EPISODES = {
     a="il suit l'odeur du fromage",
     foils=['il entend le corbeau', 'Paillette lui montre'],
     qtype='inference',
-    pics={'a': '👃', 'foils': ['👂', '🦄']},
+    pics={'a': '👃', 'foils': ['👂', '🦄']}, pic_style='emoji',
     read=["Le renard voit l'oiseau."],
     variants={"Le renard voit l'oiseau.": ["Le canard voit l'oiseau.", "Le renard voit l'ourson."]}),
  76: dict(
@@ -148,7 +148,7 @@ EPISODES = {
     a="qu'il est très joli",
     foils=["qu'il chante faux", "qu'il a faim"],
     qtype='literal',
-    pics={'a': '😍', 'foils': ['🙉', '🍽️']},
+    pics={'a': '😍', 'foils': ['🙉', '🍽️']}, pic_style='emoji',
     vocab=('flatter', "dire des choses gentilles à quelqu'un, pour obtenir ce qu'on veut", '💐'),
     read=['Quel bel oiseau !'],
     variants={'Quel bel oiseau !': ['Quel bel agneau !', 'Quel bel anneau !']}),
@@ -164,7 +164,7 @@ EPISODES = {
     a='que le corbeau chante',
     foils=['une plume du corbeau', 'le chemin de la ferme'],
     qtype='literal',
-    pics={'a': '🎶', 'foils': ['🪶', '🏡']},
+    pics={'a': '🎶', 'foils': ['🪶', '🏡']}, pic_style='emoji',
     read=['Chante ici, bel oiseau !'],
     variants={'Chante ici, bel oiseau !': ['Chante ici, bel agneau !', 'Danse ici, bel oiseau !']}),
  78: dict(
@@ -183,7 +183,7 @@ EPISODES = {
     variants={'Le corbeau chante.': ['Le corbeau danse.', 'Le chameau chante.']}),
  79: dict(
     title='Le fromage chute',
-    hook='Le corbeau chante, le bec grand ouvert : et son fromage ?',
+    hook='Le corbeau chante de toutes ses forces : et son fromage ?',
     frame='Ouvre bien les yeux. Tu aides Paillette à trouver le Lumi ?',
     story=("Le fromage chute du bec, comme une pierre ! Le renard l'attrape au vol et le croque. Miam,"
            " il fond sur sa langue ! Le renard a le fromage : qu'il est rusé ! Paillette reste bouche "
@@ -208,7 +208,7 @@ EPISODES = {
     a="le renard l'a trompé",
     foils=['il a froid', 'il a trop mangé'],
     qtype='inference',
-    pics={'a': '🦊', 'foils': ['🥶', '🤢']},
+    pics={'a': '🦊', 'foils': ['🥶', '🤢']}, pic_style='emoji',
     read=['Le corbeau a perdu son fromage.'],
     variants={'Le corbeau a perdu son fromage.': ['Le corbeau a vendu son fromage.', 'Le corbeau a perdu son chapeau.']},
     home=("Ouvrez ensemble l'album « Le Corbeau et le Renard » (Ma bibliothèque). Elle lit les phrases"
@@ -268,7 +268,7 @@ Jura, mais un peu tard, qu'on ne l'y prendrait plus.""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et chez La Fontaine, le renard dit au corbeau', quote="Apprenez que tout flatteur Vit aux dépens de celui qui l'écoute : Cette leçon vaut bien un fromage, sans doute.", tail='')
+MORAL_TOLD = dict(intro='Et chez La Fontaine, le renard dit au corbeau', quote="Apprenez que tout flatteur Vit aux dépens de celui qui l'écoute : Cette leçon vaut bien un fromage, sans doute.", tail='', kind='moral', meaning='Celui qui fait trop de compliments veut souvent quelque chose.')
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

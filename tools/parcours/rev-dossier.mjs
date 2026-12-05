@@ -10,7 +10,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 // PARCOURS_CONTENT: another built content (build_runtime.py --dry-run); PARCOURS_STORIES=fables: the fables' told layer
 // (the parents' default switch), as dossier.mjs (Fables F1: the round-1 revisions dossier was the Paillette layer)
 const content = JSON.parse(fs.readFileSync(process.env.PARCOURS_CONTENT || path.join(ROOT, 'content/parcours/parcours-v3.json')));
-if (process.env.PARCOURS_STORIES === 'fables') (await import('../../js/parcours/fables.js')).applyStories(content, 'fables', { usable: () => true });
+const FB = await import('../../js/parcours/fables.js');
+if (process.env.PARCOURS_STORIES === 'fables') FB.applyStories(content, 'fables', { usable: () => true });
 const [a = 1, b = 30, seed = 1] = process.argv.slice(2).map(Number);
 const cap = content.captions;
 
@@ -44,13 +45,17 @@ for (let d = a; d <= b; d++) {
   if (m.model?.bridge) out.push(`- Pont vers la lettre (avant qu'elle apparaisse) : ${say(m.model.bridge.a)}`);
   if (m.model) out.push(`- Modèle : ${say(m.model.a)}`);
   if (m.narr) out.push(`- Histoire : ${say(m.narr.a)}`);
+  // round 2: La Fontaine's words on the fable's last mission: after the story question (`at: 'after'`) or inside the narration (M100)
+  if (m.moral) out.push(`- ${m.moral.title} (${m.moral.at === 'narr' ? 'dans l’histoire, avant la dernière phrase' : 'après la question de l’histoire'}) : ${say(m.moral.a)}`);
   if (m.vocab) out.push(`- Mot du jour : ${m.vocab.w} — ${m.vocab.def} (image ${/<svg/.test(m.vocab.pic) ? 'dessinée' : m.vocab.pic}) ; devinette du lendemain : ${say(m.vocab.ra)}`);
   if (m.blend) out.push(`- Fusion : ${m.blend.items.map(it => `${say(it.parts)} → ${it.t} (leurres ${it.foils.map(f => f.t).join(', ')})`).join(' ; ')}`);
   for (const n of [1, 2]) {
   out.push(`\n### Révision ${n} de la mission ${d}`);
   // review E1 (C15): what the revision says first (app.js revisionOpening: the world's Lumis, then the turns left before
   // the stone is green, here for a child who has not played it yet) and last
-  out.push(`- Ouverture : ${say([content.prompts['rev_w' + m.world], n === 1 ? content.prompts.rev_two : content.prompts.rev_one])} ; fin : ${say(n === 1 ? content.prompts.rev_end1 : content.prompts.rev_end2)}`);
+  // round 2 (science r2 § 5): a fable's revision opens and closes on its own page, as the game does (fables.js fableRevision)
+  const fr = FB.fableRevision(content, d);
+  out.push(`- Ouverture : ${say([fr?.open || content.prompts['rev_w' + m.world], n === 1 ? content.prompts.rev_two : content.prompts.rev_one])} ; fin : ${say(n === 1 ? content.prompts.rev_end1 : fr?.close || content.prompts.rev_end2)}`);
   const s = buildRevision(content, d, n, {}, { seed });   // review p6: the seed is an option (it was passed as the learner)
   out.push(`\n| # | étape | format | ce qui est dit | ce qui est montré | réponse |`);
   out.push('|---|---|---|---|---|---|');

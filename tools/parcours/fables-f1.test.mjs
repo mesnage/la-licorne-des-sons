@@ -96,7 +96,10 @@ test('the recap: after two days away, the previous episode is heard again before
   assert.equal(recapFor(c, { done: done([21, 22, 23], now - DAY) }, 24, { now }), null, 'one day: no recap');
   assert.equal(recapFor(c, { done: done([20], now - 5 * DAY) }, 21, { now }), null, 'first episode of a fable: no recap');
   assert.equal(recapFor(c, { done: done([21, 22, 23, 24], now - 5 * DAY) }, 24, { now }), null, 'a replay: no recap');
-  assert.equal(recapFor(c, { done: done([21, 22, 23], now - 5 * DAY), minutes: { '2026-12-09': 4 } }, 24, { now }), null, 'played yesterday (a revision): no recap');
+  // round 2 (alpha r2 bug 3): a revision or an « Entraînement » round yesterday counts minutes, not an episode heard
+  assert.ok(recapFor(c, { done: done([21, 22, 23], now - 5 * DAY), minutes: { '2026-12-09': 4 } }, 24, { now }), 'a revision / training yesterday: the recap still plays');
+  const replayed = done([21, 22, 23], now - 5 * DAY); replayed[22].last = { at: now - DAY };
+  assert.equal(recapFor(c, { done: replayed }, 24, { now }), null, 'an episode replayed yesterday: no recap');
   assert.ok(RECAP_GAP_DAYS === 2 && c.prompts.fable_recap, 'the recap line exists');
   applyStories(c, 'paillette');
   assert.equal(recapFor(c, p, 24, { now }), null, 'Paillette layer: no recap');
@@ -139,10 +142,49 @@ test('owner (4 Dec): La Fontaine\'s own moral closes each fable (last episode, a
     assert.ok(m?.a && /^PFM:/.test(m.a), `fable ${f.n}: moral clip`);
     const quote = m.t.match(/« (.*?)(…)? »$/)[1];
     assert.ok(flat.includes(quote), `fable ${f.n}: « ${quote} » is La Fontaine's exact words`);
-    assert.equal(ep.narr.a.at(-1), m.a, `fable ${f.n}: the last episode ends on the moral`);
+    // round 2: said after the story question (`at: 'after'`, not in the narration: it gave answers away in M20, M70),
+    // or inside the M100 narration before its own closing line (`at: 'narr'`)
+    assert.equal(ep.moral?.a, m.a, `fable ${f.n}: the last episode carries the moral`);
+    if (ep.moral.at === 'narr') assert.deepEqual(ep.narr.a.slice(-2), [m.a, ep.ending.a], `fable ${f.n}: moral, then the closing line`);
+    else assert.ok(!ep.narr.a.includes(m.a), `fable ${f.n}: the moral is not in the narration`);
+    assert.ok(Array.isArray(m.verses) && m.verses.length && m.by && !m.by.includes('«') && m.title, `fable ${f.n}: verses, attribution, title`);
     assert.ok(!Object.entries(f.episodes).some(([d, e]) => Number(d) !== f.unlock && e.moral), 'only on the last day');
     const list = bedtime(f);
     assert.ok(list.indexOf(m.a) < list.indexOf(f.album.question.a));
-    assert.deepEqual(albumPages(f).at(-1).told.map(t => t.a), [m.a, f.album.question.a]);
+    assert.deepEqual(albumPages(f).filter(p => !p.epilogue).at(-1).told.map(t => t.a), [m.a, f.album.question.a]);
   }
+});
+
+test('round 2: album 10 ends on the Grand Livre after the question; bedtime keeps the same order', () => {
+  const f = load().fables.find(x => x.n === 10);
+  const pages = albumPages(f);
+  assert.equal(pages.at(-1).epilogue, true);
+  assert.equal(pages.at(-2).kind, 'question');
+  const list = bedtime(f), epi = f.album.pages.find(p => p.epilogue);
+  assert.ok(list.indexOf(f.album.question.a) < list.indexOf((epi.short || f.episodes[epi.episodes[0]].tale).a));
+});
+
+test('round 2: the morals of fables 1, 4, 6, 7 and 10 (editor r2 § 4)', () => {
+  const by = Object.fromEntries(load().fables.map(f => [f.n, f.album.moral]));
+  assert.match(by[1].t, /^Et La Fontaine nous dit :/);
+  assert.match(by[4].t, /^Et La Fontaine nous dit :/);
+  assert.match(by[6].t, /^Et La Fontaine, lui, trouve que le renard a bien fait de ne pas se plaindre :/);
+  assert.equal(by[7].t, 'Et chez La Fontaine, le roseau dit : « Je plie, et ne romps pas. »');
+  assert.equal(by[10].verses.at(-1), 'Tout marquis veut avoir des pages.');
+  assert.match(by[10].t, /^Et pour la grenouille qui voulait être aussi grosse que le bœuf, La Fontaine conclut :/);
+  assert.deepEqual([2, 3, 5, 7].map(n => by[n].isMoral), [false, false, false, false]);
+});
+
+test('round 2: the STORY step of a fable\'s last mission carries the moral; the Paillette layer has none; picStyle', () => {
+  const c = load();
+  applyStories(c, 'fables', { usable: () => true });
+  const st = buildMission(c, 20, {}, { seed: 1 }).steps.find(s => s.fmt === 'STORY');
+  assert.equal(st.moral?.a, 'PFM:02');
+  assert.equal(st.moral.at, 'after');
+  assert.ok(!st.narr.a.includes('PFM:02'));
+  assert.equal(buildMission(c, 2, {}, { seed: 1 }).steps.find(s => s.fmt === 'STORY').picStyle, 'emoji');
+  applyStories(c, 'paillette');
+  assert.equal(c.missions[19].moral, undefined);
+  assert.equal(c.missions[1].picStyle, undefined);
+  assert.equal(buildMission(c, 20, {}, { seed: 1 }).steps.find(s => s.fmt === 'STORY').moral, undefined);
 });

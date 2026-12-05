@@ -257,6 +257,21 @@ export function fableGraphemeProblems(fabled, seeds = SEEDS) {
   return out;
 }
 
+/* Round 2 (science r2 § 1): in the Fables layer every new sound's mission from 31 keeps at least two guided blends (F3),
+ * as in the Paillette layer: a fable's line takes the place of a Paillette picture sentence, never of a blend. */
+export const MIN_BLENDS = 2;
+export function fableBlendProblems(fabled, seeds = SEEDS) {
+  const out = [];
+  for (const m of fabled.missions) {
+    if (m.day < 31 || m.kind !== 'NEW' || !m.fable) continue;
+    for (const seed of seeds) {
+      const n = buildMission(fabled, m.day, {}, { seed }).steps.filter(st => st.fmt === 'F3').length;
+      if (n < MIN_BLENDS) out.push(`D${m.day} seed ${seed}: ${n} guided blend(s) (F3), at least ${MIN_BLENDS}`);
+    }
+  }
+  return out;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   // PARCOURS_CONTENT: another built content (build_runtime.py --dry-run)
@@ -274,5 +289,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const gra = fableGraphemeProblems(fabled);
   console.log(`fables (F1): every new sound's mission from 31 reads a word with its grapheme, Fables layer: ${gra.length} problem(s)`);
   gra.forEach(x => console.log('  E', x));
-  process.exit(bad.length || fab.length || gra.length ? 1 : 0);
+  const f3 = fableBlendProblems(fabled);
+  console.log(`fables (R2): every new sound's mission from 31 keeps ${MIN_BLENDS} guided blends, Fables layer: ${f3.length} problem(s)`);
+  f3.forEach(x => console.log('  E', x));
+  process.exit(bad.length || fab.length || gra.length || f3.length ? 1 : 0);
 }

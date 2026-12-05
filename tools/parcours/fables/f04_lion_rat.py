@@ -77,7 +77,7 @@ EPISODES = {
     a='sur le museau du lion',
     foils=['sur une grosse pierre', "sur un tronc d'arbre"],
     qtype='literal',
-    pics={'a': '👃', 'foils': ['🪨', '🪵']},
+    pics={'a': '👃', 'foils': ['🪨', '🪵']}, pic_style='emoji',
     vocab=('un museau', "le bout de la tête d'un animal, avec son nez et sa bouche", '🐽'),
     read=['Ratou a raté !'],
     variants={'Ratou a raté !': ['Ratou a tapé !', 'Lulu a raté !']}),
@@ -92,7 +92,7 @@ EPISODES = {
     a="de l'aider un jour",
     foils=['de ne jamais revenir', 'de chanter pour lui'],
     qtype='literal',
-    pics={'a': '🤝', 'foils': ['👋', '🎶']},
+    pics={'a': '🤝', 'foils': ['👋', '🎶']}, pic_style='emoji',
     q_told={'promet': 'promis'},
     vocab=('supplier', "demander très fort, plusieurs fois, en disant s'il te plaît", '🥺'),
     read=['Ratou a tiré, tiré.'],
@@ -109,7 +109,7 @@ EPISODES = {
     a='Ratou est si petit',
     foils=['Ratou fait le clown', 'Paillette le chatouille'],
     qtype='inference',
-    pics={'a': '🐀', 'foils': ['🤡', '🪶']},
+    pics={'a': '🐀', 'foils': ['🤡', '🪶']}, pic_style='emoji',
     read=['Ratou file sur une liane.'],
     variants={'Ratou file sur une liane.': ['Ratou file sous une liane.', 'Ratou file sur une lune.']}),
  34: dict(
@@ -154,16 +154,14 @@ EPISODES = {
     a="il a promis de l'aider",
     foils=['il a faim', 'il veut jouer'],
     qtype='inference',
-    pics={'a': '🤞', 'foils': ['🍽️', '🎲']},
+    pics={'a': '🤞', 'foils': ['🍽️', '🎲']}, pic_style='emoji',
     read=['Un lion a mal.'],
     variants={'Un lion a mal.': ['Un lion a ri.', 'Un lion a filé.']}),
  37: dict(
     title='Tu es venu ?',
     hook='Ratou arrive près du filet : que va dire le lion ?',
     frame='Le lion est tout fatigué. Tu aides Paillette à trouver le Lumi ?',
-    story=('Le lion a une joue sur le sol, épuisé. Il ouvre un œil : « Ratou ? Tu es venu ? » « Je '
-           "l'avais promis ! » Sur la rive, Julie la loutre, avec sa jolie jupe, arrête de jongler. "
-           'Paillette sourit. Le lion, lui, ne rit plus du tout.'),
+    story="Le lion a une joue sur le sol, épuisé. Il ouvre un œil : « Ratou ? Tu es venu ? » « Je l'avais promis ! » Paillette, soulagée, se met à jongler avec trois galets. Le lion, lui, ne rit plus du tout.",
     coda="Sur la page, le mot « joue » s'allume, et son Lumi chante : /j/ !",
     q='Pourquoi le lion ne rit-il plus ?',
     a='Ratou tient sa promesse',
@@ -184,7 +182,7 @@ EPISODES = {
     a='avec ses dents',
     foils=['avec ses griffes', 'avec une pierre'],
     qtype='literal',
-    pics={'a': '🦷', 'foils': ['🐾', '🪨']},
+    pics={'a': '🦷', 'foils': ['🐾', '🪨']}, pic_style='emoji',
     q_told={'coupe': 'ronge'},
     read=['Ratou a tiré le fil : un trou !'],
     variants={'Ratou a tiré le fil : un trou !': ['Ratou a tiré le fil : un clou !', 'Ratou a tiré le fil : un loup !']}),
@@ -276,7 +274,7 @@ Font plus que force ni que rage.""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="On a souvent besoin d'un plus petit que soi.", tail='')
+MORAL_TOLD = dict(intro='Et La Fontaine nous dit', quote="On a souvent besoin d'un plus petit que soi.", tail='', kind='moral', meaning='Même un tout petit peut aider un grand. Et à la fin de la fable : « Patience et longueur de temps / Font plus que force ni que rage. »')
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

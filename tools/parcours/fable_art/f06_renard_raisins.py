@@ -61,12 +61,15 @@ def garden_wall(y=700, x0=-20, x1=1220):
 
 
 def snowy_mountain():
-    """Up on the left, the snowy mountain Maître Renard comes down from (M51: « Au sommet, dans la neige blanche »)."""
-    return ('<path d="M-20 760L150 300L230 380L360 170L560 760Z" fill="#9aa3ad" stroke="#6f7781" stroke-opacity=".4" stroke-width="4"/>'
-            '<path d="M290 260L360 170L430 280L400 300L370 270L340 300L310 280Z" fill="#fbfdff"/>'
-            '<path d="M110 410L150 300L200 360L180 380L160 360L140 400Z" fill="#fbfdff"/>'
-            '<path d="M60 700L170 520L300 600L420 520L520 760Z" fill="#7f8a95" opacity=".55"/>'
-            '<path d="M240 640q40-30 80-10t70-10" stroke="#fbfdff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>')
+    """Up on the left, the snowy hillside Maître Renard comes down from (M51: « Au sommet, dans la neige blanche »).
+    Round 2 (design r2 P3-11): a soft snowy slope at the page's left edge with its snow pines (as album 3), not a grey
+    triangle pasted on the painted beach."""
+    from .kit import snow_pine
+    return ('<path d="M-40 900V330Q60 270 170 320Q300 380 400 560Q470 690 600 900Z" fill="#e9f0f6" stroke="#b9c8d6" stroke-opacity=".6" stroke-width="4"/>'
+            '<path d="M-40 900V560Q90 520 210 600Q330 690 420 900Z" fill="#dbe5ee"/>'
+            '<path d="M60 360Q150 330 230 380" stroke="#fbfdff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/>'
+            + snow_pine(40, 470, .62) + snow_pine(150, 430, .5) + snow_pine(-10, 640, .75)
+            + '<path d="M250 600q40-24 80-8t60-10" stroke="#fbfdff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>')
 
 
 def cat_asleep(x, y, s=1.0):

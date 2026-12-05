@@ -22,6 +22,8 @@ def _stack(top, bottom, under):
     t = '<text x="32" y="{y}" font-size="{f}" text-anchor="middle" dominant-baseline="middle">{e}</text>'
     body = (t.format(y=46, f=26, e=bottom) + t.format(y=26, f=40, e=top)) if under else (t.format(y=44, f=34, e=bottom) + t.format(y=18, f=26, e=top))
     return '<svg class="p-drawn" viewBox="0 0 64 64" aria-hidden="true">' + body + '</svg>'
+from stories_v2 import DRAWN   # round 2: drawn pictures where no old-iPad-safe emoji exists
+
 SCENES = {
     'Sami a ri.': ('🐍' + RIT, ['🐍' + LIT, '🐜' + RIT]),
     'Fifi a ri.': ('🐜' + RIT, ['🐜' + LIT, '🦔' + RIT]),
@@ -91,8 +93,9 @@ SCENES.update({
     'Trois rois sont dans la voiture.': ('👑👑👑🚗', ['👑🚗', '👑👑👑🚲']),
     'La chèvre est à la fête.': ('🐐🎉', ['🐐💤', '🐄🎉']),
     'Le père de Momo a une crêpe sur la tête.': (S('🥞', '🦆'), [S('🥞', '🐤'), S('🎩', '🦆')]),
-    'Elle a une belle perle.': ('👩📿', ['👩🪏', '👩🍐']),
-    'Elle a une pelle et une balle.': ('🐢🪏⚽', ['🐢🍎⚽', '🐢🪏🥕']),
+    # round 2: drawn pearls and spade (📿 is a rosary, 🪏 is Unicode 16: stories_v2.DRAWN)
+    'Elle a une belle perle.': ('👩' + DRAWN['perle'], ['👩' + DRAWN['pelle'], '👩🍐']),
+    'Elle a une pelle et une balle.': ('🐢' + DRAWN['pelle'] + '⚽', ['🐢🍎⚽', '🐢' + DRAWN['pelle'] + '🥕']),
     'Elle va à la mer.': ('🐢➡️🌊', ['🐢➡️⛰️', '🦀➡️🌊']),
     'Le serpent entre dans la tente.': ('🐍➡️⛺', ['🐍➡️🏠', '🦊➡️⛺']),
     'Le vent souffle sur la tente.': ('🌬️⛺', ['🌬️🏠', '☀️⛺']),

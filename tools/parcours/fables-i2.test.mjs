@@ -16,9 +16,12 @@ test('every album: cover, its pages, the moral, then the question; the moral pag
     f.art ??= artOf(content, f.id);
     const pages = readerPages(f);
     assert.equal(pages[0].kind, 'cover');
-    assert.deepEqual(pages.slice(-2).map(p => p.kind), ['moral', 'question'], f.id);
-    assert.deepEqual(pages.at(-2).told.map(t => t.a), [f.album.moral.a], f.id);
-    assert.deepEqual(pages.at(-1).told.map(t => t.a), [f.album.question.a], `${f.id}: the question page no longer repeats the moral`);
+    // round 2: an epilogue page (album 10: the Grand Livre) comes after the question
+    const main = pages.filter(p => !p.epilogue), epi = pages.filter(p => p.epilogue);
+    assert.deepEqual(pages.slice(main.length).map(p => p.kind), epi.map(() => 'page'), f.id);
+    assert.deepEqual(main.slice(-2).map(p => p.kind), ['moral', 'question'], f.id);
+    assert.deepEqual(main.at(-2).told.map(t => t.a), [f.album.moral.a], f.id);
+    assert.deepEqual(main.at(-1).told.map(t => t.a), [f.album.question.a], `${f.id}: the question page no longer repeats the moral`);
     assert.equal(pages.length, f.album.pages.length + 3);
   }
 });

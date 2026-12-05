@@ -76,7 +76,7 @@ EPISODES = {
            "hennit pour dire bonjour."),
     coda="Sur la page, le mot « été » s'allume, et le septième Lumi chante : /é/ !",
     q="Que fait Nina toute la journée ?", a='elle chante', foils=['elle dort', 'elle porte des graines'],
-    qtype='literal', pics={'a': '🎶', 'foils': ['😴', '🌾']},
+    qtype='literal', pics={'a': '🎶', 'foils': ['😴', '🌾']}, pic_style='emoji',
     bridge="Sur la page, le Lumi de l'été sourit. Son chant s'écrit avec une lettre."),
  12: dict(
     title='Le livre de Lulu',
@@ -96,9 +96,7 @@ EPISODES = {
     title="Fifi demande de l'aide",
     hook="Fifi la fourmi a besoin d'aide : Nina va-t-elle l'aider ?",
     frame='Pour le savoir, il faut lire chaque mot. Tu aides Paillette ?',
-    story=("« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » répond "
-           "Nina en riant. Sous l'arbre, Lili le lièvre a lu l'affiche de la grande fête de l'été. "
-           'Momo a mimé Rémi le lama qui danse, avec de grandes oreilles. Paillette rit aux éclats.'),
+    story="« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » répond Nina en riant, et elle mime Fifi, toute courbée sous sa graine. Sous l'arbre, Lili le lièvre a lu l'affiche de la grande fête de l'été. Momo a mimé Rémi le lama qui danse, avec de grandes oreilles. Paillette rit aux éclats.",
     q='Que répond Nina à Fifi ?',
     a='elle a bien le temps',
     foils=['elle va aider Fifi', 'elle a mal au dos'],
@@ -140,7 +138,7 @@ EPISODES = {
     a='la pluie va tomber',
     foils=['elle a faim', 'Nina la poursuit'],
     qtype='inference',
-    pics={'a': '🌧️', 'foils': ['🍽️', '🦗']}),
+    pics={'a': '🌧️', 'foils': ['🍽️', '🦗']}, pic_style='emoji'),
  17: dict(
     title='Plus de fleurs',
     hook="Il n'y a plus une seule fleur dans la forêt : que va manger Nina ?",
@@ -152,23 +150,24 @@ EPISODES = {
     a='elle chante encore',
     foils=['elle range des graines', 'elle dort au chaud'],
     qtype='literal',
-    pics={'a': '🎤', 'foils': ['🌰', '🛌']},
+    pics={'a': '🎤', 'foils': ['🌰', '🛌']}, pic_style='emoji',
     q_told={'imite': 'mime'}),
  18: dict(
     title='La maison pleine',
     hook='Nono le hérisson ramasse des feuilles sèches : que prépare-t-il ?',
     frame='Un Lumi dort peut-être tout au fond. Tu aides Paillette à le trouver ?',
-    story=("« Fini ! » crie Fifi : sa maison est pleine de provisions, des graines pour tout l'hiver. "
-           "Nono le hérisson, un peu timide, prépare son nid. Paillette l'aide à porter des feuilles. "
-           "Nina, elle, chante sans rien ranger : elle n'a pas de provisions."),
+    story="« Fini ! » crie Fifi : sa maison est pleine de provisions, des graines pour tout l'hiver. Nono le hérisson, un peu timide, prépare son nid avec Paillette. Nina, elle, mime Fifi en riant et chante sans rien ranger : elle n'a pas de provisions.",
     coda="Sur la page, le mot « nid » s'allume, et son Lumi chante : /n/ !",
     q='Que range Fifi dans sa maison ?',
     a="des graines pour l'hiver",
     foils=['des fleurs', 'des feuilles sèches'],
     qtype='literal',
-    pics={'a': '🌰', 'foils': ['🌸', '🍂']},
+    pics={'a': '🌰', 'foils': ['🌸', '🍂']}, pic_style='emoji',
     vocab=('des provisions', "=Des provisions, ce sont des choses à manger que l'on range pour plus tard.", '🥫'),
-    riddle="Ce sont des choses à manger que l'on range pour plus tard. Touche son image !"),
+    riddle="Ce sont des choses à manger que l'on range pour plus tard. Touche son image !",
+    # round 2 (teacher/editor r2): Nina reads in her fable's album (p2), « Nina a mimé Fifi. » on the n day
+    read=['Nina a mimé Fifi.'],
+    variants={'Nina a mimé Fifi.': ['Nina a mimé Lili.', 'Lina a mimé Fifi.']}),
  19: dict(
     title='Les premiers flocons',
     hook='Les premiers flocons tombent sur la forêt : où est passée la chanson de Nina ?',
@@ -220,7 +219,7 @@ ALBUM = dict(
     intro="La Cigale et la Fourmi. Une histoire d'après Jean de La Fontaine, le vieux conteur des animaux.",
     pages=[
         dict(art='p1', caption='Lulu a lu.', episodes=[11, 12], note="L'été : Nina chante sur une fleur, Momo dans sa barque, Fifi et sa graine ; Lulu se bouche les oreilles."),
-        dict(art='p2', caption='Lili a lu, Momo a mimé.', episodes=[13], note="Fifi demande de l'aide ; Nina rit, les ailes en éventail ; Momo mime Rémi.", short=("« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » "
+        dict(art='p2', caption='Nina a mimé Fifi.', episodes=[13], note="Fifi demande de l'aide ; Nina rit, les ailes en éventail ; Momo mime Rémi.", short=("« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » "
                'répond Nina en riant. Et elle chante encore.')),
         dict(art='p3', caption='Sami a salué.', episodes=[14, 15], note="La fête finie, l'automne dans la forêt ; Sami salue Fifi, qui range ses graines sous la souche."),
         dict(art='p4', caption='Fifi a filé !', episodes=[16], note="Le vent, Fifi et la dernière graine ; Nina chante sur sa branche."),
@@ -269,7 +268,7 @@ Eh bien ! dansez maintenant. »""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et chez La Fontaine, la fourmi répond', quote="Vous chantiez ? j'en suis fort aise : Eh bien ! dansez maintenant.", tail='')
+MORAL_TOLD = dict(intro='Et chez La Fontaine, la fourmi répond', quote="Vous chantiez ? j'en suis fort aise : Eh bien ! dansez maintenant.", tail='', kind='words')
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

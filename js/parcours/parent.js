@@ -99,8 +99,10 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     if (!fable || !stories) { box.append(el('p', 'p-small', 'Pas de fable dans cette version.')); return; }
     const mode = stories.mode(), states = stories.state();
     const chapters = content.chapters?.length ? content.chapters : written;
+    // round 2 (design r2 P3-14): three lines, the rest under « En savoir plus »
+    const intro = el('details', 'p-stories-more', `<summary>En savoir plus</summary><p class="p-small">Sur sa carte, elle voit les ${chapters.length} fables ; les sept étapes de lecture restent dans « Ses progrès › Son parcours ». Ce que votre enfant lit ne change pas : mêmes sons, mêmes mots, mêmes phrases ; seule l’histoire racontée change.</p>`);
     box.append(el('h3', '', 'Les histoires des missions'),
-      el('p', 'p-small', `Les missions racontent les fables de Jean de La Fontaine : une fable toutes les dix missions, un épisode par mission, et un album dans « Ma bibliothèque » à la fin de chaque fable. Sur sa carte, elle voit les ${chapters.length} fables ; les sept étapes de lecture restent dans « Ses progrès › Son parcours ». Ce que votre enfant lit ne change pas : mêmes sons, mêmes mots, mêmes phrases ; seule l’histoire racontée change.`));
+      el('p', 'p-small', 'Les missions racontent dix fables de Jean de La Fontaine : une fable toutes les dix missions, un épisode par mission, et un album dans « Ma bibliothèque » à la fin de chaque fable.'), intro);
     const sw = el('div', 'chips p-stories-switch'); sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', 'Histoires');
     [['fables', 'Fables'], ['paillette', 'Paillette']].forEach(([id, label]) => {
       const b = el('button', 'chip' + (mode === id ? ' on' : ''), label); b.type = 'button'; b.dataset.stories = id;
@@ -135,7 +137,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
 
     const testing = /[?&](test|tout)\b/.test(location.search);
     box.append(el('h3', '', 'Les albums et l’histoire du soir'),
-      el('p', 'p-small', 'L’histoire du soir raconte l’album d’un bout à l’autre, écran sombre, sans question à l’écran : posez la tablette et écoutez ensemble. Chaque histoire s’ouvre quand l’album rejoint « Ma bibliothèque » (pour ne pas raconter la fin avant). La question de chaque album se discute : toutes les réponses sont bonnes. Le texte de La Fontaine n’est jamais joué à l’enfant sans vous ; la langue du XVIIᵉ siècle est difficile à 5 ans : lisez-la-lui si elle le demande, pour la musique des vers.'));
+      el('p', 'p-small', 'L’histoire du soir raconte l’album d’un bout à l’autre, écran sombre, sans question à l’écran : posez la tablette et écoutez ensemble. Chaque histoire s’ouvre quand l’album rejoint « Ma bibliothèque » (pour ne pas raconter la fin avant). La question de chaque album se discute : toutes les réponses sont bonnes. Seule la morale de La Fontaine, ses propres vers, est dite à l’enfant à la fin de chaque fable (et sur la dernière page de l’album) ; le reste du texte original n’est joué qu’avec vous : la langue du XVIIᵉ siècle est difficile à 5 ans, lisez-la-lui si elle le demande, pour la musique des vers.'));
     for (const f of written) {
       const open = !!p.done?.[f.unlock] || testing;
       // UI F1 (design r1 §12): one compact row per fable (picture, title, state, « Histoire du soir »), which unfolds
@@ -201,7 +203,11 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const cur = model.find(w => w.stones.some(s => s.day === next)) || model[model.length - 1];
     const m = content.missions[next - 1];
     const box = el('section', 'p-pathmap');
-    box.append(el('h3', '', 'Son parcours'), el('p', 'p-week-line', `Mission ${next} / 100 · Monde ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
+    // round 2 (design r2 P3-14): in Fables mode the line names the fable she is in, the reading step comes below it
+    const ch = storyMode(store.profile) === 'fables' ? (content.chapters || []).find(c => c.days && next >= c.days[0] && next <= c.days[1]) : null;
+    box.append(el('h3', '', 'Son parcours'), ch
+      ? el('p', 'p-week-line', `Mission ${next} / 100 · Fable ${ch.n} · ${esc(ch.title)}<br><small>étape de lecture ${cur.n} sur ${model.length} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}</small>`)
+      : el('p', 'p-week-line', `Mission ${next} / 100 · Monde ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
     // Fables mode: her map shows the ten fables; the seven worlds are the reading milestones, here for the grown-ups
     if (storyMode(store.profile) === 'fables' && content.chapters?.length) box.append(el('p', 'p-small p-path-milestones', `Sur sa carte, elle voit les ${content.chapters.length} fables de La Fontaine (dix missions chacune) ; ici, les sept étapes de lecture du parcours.`));
     const rows = el('div', 'p-pathmap-rows');

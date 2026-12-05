@@ -41,9 +41,11 @@ def written():
 
 
 def narration(m, d):
-    """The mission's narration: the episode's story, then the Lumi's coda on a new sound's day."""
+    """The mission's narration: the episode's story, then the Lumi's coda on a new sound's day (round 2: then the
+    episode's own closing line `ending`, a separate clip: M100 « C'est toi qui as relevé le défi avec Paillette ! »,
+    said after La Fontaine's moral)."""
     e = m.EPISODES[d]
-    return e['story'] + (' ' + e['coda'] if e.get('coda') else '')
+    return e['story'] + (' ' + e['coda'] if e.get('coda') else '') + (' ' + e['ending'] if e.get('ending') else '')
 
 
 # Fables F1 (teacher r1 P3-1, editor P3): the revisions of a fable's missions open and close on its own page (not on
@@ -63,6 +65,44 @@ def moral_line(m):
     """Owner's request (4 Dec, F1): « Et La Fontaine conclut : « … » », La Fontaine's exact words (MORAL_TOLD)."""
     x = getattr(m, 'MORAL_TOLD', None)
     return f"{x['intro']} : « {x['quote']}{x.get('tail', '')} »" if x else None
+
+
+def moral_verses(m):
+    """Round 2 (design r2 P2-4, alpha 8): the quote cut back into La Fontaine's verses (one line each, as in ORIGINAL)."""
+    x, orig = getattr(m, 'MORAL_TOLD', None), getattr(m, 'ORIGINAL', None)
+    if not x or not orig:
+        return []
+    lines = [re.sub(r'\s+', ' ', l).strip() for l in orig['text'].split('\n') if l.strip()]
+    flat, spans, at = '', [], 0
+    for l in lines:
+        if flat:
+            flat += ' '
+        spans.append((len(flat), len(flat) + len(l)))
+        flat += l
+    i = flat.find(x['quote'])
+    if i < 0:
+        return [x['quote']]
+    j = i + len(x['quote'])
+    out = [flat[max(a, i):min(b, j)].strip() for a, b in spans if a < j and b > i]
+    if x.get('tail') and out:
+        out[-1] += x['tail']
+    return [v for v in out if v]
+
+
+def moral_data(m):
+    """Round 2: the moral as the game shows it (C-NOTES): spoken intro, the attribution to display, the verses, the
+    page title (a moral, or « Les mots » where La Fontaine's line is a character's or the fable's last verse) and,
+    in the mission, when it is said (`at`: 'after' the story question, or 'narr' inside the narration, M100)."""
+    x = getattr(m, 'MORAL_TOLD', None)
+    if not x:
+        return None
+    by = re.sub(r'^Et ', '', x['intro'])
+    is_moral = x.get('kind', 'moral') == 'moral'
+    return {'intro': x['intro'], 'by': by[0].upper() + by[1:] + ' :', 'verses': moral_verses(m),
+            'title': 'La morale de Jean de La Fontaine' if is_moral else 'Les mots de Jean de La Fontaine',
+            'isMoral': is_moral, 'at': x.get('at', 'after'),
+            # for the parents only, text (teacher r2 § 4.3, editor r2 P2-5): what it means, never played
+            **({'meaning': x['meaning']} if x.get('meaning') else {})}
 
 
 def moral_key(m):

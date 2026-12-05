@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 4051,
- "characters": 183101,
+ "count": 4062,
+ "characters": 183062,
  "clips": [
   {
    "key": "PA:029",
@@ -19,13 +19,6 @@
   {
    "key": "PE:L:b",
    "text": "Trouve la lettre, B !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:L:c",
-   "text": "Trouve la lettre, C !",
    "kind": "training",
    "day": 0,
    "training": true
@@ -52,15 +45,8 @@
    "training": true
   },
   {
-   "key": "PE:L:g",
-   "text": "Trouve la lettre, G !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:L:h",
-   "text": "Trouve la lettre, H !",
+   "key": "PE:L:h-muet",
+   "text": "Trouve la lettre, H ! Elle ne chante pas.",
    "kind": "training",
    "day": 0,
    "training": true
@@ -938,7 +924,7 @@
   },
   {
    "key": "PFA:06:p1",
-   "text": "Maître Renard n'a rien mangé depuis deux jours. Il descend de la montagne jusqu'au village de la plage. Un crocodile en cravate lui montre le marché… mais le marché est fermé ! Plus une miette.",
+   "text": "Maître Renard n'a rien mangé depuis deux jours. Il descend de la montagne jusqu'au village de la plage. Là, un crabe est sur la table d'un café… mais le marché est fermé ! Plus une miette.",
    "kind": "album",
    "day": 60
   },
@@ -1469,6 +1455,12 @@
    "text": "Le mot « chantent » s'allume, et son Lumi chante :",
    "kind": "narration",
    "day": 96
+  },
+  {
+   "key": "PFE:100",
+   "text": "C'est toi qui as relevé le défi avec Paillette !",
+   "kind": "narration",
+   "day": 100
   },
   {
    "key": "PFF:001",
@@ -2378,13 +2370,13 @@
   },
   {
    "key": "PFK:052",
-   "text": "Au village, un crocodile en cravate aide Maître Renard : que lui montre-t-il ?",
+   "text": "Au village, Maître Renard cherche le marché : va-t-il trouver à manger ?",
    "kind": "hook",
    "day": 52
   },
   {
    "key": "PFK:053",
-   "text": "Dans un jardin, Maître Renard voit des raisins, tout là-haut !",
+   "text": "Dans un jardin, Maître Renard lève le nez : que voit-il ?",
    "kind": "hook",
    "day": 53
   },
@@ -2414,7 +2406,7 @@
   },
   {
    "key": "PFK:058",
-   "text": "Dans le village, Maître Renard parle des raisins à tout le monde : que dit-il ?",
+   "text": "Dans le village, Maître Renard parle très fort : que raconte-t-il ?",
    "kind": "hook",
    "day": 58
   },
@@ -2540,7 +2532,7 @@
   },
   {
    "key": "PFK:079",
-   "text": "Le corbeau chante, le bec grand ouvert : et son fromage ?",
+   "text": "Le corbeau chante de toutes ses forces : et son fromage ?",
    "kind": "hook",
    "day": 79
   },
@@ -2564,7 +2556,7 @@
   },
   {
    "key": "PFK:083",
-   "text": "La cigogne a un très long bec : peut-elle manger dans un plat ?",
+   "text": "La cigogne se met à table : va-t-elle se régaler ?",
    "kind": "hook",
    "day": 83
   },
@@ -2624,7 +2616,7 @@
   },
   {
    "key": "PFK:093",
-   "text": "La grenouille a une idée pour devenir aussi grosse que le bœuf !",
+   "text": "La grenouille a une drôle d'idée : laquelle ?",
    "kind": "hook",
    "day": 93
   },
@@ -2672,7 +2664,7 @@
   },
   {
    "key": "PFM:01",
-   "text": "Et La Fontaine conclut : « Rien ne sert de courir ; il faut partir à point. »",
+   "text": "Et La Fontaine nous dit : « Rien ne sert de courir ; il faut partir à point. »",
    "kind": "album",
    "day": 10
   },
@@ -2684,13 +2676,13 @@
   },
   {
    "key": "PFM:03",
-   "text": "Et La Fontaine conclut : « Cela dit, maître Loup s'enfuit, et court encor. »",
+   "text": "Et La Fontaine finit son histoire ainsi : « Cela dit, maître Loup s'enfuit, et court encor. »",
    "kind": "album",
    "day": 30
   },
   {
    "key": "PFM:04",
-   "text": "Et La Fontaine conclut : « On a souvent besoin d'un plus petit que soi. »",
+   "text": "Et La Fontaine nous dit : « On a souvent besoin d'un plus petit que soi. »",
    "kind": "album",
    "day": 40
   },
@@ -2702,13 +2694,13 @@
   },
   {
    "key": "PFM:06",
-   "text": "Et La Fontaine conclut : « Fit-il pas mieux que de se plaindre ? »",
+   "text": "Et La Fontaine, lui, trouve que le renard a bien fait de ne pas se plaindre : « Fit-il pas mieux que de se plaindre ? »",
    "kind": "album",
    "day": 60
   },
   {
    "key": "PFM:07",
-   "text": "Et La Fontaine conclut : « L'Arbre tient bon ; le Roseau plie. Le vent redouble ses efforts, Et fait si bien qu'il déracine Celui de qui la tête au Ciel était voisine… »",
+   "text": "Et chez La Fontaine, le roseau dit : « Je plie, et ne romps pas. »",
    "kind": "album",
    "day": 70
   },
@@ -2726,7 +2718,7 @@
   },
   {
    "key": "PFM:10",
-   "text": "Et La Fontaine conclut : « Le monde est plein de gens qui ne sont pas plus sages… »",
+   "text": "Et pour la grenouille qui voulait être aussi grosse que le bœuf, La Fontaine conclut : « Le monde est plein de gens qui ne sont pas plus sages : Tout bourgeois veut bâtir comme les grands seigneurs, Tout petit prince a des ambassadeurs, Tout marquis veut avoir des pages. »",
    "kind": "album",
    "day": 100
   },
@@ -2810,7 +2802,7 @@
   },
   {
    "key": "PFN:013#2",
-   "text": "« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » répond Nina en riant. Sous l'arbre, Lili le lièvre a lu l'affiche de la grande fête de l'été. Momo a mimé Rémi le lama qui danse, avec de grandes oreilles. Paillette rit aux éclats.",
+   "text": "« Aide-moi à porter mes graines, Nina ! » demande Fifi. « J'ai bien le temps ! » répond Nina en riant, et elle mime Fifi, toute courbée sous sa graine. Sous l'arbre, Lili le lièvre a lu l'affiche de la grande fête de l'été. Momo a mimé Rémi le lama qui danse, avec de grandes oreilles. Paillette rit aux éclats.",
    "kind": "narration",
    "day": 13
   },
@@ -2840,7 +2832,7 @@
   },
   {
    "key": "PFN:018",
-   "text": "« Fini ! » crie Fifi : sa maison est pleine de provisions, des graines pour tout l'hiver. Nono le hérisson, un peu timide, prépare son nid. Paillette l'aide à porter des feuilles. Nina, elle, chante sans rien ranger : elle n'a pas de provisions.",
+   "text": "« Fini ! » crie Fifi : sa maison est pleine de provisions, des graines pour tout l'hiver. Nono le hérisson, un peu timide, prépare son nid avec Paillette. Nina, elle, mime Fifi en riant et chante sans rien ranger : elle n'a pas de provisions.",
    "kind": "narration",
    "day": 18
   },
@@ -2876,7 +2868,7 @@
   },
   {
    "key": "PFN:024",
-   "text": "Filou renifle le chou : « Le chou est mou, c'est bon dans la soupe ! » Encore tout étourdi, il se frotte la tête. Loulou ferme les yeux et rêve d'une soupe fumante, rien que pour lui. Comme il serait ravi ! Paillette rit tout bas : le ventre de Loulou gargouille si fort que Momo sursaute.",
+   "text": "Filou renifle le chou : « Le chou est mou, c'est bon dans la soupe ! » Encore tout étourdi, il rentre à la ferme. Loulou a marché derrière lui, sans bruit. Il rêve d'une soupe fumante, rien que pour lui. Comme il serait ravi ! Son ventre gargouille si fort que Paillette sursaute.",
    "kind": "narration",
    "day": 24
   },
@@ -2954,7 +2946,7 @@
   },
   {
    "key": "PFN:037",
-   "text": "Le lion a une joue sur le sol, épuisé. Il ouvre un œil : « Ratou ? Tu es venu ? » « Je l'avais promis ! » Sur la rive, Julie la loutre, avec sa jolie jupe, arrête de jongler. Paillette sourit. Le lion, lui, ne rit plus du tout.",
+   "text": "Le lion a une joue sur le sol, épuisé. Il ouvre un œil : « Ratou ? Tu es venu ? » « Je l'avais promis ! » Paillette, soulagée, se met à jongler avec trois galets. Le lion, lui, ne rit plus du tout.",
    "kind": "narration",
    "day": 37
   },
@@ -3044,7 +3036,7 @@
   },
   {
    "key": "PFN:052",
-   "text": "Au village, le crocodile a une cravate à pois : il est très élégant, et il est drôle ! Il tient une invitation pour la fête et montre au renard le chemin du marché. Maître Renard court, court… Paillette a de la peine pour lui : le marché est fermé ! Plus une miette.",
+   "text": "Au village de la plage, Maître Renard n'a toujours rien mangé. Il cherche le marché, et il court, court, le ventre vide… Paillette a de la peine pour lui : le marché est fermé ! Sur la porte, il y a juste une invitation pour la fête. Plus une miette.",
    "kind": "narration",
    "day": 52
   },
@@ -3062,7 +3054,7 @@
   },
   {
    "key": "PFN:055",
-   "text": "Le renard pose un seau sous la treille et grimpe dessus. Mais le seau est mouillé : il glisse, et le renard atterrit sur le dos, boum ! Il se masse les fesses : « C'est trop dur ! » Sur un canapé, trois souris rient : « C'est drôle ! » Paillette, elle, ne rit pas.",
+   "text": "Le renard pose un seau sous la treille et grimpe dessus. Mais le seau est mouillé : il glisse, et le renard atterrit sur le dos, boum ! Il se masse les fesses : « C'est trop dur ! » Paillette a mal pour lui.",
    "kind": "narration",
    "day": 55
   },
@@ -3074,19 +3066,19 @@
   },
   {
    "key": "PFN:057",
-   "text": "Le renard lève le nez vers la treille et dit très fort : « Ils sont trop verts ! » Il abandonne : le renard a galopé loin du jardin. Sur la route, un tigre au grand gant le salue. Paillette regarde le renard partir, le nez en l'air.",
+   "text": "Le renard lève le nez vers la treille et dit très fort : « Ils sont trop verts ! » Il abandonne : le renard a galopé loin du jardin. Paillette regarde le renard partir, le nez en l'air.",
    "kind": "narration",
    "day": 57
   },
   {
    "key": "PFN:058",
-   "text": "Dans le village, le renard répète à tout le monde : « Ces raisins ne valent rien ! » Le crocodile lui propose une échelle. Le renard dit que c'est dur, et il a abandonné. Paillette mène l'enquête : qui dit vrai ?",
+   "text": "Dans le village, le renard répète à tout le monde : « Ces raisins ne valent rien ! » Une mouette lui propose une échelle. Le renard dit que c'est dur, et il a abandonné. Paillette mène l'enquête : qui dit vrai ?",
    "kind": "narration",
    "day": 58
   },
   {
    "key": "PFN:059",
-   "text": "Sur la route passe la voiture noire du roi. Margot la mouette rapporte une grappe de la treille. Paillette sourit : le renard va manger ! Mais il relève le museau, tout fier, et il refuse : « Pas pour moi ! »",
+   "text": "Margot la mouette rapporte une grappe de la treille. Paillette sourit : le renard va manger ! Mais il relève le museau, tout fier, et il refuse : « Pas pour moi ! »",
    "kind": "narration",
    "day": 59
   },
@@ -3104,7 +3096,7 @@
   },
   {
    "key": "PFN:062",
-   "text": "« Pauvre roseau ! dit le chêne. Un oiseau se pose sur toi, et tu plies. Moi, j'ai une tête de roi ! » Qu'il est fier ! Dessous, le père de Momo fait sauter une crêpe, qui retombe sur sa tête. Paillette rit. Le roseau, lui, ne dit rien.",
+   "text": "« Pauvre roseau ! dit le chêne. Un oiseau se pose sur toi, et tu plies. Moi, j'ai une tête de roi ! » Qu'il est fier ! Paillette fronce le nez. Le roseau, lui, ne dit rien.",
    "kind": "narration",
    "day": 62
   },
@@ -3116,13 +3108,13 @@
   },
   {
    "key": "PFN:064",
-   "text": "Les jours passent, tout calmes. Les enfants pique-niquent à l'ombre du chêne. Une petite fille a une pelle et une balle : elle va à la mer. Le roseau danse au soleil, et Paillette fait la sieste. Le lendemain, pareil. Le chêne, lui, se croit le plus fort du monde.",
+   "text": "Les jours passent, tout calmes. Les enfants pique-niquent à l'ombre du chêne. Le roseau danse au soleil, et Paillette fait la sieste. Le lendemain, pareil. Le chêne, lui, se croit le plus fort du monde.",
    "kind": "narration",
    "day": 64
   },
   {
    "key": "PFN:065",
-   "text": "Aujourd'hui, il fait très chaud. Le chêne a chaud, le roseau a soif. Zaza l'autruche galope vers la rivière et saute sur une auto jaune. Puis plus rien. Paillette lève la tête : le ciel devient lourd, et les oiseaux se taisent.",
+   "text": "Aujourd'hui, il fait très chaud. Le chêne a chaud, le roseau a soif. Paillette galope jusqu'à la rivière pour boire. Plus un bruit, plus un souffle de vent. Paillette lève la tête : le ciel devient lourd, et les oiseaux se taisent.",
    "kind": "narration",
    "day": 65
   },
@@ -3152,7 +3144,7 @@
   },
   {
    "key": "PFN:070",
-   "text": "Le lendemain, tout est calme. Le roseau se relève. Près du chêne déraciné, un gland est tombé dans l'herbe : au printemps, un petit chêne poussera. Au village, c'est la fête : Biquette bêle, le roi arrive en voiture. Paillette s'approche du roseau tout doucement : la page est complète.",
+   "text": "Le lendemain, tout est calme. Le roseau se relève. Près du chêne déraciné, un gland est tombé dans l'herbe : au printemps, un petit chêne poussera. Au village, c'est la fête, comme dans le Livre 5. Paillette s'approche du roseau tout doucement : la page est complète.",
    "kind": "narration",
    "day": 70
   },
@@ -3236,7 +3228,7 @@
   },
   {
    "key": "PFN:084",
-   "text": "La cigogne rentre chez elle, le ventre vide. Paillette la suit sans bruit. Sur son étagère, il y a des livres et de grands vases. Elle lit l'histoire d'une girafe qui passe son long cou par la fenêtre… Un long cou ! Voilà son idée : une farce pour le renard !",
+   "text": "La cigogne rentre chez elle, le ventre vide. Paillette la suit sans bruit. Sur son étagère, il y a des livres et de grands vases. Elle lit l'histoire d'une girafe qui passe son long cou par la fenêtre… Un long cou ! Voilà ce qui lui donne une idée : une farce pour le renard !",
    "kind": "narration",
    "day": 84
   },
@@ -3290,7 +3282,7 @@
   },
   {
    "key": "PFN:093",
-   "text": "La grenouille prend une grande inspiration. Elle se gonfle : ses joues, son ventre, son dos ! Le bœuf broute et la regarde sans comprendre. Au loin, le train passe : tchou ! Elle gonfle, gonfle… Paillette retient son souffle.",
+   "text": "La grenouille prend une grande inspiration. Elle se gonfle : ses joues, son ventre, son dos ! Le bœuf broute et la regarde sans comprendre. Elle gonfle, gonfle… Paillette retient son souffle.",
    "kind": "narration",
    "day": 93
   },
@@ -3332,7 +3324,7 @@
   },
   {
    "key": "PFN:100",
-   "text": "La reine ouvre le Grand Livre. Momo y place les pages rapportées. Une lumière jaillit ! Chaque page brille : Lili et Lola, Nina et Fifi, Loulou et Filou, le lion et Ratou, Maître Renard et le corbeau, le chêne déraciné, la cigogne, la grenouille dégonflée… C'est toi qui as relevé le défi avec Paillette !",
+   "text": "La reine ouvre le Grand Livre. Momo y place les pages rapportées. Une lumière jaillit ! Chaque page brille : Lili et Lola, Nina et Fifi, Loulou et Filou, le lion et Ratou, Maître Renard et le corbeau, le chêne déraciné, la cigogne, la grenouille dégonflée…",
    "kind": "narration",
    "day": 100
   },
@@ -3632,7 +3624,7 @@
   },
   {
    "key": "PFQ:052",
-   "text": "Qui montre le chemin au renard ?",
+   "text": "Pourquoi le renard ne trouve-t-il rien à manger ?",
    "kind": "question",
    "day": 52
   },
@@ -3824,7 +3816,7 @@
   },
   {
    "key": "PFQ:084",
-   "text": "Pourquoi la cigogne a-t-elle le ventre vide ?",
+   "text": "Qu'est-ce qui donne une idée à la cigogne ?",
    "kind": "question",
    "day": 84
   },
@@ -4433,6 +4425,12 @@
    "text": "Crac !",
    "kind": "title",
    "day": 69
+  },
+  {
+   "key": "PFT:070",
+   "text": "Le roseau se relève",
+   "kind": "title",
+   "day": 70
   },
   {
    "key": "PFT:071",
@@ -8106,6 +8104,12 @@
    "day": 46
   },
   {
+   "key": "PO:1dd57fbaf5",
+   "text": "il a mangé un piment",
+   "kind": "option",
+   "day": 89
+  },
+  {
    "key": "PO:1e4cd570c3",
    "text": "ce sont des bonbons",
    "kind": "option",
@@ -8808,6 +8812,12 @@
    "day": 7
   },
   {
+   "key": "PO:53fefe992c",
+   "text": "l'histoire de la girafe",
+   "kind": "option",
+   "day": 84
+  },
+  {
    "key": "PO:5403dc8b2e",
    "text": "pour se laver",
    "kind": "option",
@@ -9010,6 +9020,12 @@
    "text": "pour bâiller",
    "kind": "option",
    "day": 78
+  },
+  {
+   "key": "PO:65b2de014b",
+   "text": "il fait la sieste",
+   "kind": "option",
+   "day": 52
   },
   {
    "key": "PO:664e3a6430",
@@ -9252,6 +9268,12 @@
    "day": 22
   },
   {
+   "key": "PO:7a480a7154",
+   "text": "le marché est fermé",
+   "kind": "option",
+   "day": 52
+  },
+  {
    "key": "PO:7a7fb96a51",
    "text": "Rémi le lama le tenait",
    "kind": "option",
@@ -9456,8 +9478,8 @@
    "day": 11
   },
   {
-   "key": "PO:87e82da06d",
-   "text": "elle a tout donné",
+   "key": "PO:888bea0510",
+   "text": "une abeille",
    "kind": "option",
    "day": 84
   },
@@ -9466,6 +9488,12 @@
    "text": "il veut voler",
    "kind": "option",
    "day": 76
+  },
+  {
+   "key": "PO:8b03bd7a46",
+   "text": "le feu du renard",
+   "kind": "option",
+   "day": 84
   },
   {
    "key": "PO:8bfa3132ad",
@@ -9928,12 +9956,6 @@
    "text": "Rubis a froid",
    "kind": "option",
    "day": 40
-  },
-  {
-   "key": "PO:ae5276ae75",
-   "text": "un petit crabe",
-   "kind": "option",
-   "day": 52
   },
   {
    "key": "PO:aef506ba27",
@@ -10578,12 +10600,6 @@
    "day": 35
   },
   {
-   "key": "PO:e13c53dc50",
-   "text": "elle n'a rien mangé",
-   "kind": "option",
-   "day": 84
-  },
-  {
    "key": "PO:e153abe766",
    "text": "pour amuser les peluches",
    "kind": "option",
@@ -10642,12 +10658,6 @@
    "text": "il a mal aux dents",
    "kind": "option",
    "day": 37
-  },
-  {
-   "key": "PO:e6750ebd03",
-   "text": "un crocodile en cravate",
-   "kind": "option",
-   "day": 52
   },
   {
    "key": "PO:e67f0c62b8",
@@ -10888,6 +10898,12 @@
    "text": "le grand chêne",
    "kind": "option",
    "day": 70
+  },
+  {
+   "key": "PO:fc45cc9ed8",
+   "text": "il a perdu son chemin",
+   "kind": "option",
+   "day": 52
   },
   {
    "key": "PO:fc8894869e",
@@ -14926,6 +14942,12 @@
    "day": 24
   },
   {
+   "key": "RS3:2849c39911",
+   "text": "Filou a marché.",
+   "kind": "variant",
+   "day": 24
+  },
+  {
    "key": "RS3:295fb2ecef",
    "text": "Ratou a raté !",
    "kind": "sentence",
@@ -15074,6 +15096,12 @@
    "text": "La baleine est très grande.",
    "kind": "sentence",
    "day": 72
+  },
+  {
+   "key": "RS3:3111923bd4",
+   "text": "Nina a mimé Lili.",
+   "kind": "variant",
+   "day": 18
   },
   {
    "key": "RS3:321fcac18e",
@@ -16516,6 +16544,12 @@
    "day": 25
   },
   {
+   "key": "RS3:90db437b4a",
+   "text": "Nina a mimé Fifi.",
+   "kind": "sentence",
+   "day": 18
+  },
+  {
    "key": "RS3:912733c80a",
    "text": "Le lion a un abri : Ratou.",
    "kind": "variant",
@@ -16636,6 +16670,12 @@
    "day": 76
   },
   {
+   "key": "RS3:97ff5f2c48",
+   "text": "Lina a mimé Fifi.",
+   "kind": "variant",
+   "day": 18
+  },
+  {
    "key": "RS3:98694b4e35",
    "text": "Mon copain a du sel dans la main.",
    "kind": "variant",
@@ -16748,6 +16788,12 @@
    "text": "Lili a lu, Momo a ri.",
    "kind": "variant",
    "day": 13
+  },
+  {
+   "key": "RS3:a032b07fdc",
+   "text": "Loulou a marqué.",
+   "kind": "variant",
+   "day": 24
   },
   {
    "key": "RS3:a0c49d8e3e",
@@ -18124,6 +18170,12 @@
    "day": 42
   },
   {
+   "key": "RS3:ffab38bc87",
+   "text": "Loulou a marché.",
+   "kind": "sentence",
+   "day": 24
+  },
+  {
    "key": "RS3:ffc85d4365",
    "text": "Elle aime la mare.",
    "kind": "variant",
@@ -18249,6 +18301,13 @@
    "text": "bouche",
    "kind": "word",
    "day": 49
+  },
+  {
+   "key": "RW:brebis",
+   "text": "brebis",
+   "kind": "word",
+   "day": 0,
+   "training": true
   },
   {
    "key": "RW:bé",
@@ -18448,6 +18507,13 @@
    "text": "cravate",
    "kind": "word",
    "day": 51
+  },
+  {
+   "key": "RW:crevette",
+   "text": "crevette",
+   "kind": "word",
+   "day": 0,
+   "training": true
   },
   {
    "key": "RW:crocodile",

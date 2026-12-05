@@ -19,7 +19,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import training_lists as T
-from segment import segment, phonemes, available_day, sound_key
+from segment import segment, phonemes, available_day, sound_key, SKILL_DAY
+from fables.checks import too_new
+
+# the skill that teaches each letter of the lists (segment.SKILL_DAY): its mission is the day the letter is « known »
+LETTER_SKILL = {'e': 'e_schwa', 'q': 'qu'}
+PI_F1 = 'PI:f1'   # the parcours' F1 instruction (« Écoute bien ce son. Où est-il écrit ? Touche-le ! »)
+NEVER = 999   # h, k, z: never taught by a mission (science r2 6.2-2: last, never in a first session)
+
+
+def letter_day(g):
+    return SKILL_DAY.get(LETTER_SKILL.get(g, g), NEVER)
+
+
+def word_day(w):
+    return T.MANUAL_DAY.get(w) or available_day(w)
 
 GUILLAUME_DIRS = ('parcours-mots-guillaume/', 'phonemes-guillaume/')
 NASAL_SKILLS = {'on', 'an', 'en', 'in', 'un', 'ain', 'ein', 'oin', 'ien', 'm_nasal'}
@@ -68,6 +82,12 @@ def check_lists():
                 errors.append(f'Mots niveau 3: « {w} » has no nasal vowel and fewer than three syllables')
     if sum(1 for w in T.WORDS_3 if {s for _, s in segment(w)} & NASAL_SKILLS) < 20:
         errors.append('Mots niveau 3: fewer than 20 words with a nasal vowel')
+    for w, svg in T.PICS.items():
+        if not svg.startswith('<svg') or 'p-drawn' not in svg:
+            errors.append(f'PICS: « {w} » must be a drawn <svg class="p-drawn">')
+    for w in T.NOT_FIRST:
+        if w not in T.WORDS_1 + T.WORDS_2 + T.WORDS_3 + T.SILENT:
+            errors.append(f'NOT_FIRST: « {w} » is in no list')
     for w in T.SILENT:
         if w in T.MANUAL_PH:
             continue
@@ -135,8 +155,15 @@ def build(need, item, emoji, manifest, plan):
             tiles = tiles or it['tiles']
             out = {'t': it['t'], 'a': gkey(w), 'ph': it['ph'], 'hk': it['hk'], 'pic': None if w in T.NO_PIC else it['pic'],
                    'tiles': [{'g': t['g'], 's': t['s']} for t in tiles]}
+        if w in T.PICS:
+            out['pic'] = T.PICS[w]
         if not out['pic']:
             del out['pic']
+        elif too_new(out['pic']):
+            print(f'ENTRAÎNEMENT: the picture of « {w} » ({out["pic"]}) is an emoji newer than Unicode 13.1 (draw it in PICS)')
+            sys.exit(1)
+        # science / teacher r2: the mission from which she can read it (training.js draws readable words first)
+        out['day'] = word_day(w)
         return out
 
     comme, mot = say('i:comme', T.LINES['comme']), say('i:mot', T.LINES['mot'])
@@ -145,13 +172,21 @@ def build(need, item, emoji, manifest, plan):
     for lid, table, upper in (('voyelles', T.VOWELS, False), ('consonnes', T.CONSONANTS, True)):
         items = []
         for g, (fam, words) in table.items():
-            line = say('L:' + g, f'Trouve la lettre, {g.upper() if upper else g} !')
+            if upper and g in T.SOUND_SAID:
+                # r2: C, G said by their sound (the parcours' F1 instruction + Guillaume's phoneme), never « sé » + canard
+                said = [PI_F1, 300, T.SOUND_SAID[g], 500]
+            elif upper and g == 'h':
+                said = [say(*T.H_LINE), 400]
+            else:
+                said = [say('L:' + g, f'Trouve la lettre, {g.upper() if upper else g} !'), 400]
             for w in words:
                 items.append({'id': f'{g}/{w}', 'g': g, 'label': (g.upper() + ' ' + g) if g.upper() != g else g, 'fam': fam,
-                              'ef': g in E_FAMILY, 'word': w, 'wph': ' '.join(phonemes(w) or []), 'sound': [line, 400, comme, gkey(w)]})
+                              'ef': g in E_FAMILY, 'word': w, 'wph': ' '.join(phonemes(w) or []), 'sound': [*said, comme, gkey(w)],
+                              'day': letter_day(g)})
         lists[lid] = items
     # simple sounds: « Où est le son, cha ? »
-    lists['syllabes'] = [{'id': s, 'g': s, 'label': s, 'fam': c + ' ' + v, 'c': c, 'v': v, 'sound': [say('S:' + s, f'Où est le son, {s} ?')]}
+    lists['syllabes'] = [{'id': s, 'g': s, 'label': s, 'fam': c + ' ' + v, 'c': c, 'v': v, 'sound': [say('S:' + s, f'Où est le son, {s} ?')],
+                          'day': max(letter_day(s[:-1]), letter_day(s[-1]))}
                          for s, c, v in syllable_list()]
     # nasal vowels: « Cherche bien le son, on ! … Comme dans… mouton »
     items = []
@@ -159,7 +194,7 @@ def build(need, item, emoji, manifest, plan):
         line = say('N:' + T.NASAL_SAY[g], f'Cherche bien le son, {T.NASAL_SAY[g]} !')
         for w in words:
             items.append({'id': f'{g}/{w}', 'g': g, 'label': g, 'fam': fam, 'ef': g in E_FAMILY, 'word': w,
-                          'wph': ' '.join(phonemes(w) or []), 'sound': [line, 400, comme, gkey(w)]})
+                          'wph': ' '.join(phonemes(w) or []), 'sound': [line, 400, comme, gkey(w)], 'day': SKILL_DAY.get(g, NEVER)})
     lists['nasales'] = items
     lists['muettes'] = [word(w) for w in T.SILENT]
     for n, words in ((1, T.WORDS_1), (2, T.WORDS_2), (3, T.WORDS_3)):
@@ -167,7 +202,7 @@ def build(need, item, emoji, manifest, plan):
     kind = {'voyelles': 'letter', 'consonnes': 'letter', 'syllabes': 'syllable', 'nasales': 'nasal', 'muettes': 'word'}
     out = {'version': 1, 'note': 'Written by tools/parcours/training_build.py (build_runtime.py). Do not edit by hand.',
            'session': T.SESSION, 'opening': say('i:open', T.LINES['open']), 'menu': say('i:menu', T.LINES['menu']), 'mot': mot,
-           'groups': T.GROUPS,
+           'groups': T.GROUPS, 'soonBelow': T.SOON_BELOW, 'notFirst': sorted(T.NOT_FIRST),
            'lists': [{'id': lid, 'group': next(g['id'] for g in T.GROUPS if lid in g['lists']), **T.LISTS[lid],
                       'kind': kind.get(lid, 'word'), 'items': lists[lid]} for g in T.GROUPS for lid in g['lists']]}
     # the training's own clips (planned here for the first time) are marked in the voice plan: shared lines (day 0)
@@ -183,7 +218,7 @@ def keys_of(data):
 
     def walk(x):
         if isinstance(x, str):
-            if x.startswith(('PE:', 'RW:', 'w:', 'SY:', 'P:robin:', 'RP:')):
+            if x.startswith(('PE:', 'PI:', 'RW:', 'w:', 'SY:', 'P:robin:', 'RP:')):
                 keys.add(x)
         elif isinstance(x, list):
             for v in x:
@@ -235,4 +270,5 @@ if __name__ == '__main__':
         for k, t in todo:
             print(f'  {k:16} {t}')
         print('Record: python3 tools/parcours/voice_build.py --generate --only PE:,RW:   (then rebuild)')
+        print(f'New takes after listening (r2): python3 tools/parcours/voice_build.py --generate --redo {",".join(T.REDO)}')
     sys.exit(1 if errors else 0)

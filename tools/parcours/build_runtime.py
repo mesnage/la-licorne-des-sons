@@ -23,7 +23,10 @@ if V.errors:
 MANIFEST = json.load(open(os.path.join(ROOT, 'audio', 'manifest.json'), encoding='utf-8'))
 EMOJI = json.load(open(os.path.join(HERE, 'emoji.json'), encoding='utf-8'))
 # review p9: words an emoji shows wrongly get the small drawing of stories_v2.DRAWN (🪆 is a Russian doll)
-DRAWN_WORDS = {'poupée': 'poupee'}
+DRAWN_WORDS = {'poupée': 'poupee',
+               # round 2: no emoji of Unicode 14 or later (stories_v2.DRAWN; validate.py checks the built content)
+               'roue': 'roue', 'bulle': 'bulle', 'nid': 'nid', 'nénuphar': 'nenuphar', 'peigne': 'peigne', 'flûte': 'flute',
+               'mule': 'mule', 'pelle': 'pelle'}
 EMOJI.update({w: V.STORIES_V2.DRAWN[k] for w, k in DRAWN_WORDS.items()})
 _rec = os.path.join(ROOT, 'audio', 'parcours', 'manifest.json')
 RECORDED = set(json.load(open(_rec, encoding='utf-8'))) if os.path.exists(_rec) else set()
@@ -644,14 +647,27 @@ for FM in FB.written():
         ep = {'title': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', e['title']), 'titleAudio': spoken(e['title'], 'PFT:%03d' % d, 'title'),
               'hook': e['hook'], 'hookAudio': spoken(e['hook'], 'PFK:%03d' % d, 'hook'), 'frame': spoken(e['frame'], 'PFF:%03d' % d, 'hook'),
               'tale': {'t': e['story'], 'a': need('PFN:%03d' % d, e['story'], 'narration')},
-              'q': {'t': e['q'], 'a': need('PFQ:%03d' % d, e['q'], 'question')}, 'qtype': e['qtype'], 'options': _fable_options(e)}
+              'q': {'t': e['q'], 'a': need('PFQ:%03d' % d, e['q'], 'question')}, 'qtype': e['qtype'], 'options': _fable_options(e),
+              # round 2 (design r2 P1-2): a question is all drawn or all emoji; `picStyle: 'emoji'` keeps its emoji
+              **({'picStyle': 'emoji'} if e.get('pic_style') == 'emoji' else {})}
         coda = spoken(e['coda'], 'PFC:%03d' % d, 'narration') if e.get('coda') else None
-        ep['narr'] = {'t': FB.narration(FM, d), 'a': [ep['tale']['a'], *(coda if isinstance(coda, list) else [coda] if coda else [])]}
-        # owner's request (4 Dec, F1): the fable's last episode ends on La Fontaine's own moral, quoted exactly (PFM:NN)
+        codas = coda if isinstance(coda, list) else [coda] if coda else []
+        # round 2: an episode's own closing line (`ending`, M100), its own clip PFE:NNN, said after La Fontaine's moral
+        ending = {'t': e['ending'], 'a': need('PFE:%03d' % d, e['ending'], 'narration')} if e.get('ending') else None
+        ep['narr'] = {'t': FB.narration(FM, d), 'a': [ep['tale']['a'], *codas, *([ending['a']] if ending else [])]}
+        if ending:
+            ep['ending'] = ending
+        # owner's request (4 Dec, F1; round 2): the fable's last mission ends on La Fontaine's own words, quoted exactly
+        # (PFM:NN, one clip). `at: 'after'`: said AFTER the story question (not in `narr`: it gave answers away in M20
+        # and M70); `at: 'narr'` (M100): inside the narration, between the tale and the closing line. Shape: C-NOTES.md
         if d == FM.FABLE['unlock'] and FB.moral_line(FM):
-            ml = FB.moral_line(FM)
-            ep['moral'] = {'t': ml, 'a': need(FB.moral_key(FM), ml, 'album')}
-            ep['narr'] = {'t': ep['narr']['t'] + ' ' + ml, 'a': [*ep['narr']['a'], ep['moral']['a']]}
+            ml, md = FB.moral_line(FM), FB.moral_data(FM)
+            ep['moral'] = {'t': ml, 'a': need(FB.moral_key(FM), ml, 'album'), **md}
+            if md['at'] == 'narr':
+                tail = [ending['a']] if ending else []
+                head = ep['narr']['a'][:len(ep['narr']['a']) - len(tail)]
+                ep['narr'] = {'t': ' '.join([e['story'], *([e['coda']] if e.get('coda') else []), ml, *([e['ending']] if ending else [])]),
+                              'a': [*head, ep['moral']['a'], *tail]}
         if e.get('bridge'):
             ep['bridge'] = {'t': e['bridge'], 'a': spoken(e['bridge'], 'PFB:%03d' % d, 'model')}
         if e.get('vocab'):   # Fables F1: the fable's word of the day (PFV / PFVQ / PFVW, like PV / PVQ / PVW)
@@ -692,10 +708,13 @@ for FM in FB.written():
                   'pages': [{'art': p['art'], 'caption': _caption(p), 'episodes': p['episodes'], 'note': p['note'],
                              **({'more': [_caption({'caption': x}) for x in p['more']]} if p.get('more') else {}),
                              **({'short': {'t': p['short'], 'a': need(FB.album_key(FM, p['art']), p['short'], 'album')}} if p.get('short') else {}),
-                             **({'hint': {'t': NOTES[p['hint']][1], 'a': spoken(NOTES[p['hint']][1], 'PMN:%03d' % p['hint'], 'model')}} if p.get('hint') else {})}
+                             **({'hint': {'t': NOTES[p['hint']][1], 'a': spoken(NOTES[p['hint']][1], 'PMN:%03d' % p['hint'], 'model')}} if p.get('hint') else {}),
+                             **({'epilogue': True} if p.get('epilogue') else {})}
                             for p in _al['pages']],
                   # owner's request (4 Dec, F1): La Fontaine's moral on the last page, before the open question
-                  **({'moral': {'t': FB.moral_line(FM), 'a': need(FB.moral_key(FM), FB.moral_line(FM), 'album')}} if FB.moral_line(FM) else {}),
+                  # round 2: with its verses, attribution and page title (C-NOTES.md); `epilogue` pages come after the question
+                  **({'moral': {'t': FB.moral_line(FM), 'a': need(FB.moral_key(FM), FB.moral_line(FM), 'album'),
+                                **{k: v for k, v in FB.moral_data(FM).items() if k != 'at'}}} if FB.moral_line(FM) else {}),
                   'question': {'t': _al['question'], 'a': need(FB.album_key(FM, 'question'), _al['question'], 'album')},
                   'end': {'t': _al['bedtime_end'], 'a': need(FB.album_key(FM, 'end'), _al['bedtime_end'], 'album')}},
         # Fables F1: the revisions of the fable's missions open and close on its page (fables.js fableRevision)
@@ -774,6 +793,24 @@ out = {'version': '3.1.0', 'status': 'pending_specialist_review', 'skills': SKIL
        'fables': FABLES_OUT, 'chapters': CHAPTERS_OUT,
        'heldout': json.load(open(os.path.join(HERE, 'heldout.json'), encoding='utf-8')),
        'captions': {**{k: p['text'] for k, p in plan.items()}, **{GLIDE_KEY + g: x['caption'] for g, x in GLIDES.items()}}}
+# Round 2 (alpha r2 bug 5): no emoji of Unicode 14 or later anywhere in the built content (pictures, scenes, captions):
+# iPads stuck on iOS 15.3 or older show them as empty boxes. A word without an old emoji gets a drawing (DRAWN_WORDS).
+from fables.checks import too_new as _too_new
+def _new_emoji(x, path, out):
+    if isinstance(x, str):
+        if not x.startswith('<svg') and any(ord(c) >= 0x1F000 or 0x2190 <= ord(c) <= 0x2BFF for c in x) and _too_new(re.sub(r'<svg.*?</svg>', '', x)):
+            out.append(f'{path}: {x[:40]}')
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            _new_emoji(v, f'{path}.{k}', out)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            _new_emoji(v, f'{path}[{i}]', out)
+    return out
+_bad_emoji = _new_emoji(out, 'content', [])
+if _bad_emoji:
+    print('EMOJI NEWER THAN UNICODE 13.1 (replace them, or add a drawing to stories_v2.DRAWN / DRAWN_WORDS):', *_bad_emoji[:20], sep='\n  ')
+    sys.exit(1)
 # --dry-run [DIR]: the same build, written elsewhere (fable writers work in parallel and never rewrite shared files)
 DRY = '--dry-run' in sys.argv
 _DRY_DIR = os.path.abspath((sys.argv[sys.argv.index('--dry-run') + 1:] + ['/tmp/parcours-dry'])[0]) if DRY else None

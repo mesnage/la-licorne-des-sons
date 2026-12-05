@@ -33,7 +33,7 @@ export function stepSeconds(content, step) {
   if (step.fmt === 'F3') own = step.word.tiles.reduce((t, x) => t + TAP + c(x.s), 0) + 2 + TAP + c(step.word.a);
   if (step.fmt === 'F6') own = step.answer.length * (TAP + 1.5) + c(step.word.a);
   if (step.fmt === 'F8' || step.fmt === 'F8P' || step.fmt === 'READ') own += words(step.sentence) * 2;
-  if (step.fmt === 'STORY') own += c(step.narr.a) + c(step.q.a);
+  if (step.fmt === 'STORY') own += c(step.narr.a) + c(step.q.a) + (step.moral?.at === 'after' ? c(step.moral.a) + 1 : 0);   // round 2: La Fontaine's words after the answer
   if (step.fmt === 'MODEL') own += c(step.model?.a) + c(step.model?.bridge?.a) + 1.4;
   if (step.fmt === 'VOCAB') own += c(step.vocab.a);
   if (step.fmt === 'VOCABR') own += c(step.vocab.ra) + c(step.vocab.wa);

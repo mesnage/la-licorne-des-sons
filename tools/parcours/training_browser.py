@@ -58,7 +58,8 @@ def wait_screen(pg, name, ms=15000):
 def path_state(pg):
     return pg.evaluate(f"""() => {{ const p = {P}.store.profile; return JSON.stringify({{ done: p.done, skills: p.skills, log: p.log.length, rev: p.rev,
       chests: p.chests, stickers: p.stickers, current: p.current, revision: p.revision, workshop: p.workshop, flags: p.flags.length, wheelDay: p.wheelDay || null,
-      rewards: localStorage.getItem('licorne.rewards.v1'), rewardsTest: localStorage.getItem('licorne.rewards.v1.test') }}); }}""")
+      rewards: localStorage.getItem('licorne.rewards.v1'), rewardsTest: localStorage.getItem('licorne.rewards.v1.test'),
+      minutes: p.minutes, demoDone: !!p.demoDone, helpHinted: !!p.helpHinted, pendingEnd: p.pendingEnd, training: p.training || null, sessions: p.sessions }}); }}""")
 
 
 def play(pg, lid, tag, wrong_first=False, real_taps=False):
@@ -111,10 +112,16 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
     wait_screen(pg, 'screenEnd')
     pg.wait_for_timeout(600)
     pg.screenshot(path=f'{args.shots}/{tag}-{lid}-end.png')
-    end = pg.evaluate("() => ({ next: document.querySelector('#endNext').getAttribute('aria-label'), spin: !document.querySelector('#endSpin').hidden, revise: !document.querySelector('#endRevise').hidden, chest: !document.querySelector('#endChest').hidden, house: !document.querySelector('#endHouse').hidden, gems: document.querySelectorAll('#endCrystals .p-end-gem').length })")
-    if end['spin'] or end['revise'] or end['chest'] or end['next'] != 'Encore un entraînement' or not end['house']:
+    end = pg.evaluate("""() => { const v = s => { const n = document.querySelector(s); return !!n && !n.hidden && n.getBoundingClientRect().width > 0; };
+      const card = document.querySelector('#screenEnd .p-end-card').getBoundingClientRect(), t = document.querySelector('#endTitle').getBoundingClientRect();
+      return { next: document.querySelector('#endNext').getAttribute('aria-label'), spin: v('#endSpin'), revise: v('#endRevise'), chest: v('#endChest'), house: v('#endHouse'),
+        other: v('#trOther'), done: document.querySelector('#endStrip .tr-done b')?.textContent || '', tick: !!document.querySelector('#endStrip .tr-tick'),
+        centred: Math.abs((t.left + t.right) / 2 - (card.left + card.right) / 2) < 6, gems: document.querySelectorAll('#endCrystals .p-end-gem').length,
+        inView: [...document.querySelectorAll('#endNext, #trOther')].every(b => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; }) }; }""")
+    title = pg.evaluate(f"() => {P}.trainingData.lists.find(l => l.id === '{lid}').title")
+    if end['spin'] or end['revise'] or end['chest'] or end['house'] or end['next'] != 'Encore : la même liste' or not end['other'] or end['done'] != title or not end['tick'] or not end['centred'] or not end['inView']:
         fail(f'{tag} {lid}: ending {end}')
-    pg.locator('#endNext').click()
+    pg.locator('#trOther').click()
     wait_screen(pg, 'screenTraining')
     return n, end['gems']
 
@@ -167,6 +174,21 @@ with sync_playwright() as p:
         report[tag] = {'cards': cards, 'groups': groups}
         if len(cards) != 8 or any(':locked' in c for c in cards):
             fail(f'{tag}: lists {cards}')
+        if [g.upper() for g in groups] != ['LES LETTRES', 'LES SONS', 'LES MOTS']:
+            fail(f'{tag}: headings {groups}')
+        # design r2: everything in the first view (two rows of four on a sideways phone and a tablet)
+        fit = pg.evaluate("""() => { const cs = [...document.querySelectorAll('.tr-card')].map(c => c.getBoundingClientRect());
+          return { bottom: Math.round(Math.max(...cs.map(r => r.bottom))), rows: new Set(cs.map(r => Math.round(r.top))).size }; }""")
+        report[tag]['fit'] = fit
+        if W > H and fit['bottom'] > H:
+            fail(f'{tag}: the lists do not fit the screen {fit}')
+        if W > H and fit['rows'] != 2:
+            fail(f'{tag}: {fit["rows"]} rows of cards (2 of four expected)')
+        star = pg.evaluate("() => [...document.querySelectorAll('.tr-card.today')].map(c => c.dataset.list)")
+        soon = pg.evaluate("() => [...document.querySelectorAll('.tr-soon')].map(n => n.closest('.tr-card').dataset.list + ' ' + n.textContent)")
+        report[tag]['star'], report[tag]['soon'] = star, soon
+        if len(star) != 1 or not any('muettes Bientôt : après la mission 53' == x for x in soon):
+            fail(f'{tag}: star {star} / soon {soon}')
         if pg.evaluate('document.documentElement.scrollWidth - innerWidth') > 1:
             fail(f'{tag}: the list screen scrolls sideways')
         small = pg.evaluate(SMALL)
@@ -184,6 +206,8 @@ with sync_playwright() as p:
         after = path_state(pg)
         if after != before:
             fail(f'{tag}: the path changed\n  before {before}\n  after  {after}')
+        tm = pg.evaluate(f"() => Object.values({P}.store.profile.trainingMinutes || {{}}).reduce((a, b) => a + b, 0)")
+        report[tag]['trainingMinutes'] = tm
         suivi = pg.evaluate("() => JSON.parse(localStorage.getItem('licorne.suivi.v1') || '{}')")
         rows = {}
         for day in (suivi.get('days') or {}).values():
@@ -212,6 +236,99 @@ with sync_playwright() as p:
         if errors:
             fail(f'{tag}: page errors {errors[:5]}')
         ctx.close()
+    # alpha r2 bugs 1, 2 and 4 at real speed on a tablet: 14.97 minutes already played today (limit 15), mission 21
+    # next, demo not seen yet; a round played; a round left in the middle; a round left during its final praise
+    ctx = b.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
+    ctx.route('**/*', route)
+    ctx.add_init_script("window.__heard = [];")
+    pg = ctx.new_page()
+    errors = []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.goto(URL + '?debug&voiced', wait_until='domcontentloaded')
+    pg.evaluate('() => localStorage.clear()')
+    pg.reload(wait_until='domcontentloaded')
+    pg.wait_for_selector('#setupStart:visible', timeout=30000)
+    pg.locator('#setupStart').click()
+    wait_screen(pg, 'screenHome')
+    pg.evaluate(f"""() => {P}.store.update(p => {{ for (let d = 1; d <= 20; d++) p.done[d] = {{ at: Date.now() - 864e5 * (30 - d), firstOk: 4, scored: 5 }};
+      p.welcomed = true; p.demoDone = false; p.settings.limit = 15; p.minutes[{P}.dayKey ? {P}.dayKey() : new Date().toISOString().slice(0, 10)] = 0; }})""")
+    pg.evaluate(f"""() => {{ const d = new Date(), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      {P}.store.update(p => {{ p.minutes = {{ [k]: 14.97 }}; }}); }}""")
+    before = path_state(pg)
+    pg.evaluate("() => document.querySelector('[data-home]').click()")
+    pg.locator('#btnTraining').click()
+    wait_screen(pg, 'screenTraining')
+    pg.wait_for_selector('.tr-card')
+    pg.screenshot(path=f'{args.shots}/real-lists-m20.png')
+    # a round left in the middle (pause → house): nothing kept
+    pg.locator('.tr-card[data-list="mots-1"]').click()
+    wait_screen(pg, 'screenMission')
+    pg.wait_for_function(f"{P}.run && !{P}.run.walking && document.querySelector('#pChoices').children.length > 0", timeout=20000)
+    demo = pg.evaluate("() => !!document.querySelector('.p-demo')")
+    for _ in range(4):
+        st = pg.evaluate(f"() => {P}.step().id")
+        pg.evaluate(f'() => {P}.correct()')
+        pg.wait_for_function(f"() => {P}.step()?.id !== '{st}' && !{P}.run.walking && !{P}.run.locked", timeout=20000)
+    pg.evaluate("() => document.querySelector('#btnPause').click()")
+    pg.wait_for_timeout(300)
+    pg.locator('#pauseQuit').click()
+    wait_screen(pg, 'screenHome')
+    mid = pg.evaluate(f"() => ({{ training: {P}.store.profile.training, resting: {P}.store.resting(), minutes: {P}.store.minutesToday() }})")
+    # a round whose last answer is given, then the house during the praise: « Bravo ! » and the tracker counts it
+    pg.locator('#btnTraining').click()
+    wait_screen(pg, 'screenTraining')
+    pg.wait_for_selector('.tr-card')
+    pg.locator('.tr-card[data-list="voyelles"]').click()
+    wait_screen(pg, 'screenMission')
+    for _ in range(200):
+        r = pg.evaluate(f"() => {{ const r = {P}.run; return r ? {{ i: r.index, n: r.session.steps.length, ok: !r.locked && !r.walking && document.querySelector('#pChoices').children.length > 0 }} : null; }}")
+        if r and r['ok']:
+            if r['i'] == r['n'] - 1:
+                break
+            st = pg.evaluate(f"() => {P}.step().id")
+            pg.evaluate(f'() => {P}.correct()')
+            pg.wait_for_function(f"() => !{P}.run || {P}.step()?.id !== '{st}'", timeout=20000)
+        else:
+            pg.wait_for_timeout(150)
+    pg.evaluate(f'() => {P}.correct()')
+    pg.wait_for_timeout(150)
+    pg.evaluate("() => document.querySelector('#btnPause').click()")
+    pg.wait_for_timeout(300)
+    pg.locator('#pauseQuit').click()
+    wait_screen(pg, 'screenEnd')
+    pg.wait_for_timeout(1500)
+    pg.screenshot(path=f'{args.shots}/real-left-during-praise-end.png')
+    # « Encore »: the same list again
+    pg.locator('#endNext').click()
+    wait_screen(pg, 'screenMission')
+    again = pg.evaluate(f"() => {P}.run?.session.list")
+    pg.wait_for_timeout(500)
+    pg.evaluate("() => document.querySelector('#btnPause').click()")
+    pg.wait_for_timeout(300)
+    pg.locator('#pauseQuit').click()
+    wait_screen(pg, 'screenHome')
+    pg.screenshot(path=f'{args.shots}/real-home-after.png')
+    after = path_state(pg)
+    final = pg.evaluate(f"""() => {{ const s = JSON.parse(localStorage.getItem('licorne.suivi.v1') || '{{}}'), rows = {{}};
+      for (const d of Object.values(s.days || {{}})) for (const [k, v] of Object.entries(d)) rows[k] = v;
+      return {{ resting: {P}.store.resting(), minutes: {P}.store.minutesToday(), asleep: document.querySelector('#btnAdventure')?.classList.contains('asleep'),
+        tm: Object.values({P}.store.profile.trainingMinutes || {{}}).reduce((a, b) => a + b, 0), voyelles: rows['entrainement:voyelles'] || null, mots1: rows['entrainement:mots-1'] || null }}; }}""")
+    report['real'] = {'demo_in_training': demo, 'mid': mid, 'again': again, 'final': final}
+    if demo:
+        fail('the demo hand showed in a training round (alpha r2 bug 2)')
+    if mid['training'] is not None or mid['resting'] or abs(mid['minutes'] - 14.97) > 0.001:
+        fail(f'a round left in the middle: {mid}')
+    if final['resting'] or final['asleep'] or abs(final['minutes'] - 14.97) > 0.001 or not final['tm'] > 0:
+        fail(f'training used the day\'s play time (alpha r2 bug 1): {final}')
+    if not final['voyelles'] or final['voyelles'][2] != 1 or (final['mots1'] and final['mots1'][2]):
+        fail(f'tracker after leaving: {final}')
+    if again != 'voyelles':
+        fail(f'« Encore » opened {again}')
+    if after != before:
+        fail(f'the path changed (real speed)\n  before {before}\n  after  {after}')
+    if errors:
+        fail(f'real-speed errors {errors[:3]}')
+    ctx.close()
     # adults' test mode (?tout): own progress, nothing in the parents' tracker, own variety history
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     ctx.route('**/*', route)

@@ -76,7 +76,7 @@ EPISODES = {
     a='la lettre sent le fromage',
     foils=['Pacha a signé', 'Paillette le lui dit'],
     qtype='inference',
-    pics={'a': '🧀', 'foils': ['✍️', '🦄']},
+    pics={'a': '🧀', 'foils': ['✍️', '🦄']}, pic_style='emoji',
     read=['Ratou a lu.'],
     variants={'Ratou a lu.': ['Ratou a bu.', 'Ratou a ri.']}),
  42: dict(
@@ -116,7 +116,7 @@ EPISODES = {
     a='pour aller au château de Pacha',
     foils=['pour fuir la neige', 'pour chercher Momo'],
     qtype='literal',
-    pics={'a': '🏰', 'foils': ['❄️', '🐥']},
+    pics={'a': '🏰', 'foils': ['❄️', '🐥']}, pic_style='emoji',
     read=['Pacha a un pantalon.'],
     variants={'Pacha a un pantalon.': ['Pacha a un melon.', 'Momo a un pantalon.']}),
  45: dict(
@@ -173,7 +173,7 @@ EPISODES = {
     a='sous le buffet',
     foils=['dans la tarte', 'derrière la fenêtre'],
     qtype='literal',
-    pics={'a': '🗄️', 'foils': ['🥧', '🪟']},
+    pics={'a': '🗄️', 'foils': ['🥧', '🪟']}, pic_style='emoji',
     read=['Ratou est caché.'],
     variants={'Ratou est caché.': ['Ratou est fâché.', 'Lulu est caché.']}),
  49: dict(
@@ -188,7 +188,7 @@ EPISODES = {
     a='il veut manger tranquille',
     foils=['il a oublié son sac', 'il a trop chaud'],
     qtype='inference',
-    pics={'a': '🛖', 'foils': ['🎒', '🥵']},
+    pics={'a': '🛖', 'foils': ['🎒', '🥵']}, pic_style='emoji',
     vocab=('tranquille', 'calme, sans bruit et sans peur', '😌'),
     read=['Ratou a une cabane.'],
     variants={'Ratou a une cabane.': ['Ratou a une banane.', 'Lulu a une cabane.']}),
@@ -203,7 +203,7 @@ EPISODES = {
     a='il a peur du bruit',
     foils=['il attend Ratou', 'il veut aller dehors'],
     qtype='inference',
-    pics={'a': '👂', 'foils': ['🐭', '🚶']},
+    pics={'a': '👂', 'foils': ['🐭', '🚶']}, pic_style='emoji',
     read=['Ratou a dîné.'],
     variants={'Ratou a dîné.': ['Ratou a dansé.', 'Lulu a dîné.']},
     home=("Ouvrez ensemble l'album « Le Rat de ville et le Rat des champs » (Ma bibliothèque). Elle "
@@ -278,7 +278,7 @@ Que la crainte peut corrompre.""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et chez La Fontaine, le rat des champs dit', quote='Adieu donc ; fi du plaisir Que la crainte peut corrompre.', tail='')
+MORAL_TOLD = dict(intro='Et chez La Fontaine, le rat des champs dit', quote='Adieu donc ; fi du plaisir Que la crainte peut corrompre.', tail='', kind='words', meaning="Le rat des champs préfère un petit repas sans peur à un festin où l'on tremble.")
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

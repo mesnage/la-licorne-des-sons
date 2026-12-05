@@ -239,6 +239,39 @@ DRAWN = {
                           '<path d="M13 38h26c-1 5-6 9-13 9s-12-4-13-9z" fill="#f4a259"/>'),
 }
 
+# Round 2 (alpha r2 bug 5, design r2): emoji of Unicode 14 and later show as empty squares on iPads stuck on iOS 15.3 or
+# older (🛞 🫧 🪺 🪷 🪮 🪈 🫏, and 🪏 is Unicode 16). These words get a small drawing instead (build_runtime DRAWN_WORDS),
+# and the pearl necklace replaces 📿 (a rosary) in « Elle a une belle perle. » (M63, M78; design r2 P1-2).
+DRAWN.update({
+    'roue': _SVG.format('<circle cx="32" cy="32" r="24" fill="#3a3a44"/><circle cx="32" cy="32" r="14" fill="#cfd5de" stroke="#8d939c" stroke-width="2"/>'
+                        '<path d="M32 18v28M18 32h28M22 22l20 20M42 22L22 42" stroke="#8d939c" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="#ef476f"/>'),
+    'bulle': _SVG.format('<circle cx="28" cy="34" r="20" fill="#d9f2fb" fill-opacity=".7" stroke="#57b8d9" stroke-width="2.5"/>'
+                         '<path d="M18 26q4-8 12-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+                         '<circle cx="50" cy="14" r="7" fill="#d9f2fb" fill-opacity=".7" stroke="#57b8d9" stroke-width="2"/>'),
+    'nid': _SVG.format('<path d="M8 34q24 30 48 0" fill="#b07a45" stroke="#7a4f26" stroke-width="2.5"/>'
+                       '<ellipse cx="22" cy="32" rx="7" ry="9" fill="#e9f4fb" stroke="#9cc7cf" stroke-width="1.5"/><ellipse cx="34" cy="30" rx="7" ry="9" fill="#bfe1ef" stroke="#9cc7cf" stroke-width="1.5"/>'
+                       '<ellipse cx="45" cy="32" rx="6.5" ry="8.5" fill="#e9f4fb" stroke="#9cc7cf" stroke-width="1.5"/>'
+                       '<path d="M8 34q24 12 48 0M10 40q22 10 44 0M14 47q18 8 36 0" fill="none" stroke="#7a4f26" stroke-width="2"/>'),
+    'nenuphar': _SVG.format('<rect x="2" y="30" width="60" height="30" rx="10" fill="#9ed8f0"/><path d="M8 46a24 11 0 1 0 48 0a24 11 0 0 0-24-11v11z" fill="#4caf50" stroke="#2e7d32" stroke-width="2"/>'
+                            '<path d="M32 36q-10-16 0-26q10 10 0 26zM32 36q-16-6-18-18q12 2 18 18zM32 36q16-6 18-18q-12 2-18 18z" fill="#ffb3cf" stroke="#d1709c" stroke-width="1.5"/>'
+                            '<circle cx="32" cy="32" r="3.5" fill="#ffd23f"/>'),
+    'peigne': _SVG.format('<rect x="8" y="18" width="48" height="12" rx="5" fill="#ef476f" stroke="#b02a4f" stroke-width="2"/>'
+                          '<path d="M13 30v20M19 30v20M25 30v20M31 30v20M37 30v20M43 30v20M49 30v20" stroke="#ef476f" stroke-width="3.5" stroke-linecap="round"/>'),
+    'flute': _SVG.format('<rect x="6" y="27" width="52" height="10" rx="5" fill="#c98b4f" stroke="#7a4f26" stroke-width="2" transform="rotate(-25 32 32)"/>'
+                         '<g fill="#5a3a1a" transform="rotate(-25 32 32)"><circle cx="22" cy="32" r="2.2"/><circle cx="30" cy="32" r="2.2"/><circle cx="38" cy="32" r="2.2"/><circle cx="46" cy="32" r="2.2"/></g>'
+                         '<path d="M48 8l2 4M54 12l-3 3M44 6l-1 4" stroke="#7aa25c" stroke-width="2.5" stroke-linecap="round"/>'),
+    'mule': _SVG.format('<path d="M14 30h30v14H14z" fill="#9c8a78"/><ellipse cx="28" cy="34" rx="18" ry="11" fill="#9c8a78" stroke="#6e5f50" stroke-width="2"/>'
+                        '<path d="M16 42v14M22 43v13M36 43v13M42 42v14" stroke="#6e5f50" stroke-width="4" stroke-linecap="round"/>'
+                        '<path d="M42 30l8-14" stroke="#9c8a78" stroke-width="9" stroke-linecap="round"/><ellipse cx="53" cy="17" rx="7" ry="5.5" fill="#9c8a78" stroke="#6e5f50" stroke-width="2"/>'
+                        '<path d="M48 13l-3-11M52 12l2-11" stroke="#9c8a78" stroke-width="4" stroke-linecap="round"/><circle cx="53" cy="15" r="1.4" fill="#222"/>'
+                        '<path d="M10 32q-6 6-2 12" fill="none" stroke="#6e5f50" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="58" cy="19" rx="2.5" ry="2" fill="#d8c8b8"/>'),
+    'pelle': _SVG.format('<path d="M32 4v34" stroke="#c98b4f" stroke-width="5" stroke-linecap="round"/><path d="M24 4h16" stroke="#c98b4f" stroke-width="5" stroke-linecap="round"/>'
+                         '<path d="M20 36h24v10q0 14-12 16q-12-2-12-16z" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/>'),
+    'perle': _SVG.format('<path d="M14 14q18 44 36 0" fill="none" stroke="#c9c2d8" stroke-width="2"/>'
+                         '<g fill="#fbfaf6" stroke="#b9b4c8" stroke-width="1.5"><circle cx="15" cy="17" r="4"/><circle cx="18" cy="27" r="4"/><circle cx="23" cy="36" r="4"/><circle cx="41" cy="36" r="4"/><circle cx="46" cy="27" r="4"/><circle cx="49" cy="17" r="4"/></g>'
+                         '<circle cx="32" cy="44" r="8" fill="#fbfaf6" stroke="#b9b4c8" stroke-width="2"/><circle cx="29" cy="41" r="2.5" fill="#fff"/>'),
+})
+
 # Review p2: the second line of each opening (worlds 1-2), said right after the hook. It ties the day's problem to the
 # Lumi or to today's games, never the generic « Pour réveiller le Lumi… » after a hook about something else.
 FRAMES = {

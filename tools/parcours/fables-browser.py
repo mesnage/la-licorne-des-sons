@@ -221,6 +221,56 @@ with sync_playwright() as p:
     check('… and the parents read why', 'attend ses voix' in line, line)
     pg.screenshot(path=f'{SH}/missing-voice-parents.png', full_page=True)
     ctx.close()
+
+    # Round 2 (design r2 P1-1 / P1-3, alpha r2 bug 6): on a sideways phone and a tablet, the Grand Livre page never covers
+    # a door (its sign and the door under it) during the story of M20, M45, M81, M92; the album's last page keeps its
+    # bubble under the top bar and « Relire » apart from the arrows (real voice timing: `voiced`, not `fast`)
+    DOORS = """() => { const R = e => e.getBoundingClientRect(); const pg = document.querySelector('.p-gl-page.on:not(.p-gl-nospace)');
+      if (!pg) return null; const p = R(pg); const out = [];
+      for (const d of document.querySelectorAll('[data-road-door]')) { const r = R(d), reach = parseFloat(getComputedStyle(d).getPropertyValue('--door-reach')) || 0;
+        if (!(p.right <= r.left || p.left >= r.right || p.bottom <= r.top || p.top >= r.bottom + reach)) out.push([Math.round(r.left), Math.round(r.top)]); }
+      return { page: [p.left, p.top, p.right, p.bottom].map(Math.round), hits: out }; }"""
+    for (w, h) in [(844, 390), (1024, 768), (390, 844)]:
+        tag = f'{w}x{h}'
+        ctx = context(b, w, h)
+        pg = page(ctx, 'debug&voiced')
+        for d in ((20, 45, 81, 92) if w > h else ()):
+            done_upto(pg, d - 1)
+            pg.evaluate(f'{P}.start({d})')
+            # one answer per RENDERED item: renderer.said is a new array at each render; answering an item that is not on
+            # screen yet (a stop's walk) makes two renders race and the mission stalls (a harness artefact, not the game)
+            for _ in range(60):
+                pg.evaluate("() => { const d = document.querySelector('#pauseDialog'); if (d?.open) document.querySelector('#pauseResume')?.click(); }")
+                if pg.evaluate(f"{P}.step()?.fmt") == 'STORY' and pg.evaluate(f"() => ({P}.said() || []).some(k => /^PFN:/.test(String(k)))"): break
+                pg.evaluate(f"() => {{ window.__lastSaid = {P}.said(); {P}.correct(); }}")
+                try: pg.wait_for_function(f"() => {P}.said() !== window.__lastSaid", timeout=12000)
+                except Exception: pass
+                pg.wait_for_timeout(400)
+            seen, bad = 0, []
+            for _ in range(14):
+                pg.wait_for_timeout(200)
+                g = pg.evaluate(DOORS)
+                if g: seen += 1; bad += [g] if g['hits'] else []
+            pg.screenshot(path=f'{SH}/{tag}-m{d:03d}-story-page.png')
+            check(f'{tag} M{d}: the Grand Livre page is shown and never covers a door', seen > 0 and not bad, {'seen': seen, 'bad': bad[:2]})
+            pg.evaluate("() => document.querySelector('#btnPause').click()"); pg.wait_for_timeout(200)
+            pg.evaluate("() => document.querySelector('#pauseQuit').click()"); pg.wait_for_timeout(300)
+            pg.evaluate("() => document.querySelector('[data-home]')?.click()"); pg.wait_for_timeout(200)
+        done_upto(pg, 100)
+        pg.evaluate(f'{P}.books()'); pg.wait_for_timeout(300)
+        pg.evaluate(f"{P}.readAlbum('grenouille-boeuf')"); pg.wait_for_selector('#albumReader .alb-page')
+        pg.evaluate(f"{P}.album.go({P}.album.pages - 1)"); pg.wait_for_timeout(400)
+        # the reader's live page only (#albumReader also holds the hidden print copy of every page)
+        end = pg.evaluate("""() => { const R = s => (document.querySelector('#albumReader .alb-stage ' + s) || document.querySelector('#albumReader .alb-top ' + s) || document.querySelector('#albumReader > .alb > ' + s) || document.querySelector('#albumReader .alb-nav ' + s))?.getBoundingClientRect();
+          const hit = (a, b) => !!a && !!b && !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+          const vis = s => { const e = document.querySelector('#albumReader ' + s); return !!e && getComputedStyle(e).visibility !== 'hidden'; };
+          return { again: !!R('[data-again]'), againPrev: vis('.alb-prev') && hit(R('[data-again]'), R('.alb-prev')), shelveNext: vis('.alb-next') && hit(R('[data-shelve]'), R('.alb-next')),
+            under: (R('.alb-bubble') || R('.alb-told') || R('.alb-text')).top >= R('.alb-top').bottom - 1,
+            inView: ['[data-again]', '[data-shelve]'].every(x => { const r = R(x); return r && r.top >= 0 && r.bottom <= innerHeight + 1; }),
+            clearOfText: !hit(R('[data-again]'), R('.alb-told')) && !hit(R('[data-shelve]'), R('.alb-told')) }; }""")
+        check(f'{tag} album 10, last page: « Relire » / « Ranger » clear of the arrows, text under the top bar', end['again'] and not end['againPrev'] and not end['shelveNext'] and end['under'] and end['inView'] and end['clearOfText'], end)
+        pg.screenshot(path=f'{SH}/{tag}-album10-last.png')
+        ctx.close()
     b.close()
 
 errs = [e for e in errors if 'net::ERR' not in e]

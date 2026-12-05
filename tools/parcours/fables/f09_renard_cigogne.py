@@ -92,7 +92,7 @@ EPISODES = {
     variants={'Le renard va dîner.': ['Le renard va danser.', 'Le canard va dîner.']}),
  83: dict(
     title='Toc, toc !',
-    hook='La cigogne a un très long bec : peut-elle manger dans un plat ?',
+    hook='La cigogne se met à table : va-t-elle se régaler ?',
     frame='Écoute bien le bruit de son bec. Tu aides Paillette ?',
     story=('Toc, toc ! Le long bec de la cigogne tape le plat : elle ne peut rien manger. Le long bec '
            'est dans le plat, mais la soupe glisse dessous. Le renard, lui, lape tout, puis il '
@@ -102,21 +102,19 @@ EPISODES = {
     a='non, son bec est trop long',
     foils=['oui, toute la soupe', "non, elle n'a pas faim"],
     qtype='inference',
-    pics={'a': '🦩', 'foils': ['😋', '🙅']},
+    pics={'a': '🦩', 'foils': ['😋', '🙅']}, pic_style='emoji',
     read=['Le long bec est dans le plat.'],
     variants={'Le long bec est dans le plat.': ['Le long bec est dans le sac.', 'Le long nez est dans le plat.']}),
  84: dict(
     title='La cigogne a une idée',
     hook='La cigogne rentre chez elle, le ventre vide : à quoi pense-t-elle ?',
     frame="Paillette la suit sans bruit. Tu l'aides à lire le livre ?",
-    story=('La cigogne rentre chez elle, le ventre vide. Paillette la suit sans bruit. Sur son '
-           "étagère, il y a des livres et de grands vases. Elle lit l'histoire d'une girafe qui passe "
-           'son long cou par la fenêtre… Un long cou ! Voilà son idée : une farce pour le renard !'),
-    q='Pourquoi la cigogne a-t-elle le ventre vide ?',
-    a="elle n'a rien mangé",
-    foils=['elle a tout donné', 'elle a trop couru'],
+    story="La cigogne rentre chez elle, le ventre vide. Paillette la suit sans bruit. Sur son étagère, il y a des livres et de grands vases. Elle lit l'histoire d'une girafe qui passe son long cou par la fenêtre… Un long cou ! Voilà ce qui lui donne une idée : une farce pour le renard !",
+    q="Qu'est-ce qui donne une idée à la cigogne ?",
+    a="l'histoire de la girafe",
+    foils=['le feu du renard', 'une abeille'],
     qtype='inference',
-    pics={'a': '🍽️', 'foils': ['🎁', '🏃']},
+    pics={'a': '🦒', 'foils': ['🔥', '🐝']},
     vocab=('une farce', "un tour qu'on joue à quelqu'un, pour rire", '🃏')),
  85: dict(
     title="L'invitation de la cigogne",
@@ -176,7 +174,7 @@ EPISODES = {
     a='il a toujours faim',
     foils=['il veut danser', 'il a trop chaud'],
     qtype='inference',
-    pics={'a': '🍽️', 'foils': ['💃', '🥵']},
+    pics={'a': '🍽️', 'foils': ['💃', '🥵']}, pic_style='emoji',
     read=['Le renard se tortille.'],
     variants={'Le renard se tortille.': ['Le renard se maquille.', 'Le canard se tortille.']}),
  89: dict(
@@ -188,9 +186,9 @@ EPISODES = {
            "aux oreilles : il s'arrose le museau. Le renard est tout rouge."),
     q='Pourquoi le renard est-il tout rouge ?',
     a='il a honte',
-    foils=['il a trop chaud', 'il a couru'],
+    foils=['il a mangé un piment', 'il a couru'],
     qtype='inference',
-    pics={'a': '😳', 'foils': ['🥵', '🏃']},
+    pics={'a': '😳', 'foils': ['🌶️', '🏃']},
     read=['Le renard a chaud aux oreilles.', 'Le renard est tout rouge.'],
     variants={'Le renard a chaud aux oreilles.': ['Le renard a chaud aux orteils.', 'Le canard a chaud aux oreilles.'], 'Le renard est tout rouge.': ['Le renard est tout rond.', 'Le canard est tout rouge.']}),
  90: dict(
@@ -205,7 +203,7 @@ EPISODES = {
     a="il s'est fait rouler",
     foils=['il a perdu sa queue', 'il a trop mangé'],
     qtype='inference',
-    pics={'a': '🌀', 'foils': ['🦊', '🤢']},
+    pics={'a': '🌀', 'foils': ['🦊', '🤢']}, pic_style='emoji',
     vocab=('être honteux', "se sentir tout gêné, parce qu'on a fait quelque chose de pas bien", '😳'),
     home=("Ouvrez ensemble l'album « Le Renard et la Cigogne » (Ma bibliothèque). Elle lit les phrases"
           ' en gros, vous lisez le reste. Puis mettez la table pour un renard et pour une cigogne : '
@@ -273,7 +271,7 @@ Attendez-vous à la pareille.""",
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="Trompeurs, c'est pour vous que j'écris : Attendez-vous à la pareille.", tail='')
+MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote="Trompeurs, c'est pour vous que j'écris : Attendez-vous à la pareille.", tail='', kind='moral')
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

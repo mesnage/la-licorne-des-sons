@@ -2,61 +2,96 @@
  * (css/parcours-map.css .p-workshop): pale tone, white disc with a drawn picture, the title in the display font.
  * The play itself uses the mission screen unchanged. Flat fills only (performance pass 19). */
 .p-training .p-sheet{padding-bottom:22px}
-.tr-groups{display:block}
-.tr-group{margin-top:16px}
-.tr-groups>.tr-group:first-child{margin-top:4px}
-.tr-singles .tr-card{min-height:96px}
+/* design r2: three headed blocks (Les lettres | Les sons side by side where there is room, Les mots below, four across) */
+.tr-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.tr-block{min-width:0}
+.tr-block[data-group=mots]{grid-column:1/-1}
+.tr-group{margin:12px 4px 8px}
 .tr-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tr-lists[data-group=mots]{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tr-singles{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
-.tr-group+.tr-lists+.tr-singles{margin-top:18px}
-.tr-card{position:relative;display:flex;align-items:center;gap:12px;min-height:86px;padding:12px 14px;border:0;border-radius:24px;
-  background:var(--tile-bg,#fff4e6);box-shadow:0 4px 0 var(--tile-edge,#e7d3b4);color:var(--plum,#5b3f73);font:inherit;text-align:left;cursor:pointer;
+.tr-lists[data-group=mots]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tr-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:14px 8px 12px;border:0;border-radius:24px;
+  background:var(--tile-bg,#fff4e6);box-shadow:0 4px 0 var(--tile-edge,#e7d3b4);color:var(--plum,#5b3f73);font:inherit;text-align:center;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tr-card:active:not([aria-disabled=true]){transform:translateY(3px);box-shadow:0 1px 0 var(--tile-edge,#e7d3b4)}
-.tr-card[data-tone=rose]{--tile-bg:#ffe2e9;--tile-edge:#f2b1c2}
-.tr-card[data-tone=mint]{--tile-bg:#daf3e6;--tile-edge:#9fd5bc}
-.tr-card[data-tone=sky]{--tile-bg:#dcedfc;--tile-edge:#a4c9ee}
-.tr-card[data-tone=lavender]{--tile-bg:#ebe3fb;--tile-edge:#c2b0ec}
-.tr-card[data-tone=sand]{--tile-bg:#fbeccd;--tile-edge:#e8cc8f}
-.tr-ico{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--tile-edge,#e7d3b4)}
-.tr-ico svg{width:38px;height:38px}
-.tr-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
-.tr-copy b{font:600 19px/1.1 var(--display,inherit);color:var(--plum,#5b3f73)}
-.tr-copy small{font:500 13.5px/1.25 var(--display,inherit);color:#7b6a8a;overflow:hidden;text-overflow:ellipsis}
-/* the three levels of words: one, two, three gold dots under the picture */
-.tr-level{position:absolute;left:14px;bottom:7px;display:flex;justify-content:center;gap:3px;width:58px}
-.tr-level i{width:9px;height:9px;border-radius:50%;background:#ffd25e;box-shadow:0 0 0 1.5px #e0a630}
-.tr-lists[data-group=mots] .tr-card{flex-direction:column;justify-content:center;gap:6px;min-height:118px;padding:12px 8px 20px;text-align:center}
-.tr-lists[data-group=mots] .tr-copy{align-items:center}
-.tr-lists[data-group=mots] .tr-level{left:0;right:0;bottom:8px;width:auto}
+[data-tone=rose]{--tile-bg:#ffe2e9;--tile-edge:#f2b1c2}
+[data-tone=mint]{--tile-bg:#daf3e6;--tile-edge:#9fd5bc}
+[data-tone=sky]{--tile-bg:#dcedfc;--tile-edge:#a4c9ee}
+[data-tone=lavender]{--tile-bg:#ebe3fb;--tile-edge:#c2b0ec}
+[data-tone=sand]{--tile-bg:#fbeccd;--tile-edge:#e8cc8f}
+.tr-ico{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--tile-edge,#e7d3b4)}
+.tr-ico svg{width:42px;height:42px}
+/* the content itself in the disc, in the reading font (Andika, like the doors) */
+.tr-glyph{font:700 25px/1 Andika,var(--read,inherit),sans-serif;color:var(--plum,#5b3f73);white-space:nowrap;letter-spacing:.01em}
+.tr-glyph i{font-style:normal;color:#c9bccf}
+.tr-glyph.long{display:inline-block;transform:scale(.8)}
+.tr-copy{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:100%}
+.tr-copy b{font:600 18px/1.1 var(--display,inherit);color:var(--plum,#5b3f73)}
+.tr-copy small{font:500 13px/1.25 var(--display,inherit);color:#7b6a8a;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* parents: when a list becomes readable (information, never a lock) */
+.tr-copy .tr-soon{margin-top:2px;padding:2px 8px;border-radius:10px;background:#fffaf1;color:#8a6a3a;font-size:12px;white-space:normal}
+/* « Pour toi aujourd'hui »: a gold star on the corner and a ribbon */
+.tr-card.today{box-shadow:0 4px 0 var(--tile-edge,#e7d3b4),0 0 0 3px #ffd25e}
+.tr-star{position:absolute;top:-10px;right:-6px;display:flex;align-items:center;gap:3px;padding:2px 9px 2px 3px;border-radius:14px;background:#fff6d8;box-shadow:0 2px 0 #e0a630}
+.tr-star svg{width:24px;height:24px}
+.tr-star em{font:600 11.5px/1 var(--display,inherit);font-style:normal;color:#8a5a00;white-space:nowrap}
 .tr-card.locked{--tile-bg:#f1ece3;--tile-edge:#dcd3c3;cursor:default}
-.tr-card.locked .tr-ico svg,.tr-card.locked .tr-copy{opacity:.5}
+.tr-card.locked .tr-ico>*,.tr-card.locked .tr-copy{opacity:.5}
 .tr-lock{position:absolute;top:8px;right:8px;width:24px;height:24px;padding:3px;border-radius:50%;background:#fffaf1;box-shadow:0 1px 0 #d9c9a8;box-sizing:content-box}
 .tr-lock .p-ico{width:100%;height:100%}
 .tr-card.pm-nope{animation:pm-nope .45s ease}
 #trainingNote{margin:16px 4px 0}
-/* phones: words in one column of three narrow cards would truncate: the three levels stay side by side, smaller */
-@media (max-width:520px){
-  .tr-lists{gap:10px}
-  .tr-card{min-height:78px;gap:10px;padding:10px 10px}
-  .tr-ico{width:48px;height:48px}.tr-ico svg{width:32px;height:32px}
-  .tr-copy b{font-size:17px}.tr-copy small{font-size:12.5px}
-  .tr-lists[data-group=mots]{gap:8px}
-  .tr-lists[data-group=mots] .tr-card{min-height:104px;padding:10px 4px 18px}
-  .tr-lists[data-group=mots] .tr-copy small{display:none}
-  /* two cards a row: the picture above the title, so « Consonnes » is never cut */
-  .tr-lists[data-group=lettres] .tr-card{flex-direction:column;justify-content:center;gap:6px;min-height:112px;padding:10px 6px;text-align:center}
-  .tr-lists[data-group=lettres] .tr-copy{align-items:center}
-  .tr-singles{grid-template-columns:minmax(0,1fr)}
+/* phones upright: the blocks one under the other, two cards a row */
+@media (max-width:560px){
+  .tr-groups{grid-template-columns:minmax(0,1fr)}
+  .tr-lists,.tr-lists[data-group=mots]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tr-card{min-height:104px;padding:12px 6px 10px}
+  .tr-ico{width:52px;height:52px}.tr-ico svg{width:36px;height:36px}.tr-glyph{font-size:21px}
+  .tr-copy b{font-size:16.5px}.tr-copy .tr-detail{display:none}
+  .tr-group{margin:8px 4px 6px}
 }
-/* sideways phones: everything a little lower, four cards a row where there is room */
+/* sideways phones: two rows of four (lettres + sons, then mots), no scrolling */
 @media (max-height:500px) and (orientation:landscape){
-  .tr-lists{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tr-card{min-height:66px;padding:8px 10px}
-  .tr-ico{width:44px;height:44px}.tr-ico svg{width:28px;height:28px}
-  .tr-lists[data-group=mots] .tr-card{min-height:88px}
-  .tr-group{margin:10px 4px 8px}
+  .p-training .p-sheet{padding-top:6px;padding-bottom:10px}
+  .p-training .p-title{margin:0 0 2px;font-size:24px}.p-training .p-title .p-ico{width:32px;height:32px}
+  .tr-groups{gap:0 12px}
+  .tr-lists,.tr-lists[data-group=mots]{gap:8px}
+  .tr-card{flex-direction:row;justify-content:flex-start;gap:8px;min-height:62px;padding:6px 8px;text-align:left;border-radius:18px}
+  .tr-copy{align-items:flex-start}
+  .tr-ico{width:44px;height:44px}.tr-ico svg{width:30px;height:30px}.tr-glyph{font-size:18px}
+  .tr-copy b{font-size:15px}.tr-copy .tr-detail{display:none}.tr-copy .tr-soon{font-size:10.5px;padding:1px 5px}
+  .tr-group{margin:4px 4px 4px;font-size:13px}
+  .tr-star{top:-8px;right:-4px;padding:1px 3px}.tr-star em{display:none}.tr-star svg{width:20px;height:20px}
+}
+/* the HUD of a round: three plain stops (design r2), not the mission's sun, book and horn */
+#mStops.tr-hud .stop-ico>svg{visibility:hidden}
+#mStops.tr-hud .stop-ico{position:relative}
+#mStops.tr-hud .stop-ico::before{content:"";position:absolute;inset:28%;border-radius:50%;background:#f59ab8;box-shadow:0 0 0 3px #fff}
+/* the end of a round (design r2): one centred column, the list done, « Encore » and « Autre liste » */
+/* (the mission's two-column card of the wider screens, css/parcours-map.css, uses !important: so does this) */
+#screenEnd.tr-end .p-end-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(480px,100%);padding:26px 22px 16px!important;row-gap:10px!important;text-align:center}
+#screenEnd.tr-end .p-end-card>*{grid-column:auto!important;grid-row:auto!important;margin-inline:auto}
+#screenEnd.tr-end .p-end-art{position:static!important;translate:none!important;width:150px!important;margin:0 auto}
+#screenEnd.tr-end h1{margin:0}
+#screenEnd.tr-end .p-end-gems,#screenEnd.tr-end .p-end-stones,#screenEnd.tr-end .p-end-actions{justify-content:center}
+.tr-done{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:40px;background:var(--tile-bg,#fff4e6);box-shadow:0 3px 0 var(--tile-edge,#e7d3b4)}
+.tr-done .tr-ico{width:52px;height:52px}.tr-done .tr-ico svg{width:34px;height:34px}.tr-done .tr-glyph{font-size:20px}
+.tr-done b{font:600 20px/1.1 var(--display,inherit);color:var(--plum,#5b3f73)}
+.tr-tick{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#5fbf86;color:#fff}
+.tr-tick .p-ico,.tr-tick svg{width:20px;height:20px}
+#screenEnd.tr-end .p-end-actions{gap:34px;align-items:center}
+#screenEnd.tr-end #endNext,#screenEnd .tr-other{position:relative;overflow:visible}
+.tr-btn-label{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;white-space:nowrap;font:600 17px/1 var(--display,inherit);color:var(--plum,#5b3f73)}
+#screenEnd .tr-other{display:grid;place-items:center;width:76px;height:76px;margin:0;border-radius:50%}
+#screenEnd .tr-other[hidden]{display:none}
+#screenEnd .tr-other .p-ico{width:50px;height:50px}
+#screenEnd.tr-end .p-end-actions{padding-bottom:28px}
+@media (orientation:landscape) and (max-height:540px){
+  #screenEnd.tr-end .p-end-art{width:84px!important}
+  #screenEnd.tr-end h1{font-size:30px}
+  #screenEnd.tr-end .p-end-card{padding:8px 20px 6px!important;row-gap:4px!important}
+  #screenEnd.tr-end .p-end-actions{margin-top:0;padding-bottom:22px}
+  #screenEnd.tr-end .p-next.big.p-end-home{width:80px;height:80px;min-width:80px;min-height:80px}
+  #screenEnd.tr-end .p-end-gems{margin-bottom:4px}
 }
 @media (prefers-reduced-motion:reduce){.tr-card.pm-nope{animation:none}.tr-card:active{transform:none}}
 /* the home's three round buttons (Ma bibliothèque, Ma chambre, Entraînement): discs never squeezed, closer together
@@ -67,3 +102,5 @@
   .p-home-foot{gap:12px;justify-content:space-between}
   .p-home-foot .p-foot-btn{min-width:0;gap:6px;text-align:left}
 }
+/* the drawn pictures of the lists (nid, roue: no emoji newer than Unicode 13.1) as big as the emoji beside them */
+.p-emoji svg.tr-pic{width:1.3em;height:1.3em;vertical-align:-.25em}

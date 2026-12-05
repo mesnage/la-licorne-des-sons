@@ -113,16 +113,14 @@ EPISODES = {
     variants={'Elle tremble : elle veut être grande comme le bœuf.': ['Elle tremble : elle veut être grande comme le bouc.', 'Elle tremble : elle veut être grosse comme le bœuf.']}),
  93: dict(
     title='Elle gonfle',
-    hook='La grenouille a une idée pour devenir aussi grosse que le bœuf !',
+    hook="La grenouille a une drôle d'idée : laquelle ?",
     frame='Respire bien fort avec elle. Tu aides Paillette ?',
-    story=('La grenouille prend une grande inspiration. Elle se gonfle : ses joues, son ventre, son '
-           'dos ! Le bœuf broute et la regarde sans comprendre. Au loin, le train passe : tchou ! Elle'
-           ' gonfle, gonfle… Paillette retient son souffle.'),
+    story='La grenouille prend une grande inspiration. Elle se gonfle : ses joues, son ventre, son dos ! Le bœuf broute et la regarde sans comprendre. Elle gonfle, gonfle… Paillette retient son souffle.',
     q='Pourquoi la grenouille gonfle-t-elle ?',
     a='pour ressembler au bœuf',
     foils=['elle a mal au ventre', 'pour faire peur'],
     qtype='inference',
-    pics={'a': '🐂', 'foils': ['🤢', '👻']},
+    pics={'a': '🐂', 'foils': ['🤢', '👻']}, pic_style='emoji',
     vocab=('se gonfler', "devenir tout gros en se remplissant d'air, comme un ballon", '🎈'),
     read=['Elle gonfle.'],
     variants={'Elle gonfle.': ['Elle gronde.', 'Elle souffle.']}),
@@ -138,7 +136,7 @@ EPISODES = {
     a='elle dit non',
     foils=['elle dit oui', 'elle chante'],
     qtype='literal',
-    pics={'a': '🙅', 'foils': ['🙆', '🎶']},
+    pics={'a': '🙅', 'foils': ['🙆', '🎶']}, pic_style='emoji',
     read=['Regarde la photo, ma sœur !'],
     variants={'Regarde la photo, ma sœur !': ['Regarde la moto, ma sœur !', 'Regarde la photo, ma fleur !']}),
  95: dict(
@@ -217,10 +215,8 @@ EPISODES = {
     title='Toutes les fables dans le Grand Livre',
     hook="Aujourd'hui, Paillette et Momo rangent les dix pages dans le Grand Livre !",
     frame='Toutes les histoires attendent. Tu lis le livre avec eux ?',
-    story=('La reine ouvre le Grand Livre. Momo y place les pages rapportées. Une lumière jaillit ! '
-           'Chaque page brille : Lili et Lola, Nina et Fifi, Loulou et Filou, le lion et Ratou, Maître'
-           " Renard et le corbeau, le chêne déraciné, la cigogne, la grenouille dégonflée… C'est toi "
-           'qui as relevé le défi avec Paillette !'),
+    story='La reine ouvre le Grand Livre. Momo y place les pages rapportées. Une lumière jaillit ! Chaque page brille : Lili et Lola, Nina et Fifi, Loulou et Filou, le lion et Ratou, Maître Renard et le corbeau, le chêne déraciné, la cigogne, la grenouille dégonflée…',
+    ending="C'est toi qui as relevé le défi avec Paillette !",
     q='Qui a relevé le défi ?',
     a='toi',
     foils=['le roi', 'le renard'],
@@ -248,7 +244,7 @@ ALBUM = dict(
         dict(art='p5', caption='La grenouille vole dans le ciel.', episodes=[97], note="Pfffuit ! la grenouille file dans le ciel comme un ballon."),
         dict(art='p6', caption="La grenouille est petite, et c'est bien.", episodes=[98], note="De retour dans l'étang ; le bœuf fait un clin d'œil ; Lili et Lola applaudissent.", short=("La grenouille sort de l'eau, toute dégonflée. Elle a retrouvé sa taille, toute légère."
                " Elle est petite, et c'est bien !")),
-        dict(art='p7', caption='Le Grand Livre est sur la table.', episodes=[99, 100], note='Au château, le Grand Livre ouvert brille ; Paillette et Momo y rangent les pages.', short=('Au château, Paillette et Momo rangent les pages dans le Grand Livre. Une lumière '
+        dict(art='p7', caption='Le Grand Livre est sur la table.', epilogue=True, episodes=[99, 100], note='Au château, le Grand Livre ouvert brille ; Paillette et Momo y rangent les pages.', short=('Au château, Paillette et Momo rangent les pages dans le Grand Livre. Une lumière '
                "jaillit, et chaque page brille : c'est toi qui as relevé le défi !")),
     ],
     # Fables F1 (lead's decision for the owner, editor r1 P6): the fable is about envy, not about one's body
@@ -279,13 +275,16 @@ Le monde est plein de gens qui ne sont pas plus sages :
 Tout bourgeois veut bâtir comme les grands seigneurs,
 Tout petit prince a des ambassadeurs,
 Tout marquis veut avoir des pages.""",
-    moral="Le monde est plein de gens qui ne sont pas plus sages.",
+    moral=("Le monde est plein de gens qui ne sont pas plus sages : Tout bourgeois veut bâtir comme les grands seigneurs, "
+           "Tout petit prince a des ambassadeurs, Tout marquis veut avoir des pages."),
     checked="4 Dec 2026, line by line against LiederNet (text 5700) and a school transcription (collège de Pontchâteau): same words in all 14 lines (the school sheet adds « en » in line 10)",
 )
 # Owner's request (4 Dec 2026, Fables F1): La Fontaine's own moral closes the fable, quoted exactly from ORIGINAL (verses
 # joined by a space), said by Guillaume after the last episode's story (PFM:NN) and on the album's last page before the
 # open question. `quote` must be in ORIGINAL['text'] word for word (fables/checks.py); `tail` marks a cut verse.
-MORAL_TOLD = dict(intro='Et La Fontaine conclut', quote='Le monde est plein de gens qui ne sont pas plus sages', tail='…')
+# Round 2 (editor r2 P1-1): the whole moral (four verses), introduced on the frog, said INSIDE the M100 narration
+# (at='narr') before the separate closing line « C'est toi qui as relevé le défi avec Paillette ! » (EPISODES[100]['ending']).
+MORAL_TOLD = dict(intro='Et pour la grenouille qui voulait être aussi grosse que le bœuf, La Fontaine conclut', quote='Le monde est plein de gens qui ne sont pas plus sages : Tout bourgeois veut bâtir comme les grands seigneurs, Tout petit prince a des ambassadeurs, Tout marquis veut avoir des pages.', tail='', kind='moral', at='narr', meaning="Beaucoup de gens veulent ressembler à plus grand qu'eux.")
 
 HOOK_RESOLVED_SKIP = set()
 WORLD_SPINE = None

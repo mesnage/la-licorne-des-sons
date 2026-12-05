@@ -360,7 +360,7 @@ def page(inner):
 
 # ───────────────────────────── backgrounds (the painted habitats of the path) ─────────────────────────────
 # the full paintings behind the album pages (assets/storybook); x = horizontal crop in % (object-position x% 55%)
-BACKGROUNDS = {'meadow': 'assets/storybook/meadow.jpg', 'forest': 'assets/storybook/forest.webp', 'jungle': 'assets/storybook/jungle.webp',
+BACKGROUNDS = {'meadow': 'assets/storybook/meadow.webp', 'forest': 'assets/storybook/forest.webp', 'jungle': 'assets/storybook/jungle.webp',
                'beach': 'assets/storybook/beach.webp', 'ice': 'assets/storybook/ice.webp', 'peluches': 'assets/storybook/peluches.webp',
                'fairy': 'assets/storybook/fairy.webp'}
 

@@ -218,14 +218,14 @@ PAGES = {
 
 ART = {
     'thumb': (80, 214, 1030, 900),
-    'cover': {'bg': 'assets/storybook/meadow.jpg', 'x': 50, 'fg': _D + 'cast.svg'},
+    'cover': {'bg': 'assets/storybook/meadow.webp', 'x': 50, 'fg': _D + 'cast.svg'},
     'pages': {
-        'p1': {'bg': 'assets/storybook/meadow.jpg', 'x': 48, 'fg': _D + 'p1.svg'},
-        'p2': {'bg': 'assets/storybook/meadow.jpg', 'x': 40, 'fg': _D + 'p2.svg'},
-        'p3': {'bg': 'assets/storybook/meadow.jpg', 'x': 56, 'fg': _D + 'p3.svg'},
-        'p4': {'bg': 'assets/storybook/meadow.jpg', 'x': 30, 'fg': _D + 'p4.svg'},
-        'p5': {'bg': 'assets/storybook/meadow.jpg', 'x': 62, 'fg': _D + 'p5.svg'},
-        'p6': {'bg': 'assets/storybook/meadow.jpg', 'x': 52, 'fg': _D + 'p6.svg'},
+        'p1': {'bg': 'assets/storybook/meadow.webp', 'x': 48, 'fg': _D + 'p1.svg'},
+        'p2': {'bg': 'assets/storybook/meadow.webp', 'x': 40, 'fg': _D + 'p2.svg'},
+        'p3': {'bg': 'assets/storybook/meadow.webp', 'x': 56, 'fg': _D + 'p3.svg'},
+        'p4': {'bg': 'assets/storybook/meadow.webp', 'x': 30, 'fg': _D + 'p4.svg'},
+        'p5': {'bg': 'assets/storybook/meadow.webp', 'x': 62, 'fg': _D + 'p5.svg'},
+        'p6': {'bg': 'assets/storybook/meadow.webp', 'x': 52, 'fg': _D + 'p6.svg'},
         'p7': {'bg': 'assets/storybook/fairy.webp', 'x': 63, 'fg': _D + 'p7.svg'},
     },
 }

@@ -45,6 +45,8 @@ for (let d = a; d <= b; d++) {
   if (m.model?.bridge) out.push(`- Pont vers la lettre (avant qu'elle apparaisse) : ${say(m.model.bridge.a)}`);
   if (m.model) out.push(`- Modèle : ${say(m.model.a)}`);
   if (m.narr) out.push(`- Histoire : ${say(m.narr.a)}`);
+  // round 2: La Fontaine's words on the fable's last mission: after the story question (`at: 'after'`) or inside the narration (M100)
+  if (m.moral) out.push(`- ${m.moral.title} (${m.moral.at === 'narr' ? 'dans l’histoire, avant la dernière phrase' : 'après la question de l’histoire'}) : ${say(m.moral.a)}`);
   if (m.vocab) out.push(`- Mot du jour : ${m.vocab.w} — ${m.vocab.def} (image ${/<svg/.test(m.vocab.pic) ? 'dessinée' : m.vocab.pic}) ; devinette du lendemain : ${say(m.vocab.ra)}`);
   if (m.blend) out.push(`- Fusion : ${m.blend.items.map(it => `${say(it.parts)} → ${it.t} (leurres ${it.foils.map(f => f.t).join(', ')})`).join(' ; ')}`);
   const s = buildMission(content, d, {}, { seed });   // review p6: the seed is an option (it was passed as the learner)

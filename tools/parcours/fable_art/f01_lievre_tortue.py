@@ -50,19 +50,19 @@ PAGES = {
 }
 
 
-# the painted meadows under each page (assets/storybook/meadow.jpg, and fond-champ.webp cut from meadow-game.jpg)
+# the painted meadows under each page (assets/storybook/meadow.webp, and fond-champ.webp cut from meadow-game.jpg)
 ART = {
     # the map's thumbnail: this part of the cover (x0, y0, x1, y1 of the 1200 × 900 page, ratio 360:260)
     'thumb': (130, 220, 1060, 892),
     'cover': {'bg': _D + 'fond-champ.webp', 'x': 40, 'fg': _D + 'cast.svg'},
     'pages': {
-        'p1': {'bg': 'assets/storybook/meadow.jpg', 'x': 52, 'fg': _D + 'p1.svg'},
-        'p2': {'bg': 'assets/storybook/meadow.jpg', 'x': 30, 'fg': _D + 'p2.svg'},
+        'p1': {'bg': 'assets/storybook/meadow.webp', 'x': 52, 'fg': _D + 'p1.svg'},
+        'p2': {'bg': 'assets/storybook/meadow.webp', 'x': 30, 'fg': _D + 'p2.svg'},
         'p3': {'bg': _D + 'fond-champ.webp', 'x': 18, 'fg': _D + 'p3.svg'},
-        'p4': {'bg': 'assets/storybook/meadow.jpg', 'x': 64, 'fg': _D + 'p4.svg'},
+        'p4': {'bg': 'assets/storybook/meadow.webp', 'x': 64, 'fg': _D + 'p4.svg'},
         'p5': {'bg': _D + 'fond-champ.webp', 'x': 55, 'fg': _D + 'p5.svg'},
         'p6': {'bg': _D + 'fond-champ.webp', 'x': 92, 'fg': _D + 'p6.svg'},
-        'p7': {'bg': 'assets/storybook/meadow.jpg', 'x': 78, 'fg': _D + 'p7.svg'},
-        'p8': {'bg': 'assets/storybook/meadow.jpg', 'x': 96, 'fg': _D + 'p8.svg'},
+        'p7': {'bg': 'assets/storybook/meadow.webp', 'x': 78, 'fg': _D + 'p7.svg'},
+        'p8': {'bg': 'assets/storybook/meadow.webp', 'x': 96, 'fg': _D + 'p8.svg'},
     },
 }
