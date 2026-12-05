@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildTraining, questionProblems, trainingKeys, trainingTrack, createHistory, sessionItems, listOf, TRAINING_STOPS, wordsClose, wordsNested, listState, listForToday, readable, trainingVoiced, itemKeys,
+import { buildTraining, buildNasal, letterDistance, NASAL_FAMS, questionProblems, trainingKeys, trainingTrack, createHistory, sessionItems, listOf, TRAINING_STOPS, wordsClose, wordsNested, listState, listForToday, readable, trainingVoiced, itemKeys,
   createRound, checkpointFor, gagFor, createWorldMemory, ROUND, PER_WORLD, REFUGE, TRAINING_NAME, TRAINING_ICON } from '../../js/parcours/training.js';
 import { GAG_IDS, gagById, fitsHabitat } from '../../js/meadow/gags.js';
 import { PAINTED_WORLDS } from '../../js/meadow/themes.js';
@@ -69,15 +69,18 @@ test('every question of every list follows the card rules (60 sessions a list)',
       assert.ok(st.scored && TRAINING_STOPS.includes(st.stop));
       assert.deepEqual(st.skills, [], 'no mastery skill');
       assert.equal(region(st, 1024, 768), 'top', 'on the doors on a tablet');
-      if (st.fmt === 'F4') assert.ok(st.options.every(o => o.pic) && new Set(st.options.map(o => o.pic)).size === 3);
-      if (st.fmt === 'F5') assert.ok(st.options.every(o => o.audio) && st.word.tiles.length, 'voices and the bulb\'s tiles');
-      if (l.kind !== 'word') assert.equal(st.fmt, 'F1');
+      // round 2 (owner, 5 Dec): never the three voices one after the other (F5), nor « touch the picture » (F4)
+      assert.equal(st.fmt, 'F1', `${l.id}: ${st.fmt}`);
+      if (l.kind === 'word') {
+        assert.equal(st.q, 'mot');
+        assert.deepEqual(st.sound, [data.mot, 200, listOf(data, l.id).items.find(w => w.t.toLowerCase() === st.answer).a], 'Trouve le mot… + the word');
+        assert.ok(st.options.every(o => o.label && !o.audio && !o.pic), 'three written words');
+      }
     }
     // no item twice; a letter at most twice, never twice in a row
     const items = sessionItems(s);
     assert.equal(new Set(items).size, items.length, `${l.id}: an item twice`);
-    if (l.kind !== 'word') s.steps.forEach((st, i) => { if (i) assert.notEqual(st.answer, s.steps[i - 1].answer, `${l.id} seed ${seed}: same letter twice in a row`); });
-    if (l.kind === 'word') assert.ok(new Set(s.steps.map(x => x.fmt)).size >= 2, `${l.id}: formats vary`);
+    s.steps.forEach((st, i) => { if (i) assert.notEqual(st.answer, s.steps[i - 1].answer, `${l.id} seed ${seed}: same target twice in a row`); });
   }
   assert.ok(questions > 5000);
 });
@@ -130,7 +133,8 @@ test('letters and syllables are always said inside a full sentence (« Trouve la
     // r2: C and G are said by their sound: the parcours' F1 instruction, then Guillaume's phoneme
     if (it.g === 'c' || it.g === 'g') { assert.equal(it.sound[0], 'PI:f1'); assert.match(it.sound[2], /^P:robin:[kg]$/); continue; }
     if (it.g === 'h') { assert.equal(line, 'Trouve la lettre, H ! Elle ne chante pas.'); continue; }
-    assert.match(line, /^(Trouve la lettre|Où est le son|Cherche bien le son), \S+ [!?]$/, `${it.id}: « ${line} »`);
+    // round 2: a second spelling of a nasal sound is spelled out (« Cherche bien le son, an, écrit, e, n ! »)
+    assert.match(line, /^(Trouve la lettre|Où est le son|Cherche bien le son), \S+( !| \?|, écrit, (\S, )+\S !)$/, `${it.id}: « ${line} »`);
     assert.ok(line.length > 15);
   }
   // the word that follows « Comme dans… » starts with the consonant it illustrates
@@ -152,12 +156,16 @@ test('apart from the path: its own tracker line, no mission day', () => {
 test('r2: rounds draw first what she can read at the mission she has reached, topped up with « listen and find »', () => {
   for (const reached of [0, 10, 30, 50, 70, 90, Infinity]) for (const l of data.lists) for (const seed of SEEDS.slice(0, 20)) {
     const s = buildTraining(data, l.id, { seed, reached });
-    const items = s.steps.map(st => l.items.find(it => (it.id ?? it.t) === st.options.find(o => o.id === st.answer).item));
+    const all = [...l.items, ...(l.words || [])];
+    const items = s.steps.map(st => all.find(it => (it.id ?? it.t) === st.options.find(o => o.id === st.answer).item));
     const ok = items.map(it => readable(it, reached));
-    // readable items first, then the top-ups (never a readable one after an unreadable one)
-    assert.ok(ok.every((x, i) => !i || x <= ok[i - 1] || ok[i - 1]), `${l.id} @${reached}: order`);
+    // readable items first, then the top-ups (never a readable one after an unreadable one); the nasal round mixes its
+    // three sounds instead, a sound she cannot read yet being a smaller share
+    // (round 2: a top-up of the same letter as the one before it moves back a place or two: never twice in a row)
+    if (l.kind !== 'nasal') { const first = ok.indexOf(false); assert.ok(first < 0 || ok.slice(first).filter(Boolean).length <= 2, `${l.id} @${reached}: order`); }
     const want = Math.min(s.steps.length, l.items.filter(it => readable(it, reached)).length);
-    assert.ok(ok.filter(Boolean).length >= Math.min(want, Math.ceil(s.steps.length / 2)), `${l.id} @${reached}: too few readable`);
+    if (l.kind !== 'nasal') assert.ok(ok.filter(Boolean).length >= Math.min(want, Math.ceil(s.steps.length / 2)), `${l.id} @${reached}: too few readable`);
+    else if (want >= 3) assert.ok(ok.filter(Boolean).length >= 6, `${l.id} @${reached}: too few readable`);
     s.steps.forEach((st, i) => {
       if (!ok[i]) { assert.equal(st.fmt, 'F1', `${l.id} @${reached}: a word she cannot read is only « listen and find »`); assert.ok(st.coming); }
       assert.deepEqual(questionProblems(l, st), []);
@@ -189,7 +197,7 @@ test('r2: an item whose clips are not recorded yet is left out; the list waits o
     assert.ok(trainingVoiced(data, l.id, usable), `${l.id} opens with what is recorded`);
     const s = buildTraining(data, l.id, { seed: 2, usable });
     for (const st of s.steps) {
-      const it = l.items.find(x => (x.id ?? x.t) === st.options.find(o => o.id === st.answer).item);
+      const it = [...l.items, ...(l.words || [])].find(x => (x.id ?? x.t) === st.options.find(o => o.id === st.answer).item);
       assert.ok([...itemKeys(it)].every(usable), `${l.id}: ${it.id ?? it.t} has a missing clip`);
     }
   }
@@ -268,7 +276,7 @@ test('the chosen world is kept (the online game\'s key), else the next world aft
 });
 
 test('the round\'s own lines are Guillaume\'s, planned, captioned, optional (never needed to open a list)', () => {
-  const names = ['roue-menu', 'refuge', 'retour-refuge', 'retour-debut', 'monde', 'fin', 'fin-roue'];
+  const names = ['roue-menu', 'ouverture', 'refuge', 'retour-refuge', 'retour-debut', 'monde', 'fin', 'fin-roue'];
   assert.deepEqual(Object.keys(data.lines).sort(), [...names].sort());
   assert.equal(data.menu, data.lines['roue-menu']);
   for (const k of Object.values(data.lines)) {
@@ -284,4 +292,122 @@ test('the round\'s own lines are Guillaume\'s, planned, captioned, optional (nev
     for (const k of Object.values(data.lines)) assert.ok(!needs.has(k), `${l.id}: ${k} would lock the round until recorded`);
     assert.ok(trainingVoiced(data, l.id, k => !Object.values(data.lines).includes(k)), `${l.id} opens without the new lines`);
   }
+});
+
+/* ---------- round 2 (owner, 5 Dec): accurate sounds, a varied nasal round, « Trouve le mot, X », variety ---------- */
+const voicePlan = Object.fromEntries(read('./voice-plan.json').clips.map(c => [c.key, c.text]));
+const wordPlan = read('../../audio/parcours-mots-guillaume/plan.json');
+/** The text of a clip: what Guillaume says (the captions, the voice plan, or the recorded word's own plan). */
+const said = k => content.captions[k] ?? voicePlan[k] ?? wordPlan[k]?.text ?? null;
+const LEVELS = [10, 30, 60, 100, Infinity];
+const nasal = listOf(data, 'nasales');
+const itemOf = (l, st) => [...l.items, ...(l.words || [])].find(x => (x.id ?? x.t) === st.options.find(o => o.id === st.answer).item);
+const SPELL = g => [...g].join(', ');
+
+test('round 2 audit: what she hears is what the right card shows, for every item of every list', () => {
+  for (const l of data.lists) for (const it of l.items) {
+    const chain = it.sound || [data.mot, 200, it.a];
+    for (const k of chain.filter(x => typeof x === 'string')) assert.ok(said(k) || /^P:robin:/.test(k), `${l.id} ${it.id ?? it.t}: ${k} has no text`);
+    if (l.kind === 'word') { assert.equal(said(it.a).toLowerCase(), it.t.toLowerCase(), `${l.id}: the clip of « ${it.t} » says « ${said(it.a)} »`); continue; }
+    if (l.kind === 'syllable') { assert.equal(said(it.sound[0]), `Où est le son, ${it.g} ?`); continue; }
+    // « Comme dans… » + the example word, whose clip says that word, which holds the letter (or spelling) of the card
+    assert.equal(said(it.sound.at(-1)).toLowerCase(), it.word, `${it.id}: example clip`);
+    assert.ok(it.word.includes(it.g), `${it.id}: « ${it.word} » has no « ${it.g} »`);
+    if (l.kind === 'nasal') {
+      // the line names the sound of the card, and spells a second spelling of it: never « le son, an » for an « en » card
+      const line = said(it.sound[0]), sound = { on: 'on', an: 'an', in: 'in' }[it.fam];
+      if (it.g === 'un') assert.equal(line, 'Cherche bien le son, un !');
+      else if (it.g === sound) assert.equal(line, `Cherche bien le son, ${sound} !`);
+      else assert.equal(line, `Cherche bien le son, ${sound}, écrit, ${SPELL(it.g)} !`);
+    } else if (!['c', 'g', 'h'].includes(it.g)) assert.equal(said(it.sound[0]), `Trouve la lettre, ${l.id === 'consonnes' ? it.g.toUpperCase() : it.g} !`);
+  }
+  // the nasal words: their clip says the word, which holds its spelling and no other nasal sound
+  for (const w of nasal.words) {
+    assert.equal(said(w.a).toLowerCase(), w.t, `${w.t}: clip says « ${said(w.a)} »`);
+    assert.ok(w.t.includes(w.g === 'un' ? 'un' : w.g));
+    assert.equal(new Set(w.ph.split(' ').filter(p => /~$/.test(p))).size, 1, `${w.t}: one nasal sound`);
+  }
+  for (const f of NASAL_FAMS) assert.equal(said(nasal.hear[f]), `Où entends-tu le son, ${f} ?`);
+  // two words left out of the nasal examples: their recordings were heard with another vowel (re-listen first)
+  assert.ok(!nasal.items.some(x => ['ange', 'parfum'].includes(x.word)));
+});
+
+test('round 2: every nasal question shows one card per sound, and says the target\'s own sound', () => {
+  for (const reached of LEVELS) for (const seed of SEEDS) {
+    const s = buildTraining(data, 'nasales', { seed, reached });
+    assert.equal(s.steps.length, 20);
+    s.steps.forEach((st, i) => {
+      const it = itemOf(nasal, st), opts = st.options.map(o => [...nasal.items, ...nasal.words].find(x => (x.id ?? x.t) === o.item));
+      assert.equal(new Set(opts.map(x => x.fam)).size, 3, `${seed} ${st.id}: one card per sound`);
+      assert.deepEqual(questionProblems(nasal, st), []);
+      if (st.q === 'son') { assert.equal(st.answer, it.g); assert.deepEqual(st.sound, it.sound); }
+      else if (st.q === 'mot') { assert.deepEqual(st.sound, [data.mot, 200, it.a]); assert.ok(st.options.every(o => o.label && !o.pic)); }
+      else { assert.equal(st.q, 'entends'); assert.deepEqual(st.sound, [nasal.hear[it.fam]]); assert.ok(st.options.every(o => o.pic && o.caption)); assert.equal(new Set(st.options.map(o => o.pic)).size, 3); }
+      if (i) assert.notEqual(itemOf(nasal, s.steps[i - 1]).fam, it.fam, `${seed}: the same sound twice in a row`);
+    });
+  }
+});
+
+test('round 2: a nasal round is balanced: each sound about a third, ein and un rare, three kinds of question', () => {
+  for (const reached of [100, Infinity]) {
+    const fam = {}, g = {}, q = {};
+    let n = 0;
+    for (let seed = 1; seed <= 300; seed++) {
+      const s = buildTraining(data, 'nasales', { seed, reached });
+      const per = {};
+      for (const st of s.steps) {
+        const it = itemOf(nasal, st); n++;
+        fam[it.fam] = (fam[it.fam] || 0) + 1; g[it.g] = (g[it.g] || 0) + 1; q[st.q] = (q[st.q] || 0) + 1;
+        if (st.q === 'son') per[st.answer] = (per[st.answer] || 0) + 1;
+      }
+      assert.ok(Object.values(per).every(c => c <= 2), `seed ${seed}: a spelling asked more than twice`);
+      assert.ok(new Set(s.steps.map(x => x.q)).size >= 2);
+    }
+    for (const f of NASAL_FAMS) assert.ok(fam[f] / n > 0.27 && fam[f] / n < 0.4, `${reached}: ${f} ${fam[f] / n}`);
+    assert.ok(((g.ein || 0) + (g.un || 0)) / n < 0.06, `ein + un ${((g.ein || 0) + (g.un || 0)) / n}`);
+    assert.ok((g.on + g.an + g.en + g.in) / n > 0.85, 'the common spellings make the round');
+    assert.ok(q.son / n > 0.25 && q.mot / n > 0.2 && q.entends / n > 0.15, JSON.stringify(q));
+  }
+  // until « Où entends-tu le son… » is recorded, the round is « Cherche bien le son » + « Trouve le mot »
+  const usable = k => !Object.values(nasal.hear).includes(k);
+  for (const seed of SEEDS) { const s = buildTraining(data, 'nasales', { seed, usable }); assert.equal(s.steps.length, 20); assert.ok(s.steps.every(st => st.q !== 'entends')); }
+  // a spelled line not recorded yet: that spelling waits (« le son, an » never stands for an « en » card)
+  const noSpelled = k => !['PE:N:en', 'PE:N:ain', 'PE:N:ein'].includes(k);
+  for (const seed of SEEDS) for (const st of buildTraining(data, 'nasales', { seed, usable: noSpelled }).steps) if (st.q === 'son') assert.ok(['on', 'an', 'in', 'un'].includes(st.answer));
+});
+
+test('round 2: « Trouve le mot, X » doors: three written words, clearly different, a plausible length', () => {
+  assert.equal(letterDistance('papa', 'pipi'), 2); assert.equal(letterDistance('chat', 'chats'), 1); assert.equal(letterDistance('été', 'ete'), 2);
+  for (const l of data.lists.filter(x => x.kind === 'word')) for (const reached of LEVELS) for (const seed of SEEDS.slice(0, 30)) {
+    for (const st of buildTraining(data, l.id, { seed, reached }).steps) {
+      const ws = st.options.map(o => o.label);
+      for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) assert.ok(letterDistance(ws[i], ws[j]) >= 2, `${l.id}: ${ws}`);
+      const t = st.options.find(o => o.id === st.answer).label.length;
+      assert.ok(ws.every(w => Math.abs(w.length - t) <= 3), `${l.id}: ${ws} (target ${t} letters)`);
+    }
+  }
+});
+
+test('round 2: variety of every list at M10, M30, M60, M100 and the test mode (200 rounds each)', () => {
+  for (const l of data.lists) for (const reached of LEVELS) {
+    let worst = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      const s = buildTraining(data, l.id, { seed, reached });
+      const t = s.steps.map(st => (l.kind === 'nasal' && st.q !== 'son' ? 'w:' : '') + st.answer);
+      t.forEach((x, i) => { if (i) assert.notEqual(x, t[i - 1], `${l.id} @${reached} seed ${seed}: ${x} twice in a row`); });
+      const c = {}; t.forEach(x => { c[x] = (c[x] || 0) + 1; });
+      worst = Math.max(worst, ...Object.values(c));
+      const groups = new Set(l.items.map(x => x.g ?? x.t)).size;
+      // never more than twice, unless the list has fewer than ten targets (seven vowels: three times)
+      assert.ok(Math.max(...Object.values(c)) <= Math.max(2, Math.ceil(20 / groups)), `${l.id} @${reached}: ${JSON.stringify(c)}`);
+      if (groups >= 10 && l.kind !== 'nasal') assert.ok(Object.keys(c).length >= 10, `${l.id} @${reached}: only ${Object.keys(c).length} targets`);
+    }
+  }
+});
+
+test('round 2: the opening line keeps its recorded text (a changed text would close every list until a new take)', () => {
+  const texts = read('../../audio/parcours/texts.json');
+  assert.equal(content.captions[data.opening], texts[data.opening], 'PE:i:open as recorded');
+  for (const k of [data.opening, data.mot, 'PE:i:comme']) assert.equal(content.captions[k], texts[k], k);
+  assert.equal(content.captions[data.lines.ouverture], 'En route vers les trésors ! Écoute bien, et choisis la bonne réponse.');
 });

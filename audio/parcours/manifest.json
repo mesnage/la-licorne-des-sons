@@ -4312,7 +4312,7 @@
  "PE:i:menu": "parcours/2c569924ee6ccb5d430b.mp3",
  "PE:i:mot": "parcours/20163af904f9e08d7f13.mp3",
  "RW:bobo": "parcours/391fa6233792efa83a5e.mp3",
- "PE:i:open": "parcours/71741e4ef7837982dd45.mp3",
+ "PE:i:open": "parcours/a174936a6fbda4c6b039.mp3",
  "PI:fable_recap": "parcours/bf992a15bdb4567c9e10.mp3",
  "RW:caca": "parcours/fa605a3401fb0fc6661c.mp3",
  "RW:dodu": "parcours/80998b7c0e9a36fb34ef.mp3",
@@ -4581,5 +4581,12 @@
  "PE:i:refuge": "parcours/e14af90f48c58223b0a6.mp3",
  "PE:i:retour-debut": "parcours/20c9d07618a06c7ddae1.mp3",
  "PE:i:retour-refuge": "parcours/94831217f339299a9246.mp3",
- "PE:i:roue-menu": "parcours/027e6ca54212bb284bbf.mp3"
+ "PE:i:roue-menu": "parcours/027e6ca54212bb284bbf.mp3",
+ "PE:N:en": "parcours/d01cfc23146a87425e1b.mp3",
+ "PE:N:ein": "parcours/884b8f794e46f6fcfd77.mp3",
+ "PE:N:ain": "parcours/c0f5c5fac58acb8c04d5.mp3",
+ "PE:N:ou-an": "parcours/4f3efc5761228108a746.mp3",
+ "PE:N:ou-in": "parcours/7773463b03a681824fad.mp3",
+ "PE:N:ou-on": "parcours/b8bdfc9152af1ea627a8.mp3",
+ "PE:i:ouverture": "parcours/1c76c395fd0d8d0919fd.mp3"
 }

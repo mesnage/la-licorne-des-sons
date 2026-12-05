@@ -17,7 +17,9 @@ as in the live game (letter, then « w:<word> »). Words are said alone (their v
 
 # ---------- the lines of the activity (PE: = parcours entraînement; recorded by voice_build.py) ----------
 LINES = {
-    'open': 'En route vers les trésors ! Écoute bien, et choisis la bonne réponse.',
+    # its recorded text: changing it would make the clip out of date and close every list until a new take (round 2:
+    # the new name's opening is the optional « ouverture » line below, said instead once recorded)
+    'open': 'On s’entraîne ! Écoute bien, et choisis la bonne réponse.',
     'comme': 'Comme dans…',
     'mot': 'Trouve le mot…',
 }
@@ -26,6 +28,7 @@ LINES = {
 # plays before they are. Key = 'PE:i:' + name.
 ROUE_LINES = {
     'roue-menu': 'La roue des trésors ! Choisis ton jeu.',                      # the list screen opens
+    'ouverture': 'En route vers les trésors ! Écoute bien, et choisis la bonne réponse.',  # a round opens (else « open »)
     'refuge': 'Le refuge ! Tes cinq cristaux sont bien gardés.',                # 5 crystals in a world (online: « Refuge atteint ! »)
     'retour-refuge': 'Oups ! On retourne au refuge. Tes cristaux sont gardés.',  # a mistake after the refuge
     'retour-debut': 'Oups ! On retourne au début de ce monde. On réessaie !',    # a mistake before it
@@ -80,17 +83,38 @@ MANUAL_PH = {'pied': 'p j e', 'riz': 'R i'}
 
 # ---------- Voyelles nasales: grapheme -> (family, example words with no other nasal) ----------
 # on | an = en | in = ain = ein = un (the main game's families: two spellings of one sound never meet on the doors)
+# Owner, 5 Dec (« roue » round 2): the same ein/un sound kept coming back, and some lines did not match the card. A
+# round now balances the three sounds (on, an, in), draws a spelling inside its sound by its weight (`NASAL_WEIGHT`:
+# the common on, an, en, in; ain rarely; ein and un very rarely) and mixes three questions (training.js buildNasal).
+# Examples left out (their recording was heard with another vowel by the speech check and sounds closer to another
+# nasal: re-listen before using them): ange (« Onge »), parfum (RW:parfum « Parfait »).
 NASALS = {
-    'on': ('on', ['mouton', 'ballon', 'bonbon', 'cochon', 'citron', 'savon']),
-    'an': ('an', ['panda', 'gant', 'ange', 'orange']),
+    'on': ('on', ['mouton', 'ballon', 'bonbon', 'cochon', 'citron', 'savon', 'violon', 'melon', 'dragon']),
+    'an': ('an', ['panda', 'gant', 'orange']),
     'en': ('an', ['dent', 'vent', 'tente', 'serpent', 'ventre']),
-    'in': ('in', ['lapin', 'sapin', 'raisin', 'jardin', 'patin']),
+    'in': ('in', ['lapin', 'sapin', 'raisin', 'jardin', 'patin', 'lutin', 'moulin']),
     'ain': ('in', ['pain', 'main', 'train', 'bain']),
     'ein': ('in', ['ceinture', 'peinture', 'plein']),
-    'un': ('in', ['lundi', 'brun', 'parfum']),   # r2: chacun / aucun cannot be shown; parfum can
+    'un': ('in', ['lundi', 'brun']),
 }
-# what the sentence says for each spelling (« Cherche bien le son, an ! »: CLAUDE.md, « Trouve le son, an » renders badly)
-NASAL_SAY = {'on': 'on', 'an': 'an', 'en': 'an', 'in': 'in', 'ain': 'in', 'ein': 'in', 'un': 'un'}
+# a spelling's weight inside its sound (each sound weighs the same in a round): common spellings first
+NASAL_WEIGHT = {'on': 1, 'an': 0.6, 'en': 0.4, 'in': 0.62, 'ain': 0.24, 'ein': 0.07, 'un': 0.07}
+# what the sentence says for each spelling (« Cherche bien le son, an ! »: CLAUDE.md, « Trouve le son, an » renders
+# badly). The card shows exactly what is said: a second spelling of a sound is spelled out (CLAUDE.md rule 2: complex
+# graphemes are spelled), never « le son, an » for an « en » card. Key = 'PE:N:' + key.
+NASAL_LINE = {
+    'on': ('on', 'Cherche bien le son, on !'),
+    'an': ('an', 'Cherche bien le son, an !'),
+    'en': ('en', 'Cherche bien le son, an, écrit, e, n !'),
+    'in': ('in', 'Cherche bien le son, in !'),
+    'ain': ('ain', 'Cherche bien le son, in, écrit, a, i, n !'),
+    'ein': ('ein', 'Cherche bien le son, in, écrit, e, i, n !'),
+    'un': ('un', 'Cherche bien le son, un !'),
+}
+# « Où entends-tu le son, on ? »: three pictures, one word per sound (key 'PE:N:ou-' + sound)
+NASAL_HEAR = {'on': 'Où entends-tu le son, on ?', 'an': 'Où entends-tu le son, an ?', 'in': 'Où entends-tu le son, in ?'}
+# a round of twenty (with the three kinds of question, or two until the « Où entends-tu » lines are recorded)
+NASAL_MIX = {'son': 9, 'mot': 6, 'entends': 5}
 
 # segment.py cannot read these two: the mission from which they count as readable (like « nez », ez_final)
 MANUAL_DAY = {'pied': 82, 'riz': 82}

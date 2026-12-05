@@ -4312,7 +4312,7 @@
 "PE:i:menu": "Choisis ton entraînement !",
 "PE:i:mot": "Trouve le mot…",
 "RW:bobo": "bobo",
-"PE:i:open": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
+"PE:i:open": "On s’entraîne ! Écoute bien, et choisis la bonne réponse.",
 "PI:fable_recap": "Tu te souviens de l'histoire ? Écoute ce qui s'est passé la dernière fois.",
 "RW:caca": "caca",
 "RW:dodu": "dodu",
@@ -4581,5 +4581,12 @@
 "PE:i:refuge": "Le refuge ! Tes cinq cristaux sont bien gardés.",
 "PE:i:retour-debut": "Oups ! On retourne au début de ce monde. On réessaie !",
 "PE:i:retour-refuge": "Oups ! On retourne au refuge. Tes cristaux sont gardés.",
-"PE:i:roue-menu": "La roue des trésors ! Choisis ton jeu."
+"PE:i:roue-menu": "La roue des trésors ! Choisis ton jeu.",
+"PE:N:en": "Cherche bien le son, an, écrit, e, n !",
+"PE:N:ein": "Cherche bien le son, in, écrit, e, i, n !",
+"PE:N:ain": "Cherche bien le son, in, écrit, a, i, n !",
+"PE:N:ou-an": "Où entends-tu le son, an ?",
+"PE:N:ou-in": "Où entends-tu le son, in ?",
+"PE:N:ou-on": "Où entends-tu le son, on ?",
+"PE:i:ouverture": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse."
 }

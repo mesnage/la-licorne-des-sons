@@ -281,3 +281,5 @@ body.curriculum.painted-game::before{background:radial-gradient(90% 26% at 50% 1
 
 /* Performance pass 19: a blurred backdrop over the animated scene is re-blurred every frame on iOS. */
 .painted-game .world-name,.painted-game .adventure-question,.painted-game .adventure-hud{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* a new world fades in: the signs glide from the old doors to the new ones (door-signs.js glide) */
+.painted-game.road-glide [data-road-door]{transition:left .45s ease-out,top .45s ease-out,width .45s ease-out,height .45s ease-out,transform .12s}

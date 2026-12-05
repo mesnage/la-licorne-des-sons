@@ -9,7 +9,7 @@ import { JUNGLE_PALETTE, paintJungle } from './jungle.js?v=review-16';
 import { FOREST_PALETTE, paintForest } from './forest.js?v=review-16';
 import { createJourney } from './journey.js?v=review-16';
 import { createScenery } from './scenery.js?v=monde-21';
-import { createCrossroads } from './crossroads.js?v=monde-21';
+import { createCrossroads } from './crossroads.js?v=roue-2';
 import { createBeats, reactionFor } from './gags.js?v=monde-21';
 import { createLanterns } from './lanterns.js?v=monde-21';
 
@@ -465,10 +465,13 @@ function pumpBakes(){
   const job=bakeQueue.shift();if(!job)return;
   pendingBakes.delete(job.key);
   if(destroyed||scenerySuspended){job.resolve(false);}else{job.paint();job.resolve(true);}
-  if(bakeQueue.length)scheduleBake();
+  if(bakeQueue.length)scheduleBake();else hurry=false;
 }
+// roue round 2: a scene preparing (hidden) to replace the one on screen bakes one tile per task between frames
+// (`hurry`), not one per idle period: idle periods are rare while the other world is moving
+let hurry=false;
 function scheduleBake(){if(bakeHandle!==null)return;
-  bakeHandle=window.requestIdleCallback?window.requestIdleCallback(pumpBakes,{timeout:100}):window.setTimeout(pumpBakes,0);
+  bakeHandle=window.requestIdleCallback&&!hurry?window.requestIdleCallback(pumpBakes,{timeout:100}):window.setTimeout(pumpBakes,0);
 }
 function queueTile(L,i){
   const key=layers.indexOf(L)+':'+i;
@@ -514,6 +517,20 @@ function releaseScenery(){
   scenerySuspended=true;
   for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();
   for(const L of layers){if(L.tiles)dropTiles(L);for(const s of L.sprites??[]){releaseCanvas(s.n);s.n=null;}}
+}
+/* Roue round 2 (smooth world changes): the scene being replaced keeps what is on screen and stays alive (Paillette,
+ * the animals, the doors keep moving) while the next world builds; it bakes nothing more and lets go of every tile
+ * and plant off screen, so two worlds never hold their whole scenery at once. It never wakes up again. */
+let retired=false,liveFrames=0,questionViewTimer=0;
+function retire(on=true){
+  if(!on){if(retired){retired=false;scenerySuspended=false;syncTiles(99);}return;}
+  retired=true;scenerySuspended=true;
+  for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();
+  for(const L of layers){
+    const sx=cam*(L.f??1),lo=sx-40,hi=sx+VW+40;
+    if(L.tiles)for(const [i,c] of L.tiles)if((i+1)*TILE<lo||i*TILE>hi){releaseCanvas(c);L.tiles.delete(i);}
+    for(const s of L.sprites??[])if(s.n&&(s.x+s.w<lo||s.x>hi)){releaseCanvas(s.n);s.n=null;}
+  }
 }
 function syncTiles(prefetch,camera=cam,immediate=true){
   let spare=prefetch;const jobs=[];if(scenerySuspended)return jobs;
@@ -663,6 +680,7 @@ let fN=0,fT=0,forkWait=0,forkTick=false;
 
 function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.min(.05,elapsed);last=now;const workStart=performance.now();
   if(paused){requestAnimationFrame(frame);return;}
+  liveFrames++;
   if(fork?.visible&&!journey.state().moving){forkWait+=dt;if(fork.state().decided||(forkTick=!forkTick)){fork.update(Math.min(.05,forkWait));forkWait=0;}layoutListener?.();requestAnimationFrame(frame);return;}
   for(const job of [...scheduled]){job.left-=dt;if(job.left<=0){scheduled.splice(scheduled.indexOf(job),1);job.fn();}}
   T+=reduced?0:dt;
@@ -730,7 +748,7 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   if(perf&&T>2){metrics.frames++;if(elapsed>.025)metrics.slowFrames++;const work=performance.now()-workStart;metrics.workMs+=work;metrics.maxWorkMs=Math.max(metrics.maxWorkMs,work);if(metrics.frames%60===0)document.body.dataset.performance=JSON.stringify(metrics);}
   requestAnimationFrame(frame);}
 function setPaused(value){
-  if(!value&&scenerySuspended){scenerySuspended=false;syncTiles(99);}
+  if(!value&&scenerySuspended&&!retired){scenerySuspended=false;syncTiles(99);}
   paused=value;journey.setPaused(value);document.body.dataset.paused=String(value);document.body.classList.toggle('paused',paused);
   $('pause').textContent=paused?'Reprendre':'Pause';$('pause').setAttribute('aria-pressed',String(paused));
   if(paused)hush();else ask();if(wind)wind.gain.value=soundOn&&!paused?.05:0;
@@ -752,7 +770,9 @@ if(embedded){
   window.meadowScene={
     setLayoutListener(fn){layoutListener=fn;},
     // Questions open the crossroads view; the walking view keeps its own framing throughout.
-    setRoadChoices(count,instant=false){document.body.classList.toggle('question-view',count>0);if(count){fork.show(count,instant);void preparePath(journey.positionAt(Math.min(journeyTotal,journeyCount+1)));}else fork.hide();},
+    // roue round 2: the walking scene hides (question-view) only once the crossroads has faded in over it (.34s);
+    // hiding it at once showed the bare sky for a few frames at every question
+    setRoadChoices(count,instant=false){clearTimeout(questionViewTimer);const on=document.body.classList.contains('question-view');if(count>0&&!on&&!instant&&!reduced)questionViewTimer=setTimeout(()=>{if(fork.visible)document.body.classList.add('question-view');},380);else document.body.classList.toggle('question-view',count>0);if(count){fork.show(count,instant);void preparePath(journey.positionAt(Math.min(journeyTotal,journeyCount+1)));}else fork.hide();},
     roadLayout(){return fork.layout();},
     setForkInsets(value){fork.setInsets(value);},
     chooseDoor(index,ok){fork.choose(index,ok);},
@@ -780,10 +800,14 @@ if(embedded){
     },
     /** A comic beat from gags.js; false under reduced motion (the host then only plays a giggle). */
     gag(id){return beats.start(id);},
-    reset(total,count=0){cancel();beats.clear();for(const p of posts)p.setup(0);postX=null;fork.lanterns(0,0);journey.reset(total,count);journeyTotal=journey.state().total;journeyCount=journey.state().count;uni.x=journey.state().x;castleX=journey.positionAt(journeyTotal);castleCanvas.style.transform=`translate(${castleX-CASTLE}px,${groundY(castleX+210)-groundY(CASTLE+210)}px)`;castleLight.setAttribute('transform',`translate(${castleX+210} ${groundY(castleX+210)-36})`);pal.x=uni.x-146;cam=Math.max(0,uni.x+170-VW/2);finaleT=count===total?0:-1;uni.hop=pal.hop=-1;uni.tilt=0;markJourney();syncTiles(99);for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);},
+    reset(total,count=0,lazy=false){cancel();beats.clear();for(const p of posts)p.setup(0);postX=null;fork.lanterns(0,0);journey.reset(total,count);journeyTotal=journey.state().total;journeyCount=journey.state().count;uni.x=journey.state().x;castleX=journey.positionAt(journeyTotal);castleCanvas.style.transform=`translate(${castleX-CASTLE}px,${groundY(castleX+210)-groundY(CASTLE+210)}px)`;castleLight.setAttribute('transform',`translate(${castleX+210} ${groundY(castleX+210)-36})`);pal.x=uni.x-146;cam=Math.max(0,uni.x+170-VW/2);finaleT=count===total?0:-1;uni.hop=pal.hop=-1;uni.tilt=0;markJourney();if(lazy)hurry=true;const jobs=syncTiles(99,cam,!lazy);if(!jobs.length)hurry=false;for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);return lazy?Promise.all(jobs):undefined;},
     async moveTo(count,options={}){cancel();const version=prepareVersion;finaleT=-1;await preparePath(journey.positionAt(count),true);if(destroyed||version!==prepareVersion)return false;const arrived=await journey.moveTo(count,options);if(version===prepareVersion)pinnedRange=null;return arrived;},
     cancel,
     releaseScenery,
+    retire,
+    /** Frames the scene has animated (walking view or crossroads; not while paused): automated checks of a world
+     * that keeps moving. Cheap: no DOM. */
+    clock(){return liveFrames;},
     setPaused(value){setPaused(value);},
     react(emotion){if(emotion==='proud'){uni.hop=reduced?-1:0;pal.hop=reduced?-1:0;cheerAnimals();}else uni.tilt=1;},
     state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,

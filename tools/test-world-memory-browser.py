@@ -30,6 +30,8 @@ with sync_playwright() as p:
     for theme in [1, 2, 3, 10, 5, 0, 6, 1]:
         assert page.evaluate('id => window.__adventure.setTheme(id)', theme)
         page.wait_for_function('id => window.__adventure.state().world.theme === id && window.__adventure.state().world.ready', arg=theme, timeout=60000)
+        # the new world builds hidden, then fades in over the old one, which goes once covered (roue round 2)
+        page.wait_for_function("document.querySelectorAll('iframe.painted-scene').length === 1", timeout=30000)
         seen.append(counters())
         assert page.locator('iframe.painted-scene').count() == 1
     documents = [c['documents'] for c in seen]

@@ -165,3 +165,16 @@
 }
 /* the drawn pictures of the lists (nid, roue: no emoji newer than Unicode 13.1) as big as the emoji beside them */
 .p-emoji svg.tr-pic{width:1.3em;height:1.3em;vertical-align:-.25em}
+/* round 2 (owner, 5 Dec): « Où entends-tu le son, on ? »: the picture and its word side by side on the door's sign,
+ * never wrapped, in the reading font; the size comes from --sign-n like every sign (app.js signSizes counts the word) */
+.painted-game [data-road-door].p-captioned{flex-wrap:nowrap!important;align-items:center!important;gap:0 .18em!important}
+.painted-game [data-road-door].p-captioned .p-emoji{font-size:1em;line-height:1}
+.painted-game [data-road-door].p-captioned .p-cap{font-family:var(--read);font-size:.78em;font-weight:700;color:inherit;line-height:1;white-space:nowrap}
+/* a phone held upright: the sign is too narrow for both; the picture alone, as big as the sign allows */
+@media (max-width:599px){.painted-game [data-road-door].p-captioned .p-cap{display:none}}
+.p-panel .p-choice.p-captioned .p-cap{font-family:var(--read);font-size:18px;font-weight:700;color:#35372f}
+/* « Trouve le mot… »: three written words always fit their cards in the panel (sideways phones, the opening before
+ * the doors): the longer the word, the smaller (--sign-n: letters, set by app.js offerDoors) */
+.p-panel .p-choice.p-big .p-label{white-space:nowrap;font-size:min(1em, calc((100vw - 72px) / 3 / (var(--sign-n, 1) * .62)))}
+@media (orientation:landscape) and (max-height:550px){.p-panel .p-choice.p-big .p-label{font-size:min(1em, calc((58vw - 64px) / 3 / (var(--sign-n, 1) * .62)))}}
+@media (min-width:900px){.p-panel .p-choice.p-big .p-label{font-size:min(1em, calc(450px / 3 / (var(--sign-n, 1) * .62)))}}

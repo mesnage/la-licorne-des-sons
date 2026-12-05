@@ -22,6 +22,9 @@ ap.add_argument('--url', default=None)
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 ap.add_argument('--shots', default='/tmp/parcours-training')
 ap.add_argument('--sizes', default='390x844,844x390,1024x768')
+ap.add_argument('--real-sizes', default='1024x768', help='sizes where all eight lists are played at real speed with the real recordings (with --url)')
+ap.add_argument('--only', default='', help='comma list of parts to run: lists, real-speed, roue, real (default: all)')
+ap.add_argument('--silent', action='store_true', help='answer every MP3 with silence even with --url (the default with --url: the real recordings)')
 args = ap.parse_args()
 os.makedirs(args.shots, exist_ok=True)
 HOST = 'http://game.test/'
@@ -33,7 +36,10 @@ TYPES = {'.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'applicat
 
 def route(r):
     path = urllib.parse.unquote(urllib.parse.urlparse(r.request.url).path)
-    if path.endswith('.mp3'):
+    # with --url the real recordings are played; a recording that is not in this clone (only the round's own were
+    # extracted here) is silence, as without --url
+    local = os.path.normpath(os.path.join(ROOT, path.lstrip('/')))
+    if path.endswith('.mp3') and (not args.url or args.silent or not os.path.isfile(local)):
         return r.fulfill(status=200, body=SILENT, headers={'Content-Type': 'audio/mpeg'})
     if args.url:
         return r.continue_()
@@ -45,6 +51,10 @@ def route(r):
 
 
 P = 'window.__parcours'
+# every recording the page decodes (real audio): how many, and how many failed
+DECODE = """window.__decoded = 0; window.__undecoded = [];
+(() => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const d = C.prototype.decodeAudioData;
+  C.prototype.decodeAudioData = function (buf, ok, ko) { return d.call(this, buf).then(b => { window.__decoded++; ok && ok(b); return b; }, e => { window.__undecoded.push(String(e)); ko && ko(e); throw e; }); }; })();"""
 SMALL = """(()=>{const out=[];for(const b of document.querySelectorAll('#screenTraining button, #screenHome .p-foot-btn')){const r=b.getBoundingClientRect();
  if(!r.width||b.closest('[hidden]')) continue; if(r.width<44||r.height<44) out.push((b.dataset.list||b.id||b.className)+' '+Math.round(r.width)+'x'+Math.round(r.height));} return out;})()"""
 problems, report = [], {}
@@ -79,7 +89,7 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
     hud = pg.evaluate("() => ({ gems: document.querySelectorAll('#mStops .tr-gems .gem').length, refuge: [...document.querySelectorAll('#mStops .tr-gems .gem')].findIndex(g => g.classList.contains('refuge')), worlds: document.querySelectorAll('#mStops .tr-worlds i').length, btn: !document.querySelector('#btnWorld').hidden })")
     if hud != {'gems': 10, 'refuge': 4, 'worlds': 2, 'btn': True}:
         fail(f'{tag} {lid}: HUD {hud}')
-    n, shots, wrong_done = 0, set(), False
+    n, shots, wrong_done, said_ok, kinds = 0, set(), False, set(), []
     for _ in range(400):
         scr = pg.evaluate('document.body.dataset.pscreen')
         if scr == 'screenEnd':
@@ -88,21 +98,30 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
         if not ready:
             pg.wait_for_timeout(120)
             continue
-        st = pg.evaluate(f"() => {{ const s = {P}.step(); return {{ id: s.id, fmt: s.fmt, answer: s.answer }}; }}")
-        if st['fmt'] not in shots:
-            shots.add(st['fmt'])
+        st = pg.evaluate(f"() => {{ const s = {P}.step(); return {{ id: s.id, fmt: s.fmt, q: s.q || s.fmt, answer: s.answer, sound: s.sound.filter(k => typeof k === 'string'), heard: window.__heard ? window.__heard.slice(-12) : null }}; }}")
+        # round 2: the question said is the target's own clip chain (« Cherche bien le son, on ! Comme dans… mouton »)
+        if st['id'] not in said_ok:
+            said_ok.add(st['id'])
+            h = st['heard']
+            if h is not None and not any(h[i:i + len(st['sound'])] == st['sound'] for i in range(len(h))):
+                fail(f'{tag} {lid} {st["id"]}: heard {h[-5:]} for {st["sound"]}')
+            kinds.append(st['q'])
+        if st['fmt'] != 'F1':
+            fail(f'{tag} {lid}: a {st["fmt"]} question (only « Trouve… » with three cards)')
+        if st['q'] not in shots:
+            shots.add(st['q'])
             pg.wait_for_timeout(250)
-            pg.screenshot(path=f"{args.shots}/{tag}-{lid}-{st['fmt']}.png")
+            pg.screenshot(path=f"{args.shots}/{tag}-{lid}-{st['q']}.png")
             over = pg.evaluate('document.documentElement.scrollWidth - innerWidth')
             if over > 1:
-                fail(f'{tag} {lid} {st["fmt"]}: {over}px horizontal overflow')
+                fail(f'{tag} {lid} {st["q"]}: {over}px horizontal overflow')
         if wrong_first and not wrong_done:
             wrong_done = True
             pg.evaluate(f'() => {P}.wrong()')
             pg.wait_for_timeout(900)
             pg.screenshot(path=f'{args.shots}/{tag}-{lid}-wrong.png')
             continue
-        if real_taps and st['fmt'] in ('F1', 'F4'):
+        if real_taps:
             # a real tap on the right door (or card) the child would touch
             loc = pg.locator(f'[data-id="{st["answer"]}"]').first
             try:
@@ -115,6 +134,8 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
         n += 1
         pg.wait_for_function(f"() => !{P}.run || {P}.step()?.id !== '{st['id']}' || document.body.dataset.pscreen === 'screenEnd'", timeout=15000)
     wait_screen(pg, 'screenEnd')
+    if lid == 'nasales' and len(set(kinds)) < 2:
+        fail(f'{tag} nasales: one kind of question only {set(kinds)}')
     pg.wait_for_timeout(600)
     pg.screenshot(path=f'{args.shots}/{tag}-{lid}-end.png')
     end = pg.evaluate("""() => { const v = s => { const n = document.querySelector(s); return !!n && !n.hidden && n.getBoundingClientRect().width > 0; };
@@ -142,6 +163,7 @@ def roue(b, size):
     ctx = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, is_mobile=W < 900, has_touch=True, reduced_motion='reduce' if reduced else 'no-preference')
     ctx.route('**/*', route)
     ctx.add_init_script("window.__tts = 0; if (window.speechSynthesis) speechSynthesis.speak = () => { window.__tts++ }; window.__heard = [];")
+    ctx.add_init_script(DECODE)
     pg = ctx.new_page()
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)))
@@ -256,14 +278,40 @@ def roue(b, size):
     pg.wait_for_function(f"() => !document.querySelector('#worldDialog').open && !{P}.paused")
     if snap()['step'] != s12['step']:
         fail(f'{tag}: the pause\'s picker changed the question')
-    right(8)
+    # round 2: a double tap on the right door counts once (one step, one crystal)
+    roue_ready(pg)
+    st = pg.evaluate(f'() => ({{ i: {P}.round().index, answer: {P}.step().answer }})')
+    pg.locator(f'[data-id="{st["answer"]}"]').first.dblclick()
+    pg.wait_for_function(f"() => {P}.round().index !== {st['i']}", timeout=60000)
+    roue_ready(pg)
+    if pg.evaluate(f'() => {P}.round().index') != st['i'] + 1:
+        fail(f'{tag}: a double tap moved {pg.evaluate(f"() => {P}.round().index") - st["i"]} steps')
+    right(2)
+    # the picker again, twice more in the second world: the round, the question and the crystals stay
+    for hab in ('moon', 'forest'):
+        roue_ready(pg)
+        before_pick = snap()
+        pg.locator('#btnWorld').click()
+        pg.wait_for_function("() => document.querySelector('#worldDialog').open")
+        pg.locator(f'.p-world-option[data-habitat="{hab}"]').click()
+        pg.wait_for_function(f"() => {P}.round().scene === '{hab}'", timeout=20000)
+        roue_ready(pg)
+        pg.wait_for_timeout(700)
+        pg.screenshot(path=f'{args.shots}/{tag}-{hab}.png')
+        after_pick = snap()
+        if after_pick['step'] != before_pick['step'] or after_pick['r']['index'] != before_pick['r']['index'] or after_pick['lit'] != before_pick['lit']:
+            fail(f'{tag}: the picker ({hab}) changed the round {before_pick} → {after_pick}')
+        if pg.evaluate("() => document.querySelectorAll('#pWorld iframe').length") != 1:
+            fail(f'{tag}: more than one scene left after choosing {hab}')
+        right(1)
+    right(3)
     wait_screen(pg, 'screenEnd')
     pg.wait_for_timeout(1500)
     pg.screenshot(path=f'{args.shots}/{tag}-end.png')
     end = pg.evaluate("""() => { const v = s => { const n = document.querySelector(s); return !!n && !n.hidden && n.getBoundingClientRect().width > 0; };
       return { spin: v('#endSpin'), next: v('#endNext'), other: v('#trOther'), house: v('#endHouse'), gems: document.querySelectorAll('#endCrystals .p-end-gem').length,
         habitat: document.querySelector('#screenEnd').dataset.habitat }; }""")
-    if end != {'spin': True, 'next': False, 'other': False, 'house': False, 'gems': 20, 'habitat': 'peluches'}:
+    if end != {'spin': True, 'next': False, 'other': False, 'house': False, 'gems': 20, 'habitat': 'forest'}:
         fail(f'{tag}: the ending with a spin {end}')
     pg.locator('#endSpin').click()
     pg.wait_for_function("() => !document.querySelector('#wheelClose').hidden", timeout=15000)
@@ -289,20 +337,162 @@ def roue(b, size):
     wait_screen(pg, 'screenMission')
     roue_ready(pg)
     again = pg.evaluate(f'() => {P}.round()')
-    if again['index'] != 0 or again['habitat'] != 'peluches':
+    if again['index'] != 0 or again['habitat'] != 'forest':
         fail(f'{tag}: « Encore » {again}')
     heard = pg.evaluate('() => window.__heard')
     if pg.evaluate('window.__tts'):
         fail(f'{tag}: device speech used')
-    report[tag] = {'portal': s10['r']['habitat'], 'prize': rw['counts'], 'heard': len(heard), 'adventure': pg.evaluate("() => localStorage.getItem('licorne.adventure.v1')")}
+    dec = pg.evaluate('() => ({ ok: window.__decoded, ko: window.__undecoded, nosound: window.__parcours.noSound })')
+    if args.url and not args.silent and (dec['ok'] < 20 or dec['ko'] or dec['nosound']):
+        fail(f'{tag}: real recordings {dec}')
+    report[tag] = {'decoded': dec['ok'],'portal': s10['r']['habitat'], 'prize': rw['counts'], 'heard': len(heard), 'adventure': pg.evaluate("() => localStorage.getItem('licorne.adventure.v1')")}
     if errors:
         fail(f'{tag}: page errors {errors[:5]}')
     ctx.close()
 
 
+def real_speed(b):
+    # alpha r2 bugs 1, 2 and 4 at real speed on a tablet: 14.97 minutes already played today (limit 15), mission 21
+    # next, demo not seen yet; a round played; a round left in the middle; a round left during its final praise
+    ctx = b.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
+    ctx.route('**/*', route)
+    ctx.add_init_script("window.__heard = [];")
+    pg = ctx.new_page()
+    errors = []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.goto(URL + '?debug&voiced', wait_until='domcontentloaded')
+    pg.evaluate('() => localStorage.clear()')
+    pg.reload(wait_until='domcontentloaded')
+    pg.wait_for_selector('#setupStart:visible', timeout=30000)
+    pg.locator('#setupStart').click()
+    wait_screen(pg, 'screenHome')
+    pg.evaluate(f"""() => {P}.store.update(p => {{ for (let d = 1; d <= 20; d++) p.done[d] = {{ at: Date.now() - 864e5 * (30 - d), firstOk: 4, scored: 5 }};
+      p.welcomed = true; p.demoDone = false; p.settings.limit = 15; p.minutes[{P}.dayKey ? {P}.dayKey() : new Date().toISOString().slice(0, 10)] = 0; }})""")
+    pg.evaluate(f"""() => {{ const d = new Date(), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      {P}.store.update(p => {{ p.minutes = {{ [k]: 14.97 }}; }}); }}""")
+    before = path_state(pg)
+    pg.evaluate("() => document.querySelector('[data-home]').click()")
+    pg.locator('#btnTraining').click()
+    wait_screen(pg, 'screenTraining')
+    pg.wait_for_selector('.tr-card')
+    pg.screenshot(path=f'{args.shots}/real-lists-m20.png')
+    # a round left in the middle (pause → house): nothing kept
+    pg.locator('.tr-card[data-list="mots-1"]').click()
+    wait_screen(pg, 'screenMission')
+    pg.wait_for_function(f"{P}.run && !{P}.run.walking && document.querySelector('#pChoices').children.length > 0", timeout=20000)
+    demo = pg.evaluate("() => !!document.querySelector('.p-demo')")
+    for _ in range(4):
+        st = pg.evaluate(f"() => {P}.step().id")
+        pg.evaluate(f'() => {P}.correct()')
+        pg.wait_for_function(f"() => {P}.step()?.id !== '{st}' && !{P}.run.walking && !{P}.run.locked", timeout=20000)
+    pg.evaluate("() => document.querySelector('#btnPause').click()")
+    pg.wait_for_timeout(300)
+    pg.locator('#pauseQuit').click()
+    wait_screen(pg, 'screenHome')
+    mid = pg.evaluate(f"() => ({{ training: {P}.store.profile.training, resting: {P}.store.resting(), minutes: {P}.store.minutesToday() }})")
+    # a round whose last answer is given, then the house during the praise: « Bravo ! » and the tracker counts it
+    pg.locator('#btnTraining').click()
+    wait_screen(pg, 'screenTraining')
+    pg.wait_for_selector('.tr-card')
+    pg.locator('.tr-card[data-list="voyelles"]').click()
+    wait_screen(pg, 'screenMission')
+    for _ in range(1500):
+        r = pg.evaluate(f"() => {{ const r = {P}.run; return r ? {{ i: r.index, n: r.session.steps.length, ok: !r.locked && !r.walking && document.querySelector('#pChoices').children.length > 0 }} : null; }}")
+        if r and r['ok']:
+            if r['i'] == r['n'] - 1:
+                break
+            st = pg.evaluate(f"() => {P}.step().id")
+            pg.evaluate(f'() => {P}.correct()')
+            pg.wait_for_function(f"() => !{P}.run || {P}.step()?.id !== '{st}'", timeout=20000)
+        else:
+            pg.wait_for_timeout(150)
+    pg.evaluate(f'() => {P}.correct()')
+    pg.wait_for_timeout(150)
+    pg.evaluate("() => document.querySelector('#btnPause').click()")
+    pg.wait_for_timeout(300)
+    pg.locator('#pauseQuit').click()
+    wait_screen(pg, 'screenEnd')
+    pg.wait_for_timeout(1500)
+    pg.screenshot(path=f'{args.shots}/real-left-during-praise-end.png')
+    # « Encore »: the same list again
+    pg.locator('#endNext').click()
+    wait_screen(pg, 'screenMission')
+    again = pg.evaluate(f"() => {P}.run?.session.list")
+    pg.wait_for_timeout(500)
+    pg.evaluate("() => document.querySelector('#btnPause').click()")
+    pg.wait_for_timeout(300)
+    pg.locator('#pauseQuit').click()
+    wait_screen(pg, 'screenHome')
+    pg.screenshot(path=f'{args.shots}/real-home-after.png')
+    after = path_state(pg)
+    final = pg.evaluate(f"""() => {{ const s = JSON.parse(localStorage.getItem('licorne.suivi.v1') || '{{}}'), rows = {{}};
+      for (const d of Object.values(s.days || {{}})) for (const [k, v] of Object.entries(d)) rows[k] = v;
+      return {{ resting: {P}.store.resting(), minutes: {P}.store.minutesToday(), asleep: document.querySelector('#btnAdventure')?.classList.contains('asleep'),
+        tm: Object.values({P}.store.profile.trainingMinutes || {{}}).reduce((a, b) => a + b, 0), voyelles: rows['entrainement:voyelles'] || null, mots1: rows['entrainement:mots-1'] || null }}; }}""")
+    report['real'] = {'demo_in_training': demo, 'mid': mid, 'again': again, 'final': final}
+    if demo:
+        fail('the demo hand showed in a training round (alpha r2 bug 2)')
+    if mid['training'] is not None or mid['resting'] or abs(mid['minutes'] - 14.97) > 0.001:
+        fail(f'a round left in the middle: {mid}')
+    if final['resting'] or final['asleep'] or abs(final['minutes'] - 14.97) > 0.001 or not final['tm'] > 0:
+        fail(f'training used the day\'s play time (alpha r2 bug 1): {final}')
+    if not final['voyelles'] or final['voyelles'][2] != 1 or (final['mots1'] and final['mots1'][2]):
+        fail(f'tracker after leaving: {final}')
+    if again != 'voyelles':
+        fail(f'« Encore » opened {again}')
+    if after != before:
+        fail(f'the path changed (real speed)\n  before {before}\n  after  {after}')
+    if errors:
+        fail(f'real-speed errors {errors[:3]}')
+    ctx.close()
+
+
+def real_rounds(b, size):
+    """Round 2: all eight lists played to the end at real speed with the real recordings (no silence, no ?fast): every
+    question says its own clip chain, every recording decodes, never the « pas de son » screen, never device speech."""
+    W, H = map(int, size.split('x'))
+    tag = 'real-' + size
+    ctx = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, is_mobile=W < 900, has_touch=True, reduced_motion='reduce')
+    ctx.route('**/*', route)
+    ctx.add_init_script("window.__tts = 0; if (window.speechSynthesis) speechSynthesis.speak = () => { window.__tts++ }; window.__heard = [];")
+    ctx.add_init_script(DECODE)
+    pg = ctx.new_page()
+    errors = []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.goto(URL + '?debug', wait_until='domcontentloaded')
+    pg.evaluate('() => localStorage.clear()')
+    pg.reload(wait_until='domcontentloaded')
+    pg.wait_for_selector('#setupStart:visible', timeout=30000)
+    pg.locator('#setupStart').click()
+    wait_screen(pg, 'screenHome')
+    pg.evaluate(f"""() => {P}.store.update(p => {{ for (let d = 1; d <= 100; d++) p.done[d] = {{ at: Date.now() - 864e5 * (120 - d), firstOk: 4, scored: 5 }};
+      p.welcomed = true; p.demoDone = true; p.helpHinted = true; p.settings.limit = 999; }})""")
+    pg.evaluate(f'() => {P}.training()')
+    wait_screen(pg, 'screenTraining')
+    pg.wait_for_selector('.tr-card')
+    locked = pg.evaluate("() => [...document.querySelectorAll('.tr-card.locked')].map(c => c.dataset.list)")
+    if locked:
+        fail(f'{tag}: lists waiting for recordings {locked}')
+    played = {}
+    for lid in ['voyelles', 'consonnes', 'syllabes', 'nasales', 'muettes', 'mots-1', 'mots-2', 'mots-3']:
+        if lid in locked:
+            continue
+        pg.locator(f'.tr-card[data-list="{lid}"]').scroll_into_view_if_needed()
+        played[lid] = play(pg, lid, tag, real_taps=True)
+    dec = pg.evaluate('() => ({ ok: window.__decoded, ko: window.__undecoded, nosound: window.__parcours.noSound, tts: window.__tts })')
+    if dec['ko'] or dec['nosound'] or dec['tts'] or dec['ok'] < 100:
+        fail(f'{tag}: recordings {dec}')
+    report[tag] = {'played': played, 'decoded': dec['ok']}
+    if errors:
+        fail(f'{tag}: page errors {errors[:3]}')
+    ctx.close()
+
+
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=args.browser_path, args=['--autoplay-policy=no-user-gesture-required'])
-    for size in args.sizes.split(','):
+    ONLY = set(filter(None, args.only.split(',')))
+    run_part = lambda name: not ONLY or name in ONLY
+    for size in (args.sizes.split(',') if run_part('lists') else []):
         W, H = map(int, size.split('x'))
         tag = size
         ctx = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, is_mobile=W < 900, has_touch=True)
@@ -410,102 +600,16 @@ with sync_playwright() as p:
         if errors:
             fail(f'{tag}: page errors {errors[:5]}')
         ctx.close()
-    # alpha r2 bugs 1, 2 and 4 at real speed on a tablet: 14.97 minutes already played today (limit 15), mission 21
-    # next, demo not seen yet; a round played; a round left in the middle; a round left during its final praise
-    ctx = b.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
-    ctx.route('**/*', route)
-    ctx.add_init_script("window.__heard = [];")
-    pg = ctx.new_page()
-    errors = []
-    pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.goto(URL + '?debug&voiced', wait_until='domcontentloaded')
-    pg.evaluate('() => localStorage.clear()')
-    pg.reload(wait_until='domcontentloaded')
-    pg.wait_for_selector('#setupStart:visible', timeout=30000)
-    pg.locator('#setupStart').click()
-    wait_screen(pg, 'screenHome')
-    pg.evaluate(f"""() => {P}.store.update(p => {{ for (let d = 1; d <= 20; d++) p.done[d] = {{ at: Date.now() - 864e5 * (30 - d), firstOk: 4, scored: 5 }};
-      p.welcomed = true; p.demoDone = false; p.settings.limit = 15; p.minutes[{P}.dayKey ? {P}.dayKey() : new Date().toISOString().slice(0, 10)] = 0; }})""")
-    pg.evaluate(f"""() => {{ const d = new Date(), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      {P}.store.update(p => {{ p.minutes = {{ [k]: 14.97 }}; }}); }}""")
-    before = path_state(pg)
-    pg.evaluate("() => document.querySelector('[data-home]').click()")
-    pg.locator('#btnTraining').click()
-    wait_screen(pg, 'screenTraining')
-    pg.wait_for_selector('.tr-card')
-    pg.screenshot(path=f'{args.shots}/real-lists-m20.png')
-    # a round left in the middle (pause → house): nothing kept
-    pg.locator('.tr-card[data-list="mots-1"]').click()
-    wait_screen(pg, 'screenMission')
-    pg.wait_for_function(f"{P}.run && !{P}.run.walking && document.querySelector('#pChoices').children.length > 0", timeout=20000)
-    demo = pg.evaluate("() => !!document.querySelector('.p-demo')")
-    for _ in range(4):
-        st = pg.evaluate(f"() => {P}.step().id")
-        pg.evaluate(f'() => {P}.correct()')
-        pg.wait_for_function(f"() => {P}.step()?.id !== '{st}' && !{P}.run.walking && !{P}.run.locked", timeout=20000)
-    pg.evaluate("() => document.querySelector('#btnPause').click()")
-    pg.wait_for_timeout(300)
-    pg.locator('#pauseQuit').click()
-    wait_screen(pg, 'screenHome')
-    mid = pg.evaluate(f"() => ({{ training: {P}.store.profile.training, resting: {P}.store.resting(), minutes: {P}.store.minutesToday() }})")
-    # a round whose last answer is given, then the house during the praise: « Bravo ! » and the tracker counts it
-    pg.locator('#btnTraining').click()
-    wait_screen(pg, 'screenTraining')
-    pg.wait_for_selector('.tr-card')
-    pg.locator('.tr-card[data-list="voyelles"]').click()
-    wait_screen(pg, 'screenMission')
-    for _ in range(1500):
-        r = pg.evaluate(f"() => {{ const r = {P}.run; return r ? {{ i: r.index, n: r.session.steps.length, ok: !r.locked && !r.walking && document.querySelector('#pChoices').children.length > 0 }} : null; }}")
-        if r and r['ok']:
-            if r['i'] == r['n'] - 1:
-                break
-            st = pg.evaluate(f"() => {P}.step().id")
-            pg.evaluate(f'() => {P}.correct()')
-            pg.wait_for_function(f"() => !{P}.run || {P}.step()?.id !== '{st}'", timeout=20000)
-        else:
-            pg.wait_for_timeout(150)
-    pg.evaluate(f'() => {P}.correct()')
-    pg.wait_for_timeout(150)
-    pg.evaluate("() => document.querySelector('#btnPause').click()")
-    pg.wait_for_timeout(300)
-    pg.locator('#pauseQuit').click()
-    wait_screen(pg, 'screenEnd')
-    pg.wait_for_timeout(1500)
-    pg.screenshot(path=f'{args.shots}/real-left-during-praise-end.png')
-    # « Encore »: the same list again
-    pg.locator('#endNext').click()
-    wait_screen(pg, 'screenMission')
-    again = pg.evaluate(f"() => {P}.run?.session.list")
-    pg.wait_for_timeout(500)
-    pg.evaluate("() => document.querySelector('#btnPause').click()")
-    pg.wait_for_timeout(300)
-    pg.locator('#pauseQuit').click()
-    wait_screen(pg, 'screenHome')
-    pg.screenshot(path=f'{args.shots}/real-home-after.png')
-    after = path_state(pg)
-    final = pg.evaluate(f"""() => {{ const s = JSON.parse(localStorage.getItem('licorne.suivi.v1') || '{{}}'), rows = {{}};
-      for (const d of Object.values(s.days || {{}})) for (const [k, v] of Object.entries(d)) rows[k] = v;
-      return {{ resting: {P}.store.resting(), minutes: {P}.store.minutesToday(), asleep: document.querySelector('#btnAdventure')?.classList.contains('asleep'),
-        tm: Object.values({P}.store.profile.trainingMinutes || {{}}).reduce((a, b) => a + b, 0), voyelles: rows['entrainement:voyelles'] || null, mots1: rows['entrainement:mots-1'] || null }}; }}""")
-    report['real'] = {'demo_in_training': demo, 'mid': mid, 'again': again, 'final': final}
-    if demo:
-        fail('the demo hand showed in a training round (alpha r2 bug 2)')
-    if mid['training'] is not None or mid['resting'] or abs(mid['minutes'] - 14.97) > 0.001:
-        fail(f'a round left in the middle: {mid}')
-    if final['resting'] or final['asleep'] or abs(final['minutes'] - 14.97) > 0.001 or not final['tm'] > 0:
-        fail(f'training used the day\'s play time (alpha r2 bug 1): {final}')
-    if not final['voyelles'] or final['voyelles'][2] != 1 or (final['mots1'] and final['mots1'][2]):
-        fail(f'tracker after leaving: {final}')
-    if again != 'voyelles':
-        fail(f'« Encore » opened {again}')
-    if after != before:
-        fail(f'the path changed (real speed)\n  before {before}\n  after  {after}')
-    if errors:
-        fail(f'real-speed errors {errors[:3]}')
-    ctx.close()
+    if run_part('real-speed'):
+        real_speed(b)
     # « La roue des trésors » as the online adventure, at each size (normal motion at 1024, reduced elsewhere: faster)
-    for size in args.sizes.split(','):
+    for size in (args.sizes.split(',') if run_part('roue') else []):
         roue(b, size)
+    if args.url and not args.silent and run_part('real'):
+        for size in [x for x in args.real_sizes.split(',') if x]:
+            real_rounds(b, size)
+    if not run_part('lists'):
+        b.close(); print(json.dumps(report, ensure_ascii=False, indent=1)[:4000]); print('PROBLEMS:', len(problems)); [print(' -', x) for x in problems]; sys.exit(1 if problems else 0)
     # adults' test mode (?tout): own progress, nothing in the parents' tracker, own variety history
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     ctx.route('**/*', route)

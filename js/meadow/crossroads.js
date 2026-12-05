@@ -205,7 +205,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     svg.replaceChildren();doors=[];sparks=[];hero=duck=bubble=null;chosen=null;
     if(!count)return;
     const m=geom=measure(),{w,h,tall,n,dw,dh,xs,base,hx,hy,hs}=m,k0=dw/118;
-    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);root.style.background=sky();
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.background=sky();root.style.background='';
     const horizon=base-dh*.34,far=el('g',{},svg),ground=el('g',{},svg),paths=el('g',{},svg),deco=el('g',{},svg);
     // distant hills
     const hill=(y0,amp,ph,wsh,g=far)=>{let d=`M-20 ${h+20}L-20 ${r1(y0)}`;for(let x=-20;x<=w+20;x+=20)d+=`L${x} ${r1(y0-amp*Math.sin(x/w*Math.PI*1.3+ph)-amp*.3*Math.sin(x/37+ph))}`;return P(g,d+`L${w+20} ${h+20}Z`,wsh);};

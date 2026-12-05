@@ -99,6 +99,14 @@ def check_lists():
             skills = {s for _, s in segment(w)} & NASAL_SKILLS
             if skills != {g}:
                 errors.append(f'Voyelles nasales: « {w} » ({g}) has the nasal spellings {sorted(skills)}')
+        # round 2: the line says the card (a second spelling of a sound is spelled out), and every spelling has a weight
+        key, line = T.NASAL_LINE.get(g, (None, ''))
+        if key != g or (g not in ('on', 'an', 'in', 'un') and f"écrit, {', '.join(g)} !" not in line):
+            errors.append(f'Voyelles nasales: the line of « {g} » must name it ({line!r})')
+        if not 0 < T.NASAL_WEIGHT.get(g, 0) <= 1:
+            errors.append(f'Voyelles nasales: « {g} » has no weight')
+    if set(T.NASAL_HEAR) != {'on', 'an', 'in'} or sum(T.NASAL_MIX.values()) != T.SESSION:
+        errors.append('Voyelles nasales: « Où entends-tu » lines for on, an, in; NASAL_MIX adds up to SESSION')
     sizes = {'voyelles': sum(len(x[1]) for x in T.VOWELS.values()), 'consonnes': sum(len(x[1]) for x in T.CONSONANTS.values()),
              'syllabes': len(syllable_list()), 'muettes': len(T.SILENT), 'nasales': sum(len(x[1]) for x in T.NASALS.values())}
     for k, n in sizes.items():
@@ -188,13 +196,19 @@ def build(need, item, emoji, manifest, plan):
     lists['syllabes'] = [{'id': s, 'g': s, 'label': s, 'fam': c + ' ' + v, 'c': c, 'v': v, 'sound': [say('S:' + s, f'Où est le son, {s} ?')],
                           'day': max(letter_day(s[:-1]), letter_day(s[-1]))}
                          for s, c, v in syllable_list()]
-    # nasal vowels: « Cherche bien le son, on ! … Comme dans… mouton »
-    items = []
+    # nasal vowels (owner, 5 Dec, round 2): three kinds of question in one round (training.js buildNasal)
+    #   son:     « Cherche bien le son, on ! … Comme dans… mouton »  → three spellings, one per sound
+    #   mot:     « Trouve le mot… mouton »                          → three written words, one per sound
+    #   entends: « Où entends-tu le son, on ? »                     → three pictures (with their word), one per sound
+    items, nwords = [], []
+    hear = {fam: say('N:ou-' + fam, t) for fam, t in T.NASAL_HEAR.items()}
     for g, (fam, words) in T.NASALS.items():
-        line = say('N:' + T.NASAL_SAY[g], f'Cherche bien le son, {T.NASAL_SAY[g]} !')
+        line = say('N:' + T.NASAL_LINE[g][0], T.NASAL_LINE[g][1])
         for w in words:
-            items.append({'id': f'{g}/{w}', 'g': g, 'label': g, 'fam': fam, 'ef': g in E_FAMILY, 'word': w,
+            items.append({'id': f'{g}/{w}', 'g': g, 'label': g, 'fam': fam, 'ef': g in E_FAMILY, 'word': w, 'w': T.NASAL_WEIGHT[g],
                           'wph': ' '.join(phonemes(w) or []), 'sound': [line, 400, comme, gkey(w)], 'day': SKILL_DAY.get(g, NEVER)})
+            it = word(w)
+            nwords.append({**it, 'id': 'w/' + w, 'g': g, 'fam': fam, 'w': T.NASAL_WEIGHT[g]})
     lists['nasales'] = items
     lists['muettes'] = [word(w) for w in T.SILENT]
     for n, words in ((1, T.WORDS_1), (2, T.WORDS_2), (3, T.WORDS_3)):
@@ -207,7 +221,8 @@ def build(need, item, emoji, manifest, plan):
            'menu': say('i:roue-menu', T.ROUE_LINES['roue-menu']),
            'groups': T.GROUPS, 'soonBelow': T.SOON_BELOW, 'notFirst': sorted(T.NOT_FIRST),
            'lists': [{'id': lid, 'group': next(g['id'] for g in T.GROUPS if lid in g['lists']), **T.LISTS[lid],
-                      'kind': kind.get(lid, 'word'), 'items': lists[lid]} for g in T.GROUPS for lid in g['lists']]}
+                      'kind': kind.get(lid, 'word'), 'items': lists[lid],
+                      **({'words': nwords, 'hear': hear, 'mix': T.NASAL_MIX} if lid == 'nasales' else {})} for g in T.GROUPS for lid in g['lists']]}
     # the training's own clips (planned here for the first time) are marked in the voice plan: shared lines (day 0)
     for k in set(plan) - before:
         plan[k]['day'] = 0

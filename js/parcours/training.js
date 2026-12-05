@@ -1,8 +1,9 @@
 /* « La roue des trésors » (owner, 4–5 Dec; first called « Entraînement »): free practice lists next to « Ma chambre »,
  * open from the start and independent of the 100 missions. The exercises are those of the live game (the voice says a
  * letter, a sound or a word; the child picks one of three doors), played inside the parcours: its painted scene, doors
- * and feedback, with the parcours' own step formats (F1 « listen, find it written », F4 « read, touch the picture », F5
- * « read, touch the voice that says it »).
+ * and feedback, with the parcours' F1 format (« listen, find it written »: « Trouve la lettre, M ! », « Trouve le mot…
+ * papa »). Round 2 (owner, 5 Dec): no « read, touch the voice that says it » (three words recited one after the other)
+ * nor « touch the picture » any more.
  *
  * Owner, 5 Dec: a round is the online game's adventure (js/prototype/app.js, model.js AdventureSession): twenty
  * questions, Paillette walks one step at every right answer, ten crystals a world and then the portal to the next
@@ -82,16 +83,24 @@ function fits(kind, f, set, target) {
 /** Problems of a built question (empty when it follows the rules): used by the tests on every list and seed. */
 export function questionProblems(list, step) {
   const out = [];
-  const items = step.options.map(o => list.items.find(it => (it.id ?? it.t) === o.item));
+  const all = [...list.items, ...(list.words || [])];
+  const items = step.options.map(o => all.find(it => (it.id ?? it.t) === o.item));
   if (items.some(x => !x)) return ['option outside the list'];
   if (new Set(step.options.map(o => o.id)).size !== step.options.length) out.push('two options alike');
   if (step.options.filter(o => o.id === step.answer).length !== 1) out.push('answer missing');
   const target = items[step.options.findIndex(o => o.id === step.answer)];
+  if (list.kind === 'nasal') {
+    // one sound per card, whatever the question
+    if (new Set(items.map(x => x.fam)).size !== items.length) out.push('two cards of one sound');
+    if (step.q === 'son') items.forEach((f, i) => { if (f !== target && !fits('nasal', f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + f.g); });
+    else items.forEach((f, i) => { if (f !== target && !fits('word', f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + f.t); });
+    return out;
+  }
   const kind = list.kind === 'word' ? 'word' : list.kind;
   items.forEach((f, i) => { if (f !== target && !fits(kind, f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + (f.g || f.t)); });
+  if (kind === 'word') items.forEach((f, i) => items.forEach((h, j) => { if (i < j && letterDistance(f.t, h.t) < 2) out.push(`${f.t} / ${h.t} one letter apart`); }));
   return out;
 }
-
 /* ---------- what she can read (science / teacher r2: every list stays open, but a round draws first the items she can
  * read at the mission she has reached; `day` = the mission that teaches the item's last correspondence) ---------- */
 const NEVER = 999;
@@ -152,16 +161,38 @@ function letterFoils(list, target, R, reached) {
   for (const f of pool) { if (out.length >= 2) break; if (!out.some(o => o.g === f.g) && fits(kind, f, [target, ...out], target)) out.push(f); }
   return out;
 }
-/** Two written words (or pictures, or voices) for a word question: the closest in look that follow the rules. */
-function wordFoils(list, target, R, { pics = false, reached = Infinity } = {}) {
-  const first = phs(target.ph)[0], last = phs(target.ph).at(-1), n = phs(target.ph).length;
-  // words she can read first: an unread word on a door is only a shape (she finds the right one by elimination)
-  const pool = list.items.filter(w => w !== target && (!pics || (w.pic && w.pic !== target.pic)))
-    .map(w => ({ w, k: (phs(w.ph)[0] === first ? 0 : 1) + (phs(w.ph).at(-1) === last ? -0.4 : 0) + Math.abs(phs(w.ph).length - n) * 0.3 + R() * 0.8 + (readable(w, reached) ? 0 : 3) }))
+/** Letters apart between two written words (Levenshtein, on what she sees). */
+export function letterDistance(a, b) {
+  const x = [...nfc(a)], y = [...nfc(b)];
+  let prev = Array.from({ length: y.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= x.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= y.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[y.length];
+}
+/** May written word `w` stand beside `set` (owner, 5 Dec, round 2: « Trouve le mot, papa ! » among three written words)?
+ * The card rules of words, and on top: at least two letters apart from every other card (clearly different when she
+ * reads it), and not much longer or shorter than the target (a plausible shape, never a giveaway). */
+export function wordFoilFits(w, set, target, { slack = 2 } = {}) {
+  if (!fits('word', w, set, target)) return false;
+  if (set.some(s => letterDistance(s.t, w.t) < 2)) return false;
+  return Math.abs([...nfc(w.t)].length - [...nfc(target.t)].length) <= slack;
+}
+/** Two written words for « Trouve le mot… X »: words she can read first, the closest in look that follow the rules
+ * (same first or last letter, same length), with a little randomness so a word does not always meet the same two. */
+function wordFoils(list, target, R, { reached = Infinity, pool = null } = {}) {
+  const t = nfc(target.t), n = [...t].length;
+  const ranked = (pool || list.items).filter(w => w !== target && nfc(w.t) !== t)
+    .map(w => { const u = nfc(w.t); return { w, k: (readable(w, reached) ? 0 : 3) + Math.abs([...u].length - n) * 0.45 + (u[0] === t[0] ? -0.6 : 0) + (u.at(-1) === t.at(-1) ? -0.3 : 0) + R() * 1.2 }; })
     .sort((a, b) => a.k - b.k).map(x => x.w);
-  const out = [];
-  for (const w of pool) { if (out.length >= 2) break; if (fits('word', w, [target, ...out], target) && (!pics || !out.some(o => o.pic === w.pic))) out.push(w); }
-  return out;
+  for (const slack of [2, 3, 99]) {
+    const out = [];
+    for (const w of ranked) { if (out.length >= 2) break; if (wordFoilFits(w, [target, ...out], target, { slack })) out.push(w); }
+    if (out.length === 2) return out;
+  }
+  return [];
 }
 const itemId = it => it.id ?? it.t;
 
@@ -171,17 +202,132 @@ function letterStep(list, target, R, reached) {
   const options = shuffle([target, ...foils], R).map(x => ({ id: x.g, label: x.label, audio: null, item: itemId(x) }));
   return { fmt: 'F1', prompt: 'tr', sound: target.sound, options, answer: target.g, skills: [] };
 }
-function wordStep(data, list, target, R, fmt, reached) {
-  // a word she cannot read yet is a « listen and find » question (F1): she hears it, then finds its written shape
-  if (target.listen || !target.tiles || !readable(target, reached)) fmt = 'F1';
-  if (fmt === 'F4' && !target.pic) fmt = 'F5';
-  const foils = wordFoils(list, target, R, { pics: fmt === 'F4', reached });
-  if (foils.length < 2) return fmt === 'F1' ? null : wordStep(data, list, target, R, 'F1', reached);
-  const word = { t: target.t, a: target.a, tiles: target.tiles || [], ph: target.ph };
+/** A word question (owner, 5 Dec, round 2): always the simple « Trouve le mot… papa » with three written words; never
+ * the three voices one after the other, nor a picture to touch. A word she cannot read yet is a « listen and find »
+ * top-up (`coming`). */
+function wordStep(data, list, target, R, reached) {
+  const foils = wordFoils(list, target, R, { reached });
+  if (foils.length < 2) return null;
   const all = shuffle([target, ...foils], R);
-  if (fmt === 'F1') return { fmt, prompt: 'tr', sound: [data.mot, 200, target.a], options: all.map(w => ({ id: nfc(w.t), label: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] };
-  if (fmt === 'F4') return { fmt, prompt: 'f4', word, options: all.map(w => ({ id: nfc(w.t), pic: w.pic, audio: w.a, item: itemId(w) })), answer: nfc(target.t), skills: [] };
-  return { fmt: 'F5', prompt: 'f5', word, options: all.map((w, i) => ({ id: nfc(w.t), audio: w.a, label: '', aria: 'Voix ' + (i + 1), item: itemId(w) })), answer: nfc(target.t), skills: [] };
+  return { fmt: 'F1', q: 'mot', prompt: 'tr', sound: [data.mot, 200, target.a], reveal: [target.a],
+    options: all.map(w => ({ id: nfc(w.t), label: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] };
+}
+
+/* ---------- the nasal vowels (owner, 5 Dec, round 2) ----------
+ * The same ein/un sound kept coming back: four of the seven spellings sing « in », and a round drew the seven alike.
+ * A round now gives each sound (on | an, en | in, ain, ein, un) a third of the questions, never the same sound twice in
+ * a row; inside a sound a spelling comes by its weight (on, an, en, in common; ain rare; ein, un very rare), at most
+ * twice as the target of « Cherche bien le son ». Three kinds of question, one sound per card always:
+ *   son      « Cherche bien le son, on ! Comme dans… mouton » (a second spelling is spelled: « le son, an, écrit e, n »)
+ *            → three spellings;
+ *   mot      « Trouve le mot… mouton » → three written words that differ by their nasal sound;
+ *   entends  « Où entends-tu le son, on ? » → three pictures with their word (mouton, lapin, panda).
+ * « entends » waits until its lines are recorded (the round is then son + mot). */
+export const NASAL_FAMS = ['on', 'an', 'in'];
+const weighted = (list, weight, R) => {
+  const total = list.reduce((t, x) => t + weight(x), 0);
+  if (!(total > 0)) return list[Math.floor(R() * list.length)] ?? null;
+  let r = R() * total;
+  for (const x of list) { r -= weight(x); if (r <= 0) return x; }
+  return list.at(-1) ?? null;
+};
+/** Shares of `n` for weights (largest remainder). */
+function shares(weights, n) {
+  const keys = Object.keys(weights).filter(k => weights[k] > 0), total = keys.reduce((t, k) => t + weights[k], 0);
+  const out = {}; let left = n;
+  const rest = keys.map(k => { const v = n * weights[k] / total; out[k] = Math.floor(v); left -= out[k]; return [k, v - out[k]]; }).sort((a, b) => b[1] - a[1]);
+  for (let i = 0; left > 0 && rest.length; i = (i + 1) % rest.length, left--) out[rest[i][0]]++;
+  return out;
+}
+/** An order of `counts` (key -> times) where no key follows itself when it can be helped (most left first). */
+function spread(counts, R, { maxRun = 1, first = null } = {}) {
+  const left = { ...counts }, out = [];
+  const total = Object.values(left).reduce((a, b) => a + b, 0);
+  for (let i = 0; i < total; i++) {
+    const run = k => { let r = 0; for (let j = out.length - 1; j >= 0 && out[j] === k; j--) r++; return r; };
+    let keys = Object.keys(left).filter(k => left[k] > 0);
+    if (i === 0 && first && left[first] > 0) keys = [first];
+    const free = keys.filter(k => run(k) < maxRun);
+    const pool = free.length ? free : keys;
+    const most = Math.max(...pool.map(k => left[k]));
+    const best = shuffle(pool.filter(k => left[k] >= most - (R() < 0.3 ? 1 : 0)), R).sort((a, b) => left[b] - left[a])[0];
+    out.push(best); left[best]--;
+  }
+  return out;
+}
+export function buildNasal(data, list, { seed = 1, seen = {}, reached = Infinity, usable = null } = {}) {
+  const R = rng(seed), n = Math.min(data.session || 20, 20);
+  const ok = it => !usable || [...itemKeys(it)].every(usable);
+  const graphs = list.items.filter(ok), words = (list.words || []).filter(ok);
+  const times = id => seen[id] || 0;
+  const famRead = f => graphs.some(g => g.fam === f && readable(g, reached)) || words.some(w => w.fam === f && readable(w, reached));
+  const anyRead = NASAL_FAMS.some(famRead);
+  // each sound its share; a sound she cannot read yet is a smaller « listen and find » top-up
+  const fams = shares(Object.fromEntries(NASAL_FAMS.filter(f => graphs.some(g => g.fam === f) || words.some(w => w.fam === f)).map(f => [f, !anyRead || famRead(f) ? 1 : 0.35])), n);
+  if (Object.keys(fams).length < 3) return [];
+  const famOrder = spread(fams, R);
+  const hearOk = NASAL_FAMS.every(f => list.hear?.[f] && (!usable || usable(list.hear[f])) && words.some(w => w.fam === f && w.pic));
+  const wordOk = NASAL_FAMS.every(f => words.some(w => w.fam === f));
+  const mix = { son: list.mix?.son ?? 9, ...(wordOk ? { mot: list.mix?.mot ?? 6 } : {}), ...(wordOk && hearOk ? { entends: list.mix?.entends ?? 5 } : {}) };
+  const typeOrder = spread(shares(mix, n), R, { maxRun: 2, first: 'son' });
+  const used = new Map(), usedWords = new Set();
+  const use = k => used.set(k, (used.get(k) || 0) + 1);
+  const pref = x => (readable(x, reached) ? 1 : anyRead ? 0.25 : 1) / (1 + times(itemId(x)) * 0.5);
+  const steps = [];
+  let prevTarget = null;
+  for (let i = 0; i < n; i++) {
+    const fam = famOrder[i];
+    let q = typeOrder[i];
+    const tryTypes = [q, 'son', 'mot', 'entends'].filter((x, j, a) => a.indexOf(x) === j && mix[x] !== undefined);
+    let step = null;
+    for (q of tryTypes) {
+      if (q === 'son') {
+        const gs = [...new Set(graphs.filter(g => g.fam === fam).map(g => g.g))].filter(g => (used.get('g:' + g) || 0) < 2 && g !== prevTarget);
+        const readG = gs.filter(g => graphs.some(x => x.g === g && readable(x, reached)));
+        const pickFrom = readG.length ? readG : gs;
+        const g = weighted(pickFrom, x => graphs.find(y => y.g === x).w ?? 1, R);
+        if (!g) continue;
+        // its example: the one least heard in this round, then over the rounds
+        const ex = shuffle(graphs.filter(x => x.g === g), R).sort((a, b) => (used.get('e:' + a.id) || 0) - (used.get('e:' + b.id) || 0) || times(a.id) - times(b.id))[0];
+        const foils = [];
+        for (const f of shuffle(NASAL_FAMS.filter(x => x !== fam), R)) {
+          const cands = graphs.filter(x => x.fam === f && fits('nasal', x, [ex, ...foils], ex));
+          const readC = cands.filter(x => readable(x, reached));
+          const pickC = [...new Map((readC.length ? readC : cands).map(x => [x.g, x])).values()];
+          const c = weighted(pickC, x => x.w ?? 1, R);
+          if (c) foils.push(c);
+        }
+        if (foils.length < 2) continue;
+        use('g:' + g); use('e:' + ex.id);
+        step = { fmt: 'F1', q, prompt: 'tr', sound: ex.sound, options: shuffle([ex, ...foils], R).map(x => ({ id: x.g, label: x.label, audio: null, item: itemId(x) })), answer: g, skills: [], ...(readable(ex, reached) ? {} : { coming: true }) };
+        prevTarget = g;
+        break;
+      }
+      // mot / entends: a word of this sound not met yet in the round, its spelling by weight
+      const pics = q === 'entends';
+      const cands = words.filter(w => w.fam === fam && !usedWords.has(w.t) && w.t !== prevTarget && (!pics || w.pic));
+      if (!cands.length) continue;
+      const target = weighted(cands, w => (w.w ?? 1) * pref(w), R);
+      const foils = [];
+      for (const f of shuffle(NASAL_FAMS.filter(x => x !== fam), R)) {
+        const pool = words.filter(w => w.fam === f && (!pics || (w.pic && w.pic !== target.pic && !foils.some(o => o.pic === w.pic))));
+        const near = shuffle(pool, R).filter(w => wordFoilFits(w, [target, ...foils], target, { slack: pics ? 99 : 3 }));
+        const c = weighted(near, w => (w.w ?? 1) * (readable(w, reached) ? 1 : 0.3), R);
+        if (c) foils.push(c);
+      }
+      if (foils.length < 2) continue;
+      usedWords.add(target.t); use('w:' + target.t);
+      const all = shuffle([target, ...foils], R);
+      step = pics
+        ? { fmt: 'F1', q, prompt: 'tr', sound: [list.hear[fam]], reveal: [target.a], options: all.map(w => ({ id: nfc(w.t), pic: w.pic, caption: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] }
+        : { fmt: 'F1', q, prompt: 'tr', sound: [data.mot, 200, target.a], reveal: [target.a], options: all.map(w => ({ id: nfc(w.t), label: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] };
+      if (!readable(target, reached)) step.coming = true;
+      prevTarget = target.t;
+      break;
+    }
+    if (step) steps.push(step);
+  }
+  return steps;
 }
 
 /* ---------- a session ---------- */
@@ -194,14 +340,17 @@ export function itemKeys(it) {
 }
 /** The questions of one session: first the items she can read at `reached` (the mission she has reached; Infinity in
  * the adults' test mode), the least met first (`seen`: item -> times); when they are too few the round is topped up with
- * « listen and find » questions on the items that come next on her path (h, k, z, never taught, come last). At most
- * twice the same letter (seven vowels for twelve questions), never the same letter twice in a row, never pipi or caca
- * first; formats alternate for words she can read. `usable(key)`: an item whose clips are missing is left out. */
+ * « listen and find » questions on the items that come next on her path (h, k, z, never taught, come last). As many
+ * different letters as possible (a letter twice only when the list has fewer than twenty, three times for the seven
+ * vowels), never the same target twice in a row, never pipi or caca first; every word question is « Trouve le mot… X »
+ * (round 2). The nasal vowels have their own round (buildNasal). `usable(key)`: an item whose clips are missing is
+ * left out. */
 export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Infinity, usable = null } = {}) {
   const list0 = listOf(data, listId);
   if (!list0) return null;
   const list = usable ? { ...list0, items: list0.items.filter(it => [...itemKeys(it)].every(usable)) } : list0;
   if (!list.items.length) return null;
+  if (list0.kind === 'nasal') return session(data, list0, buildNasal(data, list0, { seed, seen, reached, usable }), seed);
   const R = rng(seed), n = Math.min(data.session || 12, list.items.length);
   const times = it => seen[itemId(it)] || 0;
   // readable items first (least met first), then the coming ones in the order of the path (nearest first)
@@ -215,38 +364,53 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
   const groups = new Set(list.items.map(x => x.g ?? itemId(x))).size;
   const readGroups = new Set(list.items.filter(x => readable(x, reached)).map(x => x.g ?? itemId(x))).size;
   const most = Math.max(2, Math.ceil(n / groups), Math.min(4, Math.ceil(n / 2 / Math.max(1, readGroups))));
-  const per = new Map(), chosen = [];
-  for (const it of ranked) {
-    if (chosen.length >= n) break;
-    const g = it.g ?? itemId(it);
-    if ((per.get(g) || 0) >= most) continue;
-    per.set(g, (per.get(g) || 0) + 1); chosen.push(it);
+  // round 2: as many different letters as possible first (one each, then a second one each…), in the ranked order
+  const per = new Map(), chosen = [], taken = new Set();
+  for (let pass = 1; pass <= most && chosen.length < n; pass++) {
+    for (const it of ranked) {
+      if (chosen.length >= n) break;
+      const g = it.g ?? itemId(it);
+      if (taken.has(it) || (per.get(g) || 0) >= pass) continue;
+      // readable items fill their passes before a « listen and find » top-up is taken
+      if (!readable(it, reached) && ranked.some(x => !taken.has(x) && readable(x, reached) && (per.get(x.g ?? itemId(x)) || 0) < most) && pass < most) continue;
+      per.set(g, (per.get(g) || 0) + 1); chosen.push(it); taken.add(it);
+    }
   }
-  // never the same letter on two questions in a row; readable items first, the « listen and find » top-ups at the end
+  // never the same letter on two questions in a row (round 2: spread by letter, no more random retries); readable items
+  // first, the « listen and find » top-ups at the end
   const notFirst = new Set(data.notFirst || []);
-  const arrange = () => {
-    const mine = shuffle(chosen.filter(x => readable(x, reached)), R), later = shuffle(chosen.filter(x => !readable(x, reached)), R);
-    return [...mine, ...later];
+  const key = x => x.g ?? itemId(x);
+  const block = (items, avoid) => {
+    const byKey = new Map();
+    for (const it of shuffle(items, R)) { const k = key(it); if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(it); }
+    const counts = Object.fromEntries([...byKey].map(([k, v]) => [k, v.length]));
+    let keys = spread(counts, R);
+    // the block's first letter is not the one that ends the block before it
+    if (avoid != null && keys[0] === avoid) { const j = keys.findIndex((k, i) => i > 0 && k !== avoid && keys[i - 1] !== k && (i + 1 >= keys.length || keys[i + 1] !== avoid)); if (j > 0) [keys[0], keys[j]] = [keys[j], keys[0]]; }
+    return keys.map(k => byKey.get(k).shift());
   };
-  const bad = o => o.some((x, i) => i && x.g && x.g === o[i - 1].g) || notFirst.has(o[0]?.t);
-  let order = arrange();
-  for (let tries = 0; tries < 30 && bad(order); tries++) order = arrange();
-  // twenty questions on seven vowels: still the same letter twice in a row? swap in a later one of the same kind
-  // (readable with readable, « listen and find » with its own), so the readable-first order holds
+  const mine = block(chosen.filter(x => readable(x, reached)));
+  const order = [...mine, ...block(chosen.filter(x => !readable(x, reached)), mine.length ? key(mine.at(-1)) : null)];
+  // a block of one letter (the two « è » she cannot read yet at M30): each repeat moves back to the latest place where
+  // it has other letters on both sides
   for (let i = 1; i < order.length; i++) {
-    if (!order[i].g || order[i].g !== order[i - 1].g) continue;
-    const r = readable(order[i], reached);
-    const j = order.findIndex((x, k) => k > i && readable(x, reached) === r && x.g !== order[i - 1].g && (k + 1 >= order.length || order[k + 1].g !== order[i].g) && (k - 1 === i || order[k - 1].g !== order[i].g));
-    if (j > 0) [order[i], order[j]] = [order[j], order[i]];
+    if (key(order[i]) !== key(order[i - 1])) continue;
+    const [x] = order.splice(i, 1), k = key(x);
+    let j = order.length;
+    while (j > 0 && (key(order[j - 1]) === k || (j < order.length && key(order[j]) === k))) j--;
+    order.splice(j > 0 ? j : i, 0, x);
   }
   if (notFirst.has(order[0]?.t)) { const j = order.findIndex(x => !notFirst.has(x.t)); if (j > 0) [order[0], order[j]] = [order[j], order[0]]; }
-  const formats = shuffle(['F1', 'F4', 'F5'], R);
   const steps = [];
-  order.forEach((it, i) => {
-    const s = list.kind === 'word' ? wordStep(data, list, it, R, formats[i % 3], reached) : letterStep(list, it, R, reached);
-    if (s) steps.push(readable(it, reached) ? s : { ...s, coming: true });
-  });
-  // the first question of each format says how it works (the parcours' own instructions for F4 and F5)
+  for (const it of order) {
+    const st = list.kind === 'word' ? wordStep(data, list, it, R, reached) : letterStep(list, it, R, reached);
+    if (st) steps.push(readable(it, reached) ? st : { ...st, coming: true });
+  }
+  return session(data, list, steps, seed);
+}
+/** A built round: its steps numbered, the first of each kind of question said with its instruction. */
+function session(data, list, steps, seed) {
+  if (!steps.length) return null;
   const met = new Set();
   return {
     day: 0, seed, kind: 'TRAINING', list: list.id, title: list.title, opening: data.opening,
@@ -256,8 +420,9 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
 /** Every clip a list may say (its items, the words of its doors, its lines). */
 export function trainingKeys(data, listId) {
   const list = listOf(data, listId), keys = new Set([data.opening, data.mot]);
-  for (const it of list?.items || []) for (const k of itemKeys(it)) keys.add(k);
-  if (list?.kind !== 'word') keys.delete(data.mot);
+  for (const it of [...(list?.items || []), ...(list?.words || [])]) for (const k of itemKeys(it)) keys.add(k);
+  for (const k of Object.values(list?.hear || {})) keys.add(k);
+  if (list?.kind !== 'word' && !list?.words) keys.delete(data.mot);
   return keys;
 }
 /** The clips a list cannot open without (its opening line, « Trouve le mot… »), and how many of its items are fully
@@ -265,7 +430,7 @@ export function trainingKeys(data, listId) {
 export function trainingVoiced(data, listId, usable) {
   const list = listOf(data, listId);
   if (!list) return false;
-  const shared = [data.opening, ...(list.kind === 'word' ? [data.mot] : [])];
+  const shared = [data.opening, ...(list.kind === 'word' || list.words ? [data.mot] : [])];
   if (!shared.every(usable)) return false;
   const ok = list.items.filter(it => [...itemKeys(it)].every(usable)).length;
   return ok >= Math.min(list.items.length, Math.max(data.session || 12, 12));

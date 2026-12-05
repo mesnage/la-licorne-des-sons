@@ -975,7 +975,7 @@ function mountWorld(habitat) {
   const track = worldTrack();
   if (world) { world.reset(track.length, target, track.at); world.setPaused(false); if (sceneHere()) poster(false); return; }
   const host = $('#pWorld');
-  import('../meadow/world.js?v=monde-21').then(({ createWorld }) => {
+  import('../meadow/world.js?v=roue-2').then(({ createWorld }) => {
     if (world) return;
     world = createWorld(host, {
       initial: target,
@@ -1036,9 +1036,11 @@ function offerDoors(buttons) {
   const top = buttons.length > 0 && trayCards(step, innerWidth);
   document.body.classList.toggle('p-top-cards', top);
   document.body.classList.toggle('p-has-cards', buttons.length > 0 && !top);
+  // the sizes also serve the panel's cards (round 2: three written words always fit their cards)
+  if (buttons.length) signSizes(buttons);
   if (!worldReady || !world || !sceneHere()) { if (!run?.walking) calm = true; return false; }
   const doors = doorsFor(step, innerWidth, innerHeight) && buttons.length > 0;
-  if (doors) signSizes(buttons);
+
   // pictures on the door leaves (the story's answers): Paillette's « ? » moves to the left of her head (item 13);
   // on portrait phones it sits a little lower and to the left, clear of the third door (UX r5 plan, item 5)
   document.body.dataset.forkBubble = doors && buttons.some(b => b.classList.contains('p-voice') && b.querySelector('.p-emoji')) ? 'left' : doors && innerWidth < 600 && innerHeight > innerWidth ? 'low' : '';
@@ -1056,7 +1058,8 @@ const graphemes = t => (Intl.Segmenter ? [...new Intl.Segmenter('fr', { granular
 function signSizes(buttons) {
   // one size for the whole crossroads: the three signs read alike, so only their content differs (UX r3 plan, item 13)
   const sizes = buttons.map(b => {
-    const label = b.querySelector('.p-label, .p-opt-label')?.textContent || '';
+    // a picture's word counts where the sign shows it (round 2, « Où entends-tu… »: not on an upright phone's doors)
+    const label = b.querySelector('.p-label, .p-opt-label')?.textContent || (innerWidth >= 600 ? b.querySelector('.p-cap')?.textContent : '') || '';
     const pics = b.querySelector('.p-emoji') ? graphemes(b.querySelector('.p-emoji').textContent) : 0;
     return { n: Math.max(1, graphemes(label) + pics * 2), pics: Math.max(1, pics) };
   });
@@ -1640,6 +1643,8 @@ function startTraining(id, seed = newSeed()) {
   const session = buildTraining(trainingData, id, { seed, seen: trainingHistory.seen(id), reached: reachedDay(), usable: testOn ? null : voicedNow });
   if (!session?.steps.length) { logDiag('entraînement sans question : ' + id, where()); return null; }
   trainingHistory.mark(id, sessionItems(session));
+  // round 2: the new name's opening once it is recorded, else the recorded « On s'entraîne ! » (never a locked list)
+  session.opening = trainingLine('ouverture') || session.opening;
   trainingAgain = id;
   begin(session);
   return session;
@@ -1780,7 +1785,8 @@ function trainingAnswer(step, value, button) {
     document.querySelectorAll('#pChoices .p-choice, [data-road-door]').forEach(b => { if (b.dataset.id === step.answer) b.classList.add('ok', 'shown'); });
     run.handlers?.reveal?.();
   }
-  const target = step.word?.a || step.sound;
+  // the answer itself is said (« Regarde, c'est celui-là : mouton »), not the whole question again (round 2: `reveal`)
+  const target = step.reveal || step.word?.a || step.sound;
   const first = reveal ? speak([content.prompts.show, 300, ...[].concat(target || [])]) : wait(FAST ? 0 : world?.forked ? 900 : 500);
   first.then(() => wait(FAST ? 0 : 250)).then(whenRunning).then(async () => {
     if (!alive(token)) return;

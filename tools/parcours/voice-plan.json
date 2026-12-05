@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 4068,
- "characters": 183377,
+ "count": 4075,
+ "characters": 183632,
  "clips": [
   {
    "key": "PA:029",
@@ -171,8 +171,29 @@
    "training": true
   },
   {
+   "key": "PE:N:ain",
+   "text": "Cherche bien le son, in, écrit, a, i, n !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
    "key": "PE:N:an",
    "text": "Cherche bien le son, an !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:N:ein",
+   "text": "Cherche bien le son, in, écrit, e, i, n !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:N:en",
+   "text": "Cherche bien le son, an, écrit, e, n !",
    "kind": "training",
    "day": 0,
    "training": true
@@ -187,6 +208,27 @@
   {
    "key": "PE:N:on",
    "text": "Cherche bien le son, on !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:N:ou-an",
+   "text": "Où entends-tu le son, an ?",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:N:ou-in",
+   "text": "Où entends-tu le son, in ?",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:N:ou-on",
+   "text": "Où entends-tu le son, on ?",
    "kind": "training",
    "day": 0,
    "training": true
@@ -655,6 +697,13 @@
   },
   {
    "key": "PE:i:open",
+   "text": "On s’entraîne ! Écoute bien, et choisis la bonne réponse.",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:ouverture",
    "text": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
    "kind": "training",
    "day": 0,

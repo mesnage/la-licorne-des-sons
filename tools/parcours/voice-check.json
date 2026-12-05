@@ -57512,12 +57512,12 @@
   "problems": []
  },
  "PE:i:open": {
-  "file": "parcours/71741e4ef7837982dd45.mp3",
-  "text": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
+  "file": "parcours/a174936a6fbda4c6b039.mp3",
+  "text": "On s’entraîne ! Écoute bien, et choisis la bonne réponse.",
   "kind": "training",
   "day": 0,
-  "seconds": 4.13,
-  "heard": "En route vers les trésors ! Écoute bien et choisis la bonne réponse !",
+  "seconds": 3.55,
+  "heard": "On s'entraîne, écoute bien et choisis la bonne réponse.",
   "similarity": 1.0,
   "problems": []
  },
@@ -60212,6 +60212,76 @@
   "day": 0,
   "seconds": 2.59,
   "heard": "La roue des trésors, choisis ton jeu.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:N:en": {
+  "file": "parcours/d01cfc23146a87425e1b.mp3",
+  "text": "Cherche bien le son, an, écrit, e, n !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 3.79,
+  "heard": "Cherche bien le son. Un écrit en.",
+  "similarity": 0.95,
+  "problems": []
+ },
+ "PE:N:ein": {
+  "file": "parcours/884b8f794e46f6fcfd77.mp3",
+  "text": "Cherche bien le son, in, écrit, e, i, n !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 4.44,
+  "heard": "Cherche bien le son IN écrit E I N",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:N:ain": {
+  "file": "parcours/c0f5c5fac58acb8c04d5.mp3",
+  "text": "Cherche bien le son, in, écrit, a, i, n !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 4.28,
+  "heard": "Cherche bien le son 1 écrit A-I-N",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PE:N:ou-an": {
+  "file": "parcours/4f3efc5761228108a746.mp3",
+  "text": "Où entends-tu le son, an ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 1.8,
+  "heard": "Où entend-tu le son \"an\"?",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PE:N:ou-in": {
+  "file": "parcours/7773463b03a681824fad.mp3",
+  "text": "Où entends-tu le son, in ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 1.96,
+  "heard": "Où entend-tu le son ? Hein ?",
+  "similarity": 0.94,
+  "problems": []
+ },
+ "PE:N:ou-on": {
+  "file": "parcours/b8bdfc9152af1ea627a8.mp3",
+  "text": "Où entends-tu le son, on ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 1.88,
+  "heard": "Où entend-tu le son \"on\"?",
+  "similarity": 0.98,
+  "problems": []
+ },
+ "PE:i:ouverture": {
+  "file": "parcours/1c76c395fd0d8d0919fd.mp3",
+  "text": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
+  "kind": "training",
+  "day": 0,
+  "seconds": 4.13,
+  "heard": "En route vers les trésors, écoute bien et choisis la bonne réponse.",
   "similarity": 1.0,
   "problems": []
  }

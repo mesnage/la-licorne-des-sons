@@ -9,7 +9,7 @@ const REMEASURE_EVERY=60; // fallback for positional changes; sizes invalidate i
 
 export function createDoorSigns(doc,currentScene){
   const view=doc?.defaultView,body=doc?.body;
-  let offered=[],signs=[],picked=-1,countdown=0;
+  let offered=[],signs=[],picked=-1,countdown=0,glideTimer=0;
   const observed=new Set();
   const observer=view?.ResizeObserver?new view.ResizeObserver(()=>{countdown=0;}):null;
   function watch(node){if(observer&&node&&!observed.has(node)){observer.observe(node);observed.add(node);}return node;}
@@ -87,8 +87,10 @@ export function createDoorSigns(doc,currentScene){
         for(const [field,name] of Object.entries(VARS))button.style.setProperty(name,(slot[field]??0)+'px');
       }
     },
+    /** A new world fades in (world.js): the signs glide from the old doors to the new ones instead of jumping. */
+    glide(ms=450){if(!signs.length||!body)return;body.classList.add('road-glide');clearTimeout(glideTimer);glideTimer=setTimeout(()=>body.classList.remove('road-glide'),ms+80);},
     get active(){return signs.length>0;},
     get picked(){return signs.length?picked:-1;},
-    dispose(){offered=[];release();view?.removeEventListener?.('resize',onResize);view?.removeEventListener?.('orientationchange',onResize);}
+    dispose(){clearTimeout(glideTimer);body?.classList.remove('road-glide');offered=[];release();view?.removeEventListener?.('resize',onResize);view?.removeEventListener?.('orientationchange',onResize);}
   };
 }
