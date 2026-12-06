@@ -11,13 +11,13 @@ the dead time the plan limits (round 2, L2). Each run starts from a fresh profil
   mount       longest task while the world mounts (reported; --cpu 4 for an old tablet)
 The child answers right as soon as the voice stops (+ --think seconds), with one mistake on the fourth scored item.
 
-python3 tools/parcours/play3-browser.py --url http://localhost:8792/parcours.html [--days 1,30,70] [--cpu 4] [--json out]
+python3 tools/parcours/play3-browser.py --url http://localhost:8792/index.html [--days 1,30,70] [--cpu 4] [--json out]
 """
 import argparse, json, sys, time
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 ap.add_argument('--days', default='1,30,70')
 ap.add_argument('--cpu', type=float, default=1)

@@ -16,7 +16,7 @@ python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT
 sleep 1
-URL="http://localhost:$PORT/parcours.html"
+URL="http://localhost:$PORT/index.html"
 fail=0
 LOG=$(mktemp /tmp/parcours-check.XXXXXX)
 run() { echo "== $1"; shift; "$@" > "$LOG" 2>&1 || { fail=1; tail -20 "$LOG"; }; }

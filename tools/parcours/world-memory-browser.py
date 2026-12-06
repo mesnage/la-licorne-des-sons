@@ -23,7 +23,7 @@ with sync_playwright() as p:
     page = context.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto(args.url + '/parcours.html?debug&voiced', wait_until='domcontentloaded')
+    page.goto(args.url + '/index.html?debug&voiced', wait_until='domcontentloaded')
     page.wait_for_selector('#setupStart', timeout=30000); page.click('#setupStart')
     page.wait_for_function('document.body.dataset.pscreen === "screenHome"')
     cdp = page.context.new_cdp_session(page)
@@ -66,7 +66,7 @@ with sync_playwright() as p:
     page.click('#btnRoom'); page.wait_for_timeout(300)
     assert frames() == 0
     # away from the missions for a while (here 1.5 s instead of 5 min): released too
-    page.goto(args.url + '/parcours.html?debug&voiced&release=1500', wait_until='domcontentloaded')
+    page.goto(args.url + '/index.html?debug&voiced&release=1500', wait_until='domcontentloaded')
     page.wait_for_function('document.body.dataset.pscreen === "screenHome"', timeout=30000)
     mission(firsts[2]); page.evaluate('window.__parcours.map()'); page.wait_for_timeout(600)
     assert frames() == 1, 'kept for a short map visit'

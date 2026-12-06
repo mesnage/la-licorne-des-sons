@@ -15,7 +15,8 @@ import { fableGraphemeProblems } from './session_check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const load = () => JSON.parse(readFileSync(join(ROOT, 'content/parcours/parcours-v3.json'), 'utf8'));
-const fabled = () => { const c = load(); applyStories(c, 'fables', { usable: () => true }); return c; };
+// the missions carry their fable (the only told layer since 6 Dec 2026); applyStories gives the fables their pictures
+const fabled = () => { const c = load(); applyStories(c); return c; };
 const DAY = 86400000;
 const done = (days, at) => Object.fromEntries(days.map(d => [d, { at }]));
 
@@ -54,9 +55,8 @@ test('the « œu » note is heard right before the sentence that reads « bœuf 
   }
 });
 
-test('the fables\' own words of the day replace the Paillette word on their mission only (Fables layer)', () => {
-  const plain = load(), c = fabled();
-  assert.equal(plain.missions[17].vocab.w, 'un piquant');
+test('the fables\' own words of the day are the word of the day of their mission', () => {
+  const c = fabled();
   assert.equal(c.missions[17].vocab.w, 'des provisions');
   assert.match(c.missions[17].vocab.a, /^PFV:018/);
   assert.equal(c.missions[75].vocab.w, 'flatter');
@@ -64,27 +64,25 @@ test('the fables\' own words of the day replace the Paillette word on their miss
   // tomorrow's recall asks about the fable's word
   const r = buildMission(c, 19, {}, { seed: 1 }).steps.find(s => s.fmt === 'VOCABR');
   assert.equal(r?.vocab.w, 'des provisions');
-  applyStories(c, 'paillette');
-  assert.equal(c.missions[17].vocab.w, 'un piquant');
+  // a mission whose fable has no word of its own keeps the word of the day written for it
+  assert.equal(c.missions[16].vocab.w, load().missions[16].vocab.w);
 });
 
-test('Nina is the cicada wherever « Nina est sur le mur. » is read in the Fables layer, the owl again in Paillette', () => {
+test('Nina is the cicada wherever « Nina est sur le mur. » is read', () => {
   const c = fabled();
   const scenes = c.missions.flatMap(m => m.story).filter(s => s.t === 'Nina est sur le mur.').map(s => s.scene?.ok);
   assert.ok(scenes.length >= 1);
   assert.ok(scenes.every(x => x.includes('🦗')), JSON.stringify(scenes));
-  applyStories(c, 'paillette');
-  assert.ok(c.missions.flatMap(m => m.story).filter(s => s.t === 'Nina est sur le mur.').every(s => s.scene.ok.includes('🦉')));
+  assert.ok(!c.missions.flatMap(m => m.story).some(s => /\bNina\b/.test(s.t) && s.scene?.ok?.includes('🦉')), 'never the owl of the removed stories');
 });
 
-test('a revision opens and closes on its fable\'s page (Fables), on the world\'s Lumis otherwise', () => {
+test('a revision opens and closes on its fable\'s page', () => {
   const c = fabled();
   const r = fableRevision(c, 35);
   assert.match(r.open, /^PFR:04:open/); assert.match(r.close, /^PFR:04:close/);
   assert.match(c.fables[3].revision.open.t, /du lion et de Ratou/);
   for (const f of c.fables) for (const k of ['open', 'close']) assert.ok(fableKeys(f).has(f.revision[k].a));
-  applyStories(c, 'paillette');
-  assert.equal(fableRevision(c, 35), null);
+  for (let d = 1; d <= 100; d++) assert.ok(fableRevision(c, d)?.open, `M${d}: its fable's page`);
 });
 
 test('the recap: after two days away, the previous episode is heard again before the next one', () => {
@@ -101,8 +99,6 @@ test('the recap: after two days away, the previous episode is heard again before
   const replayed = done([21, 22, 23], now - 5 * DAY); replayed[22].last = { at: now - DAY };
   assert.equal(recapFor(c, { done: replayed }, 24, { now }), null, 'an episode replayed yesterday: no recap');
   assert.ok(RECAP_GAP_DAYS === 2 && c.prompts.fable_recap, 'the recap line exists');
-  applyStories(c, 'paillette');
-  assert.equal(recapFor(c, p, 24, { now }), null, 'Paillette layer: no recap');
 });
 
 test('album pages open as their episodes are played; the whole album, its question and its stone wait for day 10', () => {
@@ -175,16 +171,13 @@ test('round 2: the morals of fables 1, 4, 6, 7 and 10 (editor r2 § 4)', () => {
   assert.deepEqual([2, 3, 5, 7].map(n => by[n].isMoral), [false, false, false, false]);
 });
 
-test('round 2: the STORY step of a fable\'s last mission carries the moral; the Paillette layer has none; picStyle', () => {
-  const c = load();
-  applyStories(c, 'fables', { usable: () => true });
+test('round 2: the STORY step of a fable\'s last mission carries the moral (and only there); picStyle', () => {
+  const c = fabled();
   const st = buildMission(c, 20, {}, { seed: 1 }).steps.find(s => s.fmt === 'STORY');
   assert.equal(st.moral?.a, 'PFM:02');
   assert.equal(st.moral.at, 'after');
   assert.ok(!st.narr.a.includes('PFM:02'));
   assert.equal(buildMission(c, 2, {}, { seed: 1 }).steps.find(s => s.fmt === 'STORY').picStyle, 'emoji');
-  applyStories(c, 'paillette');
-  assert.equal(c.missions[19].moral, undefined);
-  assert.equal(c.missions[1].picStyle, undefined);
-  assert.equal(buildMission(c, 20, {}, { seed: 1 }).steps.find(s => s.fmt === 'STORY').moral, undefined);
+  assert.equal(c.missions[18].moral, undefined, 'a fable\'s other missions have no moral');
+  assert.deepEqual(c.missions.filter(m => m.moral).map(m => m.day), c.fables.map(f => f.unlock));
 });

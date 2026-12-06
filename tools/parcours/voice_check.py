@@ -10,8 +10,9 @@ For each clip: duration (ffprobe) and what Whisper hears, compared with the text
 - too short (< 0.3 s) or too slow (more than 0.6 s per character + 1.5 s: hallucination, long silence) -> suspect;
 - invented words (PX:) and isolated sounds (PP:) are not judged by recognition (Whisper turns them into real words):
   only their duration is checked; they still need a human ear.
-Writes tools/parcours/voice-check.json and prints the suspects. Needs ffmpeg and sherpa-onnx with the model of
-tools/voice/download_models.sh (tools/voice/models/sherpa-onnx-whisper-small).
+Writes tools/parcours/voice-check.json and prints the suspects. Needs ffmpeg and sherpa-onnx with the Whisper small
+model: `bash tools/voice/download_models.sh` puts it in tools/voice/models/sherpa-onnx-whisper-small (once, ≈ 600 MB;
+the folder is ignored by git and may be deleted to save space: the script says so when it is missing).
 """
 import difflib, json, re, subprocess, sys, unicodedata
 from pathlib import Path
@@ -45,7 +46,26 @@ def pcm(path):
     return np.concatenate([pad, np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768, pad])
 
 
+def need_model():
+    """The speech-recognition model is not in the repository (≈ 600 MB, tools/voice/models/ is ignored by git and may
+    have been deleted to save space): say how to get it back instead of a stack trace."""
+    files = ['small-encoder.int8.onnx', 'small-decoder.int8.onnx', 'small-tokens.txt']
+    missing = [f for f in files if not (MODEL / f).is_file()]
+    if missing:
+        sys.exit('voice_check.py needs the Whisper small model (speech recognition), which is not on this computer:\n'
+                 f'  missing in {MODEL}: {", ".join(missing)}\n'
+                 'Download it once (about 600 MB, into tools/voice/models/, ignored by git):\n'
+                 '  bash tools/voice/download_models.sh\n'
+                 '  pip install -r tools/voice/requirements.txt   # sherpa-onnx, numpy; ffmpeg must be installed too\n'
+                 'then run this command again.')
+    try:
+        import sherpa_onnx  # noqa: F401
+    except ImportError:
+        sys.exit('voice_check.py needs sherpa-onnx: pip install -r tools/voice/requirements.txt')
+
+
 def main():
+    need_model()
     import sherpa_onnx
     plan = {c['key']: c for c in json.loads((HERE / 'voice-plan.json').read_text())['clips']}
     manifest = json.loads((ROOT / 'audio' / 'parcours' / 'manifest.json').read_text())

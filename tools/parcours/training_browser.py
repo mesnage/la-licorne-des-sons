@@ -5,7 +5,7 @@ crystals and refuge, a mistake back to the refuge (twice: the answer shown), the
 world picker mid-round (and from the pause), disabled during walks, the choice kept, the family wheel at the end
 (one spin a round, never the missions' daily one; a mission's pending ending untouched), « Encore » in the chosen world.
 
-    python3 tools/parcours/training_browser.py [--url http://localhost:8080/parcours.html] [--browser-path CHROME] [--shots DIR]
+    python3 tools/parcours/training_browser.py [--url http://localhost:8080/index.html] [--browser-path CHROME] [--shots DIR]
 
 Without --url the page is served from this repository through Playwright's request routing (no local server needed).
 Checks: the button sits beside « Ma chambre »; every list is open from the start (voice fixture ?voiced); each list
@@ -28,7 +28,7 @@ ap.add_argument('--silent', action='store_true', help='answer every MP3 with sil
 args = ap.parse_args()
 os.makedirs(args.shots, exist_ok=True)
 HOST = 'http://game.test/'
-URL = args.url or HOST + 'parcours.html'
+URL = args.url or HOST + 'index.html'
 SILENT = base64.b64decode('SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAADgAAAiIAYWFhYWFhYW1tbW1tbW15eXl5eXl5hoaGhoaGhpKSkpKSkpKenp6enp6eqqqqqqqqqra2tra2tra2w8PDw8PDw8/Pz8/Pz8/b29vb29vb5+fn5+fn5/Pz8/Pz8/P/////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDaQAAAAAAAAIiRvRARQAAAAAAAAAAAAAAAAD/8xDEAAAAA0gAAAAATEFNRTMuMTAwVVVVVf/zEMQNAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxBoAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEJwAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMQ0AAADSAAAAABVVVVVVVVVVVVVVVVV//MQxEEAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDETgAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMRbAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxGgAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEdQAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMSCAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxI8AAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEnAAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMSpAAADSAAAAABVVVVVVVVVVVVVVVVV')
 TYPES = {'.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp',
          '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.css': 'text/css', '.html': 'text/html'}
@@ -481,7 +481,7 @@ def real_rounds(b, size):
     if locked:
         fail(f'{tag}: lists waiting for recordings {locked}')
     played = {}
-    for lid in ['voyelles', 'consonnes', 'syllabes', 'nasales', 'muettes', 'mots-1', 'mots-2', 'mots-3']:
+    for lid in ['voyelles', 'consonnes', 'syllabes', 'nasales', 'muettes', 'mots-1', 'mots-2', 'mots-3', 'cachee']:
         if lid in locked:
             continue
         pg.locator(f'.tr-card[data-list="{lid}"]').scroll_into_view_if_needed()
@@ -543,23 +543,23 @@ with sync_playwright() as p:
         cards = pg.evaluate("() => [...document.querySelectorAll('.tr-card')].map(c => c.dataset.list + (c.classList.contains('locked') ? ':locked' : ''))")
         groups = pg.evaluate("() => [...document.querySelectorAll('.tr-group')].map(h => h.textContent)")
         report[tag] = {'cards': cards, 'groups': groups}
-        if len(cards) != 8 or any(':locked' in c for c in cards):
+        # owner, 6 Dec: nothing locked (no padlock, no « Bientôt »), La lettre cachée is the ninth list, under LES MOTS
+        if len(cards) != 9 or any(':locked' in c for c in cards) or cards[-1] != 'cachee' or pg.locator('.tr-lock, .tr-soon, .tr-card[aria-disabled]').count():
             fail(f'{tag}: lists {cards}')
         if [g.upper() for g in groups] != ['LES LETTRES', 'LES SONS', 'LES MOTS']:
             fail(f'{tag}: headings {groups}')
-        # design r2: everything in the first view (two rows of four on a sideways phone and a tablet)
+        # design r2: everything in the first view (two rows on a sideways phone and a tablet: four, then the five word lists)
         fit = pg.evaluate("""() => { const cs = [...document.querySelectorAll('.tr-card')].map(c => c.getBoundingClientRect());
           return { bottom: Math.round(Math.max(...cs.map(r => r.bottom))), rows: new Set(cs.map(r => Math.round(r.top))).size }; }""")
         report[tag]['fit'] = fit
         if W > H and fit['bottom'] > H:
             fail(f'{tag}: the lists do not fit the screen {fit}')
         if W > H and fit['rows'] != 2:
-            fail(f'{tag}: {fit["rows"]} rows of cards (2 of four expected)')
+            fail(f'{tag}: {fit["rows"]} rows of cards (2 expected)')
         star = pg.evaluate("() => [...document.querySelectorAll('.tr-card.today')].map(c => c.dataset.list)")
-        soon = pg.evaluate("() => [...document.querySelectorAll('.tr-soon')].map(n => n.closest('.tr-card').dataset.list + ' ' + n.textContent)")
-        report[tag]['star'], report[tag]['soon'] = star, soon
-        if len(star) != 1 or not any('muettes Bientôt : après la mission 53' == x for x in soon):
-            fail(f'{tag}: star {star} / soon {soon}')
+        report[tag]['star'] = star
+        if len(star) != 1:
+            fail(f'{tag}: star {star}')
         if pg.evaluate('document.documentElement.scrollWidth - innerWidth') > 1:
             fail(f'{tag}: the list screen scrolls sideways')
         small = pg.evaluate(SMALL)
@@ -568,7 +568,7 @@ with sync_playwright() as p:
         clipped = pg.evaluate("() => [...document.querySelectorAll('.tr-copy b, .tr-copy small')].filter(n => n.offsetParent && n.scrollWidth > n.clientWidth + 1).map(n => n.textContent)")
         if clipped:
             fail(f'{tag}: card text cut {clipped}')
-        lists = ['voyelles', 'consonnes', 'syllabes', 'muettes', 'nasales', 'mots-1', 'mots-2', 'mots-3'] if W == 390 else ['voyelles', 'syllabes', 'muettes', 'nasales', 'mots-3']
+        lists = ['voyelles', 'consonnes', 'syllabes', 'muettes', 'nasales', 'mots-1', 'mots-2', 'mots-3', 'cachee'] if W == 390 else ['voyelles', 'syllabes', 'muettes', 'nasales', 'mots-3', 'cachee']
         played = {}
         for i, lid in enumerate(lists):
             pg.locator(f'.tr-card[data-list="{lid}"]').scroll_into_view_if_needed()

@@ -432,7 +432,9 @@ function vocabRecall(content, day, R) {
     .map(v => ({ id: v.w, pic: v.pic, audio: null }));
   // days 2 and 3 have fewer than two earlier words: plain pictures with no word complete the choice (never a word of
   // the day still to come)
-  if (others.length < 2) others = [...others, ...shuffle(['🍎', '🚗', '🎈'], R).filter(x => x !== prev.pic).map(p => ({ id: 'x' + p, pic: p, audio: null }))];
+  // (6 Dec: a fable's word of the day may use one of them, 🎈: it is left out)
+  const later = new Set(content.missions.slice(day - 1).map(m => m.vocab?.pic));
+  if (others.length < 2) others = [...others, ...shuffle(['🍎', '🚗', '🎈'], R).filter(x => x !== prev.pic && !later.has(x)).map(p => ({ id: 'x' + p, pic: p, audio: null }))];
   others = uniqueBy(others, o => o.pic).slice(0, 2);
   if (others.length < 2) return null;
   const options = shuffle([{ id: 'ok', pic: prev.pic, audio: null }, ...others], R);
@@ -760,6 +762,7 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
   const own = m.story.filter(x => !x.fable), fableLines = m.story.filter(x => x.fable);
   const ordered = ORDER_DAYS.has(day) && own.length >= 2 ? [...own].reverse().map(x => orderStep(x, R)).find(Boolean) || null : null;
   if (ordered) push('build', ordered, 9.6);
+  let noted = !noteLate;
   // review E1 (B10): every book first rereads the previous book, alone (the same pages, a few days later)
   if (m.kind === 'BOOK') {
     const prevBook = content.missions.filter(x => x.kind === 'BOOK' && x.day < day).pop();
@@ -771,7 +774,6 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
     // review E1 (B10): a fluency mission reads two of its sentences with pictures, then the whole text three times
     const read = own.slice(0, m.kind === 'FLUENCY' ? 2 : 3).filter(s => s !== ordered?.sentence);
     read.splice(Math.min(1, read.length), 0, ...fableLines);
-    let noted = !noteLate;
     read.forEach((s, i) => {
       if (!noted && lower(s.t).includes(noteWord)) { push('story', noteStep, 10.5); noted = true; }
       const pic = allowed('F8P', day) ? f8p(s, b, R, day) : null, heard = pic ? null : f8(s, R);
@@ -781,6 +783,8 @@ export function buildMission(content, day, learner = {}, { seed = 1, testOut = f
       push('story', pic || (heard && { ...heard, alt: alone }) || alone, i === 0 ? 8 : s.fable ? 7.4 : later);
     });
   }
+  // 6 Dec: a note whose sentence is not read as a step (a book's page, « dîné » in M56) is heard before the reading
+  if (!noted && noteStep) push('read', noteStep, 10.5);
   // from world 3: an earlier sentence with a picture is read again (more in a short mission), and one or two
   // « vrai mot ? » items on fresh words (real or invented by a plan over the whole path: ≤ 3 equal answers in a row)
   const reread = [];

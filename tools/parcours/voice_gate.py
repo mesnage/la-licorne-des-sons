@@ -116,8 +116,8 @@ upto = lambda cs, hi: [c for c in cs if c.get('day', 0) <= hi]
 
 queue_optional = [c for c in queue_new + queue_stale if c['key'] in OPTIONAL]
 
-# Fables pilot (3 Dec): the fable's told layer never locks a mission. Until every clip of it is usable the game keeps
-# Paillette's stories for its missions (js/parcours/fables.js applyStories); its album and bedtime story wait too.
+# Les Fables enchantées (the only told layer since 6 Dec 2026): a fable's told clips are its missions' own clips (built
+# into content.missions), so a missing one keeps its mission locked like any other; its album and bedtime story wait too.
 fable_report = []
 for fb in content.get('fables', []):
     layer, album = set(), set()
@@ -232,7 +232,7 @@ for a, b in [(0, 0), (1, 28), (29, 56), (57, 100)]:
 for fr in fable_report:
     orig = 'recorded' if fr['original'] else f"optional, {fr['originalChars']} characters"
     print(f"  fable « {fr['title']} » (missions {fr['days'][0]}-{fr['days'][1]}): told layer {fr['layerMissing']} clips to record "
-          f"({fr['layerChars']} characters; until then these missions tell Paillette's stories), album and bedtime "
+          f"({fr['layerChars']} characters; until then these missions stay locked), album and bedtime "
           f"{fr['albumMissing']} more ({fr['albumChars']} characters), the original: {orig}")
 if js is None:
     print('  (node not found: the game guard was not cross-checked)')

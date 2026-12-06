@@ -10,10 +10,12 @@ shifts, how much of the screen stays the same flat colour on the way (a blank or
 moving during the change, where the doors are before and after (a jump), and how often the question is said again.
 Then a real tap on the right door must be accepted. Screenshots of each change go to --shots.
 
-    python3 tools/parcours/training_worlds_browser.py --url http://127.0.0.1:8951/parcours.html [--sizes 390x844,844x390,1024x768] [--json OUT]
+    python3 tools/parcours/training_worlds_browser.py --url http://127.0.0.1:8951/index.html [--sizes 390x844,844x390,1024x768] [--json OUT]
 
 Exit 1 when a change is not smooth by the limits below (LIMITS)."""
-import argparse, io, json, os, sys, time
+import argparse, base64, io, json, os, sys, time, urllib.parse
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SILENT = base64.b64decode('SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAADgAAAiIAYWFhYWFhYW1tbW1tbW15eXl5eXl5hoaGhoaGhpKSkpKSkpKenp6enp6eqqqqqqqqqra2tra2tra2w8PDw8PDw8/Pz8/Pz8/b29vb29vb5+fn5+fn5/Pz8/Pz8/P/////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDaQAAAAAAAAIiRvRARQAAAAAAAAAAAAAAAAD/8xDEAAAAA0gAAAAATEFNRTMuMTAwVVVVVf/zEMQNAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxBoAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEJwAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMQ0AAADSAAAAABVVVVVVVVVVVVVVVVV//MQxEEAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDETgAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMRbAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxGgAAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEdQAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMSCAAADSAAAAABVVVVVVVVVVVVVVVVV//MQxI8AAANIAAAAAFVVVVVVVVVVVVVVVVX/8xDEnAAAA0gAAAAAVVVVVVVVVVVVVVVVVf/zEMSpAAADSAAAAABVVVVVVVVVVVVVVVVV')
 from playwright.sync_api import sync_playwright
 
 try:
@@ -22,7 +24,7 @@ except ImportError:  # the blank-frame check needs Pillow; the rest runs without
     Image = None
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://127.0.0.1:8080/parcours.html')
+ap.add_argument('--url', default='http://127.0.0.1:8080/index.html')
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 ap.add_argument('--sizes', default='390x844,844x390,1024x768')
 ap.add_argument('--shots', default='/tmp/roue-worlds')
@@ -197,6 +199,9 @@ def tap_right(pg, tag):
 def size_run(b, size):
     W, H = map(int, size.split('x'))
     ctx = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, is_mobile=W < 900, has_touch=True)
+    # a recording not in this checkout (a clone without the MP3s) is answered with silence, never a « pas de son » screen
+    ctx.route('**/*.mp3', lambda r: r.fulfill(status=200, body=SILENT, headers={'Content-Type': 'audio/mpeg'})
+              if not os.path.isfile(os.path.join(ROOT, urllib.parse.unquote(urllib.parse.urlparse(r.request.url).path).lstrip('/'))) else r.continue_())
     ctx.add_init_script("window.__tts = 0; if (window.speechSynthesis) speechSynthesis.speak = () => { window.__tts++ }; window.__heard = [];")
     pg = ctx.new_page()
     errors = []

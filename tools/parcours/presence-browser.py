@@ -2,13 +2,13 @@
 rate-limited; a door still answers; lanterns light one per solved item; music is silent for listening items; pause
 and a hidden page silence every bus (measured on the master output); effects and babble peak at or below -12 dBFS
 (rendered offline); extra live nodes stay <= 40 during every comic beat; reduced motion turns a beat into a giggle.
-python3 tools/parcours/presence-browser.py --url http://localhost:8784/parcours.html [--browser-path ...]
+python3 tools/parcours/presence-browser.py --url http://localhost:8784/index.html [--browser-path ...]
 """
 import argparse, json, sys, time
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default=None)
 args = ap.parse_args()
 fails, errors = [], []

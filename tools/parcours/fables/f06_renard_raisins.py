@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fable 6 — « Le Renard et les Raisins » (missions 51-60). Written (W2, 4 Dec 2026).
 
-Bible: /home/claude/fables/BIBLE.md § 6. Until EPISODES is filled, missions 51-60 tell Paillette's stories (the
-Paillette layer of stories_v2.py) and the map shows this chapter with its habitat's picture; the album stays « bientôt ».
+Bible: /home/claude/fables/BIBLE.md § 6. Les Fables enchantées are the only told layer: missions 51-60 tell this fable (build_runtime.py puts its
+episodes into them).
 Fill FABLE, EPISODES (one per mission), ALBUM and ORIGINAL in this file only; its pictures go in
 tools/parcours/fable_art/f06_renard_raisins.py and assets/fables/renard-raisins/. Check: python3 tools/parcours/fables check 6.
 

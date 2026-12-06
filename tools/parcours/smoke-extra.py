@@ -1,11 +1,11 @@
 """Browser checks of the extras: home straight after setup with the four revision workshops, each workshop played to the end, the wheel lands on the drawn prize,
 the bedroom shows the chests, the welcome plays once. Uses the ?debug hook and the voice fixture (?voiced: plays as the child).
-python3 tools/parcours/smoke-extra.py --url http://localhost:8090/parcours.html --shots /tmp/shots-extra"""
+python3 tools/parcours/smoke-extra.py --url http://localhost:8090/index.html --shots /tmp/shots-extra"""
 import argparse, json, os, time
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--shots', default='/tmp/parcours-extra')
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 args = ap.parse_args()

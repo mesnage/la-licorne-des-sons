@@ -1,4 +1,5 @@
-// node --test tools/parcours/stories.test.mjs — the reviewed stories (tools/parcours/stories_v2.py) as the game uses them
+// node --test tools/parcours/stories.test.mjs — the told layer as the game uses it: Les Fables enchantées (the only
+// stories since 6 Dec 2026), with the words of the day and the home activities of tools/parcours/stories_v2.py
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,9 +13,11 @@ test('every mission carries its hook, its question type and a narration of 30-55
   for (const m of content.missions) {
     assert.ok(typeof m.hook === 'string' && m.hook.length > 10, 'hook ' + m.day);
     assert.ok(['literal', 'inference', 'vocabulary'].includes(m.qtype), 'qtype ' + m.day);
-    const n = words(m.narr.t).length;
+    // (the fable's last mission says La Fontaine's moral inside its narration, M100: not counted)
+    const n = words(m.narr.t).length - (m.moral?.at === 'narr' ? words(m.moral.t).length : 0);
     assert.ok(n >= 30 && n <= 55, `D${m.day} narration has ${n} words`);
-    assert.ok(!/\/[^/\s]{1,5}\//.test(m.narr.t) || m.day <= 30, 'sound notation only where the voice is split ' + m.day);   // missions 1-30: every NEW story ends on its sound
+    // a story that ends on its sound (« … et son Lumi chante : /on/ ! ») is split: the sound is its own recording
+    assert.ok(!/\/[^/\s]{1,5}\//.test(m.narr.t) || m.day <= 30 || m.narr.a.some(k => /^(P:robin:|RP:)/.test(k)), 'sound notation only where the voice is split ' + m.day);
   }
   assert.ok(content.missions.filter(m => m.qtype === 'inference').length >= 30, 'at least 30 % inference questions');
   assert.ok(content.missions.filter(m => m.narr.t.includes('Paillette')).length >= 80, 'Paillette in at least 80 stories');

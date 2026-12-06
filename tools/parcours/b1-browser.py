@@ -16,13 +16,13 @@ Real taps on the doors are checked by door-taps-browser.py; this suite covers th
   - the wheel's migration notice is shown to the parents; « Restaurer » says « Copie restaurée »;
   - the HUD diamonds of mission 99 stay on one line at 1024×768; « Enregistrer » of mission 99 is in view.
 
-    python3 tools/parcours/b1-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME]
+    python3 tools/parcours/b1-browser.py --url http://localhost:8080/index.html [--browser-path CHROME]
 """
 import argparse, base64, json, re, sys
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default=None)
 args = ap.parse_args()
 BASE = args.url.rsplit('/', 1)[0] + '/'
@@ -49,7 +49,7 @@ def page(ctx, query='debug&voiced&fast&mondes', saved=None, clock=None):
     if saved is not None:
         pg.goto(BASE + 'favicon.svg')
         pg.evaluate('([k, v]) => { localStorage.clear(); localStorage.setItem(k, v); }', [K, saved if isinstance(saved, str) else json.dumps(saved)])
-    pg.goto(f'{BASE}parcours.html?{query}', wait_until='domcontentloaded')
+    pg.goto(f'{BASE}index.html?{query}', wait_until='domcontentloaded')
     pg.wait_for_function("['screenSetup', 'screenHome', 'screenEnd'].includes(document.body.dataset.pscreen)", timeout=30000)
     return pg
 

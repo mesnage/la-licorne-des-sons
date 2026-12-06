@@ -2,23 +2,23 @@
 """Fables pilot (3 Dec 2026): « Le Lièvre et la Tortue » in a real browser, at 390×844, 844×390 and 1024×768, every MP3
 routed to a silent file (the debug voice fixture `?debug&voiced` counts planned clips as recorded):
 
-  - the fable's told layer is on by default: mission 1's title, opening and story are the fable's; what she reads in
-    missions 1-10 is the same as with Paillette's stories;
+  - the fables are the only told layer (6 Dec 2026): mission 1's title, opening and story are the fable's;
   - « Ma bibliothèque »: the album is locked before mission 10, opens after it; cover, the eight pages and the question
     (screenshots), the caption is big and inside the screen, the arrows answer, the speaker plays the episode's clip;
     reading to the end is logged for the parents (profile and licorne.suivi.v1);
   - the print view: an A5 PDF of ten pages (cover, eight pages, question);
-  - « Espace des parents » → « Histoires »: the switch Fables / Paillette (the game restarts with the chosen stories),
-    the bedtime story (dark, plays to the end, logged), La Fontaine's text never played by itself;
-  - a fable clip missing (`&unvoiced=`): the missions keep Paillette's stories and the parents are told why.
+  - « Espace des parents » → « Histoires »: no story switch any more, the bedtime story (dark, plays to the end,
+    logged), La Fontaine's text never played by itself;
+  - a fable clip missing (`&unvoiced=`): its mission waits for it (voice guard) and the parents are told why;
+  - an old save that chose the Paillette stories plays the fables.
 
-    python3 tools/parcours/fables-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME] [--shots DIR]
+    python3 tools/parcours/fables-browser.py --url http://localhost:8080/index.html [--browser-path CHROME] [--shots DIR]
 """
 import argparse, base64, json, os, re, sys
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default=None)
 ap.add_argument('--shots', default='/tmp/fables-shots')
 args = ap.parse_args()
@@ -50,7 +50,7 @@ def page(ctx, query='debug&voiced&fast'):
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('console', lambda m: errors.append('console: ' + m.text) if m.type == 'error' and 'favicon' not in m.text else None)
-    pg.goto(f'{BASE}parcours.html?{query}', wait_until='domcontentloaded')
+    pg.goto(f'{BASE}index.html?{query}', wait_until='domcontentloaded')
     pg.wait_for_function("['screenSetup', 'screenHome'].includes(document.body.dataset.pscreen)", timeout=30000)
     if pg.locator('#setupStart').is_visible():
         pg.locator('#setupStart').click()
@@ -181,7 +181,7 @@ with sync_playwright() as p:
         pg.locator('#btnParent').click(); gate(pg)
         pg.locator('[data-ptab=stories]').click(); pg.wait_for_timeout(300)
         pg.screenshot(path=f'{SH}/{tag}-parents-stories.png', full_page=True)
-        check(f'{tag} parents: the switch shows Fables', pg.evaluate("() => document.querySelector('[data-stories=fables]')?.getAttribute('aria-checked')") == 'true')
+        check(f'{tag} parents: no story switch', pg.evaluate("() => !document.querySelector('[data-stories], .p-stories-switch') && !/Paillette/.test(document.querySelector('.p-stories-state')?.textContent || '')"))
         check(f'{tag} parents: La Fontaine\'s text is there, folded', pg.evaluate("() => { const d = document.querySelector('.p-fable-original'); return !!d && !d.open && /Rien ne sert de courir/.test(d.textContent) }"))
         pg.locator('[data-bedtime="lievre-tortue"]').click()
         pg.wait_for_selector('#bedtimeDialog[open] .bed-play')
@@ -197,29 +197,28 @@ with sync_playwright() as p:
         # the four observations are kept
         pg.locator('[data-obs=retell]').check(); pg.wait_for_timeout(100)
         check(f'{tag} an observation is kept', pg.evaluate(f"() => {P}.store.profile.fables['lievre-tortue'].obs?.retell") is True)
-        # the switch: Paillette, then back to Fables (the game restarts)
-        pg.locator('[data-stories=paillette]').click()
-        pg.wait_for_function("document.body?.dataset.pscreen === 'screenHome'", timeout=20000)
-        pg.wait_for_timeout(400)
-        t = pg.evaluate(f"() => ({{ title: {P}.content.missions[0].title, st: {P}.stories[0].active }})")
-        check(f'{tag} switch to Paillette: mission 1 is « Le Lumi qui chante » again', t == {'title': 'Le Lumi qui chante', 'st': False}, t)
-        pg.locator('#btnParent').click(); gate(pg); pg.locator('[data-ptab=stories]').click(); pg.wait_for_timeout(200)
-        pg.locator('[data-stories=fables]').click()
-        pg.wait_for_function("document.body?.dataset.pscreen === 'screenHome'", timeout=20000)
-        pg.wait_for_timeout(400)
-        check(f'{tag} switch back to Fables', pg.evaluate(f"() => {P}.content.missions[0].title") == FABLE_M1)
         ctx.close()
 
-    # a fable clip missing: Paillette's stories, the parents are told
+    # a fable clip missing: its mission waits for it (voice guard), the parents are told
     ctx = context(b, 390, 844)
     pg = page(ctx, 'debug&voiced&fast&unvoiced=PFN:004')
     st = pg.evaluate(f'{P}.stories')
-    check('a fable clip missing: the missions keep Paillette\'s stories', st[0]['active'] is False and st[0]['missing'] == 1, st)
-    check('… and no mission is locked by it', pg.evaluate(f'{P}.voice().lockedFrom') > 10, pg.evaluate(f'{P}.voice().lockedFrom'))
+    check('a fable clip missing: the fable is still told, its state says so', st[0]['active'] is True and st[0]['ready'] is False and st[0]['missing'] == 1, st)
+    check('… and its mission waits for it', pg.evaluate(f'{P}.voice().lockedFrom') == 4, pg.evaluate(f'{P}.voice().lockedFrom'))
     pg.locator('#btnParent').click(); gate(pg); pg.locator('[data-ptab=stories]').click(); pg.wait_for_timeout(200)
     line = pg.evaluate("() => document.querySelector('.p-stories-state').textContent")
-    check('… and the parents read why', 'attend ses voix' in line, line)
+    check('… and the parents read why', 'attend encore des voix' in line, line)
     pg.screenshot(path=f'{SH}/missing-voice-parents.png', full_page=True)
+    ctx.close()
+
+    # an old save that chose the Paillette stories (settings.stories, a mission begun with them): the fables
+    ctx = context(b, 390, 844)
+    pg = page(ctx, 'debug&voiced&fast')
+    pg.evaluate(f"""() => {{ const raw = JSON.parse(localStorage.getItem('licorne.parcours.v3') || 'null'); if (!raw) return; for (const p of raw.profiles) {{ p.settings.stories = 'paillette'; }}
+      localStorage.setItem('licorne.parcours.v3', JSON.stringify(raw)); }}""")
+    pg.reload(wait_until='domcontentloaded'); pg.wait_for_function(f"() => !!{P}?.store?.profile", timeout=20000)
+    old = pg.evaluate(f"() => ({{ stories: {P}.store.profile.settings.stories ?? null, title: {P}.content.missions[0].title, active: {P}.stories.every(x => x.active) }})")
+    check('an old save that chose the Paillette stories plays the fables', old == {'stories': None, 'title': FABLE_M1, 'active': True}, old)
     ctx.close()
 
     # Round 2 (design r2 P1-1 / P1-3, alpha r2 bug 6): on a sideways phone and a tablet, the Grand Livre page never covers

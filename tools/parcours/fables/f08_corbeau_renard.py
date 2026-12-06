@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fable 8 — « Le Corbeau et le Renard » (missions 71-80). Written by writer W3 (4 Dec 2026, notes: /home/claude/fables/team/W3-NOTES.md).
 
-Bible: /home/claude/fables/BIBLE.md § 8. Until EPISODES is filled, missions 71-80 tell Paillette's stories (the
-Paillette layer of stories_v2.py) and the map shows this chapter with its habitat's picture; the album stays « bientôt ».
+Bible: /home/claude/fables/BIBLE.md § 8. Les Fables enchantées are the only told layer: missions 71-80 tell this fable (build_runtime.py puts its
+episodes into them).
 Fill FABLE, EPISODES (one per mission), ALBUM and ORIGINAL in this file only; its pictures go in
 tools/parcours/fable_art/f08_corbeau_renard.py and assets/fables/corbeau-renard/. Check: python3 tools/parcours/fables check 8.
 

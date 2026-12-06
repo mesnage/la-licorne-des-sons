@@ -2,12 +2,12 @@
 the « listen to check » speaker wakes up after a pause for her own reading, and only its tap says the word and
 lights the arrow. Also plays missions 2 (thumbs help said) and 3 (not any more) and mission 40 (no thumbs help, no listening game)
 to the end. Uses ?debug&voiced.
-python3 tools/parcours/blend-browser.py --url http://localhost:8791/parcours.html"""
+python3 tools/parcours/blend-browser.py --url http://localhost:8791/index.html"""
 import argparse, json, sys, time
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 args = ap.parse_args()
 P = 'window.__parcours'

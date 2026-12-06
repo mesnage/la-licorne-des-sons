@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = {'audio', 'assets', 'content', 'css', 'js', 'vendor'}
+PUBLIC = {'audio', 'assets', 'content', 'css', 'js'}
 
 class GameHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -38,7 +38,7 @@ if __name__ == '__main__':
         import socket
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(('192.0.2.1', 9)); ip = s.getsockname()[0]; s.close()
-            print(f'On the iPad (same Wi-Fi): http://{ip}:{args.port}/parcours.html', flush=True)
+            print(f'On the iPad (same Wi-Fi): http://{ip}:{args.port}/', flush=True)
         except OSError:
-            print('On the iPad: http://<this computer\'s address>:{}/parcours.html'.format(args.port), flush=True)
+            print('On the iPad: http://<this computer\'s address>:{}/'.format(args.port), flush=True)
     ThreadingHTTPServer((host, args.port), GameHandler).serve_forever()

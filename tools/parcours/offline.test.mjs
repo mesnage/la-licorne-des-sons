@@ -1,4 +1,4 @@
-// node --test tools/parcours/offline.test.mjs — the parcours offline list (js/parcours/offline-files.js) is up to
+// node --test tools/parcours/offline.test.mjs — the game's offline list (js/parcours/offline-files.js) is up to
 // date, complete for the page and its painted world, and holds no voices; sw.js keeps it in its own cache.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ test('it holds the page, every parcours module, the content and the voice manife
   const { files, version } = listed();
   const names = files.map(([f]) => f);
   assert.match(version, /^[0-9a-f]{12}$/);
-  for (const f of ['parcours.html', 'manifest.webmanifest', 'meadow-preview.html', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
+  for (const f of ['index.html', 'parcours.html', 'manifest.webmanifest', 'scene.html', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
     'audio/parcours/manifest.json', 'audio/parcours/texts.json', 'css/parcours.css', 'css/parcours-parent.css', 'js/parcours/support.js',
     'js/meadow/world.js', 'js/meadow/preview.js', 'js/audio.js', 'assets/storybook/paillette-et-caneton.svg'])
     assert.ok(names.includes(f), f);
@@ -37,7 +37,7 @@ test('it holds the page, every parcours module, the content and the voice manife
     if (pic) assert.ok(names.includes('assets/storybook/' + pic), w.habitat);
   }
   assert.ok(!names.some(f => f.endsWith('.mp3')), 'voices are kept when needed, never at install');
-  assert.ok(!names.includes('sw.js') && !names.includes('js/pwa-files.js') && !names.includes(OUTPUT));
+  assert.ok(!names.includes('sw.js') && !names.includes(OUTPUT));
   for (const [f, hash] of files) {
     assert.ok(existsSync(join(ROOT, f)), f);
     assert.equal(hash, createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 12), f);
@@ -77,15 +77,14 @@ test('sw.js reads the list, keeps it in its own versioned cache and never prunes
   assert.match(sw, /importScripts\('js\/parcours\/offline-files\.js'\)/);
   assert.match(sw, /const PARCOURS = 'licorne-parcours-v1-' \+ PARCOURS_LIST\.version/);
   assert.match(sw, /name !== PARCOURS\)\)? await caches\.delete/);
-  // B1 (alpha): the parcours' own list first, then the main game's (it no longer waits behind its 85 MB of voices)
-  assert.match(sw, /precacheParcours\(\)\.then\(\(\) => precache\(true\)\)/);
-  // the main game's list is never touched by the parcours tooling
-  assert.ok(!readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').includes('parcours-files'));
+  // one game, one list (6 Dec 2026): the removed games' list and its 85 MB of voices are gone
+  assert.doesNotMatch(sw, /pwa-files|LICORNE_PWA/);
+  assert.match(sw, /event\.waitUntil\(precacheParcours\(\)\.then/);
 });
 
-/* UX r5 plan, item 3 (one app, one worker): index.html and parcours.html register the same sw.js on scope ./. Run the
- * real worker in a sandbox (fake caches, fetch, clients): it reads both lists, keeps the parcours' files (a missing one is
- * skipped), and on activation removes only out-of-date versions, never the other page's cache. */
+/* One app, one worker: index.html (and the old parcours.html bookmark, which goes to it) register sw.js on scope ./.
+ * Run the real worker in a sandbox (fake caches, fetch, clients): it reads the game's list, keeps its files (a missing
+ * one is skipped), and on activation removes only out-of-date versions and the removed games' caches. */
 import vm from 'node:vm';
 const { Headers, Response } = globalThis;
 function runWorker({ query = '', missing = new Set(), offline = false } = {}) {
@@ -126,12 +125,11 @@ function runWorker({ query = '', missing = new Set(), offline = false } = {}) {
   return { install, activate, stores, cacheFor, imported, fetched, listeners };
 }
 
-test('the one worker keeps the parcours list next to the game shell, never a voice at install', async () => {
+test('the one worker keeps the game list, never a voice at install', async () => {
   const w = runWorker();
   await w.install();
-  assert.ok(w.imported.includes('js/pwa-files.js') && w.imported.includes('js/parcours/offline-files.js'), 'both lists are read');
-  const shell = new Set(JSON.parse(readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').split('self.LICORNE_PWA = ')[1].trim().replace(/;$/, '')).files);
-  assert.ok(!w.fetched.some(f => f.endsWith('.mp3') && !shell.has(f)), 'no parcours voice at install');
+  assert.deepEqual(w.imported, ['js/parcours/offline-files.js'], 'one list');
+  assert.ok(!w.fetched.some(f => f.endsWith('.mp3')), 'no voice at install');
   const { files } = listed();
   const own = [...w.stores.entries()].find(([n]) => n.startsWith('licorne-parcours-v1-'))[1];
   assert.equal(own.map.size, files.length);
@@ -141,10 +139,9 @@ test('the one worker keeps the parcours list next to the game shell, never a voi
   assert.ok(bytes <= 6e6, `${(bytes / 1e6).toFixed(1)} MB`);
 });
 
-test('one missing parcours file is skipped and the worker still installs; nothing reachable fails the install', async () => {
+test('one missing file is skipped and the worker still installs; nothing reachable fails the install', async () => {
   const { files } = listed();
-  const shell = JSON.parse(readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').split('self.LICORNE_PWA = ')[1].trim().replace(/;$/, '')).files;
-  const gone = files.map(([f]) => f).find(f => !shell.includes(f));   // a parcours-only file (the game shell must be complete)
+  const gone = files.map(([f]) => f).find(f => f.startsWith('js/meadow/'));
   const w = runWorker({ missing: new Set([gone]) });
   await w.install();
   const own = [...w.stores.entries()].find(([n]) => n.startsWith('licorne-parcours-v1-'))[1];
@@ -152,35 +149,23 @@ test('one missing parcours file is skipped and the worker still installs; nothin
   await assert.rejects(runWorker({ offline: true }).install());
 });
 
-test('B1 (alpha): one main-game file in 404 (a voice) does not abort the install; the parcours is kept before the game shell', async () => {
-  const shell = JSON.parse(readFileSync(join(ROOT, 'js/pwa-files.js'), 'utf8').split('self.LICORNE_PWA = ')[1].trim().replace(/;$/, '')).files;
-  const voice = shell.find(f => f.endsWith('.mp3')) || shell[shell.length - 1];
-  const w = runWorker({ missing: new Set([voice]) });
-  await w.install();
-  const game = [...w.stores.entries()].find(([n]) => n.startsWith('licorne-shell-v2-'))[1];
-  assert.equal(game.map.size, shell.length - 1, 'every other file of the game shell is kept');
-  const { files } = listed();
-  const lastParcours = Math.max(...files.map(([f]) => w.fetched.indexOf(f)));
-  const firstMp3 = w.fetched.findIndex(f => f.endsWith('.mp3'));
-  assert.ok(firstMp3 < 0 || lastParcours < firstMp3, 'the parcours list does not wait behind the main game\'s voices');
-});
-
-test('activation removes only out-of-date versions: the game shell, the voices and the parcours stay', async () => {
+test('activation removes only out-of-date versions and the removed games\' caches: the voices and the game list stay', async () => {
   const w = runWorker();
   await w.install();
   const keep = [...w.stores.keys()];
   for (const old of ['licorne-shell-v2-none', 'licorne-shell-v2-0ld', 'licorne-parcours-v1-0ld']) w.cacheFor(old);
-  w.cacheFor('licorne-media-v1');
+  w.cacheFor('licorne-media-v1'); w.cacheFor('licorne-shell-v3');
   await w.activate();
   const left = [...w.stores.keys()];
-  for (const k of [...keep, 'licorne-media-v1']) assert.ok(left.includes(k), k + ' kept');
+  for (const k of [...keep, 'licorne-media-v1', 'licorne-shell-v3']) assert.ok(left.includes(k), k + ' kept');
   for (const k of ['licorne-shell-v2-none', 'licorne-shell-v2-0ld', 'licorne-parcours-v1-0ld']) assert.ok(!left.includes(k), k + ' removed');
 });
 
-test('index.html and parcours.html register the same worker address (no ping-pong between two scripts)', () => {
+test('the game registers one worker address; the old parcours.html bookmark opens index.html', () => {
   const off = readFileSync(join(ROOT, 'js/parcours/offline.js'), 'utf8');
   assert.match(off, /WORKER_URL = 'sw\.js'/);
   assert.match(off, /register\(WORKER_URL/);
-  assert.match(readFileSync(join(ROOT, 'js/pwa.js'), 'utf8'), /register\('sw\.js'/);
+  assert.match(readFileSync(join(ROOT, 'parcours.html'), 'utf8'), /location\.replace\('index\.html' \+ location\.search \+ location\.hash\)/);
+  assert.match(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8'), /"start_url": "\.\/index\.html"/);
   assert.doesNotMatch(readFileSync(join(ROOT, 'sw.js'), 'utf8'), /app=parcours'|PARCOURS_ONLY/);
 });

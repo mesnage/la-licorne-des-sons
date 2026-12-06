@@ -12,8 +12,7 @@ export default [
     },
     rules: { 'no-undef': 'error', 'no-unused-vars': ['warn', { args: 'none', caughtErrors: 'none' }], 'no-redeclare': 'error', 'no-const-assign': 'error' }
   },
-  { files: ['js/pwa-files.js'], languageOptions: { sourceType: 'script', globals: { self: 'readonly' } } },
-  /* Paillette 100 jours (parcours.html): the browser globals its modules use, and the classic boot check. */
+  /* The game (index.html): the browser globals its modules use, and the classic boot check. */
   {
     files: ['js/parcours/**/*.js', 'tools/parcours/**/*.mjs'],
     languageOptions: {

@@ -60404,5 +60404,15 @@
   "heard": "Maintenant, va chercher un grand. Il va t'écrire des mots et tu vas les lire à voix haute.",
   "similarity": 1.0,
   "problems": []
+ },
+ "PE:i:cachee": {
+  "file": "parcours/8d16c6319e83096a5bcb.mp3",
+  "text": "Il manque une lettre ! Écoute bien le mot…",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.59,
+  "heard": "Il manque une lettre. Écoute bien le mot.",
+  "similarity": 1.0,
+  "problems": []
  }
 }

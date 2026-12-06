@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fable 10 — « La Grenouille qui veut se faire aussi grosse que le Bœuf » (missions 91-100). Written by writer W3 (4 Dec 2026, notes: /home/claude/fables/team/W3-NOTES.md).
 
-Bible: /home/claude/fables/BIBLE.md § 10. Until EPISODES is filled, missions 91-100 tell Paillette's stories (the
-Paillette layer of stories_v2.py) and the map shows this chapter with its habitat's picture; the album stays « bientôt ».
+Bible: /home/claude/fables/BIBLE.md § 10. Les Fables enchantées are the only told layer: missions 91-100 tell this fable (build_runtime.py puts its
+episodes into them).
 OWNER DECISION (4 Dec 2026): « bœuf » becomes readable here through a short « œu = eu » note around mission 91
 (see FABLE['owner_decisions'] and WRITER-GUIDE.md § 4): the read lines may use « bœuf » once the note exists.
 Fill FABLE, EPISODES (one per mission), ALBUM and ORIGINAL in this file only; its pictures go in

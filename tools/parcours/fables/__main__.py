@@ -31,9 +31,8 @@ def missions():
 
 def duties(m):
     """Words of the day: each is in its own mission's narration and comes back in two later narrations (validate.py).
-    In the fable layer (the other written fables in place), which words must this fable's episodes carry?
+    With every fable in place (the only told layer), which words must this fable's episodes carry?
     Returns {day: [(word, why)]}."""
-    os.environ['PARCOURS_STORIES'] = 'fables'
     import stories_v2 as S
     lo, hi = m.FABLE['days']
     out = {d: [(S.STORIES[d]['vocab'][0], 'word of the day')] for d in range(lo, hi + 1)}

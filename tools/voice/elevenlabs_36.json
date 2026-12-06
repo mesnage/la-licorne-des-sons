@@ -1,0 +1,290 @@
+[
+  {
+    "id": "a",
+    "ipa": "a",
+    "label": "a",
+    "example": "patte",
+    "text": "aaaaaaa",
+    "group": "Voyelles"
+  },
+  {
+    "id": "a-back",
+    "ipa": "ɑ",
+    "label": "â",
+    "example": "pâte",
+    "text": "âââââââ",
+    "group": "Voyelles"
+  },
+  {
+    "id": "e",
+    "ipa": "e",
+    "label": "é",
+    "example": "été",
+    "text": "ééééééé",
+    "group": "Voyelles"
+  },
+  {
+    "id": "e-open",
+    "ipa": "ɛ",
+    "label": "è",
+    "example": "père",
+    "text": "èèèèèèè",
+    "group": "Voyelles"
+  },
+  {
+    "id": "schwa",
+    "ipa": "ə",
+    "label": "e",
+    "example": "petit",
+    "text": "eeeeeee",
+    "group": "Voyelles"
+  },
+  {
+    "id": "i",
+    "ipa": "i",
+    "label": "i",
+    "example": "lit",
+    "text": "iiiiiii",
+    "group": "Voyelles"
+  },
+  {
+    "id": "o",
+    "ipa": "o",
+    "label": "ô",
+    "example": "eau",
+    "text": "ôôôôôôô",
+    "group": "Voyelles"
+  },
+  {
+    "id": "o-open",
+    "ipa": "ɔ",
+    "label": "o ouvert",
+    "example": "porte",
+    "text": "ooooooo",
+    "group": "Voyelles"
+  },
+  {
+    "id": "eu",
+    "ipa": "ø",
+    "label": "eu fermé",
+    "example": "feu",
+    "text": "euuuuuu",
+    "group": "Voyelles"
+  },
+  {
+    "id": "eu-open",
+    "ipa": "œ",
+    "label": "eu ouvert",
+    "example": "peur",
+    "text": "œœœœœœœ",
+    "group": "Voyelles"
+  },
+  {
+    "id": "ou",
+    "ipa": "u",
+    "label": "ou",
+    "example": "roue",
+    "text": "ouuuuuuu",
+    "group": "Voyelles"
+  },
+  {
+    "id": "u",
+    "ipa": "y",
+    "label": "u",
+    "example": "lune",
+    "text": "uuuuuuuu",
+    "group": "Voyelles"
+  },
+  {
+    "id": "an",
+    "ipa": "ɑ̃",
+    "label": "an",
+    "example": "sans",
+    "text": "an",
+    "group": "Voyelles"
+  },
+  {
+    "id": "in",
+    "ipa": "ɛ̃",
+    "label": "in",
+    "example": "pain",
+    "text": "ain",
+    "group": "Voyelles"
+  },
+  {
+    "id": "on",
+    "ipa": "ɔ̃",
+    "label": "on",
+    "example": "pont",
+    "text": "on",
+    "group": "Voyelles"
+  },
+  {
+    "id": "un",
+    "ipa": "œ̃",
+    "label": "un",
+    "example": "brun",
+    "text": "un",
+    "group": "Voyelles"
+  },
+  {
+    "id": "p",
+    "ipa": "p",
+    "label": "p",
+    "example": "papa",
+    "text": "p",
+    "group": "Consonnes"
+  },
+  {
+    "id": "b",
+    "ipa": "b",
+    "label": "b",
+    "example": "bébé",
+    "text": "b",
+    "group": "Consonnes"
+  },
+  {
+    "id": "t",
+    "ipa": "t",
+    "label": "t",
+    "example": "tasse",
+    "text": "t",
+    "group": "Consonnes"
+  },
+  {
+    "id": "d",
+    "ipa": "d",
+    "label": "d",
+    "example": "dos",
+    "text": "d",
+    "group": "Consonnes"
+  },
+  {
+    "id": "k",
+    "ipa": "k",
+    "label": "k",
+    "example": "cou",
+    "text": "k",
+    "group": "Consonnes"
+  },
+  {
+    "id": "g",
+    "ipa": "ɡ",
+    "label": "g",
+    "example": "gare",
+    "text": "g",
+    "group": "Consonnes"
+  },
+  {
+    "id": "f",
+    "ipa": "f",
+    "label": "f",
+    "example": "feu",
+    "text": "ffffffff",
+    "group": "Consonnes"
+  },
+  {
+    "id": "v",
+    "ipa": "v",
+    "label": "v",
+    "example": "vie",
+    "text": "vvvvvvvv",
+    "group": "Consonnes"
+  },
+  {
+    "id": "s",
+    "ipa": "s",
+    "label": "s",
+    "example": "sac",
+    "text": "ssssssss",
+    "group": "Consonnes"
+  },
+  {
+    "id": "z",
+    "ipa": "z",
+    "label": "z",
+    "example": "zéro",
+    "text": "zzzzzzzz",
+    "group": "Consonnes"
+  },
+  {
+    "id": "ch",
+    "ipa": "ʃ",
+    "label": "ch",
+    "example": "chat",
+    "text": "chhhhhhh",
+    "group": "Consonnes"
+  },
+  {
+    "id": "j",
+    "ipa": "ʒ",
+    "label": "j",
+    "example": "joue",
+    "text": "jjjjjjjj",
+    "group": "Consonnes"
+  },
+  {
+    "id": "m",
+    "ipa": "m",
+    "label": "m",
+    "example": "maman",
+    "text": "mmmmmmmm",
+    "group": "Consonnes"
+  },
+  {
+    "id": "n",
+    "ipa": "n",
+    "label": "n",
+    "example": "nez",
+    "text": "nnnnnnnn",
+    "group": "Consonnes"
+  },
+  {
+    "id": "gn",
+    "ipa": "ɲ",
+    "label": "gn",
+    "example": "agneau",
+    "text": "gnnnnnnn",
+    "group": "Consonnes"
+  },
+  {
+    "id": "l",
+    "ipa": "l",
+    "label": "l",
+    "example": "lune",
+    "text": "llllllll",
+    "group": "Consonnes"
+  },
+  {
+    "id": "r",
+    "ipa": "ʁ",
+    "label": "r",
+    "example": "roue",
+    "text": "rrrrrrrr",
+    "group": "Consonnes"
+  },
+  {
+    "id": "yod",
+    "ipa": "j",
+    "label": "yod",
+    "example": "yeux",
+    "text": "yyyyyyyy",
+    "group": "Semi-voyelles"
+  },
+  {
+    "id": "w",
+    "ipa": "w",
+    "label": "w",
+    "example": "oui",
+    "text": "wwwwwwww",
+    "group": "Semi-voyelles"
+  },
+  {
+    "id": "huit",
+    "ipa": "ɥ",
+    "label": "u semi-voyelle",
+    "example": "huit",
+    "text": "huuuuuuu",
+    "group": "Semi-voyelles"
+  }
+]

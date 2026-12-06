@@ -1,134 +1,214 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6e6d9"><title>L’aventure de Paillette · La Licorne des Sons</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6e6d9">
+<title>Paillette · 100 missions pour apprendre à lire</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Paillette"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script src="js/pwa.js" defer></script>
-<link rel="stylesheet" href="css/style.css?v=review-16"><link rel="stylesheet" href="css/prototype.css?v=ateliers-sons-2">
-<link rel="stylesheet" href="css/storybook.css?v=accueil-1">
-<link rel="stylesheet" href="css/sentences.css?v=accueil-1">
-<link rel="stylesheet" href="css/chapters.css?v=pwa-20">
-<link rel="stylesheet" href="css/progress.css?v=suivi-1">
-<link rel="stylesheet" href="css/meadow-game.css?v=perf-19">
-<link rel="stylesheet" href="css/menu.css?v=accueil-2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paillette">
+<link rel="preload" href="assets/fonts/Andika-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/parcours.css?v=roue-2">
+<link rel="stylesheet" href="css/parcours-parent.css?v=r5-1">
+<link rel="stylesheet" href="css/parcours-map.css?v=b1-1">
+<link rel="stylesheet" href="css/parcours-rev.css?v=rev-1">
+<link rel="stylesheet" href="css/parcours-album.css?v=r2-u">
+<link rel="stylesheet" href="css/parcours-training.css?v=roue-2">
+<link rel="stylesheet" href="css/parcours-grand.css?v=grand-1">
+<script src="js/parcours/support.js?v=e1"></script>
 </head>
-<body class="prototype painted-game" data-screen="menu">
-<div id="adventureWorld" role="img" aria-label="Paillette suit un sentier à travers la prairie et la forêt vers le château"></div>
-<header class="adventure-header">
- <a href="index.html" class="adventure-brand"><span aria-hidden="true">✦</span> La Licorne des Sons</a>
- <button id="worldName" class="world-name" type="button" aria-haspopup="dialog" aria-controls="worldDialog" aria-expanded="false" aria-label="Choisir un monde" disabled><span data-art="flower"></span><span class="world-name-label">La prairie des fleurs</span><span class="world-name-short" aria-hidden="true">Décor</span><span class="world-chevron" aria-hidden="true">⌄</span></button>
- <button id="adventureHome" class="adventure-icon" hidden aria-label="Faire une pause ou choisir une activité"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><rect width="5" height="20" rx="2" fill="currentColor"/><rect x="11" width="5" height="20" rx="2" fill="currentColor"/></svg></button>
-</header>
-<main>
- <section id="adventureMenu" class="adventure-menu" aria-labelledby="menuTitle">
-  <img class="menu-mascot" src="assets/storybook/paillette-et-caneton.svg" width="168" height="121" alt="" aria-hidden="true">
-  <div id="chapterHome">
-  <h1 id="menuTitle" class="menu-heading">Joue avec Paillette</h1>
-  <a class="chapter-tile curriculum-menu-tile tone-gold" href="parcours.html">
-   <img src="assets/storybook/chateau-peint.svg" width="56" height="56" alt="">
-   <span><strong>Parcours d’aventure</strong><small>Apprends à lire</small></span>
-   <span class="curriculum-menu-arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="revision-return" href="parcours.html" data-revision-return hidden>Retour à mon étape</a>
-  <a class="missing-menu-tile" href="missing-letters.html">
-   <span class="missing-menu-icon" aria-hidden="true">a _ c</span>
-   <span><strong>La lettre cachée</strong><small>Complète les mots · 3 niveaux</small></span>
-   <span aria-hidden="true">→</span>
-  </a>
-  <h2 id="revisionTitle" class="revision-title">Ateliers de révision</h2>
-  <div id="chapterTiles" class="chapter-tiles" role="group" aria-labelledby="revisionTitle"></div>
-  </div>
-  <div id="chapterActivities" hidden>
-   <nav class="workshop-nav" aria-label="Navigation des ateliers">
-    <button id="chapterBack" class="chapter-back" type="button" aria-label="Revenir aux ateliers de révision">← Tous les ateliers</button>
-    <a class="revision-return" href="parcours.html" data-revision-return>Parcours d’aventure →</a>
-   </nav>
-   <h2 id="chapterTitle" class="chapter-title" tabindex="-1"></h2>
-   <div id="adventureModules" class="adventure-modules"></div>
-  </div>
-  <div class="adventure-menu-footer"><button id="rewardPending" class="adventure-text-button">Mes cadeaux du jour</button></div>
-  <details class="adventure-help"><summary>Aide aux parents</summary><p>Le parcours avance étape par étape. Les ateliers sont en accès libre. La progression et les cadeaux restent sur cet appareil.</p>
-   <div class="install-app"><button id="progressButton" class="install-button" type="button" aria-haspopup="dialog" aria-controls="progressDialog">Suivi des progrès</button></div>
-   <div id="installApp" class="install-app" hidden><button id="installButton" class="install-button" type="button">Installer le jeu sur cet appareil</button><p id="installSteps" role="status" aria-live="polite" hidden></p></div></details>
-  <a id="legacyFallback" href="classic.html" hidden>Ouvrir les activités de secours →</a>
-  <p id="engineStatus" class="adventure-status" role="status">Paillette prépare son voyage…</p>
- </section>
- <section id="adventureHud" class="adventure-hud" aria-label="Ton voyage" hidden>
-  <span id="activityName"></span><span id="adventureCount">0 / 10</span>
-  <small id="adventureTotal">Voyage : 0 / 20</small><small id="adventureRefuge">Refuge à 5 cristaux</small>
-  <div id="adventureProgress" role="progressbar" aria-label="Cristaux collectés" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span></span><i class="checkpoint-tick" aria-hidden="true"></i></div>
- </section>
- <section id="adventureQuestion" class="adventure-question" aria-labelledby="questionTitle" hidden>
-  <div class="adventure-question-top"><div><span class="adventure-eyebrow" id="checkpointName">UN CRISTAL À LIBÉRER</span><h2 id="questionTitle">Écoute bien…</h2></div>
-   <button id="listenBtn" class="adventure-speaker"><span data-art="sound"></span> Réécouter</button></div>
-  <p id="adventureAudioStatus" class="adventure-status" role="status" aria-live="polite"></p>
-  <div id="sentenceWorkbench" class="sentence-workbench" hidden>
-   <div id="sentenceModel" class="sentence-model"><span>Le modèle</span><p id="sentenceTarget"></p></div>
-   <p id="sentenceInstruction" class="sentence-instruction"></p>
-   <div id="sentenceAssembly" class="sentence-assembly" role="group" aria-label="Ta phrase" aria-live="polite"></div>
-  </div>
-  <p id="typoInstruction" class="typo-instruction" hidden>Un mot est mal écrit. Touche ce mot !</p>
-  <div id="adventureChoices" class="adventure-choices" role="group" aria-label="Choisis ce que tu entends"></div>
-  <p id="typoCorrection" class="typo-correction" role="status" aria-live="polite" hidden></p>
-  <p id="adventureFeedback" class="adventure-feedback" role="status" aria-live="polite">Regarde bien chaque lettre. Tu peux prendre ton temps.</p>
- </section>
- <p id="adventureWalking" class="adventure-walking" role="status" hidden>Bravo ! Paillette avance vers le prochain cristal…</p>
- <section id="adventureFinish" class="adventure-finish" aria-labelledby="finishTitle" hidden>
-  <p class="adventure-eyebrow">LE CHÂTEAU DE CRISTAL</p><h1 id="finishTitle" tabindex="-1">Quelle belle aventure !</h1>
-  <p id="adventureResult"></p><div id="finishCrystals" class="gems-row" aria-hidden="true"></div>
-  <p>Chaque mot, chaque son fait briller le château.</p>
-  <button id="winReward" class="adventure-primary">Tourner la roue des cadeaux</button>
-  <button id="adventureAgain" class="adventure-secondary">Rejouer cette aventure</button>
-  <button id="adventureChoose" class="adventure-text-button">Choisir une autre activité</button>
-  <a class="revision-return" href="parcours.html" data-revision-return>Parcours d’aventure →</a>
- </section>
- <p id="adventureStorage" class="adventure-storage"></p>
+<body class="painted-game parcours">
+<p id="bootStatus" class="boot" role="status">Paillette prépare le voyage…</p>
+<p id="testBadge" class="p-test-badge" hidden>Mode test</p>
+
+<!-- First run, for the parent: one sentence, the child's animal, « C'est parti ! » (details folded away) -->
+<main id="screenSetup" data-screen hidden class="p-screen p-painted p-setup" data-habitat="meadow">
+  <section class="p-sheet p-setup-card">
+    <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-sheet-mascot">
+    <h1>Bienvenue&nbsp;!</h1>
+    <p class="p-lead">100 petites missions de 5 à 7 minutes, une par jour. Tout reste sur cet appareil.</p>
+    <h2>L’animal de votre enfant</h2>
+    <div id="setupAvatars" class="chips p-avatars"></div>
+    <button id="setupStart" class="p-gold-btn" type="button">C’est parti&nbsp;!</button>
+    <details class="p-more"><summary>En savoir plus</summary>
+      <p>Paillette apprend à lire à votre enfant, une correspondance entre les lettres et les sons à la fois, au plus 15 minutes de jeu par jour, sans compte. La roue des cadeaux, le temps de jeu et les sons déjà vus à l’école se règlent dans l’espace des parents.</p>
+    </details>
+  </section>
 </main>
-<dialog id="worldDialog" class="adventure-level-dialog world-dialog" aria-labelledby="worldDialogTitle" aria-describedby="worldDialogHint">
- <button id="worldDialogClose" class="dialog-close" type="button" aria-label="Fermer le choix des mondes">✕</button>
- <p class="adventure-eyebrow">OÙ VEUX-TU TE PROMENER ?</p>
- <h2 id="worldDialogTitle">Choisis ton monde</h2>
- <p id="worldDialogHint">Change de décor. Tu gardes tes cristaux et ta question !</p>
- <div id="worldChoices" class="world-choices" role="group" aria-label="Les mondes de Paillette"></div>
-</dialog>
-<dialog id="progressDialog" class="adventure-level-dialog progress-dialog" aria-labelledby="progressTitle">
- <button id="progressClose" class="dialog-close" type="button" aria-label="Fermer le suivi des progrès">✕</button>
- <p class="adventure-eyebrow">Espace parents</p>
- <h2 id="progressTitle">Suivi des progrès</h2>
- <div id="progressBody"></div>
-</dialog>
-<dialog id="adventurePause" class="adventure-level-dialog adventure-pause" aria-labelledby="pauseTitle">
- <p class="adventure-eyebrow">ON PREND SON TEMPS</p><h2 id="pauseTitle">Une petite pause ?</h2>
- <p>Paillette t’attend ici. Tu peux reprendre exactement où tu en étais.</p>
- <button id="adventureResume" class="adventure-primary" autofocus>Reprendre l’aventure</button>
- <button id="pauseWorld" class="adventure-text-button">Changer de monde</button>
- <button id="pauseReward" class="adventure-text-button">La roue des cadeaux</button>
- <button id="adventureLeave" class="adventure-text-button">Choisir une autre activité</button>
- <a class="revision-return" href="parcours.html" data-revision-return>Parcours d’aventure →</a>
- <small>Changer d’activité recommence le voyage. Les progrès et les cadeaux sont conservés.</small>
-</dialog>
-<!-- Shared reward wheel and local gift counts. -->
-<dialog id="rewardsDialog" class="reward-dialog" aria-labelledby="rewardTitle">
-  <button id="rewardsClose" class="dialog-close" data-close-dialog aria-label="Fermer les récompenses">✕</button>
-  <p class="reward-eyebrow">LES PETITES SURPRISES DE PAILLETTE</p>
-  <h2 id="rewardTitle">La roue des cadeaux</h2>
-  <p>Une aventure terminée, un tour de roue !</p>
-  <div class="wheel-stage">
-    <div class="wheel-pointer" aria-hidden="true">▼</div>
-    <div id="rewardWheel" class="reward-wheel" role="img" aria-label="Roue à dix cases : cinq pièces pour la tirelire, deux bonbons, deux chocolats et dix minutes de télé"></div>
-    <span class="wheel-hub" aria-hidden="true"><img src="assets/storybook/chateau-peint.svg" width="40" height="40" alt=""></span>
+
+<!-- Child home: « Joue avec Paillette » on the painting of her world -->
+<main id="screenHome" data-screen hidden class="p-screen p-painted p-home">
+  <header class="p-topbar">
+    <span class="p-who"><span id="homeAvatar" class="avatar big"></span><span id="homeProfiles" class="chips"></span></span>
+    <button id="btnParent" class="p-pill" type="button" aria-label="Espace des parents">Parents</button>
+  </header>
+  <img src="assets/storybook/paillette-et-caneton.svg" alt="Paillette" class="p-hero-art p-home-mascot">
+  <span id="homeZz" class="p-home-zz" aria-hidden="true" hidden>z<b>z</b><i>z</i></span>
+  <section class="p-sheet p-home-card">
+    <h1 class="p-title">Joue avec Paillette</h1>
+    <button id="btnAdventure" class="p-adventure" type="button">
+      <span class="p-adv-thumb"><img id="homeThumb" alt="" decoding="async"></span>
+      <span class="p-adv-copy"><strong>Mon aventure</strong><small id="homeWorld"></small><span id="homeStones"></span></span>
+      <span class="p-adv-go" aria-hidden="true"></span>
+      <span id="homeMission" class="p-sr"></span>
+      <span id="homeTired" class="p-adv-moon" hidden></span>
+    </button>
+    <h2 id="ateliersTitle" class="p-section">Les ateliers</h2>
+    <div id="homeWorkshops" class="p-workshops" role="group" aria-labelledby="ateliersTitle"></div>
+    <nav class="p-home-foot" aria-label="Mes trésors">
+      <button id="btnBooks" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma bibliothèque</span></button>
+      <button id="btnRoom" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma chambre</span></button>
+      <button id="btnTraining" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>La roue des trésors</span></button>
+    </nav>
+    <p id="homeAudio" class="p-test" hidden></p>
+    <p id="homeStorage" class="p-test" hidden>⚠️ La progression ne peut pas être enregistrée sur cet appareil (navigation privée ou stockage plein). Les missions de ce soir seront perdues à la fermeture.</p>
+  </section>
+</main>
+
+<!-- « Mon parcours de lecture »: the ten fables (Fables mode, js/parcours/map.js chapterModel) or the seven worlds -->
+<main id="screenWorlds" data-screen hidden class="p-screen p-painted p-worlds">
+  <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
+  <section class="p-sheet pm-hero">
+    <div class="pm-hero-copy">
+      <h1 class="p-title">Mon parcours de lecture</h1>
+      <p id="worldsCount" class="pm-count"></p>
+      <button id="worldsContinue" class="p-gold-btn p-gold-play" type="button"><span class="p-gold-dot" aria-hidden="true"></span>Continuer mon aventure</button>
+    </div>
+    <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="pm-hero-art">
+  </section>
+  <nav id="worldsList" class="pm-worlds" aria-label="Les sept mondes"></nav>
+</main>
+
+<!-- One fable (or world): the winding path, Paillette on today's stone, the album at the end -->
+<main id="screenMap" data-screen hidden class="p-screen p-painted p-map">
+  <header class="p-sheet pm-head">
+    <button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button>
+    <div class="pm-head-copy"><span id="mapLabel" class="pm-label"></span><h1 id="mapTitle" class="p-title"></h1><span id="mapLumis"></span></div>
+    <button id="btnWorlds" class="p-icon-btn pm-worlds-btn" type="button" aria-label="Les sept mondes"><span class="p-icon-label">Les mondes</span></button>
+  </header>
+  <section id="mapTrail" class="pm-trail" aria-label="Le chemin"></section>
+</main>
+
+<!-- Mission -->
+<main id="screenMission" data-screen hidden class="p-mission">
+  <header class="adventure-header p-mission-head">
+    <button id="btnPause" class="p-round" type="button" aria-label="Pause"></button>
+    <button id="btnWorld" class="p-round p-world-btn" type="button" aria-label="Choisir un monde" hidden></button>
+    <button id="btnReplay" class="p-round" type="button" aria-label="Réécouter"></button>
+  </header>
+  <div id="adventureHud" class="p-hud">
+    <div id="mStops" class="stops"></div>
+    <span class="p-sr" aria-live="off">Cristaux : <span id="mGems">0</span></span>
   </div>
-  <button id="spinReward" class="big-btn candy c-sun">Tourner la roue !</button>
-  <p id="rewardResult" class="reward-result" role="status" aria-live="polite"></p>
-  <p class="wheel-odds">Pièce pour la tirelire : 50 % · Bonbons : 20 % · Chocolat : 20 % · 10 minutes de télé : 10 %.</p>
-  <h3>Aujourd’hui : <span id="dailyTotal">0</span> cadeau(x)</h3>
-  <ul id="dailyPrizes" class="daily-prizes"></ul>
-  <p class="reward-storage-note"></p>
+  <div id="pWorld" class="pilot-world" aria-hidden="true"></div>
+  <!-- while a world loads: its painting, the painted Paillette and duckling, the mission's title (UX r5 plan, item 4) -->
+  <div id="pPoster" class="p-poster" aria-hidden="true" hidden><img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-poster-art"><p id="posterTitle" class="p-poster-title"></p><span class="p-poster-dots"><i></i><i></i><i></i></span></div>
+  <p id="mNote" class="p-note" role="status" hidden></p>
+  <button id="btnHelp" class="p-help" type="button" aria-label="Aide" hidden></button>
+  <section id="pPanel" class="pilot-panel p-panel" aria-live="polite">
+    <div id="pStim" class="p-stim"></div>
+    <div id="pChoices" class="p-choices"></div>
+    <div id="pActions" class="p-actions"></div>
+  </section>
+</main>
+
+<!-- Ending ritual: on the painting of her world -->
+<main id="screenEnd" data-screen hidden class="p-screen p-painted p-end">
+  <section class="p-sheet p-end-card">
+    <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-sheet-mascot p-end-art">
+    <h1 id="endTitle"></h1>
+    <div id="endCrystals" class="p-end-gems" aria-hidden="true"></div>
+    <div id="endStrip" class="p-end-stones" hidden></div>
+    <div id="endChest" class="p-chest" role="img" hidden><span class="p-chest-stage"><b id="endPlush" class="p-prize-plush"></b><span class="p-chest-icon"><i class="p-chest-lid"></i><i class="p-chest-box"></i></span><b id="endCostume" class="p-prize-costume"></b></span></div>
+    <div class="p-end-actions">
+      <button id="endSpin" class="p-spin-btn" type="button" hidden aria-label="Tourner la roue des cadeaux"><span class="p-spin-ico" aria-hidden="true"></span></button>
+      <button id="endHouse" class="p-icon-btn p-end-house" type="button" data-home aria-label="Retour à la maison"></button>
+      <button id="endRevise" class="p-revise-btn" type="button" hidden aria-label="Révision"></button>
+      <button id="endNext" class="p-next big p-end-home" type="button"></button>
+    </div>
+  </section>
+</main>
+
+<main id="screenBooks" data-screen hidden class="p-screen p-painted p-list-screen">
+  <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
+  <section class="p-sheet">
+    <h1 class="p-title p-title-ico" id="booksTitle">Ma bibliothèque</h1>
+    <div id="booksList" class="books-library"></div>
+  </section>
+  <div id="bookReader" class="book-reader" hidden></div>
+  <div id="albumReader" class="album-reader" hidden></div>
+</main>
+
+<main id="screenRoom" data-screen hidden class="p-screen p-painted p-list-screen" data-habitat="peluches">
+  <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
+  <section class="p-sheet">
+    <h1 class="p-title p-title-ico" id="roomTitle">Ma chambre</h1>
+    <h2 class="p-section">Mes étoiles</h2>
+    <div id="homeCalendar" class="calendar"></div>
+    <p id="roomChest" class="room-chest" role="img"></p>
+    <h2 class="p-section">Mes peluches</h2><div id="roomPlush" class="plushes"></div>
+    <h2 class="p-section">Les costumes de Paillette</h2><div id="roomCostumes" class="plushes"></div>
+  </section>
+</main>
+
+<!-- « La roue des trésors » (owner, 4–5 Dec; first « Entraînement »): free practice lists, open from the start,
+     each played as the online adventure (js/parcours/training.js) -->
+<main id="screenTraining" data-screen hidden class="p-screen p-painted p-list-screen p-training">
+  <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
+  <section class="p-sheet">
+    <h1 class="p-title p-title-ico" id="trainingTitle">La roue des trésors</h1>
+    <div id="trainingLists" class="tr-groups"></div>
+    <p id="trainingNote" class="p-test" hidden></p>
+  </section>
+</main>
+
+<main id="screenParent" data-screen hidden class="p-screen p-card-screen p-parent-screen">
+  <header class="p-parent-banner">
+    <button id="parentClose" class="p-icon-btn p-parent-back" type="button" aria-label="Retour au jeu"></button>
+    <h1>Espace des parents</h1>
+  </header>
+  <nav class="p-tabs" role="tablist">
+    <button data-ptab="week" role="tab" type="button">Ses progrès</button>
+    <button data-ptab="settings" role="tab" type="button">Réglages</button>
+    <button data-ptab="stories" role="tab" type="button">Histoires</button>
+  </nav>
+  <div id="parentBody" class="p-parent-body"></div>
+</main>
+
+<!-- The family wheel opens as its own full-screen moment (UX r3 plan, item 14) -->
+<dialog id="wheelDialog" class="p-dialog p-wheel-dialog" aria-label="La roue des cadeaux">
+  <div id="endWheel" class="p-wheel" hidden></div>
+  <button id="wheelClose" class="p-next big p-end-home" type="button" aria-label="Continuer" hidden></button>
 </dialog>
-<script type="module" src="js/prototype/boot.js?v=accueil-22"></script>
-</body></html>
+<!-- Fables pilot: the bedtime story (parents' area), dark, the album's told pages in a row -->
+<dialog id="bedtimeDialog" class="p-dialog p-bedtime" aria-label="Histoire du soir"></dialog>
+<dialog id="pauseDialog" class="p-dialog p-pause" aria-label="Pause">
+  <div class="p-pause-art" aria-hidden="true"><img src="assets/storybook/paillette-et-caneton.svg" alt=""><span>💤</span></div>
+  <button id="pauseResume" class="p-pause-play" type="button" aria-label="Reprendre"><span aria-hidden="true" class="p-ico-slot" data-ico="play"></span></button>
+  <button id="pauseQuit" class="p-pause-home" type="button" aria-label="Retour à la maison"><span aria-hidden="true" class="p-ico-slot" data-ico="house"></span></button>
+  <button id="pauseWorld" class="p-pause-world" type="button" aria-label="Choisir un monde" hidden></button>
+</dialog>
+<!-- « La roue des trésors »: the online game's world picker (the eleven painted worlds; the round keeps its question) -->
+<dialog id="worldDialog" class="p-dialog p-world-dialog" aria-label="Choisis ton monde">
+  <div id="worldChoices" class="p-world-choices"></div>
+  <button id="worldClose" class="p-next big p-end-home p-world-close" type="button" aria-label="Continuer"></button>
+</dialog>
+<!-- The adults' gate (js/parcours/gate.js builds it in .gate-host; the same gate guards « Lire avec un grand ») -->
+<dialog id="gateDialog" class="p-dialog p-gate"><div class="gate-host"></div><form method="dialog"><button class="p-next secondary">Annuler</button></form></dialog>
+<!-- No sound: picture-only for the child (try again, or the house); one line for the adult -->
+<dialog id="noSoundDialog" class="p-dialog p-nosound" aria-label="Pas de son">
+  <div class="p-nosound-art" aria-hidden="true"><img src="assets/storybook/paillette-et-caneton.svg" alt=""><span>🔇</span></div>
+  <button id="noSoundRetry" class="p-nosound-retry" type="button" aria-label="Réessayer le son"><span aria-hidden="true">🔊</span><b aria-hidden="true">↻</b></button>
+  <button id="noSoundHome" class="p-pause-home" type="button" aria-label="Retour à la maison"><span aria-hidden="true" class="p-ico-slot" data-ico="house"></span></button>
+  <p class="p-nosound-adult">Pour les parents&nbsp;: le son ne marche pas (volume, bouton silencieux, connexion&nbsp;?). La mission attend&nbsp;; les réponses données sans le son ne comptent pas.</p>
+</dialog>
+<!-- Reading aloud with a grown-up: the child hears « Va chercher un grand »; the list opens behind the adults' gate -->
+<dialog id="grownDialog" class="p-dialog"><div class="grown-gate"></div><div class="grown-body" hidden><h2>Avec un grand</h2><p>Votre enfant lit chaque mot à voix haute. Touchez ✓ quand un mot est bien lu. S’il bloque, lisez-le ensemble : ce n’est pas un test.</p><div class="grown-list"></div><button class="p-next grown-save" type="button">Enregistrer</button><form method="dialog"><button class="p-next secondary">Plus tard</button></form></div></dialog>
+<p id="caption" class="p-caption" hidden></p>
+<noscript><p>Active JavaScript pour jouer avec Paillette.</p></noscript>
+<script type="module" src="js/parcours/app.js?v=grand-1"></script>
+</body>
+</html>

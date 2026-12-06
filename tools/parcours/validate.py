@@ -811,10 +811,8 @@ for _d in sorted(SW):
     _gap = question_gaps(_d, SW[_d])
     if _gap:
         errors.append(f"D{_d:03d} the story question relies on « {', '.join(_gap)} », not told in the day's story: {SW[_d]['q']}")
-# the rule catches the p8 regression itself (M28 told without « Paillette en reprend trois fois »)
-# (on the Paillette layer: in the fable layer M28 tells fable 3)
-if 'Paillette en reprend trois fois : miam ! ' in SW[28]['narr']:
-    assert question_gaps(28, {**SW[28], 'narr': SW[28]['narr'].replace('Paillette en reprend trois fois : miam ! ', '')}) == ['Paillette', 'reprend', 'trois'], 'question rule'
+# the rule catches what it is for: a question about something the day's story does not tell
+assert question_gaps(28, {**SW[28], 'q': 'Pourquoi Paillette reprend-elle trois fois du gâteau ?'}), 'question rule'
 HOOK_RESOLVED = {9: 'moulin', 29: 'cascade'}   # hooks asking about something that must be set right at the end
 for m in MISSIONS[:30]:
     d = m['day']
@@ -914,9 +912,6 @@ for wi in (1, 2):
     for n, m in enumerate(news, 1):
         if wi == 1 and n >= 3 and ORD_M[n] not in m['narr']:
             errors.append(f"D{m['day']:03d} the story does not count its Lumi (« {ORD_M[n]} »)")
-        # Fables F1: in the fable layer the codas of world 2 say « son Lumi chante » (no lanterns: pages and Lumis only)
-        if wi == 2 and not STORIES_V2.FABLE_MODE and f'{ORD_F[n]} lanterne' not in m['narr']:
-            errors.append(f"D{m['day']:03d} the story does not count its lantern (« {ORD_F[n]} lanterne »)")
 # 6. introduced before it is named: a thing first brought by a story with « un / une » is never named with « le / la »,
 #    heard in a listening game or shown as a choice picture in an earlier mission (« le cheval » in M25, « un grand
 #    cheval » in M26)
@@ -962,8 +957,8 @@ for m in MISSIONS[:30]:
     _earlier = {_nb(x) for e in MISSIONS[:d - 1] if e['kind'] != 'BOOK' and _world_of[e['day']] == _world_of[d] for x in e['story']}
     if True:
         for sent in (m['story'] if m['kind'] != 'BOOK' else [x for x in m['story'] if _nb(x) not in _earlier]):
-            # round 2 (editor r2 § 5, teacher r2 P1-3): in the Fables layer a picture sentence of the Paillette layer (a
-            # scene, F8P) needs no telling: the picture gives it its meaning; a fable's own line still says its episode
+            # round 2 (editor r2 § 5, teacher r2 P1-3): a picture sentence (a scene, F8P) needs no telling: the picture
+            # gives it its meaning; a fable's own line still says its episode
             if STORIES_V2.FABLE_MODE and sent in SCENES and sent not in (getattr(STORIES_V2, 'FABLE_READ', {}).get(d) or []):
                 continue
             for tok in tokens(sent):
@@ -1211,18 +1206,11 @@ errors += grand_errors()
 # ---- Fables (tools/parcours/fables/, one module per fable): the generic fable rules (schema, ≈ 300 characters, the
 # Lumi's coda on new sounds, no death, the moral never told, read lines decodable on their day and names told before,
 # questions answerable from what was told, albums of 6-8 pages whose captions she read); then the fable layer of the
-# missions passes every rule above: validate.py runs itself again with PARCOURS_STORIES=fables (errors « fables: … »)
+# missions (the only told layer, stories_v2.py puts the fables in place at import) passes every rule above
 import fables as _FABLES
 _fe, _fw = _FABLES.checks(MISSIONS, available_day, with_warnings=True)
 errors += _fe
 warnings += _fw
-if not STORIES_V2.FABLE_MODE and not os.environ.get('PARCOURS_NO_FABLES'):
-    import subprocess as _sp
-    _fr = _sp.run([sys.executable, os.path.abspath(__file__)], env={**os.environ, 'PARCOURS_STORIES': 'fables'}, capture_output=True, text=True)
-    _fe = [l.strip()[2:] for l in _fr.stdout.splitlines() if l.startswith('  E ')]
-    errors += ['fables: ' + e for e in _fe]
-    if _fr.returncode and not _fe:
-        errors.append('fables: the fable layer could not be validated: ' + (_fr.stderr.strip().splitlines() or ['?'])[-1])
 
 if '--json' in sys.argv:
     out = sys.argv[sys.argv.index('--json') + 1]

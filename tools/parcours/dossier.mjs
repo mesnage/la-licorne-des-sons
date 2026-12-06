@@ -1,7 +1,7 @@
 // Mission dossier for reviewers: every step of missions A..B as the child meets them, with what is said and by which
 // voice (G = told, R = read keys: both recorded by Guillaume since 1 Dec), what is shown, and the expected answer.
 //   node tools/parcours/dossier.mjs 1 30 [seed] > dossier.md
-//   PARCOURS_CONTENT=/tmp/parcours-dry/parcours-v3.json PARCOURS_STORIES=fables node tools/parcours/dossier.mjs 11 20   (a writer's dry run)
+//   PARCOURS_CONTENT=/tmp/parcours-dry/parcours-v3.json node tools/parcours/dossier.mjs 11 20   (a writer's dry run)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,8 +10,8 @@ import { buildMission } from '../../js/parcours/session.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 // PARCOURS_CONTENT: another built content (build_runtime.py --dry-run writes one in /tmp/parcours-dry)
 const content = JSON.parse(fs.readFileSync(process.env.PARCOURS_CONTENT || path.join(ROOT, 'content/parcours/parcours-v3.json')));
-// Fables: PARCOURS_STORIES=fables shows missions with the fables' told layer (the parents' default switch)
-if (process.env.PARCOURS_STORIES === 'fables') (await import('../../js/parcours/fables.js')).applyStories(content, 'fables', { usable: () => true });
+// the missions carry their fable (Les Fables enchantées, the only told layer: build_runtime.py)
+(await import('../../js/parcours/fables.js')).applyStories(content);
 const [a = 1, b = 30, seed = 1] = process.argv.slice(2).map(Number);
 const cap = content.captions;
 

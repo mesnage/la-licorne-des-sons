@@ -77,6 +77,25 @@ export function createRenderer(ctx) {
   /** Something to tap must never wait silently: the arrow lights up when it becomes available. */
   function enableLater(b, ms) { b.disabled = true; const t = setTimeout(() => { b.disabled = false; b.classList.add('p-ready'); }, ms); return t; }
 
+  /** « La lettre cachée » (La roue des trésors, owner 6 Dec): the word's picture, the word written with an empty box
+   * where a letter hides (« Je découvre »: the whole word above it as a model), three letters on the doors. The right
+   * letter fills the box; the word is heard (its own recording) when the question opens and with 👂. */
+  function cachee(step) {
+    const box = el('div', 'p-read p-cachee' + (step.model ? ' with-model' : ''));
+    if (step.pic) box.append(el('span', 'p-emoji p-cachee-pic', picOf(step.pic, step)));
+    if (step.model) box.append(el('span', 'p-cachee-model', `<small>Le modèle</small>${esc(step.model)}`));
+    const i = step.gap.indexOf('_');
+    const word = el('span', 'p-word p-fit p-cachee-word', `${esc(step.gap.slice(0, i))}<span class="p-cachee-slot" aria-hidden="true"></span>${esc(step.gap.slice(i + 1))}`);
+    word.setAttribute('aria-label', [...step.gap].map(c => (c === '_' ? 'lettre cachée' : c)).join(', '));
+    box.append(word);
+    stim.append(box);
+    const fill = () => { const slot = word.querySelector('.p-cachee-slot'); if (slot) { slot.textContent = step.answer; slot.classList.add('found'); } };
+    makeChoices(step, { big: true }).forEach(b => b.addEventListener('click', () => { if (b.dataset.id === step.answer) fill(); }));
+    requestAnimationFrame(refit);
+    speak([intro(step), step.intro ? 300 : 0, step.sound]);
+    return { replay: () => speak([step.sound]), help: () => { speak([step.sound]); dim(step); }, reveal: fill };
+  }
+
   /** Answer buttons that choose at once (letters, pictures, thumbs…). */
   /** UI F1: an answer's picture as the game draws it (Fables mode: the album's drawings in place of emoji, app.js). */
   const picOf = (p, step) => (p && ctx.pic ? ctx.pic(p, step) : p);
@@ -281,6 +300,7 @@ export function createRenderer(ctx) {
       return { replay: () => speak([...(bridge ? [bridge, 300] : []), step.model?.a]) };
     },
     F1(step) {
+      if (step.q === 'cachee') return cachee(step);
       // et / est (review p4): the phrase is shown with its gap, in the reading font, above the little words
       if (step.gap) stim.append(el('div', 'p-read p-sentence p-gap', `<span class="p-word">${esc(step.gap)}</span>`));
       makeChoices(step, { big: true });

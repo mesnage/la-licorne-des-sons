@@ -14,13 +14,13 @@ TOUCHED (page.touchscreen.tap, a touch context) at 390×844, 844×390 and 1024×
 
 MP3s are answered with a silent clip; ?debug&voiced&fast. Exit code 1 on any failure.
 
-    python3 tools/parcours/door-taps-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME]
+    python3 tools/parcours/door-taps-browser.py --url http://localhost:8080/index.html [--browser-path CHROME]
 """
 import argparse, base64, json, sys
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default=None)
 ap.add_argument('--sizes', default='390x844,844x390,1024x768')
 args = ap.parse_args()

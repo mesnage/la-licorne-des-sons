@@ -1,24 +1,15 @@
-/* Les Fables enchantées: ten La Fontaine fables told over the 100 missions, one fable per ten missions.
+/* Les Fables enchantées: ten La Fontaine fables told over the 100 missions, one fable per ten missions. They are the
+ * game's only told layer (owner, 6 Dec 2026: the Paillette stories were removed).
  *
- * content.fables (tools/parcours/fables/, one module per fable, through build_runtime.py) holds each WRITTEN fable's
- * told layer for its missions (title, hook, second opening line, narration, question and options, a few bridge
- * lines; and, when the fable adds a decoded line of its own, the mission's sentences), the album and La Fontaine's
- * original. content.chapters lists the ten chapters of the map, written or not, with the album's pictures (`art`) and
- * the cover's thumbnail (`thumb`). applyStories() swaps each fable's layer into content.missions when the parents'
- * switch says « Fables » (the default) and every clip of it can be played; otherwise its missions keep Paillette's
- * stories. What the child reads, the models and the games never change, except a fable's own decoded line (at most
- * two a mission, checked by validate.py and session_check.mjs). Pure functions (Node tests), no DOM.
+ * content.fables (tools/parcours/fables/, one module per fable, through build_runtime.py) holds each fable's told
+ * layer for its missions (title, hook, second opening line, narration, question and options, a few bridge lines, its
+ * own decoded lines), the album and La Fontaine's original. The build puts each episode into its mission
+ * (content.missions[d]: the told fields, `fable` = the fable's id), so the game plays the missions as they are and a
+ * fable clip not recorded yet keeps its mission waiting like any other clip (voicecheck.js). content.chapters lists
+ * the ten chapters of the map with the album's pictures (`art`) and the cover's thumbnail (`thumb`). Pure functions
+ * (Node tests), no DOM.
  */
 
-export const MODES = ['fables', 'paillette'];
-/** The parents' choice (profile.settings.stories): Fables unless they chose Paillette. */
-export const storyMode = profile => (profile?.settings?.stories === 'paillette' ? 'paillette' : 'fables');
-
-/** Mission fields a fable episode replaces (the bridge lives in the model, the rest on the mission). */
-// Fables F1: `vocab`, a word of the fable as the word of the day (said after the story, recalled the next day)
-// round 2: `picStyle` ('emoji': the story question keeps its emoji, not the album drawings; C-NOTES.md) and `moral`, La Fontaine's words on the fable's last mission (said after the story question; C-NOTES.md)
-const FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home', 'story', 'vocab', 'moral', 'picStyle'];
-const FABLE_ONLY = new Set(['moral', 'picStyle']);
 const KEY_RE = /^([PR][A-Z0-9]*|W|w|n|u|SY):/;
 function keysOf(value, into = new Set()) {
   if (typeof value === 'string') { if (KEY_RE.test(value)) into.add(value); }
@@ -30,7 +21,6 @@ function keysOf(value, into = new Set()) {
 /** Every clip the fable's told layer needs in the missions (not the album, not the optional original). */
 export function fableKeys(fable) {
   const keys = new Set();
-  // a fable's own decoded lines are recorded with the fable (the mission's other sentences are the mission's)
   for (const ep of Object.values(fable.episodes || {})) keysOf([ep.titleAudio, ep.hookAudio, ep.frame, ep.narr, ep.q, ep.options, ep.bridge, ep.story, ep.more, ep.vocab, ep.moral?.a, ep.ending], keys);
   keysOf(fable.revision, keys);
   for (const x of Object.values(fable.later || {})) keysOf(x.narr, keys);
@@ -46,56 +36,25 @@ export function albumKeys(fable) {
 export const toldOf = (fable, p) => p.told || (p.episodes || []).map(d => fable.episodes?.[d]?.tale).filter(Boolean);
 
 /**
- * Puts the chosen told layer into content.missions (in place; the Paillette fields are kept aside once).
- * usable(key) says whether a clip can be played; `preview` (adults' test mode) shows the fable even when some of its
- * clips are not recorded yet (they appear as captions). Returns one line per fable: {id, active, ready, missing}.
+ * The fables as the game has them: each fable gets its album's pictures (from its chapter; not enumerable, the content
+ * stays as built) and its missions are checked to name it. usable(key) says whether a clip can be played. Returns one
+ * line per fable for the parents' area: {id, title, active, ready, missing}.
  */
-export function applyStories(content, mode, { usable = () => true, preview = false } = {}) {
+export function applyStories(content, { usable = () => true } = {}) {
   const out = [];
   for (const fable of content.fables || []) {
-    // the album's pictures travel with the fable (album.js), from its chapter (not enumerable: the content stays as built)
     if (!Object.prototype.hasOwnProperty.call(fable, 'art')) Object.defineProperty(fable, 'art', { value: artOf(content, fable.id), configurable: true, writable: true });
+    // an older content (before 6 Dec) whose missions did not carry their fable: they are named here
+    for (const d of Object.keys(fable.episodes || {})) { const m = content.missions?.[Number(d) - 1]; if (m && !m.fable) m.fable = fable.id; }
     const missing = [...fableKeys(fable)].filter(k => !usable(k));
-    const ready = missing.length === 0;
-    const active = mode === 'fables' && (ready || preview);
-    const swap = (d, layer) => {
-      const m = content.missions[d - 1];
-      if (!m) return;
-      // the Paillette layer is kept aside, not enumerable: voicecheck.keysIn(m) must see the active layer only
-      if (!m._paillette) Object.defineProperty(m, '_paillette', { value: { ...Object.fromEntries(FIELDS.map(k => [k, m[k]])), bridge: m.model?.bridge ?? null } });
-      const src = active ? { ...m._paillette, ...layer } : m._paillette;
-      // a fable's own decoded lines (`more`) come after the mission's sentences (an older content: the whole `story`)
-      // marked `fable`: the session reads them on their day (session.js), they are the point of the episode
-      if (active && layer.more) src.story = [...(m._paillette.story || []), ...layer.more.map(x => ({ ...x, fable: true }))];
-      // round 2: the fable-only fields go away with the fable's layer (the Paillette layer has no moral)
-      for (const k of FIELDS) if (src[k] !== undefined) m[k] = src[k]; else if (FABLE_ONLY.has(k)) delete m[k];
-      if (m.model) {
-        const bridge = active && layer.bridge ? layer.bridge : m._paillette.bridge;
-        if (bridge) m.model.bridge = bridge; else delete m.model.bridge;
-      }
-      m.fable = active ? fable.id : undefined;
-      if (!active) delete m.fable;
-    };
-    for (const [d, ep] of Object.entries(fable.episodes || {})) swap(Number(d), ep);
-    for (const [d, x] of Object.entries(fable.later || {})) swap(Number(d), x);
-    out.push({ id: fable.id, title: fable.title, active, ready, missing: missing.length });
-  }
-  // Fables F1: a fable's own scene pictures (content.fables[].scenes, e.g. Nina the cicada) for sentences read anywhere
-  // in the path, while its layer is active; the Paillette picture is kept aside (not enumerable) and comes back otherwise
-  const scenes = Object.assign({}, ...(content.fables || []).filter(f => out.find(o => o.id === f.id)?.active).map(f => f.scenes || {}));
-  for (const m of content.missions || []) {
-    for (const s of [...(m.story || []), ...(m._paillette?.story || [])]) {
-      if (!s || typeof s !== 'object' || !s.t) continue;
-      if (!Object.prototype.hasOwnProperty.call(s, '_scene')) Object.defineProperty(s, '_scene', { value: s.scene ?? null, configurable: true });
-      s.scene = scenes[s.t] || s._scene;
-    }
+    out.push({ id: fable.id, title: fable.title, active: true, ready: missing.length === 0, missing: missing.length });
   }
   delete content._index;   // session.js index: built again from the missions as they are now
   return out;
 }
 
-/** Fables F1: the opening and closing lines of a revision of mission `day` when its fable's layer is active
- * ({open, close}: clip keys), else null (the seven worlds' Lumis, content.prompts.rev_w*). */
+/** Fables F1: the opening and closing lines of a revision of mission `day` ({open, close}: clip keys; null without a
+ * fable: the seven worlds' Lumis, content.prompts.rev_w*). */
 export function fableRevision(content, day) {
   const m = content.missions?.[day - 1];
   if (!m?.fable) return null;

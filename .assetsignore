@@ -18,6 +18,7 @@ CLAUDE.md
 .DS_Store
 *.tar.gz
 *-recording_*.json
+*recording_QC*.json
 docs
 .assetsignore
 

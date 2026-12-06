@@ -13,13 +13,13 @@ with a silent clip (the debug voice fixture `?debug&voiced` counts planned clips
 - the adults' test mode (?tout) and the Paillette / Fables switch reach the same card with the same words; the test
   mode never writes the child's tracker.
 
-    python3 tools/parcours/parents-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME] [--shots DIR]
+    python3 tools/parcours/parents-browser.py --url http://localhost:8080/index.html [--browser-path CHROME] [--shots DIR]
 """
 import argparse, base64, json, os, re, sys
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default=None)
 ap.add_argument('--shots', default=None)
 args = ap.parse_args()
@@ -53,7 +53,7 @@ def page(ctx, query='debug&voiced&fast'):
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('console', lambda m: errors.append('console: ' + m.text) if m.type == 'error' and 'favicon' not in m.text else None)
-    pg.goto(f'{BASE}parcours.html?{query}', wait_until='domcontentloaded')
+    pg.goto(f'{BASE}index.html?{query}', wait_until='domcontentloaded')
     pg.wait_for_function("['screenSetup', 'screenHome', 'screenMap'].includes(document.body.dataset.pscreen)", timeout=30000)
     if pg.locator('#setupStart').is_visible():
         pg.locator('#setupStart').click()
@@ -198,21 +198,14 @@ with sync_playwright() as p:
         check(f'{tag} parents: the tracker counts the five words and the second card', row == [6, 1, 2], json.dumps(row))
         pg.close()
 
-        # 4. the adults' test mode and the told layers: the same card, the child's tracker untouched
+        # 4. the adults' test mode: the same card, the child's tracker untouched
         pg = page(ctx, 'debug&voiced&fast&tout')
         before = pg.evaluate("() => localStorage.getItem('licorne.suivi.v1')")
-        for mode in (['fables', 'paillette'] if size == 'phone' else ['fables']):
-            if mode == 'paillette':
-                pg.evaluate(f"() => {P}.storiesApi.setMode('paillette')"); pg.wait_for_timeout(1500)
-                pg.wait_for_function("['screenHome', 'screenMap', 'screenParent'].includes(document.body.dataset.pscreen)", timeout=20000)
-                pg.wait_for_function("!!window.__parcours?.store", timeout=20000)
-            ok = to_grand(pg, 30)
-            look = pg.evaluate(LOOK) if ok else {}
-            if ok and mode == 'paillette':
-                shot(pg, f'{size}-tout-paillette-m30')
-            check(f'{tag} ?tout ({mode}): mission 30 reaches the card with its words', ok and look['words'] == pg.evaluate(f"() => {P}.content.missions[29].grand.items"), json.dumps(look, ensure_ascii=False))
-            if ok:
-                pg.locator('.p-grand-done').click(); until_end(pg)
+        ok = to_grand(pg, 30)
+        look = pg.evaluate(LOOK) if ok else {}
+        check(f'{tag} ?tout: mission 30 reaches the card with its words', ok and look['words'] == pg.evaluate(f"() => {P}.content.missions[29].grand.items"), json.dumps(look, ensure_ascii=False))
+        if ok:
+            pg.locator('.p-grand-done').click(); until_end(pg)
         check(f'{tag} ?tout never writes the child’s tracker', pg.evaluate("() => localStorage.getItem('licorne.suivi.v1')") == before)
         ctx.close()
     b.close()

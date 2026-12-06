@@ -8,17 +8,17 @@ browser at 390×844, 844×390 and 1024×768, every MP3 routed to a silent file (
   - the album stone is locked until the fable's last mission, then opens the album (fable 1); a fable not written yet
     shows « bientôt »; the end of a chapter (mission 10) is celebrated on its album stone, « Fable suivante » wakes up;
   - chests every five stones, revisions (yellow → green) and test mode (?tout: one tap starts any mission) still work;
-  - the parents' « Son parcours » keeps the seven worlds; the switch « Histoires : Paillette » brings the seven worlds
-    back on the child's map;
+  - the parents' « Son parcours » keeps the seven worlds; « Histoires » has no story switch (the fables are the only
+    stories since 6 Dec 2026): the child's map always shows the ten fables;
   - « Ma bibliothèque »: ten albums (open, locked, bientôt) then the seven reading books; nothing overflows the screen.
 
-    python3 tools/parcours/fables-map-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME] [--shots DIR]
+    python3 tools/parcours/fables-map-browser.py --url http://localhost:8080/index.html [--browser-path CHROME] [--shots DIR]
 """
 import argparse, base64, os, re, sys
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default=None)
 ap.add_argument('--shots', default='/tmp/fables-map-shots')
 args = ap.parse_args()
@@ -49,7 +49,7 @@ def page(ctx, query='debug&voiced&fast'):
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('console', lambda m: errors.append('console: ' + m.text) if m.type == 'error' and 'favicon' not in m.text else None)
-    pg.goto(f'{BASE}parcours.html?{query}', wait_until='domcontentloaded')
+    pg.goto(f'{BASE}index.html?{query}', wait_until='domcontentloaded')
     pg.wait_for_function("['screenSetup', 'screenHome'].includes(document.body.dataset.pscreen)", timeout=30000)
     if pg.locator('#setupStart').is_visible():
         pg.locator('#setupStart').click()
@@ -165,7 +165,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f'{SH}/{tag}-chapter2-ceremony.png')
         check(f'{tag} the ceremony is seen once', pg.evaluate(f'{P}.store.profile.ceremonyDue') is None)
 
-        # the parents: « Son parcours » keeps the seven worlds; the switch Paillette brings them back on her map
+        # the parents: « Son parcours » keeps the seven worlds; no story switch
         pg.evaluate("() => document.querySelector('[data-home]')?.click()"); settle(pg, 300)
         pg.locator('#btnParent').click(); gate(pg); settle(pg, 400)
         rows = pg.evaluate("() => document.querySelectorAll('.p-pathmap-row').length")
@@ -175,13 +175,7 @@ with sync_playwright() as p:
         listed = pg.evaluate("() => document.querySelectorAll('.p-fable-list li').length")
         check(f'{tag} parents: « Histoires » lists the ten fables', listed == 10, listed)
         pg.screenshot(path=f'{SH}/{tag}-parents-stories.png', full_page=True)
-        if w == 1024:
-            pg.locator('[data-stories=paillette]').click()
-            pg.wait_for_function(f"() => {P}?.store?.profile?.settings?.stories === 'paillette' && document.body.dataset.pscreen === 'screenHome'", timeout=20000)
-            pg.evaluate(f'{P}.worlds()'); settle(pg, 400)
-            n = pg.evaluate("() => [...document.querySelectorAll('#worldsList .pm-world .pm-label')].map(x => x.textContent)")
-            check(f'{tag} Paillette mode: her map shows the seven worlds again', len(n) == 7 and n[0] == 'Monde 1', n)
-            pg.screenshot(path=f'{SH}/{tag}-paillette-worlds.png')
+        check(f'{tag} parents: no story switch', pg.locator('[data-stories], .p-stories-switch').count() == 0)
         ctx.close()
 
         # test mode (?tout): every chapter open, one tap starts any mission

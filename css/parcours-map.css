@@ -945,7 +945,7 @@ body.road-choices .p-story{display:none}
 .p-pathmap-world li span{color:#3f8a55;font-size:13px}
 .p-pathmap-world li.current{background:#fff3c4;border-radius:8px}
 .p-pathmap-world li.future{color:#8b877d}
-.p-oldpath{margin-top:8px}
+
 /* C13. the ending in landscape: the left column holds Paillette, Bravo and her crystals (and today's stones when a chest
  * takes the right), vertically centred; the right column the chest (or the stones) and the actions at the bottom right */
 @media (orientation:landscape) and (min-aspect-ratio:5/4){

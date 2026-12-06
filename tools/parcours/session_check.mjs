@@ -217,24 +217,30 @@ function p10Problems(content) {
   return out;
 }
 
-/* Team step I (fables 2-10), missions 1-100 in the Fables layer (`fabled`: applyStories done), same seeds:
- *  - a fable's own new decoded line (its episode's `more`) is read in its own mission (F8, F8P, READ or a reread of the text);
- *  - the mission's first sentence, read in the Paillette layer, is still read (the line is added, nothing replaced);
- *  - no mission is longer than 22 steps. `paillette`: the same content in the Paillette layer. */
-export function fableReadProblems(fabled, paillette, seeds = SEEDS) {
+/* Team step I (fables 2-10), missions 1-100, same seeds:
+ *  - a fable's own new decoded line (a sentence of its mission marked `fable`) is read in its own mission (F8, F8P,
+ *    READ or a reread of the text);
+ *  - the mission's first sentence, read when the fable's lines are left out, is still read (the line is added, nothing
+ *    replaced);
+ *  - no mission is longer than 22 steps. */
+const lineOf = (marked, day, t) => (marked.missions[day - 1].story || []).some(x => x.fable && x.t === t);
+export function fableReadProblems(content, seeds = SEEDS, marked = content) {
   const out = [];
   const reads = (st, t) => (['F8', 'F8P', 'READ'].includes(st.fmt) && st.sentence?.t === t) || (st.fmt === 'REREAD' && (st.pages || []).some(p => p.t === t));
-  const own = new Map();   // day -> the fable's new lines (content.fables: episodes' `more`)
-  for (const f of fabled.fables || []) for (const [d, e] of Object.entries(f.episodes || {})) if (e.more?.length) own.set(Number(d), e.more.map(x => x.t));
-  for (const m of fabled.missions) {
-    const lines = m.fable ? own.get(m.day) || [] : [];
+  // the same missions without the fables' own lines (what they read before a fable added one)
+  const plain = JSON.parse(JSON.stringify(content));
+  for (const m of plain.missions) m.story = (m.story || []).filter(x => !x.fable && !lineOf(marked, m.day, x.t));
+  delete plain._index;
+  for (const m of content.missions) {
+    // `marked`: the content that says which lines are the fables' (a test passes a copy without the marks as `content`)
+    const lines = (marked.missions[m.day - 1].story || []).filter(x => x.fable).map(x => x.t);
     if (!lines.length) continue;
-    const first = paillette.missions[m.day - 1].story?.[0]?.t;
+    const first = plain.missions[m.day - 1].story?.[0]?.t;
     for (const seed of seeds) {
-      const steps = childSteps(buildMission(fabled, m.day, {}, { seed }).steps);   // « Avec un grand » is the grown-up's time
+      const steps = childSteps(buildMission(content, m.day, {}, { seed }).steps);   // « Avec un grand » is the grown-up's time
       if (steps.length > 22) out.push(`D${m.day} seed ${seed}: ${steps.length} steps (22 at most)`);
       for (const t of lines) if (!steps.some(st => reads(st, t))) out.push(`D${m.day} seed ${seed}: the fable's line « ${t} » is not read`);
-      const before = buildMission(paillette, m.day, {}, { seed }).steps.some(st => reads(st, first));
+      const before = buildMission(plain, m.day, {}, { seed }).steps.some(st => reads(st, first));
       if (first && before && !steps.some(st => reads(st, first))) out.push(`D${m.day} seed ${seed}: the mission's sentence « ${first} » is no longer read`);
     }
   }
@@ -257,8 +263,8 @@ export function fableGraphemeProblems(fabled, seeds = SEEDS) {
   return out;
 }
 
-/* Round 2 (science r2 § 1): in the Fables layer every new sound's mission from 31 keeps at least two guided blends (F3),
- * as in the Paillette layer: a fable's line takes the place of a Paillette picture sentence, never of a blend. */
+/* Round 2 (science r2 § 1): every new sound's mission from 31 keeps at least two guided blends (F3): a fable's line
+ * takes the place of a picture sentence, never of a blend. */
 export const MIN_BLENDS = 2;
 export function fableBlendProblems(fabled, seeds = SEEDS) {
   const out = [];
@@ -276,21 +282,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   // PARCOURS_CONTENT: another built content (build_runtime.py --dry-run)
   const content = JSON.parse(fs.readFileSync(process.env.PARCOURS_CONTENT || path.join(ROOT, 'content/parcours/parcours-v3.json')));
-  // Fables: the same rules with the fables' told layer (the parents' default)
-  const { applyStories } = await import('../../js/parcours/fables.js');
-  const fabled = JSON.parse(JSON.stringify(content));
-  applyStories(fabled, 'fables', { usable: () => true });
-  const bad = [...sessionProblems(content), ...sessionProblems(fabled).map(x => 'fables: ' + x)];
-  console.log(`session rules of missions 1-30 (review p6), Paillette and Fables layers: ${bad.length} problem(s)`);
+  // Les Fables enchantées are the only told layer (built into the missions by build_runtime.py)
+  const bad = sessionProblems(content);
+  console.log(`session rules of missions 1-30 (review p6): ${bad.length} problem(s)`);
   bad.forEach(x => console.log('  E', x));
-  const fab = fableReadProblems(fabled, content);
+  const fab = fableReadProblems(content);
   console.log(`fables (team step I): every fable's new line read in its mission, ≤ 22 steps, 1-100: ${fab.length} problem(s)`);
   fab.forEach(x => console.log('  E', x));
-  const gra = fableGraphemeProblems(fabled);
-  console.log(`fables (F1): every new sound's mission from 31 reads a word with its grapheme, Fables layer: ${gra.length} problem(s)`);
+  const gra = fableGraphemeProblems(content);
+  console.log(`fables (F1): every new sound's mission from 31 reads a word with its grapheme: ${gra.length} problem(s)`);
   gra.forEach(x => console.log('  E', x));
-  const f3 = fableBlendProblems(fabled);
-  console.log(`fables (R2): every new sound's mission from 31 keeps ${MIN_BLENDS} guided blends, Fables layer: ${f3.length} problem(s)`);
+  const f3 = fableBlendProblems(content);
+  console.log(`fables (R2): every new sound's mission from 31 keeps ${MIN_BLENDS} guided blends: ${f3.length} problem(s)`);
   f3.forEach(x => console.log('  E', x));
   process.exit(bad.length || fab.length || gra.length || f3.length ? 1 : 0);
 }

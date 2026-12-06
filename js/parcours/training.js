@@ -102,6 +102,14 @@ export function questionProblems(list, step) {
     items.forEach((f, i) => { if (f !== target && !fits('nasal', f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + f.g); });
     return out;
   }
+  if (list.kind === 'cachee') {
+    // three different letters, the answer once; every wrong letter is one the build checked (it makes no word)
+    const it = items[0];
+    if (items.some(x => x !== it)) out.push('options of two words');
+    if (step.answer !== it.g || step.options.some(o => o.id !== it.g && !it.foils.includes(o.id))) out.push('a letter outside the item');
+    if (step.gap.replace('_', step.answer) !== it.t) out.push('the completed word is not the word');
+    return out;
+  }
   const kind = list.kind === 'word' ? 'word' : list.kind;
   items.forEach((f, i) => { if (f !== target && !fits(kind, f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + (f.g || f.t)); });
   if (kind === 'word') items.forEach((f, i) => items.forEach((h, j) => { if (i < j && letterDistance(f.t, h.t) < 2) out.push(`${f.t} / ${h.t} one letter apart`); }));
@@ -113,7 +121,8 @@ const NEVER = 999;
 /** Can she read this item after `reached` missions? (letters, syllables, nasal spellings: the correspondence is taught;
  * words: every correspondence is taught, segment.py available_day) */
 export const readable = (it, reached = Infinity) => (it.day ?? 0) <= reached;
-/** The list's state at `reached`: readable items, « Bientôt : après la mission N » when too few, never a lock. */
+/** The list's state at `reached`: readable items and, when too few, the mission from which enough are (`soon`: used to
+ * pick « Pour toi aujourd'hui », never shown and never a lock). */
 export function listState(data, listId, reached = Infinity) {
   const list = listOf(data, listId);
   if (!list) return null;
@@ -211,11 +220,13 @@ function letterStep(list, target, R, reached) {
 /** A word question (owner, 5 Dec, round 2): always the simple « Trouve le mot… papa » with three written words; never
  * the three voices one after the other, nor a picture to touch. A word she cannot read yet is a « listen and find »
  * top-up (`coming`). */
-function wordStep(data, list, target, R, reached) {
+function wordStep(data, list, target, R, reached, usable) {
   const foils = wordFoils(list, target, R, { reached });
   if (foils.length < 2) return null;
   const all = shuffle([target, ...foils], R);
-  return { fmt: 'F1', q: 'mot', prompt: 'tr', sound: [data.mot, 200, target.a], reveal: [target.a],
+  // never locked (owner, 6 Dec): until « Trouve le mot… » is recorded, the word alone
+  const sound = usable && !usable(data.mot) ? [target.a] : [data.mot, 200, target.a];
+  return { fmt: 'F1', q: 'mot', prompt: 'tr', sound, reveal: [target.a],
     options: all.map(w => ({ id: nfc(w.t), label: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] };
 }
 
@@ -300,6 +311,36 @@ export function buildNasal(data, list, { seed = 1, seen = {}, reached = Infinity
   return steps;
 }
 
+/* ---------- La lettre cachée (owner, 6 Dec: the page « La lettre cachée » is now a list of the wheel) ----------
+ * A word with one letter hidden (« l_ne »), its picture, Guillaume says the word; three letters on the doors. The
+ * page's three levels are the three parts of a round (data.cacheeParts: 6 « Je découvre », the first letter, with the
+ * whole word written above as a model; 7 « Je cherche », the second letter; 7 « Je lis », a letter in the middle of a
+ * longer word). In each part: the words she can read first, the least met first; a word once a round. The wrong
+ * letters were chosen by the build (training_build.py): each makes a word that does not exist. */
+export function buildCachee(data, list, { seed = 1, seen = {}, reached = Infinity } = {}) {
+  const R = rng(seed), met = it => seen[itemId(it)] || 0, used = new Set(), steps = [];
+  const parts = data.cacheeParts || [{ level: 1, n: 6, model: true }, { level: 2, n: 7 }, { level: 3, n: 7 }];
+  for (const part of parts) {
+    const pool = shuffle(list.items.filter(it => it.level === part.level), R)
+      .sort((a, b) => (readable(b, reached) - readable(a, reached)) || met(a) - met(b));
+    for (let n = 0; n < part.n; n++) {
+      // never the same hidden letter twice in a row, a letter at most twice a round (when the part can help it)
+      const prev = steps.at(-1)?.answer, free = pool.filter(x => !used.has(x.t));
+      const times = g => steps.filter(st => st.answer === g).length;
+      const read = x => readable(x, reached), fresh = x => x.g !== prev, rare = x => times(x.g) < 2;
+      const it = free.find(x => read(x) && fresh(x) && rare(x)) || free.find(x => read(x) && fresh(x))
+        || free.find(x => fresh(x) && rare(x)) || free.find(fresh) || free[0];
+      if (!it) break;
+      used.add(it.t);
+      const options = shuffle([it.g, ...it.foils], R).map(l => ({ id: l, label: l, audio: null, item: itemId(it) }));
+      steps.push({ fmt: 'F1', q: 'cachee', prompt: 'tr', level: part.level, gap: it.gap, at: it.at,
+        ...(part.model ? { model: it.t } : {}), ...(it.pic ? { pic: it.pic } : {}), sound: it.sound, reveal: [it.a],
+        options, answer: it.g, skills: [], ...(readable(it, reached) ? {} : { coming: true }) });
+    }
+  }
+  return steps;
+}
+
 /* ---------- a session ---------- */
 /** Every clip key of one item's preferred chain (its voice guard: an item whose clips are not all there yet is left
  * out, unless its `sound0` chain is). `all`: the keys of both chains (what the list may say). */
@@ -336,6 +377,7 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
   const list = { ...list0, items: voicedItems(list0.items, usable, voiced) };
   if (!list.items.length) return null;
   if (list0.kind === 'nasal') return session(data, list, buildNasal(data, list, { seed, seen, reached }), seed);
+  if (list0.kind === 'cachee') return session(data, list, buildCachee(data, list, { seed, seen, reached }), seed);
   const R = rng(seed), n = Math.min(data.session || 12, list.items.length);
   const times = it => seen[itemId(it)] || 0;
   // readable items first (least met first), then the coming ones in the order of the path (nearest first)
@@ -388,7 +430,7 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
   if (notFirst.has(order[0]?.t)) { const j = order.findIndex(x => !notFirst.has(x.t)); if (j > 0) [order[0], order[j]] = [order[j], order[0]]; }
   const steps = [];
   for (const it of order) {
-    const st = list.kind === 'word' ? wordStep(data, list, it, R, reached) : letterStep(list, it, R, reached);
+    const st = list.kind === 'word' ? wordStep(data, list, it, R, reached, usable) : letterStep(list, it, R, reached);
     if (st) steps.push(readable(it, reached) ? st : { ...st, coming: true });
   }
   return session(data, list, steps, seed);
@@ -409,8 +451,8 @@ export function trainingKeys(data, listId) {
   if (list?.kind !== 'word') keys.delete(data.mot);
   return keys;
 }
-/** The clips a list cannot open without (its opening line, « Trouve le mot… »), and how many of its items are fully
- * voiced: a list waits (padlock, parents' note) only when its own lines or most of its items are not recorded yet. */
+/** Is a list fully voiced (its opening line, « Trouve le mot… », and enough items)? Information for the tests only:
+ * owner, 6 Dec, a list is never locked (a round leaves out an item whose clips are missing and skips a missing line). */
 export function trainingVoiced(data, listId, usable) {
   const list = listOf(data, listId);
   if (!list) return false;
@@ -470,10 +512,11 @@ export function listIcon(l) {
 }
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z" fill="#ffd25e" stroke="#d99a1e" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 /** The lists under three headings (Les lettres, Les sons, Les mots): one card each, its content as its picture and a
- * short title. All lists stay open (owner): a star « Pour toi aujourd'hui » marks the one that goes with her last
- * missions, « Bientôt : après la mission N » tells the parents when a list becomes readable (`reached`: missions done;
- * Infinity in the adults' test mode). A list whose voices are not recorded yet is greyed with a padlock. */
-export function renderTrainingScreen(box, data, { locked = () => false, onPick, lockIcon = '', reached = Infinity } = {}) {
+ * short title. Owner, 6 Dec: nothing is ever locked. Every list is open from the very first lesson: no padlock, no
+ * « Bientôt » badge; a round draws first what she can read at `reached` (the missions done; Infinity in the adults'
+ * test mode) and plays the rest as « listen and find ». A star « Pour toi aujourd'hui » marks the list that goes with
+ * her last missions. */
+export function renderTrainingScreen(box, data, { onPick, reached = Infinity } = {}) {
   box.replaceChildren();
   const today = listForToday(data, reached);
   for (const g of data.groups) {
@@ -482,16 +525,14 @@ export function renderTrainingScreen(box, data, { locked = () => false, onPick, 
     const grid = document.createElement('div'); grid.className = 'tr-lists'; grid.dataset.group = g.id; grid.dataset.n = g.lists.length;
     sec.append(h, grid); box.append(sec);
     for (const id of g.lists) {
-      const l = listOf(data, id), off = locked(id), st = listState(data, id, reached), star = today === id && !off;
+      const l = listOf(data, id), star = today === id;
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'tr-card' + (off ? ' locked' : '') + (star ? ' today' : ''); b.dataset.list = id; b.dataset.tone = l.tone || 'rose';
-      const soon = !off && st.soon ? `<small class="tr-soon">Bientôt : après la mission ${st.soon}</small>` : '';
-      b.innerHTML = `<span class="tr-ico">${listIcon(l)}</span><span class="tr-copy"><b>${esc(l.title)}</b><small class="tr-detail">${esc(l.detail)}</small>${soon}</span>`
-        + (star ? `<span class="tr-star">${STAR}<em>Pour toi aujourd’hui</em></span>` : '') + (off ? `<span class="tr-lock">${lockIcon}</span>` : '');
+      b.type = 'button'; b.className = 'tr-card' + (star ? ' today' : ''); b.dataset.list = id; b.dataset.tone = l.tone || 'rose';
+      b.innerHTML = `<span class="tr-ico">${listIcon(l)}</span><span class="tr-copy"><b>${esc(l.title)}</b><small class="tr-detail">${esc(l.detail)}</small></span>`
+        + (star ? `<span class="tr-star">${STAR}<em>Pour toi aujourd’hui</em></span>` : '');
       if (l.note) b.title = l.note;
-      b.setAttribute('aria-label', `${g.title} : ${l.title}${star ? ', pour toi aujourd’hui' : ''}${st.soon && !off ? `, bientôt : après la mission ${st.soon}` : ''}${off ? ' (voix à enregistrer)' : ''}`);
-      if (off) b.setAttribute('aria-disabled', 'true');
-      b.addEventListener('click', () => onPick(id, b, off));
+      b.setAttribute('aria-label', `${g.title} : ${l.title}${star ? ', pour toi aujourd’hui' : ''}`);
+      b.addEventListener('click', () => onPick(id, b));
       grid.append(b);
     }
   }

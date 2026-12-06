@@ -124,7 +124,6 @@
 }
 
 /* ---------- parents: « Histoires » ---------- */
-.p-stories-switch .chip.on{background:#f3d78a;border-color:#d6b158}
 .p-fable-original{margin:12px 0}
 .p-fable-original summary{cursor:pointer;font-weight:600;padding:8px 0}
 .p-fable-text{white-space:pre-wrap;font:400 15px/1.5 Georgia,'Times New Roman',serif;background:#fffaf1;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;margin:8px 0}

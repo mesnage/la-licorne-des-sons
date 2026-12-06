@@ -76,6 +76,8 @@ export function revisionAudio(content, day) {
 
 /** What makes two items the same question: a letter, a word read, a word dictated, a sentence, a listening item. */
 export function itemKey(s) {
+  // an accent note (« dîné », « l'autruche »): one per word explained (a revision may need two)
+  if (s.fmt === 'MODEL' && s.note) return 'N:' + (s.model?.a || s.model?.show);
   if (s.fmt === 'F1') return s.fw ? 'fw:' + s.sound : 'L:' + s.answer;
   if (s.fmt === 'F2') return s.kind + ':' + [s.ref?.a, s.item?.a, ...(s.pair || [])].filter(Boolean).join('/');
   if (s.fmt === 'F6') return (s.order ? 'O:' : 'D:') + lower(s.word?.t);

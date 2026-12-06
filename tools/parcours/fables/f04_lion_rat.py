@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fable 4 — « Le Lion et le Rat » (missions 31-40). Written by W1 (4 Dec 2026): ten episodes, album, original.
 
-Bible: /home/claude/fables/BIBLE.md § 4. Until EPISODES is filled, missions 31-40 tell Paillette's stories (the
-Paillette layer of stories_v2.py) and the map shows this chapter with its habitat's picture; the album stays « bientôt ».
+Bible: /home/claude/fables/BIBLE.md § 4. Les Fables enchantées are the only told layer: missions 31-40 tell this fable (build_runtime.py puts its
+episodes into them).
 Fill FABLE, EPISODES (one per mission), ALBUM and ORIGINAL in this file only; its pictures go in
 tools/parcours/fable_art/f04_lion_rat.py and assets/fables/lion-rat/. Check: python3 tools/parcours/fables check 4.
 

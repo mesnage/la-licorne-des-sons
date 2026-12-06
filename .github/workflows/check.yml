@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Données, voix et règles des cartes
-        run: node tools/check.mjs
+      - name: Liste hors connexion à jour
+        run: node tools/parcours/offline_files.mjs --check
       - name: Erreurs JavaScript
-        run: npx --yes eslint@9.13.0 js tools
-      - name: Récompenses, mots et progression
+        run: npx --yes eslint@9.13.0 js tools sw.js
+      - name: Tests (parcours, fables, roue des trésors, monde peint, suivi, récompenses)
         run: npm test

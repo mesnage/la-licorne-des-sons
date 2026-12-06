@@ -5,9 +5,9 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | File | Role |
 | --- | --- |
 | `content_w1_w2.py`, `content_w3_w4.py`, `content_w5_w7.py` | Authored missions (child-read words and sentences, models, oral games, narrated scenes, questions, word of the day, home activity) |
-| `stories_v2.py` | The narrated layer of every mission (reviewed by a teacher): hook, narration, story question and its type, options and their pictures (worlds 1–2), word of the day, home activity; `WORLDS` (name, landmark, story spine) and `LINES`. `apply()` replaces `narr`, `q`, `a`, `foils`, `vocab` and `home` of the content files; `python3 tools/parcours/stories_v2.py` prints the author's report |
+| `stories_v2.py` | What stays of the told layer outside the fables: the words of the day and home activities a fable has none of, `WORLDS` (names, landmarks), `LINES` (shared prompts), `DRAWN` (drawn pictures). It puts every fable in place at import (`fables.overlay()`); the Paillette stories were removed on 6 Dec 2026 |
 | `segment.py` | French grapheme segmenter; `SKILL_DAY` = the mission where each correspondence is taught. Fables phase 0: spellings not taught yet have a name (`PENDING_SKILLS`: œu, œ, final -et, silent h; « aî » = ai) and stay undecodable; `NOTE_PROPOSAL` / `planned_day()` for planning only |
-| `fables/` | Les Fables enchantées: one module per fable (`f01_lievre_tortue.py` … `f10_grenouille_boeuf.py`; f01 = the recorded pilot, f02-f10 skeletons with the bible's plan), `checks.py` (the generic rules, run by validate.py), `overlay()` for `PARCOURS_STORIES=fables`; `python3 tools/parcours/fables [status\|check N\|show N\|plan N]`, `selftest.py`. How to write one: /home/claude/fables/team/WRITER-GUIDE.md |
+| `fables/` | Les Fables enchantées, the only told layer: one module per fable (`f01_lievre_tortue.py` … `f10_grenouille_boeuf.py`), `checks.py` (the generic rules, run by validate.py), `overlay()`; `python3 tools/parcours/fables [status\|check N\|show N\|plan N]`, `selftest.py`. build_runtime.py puts each episode into its mission |
 | `fable_art/` | The album pictures: `kit.py` (shared characters, witnesses, scenery, painted backgrounds) and one module per fable (`PAGES`, `ART`); `python3 tools/parcours/fable_art N [--thumbs] [--preview]` writes `assets/fables/<slug>/`, the map's thumbnail and screenshots |
 | `bible_check.py` | Gate 0 of the fables plan: every line read in `/home/claude/fables/BIBLE.md` is decodable on its mission |
 | `validate.py` | Checks every child-read word against `SKILL_DAY`, function words, repeated sentences, -ent verbs, invented words (wordfreq), builds the dictation distractor tiles, writes the JSON |
@@ -20,7 +20,7 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `held_audio.py` | Review p4: numpy + ffmpeg DSP shared by the two audio tools below: pitch tracking (YIN), the flattest loud stretch of a recording and its note, pitch marks, TD-PSOLA holding on one note (the recorded spectrum, no loop seam, every held grain at one level), random constant-power grains for hisses, measures (audible length, largest pitch jump between two 10 ms frames, level ripple) |
 | `glides.py` | Review p4: the held glides of the models and blending items (« l~a », « l~a-m~a », « m~ou~ch ») assembled from the approved isolated sounds (consonant 0.55 s with its onset, vowel 0.6 s with its release, all on the first vowel's note, 50 ms equal-power crossfades, 0.3 s between held syllables) into `audio/phonemes-robin/glides/` with `provenance.json`; adds `P:robin:glide:<spec>` to `audio/manifest.json`. The list comes from `glides-plan.json` (written by `build_runtime.py`); `--check [--out DIR]` renders into a temporary folder and prints notes, joins and pitch jumps |
 | `homophones.py` | Review p3: an invented word or invented voice foil that SOUNDS like a common French word (wordfreq list read with `oral_check.phonemes`, é = è) or an article + word (« lavu » = la vue): refused in missions 1-30 by `validate.py`, counted as a warning after |
-| `voice_build.py` | Generates the missing clips with Robin (ElevenLabs) on the Mac; `--missions 1-10` = starter pack |
+| `voice_build.py` | Generates the missing clips with Guillaume (ElevenLabs) on the Mac (`--generate`; without it: a dry run with the count and characters); `--missions 1-10`, `--only PE:` |
 | `parcours.test.mjs` | Node tests of the engine (`node --test tools/parcours/*.test.mjs` runs all of them) |
 | `smoke-browser.py`, `smoke-extra.py` | Browser checks at 390×844 with Playwright and Chrome |
 | `stress-browser.py` | Interruptions, taps, reloads, failures, five screen sizes, memory, all 100 missions |
@@ -30,12 +30,13 @@ Source of truth for the 100-mission reading path agreed in the doc *Paillette 10
 | `revision.test.mjs` | Revisions (2 Dec): two per mission for all 100, 15-20 questions in three groups, no item twice, varied formats, centred and spaced, only taught letters/words/formats, deterministic, every clip recorded and played by a mission up to that day, yellow/green stones, chests on five green stones, the version 2 → 3 save |
 | `e1-browser.py` | Review E1: the sentence put in order, « Je relis » (three readings, the previous book) and the accent notes in a real browser at two sizes |
 | `map.test.mjs` | UX r2: the seven worlds and their stones (`js/parcours/map.js` worldModel), pictures present |
+| `pwa-browser.py` | The installable game: one worker, the old parcours.html bookmark, the manifest, removed games' caches pruned, offline start; starts its own server |
 | `offline-browser.py` | Offline: install, no network (missions 1 and 58), a deployment; starts and stops its own server |
 | `session_check.mjs` | Review p6: rules only the built sessions of 1-30 show (three real reading items from mission 4, nothing read the day before from 7, no sentence again within three missions, one-sound voices); run by `build_runtime.py` (exit 1) and `review.test.mjs` |
 | `voice_gate.py` | Locked missions and the recording queue (characters); optional lines (`content.voiceOptional`) never lock a mission; exit 1 only when the game's voice guard is unsafe |
 | `offline_files.mjs` | Generates `js/parcours/offline-files.js` (what the page needs offline); `--check` |
 | `*.test.mjs` | Node tests: engine (`parcours`), saved progress (`store`), voice guard and optional lines (`voicecheck`), parents' area (`insights`), offline list (`offline`), stories and words of the day (`stories`), where answers go and the interface lines (`layout`) |
-| `fables.test.mjs`, `fables-browser.py` | Fables pilot: the swap changes only the told layer (sessions and revisions identical, voice guard), album, bedtime, switch; browser at 390×844, 844×390, 1024×768 with silent MP3s |
+| `fables.test.mjs`, `fables-browser.py` | The fables: every mission carries its fable's told layer, the voice guard asks for its clips, album, bedtime, old saves that chose the Paillette stories; browser at 390×844, 844×390, 1024×768 with silent MP3s |
 | `check-all.sh` | Every check above in one command (own local server); exit code 0 = ready |
 
 ```sh

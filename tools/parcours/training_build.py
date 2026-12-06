@@ -118,9 +118,71 @@ def check_lists():
     for k, n in sizes.items():
         if n < 15:
             errors.append(f'{k}: {n} items (15 at least)')
+    errors += check_cachee()
     if T.SESSION != 20:
         errors.append('SESSION: 20 questions (two worlds of ten crystals, like the online game)')
     return errors, sizes
+
+
+# ---------- La lettre cachée (owner, 6 Dec) ----------
+CACHEE_VOWELS = ['a', 'e', 'i', 'o', 'u', 'é']
+CACHEE_CONSONANTS = ['b', 'c', 'd', 'f', 'j', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'z']
+# letters a child may take for each other: by their sound (training.js CLOSE) or by their shape (mirror letters)
+CACHEE_CLOSE = [{'m', 'n'}, {'p', 'b'}, {'t', 'd'}, {'f', 'v'}, {'s', 'z'}, {'c', 'g'}, {'l', 'r'}, {'i', 'u'}, {'o', 'u'},
+                {'b', 'd'}, {'p', 'q'}, {'d', 'q'}, {'b', 'p'}, {'é', 'e'}]
+_cachee_words = None
+
+
+def _known_words():
+    """Every word the parcours lets her meet (the lists of the wheel): a wrong letter never makes one of them."""
+    global _cachee_words
+    if _cachee_words is None:
+        _cachee_words = set(T.WORDS_1 + T.WORDS_2 + T.WORDS_3 + T.SILENT)
+    return _cachee_words
+
+
+def is_word(w):
+    from wordfreq import zipf_frequency
+    return w in _known_words() or zipf_frequency(w, 'fr') >= 2.0
+
+
+def cachee_foils(w, i):
+    """Two wrong letters for the hidden letter w[i]: of the same kind (vowel / consonant), each completing a word that
+    does not exist, never close to the answer or to each other (sound or mirror shape). The page's own letters first."""
+    import hashlib
+    ans = w[i]
+    pool = CACHEE_VOWELS if ans in CACHEE_VOWELS + ['e', 'è'] else CACHEE_CONSONANTS
+    close = lambda a, b: a == b or {a, b} in CACHEE_CLOSE
+    ok = lambda c: not close(c, ans) and not is_word(w[:i] + c + w[i + 1:])
+    order = sorted(pool, key=lambda c: hashlib.sha1(f'{w}:{c}'.encode()).hexdigest())
+    out = []
+    for c in [*T.CACHEE_FOILS.get((w, i), []), *order]:
+        if len(out) < 2 and c not in out and ok(c) and not any(close(c, o) for o in out):
+            out.append(c)
+    return out
+
+
+def check_cachee():
+    errors, seen = [], set()
+    for level, words in T.CACHEE.items():
+        if len(words) < max(x['n'] for x in T.CACHEE_LEVELS if x['level'] == level) + 4:
+            errors.append(f'La lettre cachée, niveau {level}: {len(words)} words (a round takes up to 7, plus variety)')
+        for w, i in words:
+            if (w, i) in seen:
+                errors.append(f'La lettre cachée: « {w} » twice')
+            seen.add((w, i))
+            seg, at = segment(w), 0
+            for g, _ in seg:
+                if at <= i < at + len(g) and len(g) != 1:
+                    errors.append(f'La lettre cachée: « {w} » letter {i} is inside the grapheme « {g} »')
+                at += len(g)
+            if not phonemes(w):
+                errors.append(f'La lettre cachée: « {w} » cannot be read with segment.py')
+            if len(cachee_foils(w, i)) < 2:
+                errors.append(f'La lettre cachée: « {w} » has no two wrong letters that make no word')
+    if sum(x['n'] for x in T.CACHEE_LEVELS) != T.SESSION:
+        errors.append('La lettre cachée: the three parts must make a round of twenty')
+    return errors
 
 
 def syllable_list():
@@ -237,13 +299,27 @@ def build(need, item, emoji, manifest, plan):
     lists['muettes'] = [word(w) for w in T.SILENT]
     for n, words in ((1, T.WORDS_1), (2, T.WORDS_2), (3, T.WORDS_3)):
         lists[f'mots-{n}'] = [word(w) for w in words]
-    kind = {'voyelles': 'letter', 'consonnes': 'letter', 'syllabes': 'syllable', 'nasales': 'nasal', 'muettes': 'word'}
+    # La lettre cachée (owner, 6 Dec): « Il manque une lettre ! Écoute bien le mot… » + the word's own recording (until
+    # that line is recorded, the word alone: `sound0`), the word with its gap, its picture, three letters on the doors
+    cachee_line = say('i:cachee', T.CACHEE_LINE)
+    items = []
+    for level, words in T.CACHEE.items():
+        for w, i in words:
+            base = word(w)
+            it = {'id': f'{w}/{i}', 't': w, 'g': w[i], 'label': w[i], 'at': i, 'gap': w[:i] + '_' + w[i + 1:],
+                  'foils': cachee_foils(w, i), 'level': level, 'a': base['a'], 'sound': [cachee_line, 250, base['a']],
+                  'sound0': [base['a']], 'day': base['day']}
+            if base.get('pic'):
+                it['pic'] = base['pic']
+            items.append(it)
+    lists['cachee'] = items
+    kind = {'voyelles': 'letter', 'consonnes': 'letter', 'syllabes': 'syllable', 'nasales': 'nasal', 'muettes': 'word', 'cachee': 'cachee'}
     out = {'version': 1, 'note': 'Written by tools/parcours/training_build.py (build_runtime.py). Do not edit by hand.',
            'session': T.SESSION, 'opening': say('i:open', T.LINES['open']), 'mot': mot,
            # « La roue des trésors »: optional lines (said once recorded); `menu` opens the list screen
            'lines': {k: say('i:' + k, t) for k, t in T.ROUE_LINES.items()},
            'menu': say('i:roue-menu', T.ROUE_LINES['roue-menu']),
-           'groups': T.GROUPS, 'soonBelow': T.SOON_BELOW, 'notFirst': sorted(T.NOT_FIRST),
+           'groups': T.GROUPS, 'soonBelow': T.SOON_BELOW, 'notFirst': sorted(T.NOT_FIRST), 'cacheeParts': T.CACHEE_LEVELS,
            'lists': [{'id': lid, 'group': next(g['id'] for g in T.GROUPS if lid in g['lists']), **T.LISTS[lid],
                       'kind': kind.get(lid, 'word'), 'items': lists[lid]} for g in T.GROUPS for lid in g['lists']]}
     # the training's own clips (planned here for the first time) are marked in the voice plan: shared lines (day 0)

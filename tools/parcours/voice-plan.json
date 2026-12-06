@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 4069,
- "characters": 183543,
+ "count": 3263,
+ "characters": 126426,
  "clips": [
   {
    "key": "PA:029",
@@ -598,6 +598,13 @@
    "training": true
   },
   {
+   "key": "PE:i:cachee",
+   "text": "Il manque une lettre ! Écoute bien le mot…",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
    "key": "PE:i:cherche",
    "text": "Cherche bien le son…",
    "kind": "training",
@@ -687,186 +694,6 @@
    "kind": "training",
    "day": 0,
    "training": true
-  },
-  {
-   "key": "PF:001",
-   "text": "Il dort si bien ! Tu aides Paillette à le réveiller ?",
-   "kind": "hook",
-   "day": 1
-  },
-  {
-   "key": "PF:002",
-   "text": "Tu aides Paillette à trouver ce qui le fait rire ?",
-   "kind": "hook",
-   "day": 2
-  },
-  {
-   "key": "PF:003",
-   "text": "Lili la coccinelle tend un fil de lumière jusqu'à l'arbre. Au bout du fil, un Lumi dort. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 3
-  },
-  {
-   "key": "PF:004",
-   "text": "Pour marcher sur le fil, il faut s'entraîner. Chaque bonne réponse aide Paillette à avancer !",
-   "kind": "hook",
-   "day": 4
-  },
-  {
-   "key": "PF:005",
-   "text": "Momo et son ami Ali l'escargot veulent les faire sortir. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 5
-  },
-  {
-   "key": "PF:006",
-   "text": "Lara la libellule a peur de ce bruit. C'est peut-être un Lumi qui ronronne. Tu aides Paillette à trouver son chant ?",
-   "kind": "hook",
-   "day": 6
-  },
-  {
-   "key": "PF:007",
-   "text": "Lola la vache, très sérieuse, trouve ce collier magnifique. Tu aides Paillette à comprendre ?",
-   "kind": "hook",
-   "day": 7
-  },
-  {
-   "key": "PF:008",
-   "text": "Chaque bonne réponse fait briller une étoile. Tu aides Paillette à compter ?",
-   "kind": "hook",
-   "day": 8
-  },
-  {
-   "key": "PF:009",
-   "text": "Paillette mène l'enquête. Tu l'aides à trouver le chant caché ?",
-   "kind": "hook",
-   "day": 9
-  },
-  {
-   "key": "PF:010",
-   "text": "Les mots de licorne se lisent comme les autres mots. Tu les lis avec Paillette ?",
-   "kind": "hook",
-   "day": 10
-  },
-  {
-   "key": "PF:011",
-   "text": "Pour ramener ce Lumi, il faut trouver son chant. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 11
-  },
-  {
-   "key": "PF:012",
-   "text": "Chut… tu entends ? Quelque chose chante tout bas au cœur de la fleur. Tu aides Paillette à le trouver ?",
-   "kind": "hook",
-   "day": 12
-  },
-  {
-   "key": "PF:013#2",
-   "text": "Pour lire la phrase, il faut regarder chaque mot, l'un après l'autre. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 13
-  },
-  {
-   "key": "PF:014",
-   "text": "Pour la fête, il faut lire le livre des Lumis. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 14
-  },
-  {
-   "key": "PF:015",
-   "text": "Sami le serpent connaît le sentier. Une lanterne s'allume quand un Lumi chante : tu aides Paillette à le trouver ?",
-   "kind": "hook",
-   "day": 15
-  },
-  {
-   "key": "PF:016",
-   "text": "Dans le vent, un Lumi souffle peut-être. Tu aides Paillette à trouver son chant ?",
-   "kind": "hook",
-   "day": 16
-  },
-  {
-   "key": "PF:017",
-   "text": "Pour savoir qui est passé, il faut bien observer. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 17
-  },
-  {
-   "key": "PF:018",
-   "text": "Et si un Lumi pouvait rendre ce nid tout chaud ? Tu aides Paillette à trouver son chant ?",
-   "kind": "hook",
-   "day": 18
-  },
-  {
-   "key": "PF:019",
-   "text": "Un tout petit Lumi se cache peut-être dans la laine de Rémi. Tu aides Paillette à trouver son chant ?",
-   "kind": "hook",
-   "day": 19
-  },
-  {
-   "key": "PF:020",
-   "text": "Nono le hérisson renifle partout. Tu aides Paillette à trouver le bon sentier ?",
-   "kind": "hook",
-   "day": 20
-  },
-  {
-   "key": "PF:021",
-   "text": "Près du grand arbre, un Lumi dort. Tu aides Paillette à trouver son chant ?",
-   "kind": "hook",
-   "day": 21
-  },
-  {
-   "key": "PF:022",
-   "text": "Et si quelqu'un chantait, tout au fond de ce chou ? Tu aides Paillette à le découvrir ?",
-   "kind": "hook",
-   "day": 22
-  },
-  {
-   "key": "PF:023",
-   "text": "Mais attention : Lulu et loup, ça se ressemble beaucoup ! Pour ne pas se tromper, il faut bien écouter. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 23
-  },
-  {
-   "key": "PF:024",
-   "text": "Momo a une idée ! Tu aides Paillette à lire ce qu'il en fait ?",
-   "kind": "hook",
-   "day": 24
-  },
-  {
-   "key": "PF:026",
-   "text": "Pour comprendre le message, il faut lire chaque mot. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 25
-  },
-  {
-   "key": "PF:026#2",
-   "text": "Un grand cheval arrive au galop. Sous la boue, un Lumi attend peut-être. Tu aides Paillette à trouver son chant ?",
-   "kind": "hook",
-   "day": 26
-  },
-  {
-   "key": "PF:027",
-   "text": "Pour parler avec les grenouilles, il faut lire leurs mots. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 27
-  },
-  {
-   "key": "PF:028",
-   "text": "Pour que la forêt retrouve sa chanson, il faut lire son livre. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 28
-  },
-  {
-   "key": "PF:029",
-   "text": "Plouf ! Qui fait des bulles au pied de la cascade ? Tu aides Paillette à le découvrir ?",
-   "kind": "hook",
-   "day": 29
-  },
-  {
-   "key": "PF:030",
-   "text": "Pour comprendre le secret des galets, il faut bien écouter. Tu aides Paillette ?",
-   "kind": "hook",
-   "day": 30
   },
   {
    "key": "PFA:02:intro",
@@ -5844,606 +5671,6 @@
    "day": 0
   },
   {
-   "key": "PK:001",
-   "text": "Dans l'herbe de la prairie, un petit Lumi dort : comment le réveiller ?",
-   "kind": "hook",
-   "day": 1
-  },
-  {
-   "key": "PK:002",
-   "text": "Momo le caneton n'arrête pas de rire, et personne ne sait pourquoi !",
-   "kind": "hook",
-   "day": 2
-  },
-  {
-   "key": "PK:003",
-   "text": "Les Lumis veulent monter dans l'arbre aux étoiles, mais il est bien trop haut !",
-   "kind": "hook",
-   "day": 3
-  },
-  {
-   "key": "PK:004",
-   "text": "Paillette va-t-elle réussir à marcher sur le fil, comme Lili la coccinelle ?",
-   "kind": "hook",
-   "day": 4
-  },
-  {
-   "key": "PK:005",
-   "text": "Les trois Lumis sont réveillés, mais ils sont si timides qu'ils se cachent sous les feuilles !",
-   "kind": "hook",
-   "day": 5
-  },
-  {
-   "key": "PK:006",
-   "text": "Qui ronronne comme un chat, tout au fond du ruisseau ?",
-   "kind": "hook",
-   "day": 6
-  },
-  {
-   "key": "PK:007",
-   "text": "Momo porte un nouveau collier tout rond, mais pourquoi ce collier bâille-t-il ?",
-   "kind": "hook",
-   "day": 7
-  },
-  {
-   "key": "PK:008",
-   "text": "Ce soir, Paillette veut compter les Lumis qui brillent dans l'arbre aux étoiles.",
-   "kind": "hook",
-   "day": 8
-  },
-  {
-   "key": "PK:009",
-   "text": "Pourquoi le vieux moulin de la prairie s'est-il arrêté de tourner ?",
-   "kind": "hook",
-   "day": 9
-  },
-  {
-   "key": "PK:010",
-   "text": "Pour aider les Lumis timides, Paillette veut leur apprendre la langue secrète des licornes !",
-   "kind": "hook",
-   "day": 10
-  },
-  {
-   "key": "PK:011",
-   "text": "Un Lumi flotte au milieu de l'étang : comment Paillette va-t-elle l'attraper ?",
-   "kind": "hook",
-   "day": 11
-  },
-  {
-   "key": "PK:012",
-   "text": "Lulu lit une histoire aux fleurs, mais une fleur éternue sans arrêt !",
-   "kind": "hook",
-   "day": 12
-  },
-  {
-   "key": "PK:013#2",
-   "text": "Pour chanter ensemble, les Lumis ont besoin d'une phrase : qui va la lire ?",
-   "kind": "hook",
-   "day": 13
-  },
-  {
-   "key": "PK:014",
-   "text": "Aujourd'hui, c'est la fête au bord de l'étang : les Lumis vont-ils enfin chanter ensemble ?",
-   "kind": "hook",
-   "day": 14
-  },
-  {
-   "key": "PK:015",
-   "text": "À l'entrée de la forêt, toutes les lanternes sont éteintes : par où passer ?",
-   "kind": "hook",
-   "day": 15
-  },
-  {
-   "key": "PK:016",
-   "text": "Un petit vent se lève dans la forêt, et Fifi la fourmi s'envole !",
-   "kind": "hook",
-   "day": 16
-  },
-  {
-   "key": "PK:017",
-   "text": "Il y a de drôles de traces sur le sentier : qui est passé par là ?",
-   "kind": "hook",
-   "day": 17
-  },
-  {
-   "key": "PK:018",
-   "text": "Nono le hérisson a froid la nuit : il lui faut un nid bien doux !",
-   "kind": "hook",
-   "day": 18
-  },
-  {
-   "key": "PK:019",
-   "text": "Rémi le lama arrive avec Lulu l'ourson, mais Rémi a mal aux pattes !",
-   "kind": "hook",
-   "day": 19
-  },
-  {
-   "key": "PK:020",
-   "text": "Au carrefour, Nina la chouette attend Paillette : quel sentier mène au lac ?",
-   "kind": "hook",
-   "day": 20
-  },
-  {
-   "key": "PK:021",
-   "text": "Chut, Nina la chouette a un grand secret à dire à Paillette.",
-   "kind": "hook",
-   "day": 21
-  },
-  {
-   "key": "PK:022",
-   "text": "Un énorme chou roule tout seul dans la forêt : où va-t-il ?",
-   "kind": "hook",
-   "day": 22
-  },
-  {
-   "key": "PK:023",
-   "text": "Léon le loup veut jouer à cache-cache avec Lulu et Paillette : qui va gagner ?",
-   "kind": "hook",
-   "day": 23
-  },
-  {
-   "key": "PK:024",
-   "text": "Le gros chou est tout mou d'avoir tant roulé : que vont en faire les amis ?",
-   "kind": "hook",
-   "day": 24
-  },
-  {
-   "key": "PK:026",
-   "text": "Un message de Nina pend au bout d'une branche : qui saura le lire ?",
-   "kind": "hook",
-   "day": 25
-  },
-  {
-   "key": "PK:026#2",
-   "text": "Un vieux vélo est caché sous la boue : qui va le nettoyer ?",
-   "kind": "hook",
-   "day": 26
-  },
-  {
-   "key": "PK:027",
-   "text": "Au bord du lac, on entend des mots de licorne : qui parle ainsi ?",
-   "kind": "hook",
-   "day": 27
-  },
-  {
-   "key": "PK:028",
-   "text": "Aujourd'hui, toutes les lanternes de la forêt vont-elles enfin s'allumer ?",
-   "kind": "hook",
-   "day": 28
-  },
-  {
-   "key": "PK:029",
-   "text": "Au bout de la rivière, la cascade de la jungle ne fait plus aucun bruit : pourquoi ?",
-   "kind": "hook",
-   "day": 29
-  },
-  {
-   "key": "PK:030",
-   "text": "Papi Ours, avec ses grosses lunettes, ramasse des galets : pourquoi sont-ils si doux ?",
-   "kind": "hook",
-   "day": 30
-  },
-  {
-   "key": "PK:031",
-   "text": "Tic, tac, tic : qui tape sur les troncs, au bord de la rivière ?",
-   "kind": "hook",
-   "day": 31
-  },
-  {
-   "key": "PK:032",
-   "text": "Madame Castor a préparé des cadeaux, mais les étiquettes se sont mélangées !",
-   "kind": "hook",
-   "day": 32
-  },
-  {
-   "key": "PK:033",
-   "text": "La lune est-elle vraiment tombée dans la rivière ?",
-   "kind": "hook",
-   "day": 33
-  },
-  {
-   "key": "PK:034",
-   "text": "Une mouche gourmande tourne autour de la tarte de Papi Ours : comment la chasser ?",
-   "kind": "hook",
-   "day": 34
-  },
-  {
-   "key": "PK:035",
-   "text": "Dans le potager de Papi, un melon se met à rouler tout seul !",
-   "kind": "hook",
-   "day": 35
-  },
-  {
-   "key": "PK:036",
-   "text": "Un lion se cache derrière un rocher : de qui a-t-il peur ?",
-   "kind": "hook",
-   "day": 36
-  },
-  {
-   "key": "PK:037",
-   "text": "Julie la loutre veut apprendre à jongler à Paillette : bonne idée ?",
-   "kind": "hook",
-   "day": 37
-  },
-  {
-   "key": "PK:038",
-   "text": "Une grosse averse tombe sur la rivière, et Lulu a emporté son livre préféré !",
-   "kind": "hook",
-   "day": 38
-  },
-  {
-   "key": "PK:039",
-   "text": "Rubis la petite dragonne a le hoquet : comment l'arrêter ?",
-   "kind": "hook",
-   "day": 39
-  },
-  {
-   "key": "PK:040",
-   "text": "Pour rejoindre la cascade, il faut traverser la rivière : mais comment ?",
-   "kind": "hook",
-   "day": 40
-  },
-  {
-   "key": "PK:041",
-   "text": "Une bouteille flotte sur la rivière, avec un papier dedans : qui l'a envoyée ?",
-   "kind": "hook",
-   "day": 41
-  },
-  {
-   "key": "PK:042",
-   "text": "Pompon le mouton est malade : pourra-t-il venir à la fête de la cascade ?",
-   "kind": "hook",
-   "day": 42
-  },
-  {
-   "key": "PK:043",
-   "text": "Dans les montagnes de glace, les cloches sont gelées : plus un seul ding dong !",
-   "kind": "hook",
-   "day": 43
-  },
-  {
-   "key": "PK:044",
-   "text": "Le vent a emporté le linge de Maman Marmotte : où est passé le pantalon ?",
-   "kind": "hook",
-   "day": 44
-  },
-  {
-   "key": "PK:045",
-   "text": "Clac, clac : quel est ce bruit qui fait sursauter Biquette la chèvre ?",
-   "kind": "hook",
-   "day": 45
-  },
-  {
-   "key": "PK:046",
-   "text": "Le cochon de la cabane cache un trésor sous son lit : qu'est-ce que c'est ?",
-   "kind": "hook",
-   "day": 46
-  },
-  {
-   "key": "PK:047",
-   "text": "Un petit lapin a perdu sa carotte dans la neige : où peut-elle être ?",
-   "kind": "hook",
-   "day": 47
-  },
-  {
-   "key": "PK:048",
-   "text": "Le petit lapin cherche toujours sa carotte : quelqu'un l'a vue ?",
-   "kind": "hook",
-   "day": 48
-  },
-  {
-   "key": "PK:049",
-   "text": "Le bébé chamois veut voir le sommet, mais ses pattes sont trop petites !",
-   "kind": "hook",
-   "day": 49
-  },
-  {
-   "key": "PK:050",
-   "text": "Qui va gagner la partie de dés, Rubis ou le bébé chamois ?",
-   "kind": "hook",
-   "day": 50
-  },
-  {
-   "key": "PK:051",
-   "text": "Un petit crabe est arrivé tout en haut de la montagne : comment a-t-il fait ?",
-   "kind": "hook",
-   "day": 51
-  },
-  {
-   "key": "PK:052",
-   "text": "Un crocodile en cravate arrive dans la montagne : qui l'a invité ?",
-   "kind": "hook",
-   "day": 52
-  },
-  {
-   "key": "PK:053",
-   "text": "Chut, trois souris veulent traverser la cabane sans réveiller le chat.",
-   "kind": "hook",
-   "day": 53
-  },
-  {
-   "key": "PK:054",
-   "text": "Toc, toc, toc : quelqu'un frappe à la porte de la cabane des lapins !",
-   "kind": "hook",
-   "day": 54
-  },
-  {
-   "key": "PK:055",
-   "text": "Les trois souris ont inventé un nouveau jeu dans le grenier : lequel ?",
-   "kind": "hook",
-   "day": 55
-  },
-  {
-   "key": "PK:056",
-   "text": "Ce soir, Léon le loup prépare une surprise pour les amis de la montagne.",
-   "kind": "hook",
-   "day": 56
-  },
-  {
-   "key": "PK:057",
-   "text": "Au village de la plage, le phare est éteint, et la nuit va bientôt tomber !",
-   "kind": "hook",
-   "day": 57
-  },
-  {
-   "key": "PK:058",
-   "text": "Au marché du village, le masque de Margot a disparu : qui l'a pris ?",
-   "kind": "hook",
-   "day": 58
-  },
-  {
-   "key": "PK:059",
-   "text": "Le vieux roi Hibou veut aider Paillette, mais il voit mal en plein jour !",
-   "kind": "hook",
-   "day": 59
-  },
-  {
-   "key": "PK:060",
-   "text": "La fête de la lumière approche, mais le phare est toujours éteint : que faire ?",
-   "kind": "hook",
-   "day": 60
-  },
-  {
-   "key": "PK:061",
-   "text": "Biquette la chèvre arrive au village avec un chapeau à fleurs qui bouge tout seul !",
-   "kind": "hook",
-   "day": 61
-  },
-  {
-   "key": "PK:062",
-   "text": "Papa Canard fait sauter des crêpes pour la fête : attention, elles volent haut !",
-   "kind": "hook",
-   "day": 62
-  },
-  {
-   "key": "PK:063",
-   "text": "Au marché, la plus belle perle de Rose la marchande a disparu !",
-   "kind": "hook",
-   "day": 63
-  },
-  {
-   "key": "PK:064",
-   "text": "Lina la tortue va à la plage du phare : qu'a-t-elle mis dans son sac ?",
-   "kind": "hook",
-   "day": 64
-  },
-  {
-   "key": "PK:065",
-   "text": "Une autruche traverse le village plus vite que les voitures : où va-t-elle ?",
-   "kind": "hook",
-   "day": 65
-  },
-  {
-   "key": "PK:066",
-   "text": "Il fait si chaud au village que même la taupe sort de son trou !",
-   "kind": "hook",
-   "day": 66
-  },
-  {
-   "key": "PK:067",
-   "text": "Les enfants du village campent sur la plage, mais quelqu'un entre dans leur tente !",
-   "kind": "hook",
-   "day": 67
-  },
-  {
-   "key": "PK:068",
-   "text": "Cette nuit, le vent souffle fort sur la tente : les enfants ont froid !",
-   "kind": "hook",
-   "day": 68
-  },
-  {
-   "key": "PK:069",
-   "text": "Un enfant du village a perdu une dent : la petite souris va-t-elle venir ?",
-   "kind": "hook",
-   "day": 69
-  },
-  {
-   "key": "PK:070",
-   "text": "C'est le soir de la fête de la lumière : le phare va-t-il enfin s'allumer ?",
-   "kind": "hook",
-   "day": 70
-  },
-  {
-   "key": "PK:071",
-   "text": "Dans la bibliothèque des peluches, les livres ne racontent plus rien : pourquoi ?",
-   "kind": "hook",
-   "day": 71
-  },
-  {
-   "key": "PK:072",
-   "text": "Un livre bleu fait un drôle de bruit de vagues : qui se cache dedans ?",
-   "kind": "hook",
-   "day": 72
-  },
-  {
-   "key": "PK:073",
-   "text": "Un livre de contes s'ouvre tout seul, et un très grand chapeau en sort !",
-   "kind": "hook",
-   "day": 73
-  },
-  {
-   "key": "PK:074",
-   "text": "Sur une image du livre, un petit bateau ne peut plus avancer : pourquoi ?",
-   "kind": "hook",
-   "day": 74
-  },
-  {
-   "key": "PK:075",
-   "text": "Un oiseau s'est échappé d'un dessin, et il bourdonne comme une abeille !",
-   "kind": "hook",
-   "day": 75
-  },
-  {
-   "key": "PK:076",
-   "text": "Dans un livre de cuisine, un poisson ne veut pas finir dans la casserole !",
-   "kind": "hook",
-   "day": 76
-  },
-  {
-   "key": "PK:077",
-   "text": "Un garçon dessiné offre une glace à Paillette, mais vite, elle coule !",
-   "kind": "hook",
-   "day": 77
-  },
-  {
-   "key": "PK:078",
-   "text": "La reine en papier n'a jamais goûté de glace : Léo va-t-il partager ?",
-   "kind": "hook",
-   "day": 78
-  },
-  {
-   "key": "PK:079",
-   "text": "Une tête de girafe passe par la fenêtre : que veut-elle ?",
-   "kind": "hook",
-   "day": 79
-  },
-  {
-   "key": "PK:080",
-   "text": "Dans un livre magique, il neige sur une plage : comment est-ce possible ?",
-   "kind": "hook",
-   "day": 80
-  },
-  {
-   "key": "PK:081",
-   "text": "Un feu bleu danse dans un livre ouvert : est-ce qu'il brûle ?",
-   "kind": "hook",
-   "day": 81
-  },
-  {
-   "key": "PK:082",
-   "text": "Momo a sauté dans un livre de recettes : Paillette va-t-elle le retrouver ?",
-   "kind": "hook",
-   "day": 82
-  },
-  {
-   "key": "PK:083",
-   "text": "Chez le boulanger, on attend son pain très longtemps, et les petites peluches s'ennuient !",
-   "kind": "hook",
-   "day": 83
-  },
-  {
-   "key": "PK:084",
-   "text": "Il reste une dernière place vide sur l'étagère : quel livre va la remplir ?",
-   "kind": "hook",
-   "day": 84
-  },
-  {
-   "key": "PK:085",
-   "text": "Au château des licornes, toutes les fenêtres sont noires : où sont les Lumis ?",
-   "kind": "hook",
-   "day": 85
-  },
-  {
-   "key": "PK:086",
-   "text": "Du haut de la tour, Paillette aperçoit un agneau tout seul sur la montagne !",
-   "kind": "hook",
-   "day": 86
-  },
-  {
-   "key": "PK:087",
-   "text": "Dans la cour du château, c'est la grande course des animaux : qui va gagner ?",
-   "kind": "hook",
-   "day": 87
-  },
-  {
-   "key": "PK:088",
-   "text": "Près de la ruche, Lou joue aux quilles : Paillette peut-elle jouer aussi ?",
-   "kind": "hook",
-   "day": 88
-  },
-  {
-   "key": "PK:089",
-   "text": "Au bord du bassin, toute une famille de grenouilles fait la sieste : chut !",
-   "kind": "hook",
-   "day": 89
-  },
-  {
-   "key": "PK:090",
-   "text": "Lou, la fille de la jardinière, a perdu sa bille préférée : on mène l'enquête ?",
-   "kind": "hook",
-   "day": 90
-  },
-  {
-   "key": "PK:091",
-   "text": "Dans les cuisines du château, il faut beaucoup de pain pour le festin du bal !",
-   "kind": "hook",
-   "day": 91
-  },
-  {
-   "key": "PK:092",
-   "text": "Boum, boum : qui joue du tambour dans la chambre de la princesse ?",
-   "kind": "hook",
-   "day": 92
-  },
-  {
-   "key": "PK:093",
-   "text": "Un petit train en bois fait le tour du château, beaucoup trop vite !",
-   "kind": "hook",
-   "day": 93
-  },
-  {
-   "key": "PK:094",
-   "text": "Pour la photo du bal, Paillette doit rester immobile : y arrivera-t-elle ?",
-   "kind": "hook",
-   "day": 94
-  },
-  {
-   "key": "PK:095",
-   "text": "Le chien du château a disparu juste avant le bal : où se cache-t-il ?",
-   "kind": "hook",
-   "day": 95
-  },
-  {
-   "key": "PK:096",
-   "text": "Ce soir, c'est le grand bal du château : tout le monde est prêt ?",
-   "kind": "hook",
-   "day": 96
-  },
-  {
-   "key": "PK:097",
-   "text": "Le roi a perdu une lettre très importante : qui va la retrouver ?",
-   "kind": "hook",
-   "day": 97
-  },
-  {
-   "key": "PK:098",
-   "text": "Les pages du Grand Livre sont dans tous les mondes : qui va les rapporter ?",
-   "kind": "hook",
-   "day": 98
-  },
-  {
-   "key": "PK:099",
-   "text": "Pour ouvrir le Grand Livre, il faut lire des mots tout neufs !",
-   "kind": "hook",
-   "day": 99
-  },
-  {
-   "key": "PK:100",
-   "text": "Aujourd'hui, Paillette et Momo remettent les pages dans le Grand Livre !",
-   "kind": "hook",
-   "day": 100
-  },
-  {
    "key": "PM:001",
    "text": "Regarde cette lettre : a. Elle chante au début du mot ananas. Écoute-la :",
    "kind": "model",
@@ -7122,46 +6349,10 @@
    "day": 2
   },
   {
-   "key": "PMB:003",
-   "text": "Au bout du fil de lumière, le Lumi chante un son. Il s'écrit avec une lettre.",
-   "kind": "model",
-   "day": 3
-  },
-  {
-   "key": "PMB:005",
-   "text": "Au fond du ruisseau, le Lumi ronronne. Son chant s'écrit avec une lettre.",
-   "kind": "model",
-   "day": 6
-  },
-  {
-   "key": "PMB:007",
-   "text": "Près de Momo, un son se cache. Il s'écrit avec une lettre toute ronde.",
-   "kind": "model",
-   "day": 7
-  },
-  {
    "key": "PMB:009",
    "text": "Le Lumi chante un son. Il s'écrit avec une lettre.",
    "kind": "model",
-   "day": 9
-  },
-  {
-   "key": "PMB:010",
-   "text": "Au milieu de l'étang, le Lumi chante en souriant. Son chant s'écrit avec une lettre.",
-   "kind": "model",
-   "day": 11
-  },
-  {
-   "key": "PMB:012",
-   "text": "Dans la fleur, le Lumi chante un son. Il s'écrit avec une lettre.",
-   "kind": "model",
-   "day": 12
-  },
-  {
-   "key": "PMB:015",
-   "text": "Sur la tête de Sami, le Lumi siffle. Son chant s'écrit avec une lettre.",
-   "kind": "model",
-   "day": 15
+   "day": 3
   },
   {
    "key": "PMB:016",
@@ -7176,34 +6367,10 @@
    "day": 18
   },
   {
-   "key": "PMB:019",
-   "text": "Dans la laine de Rémi, un tout petit Lumi chante. Son chant s'écrit avec une lettre.",
-   "kind": "model",
-   "day": 19
-  },
-  {
-   "key": "PMB:021",
-   "text": "Près du grand arbre, le Lumi souffle tout doucement, comme pour un secret. Son chant s'écrit avec deux lettres.",
-   "kind": "model",
-   "day": 21
-  },
-  {
-   "key": "PMB:022",
-   "text": "Dans le gros chou, le Lumi hurle comme un petit loup. Son chant s'écrit avec deux lettres.",
-   "kind": "model",
-   "day": 22
-  },
-  {
    "key": "PMB:026",
    "text": "Le Lumi vibre de rire. Son chant s'écrit avec une lettre.",
    "kind": "model",
    "day": 26
-  },
-  {
-   "key": "PMB:029",
-   "text": "Le Lumi fait des bulles. Son chant commence par une lettre.",
-   "kind": "model",
-   "day": 29
   },
   {
    "key": "PMN:031",
@@ -7248,660 +6415,6 @@
    "day": 92
   },
   {
-   "key": "PN:001",
-   "text": "Dans la prairie, l'arbre aux étoiles est tout éteint. Ses Lumis, les petites étoiles qui portent les sons, dorment dans l'herbe. Paillette en trouve un, roulé en boule sous une fleur. Elle souffle doucement dessus. Le Lumi ouvre un œil, il brille, et il se met à chanter :",
-   "kind": "narration",
-   "day": 1
-  },
-  {
-   "key": "PN:002",
-   "text": "Momo le caneton rit sans pouvoir s'arrêter. Paillette regarde sous l'aile de Momo : un petit Lumi est caché dans ses plumes, et il le chatouille ! Momo rit si fort qu'il en a le hoquet : hic ! hi hi ! hic ! Le Lumi s'étire, il brille, et il chante :",
-   "kind": "narration",
-   "day": 2
-  },
-  {
-   "key": "PN:003",
-   "text": "Les Lumis veulent rejoindre l'arbre aux étoiles, mais il est très haut. Lili la coccinelle tend un fil de lumière jusqu'aux branches, et marche dessus comme une acrobate. Paillette essaie aussi… et reste pendue par un sabot, la tête en bas ! Au bout du fil, un troisième Lumi se réveille et chante :",
-   "kind": "narration",
-   "day": 3
-  },
-  {
-   "key": "PN:004",
-   "text": "Lili la coccinelle donne une leçon d'acrobate. Paillette pose un sabot sur le fil, puis deux. Elle avance tout doucement, la langue tirée. Au milieu, elle lève un sabot pour saluer Momo le caneton… et elle tombe dans le trèfle ! Momo et Lili applaudissent quand même. Paillette se relève en riant.",
-   "kind": "narration",
-   "day": 4
-  },
-  {
-   "key": "PN:005",
-   "text": "Les Lumis sont si timides qu'ils se cachent sous les feuilles. Momo fait le clown : il pose une fraise sur son bec, comme un nez rouge, marche sur la tête et chante « lilala ! ». Lili la coccinelle s'envole pour mieux voir, Ali l'escargot et Paillette rient. Les Lumis éclatent de rire… et sortent de leur cachette.",
-   "kind": "narration",
-   "day": 5
-  },
-  {
-   "key": "PN:006",
-   "text": "Au bord du ruisseau, quelque chose ronronne comme un chat. Lara la libellule et Lili la coccinelle se cachent derrière Ali l'escargot. Paillette trempe son sabot dans l'eau. Un Lumi tout mouillé en sort et éclabousse Lara. Elle n'a plus peur : elle rit ! C'est le quatrième Lumi. Il ronronne :",
-   "kind": "narration",
-   "day": 6
-  },
-  {
-   "key": "PN:007",
-   "text": "Momo trouve un anneau tout rond dans l'herbe. Il le met autour de son cou, comme un collier en or. Lola la vache, très sérieuse, le trouve magnifique. Mais le collier bâille, s'étire… C'est un Lumi roulé en rond, le cinquième ! Paillette rit. Le Lumi brille, ouvre une bouche toute ronde, et chante :",
-   "kind": "narration",
-   "day": 7
-  },
-  {
-   "key": "PN:008",
-   "text": "Ce soir, Paillette compte les Lumis de l'arbre aux étoiles : un, deux, trois, quatre, cinq ! Lili la coccinelle rit de joie, Lara et Ali regardent aussi. Soudain, une page dorée traverse le ciel, comme une étoile filante. Lulu, l'ourson qui adore les livres, lève le nez : c'est une page du Grand Livre !",
-   "kind": "narration",
-   "day": 8
-  },
-  {
-   "key": "PN:009",
-   "text": "Le moulin ne tourne plus. Momo court et se cogne contre la porte. Aïe, il a mal ! Rémi le lama, son ami, lui fait un câlin. Paillette lève la tête : sur une aile dort le sixième Lumi. Elle le réveille. Le moulin tourne, et le Lumi chante, comme quand c'est très bon :",
-   "kind": "narration",
-   "day": 9
-  },
-  {
-   "key": "PN:010",
-   "text": "Paillette apprend aux Lumis timides la langue secrète des licornes : elle hennit, puis dit de drôles de mots inventés. Lola la vache croit que c'est une chanson : elle danse et rit si fort que sa cloche tinte ! Les Lumis éclatent de rire, et répètent les mots de licorne tout fort : ils sont déjà moins timides.",
-   "kind": "narration",
-   "day": 10
-  },
-  {
-   "key": "PN:011",
-   "text": "Un Lumi flotte au milieu de l'étang. Paillette ne sait pas nager ! Momo le caneton détache une petite barque, attachée à un anneau, et rame, rame, rame. Sur la rive, Paillette crie : « Hé ! Hé ! » Momo ramène le Lumi, qui éclabousse tout le monde. C'est le septième Lumi ! Il chante en souriant :",
-   "kind": "narration",
-   "day": 11
-  },
-  {
-   "key": "PN:012",
-   "text": "Lulu l'ourson, assis contre le vieux mur, lit une histoire aux fleurs. Mais une fleur l'empêche de lire : elle éternue sans arrêt ! Paillette la renifle : elle est toute couverte de pollen jaune. Atchoum ! Paillette éternue aussi, Lulu rit, et le huitième Lumi sort de la fleur. Il avance les lèvres et chante :",
-   "kind": "narration",
-   "day": 12
-  },
-  {
-   "key": "PN:013",
-   "text": "Les Lumis ont besoin d'une phrase pour chanter ensemble. Lili la coccinelle la lit tout haut, mot après mot : « Rémi rame sur l'étang. » Momo, lui, mime la phrase : il fait le lama qui rame, avec de grandes oreilles ! Tout le monde rit, et les Lumis, un peu moins timides, répètent la phrase.",
-   "kind": "narration",
-   "day": 13
-  },
-  {
-   "key": "PN:014",
-   "text": "Aujourd'hui, c'est la fête au bord de l'étang. Momo rame, rame, rame dans sa barque, puis Rémi prend les rames à son tour. Lulu lit l'histoire des Lumis, et Momo la mime. Lola danse. Les huit Lumis s'envolent comme des étoiles filantes et chantent dans l'arbre. Paillette hennit : la page dorée montre la forêt.",
-   "kind": "narration",
-   "day": 14
-  },
-  {
-   "key": "PN:015",
-   "text": "À l'entrée de la forêt, les lanternes sont toutes éteintes. Paillette n'ose pas entrer. Une petite voix siffle dans les feuilles : c'est Sami, un serpent gentil. Il salue Paillette, glisse sur le sol et lui montre le sentier. La première lanterne s'allume, et sur la tête de Sami, un Lumi siffle :",
-   "kind": "narration",
-   "day": 15
-  },
-  {
-   "key": "PN:016",
-   "text": "Un petit vent se lève dans la forêt. Fifi la fourmi s'accroche à une feuille… qui s'envole ! La feuille file dans le vent, avec Fifi dessus. Puis Fifi tombe dans la crinière de Paillette. La deuxième lanterne s'allume, et là, bien au chaud, un Lumi souffle comme le vent :",
-   "kind": "narration",
-   "day": 16
-  },
-  {
-   "key": "PN:017",
-   "text": "Sur le sentier, Paillette découvre de drôles de traces : de toutes petites, et de grosses traces de sabots. Les petites mènent à Fifi, couverte de boue : elle a sali tout le sentier ! Les grosses… mènent à Paillette elle-même ! Sami le serpent mime ses gros sabots en riant, et Paillette rougit jusqu'au bout de la corne.",
-   "kind": "narration",
-   "day": 17
-  },
-  {
-   "key": "PN:018",
-   "text": "Nono a froid la nuit. Paillette lui fait un nid de mousse, Fifi apporte des plumes. « Fini ! » crie Fifi. Nono se roule dedans : les plumes collent à ses piquants, il ressemble à un oiseau ! Au fond du nid, soudain tout chaud, un Lumi se réveille. La troisième lanterne s'allume. Il chante par le nez :",
-   "kind": "narration",
-   "day": 18
-  },
-  {
-   "key": "PN:019",
-   "text": "Rémi le lama a mal aux pattes. Paillette les lui masse avec son museau. Lulu, lui, relit à Rémi son histoire préférée, pour qu'il oublie sa douleur. Dans la laine de Rémi, un tout petit Lumi se réveille, et la quatrième lanterne s'allume. Il chante si bas qu'on l'entend à peine :",
-   "kind": "narration",
-   "day": 19
-  },
-  {
-   "key": "PN:020",
-   "text": "Au carrefour, trois sentiers partent dans la forêt. Nina la chouette hulule : « Suivez l'odeur des fraises ! » Nono renifle, Paillette renifle : le premier sentier sent la menthe, le deuxième les cailloux mouillés, le troisième la fraise. C'est le chemin du lac ! Nono pique toutes les fraises avec ses piquants : il a tout fini !",
-   "kind": "narration",
-   "day": 20
-  },
-  {
-   "key": "PN:021",
-   "text": "Momo a marché avec Paillette jusqu'au grand arbre. « Chut, mon chéri ! » Nina la chouette leur chuchote un secret : la chanson de la forêt est cachée près du lac. Paillette répète le secret… si fort que tous les animaux l'entendent ! Tout le monde rit. La cinquième lanterne s'allume, et un Lumi souffle :",
-   "kind": "narration",
-   "day": 21
-  },
-  {
-   "key": "PN:022",
-   "text": "Un énorme chou, tout mou, descend la colline. Momo court derrière : « Ouh là là ! Ce chou est fou ! » Paillette veut l'arrêter, mais le chou rebondit. Il roule, et boum, il se cogne contre un arbre ! La sixième lanterne s'allume : du fond du chou sort un Lumi tout étourdi, qui hurle comme un loup :",
-   "kind": "narration",
-   "day": 22
-  },
-  {
-   "key": "PN:023",
-   "text": "Léon, un loup gentil, joue à cache-cache avec Lulu et Paillette. Lulu roule et se met en boule sur le gros chou. Paillette choisit une cachette derrière un arbre. Léon crie : « Lu-lu, je te vois ! » Paillette croit entendre « Loup ! Loup ! » : un autre loup ? Elle sort pour voir… et tombe nez à nez avec Léon : perdu !",
-   "kind": "narration",
-   "day": 23
-  },
-  {
-   "key": "PN:024",
-   "text": "Le gros chou est tout mou. Momo et Lulu en font un oreiller pour la sieste. Paillette s'allonge à côté et s'endort la première. Elle ronfle si fort que le chou tremble, et Momo rebondit dessus comme sur un trampoline. Tout étourdi, il est ravi ! Momo et Lulu se regardent… et éclatent de rire.",
-   "kind": "narration",
-   "day": 24
-  },
-  {
-   "key": "PN:025",
-   "text": "Au carrefour, Nina la chouette, perchée sur un vieux mur, a accroché un message à une branche. Paillette le regarde… mais elle le tient à l'envers ! Lulu l'ourson, qui adore les livres, le retourne. Il le lit, puis le relit pour être sûr : « Au lac, cherchez les grenouilles ! » Paillette saute de joie.",
-   "kind": "narration",
-   "day": 25
-  },
-  {
-   "key": "PN:026",
-   "text": "Au bord du sentier, Paillette trouve un vieux vélo couvert de boue. Le grand cheval, ravi de rendre service, le lave avec sa langue. Beurk ! Le vélo brille. Paillette l'essaie : ça zigzague… et elle finit coincée dans un buisson, la crinière pleine de feuilles. La septième lanterne s'allume, et un Lumi vibre de rire :",
-   "kind": "narration",
-   "day": 26
-  },
-  {
-   "key": "PN:027",
-   "text": "Momo a roulé jusqu'au lac en zigzaguant sur le vieux vélo. Des grenouilles coassent dans la langue secrète des licornes ! Paillette hennit pour répondre. Une grenouille saute de surprise, fait un vol plané et retombe sur un nénuphar tout mou, en éclaboussant Momo. Le voilà tout mouillé, et il éclate de rire !",
-   "kind": "narration",
-   "day": 27
-  },
-  {
-   "key": "PN:028",
-   "text": "Les sept Lumis chantent, les lanternes brillent. Les grenouilles coassent, Nono danse avec ses piquants. Lulu lit le livre de la forêt : toutes leurs aventures sont dedans ! Le gros chou, tout mou, finit en soupe salée, servie à la louche. Paillette en reprend trois fois : miam ! Nina trouve une page dorée : elle montre la rivière.",
-   "kind": "narration",
-   "day": 28
-  },
-  {
-   "key": "PN:029",
-   "text": "Paillette arrive dans la jungle avec Julie la loutre, en pirogue. Papa Ours zigzague comme un fou derrière un poisson. Plouf… loupé ! Plouf… loupé ! Au troisième plouf, il attrape un Lumi, qui se réveille en faisant des bulles. C'est le premier Lumi de la jungle, et la cascade se remet à chanter :",
-   "kind": "narration",
-   "day": 29
-  },
-  {
-   "key": "PN:030",
-   "text": "Papi Ours a lu son livre. Il le referme et ramasse des galets sur le sable, ronds comme des bonbons. Paillette, gourmande, en lèche un. Pouah ! Il a le goût de la rivière ! Papi se gratte la tête : un pou ? Non, du sable ! L'eau a roulé et frotté les galets : ils sont devenus tout doux.",
-   "kind": "narration",
-   "day": 30
-  },
-  {
-   "key": "PN:031",
-   "text": "Tic, tac, tic ! Madame Castor tape sur un tronc avec sa queue plate. Elle construit un barrage, pour faire une piscine aux bébés castors. Paillette veut l'aider, mais elle porte une branche à l'envers, les feuilles devant les yeux : elle renverse tout le tas ! Madame Castor rit. Dessous, un Lumi tape du pied : tic, tac.",
-   "kind": "narration",
-   "day": 31
-  },
-  {
-   "key": "PN:032",
-   "text": "Pour remercier ses amis, Madame Castor a préparé des cadeaux. Mais les étiquettes se sont mélangées ! Paillette ouvre un paquet : un tutu rose ! Elle le met sur sa tête, comme un chapeau. Tout le monde rit. Julie lit l'étiquette : le tutu est pour Fifi la fourmi, et le pâté de sable pour Momo.",
-   "kind": "narration",
-   "day": 32
-  },
-  {
-   "key": "PN:033",
-   "text": "Ce soir, Paillette voit la lune au fond de la rivière. Elle croit que la lune est tombée dans l'eau ! Avec Lola la vache, elle veut la repêcher. Lola lève la tête et rit : la lune est toujours dans le ciel. Dans l'eau, c'est son reflet. Un Lumi muet se réveille et sourit.",
-   "kind": "narration",
-   "day": 33
-  },
-  {
-   "key": "PN:034",
-   "text": "Papi Ours a fait une tarte aux prunes. Une mouche gourmande se pose dessus. Papi souffle, la mouche s'envole… et se pose sur la corne de Paillette ! Paillette la regarde de tout près, et ses yeux se croisent ! La mouche, tout étourdie, repart vers la cascade. Papi rit : il peut enfin goûter sa tarte.",
-   "kind": "narration",
-   "day": 34
-  },
-  {
-   "key": "PN:035",
-   "text": "Dans le potager de Papi Ours, un chaton grimpe sur un gros melon. Le melon se met à rouler ! Paillette court derrière, glisse sur une salade et roule elle aussi. Tout le monde s'arrête contre le barrage de Madame Castor. Le melon s'ouvre en deux : dedans, un Lumi tout rond fait un son tout rond.",
-   "kind": "narration",
-   "day": 35
-  },
-  {
-   "key": "PN:036",
-   "text": "Paillette voit une crinière dépasser d'un rocher. C'est un lion ! Mais ce lion est très timide : il a peur d'un petit mouton. Paillette s'approche du lion et lui fait un câlin. Le mouton, qui s'appelle Pompon, dit bonjour. Le lion sort de sa cachette, et il rougit. Un lion, un mouton, une licorne : trois amis.",
-   "kind": "narration",
-   "day": 36
-  },
-  {
-   "key": "PN:037",
-   "text": "Julie la loutre jongle avec trois galets, comme une acrobate, sans en faire tomber un seul. Paillette veut essayer. Elle lance un galet en l'air… et le rattrape sur le bout de sa corne ! Le deuxième tombe dans l'eau, plouf. Le troisième atterrit dans le chapeau de Papa Ours. Un Lumi en sort en riant.",
-   "kind": "narration",
-   "day": 37
-  },
-  {
-   "key": "PN:038",
-   "text": "Plic, ploc, une grosse averse tombe sur la rivière. Lulu l'ourson serre son livre contre lui. Julie la loutre arrache une grande fougère et en fait un toit au-dessus du livre. Paillette, elle, ouvre la bouche pour boire la pluie. Sous la fougère, une plume brille : c'est un Lumi !",
-   "kind": "narration",
-   "day": 38
-  },
-  {
-   "key": "PN:039",
-   "text": "Rubis la petite dragonne a mangé une mangue beaucoup trop vite. Maintenant, elle a le hoquet ! À chaque hic, une bulle de fumée rose sort de son nez. Paillette surgit derrière un buisson, les sabots en l'air. Rubis sursaute… puis éclate de rire. Le hoquet est parti ! Dans la dernière bulle, un Lumi fait dodo.",
-   "kind": "narration",
-   "day": 39
-  },
-  {
-   "key": "PN:040",
-   "text": "Pour rejoindre la cascade, il faut traverser la rivière. Madame Castor a posé de grands galets près de son barrage, comme des marches. Julie passe en pirogue, Rubis vole, et Paillette saute de galet en galet. Au dernier, elle glisse… mais Rubis la rattrape par la queue, juste à temps ! Paillette la remercie d'un bisou.",
-   "kind": "narration",
-   "day": 40
-  },
-  {
-   "key": "PN:041",
-   "text": "Une bouteille flotte près de la pirogue. Paillette l'attrape avec sa corne. Dedans, un message en mots de licorne ! Julie le lit tout haut, et tout le monde rit, car ces mots ne veulent rien dire. En bas du papier, il y a un indice : une plume de chouette, et le dessin d'une cascade.",
-   "kind": "narration",
-   "day": 41
-  },
-  {
-   "key": "PN:042",
-   "text": "Pompon le mouton a un gros rhume. Julie lui sert une soupe chaude avec sa louche, le lion lui apporte une prune, et Paillette lui chante une berceuse. Le lendemain, Pompon est guéri et ravi ! Les sept Lumis rejoignent la cascade. À ses pieds, une page dorée montre les montagnes.",
-   "kind": "narration",
-   "day": 42
-  },
-  {
-   "key": "PN:043",
-   "text": "En haut de la montagne, toutes les cloches sont gelées. Mimi la marmotte chante très fort pour les réveiller, et l'écho répète chaque note. Paillette chante aussi, mais elle fait un drôle de cri de licorne. L'écho le répète trois fois ! Mimi rit aux éclats. Dans la neige, un Lumi se réveille.",
-   "kind": "narration",
-   "day": 43
-  },
-  {
-   "key": "PN:044",
-   "text": "Maman Marmotte a étendu son linge au soleil. Un coup de vent emporte tout ! Paillette court après les chaussettes et attrape un bonnet avec sa corne. Le pantalon, lui, atterrit sur le dos de Pompon le mouton. Pompon se regarde et prend la pose : il se trouve très élégant. Tout le monde rit, même l'écho.",
-   "kind": "narration",
-   "day": 44
-  },
-  {
-   "key": "PN:045",
-   "text": "Clac ! Clac ! Biquette la chèvre sursaute et se cache derrière un rocher. Paillette cherche d'où vient ce bruit. Ce sont deux cailloux qui claquent l'un contre l'autre… tout seuls ? Non ! C'est un petit Lumi tout gelé qui les fait claquer. Paillette le glisse vite dans sa crinière, bien au chaud.",
-   "kind": "narration",
-   "day": 45
-  },
-  {
-   "key": "PN:046",
-   "text": "Tout en haut de la montagne, un cochon garde une petite cabane. Il dit qu'il cache un trésor sous son lit. Paillette est très curieuse. Elle se glisse sous le lit et trouve… des chaussettes, des miettes et une boîte de café ! Le cochon rougit : pour lui, le café, c'est un vrai trésor.",
-   "kind": "narration",
-   "day": 46
-  },
-  {
-   "key": "PN:047",
-   "text": "Un lapin pleure entre les sapins : il a perdu la carotte de son potager. Paillette suit ses traces et creuse la neige avec son sabot. Rien ! Soudain, elle voit un bout orange. Elle tire, tire… et le bonhomme de neige n'a plus de nez ! Le lapin éclate de rire. Un Lumi rieur sort du sapin.",
-   "kind": "narration",
-   "day": 47
-  },
-  {
-   "key": "PN:048",
-   "text": "Dans un sapin creux habite un lutin. Il a tout vu : la carotte du lapin est tombée dans un trou, sous la neige. Paillette creuse doucement, et la carotte apparaît. Le lapin file sur le chemin avec sa carotte, en faisant de grands bonds. Le lutin fait un clin d'œil à Paillette.",
-   "kind": "narration",
-   "day": 48
-  },
-  {
-   "key": "PN:049",
-   "text": "Le bébé chamois rêve d'aller au sommet de la montagne, mais ses pattes sont trop petites. Alors il souffle des bulles, et chaque bulle s'envole tout là-haut. L'écho fait bloup, bloup. Paillette en attrape une avec sa corne. La bulle éclate, et un Lumi tombe sur son nez, en faisant des bulles comme un bébé.",
-   "kind": "narration",
-   "day": 49
-  },
-  {
-   "key": "PN:050",
-   "text": "Rubis la petite dragonne est venue de la jungle pour jouer aux dés avec le bébé chamois. Paillette compte les points. Elle se trompe, recompte, se trompe encore… et finit par compter ses propres sabots ! Le bébé chamois gagne la partie. Rubis rit quand même, et elle lui offre une bulle de fumée rose.",
-   "kind": "narration",
-   "day": 50
-  },
-  {
-   "key": "PN:051",
-   "text": "Un petit crabe a escaladé toute la montagne, de la plage jusqu'au sommet. Il est très fatigué, mais si content ! Il fait sonner une cloche pour dire à tout le monde : « J'ai réussi ! » Paillette applaudit des sabots, glisse sur la glace et s'assoit dans la neige. La cloche dégèle, et un Lumi en sort.",
-   "kind": "narration",
-   "day": 51
-  },
-  {
-   "key": "PN:052",
-   "text": "Un crocodile en cravate arrive dans la montagne. Il est très élégant, mais personne ne sait qui l'a invité. Biquette se cache derrière Paillette. Paillette, curieuse, s'approche : le crocodile montre son invitation. C'est Mimi qui l'a invité ! Il a apporté une écharpe pour chaque cloche, pour qu'elles n'aient plus froid.",
-   "kind": "narration",
-   "day": 52
-  },
-  {
-   "key": "PN:053",
-   "text": "Dans la cabane, un petit chat dort sur le tapis. Trois souris veulent passer sans le réveiller. Elles chuchotent, et elles marchent sur la pointe des pieds. Paillette veut faire pareil, mais ses sabots font toc, toc ! Le chat sursaute, ouvre un œil, puis se rendort. Ouf ! Sous le tapis, un Lumi silencieux sourit.",
-   "kind": "narration",
-   "day": 53
-  },
-  {
-   "key": "PN:054",
-   "text": "Toc, toc, toc ! Quelqu'un frappe à la porte de la cabane. Les lapins regardent par la fenêtre : c'est un loup ! Ils se cachent sous les lits. Mais Paillette reconnaît ses grandes oreilles : c'est Léon, le loup gentil de la forêt, toujours aussi gourmand. Il veut juste emprunter du sucre. Les lapins sortent en riant.",
-   "kind": "narration",
-   "day": 54
-  },
-  {
-   "key": "PN:055",
-   "text": "Dans le grenier, les souris ont fait un toboggan avec un vieux livre. Elles font une partie de toboggan jusqu'au canapé, en criant des mots de licorne. Paillette veut glisser aussi, mais le livre est trop petit pour elle. Elle glisse quand même… et atterrit, boum, dans les coussins ! Les souris lui massent le dos.",
-   "kind": "narration",
-   "day": 55
-  },
-  {
-   "key": "PN:056",
-   "text": "Léon le loup a fait un énorme gâteau avec le sucre des lapins. Il les invite à un festin dans la cabane. Paillette a du gâteau jusque sur la corne ! Ding, dong ! Les six Lumis ont réchauffé les cloches, qui sonnent ensemble. Dans la neige, une page dorée montre le village de la plage.",
-   "kind": "narration",
-   "day": 56
-  },
-  {
-   "key": "PN:057",
-   "text": "Paillette arrive au village de la plage en petit train. Sur le quai de la gare, Margot la mouette l'attend : le phare est éteint, et les bateaux ne trouvent plus le port. Un tigre descend du train avec une énorme valise, couverte d'étiquettes. Elle s'ouvre : dedans, un Lumi ronfle, roulé dans un gant !",
-   "kind": "narration",
-   "day": 57
-  },
-  {
-   "key": "PN:058",
-   "text": "Au marché, le masque de carnaval de Margot a disparu, entre les mangues et les melons. Paillette mène l'enquête. Premier indice : le voleur bourdonne. Deuxième indice : il a des ailes. Troisième indice : il pique ! Paillette lève la tête : le masque vole tout seul ! Dessous, un tout petit moustique le porte, bzzz, avec un Lumi.",
-   "kind": "narration",
-   "day": 58
-  },
-  {
-   "key": "PN:059",
-   "text": "Le roi du village est un vieux hibou. Il roule dans une voiture noire et donne des coups de klaxon : tut, tut ! En plein jour, il voit très mal : il se cogne contre un arbre, puis prend Paillette pour une chèvre et lui offre du foin ! Paillette rit, et un Lumi tombe de sa couronne.",
-   "kind": "narration",
-   "day": 59
-  },
-  {
-   "key": "PN:060",
-   "text": "Au carrefour, le roi Hibou et deux rois voisins arrivent dans la même voiture, serrés comme des sardines, en klaxonnant. Ils ont reçu une invitation pour la fête de la lumière. Margot la mouette s'inquiète : sans le phare, pas de fête ! Paillette compte les Lumis réveillés : trois. Elle promet à Margot de trouver les autres.",
-   "kind": "narration",
-   "day": 60
-  },
-  {
-   "key": "PN:061",
-   "text": "Biquette la chèvre est descendue des montagnes pour la fête. Elle porte un chapeau à fleurs, qui bouge tout seul ! Paillette s'approche, curieuse, et renifle les fleurs. Atchoum, le pollen ! Un Lumi saute du chapeau sur la tête de Paillette. Biquette bêle de rire : maintenant, c'est Paillette qui a un chapeau qui brille !",
-   "kind": "narration",
-   "day": 61
-  },
-  {
-   "key": "PN:062",
-   "text": "Papa Canard, le père de Momo, verse la pâte à la louche et fait sauter des crêpes. Une crêpe monte si haut qu'elle retombe sur sa tête. Paillette veut essayer. Elle lance sa crêpe très fort… et la crêpe atterrit sur le dos de Margot la mouette, qui s'envole avec, comme une cape ! Paillette rougit.",
-   "kind": "narration",
-   "day": 62
-  },
-  {
-   "key": "PN:063",
-   "text": "Au marché, Rose la marchande vend des pommes, des mangues et des colliers. Mais la plus belle perle de son collier a disparu ! Paillette mène l'enquête sous les paniers. Elle entend croquer : c'est Momo, caché sous la table, qui croque une pomme, la perle collée sur le bec ! Dans la perle, un Lumi s'étire.",
-   "kind": "narration",
-   "day": 63
-  },
-  {
-   "key": "PN:064",
-   "text": "Lina la tortue va à la plage du phare. Dans son sac, elle met une pelle, une balle et une carotte. Mais Paillette a choisi le sac comme cachette, pour faire une blague ! Le sac est si lourd que Lina avance encore plus lentement que d'habitude. Elle arrive à la plage le lendemain matin !",
-   "kind": "narration",
-   "day": 64
-  },
-  {
-   "key": "PN:065",
-   "text": "Zaza l'autruche court plus vite que les voitures, qui klaxonnent. Elle saute sur le toit d'une auto jaune ! Paillette essaie de la suivre au galop. Elle galope, galope, mais Zaza est trop rapide. Paillette s'arrête, toute essoufflée, la langue pendante. Zaza revient en riant : elle cachait un Lumi sous son aile.",
-   "kind": "narration",
-   "day": 65
-  },
-  {
-   "key": "PN:066",
-   "text": "Il fait si chaud au village que la taupe sort de son trou. Elle saute dans la mare, où brille le reflet du soleil. Paillette y saute aussi et éclabousse tout le monde, même le roi Hibou, qui faisait la sieste. Le roi se réveille et éclate de rire : quelle bonne idée de se rafraîchir !",
-   "kind": "narration",
-   "day": 66
-  },
-  {
-   "key": "PN:067",
-   "text": "Ce soir, les enfants du village campent sur la plage. Paillette leur raconte une histoire sans parler, en mimant les personnages. Soudain, un serpent entre lentement dans la tente. Les enfants s'inquiètent… mais le serpent est seulement curieux : il veut écouter l'histoire ! Sur son dos, un Lumi se réveille et chante tout bas une berceuse.",
-   "kind": "narration",
-   "day": 67
-  },
-  {
-   "key": "PN:068",
-   "text": "Cette nuit, le vent souffle sur la tente, et une averse tombe. Les enfants qui campent ont froid. Paillette s'allonge au milieu, et tous se blottissent contre elle, dans sa crinière toute chaude. Le serpent s'enroule autour de son cou, comme une écharpe. Le vent chante une berceuse, et tout le monde s'endort.",
-   "kind": "narration",
-   "day": 68
-  },
-  {
-   "key": "PN:069",
-   "text": "Un enfant a perdu une dent, et il est très fier. Les enfants chuchotent : ce soir, la petite souris passera, sur la pointe des pieds. Paillette fait semblant de dormir, un œil ouvert… mais elle s'endort pour de vrai ! Le lendemain, sous l'oreiller, il y a une pièce et un mot en langue de licorne.",
-   "kind": "narration",
-   "day": 69
-  },
-  {
-   "key": "PN:070",
-   "text": "C'est la fête ! Le roi Hibou arrive, et Biquette bêle de joie. Les sept Lumis volent comme des étoiles filantes jusqu'à la lampe du phare, qui balaie la mer. Les bateaux à voile rentrent au port pour le festin. Au matin, Margot trouve une page dorée : elle montre une chambre pleine de peluches.",
-   "kind": "narration",
-   "day": 70
-  },
-  {
-   "key": "PN:071",
-   "text": "Dans la chambre des peluches, Capucine, la lapine bibliothécaire, accueille Paillette : les livres de la grande bibliothèque ne racontent plus rien, et l'étagère a sept places vides. Paillette ouvre un livre. Une reine en papier en sort d'un bond, prête pour l'aventure ! Elle boit un bol de lait, puis tire un Lumi de sa couronne.",
-   "kind": "narration",
-   "day": 71
-  },
-  {
-   "key": "PN:072",
-   "text": "Un livre bleu fait un bruit de vagues. Paillette tourne la page : une énorme baleine nage entre les lignes, et son reflet bleu danse au plafond ! Elle souffle un grand jet d'eau, et toutes les peluches se rafraîchissent. Capucine essuie ses lunettes. Paillette, elle, boit le jet d'eau et rit, toute trempée.",
-   "kind": "narration",
-   "day": 72
-  },
-  {
-   "key": "PN:073",
-   "text": "Un livre de contes s'ouvre tout seul. Un roi en sort, avec un chapeau si haut qu'il touche le plafond. Le roi ne peut plus bouger : son chapeau est coincé ! Paillette emprunte un tabouret, monte et tire, tire… Le chapeau se décoince, le roi la remercie, et un Lumi tombe du chapeau, dans ses bras.",
-   "kind": "narration",
-   "day": 73
-  },
-  {
-   "key": "PN:074",
-   "text": "Sur une image du livre, un petit bateau à voile navigue vers un château. Mais dans le dessin, il n'y a pas de vent, et sa voile pend tristement. Paillette souffle très fort sur la page. La voile se gonfle, et le bateau avance, chargé de cadeaux, jusqu'au port, où on l'attache à un anneau.",
-   "kind": "narration",
-   "day": 74
-  },
-  {
-   "key": "PN:075",
-   "text": "Un oiseau s'envole d'un dessin et se pose sur une maison de papier. Mais au lieu de chanter, il bourdonne comme une abeille ! Paillette ouvre son bec tout doucement, avec le bout de sa corne : un petit Lumi y était coincé. L'oiseau tousse, puis chante enfin. Capucine applaudit avec ses grandes oreilles.",
-   "kind": "narration",
-   "day": 75
-  },
-  {
-   "key": "PN:076",
-   "text": "Dans un livre de cuisine, un poisson saute hors de la casserole. Il glisse sur la table et plonge dans une tasse de thé. Paillette veut l'attraper, mais elle glisse aussi et atterrit dans le panier à linge ! Le poisson rit en faisant des bulles. Capucine le remet dans le livre, au chapitre des desserts.",
-   "kind": "narration",
-   "day": 76
-  },
-  {
-   "key": "PN:077",
-   "text": "Léo, un garçon dessiné dans un album, tend sa glace à la cerise hors de la page. Mais dans la chambre, il fait chaud, et la glace fond ! Elle coule, goutte après goutte. Paillette lèche les gouttes avant qu'elles tombent sur le tapis. Au fond du cornet, un petit Lumi rose frissonne.",
-   "kind": "narration",
-   "day": 77
-  },
-  {
-   "key": "PN:078",
-   "text": "Léo, le garçon dessiné, a une nouvelle glace, au citron cette fois. La reine en papier n'en a jamais goûté. Léo partage. La reine croque un gros morceau… et fait une grimace : c'est acide ! Paillette goûte à son tour. Ses yeux pleurent, sa crinière se dresse ! La reine et Léo la remercient… pour le spectacle.",
-   "kind": "narration",
-   "day": 78
-  },
-  {
-   "key": "PN:079",
-   "text": "Une tête passe par la fenêtre de la chambre : c'est Gigi la girafe ! Elle veut emprunter un livre, tout en haut de l'étagère. Paillette escalade un tabouret, puis une pile de coussins… et tout s'écroule ! Gigi tend son long cou, attrape le livre et fait un clin d'œil. Dedans, un Lumi se réveille en bâillant.",
-   "kind": "narration",
-   "day": 79
-  },
-  {
-   "key": "PN:080",
-   "text": "Dans un livre magique, il neige sur une plage. Paillette entre dans l'image et frissonne. Gigi la girafe lui prête son manteau rouge, beaucoup trop long : Paillette marche dessus et tombe comme une quille dans le sable. Les crabes font un bonhomme de neige, avec une corne ! Puis la neige fond.",
-   "kind": "narration",
-   "day": 80
-  },
-  {
-   "key": "PN:081",
-   "text": "Dans un livre ouvert danse un drôle de feu bleu, un feu magique. Il ne brûle pas et ne fait rien fondre : il raconte des histoires ! Les peluches qui frissonnent se blottissent autour. Paillette approche son museau, curieuse. Le feu la chatouille, et elle éternue des étincelles bleues. Dans les flammes, un Lumi chante.",
-   "kind": "narration",
-   "day": 81
-  },
-  {
-   "key": "PN:082",
-   "text": "Momo a sauté dans un livre de recettes, au chapitre des gâteaux ! Paillette plonge derrière lui et se retrouve chez le boulanger. Ça sent le pain chaud. Momo est assis sur le comptoir, du sucre plein le bec. Il veut un gâteau au chocolat, pas un gâteau acide ! Du four sort un Lumi tout doré.",
-   "kind": "narration",
-   "day": 82
-  },
-  {
-   "key": "PN:083",
-   "text": "Chez le boulanger, les petites peluches attendent leur pain, et elles s'ennuient. Le boulanger met un gros nez rouge de clown. Paillette fait le clown aussi : elle jongle avec trois croissants, et elle en croque un au passage ! Les peluches applaudissent. Personne ne voit plus le temps passer.",
-   "kind": "narration",
-   "day": 83
-  },
-  {
-   "key": "PN:084",
-   "text": "Grâce à son long cou, Gigi la girafe devient la gardienne des livres trop hauts. Le boulanger apporte une échelle, Capucine colle les étiquettes, et Paillette tend chaque livre. Les sept Lumis s'installent sur l'étagère, et les contes racontent. Dans le dernier livre, une page dorée montre le château des licornes !",
-   "kind": "narration",
-   "day": 84
-  },
-  {
-   "key": "PN:085",
-   "text": "Au château des licornes, les fenêtres sont noires. Le roi et la reine accueillent Paillette avec une invitation au grand bal, où l'on dansera ! Léon le loup, très élégant, a mis sa cape à l'envers. Lundi, un chat brun a dormi dessus : elle est pleine de poils ! Un Lumi s'en échappe et allume une fenêtre.",
-   "kind": "narration",
-   "day": 85
-  },
-  {
-   "key": "PN:086",
-   "text": "Du haut de la tour du château, Paillette voit une montagne magnifique et un lac, où navigue une barque. Un agneau escalade la montagne, tout seul, sans avoir peur. Au sommet, il bêle pour dire bonjour. Paillette répond par un joyeux cri de licorne, qui réveille un Lumi caché dans la tour. Une fenêtre s'allume.",
-   "kind": "narration",
-   "day": 86
-  },
-  {
-   "key": "PN:087",
-   "text": "Dans la cour du château, les animaux font une course. Paillette galope très vite… mais dans le mauvais sens ! Léon le loup s'ennuie et s'arrête pour sentir les fleurs. Pendant ce temps, Ninon l'araignée court sur ses huit pattes et arrive la première. La reine lui donne une médaille, que Ninon porte comme une couronne.",
-   "kind": "narration",
-   "day": 87
-  },
-  {
-   "key": "PN:088",
-   "text": "Près de la ruche, où bourdonnent les abeilles pleines de pollen, Lou, la fille de la jardinière, joue aux quilles avec une bille. Une chenille grimpe sur une quille pour mieux voir. Paillette lance la bille… et c'est elle qui tombe, comme une quille ! Dans la ruche, un Lumi gourmand se réveille.",
-   "kind": "narration",
-   "day": 88
-  },
-  {
-   "key": "PN:089",
-   "text": "Au bord du bassin, une famille de grenouilles fait la sieste au soleil, près de la ruche qui bourdonne. Paillette veut se rafraîchir au jet d'eau, sur la pointe des pieds. Mais le jet d'eau lui arrose le museau, comme une averse ! Elle sursaute, tombe dans le bassin et frissonne. Les grenouilles coassent.",
-   "kind": "narration",
-   "day": 89
-  },
-  {
-   "key": "PN:090",
-   "text": "Lou, la fille de la jardinière, a perdu sa bille préférée. Paillette mène l'enquête. Premier indice : une petite trace ronde dans le potager, près de la ruche. Deuxième indice : un trou creusé sous une feuille. Paillette soulève la feuille du bout de sa corne, et Lou trouve sa bille ! Lou se blottit contre Paillette.",
-   "kind": "narration",
-   "day": 90
-  },
-  {
-   "key": "PN:091",
-   "text": "Dans la cuisine du château, la cuisinière prépare une tarte au citron, très acide. Son copain Momo suit la recette et fabrique une grosse boule de pâte à pain. Paillette veut aider : elle pose ses sabots dans la pâte… et reste collée ! Momo tire, la cuisinière rit, et Paillette sort, un Lumi sur le nez.",
-   "kind": "narration",
-   "day": 91
-  },
-  {
-   "key": "PN:092",
-   "text": "Boum, boum ! Un pompier en peluche joue du tambour dans la chambre de la princesse Lison. Lison se réveille en riant et jongle avec deux cuillères. Paillette danse, la crinière en l'air, et renverse la lampe. Elle s'allume dans une pluie d'étincelles dorées : un Lumi dormait dedans !",
-   "kind": "narration",
-   "day": 92
-  },
-  {
-   "key": "PN:093",
-   "text": "Un petit train en bois fait le tour du château, tchou, tchou ! Il roule si vite qu'il renverse le pompier en peluche, comme une quille. Le pompier a mal à la jambe. Paillette la lui masse, puis lui fait un bandage avec un ruban. Lison lui donne une médaille de courage.",
-   "kind": "narration",
-   "day": 93
-  },
-  {
-   "key": "PN:094",
-   "text": "Dans le salon du château, Fanny l'éléphante veut prendre une photo magnifique de la famille royale. Paillette, immobile, fait semblant d'être une statue… mais au moment du flash, elle éternue ! Fanny rit si fort qu'un jet d'eau sort de sa trompe, avec un Lumi, et arrose tout le monde, même le bandage du pompier.",
-   "kind": "narration",
-   "day": 94
-  },
-  {
-   "key": "PN:095",
-   "text": "Juste avant le bal, le chien s'ennuie, alors il propose une partie de cache-cache. Sa cachette : un tas de foin, au fond du jardin que la jardinière arrose. Il reste immobile, mais sa queue remue ! Le pompier, avec son bandage, la montre à Paillette, qui galope, plonge dans le foin et ressort avec un Lumi.",
-   "kind": "narration",
-   "day": 95
-  },
-  {
-   "key": "PN:096",
-   "text": "Le bal est magnifique ! Les enfants chantent, Ninon danse avec sa médaille, et la cuisinière apporte le festin de sa recette secrète. Les chats mangent les miettes, et le petit chat mange tout seul. Lison, en cape, dirige l'orchestre. Paillette tourbillonne et manque de renverser la reine. Le dernier Lumi allume la dernière fenêtre !",
-   "kind": "narration",
-   "day": 96
-  },
-  {
-   "key": "PN:097",
-   "text": "Le roi a perdu une lettre importante, et il s'inquiète. Paillette, la cuisinière et la jardinière mènent l'enquête. Elles cherchent sur les étagères. Rien ! Mais le chien remue la queue devant le tapis : un indice ! Sous le tapis, il y a l'enveloppe. La lettre dit : « Le vent a emporté le dernier chapitre du Grand Livre. »",
-   "kind": "narration",
-   "day": 97
-  },
-  {
-   "key": "PN:098",
-   "text": "Le vent a fait tourbillonner les pages dans tous les mondes. Les amis de Paillette les rapportent : Lili en trouve une dans la prairie, Julie dans la rivière, Mimi en campant sur la montagne, et Margot navigue à la voile jusqu'à la dernière. Le chien remue la queue : toutes les pages sont dans l'enveloppe !",
-   "kind": "narration",
-   "day": 98
-  },
-  {
-   "key": "PN:099",
-   "text": "Le lendemain, la reine, gardienne du Grand Livre, accueille Paillette avec un clin d'œil. Elle lance un défi : pour y ranger les pages rapportées, il faut lire des mots tout neufs. Paillette, immobile, fait semblant de réfléchir… mais elle a lu tant de mots de licorne qu'elle les mélange tous ! Elle se tourne vers toi.",
-   "kind": "narration",
-   "day": 99
-  },
-  {
-   "key": "PN:100",
-   "text": "La reine, gardienne du Grand Livre, ouvre la salle. Momo place les pages rapportées de l'enveloppe dans le livre. Une lumière jaillit, pleine d'étincelles ! Les Lumis tourbillonnent, tous les contes racontent, et l'arbre aux étoiles brille de nouveau. C'est toi qui as relevé le défi : tu as lu le Grand Livre avec Paillette !",
-   "kind": "narration",
-   "day": 100
-  },
-  {
-   "key": "PO:021745e9bd",
-   "text": "un avion",
-   "kind": "option",
-   "day": 8
-  },
-  {
-   "key": "PO:02e34b5a9b",
-   "text": "une grosse pluie",
-   "kind": "option",
-   "day": 38
-  },
-  {
-   "key": "PO:039f06bffe",
-   "text": "aucune fenêtre",
-   "kind": "option",
-   "day": 96
-  },
-  {
-   "key": "PO:060e17d7c3",
-   "text": "très heureuse",
-   "kind": "option",
-   "day": 90
-  },
-  {
-   "key": "PO:07aed27e8f",
-   "text": "la carotte du lapin",
-   "kind": "option",
-   "day": 47
-  },
-  {
-   "key": "PO:07fc3a6655",
-   "text": "grimper tout en haut",
-   "kind": "option",
-   "day": 51
-  },
-  {
-   "key": "PO:08a3088705",
-   "text": "il devient tout rouge",
-   "kind": "option",
-   "day": 36
-  },
-  {
-   "key": "PO:0a1696f9f0",
-   "text": "une fête où l'on danse",
-   "kind": "option",
-   "day": 85
-  },
-  {
-   "key": "PO:0a6303fba9",
-   "text": "la lune",
-   "kind": "option",
-   "day": 73
-  },
-  {
    "key": "PO:0ae0ea74d1",
    "text": "ils ont froid",
    "kind": "option",
@@ -7914,22 +6427,10 @@
    "day": 29
   },
   {
-   "key": "PO:0b4da3af25",
-   "text": "dans la crinière de Paillette",
-   "kind": "option",
-   "day": 16
-  },
-  {
    "key": "PO:0bc379c045",
    "text": "un bœuf",
    "kind": "option",
    "day": 91
-  },
-  {
-   "key": "PO:0cad61d23b",
-   "text": "près du lac",
-   "kind": "option",
-   "day": 21
   },
   {
    "key": "PO:0d1fe705a8",
@@ -7944,34 +6445,16 @@
    "day": 77
   },
   {
-   "key": "PO:0eb2c207b0",
-   "text": "Paillette est mouillée",
-   "kind": "option",
-   "day": 33
-  },
-  {
-   "key": "PO:0ec0118756",
-   "text": "il faisait tout noir",
-   "kind": "option",
-   "day": 94
-  },
-  {
    "key": "PO:0f3c990c34",
    "text": "Lili a mal",
    "kind": "option",
    "day": 9
   },
   {
-   "key": "PO:0f6c97c7ad",
-   "text": "le sol",
-   "kind": "option",
-   "day": 73
-  },
-  {
    "key": "PO:102e5cc2ed",
    "text": "elle chante",
    "kind": "option",
-   "day": 1
+   "day": 11
   },
   {
    "key": "PO:1095f62444",
@@ -7986,34 +6469,10 @@
    "day": 66
   },
   {
-   "key": "PO:11f2ef8558",
-   "text": "ils courent partout",
-   "kind": "option",
-   "day": 68
-  },
-  {
-   "key": "PO:11f317488d",
-   "text": "un ours",
-   "kind": "option",
-   "day": 17
-  },
-  {
-   "key": "PO:1209c9c11b",
-   "text": "avoir plus faim",
-   "kind": "option",
-   "day": 66
-  },
-  {
    "key": "PO:12b7962ec6",
    "text": "à ses pieds",
    "kind": "option",
    "day": 63
-  },
-  {
-   "key": "PO:143e4121e9",
-   "text": "il mange une fleur",
-   "kind": "option",
-   "day": 13
   },
   {
    "key": "PO:14e63df2ef",
@@ -8025,19 +6484,7 @@
    "key": "PO:14f345b58e",
    "text": "il a froid",
    "kind": "option",
-   "day": 76
-  },
-  {
-   "key": "PO:15249c79f9",
-   "text": "un bonbon",
-   "kind": "option",
-   "day": 49
-  },
-  {
-   "key": "PO:15b70b9a43",
-   "text": "il mange un gâteau",
-   "kind": "option",
-   "day": 2
+   "day": 4
   },
   {
    "key": "PO:15c7741693",
@@ -8058,52 +6505,16 @@
    "day": 21
   },
   {
-   "key": "PO:17ac81d61a",
-   "text": "il a mal au ventre",
-   "kind": "option",
-   "day": 82
-  },
-  {
-   "key": "PO:180d07b8d1",
-   "text": "elle a eu froid",
-   "kind": "option",
-   "day": 39
-  },
-  {
    "key": "PO:185566fb13",
    "text": "pour faire peur",
    "kind": "option",
    "day": 5
   },
   {
-   "key": "PO:185a0d307a",
-   "text": "une souris l'a poussée",
-   "kind": "option",
-   "day": 55
-  },
-  {
-   "key": "PO:18a447097d",
-   "text": "non, elles dorment",
-   "kind": "option",
-   "day": 81
-  },
-  {
    "key": "PO:19a67b7fdc",
    "text": "un pique-nique",
    "kind": "option",
    "day": 64
-  },
-  {
-   "key": "PO:19f65dbb4f",
-   "text": "sur la lune",
-   "kind": "option",
-   "day": 14
-  },
-  {
-   "key": "PO:1a66194360",
-   "text": "elle salue Momo",
-   "kind": "option",
-   "day": 4
   },
   {
    "key": "PO:1ad0d8a49b",
@@ -8124,28 +6535,10 @@
    "day": 31
   },
   {
-   "key": "PO:1be1c300c0",
-   "text": "il ne veut pas cuire",
-   "kind": "option",
-   "day": 76
-  },
-  {
    "key": "PO:1c24150948",
    "text": "les cordes le serrent",
    "kind": "option",
    "day": 35
-  },
-  {
-   "key": "PO:1c2d0385d2",
-   "text": "l'eau les a frottés",
-   "kind": "option",
-   "day": 30
-  },
-  {
-   "key": "PO:1c51e95571",
-   "text": "pour le cacher à Biquette",
-   "kind": "option",
-   "day": 45
   },
   {
    "key": "PO:1c5fc804a4",
@@ -8166,34 +6559,16 @@
    "day": 89
   },
   {
-   "key": "PO:1e4cd570c3",
-   "text": "ce sont des bonbons",
-   "kind": "option",
-   "day": 30
-  },
-  {
    "key": "PO:1ea3573226",
    "text": "un corbeau",
    "kind": "option",
    "day": 91
   },
   {
-   "key": "PO:1ea5c7a693",
-   "text": "Paillette porte un tutu",
-   "kind": "option",
-   "day": 32
-  },
-  {
    "key": "PO:1f6766f636",
    "text": "il a trop mangé",
    "kind": "option",
-   "day": 22
-  },
-  {
-   "key": "PO:1f7b3b4a8a",
-   "text": "il a très sommeil",
-   "kind": "option",
-   "day": 22
+   "day": 40
   },
   {
    "key": "PO:1f91b012c5",
@@ -8220,12 +6595,6 @@
    "day": 24
   },
   {
-   "key": "PO:20de19034d",
-   "text": "un gros nuage",
-   "kind": "option",
-   "day": 38
-  },
-  {
    "key": "PO:2136a6cd04",
    "text": "elle n'a rien rangé",
    "kind": "option",
@@ -8244,76 +6613,10 @@
    "day": 18
   },
   {
-   "key": "PO:222577befa",
-   "text": "avec le chou",
-   "kind": "option",
-   "day": 24
-  },
-  {
-   "key": "PO:226b60abf0",
-   "text": "elle a mangé trop vite",
-   "kind": "option",
-   "day": 39
-  },
-  {
-   "key": "PO:22a94017fc",
-   "text": "celui qui sent la fraise",
-   "kind": "option",
-   "day": 20
-  },
-  {
-   "key": "PO:22f9432431",
-   "text": "le livre est lourd",
-   "kind": "option",
-   "day": 79
-  },
-  {
-   "key": "PO:22ff48402e",
-   "text": "le vent s'arrête",
-   "kind": "option",
-   "day": 68
-  },
-  {
-   "key": "PO:231b91d17e",
-   "text": "un gros gâteau",
-   "kind": "option",
-   "day": 57
-  },
-  {
-   "key": "PO:2367cf8612",
-   "text": "le jet d'eau l'arrose",
-   "kind": "option",
-   "day": 89
-  },
-  {
-   "key": "PO:2392418cae",
-   "text": "Biquette dansait",
-   "kind": "option",
-   "day": 61
-  },
-  {
-   "key": "PO:23f8c63533",
-   "text": "elle s'envole",
-   "kind": "option",
-   "day": 77
-  },
-  {
-   "key": "PO:240aff15e6",
-   "text": "au château des licornes",
-   "kind": "option",
-   "day": 84
-  },
-  {
    "key": "PO:2441ab37e5",
    "text": "elle a mal à la patte",
    "kind": "option",
    "day": 8
-  },
-  {
-   "key": "PO:2451acf1b3",
-   "text": "pour jouer à cache-cache",
-   "kind": "option",
-   "day": 45
   },
   {
    "key": "PO:24ddf4f010",
@@ -8340,22 +6643,10 @@
    "day": 25
   },
   {
-   "key": "PO:25a4918ff6",
-   "text": "une couronne",
-   "kind": "option",
-   "day": 59
-  },
-  {
    "key": "PO:25c3d9276f",
    "text": "être grande comme le bœuf",
    "kind": "option",
    "day": 92
-  },
-  {
-   "key": "PO:2613ebd467",
-   "text": "il pleut très fort",
-   "kind": "option",
-   "day": 15
   },
   {
    "key": "PO:26c27e90c5",
@@ -8370,18 +6661,6 @@
    "day": 18
   },
   {
-   "key": "PO:2707eadc10",
-   "text": "le phare brille de nouveau",
-   "kind": "option",
-   "day": 70
-  },
-  {
-   "key": "PO:278080ac80",
-   "text": "avec sa langue",
-   "kind": "option",
-   "day": 26
-  },
-  {
    "key": "PO:28a80f90d4",
    "text": "à personne",
    "kind": "option",
@@ -8394,22 +6673,10 @@
    "day": 28
   },
   {
-   "key": "PO:2958523788",
-   "text": "Papa Ours chante",
-   "kind": "option",
-   "day": 29
-  },
-  {
    "key": "PO:29613303ee",
    "text": "pour chanter",
    "kind": "option",
    "day": 78
-  },
-  {
-   "key": "PO:2a2b13cf92",
-   "text": "le cri de Paillette",
-   "kind": "option",
-   "day": 86
   },
   {
    "key": "PO:2b27146b11",
@@ -8436,18 +6703,6 @@
    "day": 83
   },
   {
-   "key": "PO:2d4928a52a",
-   "text": "dans la pirogue",
-   "kind": "option",
-   "day": 37
-  },
-  {
-   "key": "PO:2d634f8a54",
-   "text": "des maillots de bain",
-   "kind": "option",
-   "day": 57
-  },
-  {
    "key": "PO:2dfdd8dcfa",
    "text": "pour aller au château de Pacha",
    "kind": "option",
@@ -8457,13 +6712,13 @@
    "key": "PO:2f76385dfc",
    "text": "elle a faim",
    "kind": "option",
-   "day": 23
+   "day": 16
   },
   {
    "key": "PO:2fe71cadc9",
    "text": "il a trop chaud",
    "kind": "option",
-   "day": 46
+   "day": 24
   },
   {
    "key": "PO:308fc899d4",
@@ -8478,28 +6733,10 @@
    "day": 32
   },
   {
-   "key": "PO:31687e21f9",
-   "text": "son bec est tout sucré",
-   "kind": "option",
-   "day": 82
-  },
-  {
    "key": "PO:32f4969162",
    "text": "elle porte des graines",
    "kind": "option",
    "day": 11
-  },
-  {
-   "key": "PO:333eb71c73",
-   "text": "nager très loin",
-   "kind": "option",
-   "day": 51
-  },
-  {
-   "key": "PO:33bbda3fac",
-   "text": "elle s'endort",
-   "kind": "option",
-   "day": 4
   },
   {
    "key": "PO:33fb857965",
@@ -8508,46 +6745,10 @@
    "day": 56
   },
   {
-   "key": "PO:3430869cc1",
-   "text": "la pile est trop haute",
-   "kind": "option",
-   "day": 79
-  },
-  {
-   "key": "PO:34888802cb",
-   "text": "Rose la marchande",
-   "kind": "option",
-   "day": 63
-  },
-  {
-   "key": "PO:352645c155",
-   "text": "Momo est tombé à l'eau",
-   "kind": "option",
-   "day": 32
-  },
-  {
-   "key": "PO:352e767482",
-   "text": "le citron est trop acide",
-   "kind": "option",
-   "day": 78
-  },
-  {
-   "key": "PO:35cdb9b148",
-   "text": "Momo",
-   "kind": "option",
-   "day": 91
-  },
-  {
    "key": "PO:35f31da7ee",
    "text": "il dort",
    "kind": "option",
    "day": 35
-  },
-  {
-   "key": "PO:3704902997",
-   "text": "très fatigué",
-   "kind": "option",
-   "day": 48
   },
   {
    "key": "PO:37ce2c2541",
@@ -8556,22 +6757,10 @@
    "day": 89
   },
   {
-   "key": "PO:37d40f1132",
-   "text": "avec un ruban",
-   "kind": "option",
-   "day": 93
-  },
-  {
    "key": "PO:3aae202752",
    "text": "sur un tronc d'arbre",
    "kind": "option",
    "day": 31
-  },
-  {
-   "key": "PO:3b665f6838",
-   "text": "les sabots font du bruit",
-   "kind": "option",
-   "day": 53
   },
   {
    "key": "PO:3b774ad56a",
@@ -8598,12 +6787,6 @@
    "day": 34
   },
   {
-   "key": "PO:3ca440a285",
-   "text": "la pelle est énorme",
-   "kind": "option",
-   "day": 64
-  },
-  {
    "key": "PO:3d1057c39a",
    "text": "du fromage et une tarte",
    "kind": "option",
@@ -8616,34 +6799,10 @@
    "day": 62
   },
   {
-   "key": "PO:3e33d4cac6",
-   "text": "un crabe la pousse",
-   "kind": "option",
-   "day": 80
-  },
-  {
-   "key": "PO:3e8ca16d0b",
-   "text": "à cause d'une mouche",
-   "kind": "option",
-   "day": 12
-  },
-  {
-   "key": "PO:3e91170cfd",
-   "text": "sur la ruche",
-   "kind": "option",
-   "day": 88
-  },
-  {
    "key": "PO:3fbab67f3d",
    "text": "dans la cabane de Ratou",
    "kind": "option",
    "day": 45
-  },
-  {
-   "key": "PO:3ff5df3a2b",
-   "text": "il fait le lama qui rame",
-   "kind": "option",
-   "day": 13
   },
   {
    "key": "PO:40089b24fb",
@@ -8658,52 +6817,16 @@
    "day": 48
   },
   {
-   "key": "PO:405d58b639",
-   "text": "il a très froid",
-   "kind": "option",
-   "day": 97
-  },
-  {
    "key": "PO:4080b25266",
    "text": "il veut le vélo",
    "kind": "option",
    "day": 26
   },
   {
-   "key": "PO:413abb3f2d",
-   "text": "toutes les fenêtres",
-   "kind": "option",
-   "day": 96
-  },
-  {
-   "key": "PO:41a230e7b1",
-   "text": "pour se cacher",
-   "kind": "option",
-   "day": 31
-  },
-  {
    "key": "PO:4201a50984",
    "text": "elle court plus vite",
    "kind": "option",
    "day": 10
-  },
-  {
-   "key": "PO:438c99bbd3",
-   "text": "à cause des cloches",
-   "kind": "option",
-   "day": 43
-  },
-  {
-   "key": "PO:456274a3c4",
-   "text": "il était très fâché",
-   "kind": "option",
-   "day": 75
-  },
-  {
-   "key": "PO:462d634c8e",
-   "text": "c'est son anniversaire",
-   "kind": "option",
-   "day": 40
   },
   {
    "key": "PO:4641862b98",
@@ -8715,25 +6838,7 @@
    "key": "PO:46795a4a82",
    "text": "dans la forêt",
    "kind": "option",
-   "day": 14
-  },
-  {
-   "key": "PO:47cc77d46e",
-   "text": "avoir moins chaud",
-   "kind": "option",
-   "day": 66
-  },
-  {
-   "key": "PO:488450a637",
-   "text": "une soupe",
-   "kind": "option",
-   "day": 56
-  },
-  {
-   "key": "PO:48a46e709e",
-   "text": "très fier",
-   "kind": "option",
-   "day": 44
+   "day": 25
   },
   {
    "key": "PO:4a1c1104e7",
@@ -8746,12 +6851,6 @@
    "text": "dormir sur une pierre",
    "kind": "option",
    "day": 92
-  },
-  {
-   "key": "PO:4b43fa688f",
-   "text": "elle entend un loup",
-   "kind": "option",
-   "day": 89
   },
   {
    "key": "PO:4cfd107b2f",
@@ -8772,12 +6871,6 @@
    "day": 49
   },
   {
-   "key": "PO:4d8c0dbf0a",
-   "text": "un Lumi dormait dessus",
-   "kind": "option",
-   "day": 9
-  },
-  {
    "key": "PO:4d95b3e0a6",
    "text": "il veut dormir",
    "kind": "option",
@@ -8788,42 +6881,6 @@
    "text": "le corbeau a ouvert le bec",
    "kind": "option",
    "day": 79
-  },
-  {
-   "key": "PO:4db1d9d4af",
-   "text": "Paillette les réchauffe",
-   "kind": "option",
-   "day": 68
-  },
-  {
-   "key": "PO:4db8fa33b9",
-   "text": "Momo veut pêcher",
-   "kind": "option",
-   "day": 11
-  },
-  {
-   "key": "PO:4e999bc04d",
-   "text": "le Lumi l'a éclaboussée",
-   "kind": "option",
-   "day": 6
-  },
-  {
-   "key": "PO:4f1417eb24",
-   "text": "un bonbon orange",
-   "kind": "option",
-   "day": 47
-  },
-  {
-   "key": "PO:4f6dae92bb",
-   "text": "elle la trouve délicieuse",
-   "kind": "option",
-   "day": 28
-  },
-  {
-   "key": "PO:4f7020958e",
-   "text": "celui des cailloux",
-   "kind": "option",
-   "day": 20
   },
   {
    "key": "PO:4fbe266cd2",
@@ -8844,28 +6901,10 @@
    "day": 76
   },
   {
-   "key": "PO:516a741ba4",
-   "text": "la tarte est enfin cuite",
-   "kind": "option",
-   "day": 34
-  },
-  {
    "key": "PO:53079e7d92",
    "text": "il a faim",
    "kind": "option",
-   "day": 53
-  },
-  {
-   "key": "PO:530bee1f5d",
-   "text": "pour amuser les Lumis",
-   "kind": "option",
-   "day": 5
-  },
-  {
-   "key": "PO:530d1c1e3f",
-   "text": "un Lumi roulé en rond",
-   "kind": "option",
-   "day": 7
+   "day": 36
   },
   {
    "key": "PO:53fefe992c",
@@ -8886,18 +6925,6 @@
    "day": 60
   },
   {
-   "key": "PO:54319c2aa9",
-   "text": "Nina la chouette",
-   "kind": "option",
-   "day": 25
-  },
-  {
-   "key": "PO:54434deb7f",
-   "text": "Papa Ours",
-   "kind": "option",
-   "day": 41
-  },
-  {
    "key": "PO:54b55fb690",
    "text": "pour faire la fête",
    "kind": "option",
@@ -8916,40 +6943,10 @@
    "day": 38
   },
   {
-   "key": "PO:564423c2d4",
-   "text": "il est couvert de plumes",
-   "kind": "option",
-   "day": 18
-  },
-  {
-   "key": "PO:564b4046e0",
-   "text": "un moustique",
-   "kind": "option",
-   "day": 58
-  },
-  {
-   "key": "PO:56c4b24057",
-   "text": "celui de la menthe",
-   "kind": "option",
-   "day": 20
-  },
-  {
    "key": "PO:575bc369d2",
    "text": "la branche casse",
    "kind": "option",
    "day": 79
-  },
-  {
-   "key": "PO:577773514c",
-   "text": "le roi les appelle",
-   "kind": "option",
-   "day": 70
-  },
-  {
-   "key": "PO:580766f8a0",
-   "text": "une seule fenêtre",
-   "kind": "option",
-   "day": 96
   },
   {
    "key": "PO:58144db1e1",
@@ -8976,22 +6973,10 @@
    "day": 87
   },
   {
-   "key": "PO:5c1c56a21c",
-   "text": "elle voit un serpent",
-   "kind": "option",
-   "day": 27
-  },
-  {
    "key": "PO:5c3cacfddd",
    "text": "Lola la tortue",
    "kind": "option",
    "day": 1
-  },
-  {
-   "key": "PO:5e94bb307f",
-   "text": "elle s'est endormie",
-   "kind": "option",
-   "day": 69
   },
   {
    "key": "PO:5f05d67ebf",
@@ -9012,34 +6997,10 @@
    "day": 58
   },
   {
-   "key": "PO:5f72e47a05",
-   "text": "avec une écharpe",
-   "kind": "option",
-   "day": 93
-  },
-  {
-   "key": "PO:5f8da785c4",
-   "text": "oui, elle tremble",
-   "kind": "option",
-   "day": 71
-  },
-  {
    "key": "PO:5fe363750f",
    "text": "il a couru",
    "kind": "option",
    "day": 89
-  },
-  {
-   "key": "PO:60a7adb336",
-   "text": "il y a du vent",
-   "kind": "option",
-   "day": 15
-  },
-  {
-   "key": "PO:60e27870d6",
-   "text": "Momo l'avait cassé",
-   "kind": "option",
-   "day": 9
   },
   {
    "key": "PO:613b24ce32",
@@ -9054,24 +7015,6 @@
    "day": 32
   },
   {
-   "key": "PO:61a4e9118f",
-   "text": "très fâchée",
-   "kind": "option",
-   "day": 90
-  },
-  {
-   "key": "PO:628f783213",
-   "text": "il devient très fort",
-   "kind": "option",
-   "day": 36
-  },
-  {
-   "key": "PO:638b58513b",
-   "text": "pour attraper des poissons",
-   "kind": "option",
-   "day": 31
-  },
-  {
    "key": "PO:651352e5ea",
    "text": "pour bâiller",
    "kind": "option",
@@ -9082,12 +7025,6 @@
    "text": "il fait la sieste",
    "kind": "option",
    "day": 52
-  },
-  {
-   "key": "PO:664e3a6430",
-   "text": "le tigre",
-   "kind": "option",
-   "day": 58
   },
   {
    "key": "PO:66ca2f4490",
@@ -9108,28 +7045,10 @@
    "day": 33
   },
   {
-   "key": "PO:6858be5d48",
-   "text": "Julie raconte une blague",
-   "kind": "option",
-   "day": 32
-  },
-  {
-   "key": "PO:6965c8ad30",
-   "text": "non, elle s'endort",
-   "kind": "option",
-   "day": 71
-  },
-  {
    "key": "PO:697cceeb93",
    "text": "Paillette",
    "kind": "option",
-   "day": 3
-  },
-  {
-   "key": "PO:69e3828196",
-   "text": "Lulu l'ourson",
-   "kind": "option",
-   "day": 25
+   "day": 1
   },
   {
    "key": "PO:69f8d7b7b9",
@@ -9144,22 +7063,10 @@
    "day": 69
   },
   {
-   "key": "PO:6bbc30146d",
-   "text": "un Lumi bouchait son bec",
-   "kind": "option",
-   "day": 75
-  },
-  {
    "key": "PO:6bcddf9a6a",
    "text": "il se gratte trop",
    "kind": "option",
    "day": 27
-  },
-  {
-   "key": "PO:6bce9b7450",
-   "text": "il y avait du vent",
-   "kind": "option",
-   "day": 61
   },
   {
    "key": "PO:6c9c43bc4b",
@@ -9174,28 +7081,10 @@
    "day": 26
   },
   {
-   "key": "PO:6dafa7d39c",
-   "text": "il a dormi dehors",
-   "kind": "option",
-   "day": 42
-  },
-  {
    "key": "PO:6e9582eadb",
    "text": "elle range des graines",
    "kind": "option",
    "day": 17
-  },
-  {
-   "key": "PO:6f2514bc66",
-   "text": "Momo les pousse",
-   "kind": "option",
-   "day": 70
-  },
-  {
-   "key": "PO:6fc0fdc88b",
-   "text": "elle a sauté exprès",
-   "kind": "option",
-   "day": 55
   },
   {
    "key": "PO:7045709039",
@@ -9204,28 +7093,10 @@
    "day": 88
   },
   {
-   "key": "PO:705a525b36",
-   "text": "il y a des cailloux",
-   "kind": "option",
-   "day": 64
-  },
-  {
    "key": "PO:706e1f353c",
    "text": "bonne nuit",
    "kind": "option",
    "day": 39
-  },
-  {
-   "key": "PO:70b7f8b051",
-   "text": "il avait froid",
-   "kind": "option",
-   "day": 75
-  },
-  {
-   "key": "PO:70e4d1c9b0",
-   "text": "très content",
-   "kind": "option",
-   "day": 48
   },
   {
    "key": "PO:73af6bb8aa",
@@ -9264,34 +7135,10 @@
    "day": 75
   },
   {
-   "key": "PO:74c674e949",
-   "text": "un Lumi",
-   "kind": "option",
-   "day": 49
-  },
-  {
    "key": "PO:754a1ea258",
    "text": "il a très faim",
    "kind": "option",
    "day": 24
-  },
-  {
-   "key": "PO:754e071346",
-   "text": "avoir peur d'un problème",
-   "kind": "option",
-   "day": 60
-  },
-  {
-   "key": "PO:75b21213fb",
-   "text": "pour faire du vent",
-   "kind": "option",
-   "day": 74
-  },
-  {
-   "key": "PO:76b97c8571",
-   "text": "elle part du mauvais côté",
-   "kind": "option",
-   "day": 87
   },
   {
    "key": "PO:772cbdd50e",
@@ -9306,18 +7153,6 @@
    "day": 82
   },
   {
-   "key": "PO:7869ab3523",
-   "text": "la queue du chien",
-   "kind": "option",
-   "day": 95
-  },
-  {
-   "key": "PO:79caec46d3",
-   "text": "la lettre est dessous",
-   "kind": "option",
-   "day": 97
-  },
-  {
    "key": "PO:7a4628759d",
    "text": "Filou le chien",
    "kind": "option",
@@ -9328,18 +7163,6 @@
    "text": "le marché est fermé",
    "kind": "option",
    "day": 52
-  },
-  {
-   "key": "PO:7a7fb96a51",
-   "text": "Rémi le lama le tenait",
-   "kind": "option",
-   "day": 9
-  },
-  {
-   "key": "PO:7a810491c9",
-   "text": "avec un seau",
-   "kind": "option",
-   "day": 26
   },
   {
    "key": "PO:7ad5afaa39",
@@ -9360,64 +7183,16 @@
    "day": 2
   },
   {
-   "key": "PO:7be17d81e8",
-   "text": "un Lumi le chatouille",
-   "kind": "option",
-   "day": 2
-  },
-  {
-   "key": "PO:7c21a14257",
-   "text": "le plafond",
-   "kind": "option",
-   "day": 73
-  },
-  {
    "key": "PO:7c9660b00d",
    "text": "il n'a rien mangé",
    "kind": "option",
    "day": 71
   },
   {
-   "key": "PO:7cc7058cdd",
-   "text": "le crocodile lui fait peur",
-   "kind": "option",
-   "day": 52
-  },
-  {
-   "key": "PO:7cc7a363d8",
-   "text": "dans la poêle",
-   "kind": "option",
-   "day": 62
-  },
-  {
-   "key": "PO:7cc8e13813",
-   "text": "elle veut faire rire",
-   "kind": "option",
-   "day": 28
-  },
-  {
-   "key": "PO:7cd114f8d1",
-   "text": "il le dit tout haut",
-   "kind": "option",
-   "day": 82
-  },
-  {
-   "key": "PO:7d4bc99de8",
-   "text": "du foin",
-   "kind": "option",
-   "day": 59
-  },
-  {
    "key": "PO:7d6b21c0d9",
    "text": "il cherche Paillette",
    "kind": "option",
    "day": 51
-  },
-  {
-   "key": "PO:7d784266f3",
-   "text": "elle va pleurer",
-   "kind": "option",
-   "day": 72
   },
   {
    "key": "PO:7d9c73a0fb",
@@ -9432,28 +7207,10 @@
    "day": 41
   },
   {
-   "key": "PO:7e5df74fa5",
-   "text": "à cause du froid",
-   "kind": "option",
-   "day": 12
-  },
-  {
-   "key": "PO:7ed5156564",
-   "text": "il voit un clown",
-   "kind": "option",
-   "day": 2
-  },
-  {
    "key": "PO:7fda53f15d",
    "text": "une carotte",
    "kind": "option",
    "day": 54
-  },
-  {
-   "key": "PO:7fefa72d67",
-   "text": "très fâché",
-   "kind": "option",
-   "day": 44
   },
   {
    "key": "PO:803040f19f",
@@ -9480,12 +7237,6 @@
    "day": 55
   },
   {
-   "key": "PO:830d77750e",
-   "text": "oui, elle crie",
-   "kind": "option",
-   "day": 92
-  },
-  {
    "key": "PO:83513a6b67",
    "text": "il a déjà mangé",
    "kind": "option",
@@ -9495,31 +7246,13 @@
    "key": "PO:83db1a2726",
    "text": "Momo le caneton",
    "kind": "option",
-   "day": 3
-  },
-  {
-   "key": "PO:84705b0e58",
-   "text": "la cuisinière",
-   "kind": "option",
-   "day": 91
-  },
-  {
-   "key": "PO:84f71513ab",
-   "text": "Paillette a éternué",
-   "kind": "option",
-   "day": 94
+   "day": 14
   },
   {
    "key": "PO:856da81e02",
    "text": "la lettre sent le fromage",
    "kind": "option",
    "day": 41
-  },
-  {
-   "key": "PO:85fdf484cf",
-   "text": "c'est Léon, le loup gentil",
-   "kind": "option",
-   "day": 54
   },
   {
    "key": "PO:861eeb3f21",
@@ -9538,12 +7271,6 @@
    "text": "une abeille",
    "kind": "option",
    "day": 84
-  },
-  {
-   "key": "PO:88feec45b6",
-   "text": "il veut voler",
-   "kind": "option",
-   "day": 76
   },
   {
    "key": "PO:8b03bd7a46",
@@ -9576,12 +7303,6 @@
    "day": 62
   },
   {
-   "key": "PO:8d2cdc49c9",
-   "text": "une page dorée",
-   "kind": "option",
-   "day": 8
-  },
-  {
    "key": "PO:8e042a7cc4",
    "text": "le renard",
    "kind": "option",
@@ -9612,34 +7333,10 @@
    "day": 71
   },
   {
-   "key": "PO:8fdf468016",
-   "text": "il entend une cloche",
-   "kind": "option",
-   "day": 53
-  },
-  {
-   "key": "PO:905a98813a",
-   "text": "Paillette a crié",
-   "kind": "option",
-   "day": 54
-  },
-  {
    "key": "PO:912a883ea5",
    "text": "mardi",
    "kind": "option",
    "day": 85
-  },
-  {
-   "key": "PO:913760e5d9",
-   "text": "Rubis l'a rattrapée",
-   "kind": "option",
-   "day": 40
-  },
-  {
-   "key": "PO:9236475f43",
-   "text": "avec une éponge",
-   "kind": "option",
-   "day": 26
   },
   {
    "key": "PO:93141c3492",
@@ -9654,22 +7351,10 @@
    "day": 28
   },
   {
-   "key": "PO:9488472910",
-   "text": "être très content",
-   "kind": "option",
-   "day": 60
-  },
-  {
    "key": "PO:94894da6c6",
    "text": "elle avance sans s'arrêter",
    "kind": "option",
    "day": 7
-  },
-  {
-   "key": "PO:94dab75180",
-   "text": "elle a vu un Lumi",
-   "kind": "option",
-   "day": 65
   },
   {
    "key": "PO:94df74002b",
@@ -9678,22 +7363,10 @@
    "day": 87
   },
   {
-   "key": "PO:9510072201",
-   "text": "avec une feuille",
-   "kind": "option",
-   "day": 93
-  },
-  {
    "key": "PO:9582d3e468",
    "text": "il dort dans la neige",
    "kind": "option",
    "day": 27
-  },
-  {
-   "key": "PO:958d041f47",
-   "text": "un chat",
-   "kind": "option",
-   "day": 58
   },
   {
    "key": "PO:95f269f3f0",
@@ -9708,22 +7381,10 @@
    "day": 43
   },
   {
-   "key": "PO:97d0176988",
-   "text": "pour sécher la page",
-   "kind": "option",
-   "day": 74
-  },
-  {
    "key": "PO:988438cbe8",
    "text": "un seau",
    "kind": "option",
    "day": 54
-  },
-  {
-   "key": "PO:991f3657ec",
-   "text": "elle lui chante une chanson",
-   "kind": "option",
-   "day": 19
   },
   {
    "key": "PO:99236795d7",
@@ -9756,34 +7417,10 @@
    "day": 50
   },
   {
-   "key": "PO:9cce9bc06f",
-   "text": "il chante très fort",
-   "kind": "option",
-   "day": 18
-  },
-  {
    "key": "PO:9ce4e6e7ea",
    "text": "très fatiguée",
    "kind": "option",
-   "day": 90
-  },
-  {
-   "key": "PO:9dc5044cfd",
-   "text": "Paillette est cachée dedans",
-   "kind": "option",
-   "day": 64
-  },
-  {
-   "key": "PO:9e697bda70",
-   "text": "Paillette dort",
-   "kind": "option",
-   "day": 11
-  },
-  {
-   "key": "PO:9e92bf670b",
-   "text": "il dort dans l'herbe",
-   "kind": "option",
-   "day": 13
+   "day": 98
   },
   {
    "key": "PO:9e931426ad",
@@ -9810,18 +7447,6 @@
    "day": 81
   },
   {
-   "key": "PO:9f06a1a9a0",
-   "text": "Paillette ne sait pas nager",
-   "kind": "option",
-   "day": 11
-  },
-  {
-   "key": "PO:9f1bbf7902",
-   "text": "un énorme gâteau",
-   "kind": "option",
-   "day": 56
-  },
-  {
    "key": "PO:9f762fece4",
    "text": "ils sont délicieux",
    "kind": "option",
@@ -9834,40 +7459,16 @@
    "day": 39
   },
   {
-   "key": "PO:a111066681",
-   "text": "une grenouille saute",
-   "kind": "option",
-   "day": 89
-  },
-  {
    "key": "PO:a133abce1a",
    "text": "elle a perdu ses graines",
    "kind": "option",
    "day": 19
   },
   {
-   "key": "PO:a1cf5dfc42",
-   "text": "la lune n'est pas tombée",
-   "kind": "option",
-   "day": 33
-  },
-  {
    "key": "PO:a2067e0b6d",
    "text": "elle croit avoir le temps",
    "kind": "option",
    "day": 8
-  },
-  {
-   "key": "PO:a2e392dd91",
-   "text": "ses amis l'ont soigné",
-   "kind": "option",
-   "day": 42
-  },
-  {
-   "key": "PO:a3281d4959",
-   "text": "il a peur du tapis",
-   "kind": "option",
-   "day": 97
   },
   {
    "key": "PO:a34f04f1dc",
@@ -9880,18 +7481,6 @@
    "text": "non, son bec est trop long",
    "kind": "option",
    "day": 83
-  },
-  {
-   "key": "PO:a40be5ce64",
-   "text": "oui, elle boude",
-   "kind": "option",
-   "day": 50
-  },
-  {
-   "key": "PO:a43e9412fb",
-   "text": "la souris était cachée",
-   "kind": "option",
-   "day": 69
   },
   {
    "key": "PO:a45d16e611",
@@ -9912,18 +7501,6 @@
    "day": 92
   },
   {
-   "key": "PO:a4c8e89317",
-   "text": "non, elle est prête",
-   "kind": "option",
-   "day": 71
-  },
-  {
-   "key": "PO:a5160a83e5",
-   "text": "dormir dehors",
-   "kind": "option",
-   "day": 51
-  },
-  {
    "key": "PO:a55a69f146",
    "text": "dans une barque",
    "kind": "option",
@@ -9936,22 +7513,10 @@
    "day": 3
   },
   {
-   "key": "PO:a7030b7739",
-   "text": "Julie la loutre",
-   "kind": "option",
-   "day": 98
-  },
-  {
    "key": "PO:a75a9f68fa",
    "text": "dans un plat tout plat",
    "kind": "option",
    "day": 82
-  },
-  {
-   "key": "PO:a781b3af4c",
-   "text": "Paillette l'a surprise",
-   "kind": "option",
-   "day": 27
   },
   {
    "key": "PO:a9ad614a1a",
@@ -9960,40 +7525,16 @@
    "day": 22
   },
   {
-   "key": "PO:a9b5ffccd4",
-   "text": "parce qu'il est malade",
-   "kind": "option",
-   "day": 83
-  },
-  {
-   "key": "PO:aa13780766",
-   "text": "elle devient toute molle",
-   "kind": "option",
-   "day": 77
-  },
-  {
    "key": "PO:aa2e4a1962",
    "text": "Ratou est si petit",
    "kind": "option",
    "day": 33
   },
   {
-   "key": "PO:aa6d3cf09b",
-   "text": "elle a très froid",
-   "kind": "option",
-   "day": 27
-  },
-  {
    "key": "PO:aac2f1d09e",
    "text": "pour donner du courage à Lola",
    "kind": "option",
    "day": 5
-  },
-  {
-   "key": "PO:aaf8a5d41c",
-   "text": "elle veut jouer",
-   "kind": "option",
-   "day": 80
   },
   {
    "key": "PO:ab9b7e3a2a",
@@ -10006,18 +7547,6 @@
    "text": "va-t'en",
    "kind": "option",
    "day": 39
-  },
-  {
-   "key": "PO:ac9cda44be",
-   "text": "Rubis a froid",
-   "kind": "option",
-   "day": 40
-  },
-  {
-   "key": "PO:aef506ba27",
-   "text": "une course d'animaux",
-   "kind": "option",
-   "day": 85
   },
   {
    "key": "PO:af1d46a1f6",
@@ -10038,12 +7567,6 @@
    "day": 98
   },
   {
-   "key": "PO:b05bf5ffbc",
-   "text": "elle lui donne du lait",
-   "kind": "option",
-   "day": 19
-  },
-  {
    "key": "PO:b11200d20c",
    "text": "au bord de l'étang",
    "kind": "option",
@@ -10054,30 +7577,6 @@
    "text": "Lili l'attend",
    "kind": "option",
    "day": 9
-  },
-  {
-   "key": "PO:b2729f6949",
-   "text": "un serpent",
-   "kind": "option",
-   "day": 95
-  },
-  {
-   "key": "PO:b35382a5c1",
-   "text": "sur le dos de Margot",
-   "kind": "option",
-   "day": 62
-  },
-  {
-   "key": "PO:b4592d65e9",
-   "text": "sur une quille",
-   "kind": "option",
-   "day": 88
-  },
-  {
-   "key": "PO:b482998004",
-   "text": "prendre les bonbons",
-   "kind": "option",
-   "day": 67
   },
   {
    "key": "PO:b4b7083d3e",
@@ -10092,24 +7591,6 @@
    "day": 34
   },
   {
-   "key": "PO:b54e39ebb7",
-   "text": "un chaton",
-   "kind": "option",
-   "day": 35
-  },
-  {
-   "key": "PO:b605b5e496",
-   "text": "elle a trop couru",
-   "kind": "option",
-   "day": 39
-  },
-  {
-   "key": "PO:b61fe1e78b",
-   "text": "non, elles l'écoutent",
-   "kind": "option",
-   "day": 81
-  },
-  {
    "key": "PO:b67063965f",
    "text": "dans sa maison",
    "kind": "option",
@@ -10122,28 +7603,10 @@
    "day": 74
   },
   {
-   "key": "PO:b7862b85a7",
-   "text": "oui, elle pleure",
-   "kind": "option",
-   "day": 50
-  },
-  {
-   "key": "PO:b7e0515606",
-   "text": "oui, elles s'enfuient",
-   "kind": "option",
-   "day": 81
-  },
-  {
    "key": "PO:b92f3b299c",
    "text": "au bord de la mer",
    "kind": "option",
    "day": 45
-  },
-  {
-   "key": "PO:ba809c0f24",
-   "text": "un Lumi s'est réveillé",
-   "kind": "option",
-   "day": 29
   },
   {
    "key": "PO:bb3a18ad45",
@@ -10164,30 +7627,6 @@
    "day": 91
   },
   {
-   "key": "PO:bc7c6ce03b",
-   "text": "Gigi pousse tout",
-   "kind": "option",
-   "day": 79
-  },
-  {
-   "key": "PO:bce7851a64",
-   "text": "aller plus vite",
-   "kind": "option",
-   "day": 66
-  },
-  {
-   "key": "PO:bcf085fdf8",
-   "text": "sur Paillette",
-   "kind": "option",
-   "day": 88
-  },
-  {
-   "key": "PO:bd8eee9696",
-   "text": "il devient tout petit",
-   "kind": "option",
-   "day": 36
-  },
-  {
    "key": "PO:bdf9bad727",
    "text": "seulement au chat",
    "kind": "option",
@@ -10198,24 +7637,6 @@
    "text": "qu'il a faim",
    "kind": "option",
    "day": 76
-  },
-  {
-   "key": "PO:bedc4cac6b",
-   "text": "non, elle rit",
-   "kind": "option",
-   "day": 50
-  },
-  {
-   "key": "PO:bf50e7ea7a",
-   "text": "elle est trop lente",
-   "kind": "option",
-   "day": 87
-  },
-  {
-   "key": "PO:bf9361bab2",
-   "text": "avec des feuilles",
-   "kind": "option",
-   "day": 24
   },
   {
    "key": "PO:c06ace9320",
@@ -10262,24 +7683,6 @@
   {
    "key": "PO:c468d9da4c",
    "text": "un nid",
-   "kind": "option",
-   "day": 34
-  },
-  {
-   "key": "PO:c49ec5a7d0",
-   "text": "le loup est parti",
-   "kind": "option",
-   "day": 54
-  },
-  {
-   "key": "PO:c4f649ed6f",
-   "text": "faire peur",
-   "kind": "option",
-   "day": 67
-  },
-  {
-   "key": "PO:c535709cd3",
-   "text": "la mouche est partie",
    "kind": "option",
    "day": 34
   },
@@ -10338,30 +7741,6 @@
    "day": 23
   },
   {
-   "key": "PO:c9bf76f913",
-   "text": "Fanny a fermé les yeux",
-   "kind": "option",
-   "day": 94
-  },
-  {
-   "key": "PO:ca6cb67174",
-   "text": "il sait voler",
-   "kind": "option",
-   "day": 18
-  },
-  {
-   "key": "PO:ca7662d2e6",
-   "text": "elles sont mouillées",
-   "kind": "option",
-   "day": 72
-  },
-  {
-   "key": "PO:ca881107b3",
-   "text": "écouter l'histoire",
-   "kind": "option",
-   "day": 67
-  },
-  {
    "key": "PO:ca8efd7075",
    "text": "Pacha a signé",
    "kind": "option",
@@ -10374,52 +7753,16 @@
    "day": 74
   },
   {
-   "key": "PO:cb752ee51f",
-   "text": "que c'est un Lumi",
-   "kind": "option",
-   "day": 10
-  },
-  {
    "key": "PO:cb8b1b0b3d",
    "text": "elle se trouve trop petite",
    "kind": "option",
    "day": 95
   },
   {
-   "key": "PO:cbc6472303",
-   "text": "Papi les a lavés",
-   "kind": "option",
-   "day": 30
-  },
-  {
    "key": "PO:cc8d9bf571",
    "text": "elle mange des graines",
    "kind": "option",
    "day": 20
-  },
-  {
-   "key": "PO:cce7dddaff",
-   "text": "le soleil",
-   "kind": "option",
-   "day": 86
-  },
-  {
-   "key": "PO:ccf151580f",
-   "text": "elle souffle dessus",
-   "kind": "option",
-   "day": 1
-  },
-  {
-   "key": "PO:cdb038b324",
-   "text": "sous une pierre",
-   "kind": "option",
-   "day": 21
-  },
-  {
-   "key": "PO:cdc9de10f0",
-   "text": "à cause du cri",
-   "kind": "option",
-   "day": 43
   },
   {
    "key": "PO:cdda847c71",
@@ -10444,12 +7787,6 @@
    "text": "une grosse pomme",
    "kind": "option",
    "day": 72
-  },
-  {
-   "key": "PO:d01b856543",
-   "text": "elle est fatiguée de courir",
-   "kind": "option",
-   "day": 65
   },
   {
    "key": "PO:d04f40e5dc",
@@ -10500,40 +7837,10 @@
    "day": 14
   },
   {
-   "key": "PO:d3c8c20fa2",
-   "text": "le manteau est trop long",
-   "kind": "option",
-   "day": 80
-  },
-  {
    "key": "PO:d4d0794ab9",
    "text": "avec ses dents",
    "kind": "option",
    "day": 38
-  },
-  {
-   "key": "PO:d4d6d61978",
-   "text": "une pièce",
-   "kind": "option",
-   "day": 7
-  },
-  {
-   "key": "PO:d4e4184e33",
-   "text": "il fait tout noir",
-   "kind": "option",
-   "day": 15
-  },
-  {
-   "key": "PO:d536b56cca",
-   "text": "sur sa corne",
-   "kind": "option",
-   "day": 37
-  },
-  {
-   "key": "PO:d58f019e91",
-   "text": "à la plage",
-   "kind": "option",
-   "day": 14
   },
   {
    "key": "PO:d77452e144",
@@ -10548,40 +7855,16 @@
    "day": 48
   },
   {
-   "key": "PO:d90ee63846",
-   "text": "un Lumi était caché dedans",
-   "kind": "option",
-   "day": 61
-  },
-  {
-   "key": "PO:d942441cbe",
-   "text": "elle mange une pomme",
-   "kind": "option",
-   "day": 4
-  },
-  {
    "key": "PO:d94502f211",
    "text": "la chèvre",
    "kind": "option",
    "day": 73
   },
   {
-   "key": "PO:d9c31960db",
-   "text": "Lili la coccinelle",
-   "kind": "option",
-   "day": 3
-  },
-  {
    "key": "PO:da5449bb15",
    "text": "il est malade",
    "kind": "option",
-   "day": 46
-  },
-  {
-   "key": "PO:da65ecc9d9",
-   "text": "elle a mal entendu",
-   "kind": "option",
-   "day": 23
+   "day": 42
   },
   {
    "key": "PO:daa207df15",
@@ -10590,46 +7873,16 @@
    "day": 16
   },
   {
-   "key": "PO:dae9f8720f",
-   "text": "un bijou en or",
-   "kind": "option",
-   "day": 7
-  },
-  {
-   "key": "PO:dbac8f477b",
-   "text": "un cheval",
-   "kind": "option",
-   "day": 17
-  },
-  {
    "key": "PO:dbdae2499e",
    "text": "elle a froid",
    "kind": "option",
-   "day": 23
-  },
-  {
-   "key": "PO:dc07505f7b",
-   "text": "de la neige",
-   "kind": "option",
-   "day": 49
+   "day": 95
   },
   {
    "key": "PO:dcdf8b4552",
    "text": "elle dort au chaud",
    "kind": "option",
    "day": 17
-  },
-  {
-   "key": "PO:dd1348ff9f",
-   "text": "une grande fougère",
-   "kind": "option",
-   "day": 38
-  },
-  {
-   "key": "PO:dddde748c3",
-   "text": "le vent",
-   "kind": "option",
-   "day": 95
   },
   {
    "key": "PO:de00f50721",
@@ -10653,31 +7906,7 @@
    "key": "PO:de3c6bb6c8",
    "text": "Papi Ours",
    "kind": "option",
-   "day": 35
-  },
-  {
-   "key": "PO:e153abe766",
-   "text": "pour amuser les peluches",
-   "kind": "option",
-   "day": 83
-  },
-  {
-   "key": "PO:e179bae472",
-   "text": "le livre est trop petit",
-   "kind": "option",
-   "day": 55
-  },
-  {
-   "key": "PO:e1c66e6972",
-   "text": "que c'est la pluie",
-   "kind": "option",
-   "day": 10
-  },
-  {
-   "key": "PO:e2163825df",
-   "text": "un Lumi qui ronfle",
-   "kind": "option",
-   "day": 57
+   "day": 30
   },
   {
    "key": "PO:e26d5959b9",
@@ -10690,12 +7919,6 @@
    "text": "pour manger",
    "kind": "option",
    "day": 78
-  },
-  {
-   "key": "PO:e4b4f36e4f",
-   "text": "le lion",
-   "kind": "option",
-   "day": 41
   },
   {
    "key": "PO:e50eb9ee8a",
@@ -10731,43 +7954,13 @@
    "key": "PO:e6eedabfa9",
    "text": "elle a sommeil",
    "kind": "option",
-   "day": 52
-  },
-  {
-   "key": "PO:e84d5026fa",
-   "text": "son trésor, c'est du café",
-   "kind": "option",
-   "day": 46
-  },
-  {
-   "key": "PO:e86586f621",
-   "text": "pour faire une piscine",
-   "kind": "option",
-   "day": 31
+   "day": 99
   },
   {
    "key": "PO:e8a1aa2ae8",
    "text": "à la ferme",
    "kind": "option",
    "day": 29
-  },
-  {
-   "key": "PO:eaaa00a5c2",
-   "text": "elle voit un poisson",
-   "kind": "option",
-   "day": 33
-  },
-  {
-   "key": "PO:ebe044bde7",
-   "text": "il a beaucoup roulé",
-   "kind": "option",
-   "day": 22
-  },
-  {
-   "key": "PO:ebe5a4dada",
-   "text": "un oiseau",
-   "kind": "option",
-   "day": 8
   },
   {
    "key": "PO:ebec863108",
@@ -10782,22 +7975,10 @@
    "day": 63
   },
   {
-   "key": "PO:ecb0274225",
-   "text": "elle lui masse les pattes",
-   "kind": "option",
-   "day": 19
-  },
-  {
    "key": "PO:ecd84b5be9",
    "text": "Lili fait la sieste",
    "kind": "option",
    "day": 9
-  },
-  {
-   "key": "PO:ee5602a1dc",
-   "text": "à cause du pollen",
-   "kind": "option",
-   "day": 12
   },
   {
    "key": "PO:ef29e6307a",
@@ -10812,58 +7993,16 @@
    "day": 12
   },
   {
-   "key": "PO:efea4043d6",
-   "text": "dans la rivière",
-   "kind": "option",
-   "day": 16
-  },
-  {
-   "key": "PO:effbd7ec11",
-   "text": "pour cuire le pain",
-   "kind": "option",
-   "day": 83
-  },
-  {
    "key": "PO:f065d1bc50",
    "text": "pour ressembler au bœuf",
    "kind": "option",
    "day": 93
   },
   {
-   "key": "PO:f25096012c",
-   "text": "il a beaucoup couru",
-   "kind": "option",
-   "day": 42
-  },
-  {
-   "key": "PO:f25677728e",
-   "text": "sur Papa Canard",
-   "kind": "option",
-   "day": 62
-  },
-  {
-   "key": "PO:f406cd1eb8",
-   "text": "la cloche du château",
-   "kind": "option",
-   "day": 86
-  },
-  {
    "key": "PO:f4ac7011dd",
    "text": "il a sommeil",
    "kind": "option",
    "day": 37
-  },
-  {
-   "key": "PO:f61144ce31",
-   "text": "avoir très faim",
-   "kind": "option",
-   "day": 60
-  },
-  {
-   "key": "PO:f652582f39",
-   "text": "elle était dehors",
-   "kind": "option",
-   "day": 69
   },
   {
    "key": "PO:f69839e0ef",
@@ -10876,18 +8015,6 @@
    "text": "il veut de la soupe",
    "kind": "option",
    "day": 26
-  },
-  {
-   "key": "PO:f6dd7e92f9",
-   "text": "elle joue à cache-cache",
-   "kind": "option",
-   "day": 52
-  },
-  {
-   "key": "PO:f7ba84b99d",
-   "text": "que c'est une chanson",
-   "kind": "option",
-   "day": 10
   },
   {
    "key": "PO:f7c4789f00",
@@ -10908,46 +8035,10 @@
    "day": 7
   },
   {
-   "key": "PO:f88431b3a3",
-   "text": "très triste",
-   "kind": "option",
-   "day": 44
-  },
-  {
-   "key": "PO:f99c5c03de",
-   "text": "dans un chapeau",
-   "kind": "option",
-   "day": 37
-  },
-  {
-   "key": "PO:f9faad0107",
-   "text": "Margot la mouette",
-   "kind": "option",
-   "day": 98
-  },
-  {
    "key": "PO:fa1238b263",
    "text": "il n'aime pas les fruits",
    "kind": "option",
    "day": 59
-  },
-  {
-   "key": "PO:fafa31fb73",
-   "text": "elle est triste",
-   "kind": "option",
-   "day": 78
-  },
-  {
-   "key": "PO:fb4bee2b0e",
-   "text": "des crêpes",
-   "kind": "option",
-   "day": 56
-  },
-  {
-   "key": "PO:fb53ad5fa9",
-   "text": "elle a peur des voitures",
-   "kind": "option",
-   "day": 65
   },
   {
    "key": "PO:fc2f96f6b7",
@@ -10962,64 +8053,16 @@
    "day": 52
   },
   {
-   "key": "PO:fc8894869e",
-   "text": "dans un arbre",
-   "kind": "option",
-   "day": 21
-  },
-  {
    "key": "PO:fc8c4ba107",
    "text": "des raisins tout là-haut",
    "kind": "option",
    "day": 53
   },
   {
-   "key": "PO:fd37b1bc6b",
-   "text": "pour éteindre une bougie",
-   "kind": "option",
-   "day": 74
-  },
-  {
-   "key": "PO:fe066579b8",
-   "text": "un très grand repas",
-   "kind": "option",
-   "day": 85
-  },
-  {
    "key": "PO:fe661384e0",
    "text": "sur une fleur",
    "kind": "option",
-   "day": 16
-  },
-  {
-   "key": "PO:fe7a6f4b40",
-   "text": "elle n'aime pas la soupe",
-   "kind": "option",
-   "day": 28
-  },
-  {
-   "key": "PO:fec45d37db",
-   "text": "le nez du bonhomme",
-   "kind": "option",
-   "day": 47
-  },
-  {
-   "key": "PO:fec92319a7",
-   "text": "pour le réchauffer",
-   "kind": "option",
-   "day": 45
-  },
-  {
-   "key": "PO:feed6b3463",
-   "text": "Paillette est partie",
-   "kind": "option",
-   "day": 34
-  },
-  {
-   "key": "PO:ff0f183ba2",
-   "text": "il s'est mis à pleuvoir",
-   "kind": "option",
-   "day": 29
+   "day": 15
   },
   {
    "key": "PO:ff3474815c",
@@ -11028,610 +8071,16 @@
    "day": 69
   },
   {
-   "key": "PO:ff7a4253cb",
-   "text": "avec de la laine",
-   "kind": "option",
-   "day": 24
-  },
-  {
-   "key": "PO:ffa363c3ef",
-   "text": "elle devient dure",
-   "kind": "option",
-   "day": 77
-  },
-  {
-   "key": "PO:ffbd7120cf",
-   "text": "elle le chatouille",
-   "kind": "option",
-   "day": 1
-  },
-  {
-   "key": "PQ:001",
-   "text": "Comment Paillette réveille-t-elle le Lumi ?",
-   "kind": "question",
-   "day": 1
-  },
-  {
-   "key": "PQ:002",
-   "text": "Pourquoi Momo rit-il sans s'arrêter ?",
-   "kind": "question",
-   "day": 2
-  },
-  {
-   "key": "PQ:003",
-   "text": "Qui marche le mieux sur le fil ?",
-   "kind": "question",
-   "day": 3
-  },
-  {
-   "key": "PQ:004",
-   "text": "Que fait Paillette au milieu du fil ?",
-   "kind": "question",
-   "day": 4
-  },
-  {
    "key": "PQ:006",
    "text": "Pourquoi Lara est-elle toute mouillée ?",
    "kind": "question",
    "day": 6
   },
   {
-   "key": "PQ:007",
-   "text": "Qu'est-ce que c'était, le collier de Momo ?",
-   "kind": "question",
-   "day": 7
-  },
-  {
-   "key": "PQ:008",
-   "text": "Qu'est-ce qui traverse le ciel ?",
-   "kind": "question",
-   "day": 8
-  },
-  {
-   "key": "PQ:009",
-   "text": "Pourquoi le moulin ne tournait-il plus ?",
-   "kind": "question",
-   "day": 9
-  },
-  {
-   "key": "PQ:010",
-   "text": "Pourquoi est-ce Momo qui va chercher le Lumi ?",
-   "kind": "question",
-   "day": 11
-  },
-  {
    "key": "PQ:011",
    "text": "Pourquoi Momo fait-il le clown ?",
    "kind": "question",
    "day": 5
-  },
-  {
-   "key": "PQ:012",
-   "text": "Pourquoi Paillette fait-elle atchoum ?",
-   "kind": "question",
-   "day": 12
-  },
-  {
-   "key": "PQ:013",
-   "text": "Que croit Lola la vache ?",
-   "kind": "question",
-   "day": 10
-  },
-  {
-   "key": "PQ:013#2",
-   "text": "Que fait Momo pendant que Lili lit ?",
-   "kind": "question",
-   "day": 13
-  },
-  {
-   "key": "PQ:014",
-   "text": "Où Paillette va-t-elle aller ensuite ?",
-   "kind": "question",
-   "day": 14
-  },
-  {
-   "key": "PQ:015",
-   "text": "Pourquoi Paillette n'ose-t-elle pas entrer ?",
-   "kind": "question",
-   "day": 15
-  },
-  {
-   "key": "PQ:016",
-   "text": "Où Fifi tombe-t-elle ?",
-   "kind": "question",
-   "day": 16
-  },
-  {
-   "key": "PQ:017",
-   "text": "Qui a fait les grosses traces ?",
-   "kind": "question",
-   "day": 17
-  },
-  {
-   "key": "PQ:018",
-   "text": "Pourquoi Nono ressemble-t-il à un oiseau ?",
-   "kind": "question",
-   "day": 18
-  },
-  {
-   "key": "PQ:019",
-   "text": "Que fait Paillette pour aider Rémi ?",
-   "kind": "question",
-   "day": 19
-  },
-  {
-   "key": "PQ:020",
-   "text": "Quel sentier Paillette va-t-elle prendre ?",
-   "kind": "question",
-   "day": 20
-  },
-  {
-   "key": "PQ:021",
-   "text": "Où est cachée la chanson de la forêt ?",
-   "kind": "question",
-   "day": 21
-  },
-  {
-   "key": "PQ:022",
-   "text": "Pourquoi la tête du Lumi tourne-t-elle ?",
-   "kind": "question",
-   "day": 22
-  },
-  {
-   "key": "PQ:023",
-   "text": "Pourquoi Paillette sort-elle de sa cachette ?",
-   "kind": "question",
-   "day": 23
-  },
-  {
-   "key": "PQ:024",
-   "text": "Avec quoi le cheval lave-t-il le vélo ?",
-   "kind": "question",
-   "day": 26
-  },
-  {
-   "key": "PQ:025",
-   "text": "Avec quoi Momo et Lulu font-ils un oreiller ?",
-   "kind": "question",
-   "day": 24
-  },
-  {
-   "key": "PQ:026",
-   "text": "Qui retourne le message ?",
-   "kind": "question",
-   "day": 25
-  },
-  {
-   "key": "PQ:027",
-   "text": "Pourquoi la grenouille saute-t-elle ?",
-   "kind": "question",
-   "day": 27
-  },
-  {
-   "key": "PQ:028",
-   "text": "Pourquoi Paillette reprend-elle trois fois de la soupe ?",
-   "kind": "question",
-   "day": 28
-  },
-  {
-   "key": "PQ:029",
-   "text": "Pourquoi la cascade se remet-elle à chanter ?",
-   "kind": "question",
-   "day": 29
-  },
-  {
-   "key": "PQ:030",
-   "text": "Pourquoi les galets sont-ils tout doux ?",
-   "kind": "question",
-   "day": 30
-  },
-  {
-   "key": "PQ:031",
-   "text": "Pourquoi Madame Castor construit-elle un barrage ?",
-   "kind": "question",
-   "day": 31
-  },
-  {
-   "key": "PQ:032",
-   "text": "Pourquoi tout le monde rit-il ?",
-   "kind": "question",
-   "day": 32
-  },
-  {
-   "key": "PQ:033",
-   "text": "Pourquoi Lola rit-elle ?",
-   "kind": "question",
-   "day": 33
-  },
-  {
-   "key": "PQ:034",
-   "text": "Pourquoi Papi peut-il enfin goûter sa tarte ?",
-   "kind": "question",
-   "day": 34
-  },
-  {
-   "key": "PQ:035",
-   "text": "Qui grimpe sur le melon ?",
-   "kind": "question",
-   "day": 35
-  },
-  {
-   "key": "PQ:036",
-   "text": "Que veut dire « le lion rougit » ?",
-   "kind": "question",
-   "day": 36
-  },
-  {
-   "key": "PQ:037",
-   "text": "Où atterrit le troisième galet ?",
-   "kind": "question",
-   "day": 37
-  },
-  {
-   "key": "PQ:038",
-   "text": "Qu'est-ce qu'une averse ?",
-   "kind": "question",
-   "day": 38
-  },
-  {
-   "key": "PQ:039",
-   "text": "Pourquoi Rubis a-t-elle le hoquet ?",
-   "kind": "question",
-   "day": 39
-  },
-  {
-   "key": "PQ:040",
-   "text": "Pourquoi Paillette fait-elle un bisou à Rubis ?",
-   "kind": "question",
-   "day": 40
-  },
-  {
-   "key": "PQ:041",
-   "text": "Qui a envoyé le message, à ton avis ?",
-   "kind": "question",
-   "day": 41
-  },
-  {
-   "key": "PQ:042",
-   "text": "Pourquoi Pompon va-t-il mieux ?",
-   "kind": "question",
-   "day": 42
-  },
-  {
-   "key": "PQ:043",
-   "text": "Pourquoi Mimi rit-elle aux éclats ?",
-   "kind": "question",
-   "day": 43
-  },
-  {
-   "key": "PQ:044",
-   "text": "Comment Pompon se sent-il avec le pantalon ?",
-   "kind": "question",
-   "day": 44
-  },
-  {
-   "key": "PQ:045",
-   "text": "Pourquoi Paillette glisse-t-elle le Lumi dans sa crinière ?",
-   "kind": "question",
-   "day": 45
-  },
-  {
-   "key": "PQ:046",
-   "text": "Pourquoi le cochon rougit-il ?",
-   "kind": "question",
-   "day": 46
-  },
-  {
-   "key": "PQ:047",
-   "text": "Qu'est-ce que Paillette a tiré, en vrai ?",
-   "kind": "question",
-   "day": 47
-  },
-  {
-   "key": "PQ:048",
-   "text": "Comment le lapin se sent-il à la fin ?",
-   "kind": "question",
-   "day": 48
-  },
-  {
-   "key": "PQ:049",
-   "text": "Que trouve Paillette dans la bulle ?",
-   "kind": "question",
-   "day": 49
-  },
-  {
-   "key": "PQ:050",
-   "text": "Est-ce que Rubis est fâchée d'avoir perdu ?",
-   "kind": "question",
-   "day": 50
-  },
-  {
-   "key": "PQ:051",
-   "text": "Que veut dire « escalader » ?",
-   "kind": "question",
-   "day": 51
-  },
-  {
-   "key": "PQ:052",
-   "text": "Pourquoi Biquette se cache-t-elle ?",
-   "kind": "question",
-   "day": 52
-  },
-  {
-   "key": "PQ:053",
-   "text": "Pourquoi le chat ouvre-t-il un œil ?",
-   "kind": "question",
-   "day": 53
-  },
-  {
-   "key": "PQ:054",
-   "text": "Pourquoi les lapins n'ont-ils plus peur ?",
-   "kind": "question",
-   "day": 54
-  },
-  {
-   "key": "PQ:055",
-   "text": "Pourquoi Paillette atterrit-elle dans les coussins ?",
-   "kind": "question",
-   "day": 55
-  },
-  {
-   "key": "PQ:056",
-   "text": "Qu'a fait Léon avec le sucre ?",
-   "kind": "question",
-   "day": 56
-  },
-  {
-   "key": "PQ:057",
-   "text": "Qu'y a-t-il dans la valise du tigre ?",
-   "kind": "question",
-   "day": 57
-  },
-  {
-   "key": "PQ:058",
-   "text": "Qui a pris le masque ?",
-   "kind": "question",
-   "day": 58
-  },
-  {
-   "key": "PQ:059",
-   "text": "Que le roi offre-t-il à Paillette ?",
-   "kind": "question",
-   "day": 59
-  },
-  {
-   "key": "PQ:060",
-   "text": "Que veut dire « s'inquiéter » ?",
-   "kind": "question",
-   "day": 60
-  },
-  {
-   "key": "PQ:061",
-   "text": "Pourquoi le chapeau bougeait-il tout seul ?",
-   "kind": "question",
-   "day": 61
-  },
-  {
-   "key": "PQ:062",
-   "text": "Où atterrit la crêpe de Paillette ?",
-   "kind": "question",
-   "day": 62
-  },
-  {
-   "key": "PQ:063",
-   "text": "Qui avait la belle perle ?",
-   "kind": "question",
-   "day": 63
-  },
-  {
-   "key": "PQ:064",
-   "text": "Pourquoi le sac de Lina est-il si lourd ?",
-   "kind": "question",
-   "day": 64
-  },
-  {
-   "key": "PQ:065",
-   "text": "Pourquoi Paillette s'arrête-t-elle ?",
-   "kind": "question",
-   "day": 65
-  },
-  {
-   "key": "PQ:066",
-   "text": "Que veut dire « se rafraîchir » ?",
-   "kind": "question",
-   "day": 66
-  },
-  {
-   "key": "PQ:067",
-   "text": "Que veut le serpent ?",
-   "kind": "question",
-   "day": 67
-  },
-  {
-   "key": "PQ:068",
-   "text": "Pourquoi les enfants n'ont-ils plus froid ?",
-   "kind": "question",
-   "day": 68
-  },
-  {
-   "key": "PQ:069",
-   "text": "Pourquoi Paillette n'a-t-elle pas vu la petite souris ?",
-   "kind": "question",
-   "day": 69
-  },
-  {
-   "key": "PQ:070",
-   "text": "Pourquoi les bateaux peuvent-ils rentrer au port ?",
-   "kind": "question",
-   "day": 70
-  },
-  {
-   "key": "PQ:071",
-   "text": "La reine a-t-elle peur de l'aventure ?",
-   "kind": "question",
-   "day": 71
-  },
-  {
-   "key": "PQ:072",
-   "text": "Pourquoi Capucine essuie-t-elle ses lunettes ?",
-   "kind": "question",
-   "day": 72
-  },
-  {
-   "key": "PQ:073",
-   "text": "Que touche le chapeau du roi ?",
-   "kind": "question",
-   "day": 73
-  },
-  {
-   "key": "PQ:074",
-   "text": "Pourquoi Paillette souffle-t-elle sur la page ?",
-   "kind": "question",
-   "day": 74
-  },
-  {
-   "key": "PQ:075",
-   "text": "Pourquoi l'oiseau bourdonnait-il ?",
-   "kind": "question",
-   "day": 75
-  },
-  {
-   "key": "PQ:076",
-   "text": "Pourquoi le poisson saute-t-il hors de la casserole ?",
-   "kind": "question",
-   "day": 76
-  },
-  {
-   "key": "PQ:077",
-   "text": "Que veut dire « la glace fond » ?",
-   "kind": "question",
-   "day": 77
-  },
-  {
-   "key": "PQ:078",
-   "text": "Pourquoi les yeux de Paillette pleurent-ils ?",
-   "kind": "question",
-   "day": 78
-  },
-  {
-   "key": "PQ:079",
-   "text": "Pourquoi tout s'écroule-t-il ?",
-   "kind": "question",
-   "day": 79
-  },
-  {
-   "key": "PQ:080",
-   "text": "Pourquoi Paillette tombe-t-elle dans le sable ?",
-   "kind": "question",
-   "day": 80
-  },
-  {
-   "key": "PQ:081",
-   "text": "Les peluches ont-elles peur du feu bleu ?",
-   "kind": "question",
-   "day": 81
-  },
-  {
-   "key": "PQ:082",
-   "text": "Comment sait-on que Momo a mangé du sucre ?",
-   "kind": "question",
-   "day": 82
-  },
-  {
-   "key": "PQ:083",
-   "text": "Pourquoi le boulanger met-il un nez de clown ?",
-   "kind": "question",
-   "day": 83
-  },
-  {
-   "key": "PQ:084",
-   "text": "Où Paillette va-t-elle aller maintenant ?",
-   "kind": "question",
-   "day": 84
-  },
-  {
-   "key": "PQ:085",
-   "text": "Qu'est-ce qu'un bal ?",
-   "kind": "question",
-   "day": 85
-  },
-  {
-   "key": "PQ:086",
-   "text": "Qu'est-ce qui réveille le Lumi de la tour ?",
-   "kind": "question",
-   "day": 86
-  },
-  {
-   "key": "PQ:087",
-   "text": "Pourquoi Paillette ne gagne-t-elle pas ?",
-   "kind": "question",
-   "day": 87
-  },
-  {
-   "key": "PQ:088",
-   "text": "Où la chenille grimpe-t-elle ?",
-   "kind": "question",
-   "day": 88
-  },
-  {
-   "key": "PQ:089",
-   "text": "Pourquoi Paillette sursaute-t-elle ?",
-   "kind": "question",
-   "day": 89
-  },
-  {
-   "key": "PQ:090",
-   "text": "Comment Lou se sent-elle quand elle retrouve sa bille ?",
-   "kind": "question",
-   "day": 90
-  },
-  {
-   "key": "PQ:091",
-   "text": "Qui fabrique la boule de pâte à pain ?",
-   "kind": "question",
-   "day": 91
-  },
-  {
-   "key": "PQ:092",
-   "text": "La princesse est-elle fâchée d'être réveillée ?",
-   "kind": "question",
-   "day": 92
-  },
-  {
-   "key": "PQ:093",
-   "text": "Avec quoi Paillette fait-elle le bandage ?",
-   "kind": "question",
-   "day": 93
-  },
-  {
-   "key": "PQ:094",
-   "text": "Pourquoi la photo est-elle ratée ?",
-   "kind": "question",
-   "day": 94
-  },
-  {
-   "key": "PQ:095",
-   "text": "Qu'est-ce qui remue dans le foin ?",
-   "kind": "question",
-   "day": 95
-  },
-  {
-   "key": "PQ:096",
-   "text": "Combien de fenêtres du château sont allumées ?",
-   "kind": "question",
-   "day": 96
-  },
-  {
-   "key": "PQ:097",
-   "text": "Pourquoi le chien remue-t-il la queue devant le tapis ?",
-   "kind": "question",
-   "day": 97
-  },
-  {
-   "key": "PQ:098",
-   "text": "Qui a trouvé la page de la rivière ?",
-   "kind": "question",
-   "day": 98
   },
   {
    "key": "PQ:099",
@@ -11682,604 +8131,16 @@
    "day": 12
   },
   {
-   "key": "PT:001",
-   "text": "Le Lumi qui chante",
-   "kind": "title",
-   "day": 1
-  },
-  {
-   "key": "PT:002",
-   "text": "Momo rit : hi hi hi !",
-   "kind": "title",
-   "day": 2
-  },
-  {
-   "key": "PT:003",
-   "text": "Le fil de lumière",
-   "kind": "title",
-   "day": 3
-  },
-  {
-   "key": "PT:004",
-   "text": "Lili sur le fil",
-   "kind": "title",
-   "day": 4
-  },
-  {
-   "key": "PT:005",
-   "text": "Le ruisseau qui ronronne",
-   "kind": "title",
-   "day": 6
-  },
-  {
-   "key": "PT:006",
-   "text": "L'anneau de Momo",
-   "kind": "title",
-   "day": 7
-  },
-  {
-   "key": "PT:007",
-   "text": "Les cinq étoiles",
-   "kind": "title",
-   "day": 8
-  },
-  {
-   "key": "PT:008",
-   "text": "Le moulin de Momo",
-   "kind": "title",
-   "day": 9
-  },
-  {
-   "key": "PT:009",
-   "text": "Lulu et la fleur qui éternue",
-   "kind": "title",
-   "day": 12
-  },
-  {
-   "key": "PT:010",
-   "text": "Le Lumi de l'étang",
-   "kind": "title",
-   "day": 11
-  },
-  {
-   "key": "PT:011",
-   "text": "Momo fait le clown",
-   "kind": "title",
-   "day": 5
-  },
-  {
-   "key": "PT:013",
-   "text": "La langue secrète des licornes",
-   "kind": "title",
-   "day": 10
-  },
-  {
-   "key": "PT:013#2",
-   "text": "Lili lit, Momo mime",
-   "kind": "title",
-   "day": 13
-  },
-  {
-   "key": "PT:014",
-   "text": "Livre 1 : Momo a ramé !",
-   "kind": "title",
-   "day": 14
-  },
-  {
-   "key": "PT:015",
-   "text": "Sami le serpent",
-   "kind": "title",
-   "day": 15
-  },
-  {
-   "key": "PT:016",
-   "text": "Fifi et le vent",
-   "kind": "title",
-   "day": 16
-  },
-  {
-   "key": "PT:017",
-   "text": "Les traces sur le sol",
-   "kind": "title",
-   "day": 17
-  },
-  {
-   "key": "PT:018",
-   "text": "Le nid de Nono",
-   "kind": "title",
-   "day": 18
-  },
-  {
-   "key": "PT:019",
-   "text": "Le tout petit Lumi",
-   "kind": "title",
-   "day": 19
-  },
-  {
-   "key": "PT:020",
-   "text": "Le carrefour de la forêt",
-   "kind": "title",
-   "day": 20
-  },
-  {
-   "key": "PT:021",
-   "text": "La chouette chuchote",
-   "kind": "title",
-   "day": 21
-  },
-  {
-   "key": "PT:022",
-   "text": "Le chou qui roule",
-   "kind": "title",
-   "day": 22
-  },
-  {
-   "key": "PT:023",
-   "text": "Lulu ou le loup ?",
-   "kind": "title",
-   "day": 23
-  },
-  {
-   "key": "PT:024",
-   "text": "Le vélo qui vibre",
-   "kind": "title",
-   "day": 26
-  },
-  {
-   "key": "PT:025",
-   "text": "Le chou est mou",
-   "kind": "title",
-   "day": 24
-  },
-  {
-   "key": "PT:026",
-   "text": "Le message à l'envers",
-   "kind": "title",
-   "day": 25
-  },
-  {
-   "key": "PT:027",
-   "text": "Les grenouilles du lac",
-   "kind": "title",
-   "day": 27
-  },
-  {
-   "key": "PT:028",
-   "text": "Livre 2 : Le chou de la forêt",
-   "kind": "title",
-   "day": 28
-  },
-  {
-   "key": "PT:029",
-   "text": "Le plouf de Papa Ours",
-   "kind": "title",
-   "day": 29
-  },
-  {
-   "key": "PT:030",
-   "text": "Les galets de Papi Ours",
-   "kind": "title",
-   "day": 30
-  },
-  {
-   "key": "PT:031",
-   "text": "Le tic-tac du castor",
-   "kind": "title",
-   "day": 31
-  },
-  {
-   "key": "PT:032",
-   "text": "Pour qui ?",
-   "kind": "title",
-   "day": 32
-  },
-  {
-   "key": "PT:033",
-   "text": "La lettre qui se tait",
-   "kind": "title",
-   "day": 33
-  },
-  {
-   "key": "PT:034",
-   "text": "Les mots qui se taisent",
-   "kind": "title",
-   "day": 34
-  },
-  {
-   "key": "PT:035",
-   "text": "Le son rond on",
-   "kind": "title",
-   "day": 35
-  },
-  {
-   "key": "PT:036",
-   "text": "Le petit mot un",
-   "kind": "title",
-   "day": 36
-  },
-  {
-   "key": "PT:037",
-   "text": "Le jongleur de la rivière",
-   "kind": "title",
-   "day": 37
-  },
-  {
-   "key": "PT:038",
-   "text": "Deux sons qui se suivent",
-   "kind": "title",
-   "day": 38
-  },
-  {
-   "key": "PT:039",
-   "text": "Le dodo du dragon",
-   "kind": "title",
-   "day": 39
-  },
-  {
-   "key": "PT:040",
-   "text": "Les galets de la rivière",
-   "kind": "title",
-   "day": 40
-  },
-  {
-   "key": "PT:041",
-   "text": "La bouteille à la mer",
-   "kind": "title",
-   "day": 41
-  },
-  {
    "key": "PT:042",
    "text": "Livre 3 : Le mouton malade",
    "kind": "title",
    "day": 42
   },
   {
-   "key": "PT:043",
-   "text": "Le chant de la montagne",
-   "kind": "title",
-   "day": 43
-  },
-  {
-   "key": "PT:044",
-   "text": "Rond comme on, grand comme an",
-   "kind": "title",
-   "day": 44
-  },
-  {
-   "key": "PT:045",
-   "text": "Le caillou qui claque",
-   "kind": "title",
-   "day": 45
-  },
-  {
-   "key": "PT:046",
-   "text": "La cabane de la montagne",
-   "kind": "title",
-   "day": 46
-  },
-  {
-   "key": "PT:047",
-   "text": "Le lapin et le sapin",
-   "kind": "title",
-   "day": 47
-  },
-  {
-   "key": "PT:048",
-   "text": "Le lutin du sapin",
-   "kind": "title",
-   "day": 48
-  },
-  {
-   "key": "PT:049",
-   "text": "La bulle du bébé",
-   "kind": "title",
-   "day": 49
-  },
-  {
-   "key": "PT:050",
-   "text": "b ou d ?",
-   "kind": "title",
-   "day": 50
-  },
-  {
-   "key": "PT:051",
-   "text": "Le crabe et la cloche",
-   "kind": "title",
-   "day": 51
-  },
-  {
-   "key": "PT:052",
-   "text": "Le crocodile drôle",
-   "kind": "title",
-   "day": 52
-  },
-  {
-   "key": "PT:053",
-   "text": "Les lettres invisibles",
-   "kind": "title",
-   "day": 53
-  },
-  {
-   "key": "PT:054",
-   "text": "Les petits mots les, des et dans",
-   "kind": "title",
-   "day": 54
-  },
-  {
-   "key": "PT:055",
-   "text": "Les souris du grenier",
-   "kind": "title",
-   "day": 55
-  },
-  {
    "key": "PT:056",
    "text": "Livre 4 : Le loup et les lapins",
    "kind": "title",
    "day": 56
-  },
-  {
-   "key": "PT:057",
-   "text": "La gare du village",
-   "kind": "title",
-   "day": 57
-  },
-  {
-   "key": "PT:058",
-   "text": "Qui a piqué ?",
-   "kind": "title",
-   "day": 58
-  },
-  {
-   "key": "PT:059",
-   "text": "Le roi du village",
-   "kind": "title",
-   "day": 59
-  },
-  {
-   "key": "PT:060",
-   "text": "La place du village",
-   "kind": "title",
-   "day": 60
-  },
-  {
-   "key": "PT:061",
-   "text": "Les accents de la fête",
-   "kind": "title",
-   "day": 61
-  },
-  {
-   "key": "PT:062",
-   "text": "L'accent qui monte ou qui descend",
-   "kind": "title",
-   "day": 62
-  },
-  {
-   "key": "PT:063",
-   "text": "La belle perle",
-   "kind": "title",
-   "day": 63
-  },
-  {
-   "key": "PT:064",
-   "text": "La balle et la pelle",
-   "kind": "title",
-   "day": 64
-  },
-  {
-   "key": "PT:065",
-   "text": "L'autruche jaune",
-   "kind": "title",
-   "day": 65
-  },
-  {
-   "key": "PT:066",
-   "text": "Deux façons d'écrire",
-   "kind": "title",
-   "day": 66
-  },
-  {
-   "key": "PT:067",
-   "text": "Le vent dans la tente",
-   "kind": "title",
-   "day": 67
-  },
-  {
-   "key": "PT:068",
-   "text": "La nuit sous la tente",
-   "kind": "title",
-   "day": 68
-  },
-  {
-   "key": "PT:069",
-   "text": "La dent de l'enfant",
-   "kind": "title",
-   "day": 69
-  },
-  {
-   "key": "PT:070",
-   "text": "Livre 5 : La fête du village",
-   "kind": "title",
-   "day": 70
-  },
-  {
-   "key": "PT:071",
-   "text": "La reine de la bibliothèque",
-   "kind": "title",
-   "day": 71
-  },
-  {
-   "key": "PT:072",
-   "text": "La baleine du livre bleu",
-   "kind": "title",
-   "day": 72
-  },
-  {
-   "key": "PT:073",
-   "text": "Trois lettres, un son : eau",
-   "kind": "title",
-   "day": 73
-  },
-  {
-   "key": "PT:074",
-   "text": "Le bateau du château",
-   "kind": "title",
-   "day": 74
-  },
-  {
-   "key": "PT:075",
-   "text": "Le s qui bourdonne",
-   "kind": "title",
-   "day": 75
-  },
-  {
-   "key": "PT:076",
-   "text": "Un s ou deux s ?",
-   "kind": "title",
-   "day": 76
-  },
-  {
-   "key": "PT:077",
-   "text": "Le c doux et la cédille",
-   "kind": "title",
-   "day": 77
-  },
-  {
-   "key": "PT:078",
-   "text": "Merci pour la glace",
-   "kind": "title",
-   "day": 78
-  },
-  {
-   "key": "PT:079",
-   "text": "Le g doux de la girafe",
-   "kind": "title",
-   "day": 79
-  },
-  {
-   "key": "PT:080",
-   "text": "Il neige sur la plage",
-   "kind": "title",
-   "day": 80
-  },
-  {
-   "key": "PT:081",
-   "text": "Le feu bleu",
-   "kind": "title",
-   "day": 81
-  },
-  {
-   "key": "PT:082",
-   "text": "Chez le boulanger",
-   "kind": "title",
-   "day": 82
-  },
-  {
-   "key": "PT:083",
-   "text": "Le nez du boulanger",
-   "kind": "title",
-   "day": 83
-  },
-  {
-   "key": "PT:084",
-   "text": "Livre 6 : La girafe de la bibliothèque",
-   "kind": "title",
-   "day": 84
-  },
-  {
-   "key": "PT:085",
-   "text": "Le chat brun du château",
-   "kind": "title",
-   "day": 85
-  },
-  {
-   "key": "PT:086",
-   "text": "La montagne magnifique",
-   "kind": "title",
-   "day": 86
-  },
-  {
-   "key": "PT:087",
-   "text": "L'araignée gagne",
-   "kind": "title",
-   "day": 87
-  },
-  {
-   "key": "PT:088",
-   "text": "La chenille et la quille",
-   "kind": "title",
-   "day": 88
-  },
-  {
-   "key": "PT:089",
-   "text": "La grenouille au soleil",
-   "kind": "title",
-   "day": 89
-  },
-  {
-   "key": "PT:090",
-   "text": "La bille perdue",
-   "kind": "title",
-   "day": 90
-  },
-  {
-   "key": "PT:091",
-   "text": "Le pain du copain",
-   "kind": "title",
-   "day": 91
-  },
-  {
-   "key": "PT:092",
-   "text": "Le tambour de la chambre",
-   "kind": "title",
-   "day": 92
-  },
-  {
-   "key": "PT:093",
-   "text": "Le train passe",
-   "kind": "title",
-   "day": 93
-  },
-  {
-   "key": "PT:094",
-   "text": "La photo de l'éléphant",
-   "kind": "title",
-   "day": 94
-  },
-  {
-   "key": "PT:095",
-   "text": "Le chien dans le foin",
-   "kind": "title",
-   "day": 95
-  },
-  {
-   "key": "PT:096",
-   "text": "Ils chantent",
-   "kind": "title",
-   "day": 96
-  },
-  {
-   "key": "PT:097",
-   "text": "La lettre du roi",
-   "kind": "title",
-   "day": 97
-  },
-  {
-   "key": "PT:098",
-   "text": "Les pages envolées",
-   "kind": "title",
-   "day": 98
-  },
-  {
-   "key": "PT:099",
-   "text": "Le grand défi",
-   "kind": "title",
-   "day": 99
-  },
-  {
-   "key": "PT:100",
-   "text": "Livre 7 : Le Grand Livre retrouvé",
-   "kind": "title",
-   "day": 100
   },
   {
    "key": "PV:001",
@@ -12384,22 +8245,10 @@
    "day": 17
   },
   {
-   "key": "PV:018",
-   "text": "Le mot du jour : un piquant. Un piquant, c'est une petite pointe dure qui pique, comme sur le dos du hérisson.",
-   "kind": "vocab",
-   "day": 18
-  },
-  {
    "key": "PV:019",
    "text": "Le mot du jour : masser. Masser, c'est appuyer et frotter doucement sur le corps de quelqu'un, pour lui faire du bien.",
    "kind": "vocab",
    "day": 19
-  },
-  {
-   "key": "PV:020",
-   "text": "Le mot du jour : un carrefour. Un carrefour, c'est l'endroit où plusieurs chemins se croisent.",
-   "kind": "vocab",
-   "day": 20
   },
   {
    "key": "PV:021",
@@ -12438,40 +8287,10 @@
    "day": 25
   },
   {
-   "key": "PV:027",
-   "text": "Le mot du jour : coasser. Coasser, c'est pousser le cri de la grenouille.",
-   "kind": "vocab",
-   "day": 27
-  },
-  {
-   "key": "PV:028",
-   "text": "Le mot du jour : une louche. Une louche, c'est une très grande cuillère, pour servir la soupe.",
-   "kind": "vocab",
-   "day": 28
-  },
-  {
-   "key": "PV:029",
-   "text": "Le mot du jour : une pirogue. Une pirogue, c'est un bateau long et étroit, souvent creusé dans un tronc d'arbre.",
-   "kind": "vocab",
-   "day": 29
-  },
-  {
    "key": "PV:030",
    "text": "Le mot du jour : un galet. Un galet, c'est un caillou tout lisse, arrondi par l'eau.",
    "kind": "vocab",
    "day": 30
-  },
-  {
-   "key": "PV:031",
-   "text": "Le mot du jour : un barrage. Un barrage, c'est un grand mur de bois ou de pierres, qui retient l'eau de la rivière.",
-   "kind": "vocab",
-   "day": 31
-  },
-  {
-   "key": "PV:032",
-   "text": "Le mot du jour : une étiquette. Une étiquette, c'est un petit papier où l'on écrit à qui est une chose, ou ce qu'il y a dedans.",
-   "kind": "vocab",
-   "day": 32
   },
   {
    "key": "PV:033",
@@ -12484,12 +8303,6 @@
    "text": "Le mot du jour : être gourmand. Être gourmand, c'est adorer manger de bonnes choses.",
    "kind": "vocab",
    "day": 34
-  },
-  {
-   "key": "PV:035",
-   "text": "Le mot du jour : un potager. Un potager, c'est un jardin où l'on fait pousser des légumes.",
-   "kind": "vocab",
-   "day": 35
   },
   {
    "key": "PV:036",
@@ -12508,12 +8321,6 @@
    "text": "Le mot du jour : une averse. Une averse, c'est une pluie forte qui tombe d'un coup, puis qui s'arrête.",
    "kind": "vocab",
    "day": 38
-  },
-  {
-   "key": "PV:039",
-   "text": "Le mot du jour : une mangue. Une mangue, c'est un gros fruit sucré, orange à l'intérieur, qui pousse dans les pays chauds.",
-   "kind": "vocab",
-   "day": 39
   },
   {
    "key": "PV:040",
@@ -12570,12 +8377,6 @@
    "day": 48
   },
   {
-   "key": "PV:049",
-   "text": "Le mot du jour : le sommet. Le sommet, c'est le point le plus haut de la montagne.",
-   "kind": "vocab",
-   "day": 49
-  },
-  {
    "key": "PV:050",
    "text": "Le mot du jour : une partie. Une partie, c'est un jeu, du début jusqu'à la fin.",
    "kind": "vocab",
@@ -12592,12 +8393,6 @@
    "text": "Le mot du jour : une invitation. Une invitation, c'est une carte ou un message qui demande à quelqu'un de venir à une fête.",
    "kind": "vocab",
    "day": 52
-  },
-  {
-   "key": "PV:053",
-   "text": "Le mot du jour : marcher sur la pointe des pieds. Marcher sur la pointe des pieds, c'est marcher tout doucement, sur le bout des pieds.",
-   "kind": "vocab",
-   "day": 53
   },
   {
    "key": "PV:054",
@@ -12618,22 +8413,10 @@
    "day": 56
   },
   {
-   "key": "PV:057",
-   "text": "Le mot du jour : un port. Un port, c'est l'endroit au bord de la mer où les bateaux s'arrêtent.",
-   "kind": "vocab",
-   "day": 57
-  },
-  {
    "key": "PV:058",
    "text": "Le mot du jour : une enquête. Une enquête, c'est une recherche d'indices, pour trouver qui a fait quelque chose.",
    "kind": "vocab",
    "day": 58
-  },
-  {
-   "key": "PV:059",
-   "text": "Le mot du jour : un klaxon. Un klaxon, c'est ce qui fait tut tut dans une voiture, pour prévenir.",
-   "kind": "vocab",
-   "day": 59
   },
   {
    "key": "PV:060",
@@ -12646,12 +8429,6 @@
    "text": "Le mot du jour : bêler. Bêler, c'est pousser le cri de la chèvre et du mouton.",
    "kind": "vocab",
    "day": 61
-  },
-  {
-   "key": "PV:062",
-   "text": "Le mot du jour : une cape. Une cape, c'est un grand manteau sans manches, qui vole dans le dos.",
-   "kind": "vocab",
-   "day": 62
   },
   {
    "key": "PV:063",
@@ -12690,18 +8467,6 @@
    "day": 68
   },
   {
-   "key": "PV:069",
-   "text": "Le mot du jour : faire semblant. Faire semblant, c'est faire comme si c'était vrai, pour jouer.",
-   "kind": "vocab",
-   "day": 69
-  },
-  {
-   "key": "PV:070",
-   "text": "Le mot du jour : une voile. Une voile, c'est un grand tissu accroché au bateau, que le vent pousse pour le faire avancer.",
-   "kind": "vocab",
-   "day": 70
-  },
-  {
    "key": "PV:071",
    "text": "Le mot du jour : accueillir. Accueillir, c'est recevoir quelqu'un chez soi, avec gentillesse.",
    "kind": "vocab",
@@ -12714,28 +8479,10 @@
    "day": 72
   },
   {
-   "key": "PV:073",
-   "text": "Le mot du jour : un conte. Un conte, c'est une histoire avec des rois, des fées, des loups ou de la magie.",
-   "kind": "vocab",
-   "day": 73
-  },
-  {
-   "key": "PV:074",
-   "text": "Le mot du jour : naviguer. Naviguer, c'est voyager en bateau, sur l'eau.",
-   "kind": "vocab",
-   "day": 74
-  },
-  {
    "key": "PV:075",
    "text": "Le mot du jour : bourdonner. Bourdonner, c'est faire le bruit de l'abeille qui vole.",
    "kind": "vocab",
    "day": 75
-  },
-  {
-   "key": "PV:076",
-   "text": "Le mot du jour : un chapitre. Un chapitre, c'est une partie d'un livre, avec son titre.",
-   "kind": "vocab",
-   "day": 76
   },
   {
    "key": "PV:077",
@@ -12748,12 +8495,6 @@
    "text": "Le mot du jour : acide. Acide, c'est un goût qui pique la langue, comme le citron.",
    "kind": "vocab",
    "day": 78
-  },
-  {
-   "key": "PV:079",
-   "text": "Le mot du jour : une étagère. Une étagère, c'est une planche fixée au mur, pour ranger les livres et les jouets.",
-   "kind": "vocab",
-   "day": 79
   },
   {
    "key": "PV:080",
@@ -12780,28 +8521,10 @@
    "day": 83
   },
   {
-   "key": "PV:084",
-   "text": "Le mot du jour : une gardienne. Une gardienne, c'est une personne qui surveille et qui protège quelque chose.",
-   "kind": "vocab",
-   "day": 84
-  },
-  {
-   "key": "PV:085",
-   "text": "Le mot du jour : un bal. Un bal, c'est une grande fête où l'on danse.",
-   "kind": "vocab",
-   "day": 85
-  },
-  {
    "key": "PV:086",
    "text": "Le mot du jour : magnifique. Magnifique, c'est très, très beau.",
    "kind": "vocab",
    "day": 86
-  },
-  {
-   "key": "PV:087",
-   "text": "Le mot du jour : une médaille. Une médaille, c'est un petit rond de métal qu'on reçoit quand on a gagné.",
-   "kind": "vocab",
-   "day": 87
   },
   {
    "key": "PV:088",
@@ -12816,28 +8539,10 @@
    "day": 89
   },
   {
-   "key": "PV:090",
-   "text": "Le mot du jour : une jardinière. Une jardinière, c'est une femme qui s'occupe des plantes et des fleurs du jardin.",
-   "kind": "vocab",
-   "day": 90
-  },
-  {
-   "key": "PV:091",
-   "text": "Le mot du jour : une cuisinière. Une cuisinière, c'est une femme qui prépare les repas.",
-   "kind": "vocab",
-   "day": 91
-  },
-  {
    "key": "PV:092",
    "text": "Le mot du jour : renverser. Renverser, c'est faire tomber une chose, sans le faire exprès.",
    "kind": "vocab",
    "day": 92
-  },
-  {
-   "key": "PV:093",
-   "text": "Le mot du jour : un bandage. Un bandage, c'est une bande de tissu qu'on enroule autour d'une blessure.",
-   "kind": "vocab",
-   "day": 93
   },
   {
    "key": "PV:094",
@@ -12856,12 +8561,6 @@
    "text": "Le mot du jour : tourbillonner. Tourbillonner, c'est tourner sur soi-même, très vite, comme une toupie.",
    "kind": "vocab",
    "day": 96
-  },
-  {
-   "key": "PV:097",
-   "text": "Le mot du jour : une enveloppe. Une enveloppe, c'est la pochette de papier dans laquelle on met une lettre.",
-   "kind": "vocab",
-   "day": 97
   },
   {
    "key": "PV:098",
@@ -12984,22 +8683,10 @@
    "day": 17
   },
   {
-   "key": "PVQ:018",
-   "text": "Tu te souviens du mot de la dernière fois ? C'est une petite pointe dure qui pique, comme sur le dos du hérisson. Touche son image !",
-   "kind": "vocab",
-   "day": 18
-  },
-  {
    "key": "PVQ:019",
    "text": "Tu te souviens du mot de la dernière fois ? C'est frotter doucement le corps de quelqu'un, pour lui faire du bien. Touche son image !",
    "kind": "vocab",
    "day": 19
-  },
-  {
-   "key": "PVQ:020",
-   "text": "Tu te souviens du mot de la dernière fois ? C'est l'endroit où plusieurs chemins se croisent. Touche son image !",
-   "kind": "vocab",
-   "day": 20
   },
   {
    "key": "PVQ:021",
@@ -13038,40 +8725,10 @@
    "day": 25
   },
   {
-   "key": "PVQ:027",
-   "text": "Tu te souviens du mot de la dernière fois ? C'est pousser le cri de la grenouille. Touche son image !",
-   "kind": "vocab",
-   "day": 27
-  },
-  {
-   "key": "PVQ:028",
-   "text": "Tu te souviens du mot de la dernière fois ? C'est une très grande cuillère, pour servir la soupe. Touche son image !",
-   "kind": "vocab",
-   "day": 28
-  },
-  {
-   "key": "PVQ:029",
-   "text": "Tu te souviens du mot de la dernière fois ? C'est un bateau long et étroit, creusé dans un tronc d'arbre. Touche son image !",
-   "kind": "vocab",
-   "day": 29
-  },
-  {
    "key": "PVQ:030",
    "text": "Tu te souviens du mot de la dernière fois ? C'est un caillou tout lisse, arrondi par l'eau. Touche son image !",
    "kind": "vocab",
    "day": 30
-  },
-  {
-   "key": "PVQ:031",
-   "text": "Le mot de la dernière fois veut dire : un grand mur de bois ou de pierres, qui retient l'eau de la rivière. Touche son image !",
-   "kind": "vocab",
-   "day": 31
-  },
-  {
-   "key": "PVQ:032",
-   "text": "Le mot de la dernière fois veut dire : un petit papier où l'on écrit à qui est une chose, ou ce qu'il y a dedans. Touche son image !",
-   "kind": "vocab",
-   "day": 32
   },
   {
    "key": "PVQ:033",
@@ -13084,12 +8741,6 @@
    "text": "Le mot de la dernière fois veut dire : adorer manger de bonnes choses. Touche son image !",
    "kind": "vocab",
    "day": 34
-  },
-  {
-   "key": "PVQ:035",
-   "text": "Le mot de la dernière fois veut dire : un jardin où l'on fait pousser des légumes. Touche son image !",
-   "kind": "vocab",
-   "day": 35
   },
   {
    "key": "PVQ:036",
@@ -13108,12 +8759,6 @@
    "text": "Le mot de la dernière fois veut dire : une pluie forte qui tombe d'un coup, puis qui s'arrête. Touche son image !",
    "kind": "vocab",
    "day": 38
-  },
-  {
-   "key": "PVQ:039",
-   "text": "Le mot de la dernière fois veut dire : un gros fruit sucré, orange à l'intérieur, qui pousse dans les pays chauds. Touche son image !",
-   "kind": "vocab",
-   "day": 39
   },
   {
    "key": "PVQ:040",
@@ -13170,12 +8815,6 @@
    "day": 48
   },
   {
-   "key": "PVQ:049",
-   "text": "Le mot de la dernière fois veut dire : le point le plus haut de la montagne. Touche son image !",
-   "kind": "vocab",
-   "day": 49
-  },
-  {
    "key": "PVQ:050",
    "text": "Le mot de la dernière fois veut dire : un jeu, du début jusqu'à la fin. Touche son image !",
    "kind": "vocab",
@@ -13192,12 +8831,6 @@
    "text": "Le mot de la dernière fois veut dire : une carte ou un message qui demande à quelqu'un de venir à une fête. Touche son image !",
    "kind": "vocab",
    "day": 52
-  },
-  {
-   "key": "PVQ:053",
-   "text": "Le mot de la dernière fois veut dire : marcher tout doucement, sur le bout des pieds. Touche son image !",
-   "kind": "vocab",
-   "day": 53
   },
   {
    "key": "PVQ:054",
@@ -13218,22 +8851,10 @@
    "day": 56
   },
   {
-   "key": "PVQ:057",
-   "text": "Le mot de la dernière fois veut dire : l'endroit au bord de la mer où les bateaux s'arrêtent. Touche son image !",
-   "kind": "vocab",
-   "day": 57
-  },
-  {
    "key": "PVQ:058",
    "text": "Le mot de la dernière fois veut dire : une recherche d'indices, pour trouver qui a fait quelque chose. Touche son image !",
    "kind": "vocab",
    "day": 58
-  },
-  {
-   "key": "PVQ:059",
-   "text": "Le mot de la dernière fois veut dire : ce qui fait tut tut dans une voiture, pour prévenir. Touche son image !",
-   "kind": "vocab",
-   "day": 59
   },
   {
    "key": "PVQ:060",
@@ -13246,12 +8867,6 @@
    "text": "Le mot de la dernière fois veut dire : pousser le cri de la chèvre et du mouton. Touche son image !",
    "kind": "vocab",
    "day": 61
-  },
-  {
-   "key": "PVQ:062",
-   "text": "Le mot de la dernière fois veut dire : un grand manteau sans manches, qui vole dans le dos. Touche son image !",
-   "kind": "vocab",
-   "day": 62
   },
   {
    "key": "PVQ:063",
@@ -13290,18 +8905,6 @@
    "day": 68
   },
   {
-   "key": "PVQ:069",
-   "text": "Le mot de la dernière fois veut dire : faire comme si c'était vrai, pour jouer. Touche son image !",
-   "kind": "vocab",
-   "day": 69
-  },
-  {
-   "key": "PVQ:070",
-   "text": "Le mot de la dernière fois veut dire : un grand tissu accroché au bateau, que le vent pousse pour le faire avancer. Touche son image !",
-   "kind": "vocab",
-   "day": 70
-  },
-  {
    "key": "PVQ:071",
    "text": "Le mot de la dernière fois veut dire : recevoir quelqu'un chez soi, avec gentillesse. Touche son image !",
    "kind": "vocab",
@@ -13314,28 +8917,10 @@
    "day": 72
   },
   {
-   "key": "PVQ:073",
-   "text": "Le mot de la dernière fois veut dire : une histoire avec des rois, des fées, des loups ou de la magie. Touche son image !",
-   "kind": "vocab",
-   "day": 73
-  },
-  {
-   "key": "PVQ:074",
-   "text": "Le mot de la dernière fois veut dire : voyager en bateau, sur l'eau. Touche son image !",
-   "kind": "vocab",
-   "day": 74
-  },
-  {
    "key": "PVQ:075",
    "text": "Le mot de la dernière fois veut dire : faire le bruit de l'abeille qui vole. Touche son image !",
    "kind": "vocab",
    "day": 75
-  },
-  {
-   "key": "PVQ:076",
-   "text": "Le mot de la dernière fois veut dire : une partie d'un livre, avec son titre. Touche son image !",
-   "kind": "vocab",
-   "day": 76
   },
   {
    "key": "PVQ:077",
@@ -13348,12 +8933,6 @@
    "text": "Le mot de la dernière fois veut dire : un goût qui pique la langue, comme le citron. Touche son image !",
    "kind": "vocab",
    "day": 78
-  },
-  {
-   "key": "PVQ:079",
-   "text": "Le mot de la dernière fois veut dire : une planche fixée au mur, pour ranger les livres et les jouets. Touche son image !",
-   "kind": "vocab",
-   "day": 79
   },
   {
    "key": "PVQ:080",
@@ -13380,28 +8959,10 @@
    "day": 83
   },
   {
-   "key": "PVQ:084",
-   "text": "Le mot de la dernière fois veut dire : une personne qui surveille et qui protège quelque chose. Touche son image !",
-   "kind": "vocab",
-   "day": 84
-  },
-  {
-   "key": "PVQ:085",
-   "text": "Le mot de la dernière fois veut dire : une grande fête où l'on danse. Touche son image !",
-   "kind": "vocab",
-   "day": 85
-  },
-  {
    "key": "PVQ:086",
    "text": "Le mot de la dernière fois veut dire : très, très beau. Touche son image !",
    "kind": "vocab",
    "day": 86
-  },
-  {
-   "key": "PVQ:087",
-   "text": "Le mot de la dernière fois veut dire : un petit rond de métal qu'on reçoit quand on a gagné. Touche son image !",
-   "kind": "vocab",
-   "day": 87
   },
   {
    "key": "PVQ:088",
@@ -13416,28 +8977,10 @@
    "day": 89
   },
   {
-   "key": "PVQ:090",
-   "text": "Le mot de la dernière fois veut dire : une femme qui s'occupe des plantes et des fleurs du jardin. Touche son image !",
-   "kind": "vocab",
-   "day": 90
-  },
-  {
-   "key": "PVQ:091",
-   "text": "Le mot de la dernière fois veut dire : une femme qui prépare les repas. Touche son image !",
-   "kind": "vocab",
-   "day": 91
-  },
-  {
    "key": "PVQ:092",
    "text": "Le mot de la dernière fois veut dire : faire tomber une chose, sans le faire exprès. Touche son image !",
    "kind": "vocab",
    "day": 92
-  },
-  {
-   "key": "PVQ:093",
-   "text": "Le mot de la dernière fois veut dire : une bande de tissu qu'on enroule autour d'une blessure. Touche son image !",
-   "kind": "vocab",
-   "day": 93
   },
   {
    "key": "PVQ:094",
@@ -13456,12 +8999,6 @@
    "text": "Le mot de la dernière fois veut dire : tourner sur soi-même, très vite, comme une toupie. Touche son image !",
    "kind": "vocab",
    "day": 96
-  },
-  {
-   "key": "PVQ:097",
-   "text": "Le mot de la dernière fois veut dire : la pochette de papier dans laquelle on met une lettre. Touche son image !",
-   "kind": "vocab",
-   "day": 97
   },
   {
    "key": "PVQ:098",
@@ -13584,22 +9121,10 @@
    "day": 17
   },
   {
-   "key": "PVW:018",
-   "text": "un piquant",
-   "kind": "vocab",
-   "day": 18
-  },
-  {
    "key": "PVW:019",
    "text": "masser",
    "kind": "vocab",
    "day": 19
-  },
-  {
-   "key": "PVW:020",
-   "text": "un carrefour",
-   "kind": "vocab",
-   "day": 20
   },
   {
    "key": "PVW:021",
@@ -13638,40 +9163,10 @@
    "day": 25
   },
   {
-   "key": "PVW:027",
-   "text": "coasser",
-   "kind": "vocab",
-   "day": 27
-  },
-  {
-   "key": "PVW:028",
-   "text": "une louche",
-   "kind": "vocab",
-   "day": 28
-  },
-  {
-   "key": "PVW:029",
-   "text": "une pirogue",
-   "kind": "vocab",
-   "day": 29
-  },
-  {
    "key": "PVW:030",
    "text": "un galet",
    "kind": "vocab",
    "day": 30
-  },
-  {
-   "key": "PVW:031",
-   "text": "un barrage",
-   "kind": "vocab",
-   "day": 31
-  },
-  {
-   "key": "PVW:032",
-   "text": "une étiquette",
-   "kind": "vocab",
-   "day": 32
   },
   {
    "key": "PVW:033",
@@ -13684,12 +9179,6 @@
    "text": "être gourmand",
    "kind": "vocab",
    "day": 34
-  },
-  {
-   "key": "PVW:035",
-   "text": "un potager",
-   "kind": "vocab",
-   "day": 35
   },
   {
    "key": "PVW:036",
@@ -13708,12 +9197,6 @@
    "text": "une averse",
    "kind": "vocab",
    "day": 38
-  },
-  {
-   "key": "PVW:039",
-   "text": "une mangue",
-   "kind": "vocab",
-   "day": 39
   },
   {
    "key": "PVW:040",
@@ -13770,12 +9253,6 @@
    "day": 48
   },
   {
-   "key": "PVW:049",
-   "text": "le sommet",
-   "kind": "vocab",
-   "day": 49
-  },
-  {
    "key": "PVW:050",
    "text": "une partie",
    "kind": "vocab",
@@ -13792,12 +9269,6 @@
    "text": "une invitation",
    "kind": "vocab",
    "day": 52
-  },
-  {
-   "key": "PVW:053",
-   "text": "marcher sur la pointe des pieds",
-   "kind": "vocab",
-   "day": 53
   },
   {
    "key": "PVW:054",
@@ -13818,22 +9289,10 @@
    "day": 56
   },
   {
-   "key": "PVW:057",
-   "text": "un port",
-   "kind": "vocab",
-   "day": 57
-  },
-  {
    "key": "PVW:058",
    "text": "une enquête",
    "kind": "vocab",
    "day": 58
-  },
-  {
-   "key": "PVW:059",
-   "text": "un klaxon",
-   "kind": "vocab",
-   "day": 59
   },
   {
    "key": "PVW:060",
@@ -13846,12 +9305,6 @@
    "text": "bêler",
    "kind": "vocab",
    "day": 61
-  },
-  {
-   "key": "PVW:062",
-   "text": "une cape",
-   "kind": "vocab",
-   "day": 62
   },
   {
    "key": "PVW:063",
@@ -13890,18 +9343,6 @@
    "day": 68
   },
   {
-   "key": "PVW:069",
-   "text": "faire semblant",
-   "kind": "vocab",
-   "day": 69
-  },
-  {
-   "key": "PVW:070",
-   "text": "une voile",
-   "kind": "vocab",
-   "day": 70
-  },
-  {
    "key": "PVW:071",
    "text": "accueillir",
    "kind": "vocab",
@@ -13914,28 +9355,10 @@
    "day": 72
   },
   {
-   "key": "PVW:073",
-   "text": "un conte",
-   "kind": "vocab",
-   "day": 73
-  },
-  {
-   "key": "PVW:074",
-   "text": "naviguer",
-   "kind": "vocab",
-   "day": 74
-  },
-  {
    "key": "PVW:075",
    "text": "bourdonner",
    "kind": "vocab",
    "day": 75
-  },
-  {
-   "key": "PVW:076",
-   "text": "un chapitre",
-   "kind": "vocab",
-   "day": 76
   },
   {
    "key": "PVW:077",
@@ -13948,12 +9371,6 @@
    "text": "acide",
    "kind": "vocab",
    "day": 78
-  },
-  {
-   "key": "PVW:079",
-   "text": "une étagère",
-   "kind": "vocab",
-   "day": 79
   },
   {
    "key": "PVW:080",
@@ -13980,28 +9397,10 @@
    "day": 83
   },
   {
-   "key": "PVW:084",
-   "text": "une gardienne",
-   "kind": "vocab",
-   "day": 84
-  },
-  {
-   "key": "PVW:085",
-   "text": "un bal",
-   "kind": "vocab",
-   "day": 85
-  },
-  {
    "key": "PVW:086",
    "text": "magnifique",
    "kind": "vocab",
    "day": 86
-  },
-  {
-   "key": "PVW:087",
-   "text": "une médaille",
-   "kind": "vocab",
-   "day": 87
   },
   {
    "key": "PVW:088",
@@ -14016,28 +9415,10 @@
    "day": 89
   },
   {
-   "key": "PVW:090",
-   "text": "une jardinière",
-   "kind": "vocab",
-   "day": 90
-  },
-  {
-   "key": "PVW:091",
-   "text": "une cuisinière",
-   "kind": "vocab",
-   "day": 91
-  },
-  {
    "key": "PVW:092",
    "text": "renverser",
    "kind": "vocab",
    "day": 92
-  },
-  {
-   "key": "PVW:093",
-   "text": "un bandage",
-   "kind": "vocab",
-   "day": 93
   },
   {
    "key": "PVW:094",
@@ -14056,12 +9437,6 @@
    "text": "tourbillonner",
    "kind": "vocab",
    "day": 96
-  },
-  {
-   "key": "PVW:097",
-   "text": "une enveloppe",
-   "kind": "vocab",
-   "day": 97
   },
   {
    "key": "PVW:098",
@@ -17503,7 +12878,7 @@
    "key": "RS3:cd6b874698",
    "text": "Le chapeau est beau.",
    "kind": "variant",
-   "day": 74
+   "day": 73
   },
   {
    "key": "RS3:cd7c6ad7ba",
@@ -18292,12 +13667,6 @@
    "day": 45
   },
   {
-   "key": "RW:bada",
-   "text": "bada",
-   "kind": "word",
-   "day": 50
-  },
-  {
    "key": "RW:balle",
    "text": "balle",
    "kind": "word",
@@ -18306,12 +13675,6 @@
   {
    "key": "RW:beau",
    "text": "beau",
-   "kind": "word",
-   "day": 66
-  },
-  {
-   "key": "RW:beaubout",
-   "text": "beaubout",
    "kind": "word",
    "day": 66
   },
@@ -18347,12 +13710,6 @@
    "day": 59
   },
   {
-   "key": "RW:boldol",
-   "text": "boldol",
-   "kind": "word",
-   "day": 50
-  },
-  {
    "key": "RW:bouche",
    "text": "bouche",
    "kind": "word",
@@ -18370,12 +13727,6 @@
    "text": "bé",
    "kind": "word",
    "day": 49
-  },
-  {
-   "key": "RW:bédé",
-   "text": "bédé",
-   "kind": "word",
-   "day": 50
   },
   {
    "key": "RW:c'est",
@@ -18427,22 +13778,10 @@
    "day": 76
   },
   {
-   "key": "RW:casecasse",
-   "text": "casecasse",
-   "kind": "word",
-   "day": 76
-  },
-  {
    "key": "RW:casse",
    "text": "casse",
    "kind": "word",
    "day": 76
-  },
-  {
-   "key": "RW:caça",
-   "text": "caça",
-   "kind": "word",
-   "day": 78
   },
   {
    "key": "RW:chambre",
@@ -18541,18 +13880,6 @@
    "day": 75
   },
   {
-   "key": "RW:cousincoussin",
-   "text": "cousincoussin",
-   "kind": "word",
-   "day": 75
-  },
-  {
-   "key": "RW:cousou",
-   "text": "cousou",
-   "kind": "word",
-   "day": 78
-  },
-  {
    "key": "RW:craie",
    "text": "craie",
    "kind": "word",
@@ -18594,12 +13921,6 @@
    "text": "dansent",
    "kind": "word",
    "day": 96
-  },
-  {
-   "key": "RW:dent=dans",
-   "text": "dent=dans",
-   "kind": "word",
-   "day": 67
   },
   {
    "key": "RW:des",
@@ -18659,22 +13980,10 @@
    "day": 76
   },
   {
-   "key": "RW:désertdessert",
-   "text": "désertdessert",
-   "kind": "word",
-   "day": 76
-  },
-  {
    "key": "RW:eau",
    "text": "eau",
    "kind": "word",
    "day": 7
-  },
-  {
-   "key": "RW:eauou",
-   "text": "eauou",
-   "kind": "word",
-   "day": 74
   },
   {
    "key": "RW:elle",
@@ -18732,12 +14041,6 @@
    "day": 65
   },
   {
-   "key": "RW:fava",
-   "text": "fava",
-   "kind": "word",
-   "day": 26
-  },
-  {
    "key": "RW:fier",
    "text": "fier",
    "kind": "word",
@@ -18774,12 +14077,6 @@
    "day": 18
   },
   {
-   "key": "RW:fisi",
-   "text": "fisi",
-   "kind": "word",
-   "day": 17
-  },
-  {
    "key": "RW:flûte",
    "text": "flûte",
    "kind": "word",
@@ -18790,12 +14087,6 @@
    "text": "fou",
    "kind": "word",
    "day": 22
-  },
-  {
-   "key": "RW:foufu",
-   "text": "foufu",
-   "kind": "word",
-   "day": 23
   },
   {
    "key": "RW:four",
@@ -18967,12 +14258,6 @@
    "day": 71
   },
   {
-   "key": "RW:laitlit",
-   "text": "laitlit",
-   "kind": "word",
-   "day": 71
-  },
-  {
    "key": "RW:lapins",
    "text": "lapins",
    "kind": "word",
@@ -19020,12 +14305,6 @@
    "text": "le lama",
    "kind": "word",
    "day": 19
-  },
-  {
-   "key": "RW:lelé",
-   "text": "lelé",
-   "kind": "word",
-   "day": 20
   },
   {
    "key": "RW:lentement",
@@ -19078,12 +14357,6 @@
   {
    "key": "RW:lu",
    "text": "lu",
-   "kind": "word",
-   "day": 23
-  },
-  {
-   "key": "RW:lulou",
-   "text": "lulou",
    "kind": "word",
    "day": 23
   },
@@ -19203,12 +14476,6 @@
    "day": 20
   },
   {
-   "key": "RW:memé",
-   "text": "memé",
-   "kind": "word",
-   "day": 20
-  },
-  {
    "key": "RW:menton",
    "text": "menton",
    "kind": "word",
@@ -19282,22 +14549,10 @@
    "day": 35
   },
   {
-   "key": "RW:motmou",
-   "text": "motmou",
-   "kind": "word",
-   "day": 66
-  },
-  {
    "key": "RW:mou",
    "text": "mou",
    "kind": "word",
    "day": 22
-  },
-  {
-   "key": "RW:mou=mou",
-   "text": "mou=mou",
-   "kind": "word",
-   "day": 23
   },
   {
    "key": "RW:moule",
@@ -19318,22 +14573,10 @@
    "day": 33
   },
   {
-   "key": "RW:mumou",
-   "text": "mumou",
-   "kind": "word",
-   "day": 23
-  },
-  {
    "key": "RW:mère",
    "text": "mère",
    "kind": "word",
    "day": 61
-  },
-  {
-   "key": "RW:mèremur",
-   "text": "mèremur",
-   "kind": "word",
-   "day": 71
   },
   {
    "key": "RW:mé",
@@ -19356,12 +14599,6 @@
   {
    "key": "RW:ne",
    "text": "ne",
-   "kind": "word",
-   "day": 20
-  },
-  {
-   "key": "RW:nené",
-   "text": "nené",
    "kind": "word",
    "day": 20
   },
@@ -19401,12 +14638,6 @@
    "text": "on",
    "kind": "word",
    "day": 35
-  },
-  {
-   "key": "RW:onan",
-   "text": "onan",
-   "kind": "word",
-   "day": 44
   },
   {
    "key": "RW:oncle",
@@ -19585,12 +14816,6 @@
    "day": 93
   },
   {
-   "key": "RW:pot=peau",
-   "text": "pot=peau",
-   "kind": "word",
-   "day": 66
-  },
-  {
    "key": "RW:pou",
    "text": "pou",
    "kind": "word",
@@ -19695,12 +14920,6 @@
    "day": 19
   },
   {
-   "key": "RW:reine=renne",
-   "text": "reine=renne",
-   "kind": "word",
-   "day": 71
-  },
-  {
    "key": "RW:relu",
    "text": "relu",
    "kind": "word",
@@ -19723,12 +14942,6 @@
    "text": "robe",
    "kind": "word",
    "day": 49
-  },
-  {
-   "key": "RW:rose=rose",
-   "text": "rose=rose",
-   "kind": "word",
-   "day": 75
   },
   {
    "key": "RW:route",
@@ -19765,12 +14978,6 @@
    "text": "sable",
    "kind": "word",
    "day": 51
-  },
-  {
-   "key": "RW:safa",
-   "text": "safa",
-   "kind": "word",
-   "day": 17
   },
   {
    "key": "RW:salami",
@@ -19835,12 +15042,6 @@
    "day": 15
   },
   {
-   "key": "RW:seausou",
-   "text": "seausou",
-   "kind": "word",
-   "day": 74
-  },
-  {
    "key": "RW:semaine",
    "text": "semaine",
    "kind": "word",
@@ -19861,12 +15062,6 @@
    "training": true
   },
   {
-   "key": "RW:sofo",
-   "text": "sofo",
-   "kind": "word",
-   "day": 17
-  },
-  {
    "key": "RW:sol",
    "text": "sol",
    "kind": "word",
@@ -19879,12 +15074,6 @@
    "day": 35
   },
   {
-   "key": "RW:sonsang",
-   "text": "sonsang",
-   "kind": "word",
-   "day": 44
-  },
-  {
    "key": "RW:sou",
    "text": "sou",
    "kind": "word",
@@ -19895,12 +15084,6 @@
    "text": "souffle",
    "kind": "word",
    "day": 68
-  },
-  {
-   "key": "RW:su=su",
-   "text": "su=su",
-   "kind": "word",
-   "day": 23
   },
   {
    "key": "RW:sur",
@@ -19941,12 +15124,6 @@
   {
    "key": "RW:temps",
    "text": "temps",
-   "kind": "word",
-   "day": 67
-  },
-  {
-   "key": "RW:temps=tant",
-   "text": "temps=tant",
    "kind": "word",
    "day": 67
   },
@@ -20030,22 +15207,10 @@
    "day": 33
   },
   {
-   "key": "RW:ventvin",
-   "text": "ventvin",
-   "kind": "word",
-   "day": 67
-  },
-  {
    "key": "RW:veut",
    "text": "veut",
    "kind": "word",
    "day": 81
-  },
-  {
-   "key": "RW:vi=vi",
-   "text": "vi=vi",
-   "kind": "word",
-   "day": 26
   },
   {
    "key": "RW:vin",
@@ -22117,8 +17282,8 @@
   {
    "key": "RX:lulou",
    "text": "lulou",
-   "kind": "invented",
-   "day": 44
+   "kind": "word",
+   "day": 23
   },
   {
    "key": "RX:lumo",

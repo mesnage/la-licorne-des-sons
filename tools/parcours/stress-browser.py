@@ -1,8 +1,8 @@
-"""Stress test of parcours.html in a real browser (Playwright + Chrome): interruptions at the worst moment, clumsy
+"""Stress test of index.html in a real browser (Playwright + Chrome): interruptions at the worst moment, clumsy
 taps, reloads, missing audio, blocked storage, five screen sizes with a check that every button can really be
 tapped, a rotation in the middle of a question, and a fast run of all 100 missions.
 
-python3 tools/parcours/stress-browser.py --url http://localhost:8080/parcours.html [--only pause,layout] [--days 1-100]
+python3 tools/parcours/stress-browser.py --url http://localhost:8080/index.html [--only pause,layout] [--days 1-100]
 Exit code 1 when any check fails. Uses the ?debug hook (window.__parcours); ?fast skips speech and waits; the debug-only
 voice fixture ?voiced plays as the child while recordings wait (planned clips count as recorded and are silent;
 &unvoiced=KEY keeps a clip missing, so a mission is locked on purpose).
@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 CONTENT = json.loads((Path(__file__).resolve().parents[2] / 'content/parcours/parcours-v3.json').read_text(encoding='utf-8'))
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 ap.add_argument('--only', default='')
 ap.add_argument('--days', default='1-100')

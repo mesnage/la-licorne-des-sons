@@ -1,4 +1,4 @@
-/* Paillette 100 jours — runs before the game (plain script, old syntax on purpose): an old browser gets a message
+/* The game (index.html) — runs before the game (plain script, old syntax on purpose): an old browser gets a message
  * for the parents instead of « Paillette prépare le voyage… » forever. The game needs <dialog> (Safari 15.4,
  * iPadOS/iOS 15.4), ES modules and the syntax of 2020. */
 (function () {
@@ -21,7 +21,6 @@
       var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Recharger';
       b.onclick = function () { location.reload(); }; box.appendChild(b);
     }
-    var a = document.createElement('a'); a.href = 'index.html'; a.textContent = 'Ouvrir les anciens jeux de Paillette'; box.appendChild(a);
   }
   window.__parcoursUnsupported = missing.length ? missing : null;
   function start() {

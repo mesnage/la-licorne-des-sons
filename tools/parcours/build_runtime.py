@@ -2,7 +2,7 @@
 
     python3 tools/parcours/build_runtime.py            # writes content/parcours/parcours-v3.json + tools/parcours/voice-plan.json
     python3 tools/parcours/build_runtime.py --dry-run [DIR]
-        # everything (validate.py, both layers, session_check.mjs on the result) but the files go to DIR
+        # everything (validate.py, session_check.mjs on the result) but the files go to DIR
         # (/tmp/parcours-dry by default): the fable writers' build, which never touches the shared generated files;
         # it lists the fables' clips to record (key, text) and how to look at the result (dossier.mjs)
 
@@ -496,9 +496,17 @@ for m in V.MISSIONS:
         if d <= 30 and (w.rstrip('+') in m.get('voiced', []) or len(m.get('vfoils', {}).get(w.rstrip('+'), [])) >= 2):
             it['voiced'] = True
     story = []
+    fable_read = {x.replace('+', '') for x in m.get('fable_read') or []}
     for s in m['story']:
         clean = s.replace('+', '')
         toks = [t.rstrip('+') for t in V.tokens(s)]
+        if clean in fable_read:
+            # a fable's own new decoded line (stories_v2.apply): read on its day, marked `fable` (session.js), no picture
+            # key word (it is read, then heard among voices); the fable's scene pictures are put in below
+            story.append({'t': clean, 'a': say_sentence(clean), 'tokens': toks, 'hk': sentence_key(s), 'pic': None, 'picWord': None,
+                          'scene': None, 'variants': [{'t': v, 'a': say_sentence(v, 'variant'), 'hk': sentence_key(v)} for v in VARIANTS[clean]],
+                          'fable': True})
+            continue
         # key word for "read the sentence, touch the picture": the last decodable token that has a picture
         key = next((t for t in reversed(toks) if strip(t).lower() in bank and EMOJI.get(strip(t).lower())), None)
         # book pages are read with an adult: no wrong versions; the others have two (content_variants.py)
@@ -626,16 +634,12 @@ for m in V.MISSIONS:
         # validate.py). Text only: a parent's « Écouter » plays the word's own clip from the missions (app.js)
         'grand': grand_card(d)})
 
-# ---- Fables (tools/parcours/fables/, one module per fable): the told layer of each written fable for its ten missions,
-# its album and the bedtime story. The game swaps the layer behind the parents' switch (js/parcours/fables.js): the
-# mission keeps every child-read item and its recordings. Keys: PFT title, PFK hook, PFF second line, PFN the
-# episode's story (also the album's told text and the bedtime story), PFC the Lumi's coda, PFQ question, PO options
-# (shared with the Paillette layer when the text is the same), PFB bridge, PFA album lines (« PFA:intro » for fable 1,
-# « PFA:02:intro » after), PFX the original (optional). A fable's new decoded line (`read`) becomes a sentence of its
-# mission in the fable layer only (`more` of the episode = the new ones, recorded by Robin; js/parcours/fables.js adds
-# them after the mission's sentences. Team step I: not the whole `story` again, nor the album pages' told text, which
-# is the episodes' `tale`: the content is installed offline and must stay small).
-# A skeleton (no episodes) is not in `fables`: its missions keep the Paillette layer; `chapters` lists all ten for the map.
+# ---- Fables (tools/parcours/fables/, one module per fable): the told layer of each fable for its ten missions, its
+# album and the bedtime story; the only told layer (owner, 6 Dec 2026), put into the missions below (_bake). Keys: PFT
+# title, PFK hook, PFF second line, PFN the episode's story (also the album's told text and the bedtime story), PFC the
+# Lumi's coda, PFQ question, PO options, PFB bridge, PFA album lines (« PFA:intro » for fable 1, « PFA:02:intro »
+# after), PFX the original (optional). A fable's new decoded line (`read`) is a sentence of its mission
+# (stories_v2.apply, marked `fable`). Every fable must be written: the build stops when a mission has no episode.
 import fables as FB
 import fable_art as FA
 _validated = {m['day']: m for m in V.MISSIONS}
@@ -747,6 +751,35 @@ for ch in FB.chapters():
     CHAPTERS_OUT.append({**ch, 'art': have if have and ch['album'] else None,
                          'thumb': thumbs if thumbs and all(os.path.exists(os.path.join(ROOT, x)) for x in thumbs) else None})
 
+# ---- Les Fables enchantées are the only told layer (owner, 6 Dec 2026: the Paillette stories are removed): each
+# episode's told fields are put into its mission here, with the fable's own clips (PFT, PFK, PFN…), so the game reads
+# them as they are (js/parcours/fables.js no longer swaps anything). The fields and their order are those of the swap
+# the game made before (FIELDS); `fable` names the mission's fable; a fable's scene pictures (Nina the cicada) replace
+# the scene of a sentence wherever it is read.
+FIELDS = ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'narr', 'q', 'options', 'qtype', 'home', 'story', 'vocab', 'moral', 'picStyle']
+FABLE_ONLY = {'moral', 'picStyle'}
+def _bake(mo, layer, fid):
+    for k in FIELDS:
+        if layer.get(k) is not None:
+            mo[k] = layer[k]
+        elif k in FABLE_ONLY:
+            mo.pop(k, None)
+    if layer.get('bridge') and mo.get('model') is not None:
+        mo['model']['bridge'] = layer['bridge']
+    mo['fable'] = fid
+if len(FABLES_OUT) != len(CHAPTERS_OUT) or sorted(d for f in FABLES_OUT for d in map(int, f['episodes'])) != list(range(1, len(missions_out) + 1)):
+    print('FABLES: every mission must tell its fable (ten written fables, one episode a mission)'); sys.exit(1)
+for _f in FABLES_OUT:
+    for _d, _ep in _f['episodes'].items():
+        _bake(_out_by_day[int(_d)], _ep, _f['id'])
+    for _d, _x in _f['later'].items():
+        _bake(_out_by_day[int(_d)], _x, _f['id'])
+_SCENES = {k: v for _f in FABLES_OUT for k, v in (_f.get('scenes') or {}).items()}
+for mo in missions_out:
+    for x in mo['story']:
+        if x['t'] in _SCENES:
+            x['scene'] = _SCENES[x['t']]
+
 # review p4: in missions 1-30 a word read again on a later day gets two voices it never had (session.js freshPair):
 # every listing of a word carries the first day it was read and all the voices it was read with in 1-30
 _lists = {}
@@ -796,6 +829,22 @@ TRAINING = _TB.build(need, item, EMOJI, MANIFEST, plan)
 SWORLDS = V.STORIES_V2.WORLDS
 if [SWORLDS[i + 1]['habitat'] for i in range(len(V.WORLDS))] != ['meadow', 'forest', 'jungle', 'ice', 'beach', 'peluches', 'fairy']:
     print('stories_v2.py WORLDS: the habitats must stay those of the painted worlds (js/meadow)'); sys.exit(1)
+# only the clips the game can say stay in the voice plan and the captions (owner, 6 Dec: the Paillette stories' lines,
+# built above for the missions before their fable was put in place, are dropped; nothing would ever say them)
+def _plan_keys(x, into):
+    if isinstance(x, str):
+        if x in plan:
+            into.add(x)
+    elif isinstance(x, dict):
+        for v in x.values():
+            _plan_keys(v, into)
+    elif isinstance(x, list):
+        for v in x:
+            _plan_keys(v, into)
+    return into
+_said = _plan_keys([missions_out, FABLES_OUT, CHAPTERS_OUT, PROMPTS, list(VOICE_OPTIONAL.items()), POSITIVE, GRAPHEMES, TRAINING], set())
+for _k in [k for k in plan if k not in _said]:
+    del plan[_k]
 out = {'version': '3.1.0', 'status': 'pending_specialist_review', 'skills': SKILL_DAY, 'functionWords': FUNCTION_WORDS,
        # each world: its short title, its full name, the landmark the Lumis light up and the story spine (stories_v2.py)
        'worlds': [{'n': i + 1, 'title': V.TITLES[i], 'missions': [x['day'] for x in w], 'habitat': SWORLDS[i + 1]['habitat'],
@@ -898,4 +947,4 @@ if DRY or '--fable-lines' in sys.argv:
         print(f"  M{p['day']:<3} {p['key']:<18} {'Robin' if p['key'].startswith('R') else 'Guillaume'} {p['text']}")
 if DRY:
     print(f'DRY RUN: nothing in the repository was written. Content: {OUT_CONTENT}; voice plan: {os.path.join(OUT_TOOLS, "voice-plan.json")}')
-    print(f'  look at the missions: PARCOURS_CONTENT={OUT_CONTENT} PARCOURS_STORIES=fables node tools/parcours/dossier.mjs <first> <last>')
+    print(f'  look at the missions: PARCOURS_CONTENT={OUT_CONTENT} node tools/parcours/dossier.mjs <first> <last>')

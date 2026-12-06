@@ -21,13 +21,13 @@ mission's stage with 15-20 questions in three crystal groups (two breaks); after
 five missions opens only once all five are green (closed with its green leaves until then); an older save keeps its
 missions done (yellow) and its chests; the parents' legend « jaune / vert ».
 
-python3 tools/parcours/path-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME]
+python3 tools/parcours/path-browser.py --url http://localhost:8080/index.html [--browser-path CHROME]
 """
 import argparse, base64, json, sys
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default=None)
 args = ap.parse_args()
 # 0.3 s of silence (the clip of the round-1 captures), so every clip « plays » without the « pas de son » screen
@@ -310,9 +310,9 @@ with sync_playwright() as pw:
         pg.wait_for_selector('#screenParent:not([hidden])'); pg.wait_for_timeout(300)
         pt = pg.evaluate("""() => { const open = document.querySelector('.p-pathmap-world[open]'); const li = open ? [...open.querySelectorAll('li')] : [];
           return { worlds: document.querySelectorAll('.p-pathmap-world').length, titles: li.length, visible: li.length ? li[0].getBoundingClientRect().height > 0 : false,
-            today: !!open?.querySelector('li.current'), old: /ancien parcours.*pas reprise/.test(document.querySelector('.p-oldpath')?.textContent || ''),
+            today: !!open?.querySelector('li.current'), old: !document.querySelector('.p-oldpath') && !/ancien/i.test(document.querySelector('#parentBody')?.textContent || ''),
             world: window.__parcours.world === null }; }""")
-        check(f'{size}.parents_stone_titles_and_old_path', pt['worlds'] == 7 and pt['titles'] == 14 and pt['visible'] and pt['today'] and pt['old'], json.dumps(pt))
+        check(f'{size}.parents_stone_titles_no_old_games_text', pt['worlds'] == 7 and pt['titles'] == 14 and pt['visible'] and pt['today'] and pt['old'], json.dumps(pt))
         check(f'{size}.world_released_for_the_parents', pt['world'])
         lg = pg.evaluate("() => document.querySelector('.p-rev-legend')?.textContent || ''")
         check(f'{size}.parents_yellow_green_legend', 'jaune = mission faite (' in lg and 'vert = révisions faites (' in lg, lg)

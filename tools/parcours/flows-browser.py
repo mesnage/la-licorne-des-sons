@@ -17,7 +17,7 @@ asserts an outcome (what is saved, what is on screen), not only the absence of p
 The scenarios that play as the child use the debug-only voice fixture (?debug&voiced: every planned clip counts as
 recorded and is silent), so they run whatever is recorded today; the guard scenario also runs on today's recordings.
 
-python3 tools/parcours/flows-browser.py --url http://localhost:8783/parcours.html [--only guard,nosound]
+python3 tools/parcours/flows-browser.py --url http://localhost:8783/index.html [--only guard,nosound]
 """
 import argparse, json, re, time
 from pathlib import Path
@@ -28,7 +28,7 @@ _t12 = CONTENT['missions'][11]['titleAudio']
 TITLE12 = next(k for k in (_t12 if isinstance(_t12, list) else [_t12]) if isinstance(k, str) and k.startswith('PT:'))
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 ap.add_argument('--only', default='')
 args = ap.parse_args()

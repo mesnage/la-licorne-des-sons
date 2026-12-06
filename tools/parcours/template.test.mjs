@@ -111,7 +111,6 @@ test('models: day 63 says when e reads è (and double letters), day 88 shows onl
   assert.match(m63.model.t, /se lisent comme une seule/);
   assert.ok(m63.words.length <= 6, 'six words at most');
   for (const w of m63.words) assert.ok(w.ph.split(' ').includes('E'), `${w.t} says è`);
-  assert.equal(m63.title, 'La belle perle');
   assert.doesNotMatch(m88.model.t, /soleil|paille|abeille/);
   for (const w of m88.words) assert.ok(w.tiles.some(t => t.g === 'ille'), w.t);
   assert.ok(content.graphemes.ille && content.graphemes.ille.day === 88);
@@ -206,7 +205,8 @@ test('review E1 (B10, B12): « Je relis » in the sentence, fluency and book mis
     if (m.kind === 'FLUENCY' || (m.kind === 'SENTENCE' && m.day >= 25)) {
       assert.equal(re.length, 1, `D${m.day}`);
       assert.deepEqual(re[0].phases, ['listen', 'together', 'alone']);
-      assert.deepEqual(re[0].pages.map(p => p.t), m.story.map(p => p.t), `D${m.day}: its whole text`);
+      // (its whole text: a fable's added line, marked `fable`, stays out of the reread, fables-f1.test.mjs)
+      assert.deepEqual(re[0].pages.map(p => p.t), m.story.filter(p => !p.fable).map(p => p.t), `D${m.day}: its whole text`);
     }
     if (m.kind === 'BOOK' && m.day > 14) {
       const prev = content.missions.filter(x => x.kind === 'BOOK' && x.day < m.day).pop();
@@ -232,7 +232,7 @@ test('review E1 (A2, A5, A6, B13): decodable M85, analysed little words, no « T
   assert.match(content.missions[53].model.t, /tu sais déjà le lire/);
   assert.ok(!content.missions[53].words.some(w => w.t === "c'est") && content.missions[54].words.some(w => w.t === "c'est"), "c'est on 55");
   for (const m of content.missions) assert.doesNotMatch(m.narr.t, /Tu sais lire/, `D${m.day}`);
-  assert.match(content.missions[99].narr.t, /tu as lu le Grand Livre avec Paillette/);
+  assert.match(content.missions[99].narr.t, /relevé le défi avec Paillette/);
   assert.match(content.missions[81].model.t, /Dans mer et dans fier, on entend le r/);
   assert.match(content.missions[91].model.t, /se lisent \/an\/.*se lisent \/on\//);
   for (const [d, g] of [[31, 'pâté'], [38, 'flûte'], [51, 'drôle'], [56, 'dîné'], [59, 'voilà'], [65, "l'autruche"]]) {

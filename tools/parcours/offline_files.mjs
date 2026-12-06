@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-/* Files the parcours (parcours.html) needs offline: js/parcours/offline-files.js, read by sw.js next to the main
- * game's list (js/pwa-files.js, which this tool never touches).
+/* Files the game (index.html) needs offline: js/parcours/offline-files.js, read by sw.js.
  *
  *   node tools/parcours/offline_files.mjs           rewrites the list
  *   node tools/parcours/offline_files.mjs --check   exit 1 when the list is out of date (a file changed, was added or removed)
@@ -20,8 +19,8 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUTPUT = 'js/parcours/offline-files.js';
-const ENTRY = 'parcours.html';
-const ALWAYS = ['parcours.html', 'manifest.webmanifest', 'favicon.svg', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
+const ENTRY = 'index.html';
+const ALWAYS = ['index.html', 'parcours.html', 'manifest.webmanifest', 'favicon.svg', 'content/parcours/parcours-v3.json', 'audio/manifest.json',
   'audio/parcours/manifest.json', 'audio/parcours/texts.json', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png'];
 /* UI F1 (offline ≤ 6 MB): the 512 px install icons of the manifest (≈ 400 KB) are not in the list. The browser fetches
  * them itself when the app is installed, which needs a connection anyway; the page never shows them offline (its own
@@ -72,7 +71,7 @@ function assetsByName() {
 export function collectFiles() {
   const files = new Set(), queue = [];
   // the worker and the lists it reads are never kept by themselves (and are not followed)
-  const skip = new Set(['sw.js', OUTPUT, 'js/pwa-files.js']);
+  const skip = new Set(['sw.js', OUTPUT]);
   const add = path => { if (path && !skip.has(path) && exists(path) && !path.endsWith('.mp3') && !files.has(path)) { files.add(path); queue.push(path); } };
   ALWAYS.forEach(add);
   while (queue.length) {

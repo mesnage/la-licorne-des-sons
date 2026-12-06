@@ -9,6 +9,7 @@
 .tr-group{margin:12px 4px 8px}
 .tr-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tr-lists[data-group=mots]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tr-lists[data-group=mots][data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tr-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:14px 8px 12px;border:0;border-radius:24px;
   background:var(--tile-bg,#fff4e6);box-shadow:0 4px 0 var(--tile-edge,#e7d3b4);color:var(--plum,#5b3f73);font:inherit;text-align:center;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -28,22 +29,18 @@
 .tr-copy b{font:600 18px/1.1 var(--display,inherit);color:var(--plum,#5b3f73)}
 .tr-copy small{font:500 13px/1.25 var(--display,inherit);color:#7b6a8a;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* parents: when a list becomes readable (information, never a lock) */
-.tr-copy .tr-soon{margin-top:2px;padding:2px 8px;border-radius:10px;background:#fffaf1;color:#8a6a3a;font-size:12px;white-space:normal}
 /* « Pour toi aujourd'hui »: a gold star on the corner and a ribbon */
 .tr-card.today{box-shadow:0 4px 0 var(--tile-edge,#e7d3b4),0 0 0 3px #ffd25e}
 .tr-star{position:absolute;top:-10px;right:-6px;display:flex;align-items:center;gap:3px;padding:2px 9px 2px 3px;border-radius:14px;background:#fff6d8;box-shadow:0 2px 0 #e0a630}
 .tr-star svg{width:24px;height:24px}
 .tr-star em{font:600 11.5px/1 var(--display,inherit);font-style:normal;color:#8a5a00;white-space:nowrap}
-.tr-card.locked{--tile-bg:#f1ece3;--tile-edge:#dcd3c3;cursor:default}
-.tr-card.locked .tr-ico>*,.tr-card.locked .tr-copy{opacity:.5}
-.tr-lock{position:absolute;top:8px;right:8px;width:24px;height:24px;padding:3px;border-radius:50%;background:#fffaf1;box-shadow:0 1px 0 #d9c9a8;box-sizing:content-box}
-.tr-lock .p-ico{width:100%;height:100%}
 .tr-card.pm-nope{animation:pm-nope .45s ease}
 #trainingNote{margin:16px 4px 0}
 /* phones upright: the blocks one under the other, two cards a row */
 @media (max-width:560px){
   .tr-groups{grid-template-columns:minmax(0,1fr)}
-  .tr-lists,.tr-lists[data-group=mots]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tr-lists,.tr-lists[data-group=mots],.tr-lists[data-group=mots][data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tr-lists[data-n="5"]>.tr-card:last-child{grid-column:1/-1}
   .tr-card{min-height:104px;padding:12px 6px 10px}
   .tr-ico{width:52px;height:52px}.tr-ico svg{width:36px;height:36px}.tr-glyph{font-size:21px}
   .tr-copy b{font-size:16.5px}.tr-copy .tr-detail{display:none}
@@ -58,7 +55,7 @@
   .tr-card{flex-direction:row;justify-content:flex-start;gap:8px;min-height:62px;padding:6px 8px;text-align:left;border-radius:18px}
   .tr-copy{align-items:flex-start}
   .tr-ico{width:44px;height:44px}.tr-ico svg{width:30px;height:30px}.tr-glyph{font-size:18px}
-  .tr-copy b{font-size:15px}.tr-copy .tr-detail{display:none}.tr-copy .tr-soon{font-size:10.5px;padding:1px 5px}
+  .tr-copy b{font-size:15px}.tr-copy .tr-detail{display:none}
   .tr-group{margin:4px 4px 4px;font-size:13px}
   .tr-star{top:-8px;right:-4px;padding:1px 3px}.tr-star em{display:none}.tr-star svg{width:20px;height:20px}
 }
@@ -178,3 +175,14 @@
 .p-panel .p-choice.p-big .p-label{white-space:nowrap;font-size:min(1em, calc((100vw - 72px) / 3 / (var(--sign-n, 1) * .62)))}
 @media (orientation:landscape) and (max-height:550px){.p-panel .p-choice.p-big .p-label{font-size:min(1em, calc((58vw - 64px) / 3 / (var(--sign-n, 1) * .62)))}}
 @media (min-width:900px){.p-panel .p-choice.p-big .p-label{font-size:min(1em, calc(450px / 3 / (var(--sign-n, 1) * .62)))}}
+/* « La lettre cachée » (owner, 6 Dec): the picture, the model (first part of a round) and the word with its empty box */
+.p-read.p-cachee{display:grid;grid-template-columns:auto auto;grid-template-areas:"pic word";align-items:center;justify-content:center;column-gap:18px;row-gap:2px;min-width:0}
+.p-read.p-cachee.with-model{grid-template-areas:"pic model" "pic word"}
+.p-cachee-pic{grid-area:pic;font-size:58px;line-height:1}
+.p-cachee-pic svg{width:1.3em;height:auto;vertical-align:middle}
+.p-cachee-model{grid-area:model;font-family:var(--read);font-size:24px;letter-spacing:.12em;color:#6a5a7a;text-align:left}
+.p-cachee-model small{display:block;font-family:inherit;font-size:12px;letter-spacing:0;color:#8a7a92}
+.p-cachee-word{grid-area:word;text-align:left}
+.p-cachee-slot{display:inline-block;min-width:.6em;height:.92em;vertical-align:-.1em;margin:0 .05em;border-radius:.12em;background:#f1eafa;border-bottom:.09em solid #9c7abb;color:#256b47;line-height:.92em;text-align:center}
+.p-cachee-slot.found{background:#daf3e6;border-color:#6eb693}
+@media (max-height:500px){.p-cachee-pic{font-size:40px}.p-cachee-model{font-size:18px}}

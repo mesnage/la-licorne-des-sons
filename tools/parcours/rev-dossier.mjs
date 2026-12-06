@@ -7,11 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { buildRevision } from '../../js/parcours/revision.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-// PARCOURS_CONTENT: another built content (build_runtime.py --dry-run); PARCOURS_STORIES=fables: the fables' told layer
-// (the parents' default switch), as dossier.mjs (Fables F1: the round-1 revisions dossier was the Paillette layer)
+// PARCOURS_CONTENT: another built content (build_runtime.py --dry-run); the missions carry their fable (as dossier.mjs)
 const content = JSON.parse(fs.readFileSync(process.env.PARCOURS_CONTENT || path.join(ROOT, 'content/parcours/parcours-v3.json')));
 const FB = await import('../../js/parcours/fables.js');
-if (process.env.PARCOURS_STORIES === 'fables') FB.applyStories(content, 'fables', { usable: () => true });
+FB.applyStories(content);
 const [a = 1, b = 30, seed = 1] = process.argv.slice(2).map(Number);
 const cap = content.captions;
 

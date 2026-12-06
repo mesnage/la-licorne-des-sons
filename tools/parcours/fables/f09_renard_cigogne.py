@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fable 9 — « Le Renard et la Cigogne » (missions 81-90). Written by writer W3 (4 Dec 2026, notes: /home/claude/fables/team/W3-NOTES.md).
 
-Bible: /home/claude/fables/BIBLE.md § 9. Until EPISODES is filled, missions 81-90 tell Paillette's stories (the
-Paillette layer of stories_v2.py) and the map shows this chapter with its habitat's picture; the album stays « bientôt ».
+Bible: /home/claude/fables/BIBLE.md § 9. Les Fables enchantées are the only told layer: missions 81-90 tell this fable (build_runtime.py puts its
+episodes into them).
 Fill FABLE, EPISODES (one per mission), ALBUM and ORIGINAL in this file only; its pictures go in
 tools/parcours/fable_art/f09_renard_cigogne.py and assets/fables/renard-cigogne/. Check: python3 tools/parcours/fables check 9.
 

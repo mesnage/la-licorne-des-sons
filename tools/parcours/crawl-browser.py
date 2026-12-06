@@ -16,7 +16,7 @@ missions, practice, contrast, function words, sentences, transfer, checkpoints, 
 mission 99's adult check, mission 100) and the four workshops, at five sizes (about a quarter of the full run).
 CRAWL=full (or --days 1-100) crawls all 100 missions (about 36 minutes on two CPUs).
 
-    python3 tools/parcours/crawl-browser.py --url http://localhost:8781/parcours.html [--sizes 390x844] [--days 1-100]
+    python3 tools/parcours/crawl-browser.py --url http://localhost:8781/index.html [--sizes 390x844] [--days 1-100]
         [--doors-days 3,12,30,45,60,99] [--no-doors] [--shots /tmp/crawl]
     CRAWL=full python3 tools/parcours/crawl-browser.py --url …
 Exit code 1 when any check fails. Uses ?debug (window.__parcours), ?fast and the debug-only voice fixture ?voiced
@@ -28,7 +28,7 @@ from collections import defaultdict
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 ap.add_argument('--sizes', default='320x568,390x844,844x390,820x1180,1024x768')
 # 25 missions: every world (3-5 each) and every kind; the longest words (51, 52, 76, 94); 99 (adult check), 100

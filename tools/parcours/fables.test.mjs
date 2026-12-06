@@ -1,16 +1,16 @@
-// Les Fables enchantées (pilot 3 Dec 2026, /home/claude/fables/PILOT-PLAN.md; ten fables: team/A-ARCHITECT.md):
-// « Le Lièvre et la Tortue » told over missions 1-10, its album, the bedtime story and the parents' switch; the ten
-// chapters (content.chapters) and the library. A fable replaces only the told layer (plus at most two decoded lines
-// of its own): these tests check that everything the child reads, builds and hears in the games is the same in both
-// layers, that the swap is reversible, that the voice guard sees only the active layer, that the album reuses what
-// she already read, and that every written fable keeps the generic rules (no original autoplayed, art present).
+// Les Fables enchantées (pilot 3 Dec 2026, /home/claude/fables/PILOT-PLAN.md; ten fables: team/A-ARCHITECT.md), the
+// game's only told layer since 6 Dec 2026 (the Paillette stories and the parents' switch were removed): « Le Lièvre et
+// la Tortue » told over missions 1-10, its album, the bedtime story; the ten chapters (content.chapters) and the
+// library. These tests check that every mission carries its fable's told layer (the build puts it there), that the
+// voice guard asks for the fable's clips and no removed story clip, that the album reuses what she already read, and
+// that every fable keeps the generic rules (no original autoplayed, art present).
 //   node --test tools/parcours/fables.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyStories, storyMode, fableKeys, albumKeys, albums, albumPages, bedtime, logEvent, pilotNumbers, artOf, chapters, toldOf, albumFiles, albumFilesToKeep, EVENTS, OBSERVATIONS } from '../../js/parcours/fables.js';
+import { applyStories, fableKeys, albumKeys, albums, albumPages, bedtime, logEvent, pilotNumbers, artOf, chapters, toldOf, albumFiles, albumFilesToKeep, EVENTS, OBSERVATIONS } from '../../js/parcours/fables.js';
 import { missionNeeds, keysIn } from '../../js/parcours/voicecheck.js';
 import { buildMission } from '../../js/parcours/session.js';
 import { buildRevision, revisionAudio } from '../../js/parcours/revision.js';
@@ -21,7 +21,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const load = () => JSON.parse(readFileSync(join(ROOT, 'content/parcours/parcours-v3.json'), 'utf8'));
 const content = load();
 const fable = content.fables[0];
-const READ_FIELDS = ['words', 'pseudo', 'build', 'story', 'oral', 'oral2', 'blend', 'vocab', 'fw', 'kind', 'new'];
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 test('the first fable, missions 1-10, the album opens at 10, eight pages, every episode told once', () => {
@@ -35,66 +34,52 @@ test('the first fable, missions 1-10, the album opens at 10, eight pages, every 
   for (const p of fable.album.pages) assert.ok(artOf(content, fable.id).pages[p.art], 'a picture for ' + p.art);
 });
 
-test('the swap changes only the told layer, and comes back exactly', () => {
-  const c = load(), before = JSON.stringify(c.missions);
-  const st = applyStories(c, 'fables', { usable: () => true });
+test('every mission tells its fable: the build put each episode into its mission (no swap, no other story)', () => {
+  const c = load(), st = applyStories(c, { usable: () => true });
   assert.deepEqual(st[0], { id: 'lievre-tortue', title: 'Le Lièvre et la Tortue', active: true, ready: true, missing: 0 });
-  const plain = JSON.parse(before);
-  for (let d = 1; d <= 14; d++) {
-    for (const k of READ_FIELDS) assert.deepEqual(c.missions[d - 1][k], plain[d - 1][k], `M${d} ${k} is read by the child: unchanged`);
-    assert.equal(c.missions[d - 1].model?.t, plain[d - 1].model?.t, `M${d} model unchanged`);
+  for (const f of c.fables) for (const [d, e] of Object.entries(f.episodes)) {
+    const m = c.missions[d - 1];
+    assert.equal(m.fable, f.id, `M${d}`);
+    for (const k of ['title', 'titleAudio', 'hook', 'hookAudio', 'frame', 'qtype']) assert.deepEqual(m[k], e[k], `M${d} ${k}`);
+    for (const k of ['narr', 'q', 'options']) assert.deepEqual(m[k], e[k], `M${d} ${k}`);
+    if (e.vocab) assert.deepEqual(m.vocab, e.vocab, `M${d} vocab`);
+    if (e.bridge) assert.deepEqual(m.model.bridge, e.bridge, `M${d} bridge`);
   }
   assert.equal(c.missions[0].title, 'La page de la prairie');   // Fables F1: the title no longer names the answer
   assert.match(c.missions[9].narr.t, /Lola arrive la première/);
-  assert.match(c.missions[12].narr.t, /Lili le lièvre/, 'M13: Lili is the hare in the fable layer');
+  assert.match(c.missions[12].narr.t, /Lili le lièvre|Nina|Fifi/);
   assert.ok(!/coccinelle/.test(JSON.stringify(c.missions.slice(0, 13).map(m => [m.narr, m.hook, m.q, m.options]))), 'no ladybird called Lili in 1-13');
   assert.equal(c.missions[2].model.bridge.t, "Le Lumi chante un son. Il s'écrit avec une lettre.", 'M3 bridge no longer speaks of the light thread');
-  const written = new Set(c.fables.flatMap(f => Object.keys(f.episodes).concat(Object.keys(f.later || {})).map(Number)));
-  for (let d = 15; d <= 100; d++) if (!written.has(d)) assert.equal(JSON.stringify(c.missions[d - 1]), JSON.stringify(plain[d - 1]), `M${d} untouched`);
-  applyStories(c, 'paillette');
-  assert.equal(JSON.stringify(c.missions), before, 'back to Paillette exactly');
+  // nothing of the removed Paillette stories: every caption (and so every clip the voice plan asks for) is said by the
+  // game (a clip may keep an older key when its recorded text is the fable's own, voice_build.py's reuse by text)
+  const said = new Set([...keysIn(c), ...keysIn(JSON.parse(readFileSync(join(ROOT, 'content/parcours/training.json'), 'utf8')))]);
+  const unused = Object.keys(c.captions).filter(k => !said.has(k) && !k.startsWith('P:robin:glide:'));
+  assert.deepEqual(unused, [], 'captions of lines nothing says');
+  const plan = JSON.parse(readFileSync(join(ROOT, 'tools/parcours/voice-plan.json'), 'utf8')).clips;
+  assert.deepEqual(plan.filter(x => !said.has(x.key)).map(x => x.key), [], 'voice plan lines nothing says');
 });
 
-test('a fable whose voices are not all recorded stays out (Paillette), except in the adults\' preview', () => {
-  const c = load(), key = [...fableKeys(fable)][0];
-  let st = applyStories(c, 'fables', { usable: k => k !== key });
-  assert.equal(st[0].active, false); assert.equal(st[0].missing, 1);
-  assert.equal(c.missions[0].title, load().missions[0].title);
-  st = applyStories(c, 'fables', { usable: k => k !== key, preview: true });
-  assert.equal(st[0].active, true);
-  st = applyStories(c, 'paillette', { usable: () => true });
-  assert.equal(st[0].active, false);
+test('a fable clip not recorded yet keeps its mission waiting (voice guard); the parents see the fable\'s state', () => {
+  const c = load(), key = fable.episodes['1'].tale.a;
+  assert.ok(missionNeeds(c, 1).has(key), 'the voice guard asks for the fable\'s narration');
+  const st = applyStories(c, { usable: k => k !== key });
+  assert.equal(st[0].active, true); assert.equal(st[0].ready, false); assert.equal(st[0].missing, 1);
+  assert.equal(c.missions[0].narr.a[0], key, 'the mission keeps its fable (no other story to fall back on)');
 });
 
-test('the voice guard sees only the active layer', () => {
-  const c = load();
-  const pa = missionNeeds(c, 1);
-  applyStories(c, 'fables', { usable: () => true });
-  const fa = missionNeeds(c, 1);
-  assert.ok(fa.has(fable.episodes['1'].tale.a) && !pa.has(fable.episodes['1'].tale.a));
-  assert.ok(pa.has('PN:001') && !fa.has('PN:001'), 'the Paillette narration is not needed in fable mode');
-  // reading clips are the same
-  const reading = m => keysIn([m.words, m.pseudo, m.build, m.story, m.oral, m.blend]);
-  assert.deepEqual([...reading(c.missions[0])].sort(), [...reading(load().missions[0])].sort());
-});
-
-test('sessions of 1-14 read, build and listen to the same items in both layers (eight seeds); the session rules hold', () => {
-  const p = load(), f = load();
-  applyStories(f, 'fables', { usable: () => true });
-  for (let d = 1; d <= 14; d++) for (const seed of SEEDS) {
-    const a = buildMission(p, d, {}, { seed }).steps, b = buildMission(f, d, {}, { seed }).steps;
-    assert.equal(scoredSignature(b), scoredSignature(a), `M${d} seed ${seed}`);
-    assert.deepEqual(b.map(s => s.fmt), a.map(s => s.fmt), `M${d} seed ${seed}: same steps`);
-  }
+test('sessions of 1-14 tell the fable; the session rules hold (eight seeds)', () => {
+  const f = load();
+  applyStories(f);
   const story = buildMission(f, 1, {}, { seed: 1 }).steps.find(s => s.fmt === 'STORY');
   assert.match(story.narr.t, /Paillette trouve une page du Grand Livre/);
   assert.equal(buildMission(f, 1, {}, { seed: 1 }).steps.find(s => s.fmt === 'HOOK').hook.t, fable.episodes['1'].hook);
+  for (let d = 1; d <= 14; d++) for (const seed of SEEDS) assert.ok(scoredSignature(buildMission(f, d, {}, { seed }).steps), `M${d} seed ${seed}`);
   assert.deepEqual(sessionProblems(f), []);
 });
 
-test('revisions of 1-14 in the fable layer say only what the missions said, and ask the fable\'s questions', () => {
+test('revisions of 1-14 say only what the missions said, and ask the fable\'s questions', () => {
   const f = load();
-  applyStories(f, 'fables', { usable: () => true });
+  applyStories(f);
   const qs = new Set(Object.values(fable.episodes).map(e => e.q.a));
   let fableQ = 0;
   for (let d = 1; d <= 14; d++) for (const n of [1, 2]) {
@@ -102,7 +87,7 @@ test('revisions of 1-14 in the fable layer say only what the missions said, and 
     const allowed = revisionAudio(f, d);
     for (const k of keysIn(r.steps)) if (!f.prompts || !Object.values(f.prompts).includes(k)) assert.ok(allowed.has(k), `R${n} of M${d} says ${k}`);
     fableQ += r.steps.filter(s => s.fmt === 'STORY' && qs.has(s.q?.a)).length;
-    assert.ok(!r.steps.some(s => s.fmt === 'STORY' && /^PQ:00\d$|^PQ:010$/.test(s.q?.a) && !qs.has(s.q?.a)), 'no Paillette question of 1-10');
+    assert.ok(!r.steps.some(s => s.fmt === 'STORY' && !qs.has(s.q?.a) && !f.missions.some(m => m.q?.a === s.q?.a)), 'only the missions\' own questions');
   }
   assert.ok(fableQ >= 1, 'the revisions ask fable questions');
 });
@@ -143,17 +128,16 @@ test('the album opens after mission 10 (all in the adults\' test mode); the pare
     { missions: 2, scored: 10, accuracy: 0.7 });
 });
 
-test('the switch: Fables by default, kept in the profile, old saves get the default', () => {
+test('no story switch any more: a new profile and an old save that chose the Paillette stories just play the fables', () => {
   const mem = new Map(), store = createStore({ getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) });
   const p = store.createProfile({});
-  assert.equal(p.settings.stories, 'fables');
+  assert.ok(!('stories' in p.settings));
   assert.deepEqual(p.fables, {});
-  assert.equal(storyMode(p), 'fables');
-  store.update(q => { q.settings.stories = 'paillette'; });
-  assert.equal(storyMode(store.profile), 'paillette');
-  const old = sanitize({ id: 'x', settings: { wheel: false, limit: 15 } });
-  assert.equal(old.settings.stories, 'fables');
-  assert.equal(storyMode({ settings: { stories: 'n’importe quoi' } }), 'fables');
+  for (const stories of ['paillette', 'fables', 'n’importe quoi']) assert.ok(!('stories' in sanitize({ id: 'x', settings: { wheel: false, limit: 15, stories } }).settings), stories);
+  const app = readFileSync(join(ROOT, 'js/parcours/app.js'), 'utf8'), parent = readFileSync(join(ROOT, 'js/parcours/parent.js'), 'utf8');
+  assert.doesNotMatch(app + parent, /storyMode|setMode|p-stories-switch|data-stories/);
+  // a mission begun with the Paillette stories resumes with its fable (syncToldLayer)
+  assert.match(app, /sess\.stories === 'fables'/);
 });
 
 test('every new line of the pilot is in the voice plan for voice_build.py (dry run), one narrator', () => {
@@ -210,19 +194,16 @@ test('every written fable: the original is never played by itself (not in the to
   }
 });
 
-test('a fable\'s own decoded line swaps in with its layer and out again (the mission\'s sentences, fable layer only)', () => {
-  const c = load(), before = JSON.stringify(c.missions);
-  const m = c.missions[25];   // a mission of a later fable, with a made-up episode that adds one read line
-  const extra = { t: 'Loulou a vu Filou.', a: 'RS3:test', tokens: ['Loulou', 'a', 'vu', 'Filou'], hk: 'x', pic: null, picWord: null, scene: null, variants: [] };
-  c.fables.push({ id: 'essai', n: 99, title: 'Essai', days: [21, 30], unlock: 30, habitat: 'forest', later: {},
-    episodes: { 26: { title: 'Essai', titleAudio: 'PFT:026', hook: 'h', hookAudio: 'PFK:026', frame: 'PFF:026', narr: { t: 'n', a: ['PFN:026'] }, q: { t: 'q', a: 'PFQ:026' }, qtype: 'literal', options: [], story: [...m.story, extra] } },
-    album: { intro: { a: 'PFA:99:intro' }, pages: [], question: { a: 'PFA:99:question' }, end: { a: 'PFA:99:end' } }, original: { a: 'PFX:99' } });
-  applyStories(c, 'fables', { usable: () => true });
-  assert.deepEqual(c.missions[25].story.map(x => x.t), [...JSON.parse(before)[25].story.map(x => x.t), 'Loulou a vu Filou.']);
-  assert.ok(missionNeeds(c, 26).has('RS3:test'), 'the voice guard asks for the new line in the fable layer');
-  assert.ok(fableKeys(c.fables.at(-1)).has('RS3:test'));
-  applyStories(c, 'paillette');
-  assert.equal(JSON.stringify(c.missions), before, 'back to Paillette exactly');
+test('a fable\'s own decoded lines are sentences of its mission, after the mission\'s own, marked `fable`', () => {
+  const c = load();
+  const marked = c.missions.filter(m => m.story.some(x => x.fable));
+  assert.ok(marked.length >= 50, `${marked.length} missions with a fable line`);
+  for (const m of marked) {
+    const i = m.story.findIndex(x => x.fable);
+    assert.ok(m.story.slice(i).every(x => x.fable), `M${m.day}: the fable's lines come last`);
+    for (const x of m.story.filter(y => y.fable)) assert.ok(missionNeeds(c, m.day).has(x.a), `M${m.day}: the voice guard asks for « ${x.t} »`);
+  }
+  assert.ok(c.fables.every(f => Object.values(f.episodes).every(e => !e.more && !e.story)), 'stored once, in the missions');
 });
 
 test('team step I: album pictures are kept when the album opens, not installed; a fable line is stored once (`more`)', () => {
@@ -237,24 +218,15 @@ test('team step I: album pictures are kept when the album opens, not installed; 
   const keep = new Set(albumFilesToKeep(c, p, { next: 21 }));
   for (const f of [...albumFiles(c, chapters(c)[0].id), ...files, ...(chapters(c)[2].thumb || [])]) assert.ok(keep.has(f), f);
   assert.ok(!albumFiles(c, chapters(c)[2].id).some(f => f.startsWith('assets/fables/') && keep.has(f)), 'album 3 waits for mission 30');
-  // the new decoded lines: only the new sentences in the content, after the mission's sentences in the fable layer
-  const withMore = c.fables.flatMap(f => Object.entries(f.episodes).filter(([, e]) => e.more).map(([d, e]) => [Number(d), e]));
-  assert.ok(withMore.length >= 50 && withMore.every(([, e]) => !e.story), 'every new line is stored as `more` only');
-  const before = c.missions.map(m => m.story.map(x => x.t));
-  applyStories(c, 'fables');
-  for (const [d, e] of withMore) assert.deepEqual(c.missions[d - 1].story.map(x => x.t), [...before[d - 1], ...e.more.map(x => x.t)], `D${d}`);
-  applyStories(c, 'paillette');
-  for (const [d] of withMore) assert.deepEqual(c.missions[d - 1].story.map(x => x.t), before[d - 1], `D${d} back`);
 });
 
 test('team step I: every fable\'s new line is read on its own day (12 seeds), the mission\'s first sentence stays, ≤ 22 steps', () => {
-  const plain = load(), fabled = load();
-  applyStories(fabled, 'fables', { usable: () => true });
+  const fabled = load();
   const seeds = Array.from({ length: 12 }, (_, i) => i + 1);
-  assert.deepEqual(fableReadProblems(fabled, plain, seeds), []);
+  assert.deepEqual(fableReadProblems(fabled, seeds), []);
   // the rule bites: without the mark the line comes last with a low priority and is cut on some days (26, 33, 96…)
   const unmarked = JSON.parse(JSON.stringify(fabled));
   delete unmarked._index;   // session.js's cached index (Maps) does not survive the copy
   unmarked.missions.forEach(m => (m.story || []).forEach(x => { delete x.fable; }));
-  assert.ok(fableReadProblems(unmarked, plain, [1, 2]).some(x => /not read/.test(x)));
+  assert.ok(fableReadProblems(unmarked, [1, 2], fabled).some(x => /not read/.test(x)));
 });

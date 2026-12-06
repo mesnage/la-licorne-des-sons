@@ -1,12 +1,12 @@
 """Review E1 (EDU-PLAN): the new formats in a real browser at 390x844 and 1024x768 with the debug voice fixture:
 a sentence put in order (M32, stones tapped in order), « Je relis » walked through its three readings (M32, M98) and
 the previous book reread alone (M56), the accent notes (M31, M56). Screenshots in --shots; prints page errors.
-    python3 tools/parcours/e1-browser.py --url http://localhost:8080/parcours.html [--browser-path PATH]
+    python3 tools/parcours/e1-browser.py --url http://localhost:8080/index.html [--browser-path PATH]
 """
 import os, sys, time
 from playwright.sync_api import sync_playwright
 import argparse
-ap = argparse.ArgumentParser(); ap.add_argument('--url', default='http://localhost:8080/parcours.html'); ap.add_argument('--shots', default='/tmp/e1shots'); ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
+ap = argparse.ArgumentParser(); ap.add_argument('--url', default='http://localhost:8080/index.html'); ap.add_argument('--shots', default='/tmp/e1shots'); ap.add_argument('--browser-path', default='/usr/bin/google-chrome')
 ARGS = ap.parse_args(); URL = ARGS.url
 SH = ARGS.shots; os.makedirs(SH, exist_ok=True)
 errors = []

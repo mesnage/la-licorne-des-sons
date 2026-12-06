@@ -175,10 +175,39 @@ PICS = {
            '<path d="M8 36c8 4 18 5 24 5s16-1 24-5M12 44c6 3 13 4 20 4s14-1 20-4" fill="none" stroke="#7a4f27" stroke-width="2.5" stroke-linecap="round"/>'
            '<ellipse cx="22" cy="32" rx="7" ry="9" fill="#dff1ff"/><ellipse cx="33" cy="30" rx="7" ry="9.5" fill="#f4fbff"/><ellipse cx="44" cy="32" rx="7" ry="9" fill="#dff1ff"/>'
            '<path d="M4 34c6-3 12-2 16 0M44 34c6-2 12-3 16 0" fill="none" stroke="#c99560" stroke-width="3" stroke-linecap="round"/></svg>',
+    # La lettre cachée: the domino of the page (assets/storybook/domino.svg), flat fills
+    'domino': '<svg class="p-drawn tr-pic" viewBox="0 0 96 56" aria-hidden="true"><rect x="3" y="3" width="90" height="50" rx="9" fill="#fffaf1" stroke="#4b3160" stroke-width="4"/>'
+              '<path d="M48 7v42" stroke="#4b3160" stroke-width="2"/><g fill="#4b3160"><circle cx="19" cy="17" r="4"/><circle cx="35" cy="39" r="4"/>'
+              '<circle cx="63" cy="17" r="4"/><circle cx="79" cy="17" r="4"/><circle cx="63" cy="39" r="4"/><circle cx="79" cy="39" r="4"/></g></svg>',
     'roue': '<svg class="p-drawn tr-pic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#4a4a5a"/><circle cx="32" cy="32" r="19" fill="#d9dde6"/>'
             '<circle cx="32" cy="32" r="15" fill="#f4f6fa"/><path d="M32 17v30M17 32h30M21.4 21.4l21.2 21.2M42.6 21.4 21.4 42.6" stroke="#9aa1b1" stroke-width="3" stroke-linecap="round"/>'
             '<circle cx="32" cy="32" r="5" fill="#6b7183"/></svg>',
 }
+# ---------- La lettre cachée (owner, 6 Dec: the page « La lettre cachée » becomes a list of the wheel) ----------
+# A word is shown with one letter hidden, its picture beside it; Guillaume says the word (« Il manque une lettre !
+# Écoute bien… » + the word's own recording); three letters on the doors. The page's three levels become the three
+# parts of one round of twenty: « Je découvre » (the first letter, the whole word written above as a model),
+# « Je cherche » (the second letter, the picture and the voice only), « Je lis » (a letter in the middle of a longer
+# word). (word, index of the hidden letter); the hidden letter is always a grapheme by itself (never a letter of ou,
+# ch, an…), so the word still reads right once completed. The wrong letters are chosen by training_build.py: each
+# makes a word that does not exist (wordfreq), never a sound close to the answer nor a mirror letter (b d p q).
+CACHEE = {
+    1: [('moto', 0), ('lama', 0), ('vélo', 0), ('café', 0), ('puma', 0), ('judo', 0), ('lune', 0), ('robe', 0),
+        ('rose', 0), ('bébé', 0), ('tutu', 0), ('coco', 0)],
+    2: [('tigre', 1), ('livre', 1), ('tortue', 1), ('tulipe', 1), ('puma', 1), ('valise', 1), ('girafe', 1),
+        ('canard', 1), ('cochon', 1), ('judo', 1), ('bébé', 1), ('requin', 1)],
+    3: [('domino', 2), ('banane', 2), ('tomate', 2), ('canapé', 2), ('carotte', 2), ('crocodile', 5), ('papillon', 2),
+        ('téléphone', 2), ('chocolat', 3), ('parapluie', 2), ('pantalon', 3), ('casserole', 5)],
+}
+# the three parts of a round of twenty (6 + 7 + 7), the page's level names kept for the parents
+CACHEE_LEVELS = [{'level': 1, 'name': 'Je découvre', 'n': 6, 'model': True},
+                 {'level': 2, 'name': 'Je cherche', 'n': 7, 'model': False},
+                 {'level': 3, 'name': 'Je lis', 'n': 7, 'model': False}]
+# the page's own wrong letters where they still make no word
+CACHEE_FOILS = {('vélo', 0): ['j', 'z'], ('moto', 0): ['j', 'z'], ('lama', 0): ['v', 'j'], ('lune', 0): ['j', 'z'], ('puma', 1): ['i', 'o'],
+                ('domino', 2): ['f', 'v'], ('tomate', 2): ['j', 'v'], ('banane', 2): ['j', 'v']}
+CACHEE_LINE = 'Il manque une lettre ! Écoute bien le mot…'
+
 # never the first question of a session (teacher / editor r2: they make her laugh, but should not open a list)
 NOT_FIRST = {'pipi', 'caca'}
 # clips heard wrongly by the speech check (science / teacher r2): a new take is needed (voice_build.py --redo)
@@ -189,7 +218,7 @@ REDO = ['PE:L:è', 'RW:bobo', 'RW:pédalo', 'RW:dos', 'RW:flèche']
 GROUPS = [
     {'id': 'lettres', 'title': 'Les lettres', 'lists': ['voyelles', 'consonnes']},
     {'id': 'sons', 'title': 'Les sons', 'lists': ['syllabes', 'nasales']},
-    {'id': 'mots', 'title': 'Les mots', 'lists': ['muettes', 'mots-1', 'mots-2', 'mots-3']},
+    {'id': 'mots', 'title': 'Les mots', 'lists': ['muettes', 'mots-1', 'mots-2', 'mots-3', 'cachee']},
 ]
 # icon: the content itself in the white disc (design r2): `glyph` letters (a grey `mute` end for the silent letter) or
 # `books` (1, 2, 3 small stacked books for the three levels)
@@ -203,6 +232,8 @@ LISTS = {
     'mots-1': {'title': 'Niveau 1', 'detail': 'papa, moto, vélo…', 'books': 1, 'tone': 'mint', 'level': 1},
     'mots-2': {'title': 'Niveau 2', 'detail': 'chat, poire, bateau…', 'books': 2, 'tone': 'sky', 'level': 2},
     'mots-3': {'title': 'Niveau 3', 'detail': 'mouton, lapin, éléphant…', 'books': 3, 'tone': 'lavender', 'level': 3},
+    'cachee': {'title': 'La lettre cachée', 'detail': 'l_ne, mo_o, to_ate…', 'glyph': 'a_c', 'tone': 'rose',
+               'note': 'Il manque une lettre : on retrouve laquelle. Au début le mot est écrit en entier pour aider.'},
 }
 # a list with fewer readable items than this at the mission she has reached says « Bientôt : après la mission N »
 SOON_BELOW = 6

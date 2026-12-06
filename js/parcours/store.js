@@ -37,8 +37,8 @@ export function emptyProfile(id, avatar) {
     audio: [],           // last sound failures {at, key, where} (parents' area)
     ceremonyDue: null,   // the book (day) whose end-of-world celebration has not been seen yet (B1)
     // captions (adults' test mode) and the family wheel are off until a parent turns them on
-    // stories (Fables pilot): « fables » tells missions 1-10 as « Le Lièvre et la Tortue », « paillette » the stories before
-    settings: { wheel: false, limit: 15, cursive: false, school: [], captions: false, stories: 'fables' },
+    // (the parents' story switch is gone: Les Fables enchantées are the only stories, 6 Dec 2026)
+    settings: { wheel: false, limit: 15, cursive: false, school: [], captions: false },
     fables: {}           // fable id -> {opened, read, bedtime, original: [times], obs: {asks, retell, reread, steady}} (parents' view)
   };
 }
@@ -129,6 +129,8 @@ export function sanitize(p) {
   out.settings = { ...base.settings };
   for (const [k, v] of Object.entries(set)) if (!(k in base.settings) || kind(v) === kind(base.settings[k])) out.settings[k] = v;
   out.settings.school = out.settings.school.filter(x => typeof x === 'string');
+  // an older save chose the stories (« paillette » or « fables »): the fables are the only ones now
+  delete out.settings.stories;
   if (!(out.settings.limit > 0)) out.settings.limit = base.settings.limit;
   return out;
 }

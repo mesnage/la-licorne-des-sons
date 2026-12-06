@@ -81,7 +81,7 @@ test('a reworded line locks its mission (and the missions after it) for the chil
   const { files } = usableClips(content, full);
   assert.equal(firstLocked(content, files), null, 'a fully recorded game has no locked mission');
   const m12 = content.missions[11];
-  const key = [m12.titleAudio].flat().find(k => k.startsWith('PT:'));
+  const key = [m12.titleAudio].flat().find(k => k in content.captions);   // the fable's title (PFT:012)
   assert.ok(key && files.has(key));
   const reworded = { ...content, captions: { ...content.captions, [key]: content.captions[key] + ' (nouveau texte)' } };
   const after = usableClips(reworded, full);

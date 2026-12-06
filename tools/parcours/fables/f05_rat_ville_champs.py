@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fable 5 — « Le Rat de ville et le Rat des champs » (missions 41-50). Written (W2, 4 Dec 2026).
 
-Bible: /home/claude/fables/BIBLE.md § 5. Until EPISODES is filled, missions 41-50 tell Paillette's stories (the
-Paillette layer of stories_v2.py) and the map shows this chapter with its habitat's picture; the album stays « bientôt ».
+Bible: /home/claude/fables/BIBLE.md § 5. Les Fables enchantées are the only told layer: missions 41-50 tell this fable (build_runtime.py puts its
+episodes into them).
 Fill FABLE, EPISODES (one per mission), ALBUM and ORIGINAL in this file only; its pictures go in
 tools/parcours/fable_art/f05_rat_ville_champs.py and assets/fables/rat-ville-champs/. Check: python3 tools/parcours/fables check 5.
 

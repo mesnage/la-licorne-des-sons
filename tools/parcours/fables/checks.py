@@ -3,7 +3,7 @@
 
 Fast and self-contained: they need the validated missions (validate.MISSIONS: day, kind, story, words, pseudo) and
 segment.available_day. The full validator then checks the fable layer of the missions with every rule of the path
-(validate.py runs itself again with PARCOURS_STORIES=fables) and session_check.mjs checks the built sessions.
+(validate.py checks the missions as the fables tell them) and session_check.mjs checks the built sessions.
 
 Errors (E) block the build; warnings (W) are for the writer and the lead.
   - schema: ten missions in order, unlock = last mission, a known habitat, at most two fable characters (Paillette

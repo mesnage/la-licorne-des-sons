@@ -11,14 +11,14 @@ Each module is self-contained and has the same schema as the pilot (f01):
     ALBUM       dict(intro, pages=[dict(art, caption, episodes, note, pseudo?)], question, bedtime_end) or None
     ORIGINAL    dict(source, text, moral) or None: La Fontaine's text, for the parents (never played by itself)
     HOOK_RESOLVED_SKIP, WORLD_SPINE, and (skeletons) PLAN / ALBUM_PLAN copied from the bible.
-A fable whose EPISODES is empty is a skeleton: its missions keep the Paillette layer (stories_v2.py), its chapter is
-on the map with its habitat's picture, its album is « bientôt » in the library.
+Les Fables enchantées are the game's only told layer (owner, 6 Dec 2026: the Paillette stories were removed): every
+fable must be written (EPISODES for its ten missions); build_runtime.py stops otherwise.
 
     python3 tools/parcours/fables                 # status of the ten fables
     python3 tools/parcours/fables check [N]       # the generic fable rules (fast; validate.py runs them too)
     python3 tools/parcours/fables show N          # the episodes of fable N as the child hears them (lengths, keys)
 
-Used by stories_v2.py (overlay() when PARCOURS_STORIES=fables), validate.py (checks()) and build_runtime.py.
+Used by stories_v2.py (overlay() at import), validate.py (checks()) and build_runtime.py.
 """
 import importlib, os, re, sys
 
@@ -32,7 +32,7 @@ HABITATS = ('meadow', 'forest', 'jungle', 'beach', 'ice', 'peluches', 'fairy')
 
 
 def filled(m):
-    """A fable is in the game once its episodes are written (a skeleton keeps the Paillette layer)."""
+    """A fable is in the game once its episodes are written."""
     return bool(getattr(m, 'EPISODES', None))
 
 
@@ -131,7 +131,7 @@ def new_read(m, d, missions):
 
 
 def overlay(S, missions_by_day=None):
-    """Put every written fable in place of the Paillette layer of stories_v2 (module S): validate.py's fable pass."""
+    """Put every fable in place as the told layer of stories_v2 (module S): what validate.py checks and the build makes."""
     titles, bridges, skip, extra, vocab_days = {}, {}, set(), {}, set()
     variants = {}
     for m in written():
@@ -168,7 +168,7 @@ def overlay(S, missions_by_day=None):
                 w['characters'] = [c for c in w['characters'] if c[0] not in names] + [tuple(c[:3]) for c in m.FABLE['cast']]
     S.FABLE_TITLES, S.FABLE_BRIDGES, S.HOOK_RESOLVED_SKIP = titles, bridges, skip
     # Fables F1 (owner's decision taken by the lead, 4 Dec): the fables' own words of the day (`vocab`) come back in
-    # later episodes; the Paillette words still on a mission are told that day but no longer forced into two more
+    # later episodes; the earlier words of the day still on a mission are told that day but not forced into two more
     S.FABLE_VOCAB = vocab_days
     # new decoded lines (`read` not already in the mission): stories_v2.apply() adds them to the mission's sentences
     S.FABLE_READ = extra

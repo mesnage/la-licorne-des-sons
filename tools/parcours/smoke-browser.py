@@ -1,12 +1,12 @@
-"""Browser smoke test of parcours.html: first run, one mission end to end, resume after reload, parent area.
+"""Browser smoke test of index.html: first run, one mission end to end, resume after reload, parent area.
 Plays as the child with the debug-only voice fixture (?debug&voiced: planned clips count as recorded and are silent).
-python3 tools/parcours/smoke-browser.py --url http://localhost:8090/parcours.html --shots /tmp/shots [--days 1,12,45]
+python3 tools/parcours/smoke-browser.py --url http://localhost:8090/index.html --shots /tmp/shots [--days 1,12,45]
 """
 import argparse, os, sys, time, json
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--url', default='http://localhost:8080/parcours.html')
+ap.add_argument('--url', default='http://localhost:8080/index.html')
 ap.add_argument('--shots', default='/tmp/shots')
 ap.add_argument('--days', default='1')
 ap.add_argument('--browser-path', default=None)

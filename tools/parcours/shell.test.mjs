@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const app = readFileSync(new URL('../../js/parcours/app.js', import.meta.url), 'utf8');
-const html = readFileSync(new URL('../../parcours.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const num = name => Number(new RegExp(`${name} = (\\d+)`).exec(app)?.[1]);
 
 test('no stop cards, no spoken stop labels, no « Étape n sur 6 », no final walk', () => {

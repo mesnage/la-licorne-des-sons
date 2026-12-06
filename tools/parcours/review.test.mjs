@@ -304,7 +304,7 @@ test('review p4/p5: every held glide is assembled (glides.py); the game plays th
   content.missions.forEach(walk);
   assert.deepEqual([...used].sort(), [...want].sort());
   for (const g of plan.glides) {
-    for (const id of g.sounds.flat()) assert.ok(fs.existsSync(path.join(ROOT, 'audio/phonemes-robin', id + '.mp3')), id);
+    for (const id of g.sounds.flat()) assert.ok(fs.existsSync(path.join(ROOT, 'audio/phonemes-guillaume', id + '.mp3')), id);
     assert.ok(['tts', 'assembled'].includes(g.source), g.spec);
     if (g.source === 'tts') assert.ok(g.tts === 'RB:' + g.spec, g.spec + ': a TTS version only where Robin recorded it');
   }
@@ -397,8 +397,6 @@ import { sessionProblems } from './session_check.mjs';
 test('review p6: session rules of 1-30 (session_check.mjs) and the reviewers\' items', () => {
   assert.deepEqual(sessionProblems(content), []);
   const M = d => content.missions[d - 1];
-  assert.match(M(6).narr.t, /éclabousse Lara/);
-  assert.match(M(23).narr.t, /Lu-lu, je te vois.*Loup ! Loup/);   // review p7: the gag heard as « Loup ! Loup ! »
   assert.ok(M(29).story.some(x => x.t === 'Papa a loupé !') && !M(29).story.some(x => / a ri\b/.test(x.t)));
   assert.ok(!M(29).oral.items.some(it => it.t === 'poule'), 'no poule in « commence par pa ? »');
   for (const { d, st } of P5.filter(x => x.d === 29)) for (const s of st.filter(x => x.fmt === 'F4' && x.answer === 'papa')) assert.equal(s.options.find(o => o.id === 'papa').pic, '🐻', `D${d}`);
@@ -418,8 +416,6 @@ test('review p7: rereading books, sentences read once, contrast voices, the revi
     const fresh = M(d).story.filter(x => !before.has(norm(x.t))).map(x => x.t);
     assert.ok(fresh.length <= 2, `D${d}: pages not read before: ${fresh}`);
   }
-  assert.match(M(14).narr.t, /Rémi prend les rames/);
-  assert.match(M(14).hook, /au bord de l'étang/);
   assert.ok(!M(28).story.some(x => /sur Nono|Fifi a roulé|cheval est ravi|sur le vélo/.test(x.t)), 'M28: pages that never happened');
   // a sentence is read once in 1-30 (books apart)
   const seen = new Map();
@@ -437,8 +433,6 @@ test('review p7: rereading books, sentences read once, contrast voices, the revi
   // M27 reads the story's words (vol, mou), no cheval or ravi; M29's scene has no bear with glasses before Papi
   assert.deepEqual(M(27).words.map(w => w.t).sort(), ['Momo', 'vol']);   // review p8: Momo (spaced), not mou a third time
   assert.ok(!M(29).story.find(x => x.t === 'Papa a loupé !').scene.foils.some(f => f.includes('👓')));
-  assert.match(M(29).narr.t, /se réveille/);
-  assert.match(M(30).q.t, /tout doux/);
   // M12: the first « finit par… » game has its spoken example; the yes / no answers of M29 alternate
   assert.ok(M(12).oral.demo?.a, 'M12: a spoken example before « finit par… »');
   for (const seed of [1, 2, 3]) {
@@ -452,9 +446,7 @@ import { sentNouns } from './session_check.mjs';
 test('review p8: the question is told, week 1, spaced builds, five reading items, varied sentences, the reviewers\' items', () => {
   const M = d => content.missions[d - 1];
   const norm = t => t.toLowerCase().replace(/[^\p{L}\s]/gu, '').replace(/\s+/g, ' ').trim();
-  // 1. M28: the soup Paillette takes three times is in the story the question asks about (validate.py checks 1-100)
-  assert.match(M(28).narr.t, /Paillette en reprend trois fois/);
-  assert.match(M(28).q.t, /trois fois/);
+  // 1. the question is told (validate.py checks 1-100; the Paillette stories it was first written for are gone)
   // 6. the sentence check catches a common noun read in two days' sentences: « vélo » M26 -> M27 (p8's exact case)
   const broken = JSON.parse(JSON.stringify({ ...content, _index: undefined }));
   const old = broken.missions[26].story[0];
@@ -470,7 +462,7 @@ test('review p8: the question is told, week 1, spaced builds, five reading items
     if (d === 8) assert.ok(!read.some(w => ['lara', 'ali', 'ri', 'lili'].includes(w) && w !== 'ali') && !read.includes('lara'), `M8: ${read}`);
   }
   assert.equal(M(5).pprompt, 'f7_clown');
-  assert.match(M(5).narr.t, /lilala/);
+  assert.match(M(5).narr.t, /lilala/i);   // the clown's cry the invented word (f7_clown) comes from
   // 3. no « four » (never read), each word built twice at most (session_check.mjs)
   assert.ok(!content.missions.slice(0, 30).some(m => m.build.some(b => b.t === 'four')));
   // 4. from mission 20 five scored reading items (books apart); M13 reads a sentence in two parts and « mimé »
@@ -482,7 +474,8 @@ test('review p8: the question is told, week 1, spaced builds, five reading items
     if (m.kind === 'BOOK') continue;
     const lines = [...m.story.map(x => x.t), ...(m.fw || []).map(f => f.t)];
     estSur += lines.filter(t => /\best sur le\b/.test(t)).length;
-    if (m.day >= 24) assert.ok(m.story.filter(x => /^\S+(?: \S+)? a \p{L}+/u.test(x.t)).length <= 1, `D${m.day}: two « X a … » sentences`);
+    // (the mission's own sentences: a fable's added line, marked `fable`, has its own rules in session_check.mjs)
+    if (m.day >= 24) assert.ok(m.story.filter(x => !x.fable && /^\S+(?: \S+)? a \p{L}+/u.test(x.t)).length <= 1, `D${m.day}: two « X a … » sentences`);
   }
   assert.ok(estSur <= 3, `« est sur le » read ${estSur} times`);
   // 7. small fixes
@@ -532,7 +525,7 @@ test('review p9: « petit morceau », model words never asked, caps, the reviewe
   assert.ok(ari.length <= 2 && ari.every((d, i) => !i || d - ari[i - 1] > 1), `« a ri »: ${ari}`);
   const roule = content.missions.slice(0, 30).filter(m => [...m.words, ...m.build, ...m.story].some(x => /\broulé\b/.test(x.t))).map(m => m.day);
   assert.ok(roule.length <= 3, `roulé: ${roule}`);
-  assert.equal(M(16).story[0].t, 'Fifi a filé !'); assert.match(M(16).narr.t, /La feuille file dans le vent/);
+  assert.equal(M(16).story[0].t, 'Fifi a filé !');
   const v = d => M(d).story[0].variants.map(x => x.t);
   assert.ok(!v(27).includes('Lulu a roulé.') && !v(16).some(x => / a ri\b/.test(x)), `${v(16)} / ${v(27)}`);
   // 6. Lili three times at most in missions 1-10 (session_check.mjs: names)
@@ -544,10 +537,8 @@ test('review p9: « petit morceau », model words never asked, caps, the reviewe
   assert.ok(M(13).build.some(b => b.t === 'Rémi') && M(13).build.every(b => b.t === 'Rémi' || !/Momo|Lili/.test(b.t)));
   assert.ok(M(24).build.some(b => b.t === 'Momo'), 'M24 builds a word of its story (Momo)');
   assert.ok(M(16).build.some(b => b.t === 'Fifi') && !M(16).build.some(b => b.t === 'fil'), 'M16: Fifi built, fil read only');
-  assert.match(M(19).hook, /mais Rémi a mal aux pattes/);
   const frame20 = content.captions[M(20).frame];
   assert.ok(frame20.split(/[.!?] /).length <= 2 && frame20.split(' ').length <= 21, frame20);
-  assert.match(M(22).narr.t, /du fond du chou sort un Lumi tout étourdi/);
   assert.ok(M(25).words.find(w => w.t === 'le').foils.some(f => f.t === 'lé'), 'M25: « le » has the voice « lé »');
   assert.ok(M(25).build.every(b => b.tiles.length >= 3) && !M(25).build.some(b => b.t === 'lu'));
   assert.ok(M(5).build.every(b => b.t !== 'li' && b.tiles.length >= 3) && M(5).build[0].distractors.length, 'M5: Ali, with a second l');
@@ -569,7 +560,6 @@ test('review p10: M17 / M18 sentences, M30 fixed « vrai mot ? », balanced pair
   // 1-2. M17 « Sami a mimé. » (Lulu / limé); M18 tested by « Fifi a filé ! », not « Fifi a ri ! » again
   assert.equal(M(17).story[0].t, 'Sami a mimé.');
   assert.deepEqual(M(17).story[0].variants.map(x => x.t).sort(), ['Lulu a mimé.', 'Sami a limé.']);
-  assert.match(M(17).narr.t, /Sami le serpent mime/);
   assert.deepEqual(M(18).story[0].variants.map(x => x.t).sort(), ['Fifi a filé !', 'Sami a fini !']);
   // 3a. never the same opener three days running in 1-30 (books apart)
   const open = m => new Set(m.kind === 'BOOK' ? [] : m.story.map(x => x.t.split(' ')[0].toLowerCase()));

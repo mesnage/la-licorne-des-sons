@@ -1,10 +1,8 @@
-/* Paillette 100 jours without a connection. One app, one worker (UX r5 plan, item 3): parcours.html registers the very
- * same address as index.html (js/pwa.js), sw.js on scope ./, so going from one page to the other never replaces the
- * worker nor empties the other's caches. The worker keeps the parcours' list (js/parcours/offline-files.js: page, code,
- * content, pictures; a missing file is skipped instead of failing) next to the game's, and every voice once it has
- * been fetched. This module registers that worker for parcours.html (or finds it already there), fetches the voices of the missions to come ahead of
- * time (the worker keeps them), and tells the parents' area where things stand.
- * Automated browsers (navigator.webdriver) stay without a worker unless the address has ?pwa=1, like the main game. */
+/* The game without a connection. One worker, sw.js on scope ./: it keeps the game's list (js/parcours/offline-files.js:
+ * page, code, content, pictures; a missing file is skipped instead of failing) and every voice once it has been
+ * fetched. This module registers that worker (or finds it already there), fetches the voices of the missions to come
+ * ahead of time (the worker keeps them), and tells the parents' area where things stand.
+ * Automated browsers (navigator.webdriver) stay without a worker unless the address has ?pwa=1. */
 
 const listeners = new Set();
 const state = { worker: 'unknown', progress: null, missing: 0 };
@@ -16,7 +14,7 @@ function set(patch) {
 }
 
 let registered = null;
-/** The game's one worker address, the same as js/pwa.js registers for index.html. */
+/** The game's one worker address. */
 export const WORKER_URL = 'sw.js';
 export function registerOffline() {
   if (registered) return registered;

@@ -1,6 +1,5 @@
-"""Paillette 100 jours without a connection (SE W1). Starts its own local server so it can be stopped like a lost
-Wi-Fi, and serves a tiny main-game list in place of js/pwa-files.js (the file itself is never touched) so only the
-parcours' own offline list is installed.
+"""The game without a connection (SE W1). Starts its own local server so it can be stopped like a lost Wi-Fi; the
+worker installs the game's offline list (js/parcours/offline-files.js).
 
   1. online: the worker installs, the parcours list lands in its own cache, the voices of the missions to come are kept
   2. server stopped: the page boots, mission 1 is played end to end with its recordings and the painted world, every
@@ -58,14 +57,12 @@ class Handler(SimpleHTTPRequestHandler):
         path = self.path.split('?')[0]
         if (self.headers.get('Referer') or '').split('?')[0].endswith('/sw.js'):
             STATE['worker'].append(path.lstrip('/'))   # fetched by the worker itself (its install)
-        if path == '/js/pwa-files.js':
-            return self.send_text('self.LICORNE_PWA = {"version":"offline-test","files":["favicon.svg"]};\n')
         if path == '/js/parcours/offline-files.js':
             text = (ROOT / 'js/parcours/offline-files.js').read_text(encoding='utf-8')
             if STATE['bump']:
-                # a deployment: a new version, and parcours.html "changed" (its hash differs, so it is fetched again)
+                # a deployment: a new version, and index.html "changed" (its hash differs, so it is fetched again)
                 text = re.sub(r'"version":"([0-9a-f]+)"', r'"version":"\1b"', text)
-                text = re.sub(r'(\["parcours\.html",")[0-9a-f]+', r'\g<1>000000000000', text)
+                text = re.sub(r'(\["index\.html",")[0-9a-f]+', r'\g<1>000000000000', text)
             return self.send_text(text)
         return super().do_GET()
 
@@ -132,7 +129,7 @@ try:
         pg.on('requestfailed', lambda r: failed.append(r.url.replace(BASE + '/', '')))
 
         # ---- 1. online: install, keep
-        pg.goto(BASE + '/parcours.html?debug&voiced&pwa=1', wait_until='networkidle')
+        pg.goto(BASE + '/index.html?debug&voiced&pwa=1', wait_until='networkidle')
         pg.wait_for_selector('#screenSetup:not([hidden])', timeout=15000)
         pg.click('#setupStart')
         pg.wait_for_function("() => navigator.serviceWorker.controller !== null", timeout=120000)
@@ -153,7 +150,7 @@ try:
         # ---- 2. no network at all
         server.stop()
         failed.clear()
-        pg.goto(BASE + '/parcours.html?debug&voiced&pwa=1', wait_until='load')
+        pg.goto(BASE + '/index.html?debug&voiced&pwa=1', wait_until='load')
         pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'", timeout=20000)
         check('offline.boots', True)
         pg.evaluate("() => window.__parcours.start(1)")
@@ -161,7 +158,7 @@ try:
         check('offline.mission1_played_with_voice_and_world', ok1 and pg.evaluate("() => window.__parcours.worldReady"), f'end {ok1}')
         missing = pg.evaluate("async files => { const bad = []; for (const f of files) { try { const r = await fetch(f); if (!r.ok) bad.push(f); } catch (e) { bad.push(f); } } return bad; }", need58)
         check('offline.mission58_clips_all_there', not missing and len(need58) > 300, f'{len(missing)} of {len(need58)} missing: {missing[:3]}')
-        pg.goto(BASE + '/parcours.html?debug&voiced&pwa=1&fast', wait_until='load')
+        pg.goto(BASE + '/index.html?debug&voiced&pwa=1&fast', wait_until='load')
         pg.wait_for_function("document.body.dataset.pscreen === 'screenHome'", timeout=20000)
         pg.evaluate("() => window.__parcours.start(58)")
         ok58 = play_to_end(pg, t=90)   # fast mode still waits for the painted walks
@@ -196,7 +193,7 @@ try:
         STATE['bump'] = True
         STATE['worker'].clear()
         t0 = time.time()
-        pg.goto(BASE + '/parcours.html?debug&voiced&pwa=1', wait_until='networkidle')
+        pg.goto(BASE + '/index.html?debug&voiced&pwa=1', wait_until='networkidle')
         pg.evaluate("() => navigator.serviceWorker.getRegistration().then(r => r.update())")
         new = 'licorne-parcours-v1-' + listed['version'] + 'b'
         swapped = False
@@ -209,13 +206,13 @@ try:
         results['update.seconds'] = round(time.time() - t0, 1)
         listed_names = {f for f, _ in listed['files']}
         refetched = sorted(set(STATE['worker']) & listed_names)
-        check('update.only_changed_files_downloaded', refetched == ['parcours.html'], str(refetched[:8]))
+        check('update.only_changed_files_downloaded', refetched == ['index.html'], str(refetched[:8]))
         caches = pg.evaluate(CACHES)
         check('update.new_cache_old_pruned', swapped and len(caches.get(new, [])) == len(listed['files']), str({k: len(v) for k, v in caches.items()}))
         server.stop()
         failed.clear()
         try:   # a load that never ends is reported as a failed check below, with the results so far (not a crash)
-            pg.goto(BASE + '/parcours.html?debug&voiced&pwa=1&fast', wait_until='load')
+            pg.goto(BASE + '/index.html?debug&voiced&pwa=1&fast', wait_until='load')
         except Exception:
             pass
         try:

@@ -10,7 +10,7 @@ import { adultGate } from './gate.js';
 import { avatarPicture } from './icons.js';
 import { WORKSHOPS } from './session.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
-import { EVENTS, OBSERVATIONS, pilotNumbers, albumKeys, storyMode } from './fables.js';
+import { EVENTS, OBSERVATIONS, pilotNumbers, albumKeys } from './fables.js';
 import { bedtimeMinutes } from './album.js';
 import { grandItems, grandList, grandSummary, GRAND_TEXT } from './grand.js';
 
@@ -124,51 +124,37 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     return sec;
   }
 
-  /** « Histoires »: the switch Fables / Paillette, each written fable (its state, its bedtime story, La Fontaine's text
-   * for the grown-ups, never played by itself, and the question to talk about) and what to watch for the go / no-go
-   * (counted on the first fable, the pilot). Fables still being written are listed as such. */
+  /** « Histoires »: the ten fables of the missions (their state), each fable's bedtime story, La Fontaine's text for
+   * the grown-ups (never played by itself) and the question to talk about. */
   function storiesTab(box) {
     const p = store.profile;
     const written = content.fables || [];
     const fable = written[0];
     if (!fable || !stories) { box.append(el('p', 'p-small', 'Pas de fable dans cette version.')); return; }
-    const mode = stories.mode(), states = stories.state();
+    const states = stories.state();
     const chapters = content.chapters?.length ? content.chapters : written;
     // round 2 (design r2 P3-14): three lines, the rest under « En savoir plus »
-    const intro = el('details', 'p-stories-more', `<summary>En savoir plus</summary><p class="p-small">Sur sa carte, elle voit les ${chapters.length} fables ; les sept étapes de lecture restent dans « Ses progrès › Son parcours ». Ce que votre enfant lit ne change pas : mêmes sons, mêmes mots, mêmes phrases ; seule l’histoire racontée change.</p>`);
+    const intro = el('details', 'p-stories-more', `<summary>En savoir plus</summary><p class="p-small">Sur sa carte, elle voit les ${chapters.length} fables ; les sept étapes de lecture restent dans « Ses progrès › Son parcours ».</p>`);
     box.append(el('h3', '', 'Les histoires des missions'),
       el('p', 'p-small', 'Les missions racontent dix fables de Jean de La Fontaine : une fable toutes les dix missions, un épisode par mission, et un album dans « Ma bibliothèque » à la fin de chaque fable.'), intro);
-    const sw = el('div', 'chips p-stories-switch'); sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', 'Histoires');
-    [['fables', 'Fables'], ['paillette', 'Paillette']].forEach(([id, label]) => {
-      const b = el('button', 'chip' + (mode === id ? ' on' : ''), label); b.type = 'button'; b.dataset.stories = id;
-      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(mode === id));
-      b.onclick = () => { if (mode !== id) { stories.setMode(id); line.textContent = 'D’accord : le jeu recommence avec ces histoires…'; } };
-      sw.append(b);
-    });
-    // UI F1 (alpha r1 bug 7): the state of ALL the fables, not the pilot's only
-    const waiting = states.filter(x => !x.active), shown = states.filter(x => x.active && !x.ready);
-    const title = id => written.find(f => f.id === id)?.title || id;
-    const line = el('p', 'p-small p-stories-state', mode === 'paillette'
-      ? 'Les missions racontent les histoires de Paillette, et sa carte montre les sept mondes.'
-      : !waiting.length ? (shown.length ? `Mode test : ${shown.length > 1 ? `${shown.length} fables sont montrées` : 'une fable est montrée'} avec leurs sous-titres (voix pas encore enregistrées).` : `Les missions racontent les ${states.length} fables.`)
-        : waiting.length === 1 ? `La fable « ${title(waiting[0].id)} » attend ses voix (${waiting[0].missing} enregistrement${waiting[0].missing > 1 ? 's' : ''}) : en attendant, ses missions racontent les histoires de Paillette.`
-          : `${waiting.length} fables attendent leurs voix : en attendant, leurs missions racontent les histoires de Paillette.`);
+    // UI F1 (alpha r1 bug 7): the state of ALL the fables; a fable whose voices are missing keeps its missions waiting
+    const waiting = states.filter(x => !x.ready);
+    const line = el('p', 'p-small p-stories-state', !waiting.length ? `Les missions racontent les ${states.length} fables.`
+      : /[?&](test|tout)\b/.test(location.search) ? `Mode test : ${waiting.length > 1 ? `${waiting.length} fables sont montrées` : 'une fable est montrée'} avec leurs sous-titres (voix pas encore enregistrées).`
+        : `${waiting.length > 1 ? `${waiting.length} fables attendent` : 'Une fable attend'} encore des voix : ses missions s’ouvriront dès qu’elles seront ajoutées au jeu.`);
     line.setAttribute('role', 'status');
-    box.append(el('p', 'p-set-label', 'Histoires :'), sw, line);
+    box.append(line);
     // UI F1 (alpha r1 bug 2): told once: a mission begun before the update now tells its fable
     if (p.toldResumed && !p.toldResumed.seen) {
       box.append(el('p', 'p-small p-stories-resumed', `Après la mise à jour, la mission ${p.toldResumed.day}, commencée avant, a repris avec l’épisode de la fable : ses lectures et ses réponses sont gardées.`));
       store.update(q => { if (q.toldResumed) q.toldResumed.seen = true; });
     }
-    if (p.current && written.some(f => p.current.session?.day >= f.days[0] && p.current.session?.day <= f.days[1])) box.append(el('p', 'p-small', 'Une mission commencée garde l’histoire avec laquelle elle a commencé.'));
-    // the ten fables: written (with its state) or still being written
     const byId = new Map(written.map(f => [f.id, f])), stOf = new Map(states.map(x => [x.id, x]));
     box.append(el('ol', 'p-list p-fable-list', chapters.map(c => {
-      const f = byId.get(c.id), x = stOf.get(c.id);
-      const state = !f ? 'à venir' : mode === 'paillette' ? 'écrite' : x?.active ? (x.ready ? 'racontée' : 'montrée en mode test') : `attend ${x?.missing || 0} voix`;
+      const x = stOf.get(c.id);
+      const state = !byId.has(c.id) ? 'à venir' : x?.ready ? 'racontée' : `attend ${x?.missing || 0} voix`;
       return `<li data-fable="${esc(c.id)}"><b>${esc(c.title)}</b> · missions ${c.days[0]}-${c.days[1]} · ${esc(state)}</li>`;
     }).join('')));
-    if (chapters.some(c => !byId.has(c.id))) box.append(el('p', 'p-small', 'Une fable « à venir » est en cours d’écriture : ses missions racontent les histoires de Paillette, et son album arrivera dans la bibliothèque.'));
 
     const testing = /[?&](test|tout)\b/.test(location.search);
     box.append(el('h3', '', 'Les albums et l’histoire du soir'),
@@ -239,12 +225,12 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const m = content.missions[next - 1];
     const box = el('section', 'p-pathmap');
     // round 2 (design r2 P3-14): in Fables mode the line names the fable she is in, the reading step comes below it
-    const ch = storyMode(store.profile) === 'fables' ? (content.chapters || []).find(c => c.days && next >= c.days[0] && next <= c.days[1]) : null;
+    const ch = (content.chapters || []).find(c => c.days && next >= c.days[0] && next <= c.days[1]) || null;
     box.append(el('h3', '', 'Son parcours'), ch
       ? el('p', 'p-week-line', `Mission ${next} / 100 · Fable ${ch.n} · ${esc(ch.title)}<br><small>étape de lecture ${cur.n} sur ${model.length} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}</small>`)
       : el('p', 'p-week-line', `Mission ${next} / 100 · Monde ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
     // Fables mode: her map shows the ten fables; the seven worlds are the reading milestones, here for the grown-ups
-    if (storyMode(store.profile) === 'fables' && content.chapters?.length) box.append(el('p', 'p-small p-path-milestones', `Sur sa carte, elle voit les ${content.chapters.length} fables de La Fontaine (dix missions chacune) ; ici, les sept étapes de lecture du parcours.`));
+    if (content.chapters?.length) box.append(el('p', 'p-small p-path-milestones', `Sur sa carte, elle voit les ${content.chapters.length} fables de La Fontaine (dix missions chacune) ; ici, les sept étapes de lecture du parcours.`));
     const rows = el('div', 'p-pathmap-rows');
     for (const w of model) {
       rows.append(el('div', 'p-pathmap-row', `<span>${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.green ? ' green' : ''}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}${s.status === 'done' ? (s.green ? ' · révisions faites' : ` · révisions ${s.revs} / 2`) : ''}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
@@ -261,8 +247,6 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       titles.append(d);
     }
     box.append(titles);
-    // the first curriculum's progress is not carried over (UX r5 plan, item 15)
-    box.append(el('p', 'p-small p-oldpath', 'L’ancien parcours de lecture a été remplacé par ces 100 missions : sa progression n’est pas reprise, le chemin commence à la mission 1 (les sons déjà vus à l’école se règlent dans Réglages).'));
     box.append(el('p', 'p-small', 'Les ateliers de révision s’ouvrent au fil des missions : ' + WORKSHOPS.map(w => `${w.title.toLowerCase()} ${w.after ? `après la mission ${w.after}` : 'dès le début'}`).join(', ') + '.'));
     return box;
   }
@@ -347,7 +331,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const del = el('button', 'p-next danger', 'Effacer la progression de cet enfant'); del.type = 'button';
     del.onclick = () => { if (confirm('Effacer toute la progression de cet enfant ? Une copie reste dans « Sauvegarde » sur cet appareil.')) { store.deleteProfile(p.id); onClose(); } };
     box.append(del);
-    box.append(el('p', 'p-small', 'Tout reste sur cet appareil : pas de compte, pas d’envoi de données. Les anciens jeux de Paillette et leur progression ne sont pas modifiés : <a href="index.html">ouvrir les anciens jeux</a>.'));
+    box.append(el('p', 'p-small', 'Tout reste sur cet appareil : pas de compte, pas d’envoi de données.'));
   }
 
   /** Offline: the worker, the voices of the missions to come, the storage protection, installing. */

@@ -24,9 +24,9 @@ const GUILLAUME = /^(parcours-mots-guillaume|phonemes-guillaume)\//;
 
 test('the lists: three headed groups, every list open from the start, enough items (words ≥ 30 a level, others ≥ 15)', () => {
   assert.deepEqual(data.groups.map(g => g.title), ['Les lettres', 'Les sons', 'Les mots']);
-  assert.deepEqual(data.lists.map(l => l.id), ['voyelles', 'consonnes', 'syllabes', 'nasales', 'muettes', 'mots-1', 'mots-2', 'mots-3']);
+  assert.deepEqual(data.lists.map(l => l.id), ['voyelles', 'consonnes', 'syllabes', 'nasales', 'muettes', 'mots-1', 'mots-2', 'mots-3', 'cachee']);
   for (const l of data.lists) {
-    assert.ok(l.items.length >= (l.id.startsWith('mots-') ? 30 : 15), `${l.id}: ${l.items.length} items`);
+    assert.ok(l.items.length >= (l.id.startsWith('mots-') || l.id === 'cachee' ? 30 : 15), `${l.id}: ${l.items.length} items`);
     assert.ok(!('after' in l) && !('unlock' in l), `${l.id} never waits for the path`);
   }
   assert.equal(data.session, 20, 'twenty questions a round, like the online phonics modes');
@@ -172,8 +172,10 @@ test('r2: rounds draw first what she can read at the mission she has reached, to
     // readable items first, then the top-ups (never a readable one after an unreadable one); the nasal round mixes its
     // three sounds instead, a sound she cannot read yet being a smaller share
     // (round 2: a top-up of the same letter as the one before it moves back a place or two: never twice in a row)
-    if (l.kind !== 'nasal') { const first = ok.indexOf(false); assert.ok(first < 0 || ok.slice(first).filter(Boolean).length <= 2, `${l.id} @${reached}: order`); }
-    const want = Math.min(s.steps.length, l.items.filter(it => readable(it, reached)).length);
+    // La lettre cachée: readable first inside each of its three parts (the page's levels come in their order)
+    if (l.kind !== 'nasal' && l.kind !== 'cachee') { const first = ok.indexOf(false); assert.ok(first < 0 || ok.slice(first).filter(Boolean).length <= 2, `${l.id} @${reached}: order`); }
+    // (La lettre cachée: a word once a round, whatever the letter hidden)
+    const want = Math.min(s.steps.length, new Set(l.items.filter(it => readable(it, reached)).map(it => (l.kind === 'cachee' ? it.t : it.id ?? it.t))).size);
     if (l.kind !== 'nasal') assert.ok(ok.filter(Boolean).length >= Math.min(want, Math.ceil(s.steps.length / 2)), `${l.id} @${reached}: too few readable`);
     else if (want >= 3) assert.ok(ok.filter(Boolean).length >= 6, `${l.id} @${reached}: too few readable`);
     s.steps.forEach((st, i) => {
@@ -185,12 +187,31 @@ test('r2: rounds draw first what she can read at the mission she has reached, to
   // h, k, z are never taught: never in a round while something else remains
   const c = buildTraining(data, 'consonnes', { seed: 3, reached: 60 });
   assert.ok(!sessionItems(c).some(id => /^[hkz]\//.test(id)));
-  // science's counts: at M30 nothing readable in Lettres muettes or Niveau 3 → « Bientôt »
+  // science's counts: at M30 nothing readable in Lettres muettes or Niveau 3 (owner, 6 Dec: still open, « listen and find »)
   assert.equal(listState(data, 'muettes', 30).ready, 0);
   assert.equal(listState(data, 'muettes', 30).soon, 53);
   assert.ok(listState(data, 'mots-3', 30).soon > 30);
   assert.equal(listState(data, 'voyelles', 30).soon, null);
   assert.equal(listState(data, 'muettes', Infinity).soon, null);
+});
+
+test('owner, 6 Dec: nothing is locked — every list plays a full round from the very first lesson, no padlock, no « Bientôt »', () => {
+  for (const l of data.lists) {
+    for (const reached of [0, 1, 5]) {
+      const s = buildTraining(data, l.id, { seed: 11 + reached, reached });
+      assert.equal(s?.steps.length, 20, `${l.id} @${reached}`);
+      for (const st of s.steps) assert.deepEqual(questionProblems(l, st), [], `${l.id} @${reached}`);
+    }
+  }
+  // without « Trouve le mot… » recorded a word round still plays: the word alone
+  const words = data.lists.find(l => l.kind === 'word');
+  const s = buildTraining(data, words.id, { seed: 4, usable: k => k !== data.mot });
+  assert.equal(s.steps.length, 20);
+  assert.ok(s.steps.every(st => !st.sound.includes(data.mot)));
+  const ui = readFileSync(new URL('../../js/parcours/training.js', import.meta.url), 'utf8').split('export function renderTrainingScreen')[1].split('\n}\n')[0];
+  assert.doesNotMatch(ui, /tr-lock|locked|Bientôt|tr-soon/);
+  const app = readFileSync(new URL('../../js/parcours/app.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /trainingLocked|trainingVoiced/);
 });
 
 test('r2: « Pour toi aujourd\'hui » follows her last missions', () => {
@@ -228,7 +249,7 @@ test('r2: no emoji newer than Unicode 13.1 in the lists (nid, roue are drawn)', 
 /* ---------- « La roue des trésors » (owner, 5 Dec): the online adventure ---------- */
 test('the new name everywhere the child or the parents see it', () => {
   assert.equal(TRAINING_NAME, 'La roue des trésors');
-  const html = readFileSync(new URL('../../parcours.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   assert.match(html, /id="btnTraining"[^>]*>.*<span>La roue des trésors<\/span>/);
   assert.match(html, /id="trainingTitle">La roue des trésors</);
   assert.ok(!/>Entraînement</.test(html), 'no « Entraînement » label left');
@@ -308,6 +329,35 @@ test('the round\'s own lines are Guillaume\'s, planned, captioned, optional (nev
   }
 });
 
+/* ---------- La lettre cachée (owner, 6 Dec: the standalone page becomes a list of the wheel) ---------- */
+test('La lettre cachée: twenty questions in the page\'s three levels, one word once, a model in the first part, letters that make no word', () => {
+  const l = listOf(data, 'cachee');
+  assert.equal(l.group, 'mots');
+  assert.deepEqual(data.cacheeParts.map(p => [p.level, p.name, p.n]), [[1, 'Je découvre', 6], [2, 'Je cherche', 7], [3, 'Je lis', 7]]);
+  for (const it of l.items) {
+    assert.equal(it.gap.replace('_', it.g), it.t, it.id);
+    assert.equal(it.foils.length, 2, it.id);
+    assert.ok(!it.foils.includes(it.g) && new Set(it.foils).size === 2, it.id);
+    assert.ok(it.pic, `${it.id}: a picture says which word it is`);
+    assert.equal(it.level === 1 ? it.at === 0 : it.level === 2 ? it.at === 1 : it.at >= 2, true, `${it.id}: level ${it.level}, letter ${it.at}`);
+  }
+  for (const reached of [0, 10, 40, Infinity]) for (const seed of SEEDS.slice(0, 40)) {
+    const s = buildTraining(data, 'cachee', { seed, reached });
+    assert.equal(s.steps.length, 20);
+    assert.deepEqual(s.steps.map(st => st.level), [...Array(6).fill(1), ...Array(7).fill(2), ...Array(7).fill(3)]);
+    assert.equal(new Set(s.steps.map(st => st.gap.replace('_', st.answer))).size, 20, 'a word once a round');
+    assert.ok(s.steps.every((st, i) => !!st.model === (i < 6)), 'the model only in « Je découvre »');
+    assert.ok(s.steps.every(st => st.fmt === 'F1' && st.q === 'cachee' && st.options.length === 3 && st.pic && st.reveal.length === 1));
+    for (const st of s.steps) assert.deepEqual(questionProblems(l, st), []);
+  }
+  // until « Il manque une lettre… » is recorded, the word alone; never a lock
+  const s = buildTraining(data, 'cachee', { seed: 5, usable: k => k !== 'PE:i:cachee', voiced: k => k !== 'PE:i:cachee' });
+  assert.equal(s.steps.length, 20);
+  assert.ok(s.steps.every(st => st.sound.length === 1 && st.sound[0] === st.reveal[0]));
+  // its rounds count in the parents' tracker like the other lists
+  assert.deepEqual(trainingTrack(data, s), { id: 'entrainement:cachee', info: { label: 'La roue des trésors · Mots · La lettre cachée', category: 'path' } });
+});
+
 /* ---------- round 2 (owner, 5 Dec): accurate sounds, a varied nasal round, « Trouve le mot, X », variety ---------- */
 const voicePlan = Object.fromEntries(read('./voice-plan.json').clips.map(c => [c.key, c.text]));
 const wordPlan = read('../../audio/parcours-mots-guillaume/plan.json');
@@ -326,6 +376,12 @@ test('round 2/3 audit: what she hears is what the right card shows, for every it
     for (const k of chain.filter(x => typeof x === 'string')) assert.ok(said(k) || /^P:robin:/.test(k), `${l.id} ${it.id ?? it.t}: ${k} has no text`);
     if (l.kind === 'word') { assert.equal(said(it.a).toLowerCase(), it.t.toLowerCase(), `${l.id}: the clip of « ${it.t} » says « ${said(it.a)} »`); continue; }
     if (l.kind === 'syllable') { assert.ok([`Où est le son, ${it.g} ?`, SYL_SAY[it.g]].includes(said(chain[0])), it.g); continue; }
+    if (l.kind === 'cachee') {
+      // « Il manque une lettre ! Écoute bien le mot… » (until recorded: nothing) + the word's own recording
+      assert.equal(said(chain.at(-1)).toLowerCase(), it.t.toLowerCase(), `${it.id}: the clip says « ${said(chain.at(-1))} »`);
+      if (chain.length > 1) assert.equal(said(chain[0]), 'Il manque une lettre ! Écoute bien le mot…');
+      continue;
+    }
     // « Comme dans… » + the example word, whose clip says that word, which holds the letter (or spelling) of the card
     assert.equal(said(chain.at(-1)).toLowerCase(), it.word, `${it.id}: example clip`);
     assert.equal(chain.at(-2), 'PE:i:comme');
@@ -475,7 +531,8 @@ test('round 2: variety of every list at M10, M30, M60, M100 and the test mode (2
       const groups = new Set(l.items.map(x => x.g ?? x.t)).size;
       // never more than twice, unless the list has fewer than ten targets (seven vowels: three times); the nasal round
       // has three sounds (a third each): « on », its only spelling, up to seven times, each time with another example
-      const cap = l.kind === 'nasal' ? 7 : Math.max(2, Math.ceil(20 / groups));
+      // La lettre cachée: the target is the word (once a round); a hidden letter may come three times
+      const cap = l.kind === 'nasal' ? 7 : l.kind === 'cachee' ? 3 : Math.max(2, Math.ceil(20 / groups));
       assert.ok(Math.max(...Object.values(c)) <= cap, `${l.id} @${reached}: ${JSON.stringify(c)}`);
       if (groups >= 10 && l.kind !== 'nasal') assert.ok(Object.keys(c).length >= 10, `${l.id} @${reached}: only ${Object.keys(c).length} targets`);
     }

@@ -11,11 +11,11 @@ sentences, dictations), the models, the listening games, the words of the day an
 the roles of the fable go to the names she already reads in 1-10 (Lili the hare, Lola the tortoise; Momo, Ali, Lara
 and Rémi watch the race), so the reading layer reviewed 10/10 does not change.
 
-    python3 tools/parcours/fables check 1                       # the generic fable rules, fast
-    PARCOURS_STORIES=fables python3 tools/parcours/validate.py   # every rule of validate.py on the fable layer
+    python3 tools/parcours/fables check 1      # the generic fable rules, fast
+    python3 tools/parcours/validate.py         # every rule of validate.py on the missions as told by the fables
 
-stories_v2.py calls fables.overlay() when PARCOURS_STORIES=fables; build_runtime.py writes `fables` into the content
-(the game swaps the layer behind the parents' switch « Histoires : Fables / Paillette », js/parcours/fables.js).
+stories_v2.py calls fables.overlay() at import; build_runtime.py writes `fables` into the content and puts each
+episode into its mission (the fables are the only told layer since 6 Dec 2026).
 
 Each narration is `story` + `coda`: the story is the album's told text and the bedtime story (one clip per episode),
 the coda is the Lumi of a new sound lighting a word of the page (missions with a new letter only). Paillette is a
