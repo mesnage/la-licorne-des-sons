@@ -36,7 +36,7 @@ const STONE={
 /* Crossings are painted as real little structures: planked footbridges with railings and lanterns,
  * stone and ice arches with parapets, chunky stepping stones with ripples, and rainbow cloud bridges.
  * Only path/ellipse/circle with flat fills, so the tile baker can draw them. */
-export function paintCrossings(route,{el,ground,front,groundY,habitat}){
+export function paintCrossings(route,{el,ground,front,groundY,habitat,paintWater=true,paintBridge=null}){
   const T=TONE[habitat]??TONE.meadow,ST=STONE[habitat]??STONE.prehistoric,icy=habitat==='ice';
   const r=n=>Math.round(n*10)/10;
   const fill=(g,d,color,o={})=>el('path',{d,fill:color,...o},g);
@@ -50,7 +50,7 @@ export function paintCrossings(route,{el,ground,front,groundY,habitat}){
     const curve=(off,x0=-h,x1=h,step=12)=>{const pts=[];for(let x=x0;x<x1;x+=step)pts.push([x,y(x)+off]);pts.push([x1,y(x1)+off]);return pts;};
     const d=pts=>pts.map(([x,yy],i)=>`${i?'L':'M'}${r(x)} ${r(yy)}`).join('');
     const band=(o1,o2,x0=-h,x1=h)=>d(curve(o1,x0,x1))+d(curve(o2,x0,x1).reverse()).replace('M','L')+'Z';
-    if(c.kind!=='cloud'){
+    if(paintWater&&c.kind!=='cloud'){
       // a stream wide enough to deserve its crossing, with banks, current lines and things growing in it
       const k=h/(c.kind==='steps'?78:92),X=x=>r((x-82)*k),river=`M${X(35)} ${base-290}Q${X(85)} ${base-70} ${X(32)} ${base+25}Q${X(-16)} ${base+160} ${X(88)} 1300L${X(204)} 1300Q${X(89)} ${base+140} ${X(131)} ${base+25}Q${X(181)} ${base-80} ${X(45)} ${base-290}Z`;
       fill(g,river,T.bank,{stroke:T.bank,'stroke-width':13,'stroke-linejoin':'round',opacity:.55});
@@ -98,6 +98,7 @@ export function paintCrossings(route,{el,ground,front,groundY,habitat}){
       for(let x=-h+24;x<h;x+=80)oval(fg,x-6,y(x)+NEAR-18,10,4,'#fff',{opacity:.9});
       continue;
     }
+    if(c.kind==='wood'&&paintBridge){paintBridge({back:g,front:fg,half:h,y,fill,line,oval});continue;}
     if(c.kind==='wood'){
       const W=WOOD;
       // shadow on the water, posts standing in the stream, cross-braces

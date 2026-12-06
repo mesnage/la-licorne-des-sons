@@ -27,7 +27,18 @@ const theme=PAINTED_WORLDS.find(t=>t.habitat===new URLSearchParams(location.sear
 const metrics={frames:0,slowFrames:0,workMs:0,maxWorkMs:0,paintMs:0,tiles:0,travelTiles:0};
 const perf=new URLSearchParams(location.search).has('perf');
 const habitat=theme.habitat,forest=habitat==='forest',jungle=habitat==='jungle',custom=HABITATS[habitat],indoor=habitat==='peluches';
+const promenade=jungle && new URLSearchParams(location.search).has('promenade');
 document.body.dataset.habitat=habitat;
+let jungleRenderer=null;
+if(jungle && new URLSearchParams(location.search).has('pixi')){
+  try {
+    const {createJungle}=await import('../pixi-jungle/jungle.js');
+    jungleRenderer=await createJungle(document.getElementById('view'),reduced);
+    document.body.classList.add('pixi-jungle');
+  } catch(error) {
+    console.warn('Le décor WebGL est indisponible. Chargement du monde peint.',error);
+  }
+}
 const sceneRaise=readingLayout?275:300;
 let layoutListener=null;
 const demo=!embedded&&location.hash==='#demo';
@@ -155,7 +166,7 @@ function cloud(g,x,y,s){const c=el('g',{transform:`translate(${x} ${y}) scale(${
   el('path',{d:'M-56 6Q-56-8-30-6H84Q104-6 102 8Q80 20 24 20Q-36 20-56 6Z',fill:W.cloud.fill},c);
   el('path',{d:'M-52 4Q24 22 100 4Q78 21 24 21Q-32 21-52 4Z',fill:speck(custom?.cloudShade??'#d9c9c0',4,.7),opacity:.9},c);
   el('ellipse',{cx:2,cy:-30,rx:20,ry:7,fill:'#fff',opacity:.55},c);return c;}
-const clouds=[];for(let i=0;i<(habitat==='moon'||indoor?0:8);i++){const sc=R(.9,1.8);clouds.push({g:cloud(scratch,0,0,sc),sc,x:i*310+R(-60,60),y:i%2?R(0,150):R(-600,-30),v:R(3,8)});}
+const clouds=[];for(let i=0;i<(habitat==='moon'||indoor||jungleRenderer?0:8);i++){const sc=R(.9,1.8);clouds.push({g:cloud(scratch,0,0,sc),sc,x:i*310+R(-60,60),y:i%2?R(0,150):R(-600,-30),v:R(3,8)});}
 
 function tree(g,x,y,s,kind=0,split){const t=el('g',{transform:`translate(${f1(x)} ${f1(y)}) scale(${f1(s*10)/10})`},g);
   const tk=split?sway(t,'-16,-92,16,6','still'):t;
@@ -215,6 +226,9 @@ function patch(g,x,y,rx,ry,w,op){el('path',{d:blob(x,y,rx,ry,9,.2),fill:speck(sh
 const scenery=createScenery({el,wa,W,blob,R,rnd,pick,smooth,f1,sway,wash,speck,dash,shadeHex,kind:habitat});
 const meadowOnly=habitat==='meadow',groveSpots=[];
 
+const midY=x=>415+48*Math.sin(x*.0048+1.2)+14*Math.sin(x*.011+2.4);
+const nearY=x=>495+38*Math.sin(x*.0052+3.3)+12*Math.sin(x*.012+6.6);
+if(!jungleRenderer){
 // sky washes (kept soft: baked at low resolution)
 for(let i=0;i<(indoor?0:26);i++)el('path',{d:blob(R(0,2400),i<16?R(-80,400):R(-700,-80),R(180,460),R(26,80),9,.2),fill:'#ffffff',opacity:f1(R(.08,.18))},Lsky);
 if(habitat!=='moon'&&!indoor){el('rect',{x:0,y:120,width:2400,height:330,fill:speck('#fffaf0',1,1.2),opacity:.7},Lsky);el('rect',{x:0,y:250,width:2400,height:200,fill:speck('#fffaf0',2,1.2),opacity:.7},Lsky);}
@@ -239,7 +253,7 @@ if(meadowOnly){for(let x=380;x<3200;x+=R(620,980))scenery.boat(Lsea,x,R(380,396)
   for(const [x,k] of [[980,.95],[2620,.8]]){el('path',{d:smooth([[x-46,392],[x-22,378],[x+8,372],[x+34,380],[x+50,392],[x,397]],true),...wa(W.isle,2,.2)},Lsea);scenery.lighthouse(Lsea,x+4,376,k);}}
 // mid hills
 await breathe();
-const midY=x=>415+48*Math.sin(x*.0048+1.2)+14*Math.sin(x*.011+2.4);
+
 el('path',{d:ridge(MIDW,midY),...wa(W.mid)},Lmid);fringe(Lmid,MIDW,midY,'#86a570',10,6);
 scenery.haze(Lmid,MIDW,midY,'#eef4dc',.2);scenery.shadeRidge(Lmid,MIDW,midY,W.mid.hex);
 for(let i=0;i<34;i++){const x=R(0,MIDW);patch(Lmid,x,midY(x)+R(40,110),R(60,140),R(14,30),pick([W.near,W.leafC]),.35);}
@@ -255,7 +269,7 @@ for(let x=240;x<MIDW;x+=760){const y=midY(x);
 }
 // near hills
 await breathe();
-const nearY=x=>495+38*Math.sin(x*.0052+3.3)+12*Math.sin(x*.012+6.6);
+
 el('path',{d:ridge(NEARW,nearY),...wa(W.near)},Lnear);fringe(Lnear,NEARW,nearY,'#6c8c50',11,8);
 scenery.haze(Lnear,NEARW,nearY,'#eef4dc',.08);scenery.shadeRidge(Lnear,NEARW,nearY,W.near.hex);
 for(let i=0;i<40;i++){const x=R(0,NEARW);patch(Lnear,x,nearY(x)+R(40,90),R(70,160),R(14,28),pick([W.meadow,W.leafB]),.35);}
@@ -294,6 +308,8 @@ await breathe();
    [()=>scenery.log(Lground,x,y,k*R(.7,.9)),()=>scenery.boulder(Lground,x,y,k*R(.6,.9),W.stone,'#7fa35c'),()=>scenery.grassClump(Lground,x,y,k*R(.8,1.1),['#4f7a3f','#6f9152','#8fb262'],pick(['#e59aa4','#fbf3e4','#e0ad4c'])),()=>{for(const dx of [-16,0,15])flower(Lground,x+dx,y+R(-4,4),k*R(.8,1.2),pick(['#fbf3e4','#fbf3e4','#f2c4bd']));},()=>mushroom(Lground,x,y,k*R(.9,1.3))][i%5]();}
  fringe(Lground,GW,meadowEdge,'#86a566',14,7);
  for(const [x,s] of groveSpots)scenery.castShadow(Lground,x+26,meadowEdge(x)+86,62*s,9*s);
+}
+
 }
 
 await breathe();
@@ -397,6 +413,7 @@ function makeUnicorn(){const g=el('g',{},actors),sh=el('ellipse',{cx:0,cy:3,rx:5
   el('circle',{cx:77,cy:-106,r:1.6,fill:'#b98f84'},head);
   return {g,sh,b,tail,head,ear,eye,hl,mouth,mane,legs:{farB,farF,nearB,nearF},x:X0,v:0,ph:0,hop:-1,tilt:0,blink:R(1,3),flick:R(2,5)};}
 const pal=makeDuck(),uni=makeUnicorn();
+jungleRenderer?.lightCast(el,svg,uni,pal);
 const sparks=el('g',{},Llive);
 /* Comic beats, tap reactions and the stop's lantern posts: a handful of flat nodes, all on the scene clock. */
 const MOUTH={smile:'M66-97Q72-92 78-97',open:'M64-98Q72-86 80-98Z',flat:'M67-95Q72-96 77-95',grin:'M64-98Q72-88 80-98',o:'M68.5-96a3.5 4 0 1 0 7 0a3.5 4 0 1 0-7 0Z',yawn:'M66-98a6 8 0 1 0 12 0a6 8 0 1 0-12 0Z'};
@@ -406,7 +423,10 @@ const beats=createBeats({el,stage:gagStage,uni,pal,anchor:anchorOf,burst:(x,y,n,
 const POST_DX=150,posts=[0,1].map(()=>createLanterns({el,parent:liveBehind,pole:W.trunk.hex,reduced,burst:(x,y,n)=>burst(x,y,n,['#ffd76a','#fff6c9','#e0ad4c'])}));
 let post=posts[0],postX=null,pokes=0;
 const placePost=p=>{if(p.x!==undefined)p.place(p.x,surfaceY(p.x)-pathWidth(p.x)*.72+2,.82*heroScale*travelScale(p.x));};
+if(promenade)castleLight.style.display='none';
 const Lfg=layer(1.38,wB,FW,480,750,{wind:1});
+const Ltop=layer(1.6,wB,0,0,0,{wind:1,noTiles:1,top:1});
+if(!jungleRenderer){
 {const fy=x=>702+16*Math.sin(x/190)+8*Math.sin(x/61);
  el('path',{d:ridge(FW,fy,40,3),...wa(W.fg)},Lfg);fringe(Lfg,FW,fy,'#3d5c38',12,12);
  for(let i=0;i<110;i++){const x=R(-150,FW);dabs(Lfg,x,fy(x)+R(26,70),40,10,2,'#6c8f58',.45);}
@@ -415,7 +435,6 @@ const Lfg=layer(1.38,wB,FW,480,750,{wind:1});
    k<.3?fern(Lfg,x,y,R(.9,1.35),pick([W.fg2,W.leafA])):k<.5?sprig(Lfg,x,y,R(1,1.5),pick([W.leafB,W.fg2])):k<.7?thrift(Lfg,x,y-4,R(1.5,2.1)):k<.8?rock(Lfg,x,y-8,R(1.4,2.2)):k<.9?mushroom(Lfg,x,y-10,R(1.3,1.9))
    :flower(Lfg,x,y-6,R(1.5,2.1),pick(['#e59aa4','#fbf3e4','#e0ad4c']));}}
 // overhanging branches frame the top of the page
-const Ltop=layer(1.6,wB,0,0,0,{wind:1,noTiles:1,top:1});
 for(let x=120;x<TWD;x+=R(620,1050)){const sc=R(1,1.5),dir=rnd()<.5?1:-1,h=el('g',{transform:`translate(${f1(x)} 0) scale(${f1(sc*10)/10})`},Ltop),c=sway(h,'-190,-12,190,190','sway top');
   el('path',{d:`M${-170*dir}-8Q${-60*dir} 30 ${40*dir} 70Q${90*dir} 96 ${130*dir} 92`,stroke:'#7a5c48','stroke-width':9,'stroke-linecap':'round',fill:'none'},c);
   el('path',{d:`M${-40*dir} 34Q${-10*dir} 80 ${-30*dir} 120`,stroke:'#7a5c48','stroke-width':5,'stroke-linecap':'round',fill:'none'},c);
@@ -429,10 +448,11 @@ const customScatter=custom&&paintHabitat(habitat,{el,wa,W,blob,R,pick,ridge,smoo
 // The same brush adds tufts, flower drifts, pebbles and depth haze to every world's clearing.
 const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder(Lground,x,y,k,W.stone,'#7fa35c'),()=>scenery.grassClump(Lground,x,y,k*1.1,[W.leafA.hex,W.meadowD.hex,W.leafC.hex],pick(['#e59aa4','#fbf3e4','#e0ad4c'])),()=>mushroom(Lground,x,y,k*1.3),()=>{for(const dx of [-18,0,17])flower(Lground,x+dx,y+R(-5,5),k*R(1,1.4),pick(['#fbf3e4','#f2c4bd','#e0ad4c']));},()=>thrift(Lground,x,y,k*1.2)][i%6]();
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
+}
 const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
-paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat});
+paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat,paintWater:!jungleRenderer,paintBridge:jungleRenderer?.paintBridge});
 const dusk=$('dusk');
-const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
+const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:jungleRenderer?.dressFork,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
 await breathe();
 /* ---------- baking ---------- */
 function applyT(ctx,tr){for(const m of tr.matchAll(/(translate|scale|rotate)\(([^)]*)\)/g)){const v=m[2].trim().split(/[\s,]+/).map(Number);
@@ -565,6 +585,7 @@ function windify(L){const out=[];for(const c of [...L.g.querySelectorAll('.sway,
 
 for(const L of layers){
   await breathe();
+  if(jungleRenderer && !L.slot && L.g!==Lground && L.g!==crossingFront)continue;
   if(L.mist){const m=document.createElement('div'),[top,h,o]=L.mist;if(!o)continue;m.style.cssText=`top:${top}px;height:${h}px;width:2600px;opacity:${o};background:linear-gradient(rgba(251,243,223,0),rgba(251,243,223,.55) 55%,rgba(251,243,223,0))`;const wrap=document.createElement('div');wrap.append(m);wA.append(wrap);reliefLayers.push({node:wrap,depth:L.depth,lift:L.lift});continue;}
   L.div=document.createElement('div');L.div.className='L';L.host.append(L.div);if(L.depth)reliefLayers.push({node:L.div,depth:L.depth,lift:L.lift||0});if(L.slot)continue;if(L.top)topDiv=L.div;
   const sprites=L.wind?windify(L):[];
@@ -577,6 +598,7 @@ for(const L of layers){
   if(!L.noTiles){L.tiles=new Map();L.tileBox=document.createElement('div');L.tileBox.className='T';L.div.append(L.tileBox);}
   if(L.g===Lground)castleCanvas=tile(L.div,castleS,CASTLE-60,groundY(CASTLE+210)-36-340,540,410,null);
 }
+if(promenade)castleCanvas.style.display='none';
 await breathe();
 for(const c of clouds){const wrap=el('g',{},scratch);wrap.append(c.g);c.n=tile(cloudS.div,wrap,-110*c.sc,-52*c.sc,280*c.sc,100*c.sc,null);c.n.style.left=c.n.style.top='0';c.n.style.willChange='transform';}
 
@@ -588,10 +610,12 @@ function sprite(build,ox=0,oy=0){const g=el('g',{},scratch);build(g);let b=null;
   for(const n of g.children)paint(ctx,n,null);g.remove();c.style.transformOrigin=`${f1(ox-x0)}px ${f1(oy-y0)}px`;return c;}
 const box=(host,...parts)=>{const d=document.createElement('div');d.className='A';d.append(...parts);host.append(d);return d;};
 await breathe();
-const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge,reduced});
+// Keep the jungle's wildlife on the near grassy bank as a phone rotates.
+const faunaEdge=jungleRenderer?x=>Math.max(meadowEdge(x),750-VH+stageLift+VH*.48):meadowEdge;
+const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge:faunaEdge,reduced,spacing:jungleRenderer?2.45:1,depthScale:jungleRenderer ? .68 : 1});
 const heroInfo={x:0,y:0,scale:1,moving:false};
 const animals=dt=>{heroInfo.x=uni.x;heroInfo.y=surfaceY(uni.x)+6;heroInfo.scale=heroScale*travelScale(uni.x);heroInfo.moving=uni.v>25;fauna.update(dt,cam,VW,heroInfo);};
-const cheerAnimals=()=>fauna.cheer();
+const cheerAnimals=()=>{fauna.cheer();jungleRenderer?.cheer();};
 if(fork)fork.setGuests(fauna.guests(fork.life));
 scratch.remove();fit();
 
@@ -636,7 +660,7 @@ function markJourney(keepPortal=false){
   document.body.dataset.crystals=String(journeyCount);
   if(keepPortal&&journeyCount>0&&journeyCount%10===0&&journeyCount<journeyTotal)return;
   journeyMarks.replaceChildren();portalFront.replaceChildren();
-  if(!embedded)return;
+  if(!embedded||promenade)return;
   if(journeyCount>=journeyTotal)return;
   const x=journey.positionAt(journeyCount+1),y=surfaceY(x)-100;
   if((journeyCount+1)%10===0&&journeyCount+1<journeyTotal){
@@ -675,13 +699,22 @@ function choose(i,stone){if(paused||state!=='ask'||i!==cur)return;const s=stops[
 function step(a,dt,target,max,snap){const want=Math.max(0,Math.min(max,(target-a.x)*2.4+14));a.v+=(want-a.v)*Math.min(1,dt*5);
   let dx=a.v*dt;if(a.x+dx>=target){dx=Math.max(0,target-a.x);if(snap||a.v<30)a.v=0;}
   a.x+=dx;a.ph+=dx/24;return Math.min(1,a.v/110);}
+const cameraLead=()=>promenade?Math.min(170,VW*.10):170;
+function paintValley(dt,question=false,velocity=0){
+  if(!jungleRenderer)return;
+  const progress=embedded?(uni.x-X0)/(GAP*journeyTotal):collected/STOPS;
+  const anchor=anchorOf('uni');
+  const horn={x:(anchor.x+anchor.dir*65*anchor.s-cam)*K,y:(anchor.y-176*anchor.s-stageLift+VH-750)*K};
+  jungleRenderer.draw({dt,horn,scroll:cam,unit:1/K,top:750-VH+stageLift,
+    progress:Math.max(0,Math.min(1,progress)),question,velocity});
+}
 let lastStepSide=0;
 let fN=0,fT=0,forkWait=0,forkTick=false;
 
 function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.min(.05,elapsed);last=now;const workStart=performance.now();
   if(paused){requestAnimationFrame(frame);return;}
   liveFrames++;
-  if(fork?.visible&&!journey.state().moving){forkWait+=dt;if(fork.state().decided||(forkTick=!forkTick)){fork.update(Math.min(.05,forkWait));forkWait=0;}layoutListener?.();requestAnimationFrame(frame);return;}
+  if(fork?.visible&&!journey.state().moving){paintValley(dt,true);forkWait+=dt;if(fork.state().decided||(forkTick=!forkTick)){fork.update(Math.min(.05,forkWait));forkWait=0;}layoutListener?.();requestAnimationFrame(frame);return;}
   for(const job of [...scheduled]){job.left-=dt;if(job.left<=0){scheduled.splice(scheduled.indexOf(job),1);job.fn();}}
   T+=reduced?0:dt;
   for(const [i,f] of fireflies.entries()){const x=((i+.5)/fireflies.length*VW+Math.sin(T*.35+f.phase)*30),y=750-VH+VH*(.25+(i%5)*.12)+Math.cos(T*.6+f.phase)*16;f.g.setAttribute('transform',`translate(${x} ${y})`);f.g.setAttribute('opacity',String(.4+.5*(.5+.5*Math.sin(T*1.2+f.phase))));}
@@ -700,10 +733,11 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   if(!embedded&&(state==='walk'||state==='arrive')&&uni.v===0&&Math.abs(goal-uni.x)<1)openQuestion();
   if(state==='finale'&&uni.v===0&&finaleT<0){finaleT=0;endEl.classList.add('on');chime();uni.hop=0;later(()=>pal.hop=0,200);}
   // camera
-  const focus=embedded?uni.x+170:state==='finale'?uni.x+170:(state==='cheer'||state==='ask')&&cur<STOPS?stops[cur].x+225:uni.x+225;
-  const tc=Math.max(0,focus-VW/2);cam=Math.abs(tc-cam)<.08?tc:cam+(tc-cam)*(1-Math.exp(-dt*4));
+  const focus=embedded?uni.x+cameraLead():state==='finale'?uni.x+170:(state==='cheer'||state==='ask')&&cur<STOPS?stops[cur].x+225:uni.x+225;
+  const tc=Math.max(0,focus-VW/2);cam=(jungleRenderer&&reduced)||Math.abs(tc-cam)<.08?tc:cam+(tc-cam)*(1-Math.exp(-dt*4));
   syncTiles(document.body.dataset.moving==='true'||state==='walk'||state==='finale'?0:1);
   for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}
+  paintValley(dt,false,w);
   animals(reduced?0:dt);
   Llive.setAttribute('transform',`translate(${(-cam).toFixed(2)} ${(-stageLift).toFixed(2)})`);
   for(const b of flock){b.x+=b.v*dt;b.p+=dt*5.2;if(b.x>cam*.15+VW+80)b.x=cam*.15-80;if(b.x<cam*.15-120)b.x=cam*.15+VW+60;b.n.style.transform=`translate3d(${b.x.toFixed(1)}px,${(b.y+Math.sin(b.p*.31)*7).toFixed(1)}px,0) scale(${b.s.toFixed(2)},${(b.s*(.35+.65*Math.abs(Math.sin(b.p)))).toFixed(3)})`;}
@@ -718,7 +752,12 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
    u.sh.setAttribute('rx',Math.max(22,54*(1+air/160)).toFixed(1));u.sh.setAttribute('opacity',Math.max(.06,.32*(1+air/90)).toFixed(3));
    const L=u.legs,rot=(leg,a)=>leg.l.setAttribute('transform',`rotate(${a.toFixed(2)} ${leg.x} -46)`);
    const tuck=hopY?18*Math.sin(Math.PI*u.hop):0;
-   rot(L.nearF,A*s-tuck);rot(L.farB,A*s*.9+tuck);rot(L.farF,-A*s-tuck*.6);rot(L.nearB,-A*s*.9+tuck*.6);
+   if(jungleRenderer && !reduced){
+     // Four-beat walk: the hind hoof leads the fore hoof on each side.
+     const swing=phase=>A*Math.sin(u.ph+phase);
+     rot(L.nearB,swing(0)+tuck);rot(L.nearF,swing(1.38)-tuck);
+     rot(L.farB,swing(Math.PI)+tuck*.6);rot(L.farF,swing(Math.PI+1.38)-tuck*.6);
+   }else{rot(L.nearF,A*s-tuck);rot(L.farB,A*s*.9+tuck);rot(L.farF,-A*s-tuck*.6);rot(L.nearB,-A*s*.9+tuck*.6);}
    u.tilt=Math.max(0,u.tilt-dt*1.3);const tl=Math.sin(u.tilt*Math.PI)*-13;
    u.head.setAttribute('transform',`rotate(${(Math.sin(u.ph*2)*2.2*w+Math.sin(T*1.1)*1.6*(1-w)+tl-(hopY?6*Math.sin(Math.PI*u.hop):0)+(M.head||0)).toFixed(2)} 24 -72)`);
    u.tail.setAttribute('transform',`rotate(${(Math.sin(T*2.1)*7+s*9*w+(hopY?-18*Math.sin(Math.PI*u.hop):0)+(M.tail||0)).toFixed(2)} -40 -74)`);
@@ -741,7 +780,7 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   // particles
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=1-p.t/p.life;
     if(k<=0){p.c.remove();parts.splice(i,1);continue;}p.c.setAttribute('cx',p.x.toFixed(1));p.c.setAttribute('cy',p.y.toFixed(1));p.c.setAttribute('opacity',k.toFixed(2));}
-  if(finaleT>=0){finaleT+=dt;window.__glow.setAttribute('r',(22+Math.sin(finaleT*2.4)*6+Math.min(40,finaleT*30)).toFixed(1));window.__glow.setAttribute('opacity',.7);
+  if(finaleT>=0&&!promenade){finaleT+=dt;window.__glow.setAttribute('r',(22+Math.sin(finaleT*2.4)*6+Math.min(40,finaleT*30)).toFixed(1));window.__glow.setAttribute('opacity',.7);
     if(!reduced&&Math.random()<dt*9)burst(castleX+210+R(-150,150),groundY(castleX+210)-R(120,340),1,['#e0ad4c','#fbf3e4','#e59aa4']);}
   fork?.update(dt);
   layoutListener?.();
@@ -764,7 +803,7 @@ if(new URLSearchParams(location.search).has('debug'))window.__meadow={
 };
 uni.x=X0-260;pal.x=X0-400;cam=0;
 if(embedded){
-  onFit=()=>{fork.resize();posts.forEach(placePost);};
+  onFit=()=>{fork.resize();posts.forEach(placePost);paintValley(0,fork.visible);};
   const cancel=()=>{prepareVersion++;pinnedRange=null;journey.cancel();document.body.dataset.moving='false';uni.v=0;backwards=false;scheduled.length=0;};
   started=true;paused=false;state='external';$('start').hidden=true;uni.x=X0;pal.x=X0-128;
   window.meadowScene={
@@ -800,7 +839,7 @@ if(embedded){
     },
     /** A comic beat from gags.js; false under reduced motion (the host then only plays a giggle). */
     gag(id){return beats.start(id);},
-    reset(total,count=0,lazy=false){cancel();beats.clear();for(const p of posts)p.setup(0);postX=null;fork.lanterns(0,0);journey.reset(total,count);journeyTotal=journey.state().total;journeyCount=journey.state().count;uni.x=journey.state().x;castleX=journey.positionAt(journeyTotal);castleCanvas.style.transform=`translate(${castleX-CASTLE}px,${groundY(castleX+210)-groundY(CASTLE+210)}px)`;castleLight.setAttribute('transform',`translate(${castleX+210} ${groundY(castleX+210)-36})`);pal.x=uni.x-146;cam=Math.max(0,uni.x+170-VW/2);finaleT=count===total?0:-1;uni.hop=pal.hop=-1;uni.tilt=0;markJourney();if(lazy)hurry=true;const jobs=syncTiles(99,cam,!lazy);if(!jobs.length)hurry=false;for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);return lazy?Promise.all(jobs):undefined;},
+    reset(total,count=0,lazy=false){cancel();beats.clear();for(const p of posts)p.setup(0);postX=null;fork.lanterns(0,0);journey.reset(total,count);journeyTotal=journey.state().total;journeyCount=journey.state().count;uni.x=journey.state().x;castleX=journey.positionAt(journeyTotal);castleCanvas.style.transform=`translate(${castleX-CASTLE}px,${groundY(castleX+210)-groundY(CASTLE+210)}px)`;castleLight.setAttribute('transform',`translate(${castleX+210} ${groundY(castleX+210)-36})`);pal.x=uni.x-146;cam=Math.max(0,uni.x+cameraLead()-VW/2);finaleT=count===total?0:-1;uni.hop=pal.hop=-1;uni.tilt=0;markJourney();if(lazy)hurry=true;const jobs=syncTiles(99,cam,!lazy);if(!jobs.length)hurry=false;for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);return lazy?Promise.all(jobs):undefined;},
     async moveTo(count,options={}){cancel();const version=prepareVersion;finaleT=-1;await preparePath(journey.positionAt(count),true);if(destroyed||version!==prepareVersion)return false;const arrived=await journey.moveTo(count,options);if(version===prepareVersion)pinnedRange=null;return arrived;},
     cancel,
     releaseScenery,
@@ -810,12 +849,13 @@ if(embedded){
     clock(){return liveFrames;},
     setPaused(value){setPaused(value);},
     react(emotion){if(emotion==='proud'){uni.hop=reduced?-1:0;pal.hop=reduced?-1:0;cheerAnimals();}else uni.tilt=1;},
-    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
+    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:jungleRenderer?'pixijs-8':'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
       lanterns:{total:post.total,lit:post.lit,shown:post.shown,fork:fork.lanternState()},beats:beats.state(),liveNodes:svg.querySelectorAll('*').length,forkNodes:document.querySelectorAll('#fork svg *').length};},
-    destroy(){cancel();releaseScenery();for(const c of document.querySelectorAll('canvas'))releaseCanvas(c);destroyed=true;layoutListener=null;fork.destroy();for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();fauna.destroy();hush();}
+    destroy(){cancel();jungleRenderer?.destroy();jungleRenderer=null;releaseScenery();for(const c of document.querySelectorAll('canvas'))releaseCanvas(c);destroyed=true;layoutListener=null;fork.destroy();for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();fauna.destroy();hush();}
   };
 }
 
+if(jungleRenderer)window.addEventListener('pagehide',event=>{if(!event.persisted){jungleRenderer?.destroy();jungleRenderer=null;}});
 await breathe();
 syncTiles(99);
 sceneReady(window.meadowScene||null);

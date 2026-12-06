@@ -88,6 +88,7 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
     });
     loading=promise;
     candidate.src=new window.URL('../../scene.html?scene&v=roue-2&habitat='+next.habitat+(parent.id==='pilotWorld'?'&reading':'')+(parent.ownerDocument?.location?.search.includes('perf')?'&perf':''),import.meta.url).href;
+    if(next.habitat==='jungle' && /(?:^|[?&])pixi(?:[=&]|$)/.test(parent.ownerDocument?.location?.search??''))candidate.src+='&pixi';
     parent.append(candidate);
     return promise;
   }

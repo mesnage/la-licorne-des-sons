@@ -14,6 +14,17 @@ Jeu de lecture en français pour les enfants de 4 à 7 ans. Une seule applicatio
 Toutes les voix sont enregistrées (voix de Guillaume) : jamais de synthèse vocale de l’appareil. Tout reste sur
 l’appareil, sans compte. Site 100 % statique, sans étape de compilation, installable (hors connexion).
 
+## Expérience PixiJS 8 · La jungle des cascades
+
+![Paillette traverse le pont, suivie de Momo, devant les cascades peintes.](docs/pixi-jungle.webp)
+
+Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [la promenade dans la jungle](http://localhost:8080/pixi-jungle.html).
+Trois haltes conduisent Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière. On peut toucher les personnages, mettre la promenade en pause et la recommencer.
+
+Pour jouer une vraie manche, ouvrir [le jeu avec le décor expérimental](http://localhost:8080/index.html?pixi), choisir **La roue des trésors**, puis sélectionner **La jungle des cascades** dans le sélecteur de mondes. Le jeu ordinaire reste accessible à `index.html`.
+
+La peinture panoramique de la jungle fournit les couleurs et les coups de pinceau des falaises, des nuages et de leurs reflets. PixiJS 8.14.3 anime le paysage avec WebGL, des feuillages à plusieurs profondeurs, des morphos et du pollen. Les ponts suivent le relief du parcours. Les personnages articulés et les portes conservent leurs interactions. Le moteur et ses textures sont servis localement à la demande. Si leur chargement échoue, le jeu utilise le décor peint habituel.
+
 ## Jouer sur son ordinateur
 
 ```bash

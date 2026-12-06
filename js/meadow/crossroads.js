@@ -10,7 +10,7 @@ import { reactionFor } from './gags.js?v=monde-21';
 const NS='http://www.w3.org/2000/svg';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>v*v*(3-2*v),r1=n=>Math.round(n*10)/10;
 
-export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=false,R=(a,b)=>a+Math.random()*(b-a),speck=()=>'none',shadeHex=h=>h}){
+export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,shade='#2f4636',reduced=false,R=(a,b)=>a+Math.random()*(b-a),speck=()=>'none',shadeHex=h=>h}){
   const style=STYLE[habitat]??'stone',crown=CROWN[style],spread=SPREAD[style];
   const el=(tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.append(n);return n;};
   const root=document.createElement('div');root.id='fork';root.setAttribute('aria-hidden','true');
@@ -206,7 +206,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     if(!count)return;
     const m=geom=measure(),{w,h,tall,n,dw,dh,xs,base,hx,hy,hs}=m,k0=dw/118;
     svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.background=sky();root.style.background='';
-    const horizon=base-dh*.34,far=el('g',{},svg),ground=el('g',{},svg),paths=el('g',{},svg),deco=el('g',{},svg);
+    const horizon=base-dh*.34,far=el('g',{class:'fork-distance'},svg),ground=el('g',{class:'fork-ground'},svg),paths=el('g',{},svg),deco=el('g',{},svg);
     // distant hills
     const hill=(y0,amp,ph,wsh,g=far)=>{let d=`M-20 ${h+20}L-20 ${r1(y0)}`;for(let x=-20;x<=w+20;x+=20)d+=`L${x} ${r1(y0-amp*Math.sin(x/w*Math.PI*1.3+ph)-amp*.3*Math.sin(x/37+ph))}`;return P(g,d+`L${w+20} ${h+20}Z`,wsh);};
     
@@ -285,6 +285,7 @@ export function createCrossroads({view,W,wa,habitat,sky,shade='#2f4636',reduced=
     const live=el('g',{},svg);
     duck=makeDuck(live);duck.x=hx+(tall?hs*104:-hs*96);duck.y=hy-hs*4;duck.s=hs*.92;
     hero=makeHero(live);hero.x=hx;hero.y=hy;hero.s=hs;hero.walk=0;hero.cheer=0;hero.no=0;hero.react=null;duck.sit=0;
+    finishArt?.({el,svg,paths,deco,doors,live});
     // lantern post at the side of the clearing, clear of the doors, the friends and the question panel
     {const py=m.bottom-12,ps=clamp(Math.min(dh/180,(py-base-14)/205),.42,1.1),px=w-24*ps-Math.max(6,w*.025);
      post=createLanterns({el,parent:live,pole:W.trunk?.hex??'#8a6a52',reduced,burst:(x,y,k)=>burst(x,y,k)});post.setup(lamp.total,lamp.lit);post.place(px,py,ps);}

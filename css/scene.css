@@ -102,3 +102,9 @@
 
 /* Performance pass 19: full-screen blend layers cost fill-rate every frame for very little picture. */
 #grain,#vig,#skyp,#dusk{display:none!important}
+
+/* The experiment shares the scene clock, character rigs and accessible road signs. */
+.pixi-jungle #worldA > div:first-child,
+.pixi-jungle #fork .fork-distance,.pixi-jungle #fork .fork-ground { display:none }
+.pixi-jungle #fork svg { background:transparent!important }
+#view > .pixi-valley { width:100%;height:100%;pointer-events:none }

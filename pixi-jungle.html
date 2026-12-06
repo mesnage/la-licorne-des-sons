@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c37">
+  <title>La jungle des cascades · La Licorne des Sons</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="css/pixi-jungle.css">
+</head>
+<body>
+  <main>
+    <iframe id="jungle" title="Paillette et Momo dans la jungle des cascades"></iframe>
+    <header>
+      <a href="index.html?pixi" aria-label="Ouvrir le jeu de lecture">La Licorne des Sons</a>
+      <button id="still" aria-pressed="false" disabled>Pause</button>
+    </header>
+    <footer>
+      <div>
+        <p>La jungle des cascades</p>
+        <h1 id="chapter" aria-live="polite">La clairière du matin</h1>
+        <div id="trail" aria-label="Première halte sur trois"><i></i><i></i><i></i></div>
+      </div>
+      <button id="walk" disabled>Vers la rivière <span aria-hidden="true">→</span></button>
+    </footer>
+    <p id="status" role="status">La jungle s’éveille…</p>
+  </main>
+  <script type="module" src="js/pixi-jungle/explore.js"></script>
+</body>
+</html>

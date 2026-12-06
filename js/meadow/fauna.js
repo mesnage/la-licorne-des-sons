@@ -48,7 +48,7 @@ const SPEC={
   gibbon:{kit:'sitter',ape:1},meerkat:{kit:'sitter'},
   parasaurolophus:{kit:'biped',L:92,H:46,leg:40,crest:1},tyrannosaurus:{kit:'biped',L:104,H:54,leg:46,rex:1}
 };
-export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pathWidth,meadowEdge,shadow:shadowColor='#2f4636',reduced=false}){
+export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pathWidth,meadowEdge,shadow:shadowColor='#2f4636',reduced=false,spacing=1,depthScale=1}){
   const species=FAUNA[habitat]??FAUNA.meadow,washes=new Map();
   const tint=(hex,k=1)=>{const key=hex+k;if(!washes.has(key))washes.set(key,wash(k===1?hex:shadeHex(hex,k),{amp:.014,grain:.016}));return washes.get(key);};
   /* ---- drawing helpers ---- */
@@ -400,7 +400,7 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
   for(let i=0;i<5;i++){
     const actor=rig(species[i],i),previous=actors[i-1],[size,pace]=TEMPER[i];
     actor.size=size;actor.pace=pace;actor.reach*=size;actor.mode=modeOf(actor);
-    span+=Math.max(230,((previous?.reach??90)+actor.reach)*.5+185);
+    span+=spacing*Math.max(230,((previous?.reach??90)+actor.reach)*.5+185);
     actor.base=span;actors.push(actor);
   }
   for(let i=0;i<5;i++){
@@ -480,7 +480,7 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
         // tapped: turn round for a moment (an instant flip, like every turn here)
         if(actor.turn>0){actor.turn=Math.max(0,actor.turn-dt);if(!reduced)p.facing*=-1;}
         const party=celebration>0?Math.sin(Math.min(1,Math.max(0,(1-celebration)-index*.035)/.6)*Math.PI):0;cheer=Math.max(cheer,party);
-        const k=s.size*depth*actor.boost*actor.size;root.style.transform=`translate3d(${x.toFixed(2)}px,${foot.toFixed(2)}px,0) scale(${(p.facing*k).toFixed(3)},${k.toFixed(3)})`;
+        const k=s.size*depth*actor.boost*actor.size*depthScale;root.style.transform=`translate3d(${x.toFixed(2)}px,${foot.toFixed(2)}px,0) scale(${(p.facing*k).toFixed(3)},${k.toFixed(3)})`;
         lift+=cheer*(p.flying?10:15);
         air.style.transform=`translate(0,${(-lift).toFixed(2)}px) rotate(${p.roll.toFixed(2)}deg) scale(${(1-p.squash*.6).toFixed(3)},${(1+p.squash).toFixed(3)})`;
         shadow.style.opacity=Math.max(.2,1-lift/110).toFixed(2);
