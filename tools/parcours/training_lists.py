@@ -39,25 +39,31 @@ ROUE_LINES = {
 
 # ---------- Lettres ----------
 # vowel -> (sound family = phoneme of segment.PH, example words). The vowel is said as its sound (CLAUDE.md rule 2).
+# Round 3 (owner, 6 Dec; training_audit.py): example words heard as another word by the speech check AND whose target
+# vowel the acoustics did not find are replaced (lit « littéralement » -> radis, flèche « Flesh » -> left out), and a few
+# that the speech check heard wrongly where a clean recording of another word exists (nid « L'Ici » -> tapis, plume
+# « Trun » -> tortue; consonants: cadeau « Cadou » -> crabe, gorille « Gory » -> garçon, nid -> neige, poule « Toul »
+# -> pirate, roi « Au revoir » -> rose, quille « Kia » left out). Others the speech check misheard stay, for a listen
+# (AUDIT.md lists them).
 VOWELS = {
     'a': ('a', ['avion', 'arbre', 'canard']),
     # science r2 6.2-5: an « e » that does not drop in speech (after two consonants, or opening the word), not ch'val /
     # m'lon (grenouille has a, o, u, i all taken by its own letters: no second wrong door could be shown)
     'e': ('@', ['brebis', 'crevette', 'requin']),
-    'i': ('i', ['lit', 'tigre', 'nid']),
+    'i': ('i', ['radis', 'tigre', 'tapis']),
     'o': ('o', ['moto', 'robot', 'domino']),
-    'u': ('y', ['lune', 'plume', 'mur']),
+    'u': ('y', ['lune', 'tortue', 'mur']),
     'é': ('e', ['bébé', 'café', 'vélo']),
-    'è': ('E', ['chèvre', 'rivière', 'flèche']),
+    'è': ('E', ['chèvre', 'rivière']),
 }
 # consonant -> (sound family, example words). Said by its NAME (« Trouve la lettre, B ! »: bé), except where the name
 # and the example word disagree (science / teacher r2: C « sé » + canard, G « jé » + gâteau, H + hibou): see SOUND_SAID.
 CONSONANTS = {
-    'b': ('b', ['bateau', 'ballon']), 'c': ('k', ['canard', 'cadeau']), 'd': ('d', ['dragon', 'dé']),
-    'f': ('f', ['fusée', 'fraise']), 'g': ('g', ['gâteau', 'gorille']), 'h': ('h', ['hibou']),
+    'b': ('b', ['bateau', 'ballon']), 'c': ('k', ['canard', 'crabe']), 'd': ('d', ['dragon', 'dé']),
+    'f': ('f', ['fusée', 'fraise']), 'g': ('g', ['gâteau', 'garçon']), 'h': ('h', ['hibou']),
     'j': ('Z', ['jardin', 'jus']), 'k': ('k', ['kangourou']), 'l': ('l', ['lune', 'lapin']),
-    'm': ('m', ['moto', 'maison']), 'n': ('n', ['nid', 'nuage']), 'p': ('p', ['pomme', 'poule']),
-    'q': ('k', ['quatre', 'quille']), 'r': ('R', ['robot', 'roi']), 's': ('s', ['sac', 'savon']),
+    'm': ('m', ['moto', 'maison']), 'n': ('n', ['neige', 'nuage']), 'p': ('p', ['pomme', 'pirate']),
+    'q': ('k', ['quatre']), 'r': ('R', ['robot', 'rose']), 's': ('s', ['sac', 'savon']),
     't': ('t', ['tortue', 'tomate']), 'v': ('v', ['vache', 'vélo']), 'z': ('z', ['zèbre', 'zéro']),
 }
 
@@ -73,6 +79,14 @@ SYL_CONSONANTS = {'b': 'b', 'd': 'd', 'f': 'f', 'l': 'l', 'm': 'm', 'n': 'n', 'p
 SYL_VOWELS = {'a': 'a', 'i': 'i', 'o': 'o', 'u': 'y'}
 # soft c / g are another lesson; z only with a and o (« zi », « zu » are rare in a child's words)
 SYL_SKIP = {'ci', 'gi', 'zi', 'zu'}
+# Round 3 (owner, 6 Dec; acoustic audit + the Mac's speech check): syllables whose « Où est le son, x ? » take is
+# another sound. They get a new line (key 'PE:S2:' + syllable) whose text makes the voice say the plain syllable, and
+# wait for it (the old take is never played again):
+#   to  heard « deux », its vowel nearer [ø]/[y] than [o]  -> « tôt » (said [to])
+#   no  heard « non », its vowel nearer [ɔ̃]                 -> « nos » (said [no])
+#   gu  heard « songue » (no pause, vowel nearer [ø])       -> a longer pause before it
+#   chi heard « ti »                                         -> a longer pause before it
+SYL_SAY = {'to': 'Où est le son… tôt ?', 'no': 'Où est le son… nos ?', 'gu': 'Où est le son… gu ?', 'chi': 'Où est le son… chi ?'}
 
 # ---------- Lettres muettes: the last letter is written, not heard ----------
 SILENT = ['chat', 'rat', 'lit', 'nid', 'riz', 'nez', 'pied', 'lait', 'loup', 'souris', 'tapis', 'radis', 'robot',
@@ -83,39 +97,51 @@ MANUAL_PH = {'pied': 'p j e', 'riz': 'R i'}
 
 # ---------- Voyelles nasales: grapheme -> (family, example words with no other nasal) ----------
 # on | an = en | in = ain = ein = un (the main game's families: two spellings of one sound never meet on the doors)
-# Owner, 5 Dec (« roue » round 2): the same ein/un sound kept coming back, and some lines did not match the card. A
-# round now balances the three sounds (on, an, in), draws a spelling inside its sound by its weight (`NASAL_WEIGHT`:
-# the common on, an, en, in; ain rarely; ein and un very rarely) and mixes three questions (training.js buildNasal).
+# Owner, 5 Dec (« roue » round 2): the same ein/un sound kept coming back. A round balances the three sounds (on, an,
+# in) and draws a spelling inside its sound by its weight (`NASAL_WEIGHT`: the common on, an, en, in; ain rarely; ein
+# and un very rarely). Owner, 6 Dec (round 3): « some entire words when we are looking only for sounds »: the list asks
+# only « Cherche bien le son… » with three spellings on the doors; the example word is only heard (« Comme dans… »).
 # Examples left out (their recording was heard with another vowel by the speech check and sounds closer to another
-# nasal: re-listen before using them): ange (« Onge »), parfum (RW:parfum « Parfait »).
+# nasal: re-listen before using them): ange (« Onge »), parfum (RW:parfum « Parfait »); round 3: pain (100 ms of [n]
+# after its vowel, nearer [e] than [ɛ̃]: « paine »?). Round 3 added danse (« an » like in « dans »), grand, éléphant
+# (the « an » sound fills a third of a round while « en » waits for its spelled line) and demain (heard right).
 NASALS = {
     'on': ('on', ['mouton', 'ballon', 'bonbon', 'cochon', 'citron', 'savon', 'violon', 'melon', 'dragon']),
-    'an': ('an', ['panda', 'gant', 'orange']),
+    'an': ('an', ['panda', 'gant', 'orange', 'danse', 'grand', 'éléphant']),
     'en': ('an', ['dent', 'vent', 'tente', 'serpent', 'ventre']),
     'in': ('in', ['lapin', 'sapin', 'raisin', 'jardin', 'patin', 'lutin', 'moulin']),
-    'ain': ('in', ['pain', 'main', 'train', 'bain']),
+    'ain': ('in', ['main', 'train', 'bain', 'demain']),
     'ein': ('in', ['ceinture', 'peinture', 'plein']),
     'un': ('in', ['lundi', 'brun']),
 }
 # a spelling's weight inside its sound (each sound weighs the same in a round): common spellings first
 NASAL_WEIGHT = {'on': 1, 'an': 0.6, 'en': 0.4, 'in': 0.62, 'ain': 0.24, 'ein': 0.07, 'un': 0.07}
-# what the sentence says for each spelling (« Cherche bien le son, an ! »: CLAUDE.md, « Trouve le son, an » renders
-# badly). The card shows exactly what is said: a second spelling of a sound is spelled out (CLAUDE.md rule 2: complex
-# graphemes are spelled), never « le son, an » for an « en » card. Key = 'PE:N:' + key.
-NASAL_LINE = {
-    'on': ('on', 'Cherche bien le son, on !'),
-    'an': ('an', 'Cherche bien le son, an !'),
-    'en': ('en', 'Cherche bien le son, an, écrit, e, n !'),
-    'in': ('in', 'Cherche bien le son, in !'),
-    'ain': ('ain', 'Cherche bien le son, in, écrit, a, i, n !'),
-    'ein': ('ein', 'Cherche bien le son, in, écrit, e, i, n !'),
-    'un': ('un', 'Cherche bien le son, un !'),
+# Owner, 6 Dec (round 3): « the nasal vowel an is pronounced "ane"; it should be an like in "dans" ». The acoustic audit
+# (tools/parcours/sound_check.py, training_audit.py) confirmed it: in « Cherche bien le son, an ! » the sound after the
+# comma ends in 160 ms of [n] (« ane »), and « an » inside « …le son, an, écrit, e, n ! » is nearer [ɛ̃] than [ɑ̃]. An
+# isolated nasal vowel is therefore never left to the text-to-speech any more: every « Cherche bien le son » question
+# plays the owner's APPROVED phoneme recording (audio/phonemes-guillaume, listened 1–2 Dec) after a carrier line, then
+# « Comme dans… » + the example word. A second spelling of a sound is spelled after it (CLAUDE.md rule 2).
+#   spelling -> (approved phoneme key, spelled line key or None)
+NASAL_SAY = {
+    'on': ('P:robin:on', None), 'an': ('P:robin:an', None), 'in': ('P:robin:in', None), 'un': ('P:robin:un', None),
+    'en': ('P:robin:an', 'en'), 'ain': ('P:robin:in', 'ain'), 'ein': ('P:robin:in', 'ein'),
 }
-# « Où entends-tu le son, on ? »: three pictures, one word per sound (key 'PE:N:ou-' + sound)
-NASAL_HEAR = {'on': 'Où entends-tu le son, on ?', 'an': 'Où entends-tu le son, an ?', 'in': 'Où entends-tu le son, in ?'}
-# a round of twenty (with the three kinds of question, or two until the « Où entends-tu » lines are recorded)
-NASAL_MIX = {'son': 9, 'mot': 6, 'entends': 5}
-
+# the spelled part, said after the approved sound (key 'PE:N:ecrit-' + spelling)
+NASAL_SPELL = {'en': 'écrit, e, n !', 'ain': 'écrit, a, i, n !', 'ein': 'écrit, e, i, n !'}
+# The round-2 lines that are still recorded and that the acoustic audit heard right are played until the new carrier is
+# recorded (« fallback »); the others are never played again: PE:N:an (« ane »), PE:N:on (half [o]), PE:N:en (« an »
+# nearer [ɛ̃]), PE:N:ein (« in » nearer [i]), PE:N:ou-an (« ane »). Key = 'PE:N:' + spelling.
+NASAL_LINE_OK = {'in': 'Cherche bien le son, in !', 'un': 'Cherche bien le son, un !', 'ain': 'Cherche bien le son, in, écrit, a, i, n !'}
+# the carrier lines that come before an approved phoneme (new clips, key 'PE:i:' + name). Until they are recorded the
+# parcours' own F1 instruction (« Écoute bien ce son. Où est-il écrit ? Touche-le ! », recorded) carries the phoneme,
+# as for C and G.
+CARRIER = {'cherche': 'Cherche bien le son…', 'lettre': 'Trouve la lettre…'}
+# vowels said with the owner's approved phoneme instead of their « Trouve la lettre, x ! » line (the audit did not hear
+# the line's vowel as the sound: « e » nearer [o]/[u] than [ə])
+VOWEL_APPROVED = {'e': 'P:robin:schwa'}
+# the approved phoneme of each vowel (sound_check.py compares the lines with them)
+VOWEL_PHONEME = {'a': 'a', 'e': 'schwa', 'i': 'i', 'o': 'o', 'u': 'u', 'é': 'e', 'è': 'e-open'}
 # segment.py cannot read these two: the mission from which they count as readable (like « nez », ez_final)
 MANUAL_DAY = {'pied': 82, 'riz': 82}
 

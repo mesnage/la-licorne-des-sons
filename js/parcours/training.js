@@ -16,6 +16,12 @@
  * A round never changes the path: no mastery evidence, no mission, revision, stone or chest; its answers go to the
  * parents' tracker under « entrainement:<list> » only (the id kept from the first name, so earlier counts stay).
  *
+ * Owner, 6 Dec (round 3): « some entire words when we are looking only for sounds; the nasal vowel an is pronounced
+ * "ane" ». The sound lists (Voyelles, Consonnes, Syllabes, Voyelles nasales) show only letters, spellings and syllables
+ * on the doors; an example word is only heard (« Comme dans… »). An isolated nasal vowel is the owner's approved
+ * phoneme recording, never a text-to-speech take. An item may carry two clip chains: `sound` (preferred) and `sound0`
+ * (recorded today, played until every clip of `sound` is recorded): voicedChain() picks one.
+ *
  * buildTraining() and createRound() are pure and deterministic (tools/parcours/training.test.mjs).
  * The card rules of the main game hold on every question: never two cards with the same sound, never two « e »
  * family cards, no two close sounds side by side (p/b, f/v, i/u…), a wrong card is never a letter or sound of the
@@ -90,10 +96,10 @@ export function questionProblems(list, step) {
   if (step.options.filter(o => o.id === step.answer).length !== 1) out.push('answer missing');
   const target = items[step.options.findIndex(o => o.id === step.answer)];
   if (list.kind === 'nasal') {
-    // one sound per card, whatever the question
+    // one sound per card; spellings only (round 3: no word on a door of a sound list)
     if (new Set(items.map(x => x.fam)).size !== items.length) out.push('two cards of one sound');
-    if (step.q === 'son') items.forEach((f, i) => { if (f !== target && !fits('nasal', f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + f.g); });
-    else items.forEach((f, i) => { if (f !== target && !fits('word', f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + f.t); });
+    if (items.some(x => !x.g || x.t)) out.push('a word on a door');
+    items.forEach((f, i) => { if (f !== target && !fits('nasal', f, items.filter((x, j) => j !== i), target)) out.push('rule broken by ' + f.g); });
     return out;
   }
   const kind = list.kind === 'word' ? 'word' : list.kind;
@@ -213,16 +219,13 @@ function wordStep(data, list, target, R, reached) {
     options: all.map(w => ({ id: nfc(w.t), label: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] };
 }
 
-/* ---------- the nasal vowels (owner, 5 Dec, round 2) ----------
+/* ---------- the nasal vowels (owner, 5 Dec, round 2; 6 Dec, round 3) ----------
  * The same ein/un sound kept coming back: four of the seven spellings sing « in », and a round drew the seven alike.
- * A round now gives each sound (on | an, en | in, ain, ein, un) a third of the questions, never the same sound twice in
- * a row; inside a sound a spelling comes by its weight (on, an, en, in common; ain rare; ein, un very rare), at most
- * twice as the target of « Cherche bien le son ». Three kinds of question, one sound per card always:
- *   son      « Cherche bien le son, on ! Comme dans… mouton » (a second spelling is spelled: « le son, an, écrit e, n »)
- *            → three spellings;
- *   mot      « Trouve le mot… mouton » → three written words that differ by their nasal sound;
- *   entends  « Où entends-tu le son, on ? » → three pictures with their word (mouton, lapin, panda).
- * « entends » waits until its lines are recorded (the round is then son + mot). */
+ * A round gives each sound (on | an, en | in, ain, ein, un) a third of the questions, never the same sound twice in a
+ * row; inside a sound a spelling comes by its weight (on, an, en, in common; ain rare; ein, un very rare), less often
+ * each time it has already been the target in the round. Round 3 (owner, 6 Dec: « entire words when we are looking only
+ * for sounds »): every question is « Cherche bien le son… [the approved phoneme] … Comme dans… mouton » with three
+ * spellings, one per sound, on the doors; the example word is only heard, each example at most once a round. */
 export const NASAL_FAMS = ['on', 'an', 'in'];
 const weighted = (list, weight, R) => {
   const total = list.reduce((t, x) => t + weight(x), 0);
@@ -255,88 +258,70 @@ function spread(counts, R, { maxRun = 1, first = null } = {}) {
   }
   return out;
 }
-export function buildNasal(data, list, { seed = 1, seen = {}, reached = Infinity, usable = null } = {}) {
+export function buildNasal(data, list, { seed = 1, seen = {}, reached = Infinity, usable = null, voiced = null } = {}) {
   const R = rng(seed), n = Math.min(data.session || 20, 20);
-  const ok = it => !usable || [...itemKeys(it)].every(usable);
-  const graphs = list.items.filter(ok), words = (list.words || []).filter(ok);
+  const graphs = voicedItems(list.items, usable, voiced);
   const times = id => seen[id] || 0;
-  const famRead = f => graphs.some(g => g.fam === f && readable(g, reached)) || words.some(w => w.fam === f && readable(w, reached));
+  const famRead = f => graphs.some(g => g.fam === f && readable(g, reached));
   const anyRead = NASAL_FAMS.some(famRead);
   // each sound its share; a sound she cannot read yet is a smaller « listen and find » top-up
-  const fams = shares(Object.fromEntries(NASAL_FAMS.filter(f => graphs.some(g => g.fam === f) || words.some(w => w.fam === f)).map(f => [f, !anyRead || famRead(f) ? 1 : 0.35])), n);
+  const fams = shares(Object.fromEntries(NASAL_FAMS.filter(f => graphs.some(g => g.fam === f)).map(f => [f, !anyRead || famRead(f) ? 1 : 0.35])), n);
   if (Object.keys(fams).length < 3) return [];
   const famOrder = spread(fams, R);
-  const hearOk = NASAL_FAMS.every(f => list.hear?.[f] && (!usable || usable(list.hear[f])) && words.some(w => w.fam === f && w.pic));
-  const wordOk = NASAL_FAMS.every(f => words.some(w => w.fam === f));
-  const mix = { son: list.mix?.son ?? 9, ...(wordOk ? { mot: list.mix?.mot ?? 6 } : {}), ...(wordOk && hearOk ? { entends: list.mix?.entends ?? 5 } : {}) };
-  const typeOrder = spread(shares(mix, n), R, { maxRun: 2, first: 'son' });
-  const used = new Map(), usedWords = new Set();
+  const used = new Map();
   const use = k => used.set(k, (used.get(k) || 0) + 1);
-  const pref = x => (readable(x, reached) ? 1 : anyRead ? 0.25 : 1) / (1 + times(itemId(x)) * 0.5);
   const steps = [];
   let prevTarget = null;
   for (let i = 0; i < n; i++) {
     const fam = famOrder[i];
-    let q = typeOrder[i];
-    const tryTypes = [q, 'son', 'mot', 'entends'].filter((x, j, a) => a.indexOf(x) === j && mix[x] !== undefined);
-    let step = null;
-    for (q of tryTypes) {
-      if (q === 'son') {
-        const gs = [...new Set(graphs.filter(g => g.fam === fam).map(g => g.g))].filter(g => (used.get('g:' + g) || 0) < 2 && g !== prevTarget);
-        const readG = gs.filter(g => graphs.some(x => x.g === g && readable(x, reached)));
-        const pickFrom = readG.length ? readG : gs;
-        const g = weighted(pickFrom, x => graphs.find(y => y.g === x).w ?? 1, R);
-        if (!g) continue;
-        // its example: the one least heard in this round, then over the rounds
-        const ex = shuffle(graphs.filter(x => x.g === g), R).sort((a, b) => (used.get('e:' + a.id) || 0) - (used.get('e:' + b.id) || 0) || times(a.id) - times(b.id))[0];
-        const foils = [];
-        for (const f of shuffle(NASAL_FAMS.filter(x => x !== fam), R)) {
-          const cands = graphs.filter(x => x.fam === f && fits('nasal', x, [ex, ...foils], ex));
-          const readC = cands.filter(x => readable(x, reached));
-          const pickC = [...new Map((readC.length ? readC : cands).map(x => [x.g, x])).values()];
-          const c = weighted(pickC, x => x.w ?? 1, R);
-          if (c) foils.push(c);
-        }
-        if (foils.length < 2) continue;
-        use('g:' + g); use('e:' + ex.id);
-        step = { fmt: 'F1', q, prompt: 'tr', sound: ex.sound, options: shuffle([ex, ...foils], R).map(x => ({ id: x.g, label: x.label, audio: null, item: itemId(x) })), answer: g, skills: [], ...(readable(ex, reached) ? {} : { coming: true }) };
-        prevTarget = g;
-        break;
-      }
-      // mot / entends: a word of this sound not met yet in the round, its spelling by weight
-      const pics = q === 'entends';
-      const cands = words.filter(w => w.fam === fam && !usedWords.has(w.t) && w.t !== prevTarget && (!pics || w.pic));
-      if (!cands.length) continue;
-      const target = weighted(cands, w => (w.w ?? 1) * pref(w), R);
-      const foils = [];
-      for (const f of shuffle(NASAL_FAMS.filter(x => x !== fam), R)) {
-        const pool = words.filter(w => w.fam === f && (!pics || (w.pic && w.pic !== target.pic && !foils.some(o => o.pic === w.pic))));
-        const near = shuffle(pool, R).filter(w => wordFoilFits(w, [target, ...foils], target, { slack: pics ? 99 : 3 }));
-        const c = weighted(near, w => (w.w ?? 1) * (readable(w, reached) ? 1 : 0.3), R);
-        if (c) foils.push(c);
-      }
-      if (foils.length < 2) continue;
-      usedWords.add(target.t); use('w:' + target.t);
-      const all = shuffle([target, ...foils], R);
-      step = pics
-        ? { fmt: 'F1', q, prompt: 'tr', sound: [list.hear[fam]], reveal: [target.a], options: all.map(w => ({ id: nfc(w.t), pic: w.pic, caption: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] }
-        : { fmt: 'F1', q, prompt: 'tr', sound: [data.mot, 200, target.a], reveal: [target.a], options: all.map(w => ({ id: nfc(w.t), label: w.t, audio: null, item: itemId(w) })), answer: nfc(target.t), skills: [] };
-      if (!readable(target, reached)) step.coming = true;
-      prevTarget = target.t;
-      break;
+    const gs = [...new Set(graphs.filter(g => g.fam === fam).map(g => g.g))].filter(g => g !== prevTarget);
+    const readG = gs.filter(g => graphs.some(x => x.g === g && readable(x, reached)));
+    const pickFrom = readG.length ? readG : gs;
+    // a spelling by its weight, less likely each time it was already the target in this round
+    // (a spelling whose examples have all been heard in this round comes only when nothing else can)
+    const fresh = x => graphs.some(y => y.g === x && !used.get('e:' + y.id));
+    const g = weighted(pickFrom, x => (graphs.find(y => y.g === x).w ?? 1) / (1 + 1.5 * (used.get('g:' + x) || 0)) * (fresh(x) ? 1 : 0.02), R);
+    if (!g) continue;
+    // its example: the one least heard in this round, then over the rounds
+    const ex = shuffle(graphs.filter(x => x.g === g), R).sort((a, b) => (used.get('e:' + a.id) || 0) - (used.get('e:' + b.id) || 0) || times(a.id) - times(b.id))[0];
+    const foils = [];
+    for (const f of shuffle(NASAL_FAMS.filter(x => x !== fam), R)) {
+      const cands = graphs.filter(x => x.fam === f && fits('nasal', x, [ex, ...foils], ex));
+      const readC = cands.filter(x => readable(x, reached));
+      const pickC = [...new Map((readC.length ? readC : cands).map(x => [x.g, x])).values()];
+      const c = weighted(pickC, x => x.w ?? 1, R);
+      if (c) foils.push(c);
     }
-    if (step) steps.push(step);
+    if (foils.length < 2) continue;
+    use('g:' + g); use('e:' + ex.id);
+    steps.push({ fmt: 'F1', q: 'son', prompt: 'tr', sound: ex.sound, options: shuffle([ex, ...foils], R).map(x => ({ id: x.g, label: x.label, audio: null, item: itemId(x) })), answer: g, skills: [], ...(readable(ex, reached) ? {} : { coming: true }) });
+    prevTarget = g;
   }
   return steps;
 }
 
 /* ---------- a session ---------- */
-/** Every clip key of one item (its voice guard: an item whose clips are not all there yet is left out). */
-export function itemKeys(it) {
+/** Every clip key of one item's preferred chain (its voice guard: an item whose clips are not all there yet is left
+ * out, unless its `sound0` chain is). `all`: the keys of both chains (what the list may say). */
+export function itemKeys(it, { all = false } = {}) {
   const keys = new Set();
-  const walk = v => { if (typeof v === 'string') { if (/^([PR][A-Z0-9]*|W|w|n|u|SY):/.test(v)) keys.add(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { if (!['id', 'g', 'label', 't', 'word', 'fam', 'pic'].includes(k)) walk(x); }); };
+  const skip = ['id', 'g', 'label', 't', 'word', 'fam', 'pic', ...(all ? [] : ['sound0'])];
+  const walk = v => { if (typeof v === 'string') { if (/^([PR][A-Z0-9]*|W|w|n|u|SY):/.test(v)) keys.add(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { if (!skip.includes(k)) walk(x); }); };
   walk(it);
   return keys;
+}
+/** The item as it can be played now (round 3): its preferred chain when every clip is recorded, else its `sound0`
+ * chain (recorded today) in place of `sound`, else null. `voiced` alone (adults' test mode) only chooses the chain. */
+export function voicedChain(it, voiced) {
+  if (!voiced) return it;
+  if ([...itemKeys(it)].every(voiced)) return it;
+  if (it.sound0 && [...itemKeys({ ...it, sound: it.sound0, sound0: undefined })].every(voiced)) return { ...it, sound: it.sound0 };
+  return null;
+}
+/** The items of a list that can be played (`usable`: the voice guard, null in the adults' test mode; `voiced`: which
+ * chain to play). */
+function voicedItems(items, usable, voiced) {
+  return items.map(it => voicedChain(it, usable || voiced) || (usable ? null : it)).filter(Boolean);
 }
 /** The questions of one session: first the items she can read at `reached` (the mission she has reached; Infinity in
  * the adults' test mode), the least met first (`seen`: item -> times); when they are too few the round is topped up with
@@ -345,12 +330,12 @@ export function itemKeys(it) {
  * vowels), never the same target twice in a row, never pipi or caca first; every word question is « Trouve le mot… X »
  * (round 2). The nasal vowels have their own round (buildNasal). `usable(key)`: an item whose clips are missing is
  * left out. */
-export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Infinity, usable = null } = {}) {
+export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Infinity, usable = null, voiced = null } = {}) {
   const list0 = listOf(data, listId);
   if (!list0) return null;
-  const list = usable ? { ...list0, items: list0.items.filter(it => [...itemKeys(it)].every(usable)) } : list0;
+  const list = { ...list0, items: voicedItems(list0.items, usable, voiced) };
   if (!list.items.length) return null;
-  if (list0.kind === 'nasal') return session(data, list0, buildNasal(data, list0, { seed, seen, reached, usable }), seed);
+  if (list0.kind === 'nasal') return session(data, list, buildNasal(data, list, { seed, seen, reached }), seed);
   const R = rng(seed), n = Math.min(data.session || 12, list.items.length);
   const times = it => seen[itemId(it)] || 0;
   // readable items first (least met first), then the coming ones in the order of the path (nearest first)
@@ -420,9 +405,8 @@ function session(data, list, steps, seed) {
 /** Every clip a list may say (its items, the words of its doors, its lines). */
 export function trainingKeys(data, listId) {
   const list = listOf(data, listId), keys = new Set([data.opening, data.mot]);
-  for (const it of [...(list?.items || []), ...(list?.words || [])]) for (const k of itemKeys(it)) keys.add(k);
-  for (const k of Object.values(list?.hear || {})) keys.add(k);
-  if (list?.kind !== 'word' && !list?.words) keys.delete(data.mot);
+  for (const it of list?.items || []) for (const k of itemKeys(it, { all: true })) keys.add(k);
+  if (list?.kind !== 'word') keys.delete(data.mot);
   return keys;
 }
 /** The clips a list cannot open without (its opening line, « Trouve le mot… »), and how many of its items are fully
@@ -430,9 +414,9 @@ export function trainingKeys(data, listId) {
 export function trainingVoiced(data, listId, usable) {
   const list = listOf(data, listId);
   if (!list) return false;
-  const shared = [data.opening, ...(list.kind === 'word' || list.words ? [data.mot] : [])];
+  const shared = [data.opening, ...(list.kind === 'word' ? [data.mot] : [])];
   if (!shared.every(usable)) return false;
-  const ok = list.items.filter(it => [...itemKeys(it)].every(usable)).length;
+  const ok = list.items.filter(it => voicedChain(it, usable)).length;
   return ok >= Math.min(list.items.length, Math.max(data.session || 12, 12));
 }
 /** The parents' tracker line of a list (« La roue des trésors · Lettres · Voyelles »): never a mission's or a revision's.

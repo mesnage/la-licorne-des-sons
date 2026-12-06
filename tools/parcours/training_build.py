@@ -21,11 +21,17 @@ sys.path.insert(0, HERE)
 import training_lists as T
 from segment import segment, phonemes, available_day, sound_key, SKILL_DAY
 from fables.checks import too_new
+import oral_check
 
 # the skill that teaches each letter of the lists (segment.SKILL_DAY): its mission is the day the letter is « known »
 LETTER_SKILL = {'e': 'e_schwa', 'q': 'qu'}
 PI_F1 = 'PI:f1'   # the parcours' F1 instruction (« Écoute bien ce son. Où est-il écrit ? Touche-le ! »)
 NEVER = 999   # h, k, z: never taught by a mission (science r2 6.2-2: last, never in a first session)
+
+
+def heard_ph(w):
+    """The phonemes of an example word as heard (segment.py; oral_check.py for k, z and the silent h it cannot read)."""
+    return phonemes(w) or oral_check.phonemes(w) or []
 
 
 def letter_day(g):
@@ -99,14 +105,14 @@ def check_lists():
             skills = {s for _, s in segment(w)} & NASAL_SKILLS
             if skills != {g}:
                 errors.append(f'Voyelles nasales: « {w} » ({g}) has the nasal spellings {sorted(skills)}')
-        # round 2: the line says the card (a second spelling of a sound is spelled out), and every spelling has a weight
-        key, line = T.NASAL_LINE.get(g, (None, ''))
-        if key != g or (g not in ('on', 'an', 'in', 'un') and f"écrit, {', '.join(g)} !" not in line):
-            errors.append(f'Voyelles nasales: the line of « {g} » must name it ({line!r})')
+        # round 3: the sound is the owner's approved phoneme; a second spelling of a sound is spelled after it
+        ph, spell = T.NASAL_SAY.get(g, (None, None))
+        if not ph or not ph.startswith('P:robin:') or (spell != (None if g in ('on', 'an', 'in', 'un') else g)):
+            errors.append(f'Voyelles nasales: « {g} » must be said with an approved phoneme (and spelled when not on/an/in/un)')
+        if spell and spell not in T.NASAL_SPELL:
+            errors.append(f'Voyelles nasales: no spelled line for « {g} »')
         if not 0 < T.NASAL_WEIGHT.get(g, 0) <= 1:
             errors.append(f'Voyelles nasales: « {g} » has no weight')
-    if set(T.NASAL_HEAR) != {'on', 'an', 'in'} or sum(T.NASAL_MIX.values()) != T.SESSION:
-        errors.append('Voyelles nasales: « Où entends-tu » lines for on, an, in; NASAL_MIX adds up to SESSION')
     sizes = {'voyelles': sum(len(x[1]) for x in T.VOWELS.values()), 'consonnes': sum(len(x[1]) for x in T.CONSONANTS.values()),
              'syllabes': len(syllable_list()), 'muettes': len(T.SILENT), 'nasales': sum(len(x[1]) for x in T.NASALS.values())}
     for k, n in sizes.items():
@@ -175,40 +181,58 @@ def build(need, item, emoji, manifest, plan):
         return out
 
     comme, mot = say('i:comme', T.LINES['comme']), say('i:mot', T.LINES['mot'])
+    carrier = {k: say('i:' + k, t) for k, t in T.CARRIER.items()}
     lists = {}
     # letters: « Trouve la lettre, a ! … Comme dans… avion »
     for lid, table, upper in (('voyelles', T.VOWELS, False), ('consonnes', T.CONSONANTS, True)):
         items = []
         for g, (fam, words) in table.items():
+            fallback = None
             if upper and g in T.SOUND_SAID:
                 # r2: C, G said by their sound (the parcours' F1 instruction + Guillaume's phoneme), never « sé » + canard
                 said = [PI_F1, 300, T.SOUND_SAID[g], 500]
             elif upper and g == 'h':
                 said = [say(*T.H_LINE), 400]
+            elif not upper and g in T.VOWEL_APPROVED:
+                # r3: the line's vowel was not heard as the sound: the approved phoneme after « Trouve la lettre… »
+                # (until it is recorded, after the F1 instruction, as for C and G)
+                said = [carrier['lettre'], 250, T.VOWEL_APPROVED[g], 500]
+                fallback = [PI_F1, 300, T.VOWEL_APPROVED[g], 500]
             else:
                 said = [say('L:' + g, f'Trouve la lettre, {g.upper() if upper else g} !'), 400]
             for w in words:
-                items.append({'id': f'{g}/{w}', 'g': g, 'label': (g.upper() + ' ' + g) if g.upper() != g else g, 'fam': fam,
-                              'ef': g in E_FAMILY, 'word': w, 'wph': ' '.join(phonemes(w) or []), 'sound': [*said, comme, gkey(w)],
-                              'day': letter_day(g)})
+                it = {'id': f'{g}/{w}', 'g': g, 'label': (g.upper() + ' ' + g) if g.upper() != g else g, 'fam': fam,
+                      'ef': g in E_FAMILY, 'word': w, 'wph': ' '.join(heard_ph(w)), 'sound': [*said, comme, gkey(w)],
+                      'day': letter_day(g)}
+                if fallback:
+                    it['sound0'] = [*fallback, comme, gkey(w)]
+                items.append(it)
         lists[lid] = items
-    # simple sounds: « Où est le son, cha ? »
-    lists['syllabes'] = [{'id': s, 'g': s, 'label': s, 'fam': c + ' ' + v, 'c': c, 'v': v, 'sound': [say('S:' + s, f'Où est le son, {s} ?')],
+    # simple sounds: « Où est le son, cha ? » (r3: a few syllables said again with a text that gives the plain sound)
+    lists['syllabes'] = [{'id': s, 'g': s, 'label': s, 'fam': c + ' ' + v, 'c': c, 'v': v,
+                          'sound': [say('S2:' + s, T.SYL_SAY[s]) if s in T.SYL_SAY else say('S:' + s, f'Où est le son, {s} ?')],
                           'day': max(letter_day(s[:-1]), letter_day(s[-1]))}
                          for s, c, v in syllable_list()]
-    # nasal vowels (owner, 5 Dec, round 2): three kinds of question in one round (training.js buildNasal)
-    #   son:     « Cherche bien le son, on ! … Comme dans… mouton »  → three spellings, one per sound
-    #   mot:     « Trouve le mot… mouton »                          → three written words, one per sound
-    #   entends: « Où entends-tu le son, on ? »                     → three pictures (with their word), one per sound
-    items, nwords = [], []
-    hear = {fam: say('N:ou-' + fam, t) for fam, t in T.NASAL_HEAR.items()}
+    # nasal vowels (owner, 6 Dec, round 3): sounds only. « Cherche bien le son… » + the owner's approved phoneme (+ its
+    # spelling for a second spelling of a sound) + « Comme dans… » + the example word; three spellings on the doors.
+    items = []
     for g, (fam, words) in T.NASALS.items():
-        line = say('N:' + T.NASAL_LINE[g][0], T.NASAL_LINE[g][1])
+        ph, spell = T.NASAL_SAY[g]
+        head = [carrier['cherche'], 250, ph, 450] + ([say('N:ecrit-' + spell, T.NASAL_SPELL[spell]), 400] if spell else [])
+        # until the carrier is recorded: the round-2 line when the audit heard it right, else the F1 instruction + the
+        # approved phoneme (never for a spelling that must be spelled)
+        if g in T.NASAL_LINE_OK:
+            back = [say('N:' + g, T.NASAL_LINE_OK[g]), 400]
+        elif not spell:
+            back = [PI_F1, 300, ph, 500]
+        else:
+            back = None
         for w in words:
-            items.append({'id': f'{g}/{w}', 'g': g, 'label': g, 'fam': fam, 'ef': g in E_FAMILY, 'word': w, 'w': T.NASAL_WEIGHT[g],
-                          'wph': ' '.join(phonemes(w) or []), 'sound': [line, 400, comme, gkey(w)], 'day': SKILL_DAY.get(g, NEVER)})
-            it = word(w)
-            nwords.append({**it, 'id': 'w/' + w, 'g': g, 'fam': fam, 'w': T.NASAL_WEIGHT[g]})
+            it = {'id': f'{g}/{w}', 'g': g, 'label': g, 'fam': fam, 'ef': g in E_FAMILY, 'word': w, 'w': T.NASAL_WEIGHT[g],
+                  'wph': ' '.join(heard_ph(w)), 'sound': [*head, comme, gkey(w)], 'day': SKILL_DAY.get(g, NEVER)}
+            if back:
+                it['sound0'] = [*back, comme, gkey(w)]
+            items.append(it)
     lists['nasales'] = items
     lists['muettes'] = [word(w) for w in T.SILENT]
     for n, words in ((1, T.WORDS_1), (2, T.WORDS_2), (3, T.WORDS_3)):
@@ -221,8 +245,7 @@ def build(need, item, emoji, manifest, plan):
            'menu': say('i:roue-menu', T.ROUE_LINES['roue-menu']),
            'groups': T.GROUPS, 'soonBelow': T.SOON_BELOW, 'notFirst': sorted(T.NOT_FIRST),
            'lists': [{'id': lid, 'group': next(g['id'] for g in T.GROUPS if lid in g['lists']), **T.LISTS[lid],
-                      'kind': kind.get(lid, 'word'), 'items': lists[lid],
-                      **({'words': nwords, 'hear': hear, 'mix': T.NASAL_MIX} if lid == 'nasales' else {})} for g in T.GROUPS for lid in g['lists']]}
+                      'kind': kind.get(lid, 'word'), 'items': lists[lid]} for g in T.GROUPS for lid in g['lists']]}
     # the training's own clips (planned here for the first time) are marked in the voice plan: shared lines (day 0)
     for k in set(plan) - before:
         plan[k]['day'] = 0

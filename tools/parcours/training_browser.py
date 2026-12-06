@@ -76,6 +76,9 @@ def path_state(pg):
       minutes: p.minutes, demoDone: !!p.demoDone, helpHinted: !!p.helpHinted, pendingEnd: p.pendingEnd, training: p.training || null, sessions: p.sessions }}); }}""")
 
 
+SOUND_LISTS = ('voyelles', 'consonnes', 'syllabes', 'nasales')
+
+
 def play(pg, lid, tag, wrong_first=False, real_taps=False):
     """Plays list `lid` to its ending; returns the number of questions."""
     pg.locator(f'.tr-card[data-list="{lid}"]').click()
@@ -89,7 +92,7 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
     hud = pg.evaluate("() => ({ gems: document.querySelectorAll('#mStops .tr-gems .gem').length, refuge: [...document.querySelectorAll('#mStops .tr-gems .gem')].findIndex(g => g.classList.contains('refuge')), worlds: document.querySelectorAll('#mStops .tr-worlds i').length, btn: !document.querySelector('#btnWorld').hidden })")
     if hud != {'gems': 10, 'refuge': 4, 'worlds': 2, 'btn': True}:
         fail(f'{tag} {lid}: HUD {hud}')
-    n, shots, wrong_done, said_ok, kinds = 0, set(), False, set(), []
+    n, shots, wrong_done, said_ok, kinds, pic_doors = 0, set(), False, set(), [], []
     for _ in range(400):
         scr = pg.evaluate('document.body.dataset.pscreen')
         if scr == 'screenEnd':
@@ -98,7 +101,8 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
         if not ready:
             pg.wait_for_timeout(120)
             continue
-        st = pg.evaluate(f"() => {{ const s = {P}.step(); return {{ id: s.id, fmt: s.fmt, q: s.q || s.fmt, answer: s.answer, sound: s.sound.filter(k => typeof k === 'string'), heard: window.__heard ? window.__heard.slice(-12) : null }}; }}")
+        st = pg.evaluate(f"""() => {{ const s = {P}.step(); return {{ id: s.id, fmt: s.fmt, q: s.q || s.fmt, answer: s.answer, sound: s.sound.filter(k => typeof k === 'string'), heard: window.__heard ? window.__heard.slice(-12) : null,
+          pics: s.options.some(o => o.pic || o.caption), doors: [...document.querySelectorAll('#pChoices [data-id]')].map(b => b.textContent.trim()) }}; }}""")
         # round 2: the question said is the target's own clip chain (« Cherche bien le son, on ! Comme dans… mouton »)
         if st['id'] not in said_ok:
             said_ok.add(st['id'])
@@ -106,6 +110,8 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
             if h is not None and not any(h[i:i + len(st['sound'])] == st['sound'] for i in range(len(h))):
                 fail(f'{tag} {lid} {st["id"]}: heard {h[-5:]} for {st["sound"]}')
             kinds.append(st['q'])
+            if st['pics'] or (lid in SOUND_LISTS and any(len(d.replace(' ', '')) > 4 for d in st['doors'])):
+                pic_doors.append(st['doors'])
         if st['fmt'] != 'F1':
             fail(f'{tag} {lid}: a {st["fmt"]} question (only « Trouve… » with three cards)')
         if st['q'] not in shots:
@@ -134,8 +140,9 @@ def play(pg, lid, tag, wrong_first=False, real_taps=False):
         n += 1
         pg.wait_for_function(f"() => !{P}.run || {P}.step()?.id !== '{st['id']}' || document.body.dataset.pscreen === 'screenEnd'", timeout=15000)
     wait_screen(pg, 'screenEnd')
-    if lid == 'nasales' and len(set(kinds)) < 2:
-        fail(f'{tag} nasales: one kind of question only {set(kinds)}')
+    # round 3 (owner, 6 Dec): the sound lists ask for sounds only, never a word or a picture on a door
+    if lid in SOUND_LISTS and (set(kinds) - {'F1', 'son'} or pic_doors):
+        fail(f'{tag} {lid}: word or picture questions in a sound list {set(kinds)} {pic_doors[:3]}')
     pg.wait_for_timeout(600)
     pg.screenshot(path=f'{args.shots}/{tag}-{lid}-end.png')
     end = pg.evaluate("""() => { const v = s => { const n = document.querySelector(s); return !!n && !n.hidden && n.getBoundingClientRect().width > 0; };

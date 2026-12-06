@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 4075,
- "characters": 183632,
+ "count": 4071,
+ "characters": 183482,
  "clips": [
   {
    "key": "PA:029",
@@ -26,13 +26,6 @@
   {
    "key": "PE:L:d",
    "text": "Trouve la lettre, D !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:L:e",
-   "text": "Trouve la lettre, e !",
    "kind": "training",
    "day": 0,
    "training": true
@@ -178,22 +171,22 @@
    "training": true
   },
   {
-   "key": "PE:N:an",
-   "text": "Cherche bien le son, an !",
+   "key": "PE:N:ecrit-ain",
+   "text": "écrit, a, i, n !",
    "kind": "training",
    "day": 0,
    "training": true
   },
   {
-   "key": "PE:N:ein",
-   "text": "Cherche bien le son, in, écrit, e, i, n !",
+   "key": "PE:N:ecrit-ein",
+   "text": "écrit, e, i, n !",
    "kind": "training",
    "day": 0,
    "training": true
   },
   {
-   "key": "PE:N:en",
-   "text": "Cherche bien le son, an, écrit, e, n !",
+   "key": "PE:N:ecrit-en",
+   "text": "écrit, e, n !",
    "kind": "training",
    "day": 0,
    "training": true
@@ -206,36 +199,36 @@
    "training": true
   },
   {
-   "key": "PE:N:on",
-   "text": "Cherche bien le son, on !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:N:ou-an",
-   "text": "Où entends-tu le son, an ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:N:ou-in",
-   "text": "Où entends-tu le son, in ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:N:ou-on",
-   "text": "Où entends-tu le son, on ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
    "key": "PE:N:un",
    "text": "Cherche bien le son, un !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:S2:chi",
+   "text": "Où est le son… chi ?",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:S2:gu",
+   "text": "Où est le son… gu ?",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:S2:no",
+   "text": "Où est le son… nos ?",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:S2:to",
+   "text": "Où est le son… tôt ?",
    "kind": "training",
    "day": 0,
    "training": true
@@ -278,13 +271,6 @@
   {
    "key": "PE:S:cha",
    "text": "Où est le son, cha ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:S:chi",
-   "text": "Où est le son, chi ?",
    "kind": "training",
    "day": 0,
    "training": true
@@ -388,13 +374,6 @@
    "training": true
   },
   {
-   "key": "PE:S:gu",
-   "text": "Où est le son, gu ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
    "key": "PE:S:ja",
    "text": "Où est le son, ja ?",
    "kind": "training",
@@ -488,13 +467,6 @@
   {
    "key": "PE:S:ni",
    "text": "Où est le son, ni ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:S:no",
-   "text": "Où est le son, no ?",
    "kind": "training",
    "day": 0,
    "training": true
@@ -605,13 +577,6 @@
    "training": true
   },
   {
-   "key": "PE:S:to",
-   "text": "Où est le son, to ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
    "key": "PE:S:tu",
    "text": "Où est le son, tu ?",
    "kind": "training",
@@ -661,6 +626,13 @@
    "training": true
   },
   {
+   "key": "PE:i:cherche",
+   "text": "Cherche bien le son…",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
    "key": "PE:i:comme",
    "text": "Comme dans…",
    "kind": "training",
@@ -677,6 +649,13 @@
   {
    "key": "PE:i:fin-roue",
    "text": "Bravo ! Tu as réuni les vingt cristaux ! Tourne la roue des trésors !",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:i:lettre",
+   "text": "Trouve la lettre…",
    "kind": "training",
    "day": 0,
    "training": true
@@ -18813,13 +18792,6 @@
    "text": "fisi",
    "kind": "word",
    "day": 17
-  },
-  {
-   "key": "RW:flèche",
-   "text": "flèche",
-   "kind": "word",
-   "day": 0,
-   "training": true
   },
   {
    "key": "RW:flûte",

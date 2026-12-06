@@ -4588,5 +4588,14 @@
 "PE:N:ou-an": "Où entends-tu le son, an ?",
 "PE:N:ou-in": "Où entends-tu le son, in ?",
 "PE:N:ou-on": "Où entends-tu le son, on ?",
-"PE:i:ouverture": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse."
+"PE:i:ouverture": "En route vers les trésors ! Écoute bien, et choisis la bonne réponse.",
+"PE:N:ecrit-en": "écrit, e, n !",
+"PE:N:ecrit-ein": "écrit, e, i, n !",
+"PE:N:ecrit-ain": "écrit, a, i, n !",
+"PE:S2:gu": "Où est le son… gu ?",
+"PE:S2:chi": "Où est le son… chi ?",
+"PE:S2:no": "Où est le son… nos ?",
+"PE:i:cherche": "Cherche bien le son…",
+"PE:S2:to": "Où est le son… tôt ?",
+"PE:i:lettre": "Trouve la lettre…"
 }

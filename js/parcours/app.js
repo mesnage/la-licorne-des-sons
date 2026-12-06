@@ -1640,7 +1640,8 @@ function nope(b) { b.classList.remove('pm-nope'); void b.offsetWidth; b.classLis
 function startTraining(id, seed = newSeed()) {
   if (!trainingData || !store.profile) return null;
   if (trainingLocked(id)) { sfx.boing(); return null; }
-  const session = buildTraining(trainingData, id, { seed, seen: trainingHistory.seen(id), reached: reachedDay(), usable: testOn ? null : voicedNow });
+  // round 3: an item plays its preferred clip chain once recorded, else the one recorded today (also in the test mode)
+  const session = buildTraining(trainingData, id, { seed, seen: trainingHistory.seen(id), reached: reachedDay(), usable: testOn ? null : voicedNow, voiced: voicedNow });
   if (!session?.steps.length) { logDiag('entraînement sans question : ' + id, where()); return null; }
   trainingHistory.mark(id, sessionItems(session));
   // round 2: the new name's opening once it is recorded, else the recorded « On s'entraîne ! » (never a locked list)

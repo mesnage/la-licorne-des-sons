@@ -1,0 +1,2880 @@
+{
+ "PE:L:a": {
+  "file": "parcours/dde596c415b689675853.mp3",
+  "text": "Trouve la lettre, a !",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 1.0
+  },
+  "approved_votes": {
+   "a": 14
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 220,
+  "at": [
+   1.23,
+   1.45
+  ]
+ },
+ "PE:L:b": {
+  "file": "parcours/019ebb535048acc29d97.mp3",
+  "text": "Trouve la lettre, B !",
+  "expect": "é",
+  "v": 3,
+  "ok": true,
+  "heard_as": "é",
+  "bank": {
+   "é": 0.98,
+   "in": 0.02
+  },
+  "approved_votes": {
+   "u": 1,
+   "e": 12
+  },
+  "approved_share": 0.92,
+  "extra_n_ms": 0,
+  "ms": 250,
+  "at": [
+   1.21,
+   1.46
+  ]
+ },
+ "PE:L:d": {
+  "file": "parcours/e6bd0c3868e9bb75bcf5.mp3",
+  "text": "Trouve la lettre, D !",
+  "expect": "é",
+  "v": 3,
+  "ok": true,
+  "heard_as": "é",
+  "bank": {
+   "é": 0.98,
+   "in": 0.02
+  },
+  "approved_votes": {
+   "u": 4,
+   "e": 6
+  },
+  "approved_share": 0.6,
+  "extra_n_ms": 0,
+  "ms": 250,
+  "at": [
+   1.18,
+   1.43
+  ]
+ },
+ "PE:L:e": {
+  "file": "parcours/a805ab28dd4b8470718e.mp3",
+  "text": "Trouve la lettre, e !",
+  "expect": "e",
+  "v": 3,
+  "retired": true,
+  "ok": false,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.71,
+   "eu": 0.13,
+   "on": 0.13
+  },
+  "approved_votes": {
+   "ou": 5
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 20,
+  "ms": 180,
+  "at": [
+   1.14,
+   1.32
+  ]
+ },
+ "PE:L:f": {
+  "file": "parcours/33216a5df2de1de9513b.mp3",
+  "text": "Trouve la lettre, F !",
+  "expect": "è",
+  "v": 3,
+  "ok": true,
+  "heard_as": "è",
+  "bank": {
+   "è": 0.56,
+   "é": 0.16,
+   "in": 0.16
+  },
+  "approved_votes": {
+   "e-open": 10
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 390,
+  "at": [
+   1.14,
+   1.53
+  ]
+ },
+ "PE:L:h-muet": {
+  "file": "parcours/1f172082b91bc84174f6.mp3",
+  "text": "Trouve la lettre, H ! Elle ne chante pas.",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.61,
+   "é": 0.16,
+   "o": 0.14
+  },
+  "approved_votes": {
+   "a": 7,
+   "a-back": 4
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 450,
+  "at": [
+   1.06,
+   1.51
+  ]
+ },
+ "PE:L:i": {
+  "file": "parcours/c0dfc3dfb687bf2e81e3.mp3",
+  "text": "Trouve la lettre, i !",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.83,
+   "é": 0.1,
+   "on": 0.07
+  },
+  "approved_votes": {
+   "i": 9
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 300,
+  "at": [
+   1.24,
+   1.54
+  ]
+ },
+ "PE:L:j": {
+  "file": "parcours/9548e032eb0dda0131bb.mp3",
+  "text": "Trouve la lettre, J !",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.89,
+   "in": 0.06,
+   "on": 0.03
+  },
+  "approved_votes": {
+   "i": 4
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 390,
+  "at": [
+   1.0,
+   1.39
+  ]
+ },
+ "PE:L:k": {
+  "file": "parcours/ee5c35953272bd357872.mp3",
+  "text": "Trouve la lettre, K !",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.73,
+   "in": 0.12,
+   "è": 0.09
+  },
+  "approved_votes": {
+   "e": 1,
+   "a": 5,
+   "a-back": 2
+  },
+  "approved_share": 0.88,
+  "extra_n_ms": 0,
+  "ms": 310,
+  "at": [
+   1.07,
+   1.38
+  ]
+ },
+ "PE:L:l": {
+  "file": "parcours/79eb9eedc884f49c73b1.mp3",
+  "text": "Trouve la lettre, L !",
+  "expect": "è",
+  "v": 3,
+  "ok": true,
+  "heard_as": "è",
+  "bank": {
+   "è": 0.64,
+   "in": 0.16,
+   "a": 0.1
+  },
+  "approved_votes": {
+   "e-open": 10,
+   "schwa": 5,
+   "eu-open": 1,
+   "a": 1
+  },
+  "approved_share": 0.59,
+  "extra_n_ms": 0,
+  "ms": 400,
+  "at": [
+   1.22,
+   1.62
+  ]
+ },
+ "PE:L:m": {
+  "file": "parcours/1cde4785294c47d037fb.mp3",
+  "text": "Trouve la lettre, M !",
+  "expect": "è",
+  "v": 3,
+  "ok": false,
+  "heard_as": "è",
+  "bank": {
+   "è": 0.8,
+   "é": 0.12,
+   "a": 0.04
+  },
+  "approved_votes": {
+   "e-open": 6
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 140,
+  "ms": 340,
+  "at": [
+   1.06,
+   1.4
+  ]
+ },
+ "PE:L:n": {
+  "file": "parcours/e6bd4b2f7bdc7f31c0cd.mp3",
+  "text": "Trouve la lettre, N !",
+  "expect": "è",
+  "v": 3,
+  "ok": false,
+  "heard_as": "è",
+  "bank": {
+   "è": 0.43,
+   "in": 0.29,
+   "u": 0.2
+  },
+  "approved_votes": {
+   "e-open": 4
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 130,
+  "ms": 340,
+  "at": [
+   1.08,
+   1.42
+  ]
+ },
+ "PE:L:o": {
+  "file": "parcours/bdd3d4e06715110370a1.mp3",
+  "text": "Trouve la lettre, o !",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.92,
+   "è": 0.04,
+   "on": 0.03
+  },
+  "approved_votes": {
+   "ou": 12,
+   "o-open": 5
+  },
+  "approved_share": 0.29,
+  "extra_n_ms": 0,
+  "ms": 240,
+  "at": [
+   1.05,
+   1.29
+  ]
+ },
+ "PE:L:p": {
+  "file": "parcours/a540ead6aa9ad5d7c5c8.mp3",
+  "text": "Trouve la lettre, P !",
+  "expect": "é",
+  "v": 3,
+  "ok": true,
+  "heard_as": "é",
+  "bank": {
+   "é": 0.95,
+   "an": 0.04,
+   "in": 0.02
+  },
+  "approved_votes": {
+   "u": 3,
+   "e": 7,
+   "i": 2
+  },
+  "approved_share": 0.58,
+  "extra_n_ms": 0,
+  "ms": 270,
+  "at": [
+   1.06,
+   1.33
+  ]
+ },
+ "PE:L:q": {
+  "file": "parcours/c872fcb23c45f161640b.mp3",
+  "text": "Trouve la lettre, Q !",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.99,
+   "i": 0.01
+  },
+  "approved_votes": {
+   "u": 11
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 270,
+  "at": [
+   1.18,
+   1.45
+  ]
+ },
+ "PE:L:r": {
+  "file": "parcours/5f92d848d527e90fe488.mp3",
+  "text": "Trouve la lettre, R !",
+  "expect": "è",
+  "v": 3,
+  "ok": true,
+  "heard_as": "è",
+  "bank": {
+   "è": 0.69,
+   "in": 0.21,
+   "é": 0.06
+  },
+  "approved_votes": {
+   "e-open": 16
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 400,
+  "at": [
+   1.14,
+   1.54
+  ]
+ },
+ "PE:L:s": {
+  "file": "parcours/fd4c6d3b147e644b2cde.mp3",
+  "text": "Trouve la lettre, S !",
+  "expect": "è",
+  "v": 3,
+  "ok": true,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.48,
+   "è": 0.19,
+   "i": 0.12
+  },
+  "approved_votes": {
+   "e-open": 9,
+   "e": 2
+  },
+  "approved_share": 0.82,
+  "extra_n_ms": 0,
+  "ms": 410,
+  "at": [
+   1.06,
+   1.47
+  ]
+ },
+ "PE:L:t": {
+  "file": "parcours/716485aa3577fc3e5005.mp3",
+  "text": "Trouve la lettre, T !",
+  "expect": "é",
+  "v": 3,
+  "ok": true,
+  "heard_as": "é",
+  "bank": {
+   "é": 0.67,
+   "è": 0.33
+  },
+  "approved_votes": {
+   "u": 6,
+   "e": 5
+  },
+  "approved_share": 0.45,
+  "extra_n_ms": 0,
+  "ms": 250,
+  "at": [
+   1.09,
+   1.34
+  ]
+ },
+ "PE:L:u": {
+  "file": "parcours/80d3ff5e4e06bd3f908d.mp3",
+  "text": "Trouve la lettre, u !",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.97,
+   "in": 0.02,
+   "i": 0.01
+  },
+  "approved_votes": {
+   "u": 16
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 290,
+  "at": [
+   1.23,
+   1.52
+  ]
+ },
+ "PE:L:v": {
+  "file": "parcours/61ca83f58d7b2ccd34b9.mp3",
+  "text": "Trouve la lettre, V !",
+  "expect": "é",
+  "v": 3,
+  "ok": true,
+  "heard_as": "é",
+  "bank": {
+   "é": 0.53,
+   "è": 0.29,
+   "u": 0.06
+  },
+  "approved_votes": {
+   "u": 3,
+   "e": 8
+  },
+  "approved_share": 0.73,
+  "extra_n_ms": 0,
+  "ms": 410,
+  "at": [
+   1.0,
+   1.41
+  ]
+ },
+ "PE:L:z": {
+  "file": "parcours/85945a9bf7f6da50a1fd.mp3",
+  "text": "Trouve la lettre, Z !",
+  "expect": "è",
+  "v": 3,
+  "ok": true,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.52,
+   "é": 0.13,
+   "o": 0.12
+  },
+  "approved_votes": {
+   "e-open": 4,
+   "schwa": 3
+  },
+  "approved_share": 0.57,
+  "extra_n_ms": 0,
+  "ms": 470,
+  "at": [
+   1.12,
+   1.59
+  ]
+ },
+ "PE:L:è": {
+  "file": "parcours/fb37c2d760acc0825025.mp3",
+  "text": "Trouve la lettre, è !",
+  "expect": "è",
+  "v": 3,
+  "ok": true,
+  "heard_as": "è",
+  "bank": {
+   "è": 0.52,
+   "u": 0.2,
+   "in": 0.15
+  },
+  "approved_votes": {
+   "e-open": 14
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 290,
+  "at": [
+   1.22,
+   1.51
+  ]
+ },
+ "PE:L:é": {
+  "file": "parcours/69d40fb82de019eaf107.mp3",
+  "text": "Trouve la lettre, é !",
+  "expect": "é",
+  "v": 3,
+  "ok": true,
+  "heard_as": "é",
+  "bank": {
+   "é": 0.57,
+   "è": 0.27,
+   "in": 0.07
+  },
+  "approved_votes": {
+   "i": 2,
+   "e": 11
+  },
+  "approved_share": 0.85,
+  "extra_n_ms": 0,
+  "ms": 250,
+  "at": [
+   1.08,
+   1.33
+  ]
+ },
+ "PE:N:ain": {
+  "file": "parcours/c0f5c5fac58acb8c04d5.mp3",
+  "text": "Cherche bien le son, in, écrit, a, i, n !",
+  "expect": "in",
+  "v": 3,
+  "ok": true,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.99,
+   "a": 0.01
+  },
+  "approved_votes": {
+   "in": 1,
+   "un": 14
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 160,
+  "at": [
+   1.36,
+   1.52
+  ]
+ },
+ "PE:N:an": {
+  "file": "parcours/4207abda46295ac9db76.mp3",
+  "text": "Cherche bien le son, an !",
+  "expect": "an",
+  "v": 3,
+  "retired": true,
+  "ok": false,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.75,
+   "in": 0.24,
+   "o": 0.01
+  },
+  "approved_votes": {
+   "a": 3,
+   "in": 9,
+   "un": 2
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 160,
+  "ms": 410,
+  "at": [
+   1.52,
+   1.93
+  ]
+ },
+ "PE:N:ein": {
+  "file": "parcours/884b8f794e46f6fcfd77.mp3",
+  "text": "Cherche bien le son, in, écrit, e, i, n !",
+  "expect": "in",
+  "v": 3,
+  "retired": true,
+  "ok": false,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.46,
+   "o": 0.19,
+   "ou": 0.19
+  },
+  "approved_votes": {
+   "i": 1,
+   "schwa": 5
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 310,
+  "at": [
+   1.36,
+   1.67
+  ]
+ },
+ "PE:N:en": {
+  "file": "parcours/d01cfc23146a87425e1b.mp3",
+  "text": "Cherche bien le son, an, écrit, e, n !",
+  "expect": "an",
+  "v": 3,
+  "retired": true,
+  "ok": false,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.78,
+   "a": 0.2,
+   "an": 0.03
+  },
+  "approved_votes": {
+   "in": 8,
+   "un": 3,
+   "o": 4,
+   "an": 3,
+   "o-open": 3
+  },
+  "approved_share": 0.14,
+  "extra_n_ms": 0,
+  "ms": 230,
+  "at": [
+   1.36,
+   1.59
+  ]
+ },
+ "PE:N:in": {
+  "file": "parcours/19a7e9bd8b3f03150b3a.mp3",
+  "text": "Cherche bien le son, in !",
+  "expect": "in",
+  "v": 3,
+  "ok": true,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.91,
+   "a": 0.03,
+   "an": 0.02
+  },
+  "approved_votes": {
+   "in": 7,
+   "un": 10
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 200,
+  "at": [
+   1.53,
+   1.73
+  ]
+ },
+ "PE:N:on": {
+  "file": "parcours/6ec243a7ca0cb7866550.mp3",
+  "text": "Cherche bien le son, on !",
+  "expect": "on",
+  "v": 3,
+  "retired": true,
+  "ok": false,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.48,
+   "on": 0.43,
+   "a": 0.07
+  },
+  "approved_votes": {
+   "on": 7,
+   "o": 4,
+   "o-open": 5,
+   "un": 2
+  },
+  "approved_share": 0.39,
+  "extra_n_ms": 0,
+  "ms": 190,
+  "at": [
+   1.39,
+   1.58
+  ]
+ },
+ "PE:N:ou-an": {
+  "file": "parcours/4f3efc5761228108a746.mp3",
+  "text": "Où entends-tu le son, an ?",
+  "expect": "an",
+  "v": 3,
+  "retired": true,
+  "ok": false,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.75,
+   "a": 0.25
+  },
+  "approved_votes": {
+   "a": 2,
+   "in": 14,
+   "un": 1
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 60,
+  "ms": 280,
+  "at": [
+   1.28,
+   1.56
+  ]
+ },
+ "PE:N:ou-in": {
+  "file": "parcours/7773463b03a681824fad.mp3",
+  "text": "Où entends-tu le son, in ?",
+  "expect": "in",
+  "v": 3,
+  "retired": true,
+  "ok": true,
+  "heard_as": "in",
+  "bank": {
+   "in": 1.0
+  },
+  "approved_votes": {
+   "in": 5,
+   "un": 12
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 180,
+  "at": [
+   1.48,
+   1.66
+  ]
+ },
+ "PE:N:ou-on": {
+  "file": "parcours/b8bdfc9152af1ea627a8.mp3",
+  "text": "Où entends-tu le son, on ?",
+  "expect": "on",
+  "v": 3,
+  "retired": true,
+  "ok": true,
+  "heard_as": "on",
+  "bank": {
+   "on": 0.85,
+   "o": 0.15
+  },
+  "approved_votes": {
+   "on": 16
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 180,
+  "at": [
+   1.4,
+   1.58
+  ]
+ },
+ "PE:N:un": {
+  "file": "parcours/a304885ed072a074dc1b.mp3",
+  "text": "Cherche bien le son, un !",
+  "expect": "un",
+  "v": 3,
+  "ok": true,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.85,
+   "a": 0.15
+  },
+  "approved_votes": {
+   "in": 7,
+   "un": 7
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 180,
+  "at": [
+   1.56,
+   1.74
+  ]
+ },
+ "PE:S:ba": {
+  "file": "parcours/2e048e4d3caeb46fcbe7.mp3",
+  "text": "Où est le son, ba ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.86,
+   "in": 0.1,
+   "an": 0.04
+  },
+  "approved_votes": {
+   "o": 11,
+   "in": 2
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 380,
+  "at": [
+   0.84,
+   1.22
+  ]
+ },
+ "PE:S:bi": {
+  "file": "parcours/6961dece5a34470d86cc.mp3",
+  "text": "Où est le son, bi ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.76,
+   "é": 0.1,
+   "on": 0.07
+  },
+  "approved_votes": {
+   "u": 1,
+   "i": 8
+  },
+  "approved_share": 0.89,
+  "extra_n_ms": 0,
+  "ms": 230,
+  "at": [
+   0.82,
+   1.05
+  ]
+ },
+ "PE:S:bo": {
+  "file": "parcours/66f18642ba732b83516c.mp3",
+  "text": "Où est le son, bo ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "è",
+  "bank": {
+   "è": 0.53,
+   "o": 0.47
+  },
+  "approved_votes": {
+   "o": 1,
+   "o-open": 11,
+   "ou": 1
+  },
+  "approved_share": 0.92,
+  "extra_n_ms": 0,
+  "ms": 250,
+  "at": [
+   0.89,
+   1.14
+  ]
+ },
+ "PE:S:bu": {
+  "file": "parcours/f11e318a256b01bdf731.mp3",
+  "text": "Où est le son, bu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.64,
+   "on": 0.18,
+   "i": 0.11
+  },
+  "approved_votes": {
+   "u": 11
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.99,
+   1.27
+  ]
+ },
+ "PE:S:ca": {
+  "file": "parcours/b8ecfeeae0cd35ba2321.mp3",
+  "text": "Où est le son, ca ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.51,
+   "in": 0.14,
+   "on": 0.12
+  },
+  "approved_votes": {
+   "schwa": 1,
+   "in": 9
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 390,
+  "at": [
+   0.95,
+   1.34
+  ]
+ },
+ "PE:S:cha": {
+  "file": "parcours/0726089ea7390e746ce7.mp3",
+  "text": "Où est le son, cha ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.34,
+   "o": 0.31,
+   "in": 0.23
+  },
+  "approved_votes": {
+   "schwa": 1,
+   "un": 1,
+   "in": 4,
+   "o": 2
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 390,
+  "at": [
+   0.85,
+   1.24
+  ]
+ },
+ "PE:S:chi": {
+  "file": "parcours/ab580f1411cc7deb3a63.mp3",
+  "text": "Où est le son, chi ?",
+  "expect": "i",
+  "v": 3,
+  "retired": true,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.35,
+   "é": 0.35,
+   "in": 0.1
+  },
+  "approved_votes": {
+   "i": 1,
+   "u": 1,
+   "e": 2
+  },
+  "approved_share": 0.25,
+  "extra_n_ms": 0,
+  "ms": 330,
+  "at": [
+   0.86,
+   1.19
+  ]
+ },
+ "PE:S:cho": {
+  "file": "parcours/8d736a5139c049dd6db5.mp3",
+  "text": "Où est le son, cho ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.65,
+   "on": 0.18,
+   "a": 0.1
+  },
+  "approved_votes": {
+   "ou": 11,
+   "o-open": 1
+  },
+  "approved_share": 0.08,
+  "extra_n_ms": 0,
+  "ms": 320,
+  "at": [
+   0.86,
+   1.18
+  ]
+ },
+ "PE:S:chu": {
+  "file": "parcours/175ecdbb6aab3fcd5b7c.mp3",
+  "text": "Où est le son, chu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.55,
+   "i": 0.12,
+   "on": 0.11
+  },
+  "approved_votes": {
+   "u": 8,
+   "ou": 1
+  },
+  "approved_share": 0.89,
+  "extra_n_ms": 30,
+  "ms": 430,
+  "at": [
+   0.84,
+   1.27
+  ]
+ },
+ "PE:S:co": {
+  "file": "parcours/00d5c61fa78abe0b0f8f.mp3",
+  "text": "Où est le son, co ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.88,
+   "è": 0.07,
+   "on": 0.04
+  },
+  "approved_votes": {
+   "un": 2,
+   "a-back": 3,
+   "ou": 11,
+   "o-open": 1
+  },
+  "approved_share": 0.06,
+  "extra_n_ms": 0,
+  "ms": 180,
+  "at": [
+   0.9,
+   1.08
+  ]
+ },
+ "PE:S:cu": {
+  "file": "parcours/dc94526cda8ed54e2137.mp3",
+  "text": "Où est le son, cu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.93,
+   "o": 0.03,
+   "on": 0.01
+  },
+  "approved_votes": {
+   "u": 10
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 310,
+  "at": [
+   0.88,
+   1.19
+  ]
+ },
+ "PE:S:da": {
+  "file": "parcours/16d4d13a9cf67f8c749d.mp3",
+  "text": "Où est le son, da ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.84,
+   "o": 0.08,
+   "in": 0.08
+  },
+  "approved_votes": {
+   "schwa": 2,
+   "in": 8,
+   "a": 2
+  },
+  "approved_share": 0.17,
+  "extra_n_ms": 0,
+  "ms": 320,
+  "at": [
+   0.94,
+   1.26
+  ]
+ },
+ "PE:S:di": {
+  "file": "parcours/0227ef11db900d76ac38.mp3",
+  "text": "Où est le son, di ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.5,
+   "é": 0.3,
+   "in": 0.19
+  },
+  "approved_votes": {
+   "i": 8,
+   "e": 3
+  },
+  "approved_share": 0.73,
+  "extra_n_ms": 0,
+  "ms": 290,
+  "at": [
+   0.92,
+   1.21
+  ]
+ },
+ "PE:S:do": {
+  "file": "parcours/c1d6e8f5f05fcdac9d52.mp3",
+  "text": "Où est le son, do ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.73,
+   "è": 0.25,
+   "on": 0.02
+  },
+  "approved_votes": {
+   "ou": 1,
+   "o-open": 9
+  },
+  "approved_share": 0.9,
+  "extra_n_ms": 0,
+  "ms": 290,
+  "at": [
+   0.92,
+   1.21
+  ]
+ },
+ "PE:S:du": {
+  "file": "parcours/52771f626bb1741c974c.mp3",
+  "text": "Où est le son, du ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.81,
+   "on": 0.07,
+   "i": 0.06
+  },
+  "approved_votes": {
+   "u": 9
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   1.0,
+   1.28
+  ]
+ },
+ "PE:S:fa": {
+  "file": "parcours/93f6d1501cca92abcba9.mp3",
+  "text": "Où est le son, fa ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.63,
+   "an": 0.17,
+   "in": 0.13
+  },
+  "approved_votes": {
+   "o": 5,
+   "in": 4
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 410,
+  "at": [
+   0.83,
+   1.24
+  ]
+ },
+ "PE:S:fi": {
+  "file": "parcours/af63d53b88f9226c7f51.mp3",
+  "text": "Où est le son, fi ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.43,
+   "é": 0.18,
+   "in": 0.14
+  },
+  "approved_votes": {
+   "i": 4
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 30,
+  "ms": 300,
+  "at": [
+   0.72,
+   1.02
+  ]
+ },
+ "PE:S:fo": {
+  "file": "parcours/2b78d3b392478feba7ad.mp3",
+  "text": "Où est le son, fo ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.44,
+   "an": 0.19,
+   "è": 0.19
+  },
+  "approved_votes": {
+   "a-back": 1,
+   "o-open": 11
+  },
+  "approved_share": 0.92,
+  "extra_n_ms": 0,
+  "ms": 310,
+  "at": [
+   0.79,
+   1.1
+  ]
+ },
+ "PE:S:fu": {
+  "file": "parcours/04a24e238ac1616c9288.mp3",
+  "text": "Où est le son, fu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "eu",
+  "bank": {
+   "eu": 0.33,
+   "é": 0.14,
+   "on": 0.12
+  },
+  "approved_votes": {
+   "u": 6,
+   "schwa": 4
+  },
+  "approved_share": 0.6,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.98,
+   1.26
+  ]
+ },
+ "PE:S:ga": {
+  "file": "parcours/f472a7da9f092db689ea.mp3",
+  "text": "Où est le son, ga ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.41,
+   "on": 0.29,
+   "in": 0.18
+  },
+  "approved_votes": {
+   "in": 6
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 340,
+  "at": [
+   0.83,
+   1.17
+  ]
+ },
+ "PE:S:go": {
+  "file": "parcours/3996abb53509198bdc2b.mp3",
+  "text": "Où est le son, go ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.75,
+   "è": 0.22,
+   "on": 0.03
+  },
+  "approved_votes": {
+   "a-back": 1,
+   "ou": 2,
+   "un": 1,
+   "o": 4,
+   "o-open": 11
+  },
+  "approved_share": 0.79,
+  "extra_n_ms": 0,
+  "ms": 440,
+  "at": [
+   0.85,
+   1.29
+  ]
+ },
+ "PE:S:gu": {
+  "file": "parcours/b3053db355b3dafeea1c.mp3",
+  "text": "Où est le son, gu ?",
+  "expect": "u",
+  "v": 3,
+  "retired": true,
+  "ok": true,
+  "heard_as": "eu",
+  "bank": {
+   "eu": 0.24,
+   "o": 0.21,
+   "ou": 0.21
+  },
+  "approved_votes": {
+   "u": 9,
+   "un": 1,
+   "ou": 1,
+   "schwa": 3,
+   "in": 2
+  },
+  "approved_share": 0.56,
+  "extra_n_ms": 0,
+  "ms": 220,
+  "at": [
+   0.87,
+   1.09
+  ]
+ },
+ "PE:S:ja": {
+  "file": "parcours/88d13c8054a44d7bd883.mp3",
+  "text": "Où est le son, ja ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.48,
+   "o": 0.44,
+   "in": 0.06
+  },
+  "approved_votes": {
+   "i": 1,
+   "schwa": 1,
+   "in": 8,
+   "o": 1,
+   "a": 1
+  },
+  "approved_share": 0.08,
+  "extra_n_ms": 0,
+  "ms": 330,
+  "at": [
+   0.79,
+   1.12
+  ]
+ },
+ "PE:S:ji": {
+  "file": "parcours/6390ef43226891c7ba35.mp3",
+  "text": "Où est le son, ji ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.53,
+   "é": 0.19,
+   "o": 0.13
+  },
+  "approved_votes": {
+   "i": 4
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 360,
+  "at": [
+   0.97,
+   1.33
+  ]
+ },
+ "PE:S:jo": {
+  "file": "parcours/397065d2e1d8b019ad24.mp3",
+  "text": "Où est le son, jo ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.54,
+   "on": 0.32,
+   "a": 0.05
+  },
+  "approved_votes": {
+   "un": 1,
+   "ou": 1,
+   "o-open": 11
+  },
+  "approved_share": 0.85,
+  "extra_n_ms": 0,
+  "ms": 320,
+  "at": [
+   0.78,
+   1.1
+  ]
+ },
+ "PE:S:ju": {
+  "file": "parcours/60d5090e8d50a42281c9.mp3",
+  "text": "Où est le son, ju ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.51,
+   "on": 0.13,
+   "é": 0.13
+  },
+  "approved_votes": {
+   "u": 10
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 30,
+  "ms": 320,
+  "at": [
+   0.78,
+   1.1
+  ]
+ },
+ "PE:S:la": {
+  "file": "parcours/287bddd74f26df920edc.mp3",
+  "text": "Où est le son, la ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.77,
+   "in": 0.1,
+   "on": 0.07
+  },
+  "approved_votes": {
+   "schwa": 4,
+   "in": 9,
+   "a": 2
+  },
+  "approved_share": 0.13,
+  "extra_n_ms": 0,
+  "ms": 340,
+  "at": [
+   0.96,
+   1.3
+  ]
+ },
+ "PE:S:li": {
+  "file": "parcours/a14b710b18035aea2ce8.mp3",
+  "text": "Où est le son, li ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.69,
+   "in": 0.12,
+   "é": 0.1
+  },
+  "approved_votes": {
+   "u": 2,
+   "i": 7
+  },
+  "approved_share": 0.78,
+  "extra_n_ms": 0,
+  "ms": 310,
+  "at": [
+   0.91,
+   1.22
+  ]
+ },
+ "PE:S:lo": {
+  "file": "parcours/2017622ae7c82ce554ab.mp3",
+  "text": "Où est le son, lo ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.65,
+   "è": 0.24,
+   "on": 0.05
+  },
+  "approved_votes": {
+   "o": 1,
+   "o-open": 10
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.98,
+   1.26
+  ]
+ },
+ "PE:S:lu": {
+  "file": "parcours/1b501f00487028fbe587.mp3",
+  "text": "Où est le son, lu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.82,
+   "i": 0.12,
+   "in": 0.03
+  },
+  "approved_votes": {
+   "u": 12
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.96,
+   1.24
+  ]
+ },
+ "PE:S:ma": {
+  "file": "parcours/7fada356df83b04ed69d.mp3",
+  "text": "Où est le son, ma ?",
+  "expect": "a",
+  "v": 3,
+  "ok": false,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.8,
+   "a": 0.2
+  },
+  "approved_votes": {
+   "un": 4,
+   "in": 5,
+   "o": 2,
+   "an": 1
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 300,
+  "at": [
+   0.97,
+   1.27
+  ]
+ },
+ "PE:S:mi": {
+  "file": "parcours/ff8a07bc60522a95863a.mp3",
+  "text": "Où est le son, mi ?",
+  "expect": "i",
+  "v": 3,
+  "ok": false,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.68,
+   "o": 0.17,
+   "on": 0.07
+  },
+  "approved_votes": {},
+  "approved_share": 0.0,
+  "extra_n_ms": 330,
+  "ms": 420,
+  "at": [
+   0.85,
+   1.27
+  ]
+ },
+ "PE:S:mo": {
+  "file": "parcours/1fd46be2ccb85f7e5622.mp3",
+  "text": "Où est le son, mo ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.47,
+   "è": 0.41,
+   "on": 0.12
+  },
+  "approved_votes": {
+   "ou": 6,
+   "o-open": 10
+  },
+  "approved_share": 0.62,
+  "extra_n_ms": 0,
+  "ms": 260,
+  "at": [
+   0.86,
+   1.12
+  ]
+ },
+ "PE:S:mu": {
+  "file": "parcours/450dd18d4315530c4528.mp3",
+  "text": "Où est le son, mu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.58,
+   "o": 0.15,
+   "on": 0.11
+  },
+  "approved_votes": {
+   "u": 10
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 50,
+  "ms": 270,
+  "at": [
+   0.85,
+   1.12
+  ]
+ },
+ "PE:S:na": {
+  "file": "parcours/5292410bbdc5b447e125.mp3",
+  "text": "Où est le son, na ?",
+  "expect": "a",
+  "v": 3,
+  "ok": false,
+  "heard_as": "in",
+  "bank": {
+   "in": 0.74,
+   "a": 0.26
+  },
+  "approved_votes": {
+   "in": 11
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 260,
+  "at": [
+   0.99,
+   1.25
+  ]
+ },
+ "PE:S:ni": {
+  "file": "parcours/0c00763276444f479da7.mp3",
+  "text": "Où est le son, ni ?",
+  "expect": "i",
+  "v": 3,
+  "ok": false,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.47,
+   "o": 0.26,
+   "é": 0.24
+  },
+  "approved_votes": {},
+  "approved_share": 0.0,
+  "extra_n_ms": 250,
+  "ms": 300,
+  "at": [
+   1.0,
+   1.3
+  ]
+ },
+ "PE:S:no": {
+  "file": "parcours/47089eb1455521040d4c.mp3",
+  "text": "Où est le son, no ?",
+  "expect": "o",
+  "v": 3,
+  "retired": true,
+  "ok": true,
+  "heard_as": "on",
+  "bank": {
+   "on": 0.38,
+   "an": 0.26,
+   "in": 0.23
+  },
+  "approved_votes": {
+   "schwa": 1,
+   "in": 2,
+   "un": 3,
+   "o-open": 12
+  },
+  "approved_share": 0.67,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.92,
+   1.2
+  ]
+ },
+ "PE:S:nu": {
+  "file": "parcours/8a99d6f833dd0eb427e4.mp3",
+  "text": "Où est le son, nu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.64,
+   "é": 0.13,
+   "o": 0.11
+  },
+  "approved_votes": {
+   "u": 9
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 50,
+  "ms": 270,
+  "at": [
+   0.99,
+   1.26
+  ]
+ },
+ "PE:S:pa": {
+  "file": "parcours/523bf993ba3a8ce545c2.mp3",
+  "text": "Où est le son, pa ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.86,
+   "in": 0.11,
+   "o": 0.03
+  },
+  "approved_votes": {
+   "schwa": 1,
+   "o": 3,
+   "in": 5,
+   "a": 2
+  },
+  "approved_share": 0.18,
+  "extra_n_ms": 0,
+  "ms": 200,
+  "at": [
+   0.92,
+   1.12
+  ]
+ },
+ "PE:S:pi": {
+  "file": "parcours/f360fcab9899ba7379d6.mp3",
+  "text": "Où est le son, pi ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.54,
+   "é": 0.23,
+   "on": 0.14
+  },
+  "approved_votes": {
+   "i": 5,
+   "e": 1
+  },
+  "approved_share": 0.83,
+  "extra_n_ms": 10,
+  "ms": 260,
+  "at": [
+   0.92,
+   1.18
+  ]
+ },
+ "PE:S:po": {
+  "file": "parcours/2c69ea9b9a313ca88663.mp3",
+  "text": "Où est le son, po ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.61,
+   "è": 0.39
+  },
+  "approved_votes": {
+   "a-back": 1,
+   "ou": 10,
+   "o-open": 3
+  },
+  "approved_share": 0.21,
+  "extra_n_ms": 0,
+  "ms": 180,
+  "at": [
+   0.92,
+   1.1
+  ]
+ },
+ "PE:S:pu": {
+  "file": "parcours/36d6174c2ea401b0f965.mp3",
+  "text": "Où est le son, pu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.8,
+   "é": 0.1,
+   "i": 0.06
+  },
+  "approved_votes": {
+   "u": 11
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 240,
+  "at": [
+   0.99,
+   1.23
+  ]
+ },
+ "PE:S:ra": {
+  "file": "parcours/03648ec3a0e230b9a87b.mp3",
+  "text": "Où est le son, ra ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.92,
+   "in": 0.08
+  },
+  "approved_votes": {
+   "o": 8,
+   "a-back": 5,
+   "a": 1,
+   "in": 6
+  },
+  "approved_share": 0.3,
+  "extra_n_ms": 0,
+  "ms": 310,
+  "at": [
+   0.76,
+   1.07
+  ]
+ },
+ "PE:S:ri": {
+  "file": "parcours/81a860bb2fe4b4c65d95.mp3",
+  "text": "Où est le son, ri ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "é",
+  "bank": {
+   "é": 0.57,
+   "i": 0.33,
+   "in": 0.06
+  },
+  "approved_votes": {
+   "eu-open": 1,
+   "u": 2,
+   "i": 8
+  },
+  "approved_share": 0.73,
+  "extra_n_ms": 0,
+  "ms": 360,
+  "at": [
+   0.8,
+   1.16
+  ]
+ },
+ "PE:S:ro": {
+  "file": "parcours/dbfb6c8a99d00ae2ec4e.mp3",
+  "text": "Où est le son, ro ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.81,
+   "è": 0.17,
+   "on": 0.02
+  },
+  "approved_votes": {
+   "ou": 4,
+   "o-open": 13
+  },
+  "approved_share": 0.76,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.84,
+   1.12
+  ]
+ },
+ "PE:S:ru": {
+  "file": "parcours/c7752cb2a1603443eff0.mp3",
+  "text": "Où est le son, ru ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.42,
+   "eu": 0.14,
+   "on": 0.13
+  },
+  "approved_votes": {
+   "on": 3,
+   "u": 11
+  },
+  "approved_share": 0.79,
+  "extra_n_ms": 0,
+  "ms": 290,
+  "at": [
+   0.96,
+   1.25
+  ]
+ },
+ "PE:S:sa": {
+  "file": "parcours/205ae4a2c77f633fc9fb.mp3",
+  "text": "Où est le son, sa ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.48,
+   "in": 0.19,
+   "i": 0.14
+  },
+  "approved_votes": {
+   "schwa": 2,
+   "un": 1,
+   "in": 7
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 420,
+  "at": [
+   0.98,
+   1.4
+  ]
+ },
+ "PE:S:si": {
+  "file": "parcours/e898200ec1566c31bc4c.mp3",
+  "text": "Où est le son, si ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.4,
+   "in": 0.25,
+   "on": 0.13
+  },
+  "approved_votes": {
+   "i": 6
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 290,
+  "at": [
+   0.81,
+   1.1
+  ]
+ },
+ "PE:S:so": {
+  "file": "parcours/c9c0380b901a92cce5fd.mp3",
+  "text": "Où est le son, so ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.59,
+   "on": 0.3,
+   "u": 0.05
+  },
+  "approved_votes": {
+   "schwa": 1,
+   "o": 5,
+   "o-open": 4
+  },
+  "approved_share": 0.9,
+  "extra_n_ms": 0,
+  "ms": 350,
+  "at": [
+   0.97,
+   1.32
+  ]
+ },
+ "PE:S:su": {
+  "file": "parcours/1f7080e9e08719e97493.mp3",
+  "text": "Où est le son, su ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.79,
+   "a": 0.08,
+   "o": 0.05
+  },
+  "approved_votes": {
+   "u": 8
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 10,
+  "ms": 300,
+  "at": [
+   0.96,
+   1.26
+  ]
+ },
+ "PE:S:ta": {
+  "file": "parcours/6ebc8d06306025e3af9f.mp3",
+  "text": "Où est le son, ta ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.82,
+   "in": 0.12,
+   "o": 0.06
+  },
+  "approved_votes": {
+   "schwa": 2,
+   "in": 8,
+   "a": 1,
+   "a-back": 1
+  },
+  "approved_share": 0.17,
+  "extra_n_ms": 0,
+  "ms": 260,
+  "at": [
+   0.98,
+   1.24
+  ]
+ },
+ "PE:S:ti": {
+  "file": "parcours/ca0b19499ebdea35d496.mp3",
+  "text": "Où est le son, ti ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.71,
+   "in": 0.11,
+   "a": 0.05
+  },
+  "approved_votes": {
+   "i": 3
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 0,
+  "ms": 210,
+  "at": [
+   0.8,
+   1.01
+  ]
+ },
+ "PE:S:to": {
+  "file": "parcours/a345de56ea146e0084e0.mp3",
+  "text": "Où est le son, to ?",
+  "expect": "o",
+  "v": 3,
+  "retired": true,
+  "ok": false,
+  "heard_as": "eu",
+  "bank": {
+   "eu": 0.3,
+   "u": 0.16,
+   "é": 0.13
+  },
+  "approved_votes": {
+   "u": 7,
+   "ou": 2
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 250,
+  "at": [
+   0.99,
+   1.24
+  ]
+ },
+ "PE:S:tu": {
+  "file": "parcours/402a9c525195225077b4.mp3",
+  "text": "Où est le son, tu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.51,
+   "i": 0.23,
+   "on": 0.1
+  },
+  "approved_votes": {
+   "u": 10
+  },
+  "approved_share": 1.0,
+  "extra_n_ms": 10,
+  "ms": 290,
+  "at": [
+   0.87,
+   1.16
+  ]
+ },
+ "PE:S:va": {
+  "file": "parcours/1511a99003451d0312eb.mp3",
+  "text": "Où est le son, va ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.55,
+   "in": 0.39,
+   "i": 0.05
+  },
+  "approved_votes": {
+   "schwa": 2,
+   "o": 9,
+   "a-back": 1,
+   "un": 5
+  },
+  "approved_share": 0.06,
+  "extra_n_ms": 0,
+  "ms": 250,
+  "at": [
+   0.75,
+   1.0
+  ]
+ },
+ "PE:S:vi": {
+  "file": "parcours/bc52d1bf6b8d6e033424.mp3",
+  "text": "Où est le son, vi ?",
+  "expect": "i",
+  "v": 3,
+  "ok": true,
+  "heard_as": "i",
+  "bank": {
+   "i": 0.65,
+   "in": 0.16,
+   "é": 0.09
+  },
+  "approved_votes": {
+   "i": 11,
+   "e": 3
+  },
+  "approved_share": 0.79,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.77,
+   1.05
+  ]
+ },
+ "PE:S:vo": {
+  "file": "parcours/32fa37602f65e29198fa.mp3",
+  "text": "Où est le son, vo ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.57,
+   "è": 0.2,
+   "on": 0.08
+  },
+  "approved_votes": {
+   "un": 1,
+   "eu-open": 2,
+   "schwa": 1,
+   "ou": 4,
+   "o-open": 7
+  },
+  "approved_share": 0.47,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.91,
+   1.19
+  ]
+ },
+ "PE:S:vu": {
+  "file": "parcours/1b8f07d6a2b2fcbb7125.mp3",
+  "text": "Où est le son, vu ?",
+  "expect": "u",
+  "v": 3,
+  "ok": true,
+  "heard_as": "u",
+  "bank": {
+   "u": 0.52,
+   "on": 0.3,
+   "o": 0.06
+  },
+  "approved_votes": {
+   "schwa": 2,
+   "u": 14
+  },
+  "approved_share": 0.88,
+  "extra_n_ms": 0,
+  "ms": 280,
+  "at": [
+   0.98,
+   1.26
+  ]
+ },
+ "PE:S:za": {
+  "file": "parcours/9af584f26f648d3d5081.mp3",
+  "text": "Où est le son, za ?",
+  "expect": "a",
+  "v": 3,
+  "ok": true,
+  "heard_as": "a",
+  "bank": {
+   "a": 0.44,
+   "in": 0.33,
+   "on": 0.14
+  },
+  "approved_votes": {
+   "in": 6,
+   "o": 3,
+   "un": 1
+  },
+  "approved_share": 0.0,
+  "extra_n_ms": 0,
+  "ms": 410,
+  "at": [
+   0.98,
+   1.39
+  ]
+ },
+ "PE:S:zo": {
+  "file": "parcours/da71680c7726cf21bb52.mp3",
+  "text": "Où est le son, zo ?",
+  "expect": "o",
+  "v": 3,
+  "ok": true,
+  "heard_as": "o",
+  "bank": {
+   "o": 0.8,
+   "on": 0.12,
+   "an": 0.03
+  },
+  "approved_votes": {
+   "ou": 1,
+   "o-open": 9
+  },
+  "approved_share": 0.9,
+  "extra_n_ms": 0,
+  "ms": 420,
+  "at": [
+   0.85,
+   1.27
+  ]
+ },
+ "word:w:arbre": {
+  "file": "parcours-mots-guillaume/38c89a72790f33efea15.mp3",
+  "v": 3,
+  "want": "a",
+  "share": 0.73,
+  "top": {
+   "a": 0.73,
+   "on": 0.13,
+   "in": 0.09
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:avion": {
+  "file": "parcours-mots-guillaume/2ea0ea99b66af0e9f72a.mp3",
+  "v": 3,
+  "want": "a",
+  "share": 0.28,
+  "top": {
+   "a": 0.28,
+   "i": 0.21,
+   "o": 0.14
+  },
+  "extra_n_ms": 40
+ },
+ "word:w:bain": {
+  "file": "parcours-mots-guillaume/0370a35269605b9da327.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.72,
+  "top": {
+   "in": 0.72,
+   "o": 0.08,
+   "on": 0.06
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:ballon": {
+  "file": "parcours-mots-guillaume/0f98f625514edba14a83.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.4,
+  "top": {
+   "on": 0.4,
+   "a": 0.24,
+   "in": 0.17
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:bonbon": {
+  "file": "parcours-mots-guillaume/2e0258a5a0d262166a94.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.45,
+  "top": {
+   "on": 0.45,
+   "o": 0.31,
+   "a": 0.06
+  },
+  "extra_n_ms": 20
+ },
+ "word:w:brun": {
+  "file": "parcours-mots-guillaume/8f97061d426a67343683.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.53,
+  "top": {
+   "in": 0.53,
+   "a": 0.17,
+   "an": 0.09
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:bébé": {
+  "file": "parcours-mots-guillaume/39723af124035a1a8bc5.mp3",
+  "v": 3,
+  "want": "é",
+  "share": 0.73,
+  "top": {
+   "é": 0.73,
+   "o": 0.18,
+   "on": 0.04
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:café": {
+  "file": "parcours-mots-guillaume/d0741241633eb6df1d83.mp3",
+  "v": 3,
+  "want": "é",
+  "share": 0.29,
+  "top": {
+   "é": 0.29,
+   "in": 0.19,
+   "an": 0.13
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:canard": {
+  "file": "parcours-mots-guillaume/c29a4ca47b663aee23d2.mp3",
+  "v": 3,
+  "want": "a",
+  "share": 0.21,
+  "top": {
+   "in": 0.25,
+   "a": 0.21,
+   "o": 0.19
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:ceinture": {
+  "file": "parcours-mots-guillaume/39c5bd709d38a4ce6249.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.32,
+  "top": {
+   "in": 0.32,
+   "u": 0.23,
+   "on": 0.11
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:chèvre": {
+  "file": "parcours-mots-guillaume/89d1e6e39cb15cb75bbe.mp3",
+  "v": 3,
+  "want": "è",
+  "share": 0.23,
+  "top": {
+   "o": 0.24,
+   "è": 0.23,
+   "a": 0.21
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:citron": {
+  "file": "parcours-mots-guillaume/dfe26a6bb8bb81d9be06.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.1,
+  "top": {
+   "i": 0.36,
+   "in": 0.21,
+   "é": 0.18
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:cochon": {
+  "file": "parcours-mots-guillaume/ca109835ef1d6b528479.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.17,
+  "top": {
+   "o": 0.25,
+   "on": 0.17,
+   "a": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:danse": {
+  "file": "parcours-mots-guillaume/7f6bdbd3870a756555d7.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.33,
+  "top": {
+   "an": 0.33,
+   "in": 0.21,
+   "on": 0.17
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:demain": {
+  "file": "parcours-mots-guillaume/2c0f3f8bc40435a65760.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.35,
+  "top": {
+   "in": 0.35,
+   "o": 0.23,
+   "eu": 0.18
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:dent": {
+  "file": "parcours-mots-guillaume/b6b8b68945e894663b4f.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.58,
+  "top": {
+   "an": 0.58,
+   "in": 0.21,
+   "o": 0.08
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:domino": {
+  "file": "parcours-mots-guillaume/5f1a1ea1f781d24d25d9.mp3",
+  "v": 3,
+  "want": "o",
+  "share": 0.27,
+  "top": {
+   "o": 0.27,
+   "i": 0.25,
+   "on": 0.15
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:dragon": {
+  "file": "parcours-mots-guillaume/2530e98821a551e352e3.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.21,
+  "top": {
+   "in": 0.27,
+   "a": 0.24,
+   "on": 0.21
+  },
+  "extra_n_ms": 10
+ },
+ "word:w:gant": {
+  "file": "parcours-mots-guillaume/e1cee52f16e6d428e649.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.48,
+  "top": {
+   "an": 0.48,
+   "o": 0.21,
+   "a": 0.13
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:grand": {
+  "file": "parcours-mots-guillaume/379cef7d1e1790dacf42.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.42,
+  "top": {
+   "an": 0.42,
+   "in": 0.16,
+   "o": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:jardin": {
+  "file": "parcours-mots-guillaume/04478d5e805fee107c89.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.21,
+  "top": {
+   "i": 0.24,
+   "in": 0.21,
+   "on": 0.19
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:lapin": {
+  "file": "parcours-mots-guillaume/d48d667af07534453278.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.47,
+  "top": {
+   "in": 0.47,
+   "a": 0.13,
+   "o": 0.12
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:lundi": {
+  "file": "parcours-mots-guillaume/7c3a0233f9f8cfa5f28d.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.25,
+  "top": {
+   "i": 0.33,
+   "in": 0.25,
+   "ou": 0.16
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:lune": {
+  "file": "parcours-mots-guillaume/69b65f1f2a87f987e38b.mp3",
+  "v": 3,
+  "want": "u",
+  "share": 0.39,
+  "top": {
+   "u": 0.39,
+   "i": 0.16,
+   "on": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:lutin": {
+  "file": "parcours-mots-guillaume/51d20ac83bf300060fc8.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.34,
+  "top": {
+   "in": 0.34,
+   "on": 0.2,
+   "u": 0.19
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:main": {
+  "file": "parcours-mots-guillaume/6cf605df8ffafb503b45.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.84,
+  "top": {
+   "in": 0.84,
+   "a": 0.09,
+   "é": 0.06
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:melon": {
+  "file": "parcours-mots-guillaume/0c96a7813c00a5d8215b.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.3,
+  "top": {
+   "on": 0.3,
+   "in": 0.21,
+   "o": 0.19
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:moto": {
+  "file": "parcours-mots-guillaume/26c85b806d28019ab3e5.mp3",
+  "v": 3,
+  "want": "o",
+  "share": 0.52,
+  "top": {
+   "o": 0.52,
+   "on": 0.22,
+   "è": 0.18
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:moulin": {
+  "file": "parcours-mots-guillaume/6611ba05dc5f5f405907.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.29,
+  "top": {
+   "in": 0.29,
+   "ou": 0.14,
+   "on": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:mouton": {
+  "file": "parcours-mots-guillaume/750dae48f555f74863f8.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.21,
+  "top": {
+   "o": 0.3,
+   "on": 0.21,
+   "in": 0.16
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:mur": {
+  "file": "parcours-mots-guillaume/6638b70b30d51c3ab90d.mp3",
+  "v": 3,
+  "want": "u",
+  "share": 0.53,
+  "top": {
+   "u": 0.53,
+   "i": 0.26,
+   "o": 0.11
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:orange": {
+  "file": "parcours-mots-guillaume/4edd4688d6c5ce581a11.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.26,
+  "top": {
+   "an": 0.26,
+   "o": 0.22,
+   "è": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:panda": {
+  "file": "parcours-mots-guillaume/98ad503be96f75be717f.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.32,
+  "top": {
+   "an": 0.32,
+   "a": 0.23,
+   "on": 0.18
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:patin": {
+  "file": "parcours-mots-guillaume/9eac86f7ab88daf45e92.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.62,
+  "top": {
+   "in": 0.62,
+   "a": 0.14,
+   "on": 0.12
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:peinture": {
+  "file": "parcours-mots-guillaume/52dde81845c802dbbb89.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.3,
+  "top": {
+   "u": 0.43,
+   "in": 0.3,
+   "on": 0.09
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:plein": {
+  "file": "parcours-mots-guillaume/2ff41611270f9d09456b.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.32,
+  "top": {
+   "in": 0.32,
+   "a": 0.22,
+   "o": 0.16
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:radis": {
+  "file": "parcours-mots-guillaume/d95ab3ffe14e3974bfb2.mp3",
+  "v": 3,
+  "want": "i",
+  "share": 0.47,
+  "top": {
+   "i": 0.47,
+   "in": 0.23,
+   "o": 0.16
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:raisin": {
+  "file": "parcours-mots-guillaume/7e725d63fd32ff19af5c.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.28,
+  "top": {
+   "in": 0.28,
+   "é": 0.18,
+   "o": 0.17
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:rivière": {
+  "file": "parcours-mots-guillaume/b677fa9f693f92477364.mp3",
+  "v": 3,
+  "want": "è",
+  "share": 0.2,
+  "top": {
+   "i": 0.23,
+   "è": 0.2,
+   "in": 0.19
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:robot": {
+  "file": "parcours-mots-guillaume/61f9e2fa5f8ef2b2aa4b.mp3",
+  "v": 3,
+  "want": "o",
+  "share": 0.71,
+  "top": {
+   "o": 0.71,
+   "on": 0.12,
+   "è": 0.07
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:sapin": {
+  "file": "parcours-mots-guillaume/bb82b4f95cda40653502.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.43,
+  "top": {
+   "in": 0.43,
+   "on": 0.19,
+   "i": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:savon": {
+  "file": "parcours-mots-guillaume/1d95587c8e97265553e9.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.05,
+  "top": {
+   "in": 0.34,
+   "i": 0.19,
+   "a": 0.15
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:serpent": {
+  "file": "parcours-mots-guillaume/4a06bc4af469f7feb8f8.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.13,
+  "top": {
+   "in": 0.26,
+   "i": 0.16,
+   "é": 0.15
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:tapis": {
+  "file": "parcours-mots-guillaume/47ec63d4c6ba5a975925.mp3",
+  "v": 3,
+  "want": "i",
+  "share": 0.38,
+  "top": {
+   "i": 0.38,
+   "in": 0.21,
+   "o": 0.17
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:tente": {
+  "file": "parcours-mots-guillaume/babbfdcb1cc877aaf10f.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.36,
+  "top": {
+   "an": 0.36,
+   "in": 0.21,
+   "a": 0.11
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:tigre": {
+  "file": "parcours-mots-guillaume/ea7dc7b9335860d5c174.mp3",
+  "v": 3,
+  "want": "i",
+  "share": 0.45,
+  "top": {
+   "i": 0.45,
+   "in": 0.32,
+   "on": 0.09
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:tortue": {
+  "file": "parcours-mots-guillaume/52cbdf931c452308510b.mp3",
+  "v": 3,
+  "want": "u",
+  "share": 0.41,
+  "top": {
+   "u": 0.41,
+   "o": 0.15,
+   "in": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:train": {
+  "file": "parcours-mots-guillaume/a84bf1104e978dccaffd.mp3",
+  "v": 3,
+  "want": "in",
+  "share": 0.71,
+  "top": {
+   "in": 0.71,
+   "o": 0.09,
+   "a": 0.09
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:vent": {
+  "file": "parcours-mots-guillaume/0bb659563545cf4f9ca1.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.41,
+  "top": {
+   "an": 0.41,
+   "on": 0.18,
+   "o": 0.16
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:ventre": {
+  "file": "parcours-mots-guillaume/1c5fa053330516afeac7.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.3,
+  "top": {
+   "an": 0.3,
+   "in": 0.29,
+   "on": 0.22
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:violon": {
+  "file": "parcours-mots-guillaume/8427619c9baf200c9bf5.mp3",
+  "v": 3,
+  "want": "on",
+  "share": 0.45,
+  "top": {
+   "on": 0.45,
+   "o": 0.15,
+   "in": 0.12
+  },
+  "extra_n_ms": 20
+ },
+ "word:w:vélo": {
+  "file": "parcours-mots-guillaume/3f406687fb2a2295cd24.mp3",
+  "v": 3,
+  "want": "é",
+  "share": 0.27,
+  "top": {
+   "é": 0.27,
+   "on": 0.23,
+   "o": 0.14
+  },
+  "extra_n_ms": 0
+ },
+ "word:w:éléphant": {
+  "file": "parcours-mots-guillaume/92179e08498177eede8e.mp3",
+  "v": 3,
+  "want": "an",
+  "share": 0.21,
+  "top": {
+   "é": 0.46,
+   "an": 0.21,
+   "in": 0.11
+  },
+  "extra_n_ms": 0
+ }
+}

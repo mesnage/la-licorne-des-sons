@@ -4588,5 +4588,14 @@
  "PE:N:ou-an": "parcours/4f3efc5761228108a746.mp3",
  "PE:N:ou-in": "parcours/7773463b03a681824fad.mp3",
  "PE:N:ou-on": "parcours/b8bdfc9152af1ea627a8.mp3",
- "PE:i:ouverture": "parcours/1c76c395fd0d8d0919fd.mp3"
+ "PE:i:ouverture": "parcours/1c76c395fd0d8d0919fd.mp3",
+ "PE:N:ecrit-en": "parcours/060844519adae11abb3d.mp3",
+ "PE:N:ecrit-ein": "parcours/165098f53cbfbb37c1e4.mp3",
+ "PE:N:ecrit-ain": "parcours/67d19d7676380884c50a.mp3",
+ "PE:S2:gu": "parcours/33c2df0aba7198047347.mp3",
+ "PE:S2:chi": "parcours/47fbc5a3acbb91807fbe.mp3",
+ "PE:S2:no": "parcours/406dc637c1709c14a307.mp3",
+ "PE:i:cherche": "parcours/d0c71babfbcdde828cf8.mp3",
+ "PE:S2:to": "parcours/76e8271e22caf6eb90fe.mp3",
+ "PE:i:lettre": "parcours/40c24fefa194277caa44.mp3"
 }

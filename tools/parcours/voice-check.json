@@ -60284,5 +60284,95 @@
   "heard": "En route vers les trésors, écoute bien et choisis la bonne réponse.",
   "similarity": 1.0,
   "problems": []
+ },
+ "PE:N:ecrit-en": {
+  "file": "parcours/060844519adae11abb3d.mp3",
+  "text": "écrit, e, n !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 1.88,
+  "heard": "écrit N",
+  "similarity": 0.88,
+  "problems": []
+ },
+ "PE:N:ecrit-ein": {
+  "file": "parcours/165098f53cbfbb37c1e4.mp3",
+  "text": "écrit, e, i, n !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.43,
+  "heard": "Écris E-I-N",
+  "similarity": 0.91,
+  "problems": []
+ },
+ "PE:N:ecrit-ain": {
+  "file": "parcours/67d19d7676380884c50a.mp3",
+  "text": "écrit, a, i, n !",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.51,
+  "heard": "écrit A-I-N",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:S2:gu": {
+  "file": "parcours/33c2df0aba7198047347.mp3",
+  "text": "Où est le son… gu ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.19,
+  "heard": "Où est le son \"G\"?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PE:S2:chi": {
+  "file": "parcours/47fbc5a3acbb91807fbe.mp3",
+  "text": "Où est le son… chi ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.12,
+  "heard": "Où est le son \"chi\"?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:S2:no": {
+  "file": "parcours/406dc637c1709c14a307.mp3",
+  "text": "Où est le son… nos ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.19,
+  "heard": "Où est le son \"No\"?",
+  "similarity": 0.97,
+  "problems": []
+ },
+ "PE:i:cherche": {
+  "file": "parcours/d0c71babfbcdde828cf8.mp3",
+  "text": "Cherche bien le son…",
+  "kind": "training",
+  "day": 0,
+  "seconds": 1.72,
+  "heard": "Cherche bien le son.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:S2:to": {
+  "file": "parcours/76e8271e22caf6eb90fe.mp3",
+  "text": "Où est le son… tôt ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.12,
+  "heard": "Où est le son tôt ?",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PE:i:lettre": {
+  "file": "parcours/40c24fefa194277caa44.mp3",
+  "text": "Trouve la lettre…",
+  "kind": "training",
+  "day": 0,
+  "seconds": 1.41,
+  "heard": "Trouve la lettre.",
+  "similarity": 1.0,
+  "problems": []
  }
 }

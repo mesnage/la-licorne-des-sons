@@ -148,6 +148,8 @@ def measure(pg, tag, act, target_habitat, cards_ok, W=0, H=0, shots=False):
         'long': [[round(t), round(d)] for t, d in m['long']][:10],
         'replays': pg.evaluate(f'() => window.__heard.slice({heard0}).length'),
         'same_step': pg.evaluate(f'() => {P}.step()?.id') == step0,
+        # round 3: a question's chain has 3 or 4 clips (an approved phoneme after its carrier line): said once at most
+        'chain': pg.evaluate(f"() => ({P}.step()?.sound || []).filter(k => typeof k === 'string').length"),
     }
     if arrive_at is not None and scene_at is not None:
         out['arrive_to_scene_ms'] = round(scene_at - arrive_at)
@@ -177,7 +179,7 @@ def check(tag, r, picker=True):
         fail(f'{tag}: the scene stood still {r["still_ms"]} ms')
     if picker and r['door_step_px'] > LIMITS['door_step_px']:
         fail(f'{tag}: the doors jumped {r["door_step_px"]} px in one frame (moved {r["door_jump_px"]} px in all)')
-    if picker and (r['replays'] > 3 or not r['same_step']):
+    if picker and (r['replays'] > max(3, r.get('chain') or 0) or not r['same_step']):
         fail(f'{tag}: question said again {r["replays"]} clips / step changed {not r["same_step"]}')
 
 
