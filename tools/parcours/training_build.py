@@ -105,10 +105,10 @@ def check_lists():
             skills = {s for _, s in segment(w)} & NASAL_SKILLS
             if skills != {g}:
                 errors.append(f'Voyelles nasales: « {w} » ({g}) has the nasal spellings {sorted(skills)}')
-        # round 3: the sound is the owner's approved phoneme; a second spelling of a sound is spelled after it
+        # round 3: the sound is the owner's approved phoneme; owner, 6 Dec: a second spelling is never spelled out
         ph, spell = T.NASAL_SAY.get(g, (None, None))
-        if not ph or not ph.startswith('P:robin:') or (spell != (None if g in ('on', 'an', 'in', 'un') else g)):
-            errors.append(f'Voyelles nasales: « {g} » must be said with an approved phoneme (and spelled when not on/an/in/un)')
+        if not ph or not ph.startswith('P:robin:') or spell:
+            errors.append(f'Voyelles nasales: « {g} » must be said with an approved phoneme only (no spelled line)')
         if spell and spell not in T.NASAL_SPELL:
             errors.append(f'Voyelles nasales: no spelled line for « {g} »')
         if not 0 < T.NASAL_WEIGHT.get(g, 0) <= 1:

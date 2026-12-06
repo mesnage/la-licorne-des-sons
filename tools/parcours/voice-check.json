@@ -60374,5 +60374,15 @@
   "heard": "Trouve la lettre.",
   "similarity": 1.0,
   "problems": []
+ },
+ "PE:S2:ji": {
+  "file": "parcours/6302b06f3b54cbe368e5.mp3",
+  "text": "Où est le son… j'y ?",
+  "kind": "training",
+  "day": 0,
+  "seconds": 2.27,
+  "heard": "Où est le son J ?",
+  "similarity": 0.94,
+  "problems": []
  }
 }

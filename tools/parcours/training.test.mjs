@@ -319,7 +319,7 @@ const itemOf = (l, st) => [...l.items, ...(l.words || [])].find(x => (x.id ?? x.
 const SPELL = g => [...g].join(', ');
 const texts = read('../../audio/parcours/texts.json');
 // the syllables said again with a text that gives the plain sound (training_lists.py SYL_SAY)
-const SYL_SAY = { to: 'Où est le son… tôt ?', no: 'Où est le son… nos ?', gu: 'Où est le son… gu ?', chi: 'Où est le son… chi ?' };
+const SYL_SAY = { to: 'Où est le son… tôt ?', no: 'Où est le son… nos ?', gu: 'Où est le son… gu ?', chi: 'Où est le son… chi ?', ji: "Où est le son… j'y ?" };
 
 test('round 2/3 audit: what she hears is what the right card shows, for every item of every list', () => {
   for (const l of data.lists) for (const it of l.items) for (const chain of [it.sound || [data.mot, 200, it.a], it.sound0].filter(Boolean)) {
@@ -332,13 +332,14 @@ test('round 2/3 audit: what she hears is what the right card shows, for every it
     assert.ok(it.word.includes(it.g), `${it.id}: « ${it.word} » has no « ${it.g} »`);
     if (l.kind === 'nasal') {
       // the sound is the approved phoneme of the card's sound (an for an/en, in for in/ain/ein, un for un) or a round-2
-      // line the acoustic audit heard right; a second spelling of a sound is always spelled
+      // line the acoustic audit heard right; owner, 6 Dec: a second spelling is never spelled out (« pas besoin de dire
+      // "écrit, e, n" »)
       const ph = chain.find(k => /^P:robin:/.test(k));
       const line = said(chain[0]), sound = { on: 'on', an: 'an', in: 'in' }[it.fam];
       if (ph) assert.equal(ph, 'P:robin:' + (it.g === 'un' ? 'un' : sound), it.id);
       else if (it.g === sound || it.g === 'un') assert.equal(line, `Cherche bien le son, ${it.g} !`);
       else assert.equal(line, `Cherche bien le son, ${sound}, écrit, ${SPELL(it.g)} !`);
-      if (!['on', 'an', 'in', 'un'].includes(it.g)) assert.ok(chain.some(k => /écrit, /.test(said(k) || '')), `${it.id}: spelled`);
+      assert.ok(!chain.some(k => /écrit, /.test(said(k) || '')), `${it.id}: spelled`);
     } else if (!['c', 'g', 'h'].includes(it.g) && !/^P:robin:/.test(chain[2])) assert.equal(said(chain[0]), `Trouve la lettre, ${l.id === 'consonnes' ? it.g.toUpperCase() : it.g} !`);
   }
   // words left out of the nasal examples: their recordings were heard with another vowel (re-listen first)
@@ -446,11 +447,8 @@ test('round 2/3: a nasal round is balanced: each sound about a third, never twic
     for (const f of NASAL_FAMS) assert.ok(fam[f] / n > 0.27 && fam[f] / n < 0.4, `${reached}: ${f} ${fam[f] / n}`);
     assert.ok(((g.ein || 0) + (g.un || 0)) / n < 0.08, `ein + un ${((g.ein || 0) + (g.un || 0)) / n}`);
   }
-  // a spelled line not recorded yet: that spelling waits (« le son, an » never stands for an « en » card)
-  const today = k => (k in main || k in recorded) && !k.startsWith('PE:N:ecrit-');
-  for (const seed of SEEDS) for (const st of buildTraining(data, 'nasales', { seed, usable: today, voiced: today }).steps) {
-    if (!['on', 'an', 'in', 'un'].includes(st.answer)) assert.ok(st.sound.some(k => /écrit, /.test(said(k) || '')), `${st.answer} without its spelling`);
-  }
+  // owner, 6 Dec: no spelled line at all; « en », « ain », « ein » use the approved « an » / « in » sound
+  for (const seed of SEEDS) for (const st of buildTraining(data, 'nasales', { seed }).steps) assert.ok(!st.sound.some(k => /écrit, /.test(said(k) || '')), st.answer);
 });
 
 test('round 2: « Trouve le mot, X » doors: three written words, clearly different, a plausible length', () => {

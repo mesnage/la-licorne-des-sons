@@ -86,7 +86,9 @@ SYL_SKIP = {'ci', 'gi', 'zi', 'zu'}
 #   no  heard « non », its vowel nearer [ɔ̃]                 -> « nos » (said [no])
 #   gu  heard « songue » (no pause, vowel nearer [ø])       -> a longer pause before it
 #   chi heard « ti »                                         -> a longer pause before it
-SYL_SAY = {'to': 'Où est le son… tôt ?', 'no': 'Où est le son… nos ?', 'gu': 'Où est le son… gu ?', 'chi': 'Où est le son… chi ?'}
+#   ji  heard « di » and, owner 6 Dec, « it must be ji like the letter j » -> « j'y » (said [ʒi])
+SYL_SAY = {'to': 'Où est le son… tôt ?', 'no': 'Où est le son… nos ?', 'gu': 'Où est le son… gu ?', 'chi': 'Où est le son… chi ?',
+           'ji': "Où est le son… j'y ?"}
 
 # ---------- Lettres muettes: the last letter is written, not heard ----------
 SILENT = ['chat', 'rat', 'lit', 'nid', 'riz', 'nez', 'pied', 'lait', 'loup', 'souris', 'tapis', 'radis', 'robot',
@@ -125,14 +127,16 @@ NASAL_WEIGHT = {'on': 1, 'an': 0.6, 'en': 0.4, 'in': 0.62, 'ain': 0.24, 'ein': 0
 #   spelling -> (approved phoneme key, spelled line key or None)
 NASAL_SAY = {
     'on': ('P:robin:on', None), 'an': ('P:robin:an', None), 'in': ('P:robin:in', None), 'un': ('P:robin:un', None),
-    'en': ('P:robin:an', 'en'), 'ain': ('P:robin:in', 'ain'), 'ein': ('P:robin:in', 'ein'),
+    # owner, 6 Dec (listening page): « no need to say "écrit, e, n" — just "Cherche bien le son [en]… comme dans…
+    # dent" »: a second spelling plays the same approved sound, never spelled out
+    'en': ('P:robin:an', None), 'ain': ('P:robin:in', None), 'ein': ('P:robin:in', None),
 }
 # the spelled part, said after the approved sound (key 'PE:N:ecrit-' + spelling)
 NASAL_SPELL = {'en': 'écrit, e, n !', 'ain': 'écrit, a, i, n !', 'ein': 'écrit, e, i, n !'}
 # The round-2 lines that are still recorded and that the acoustic audit heard right are played until the new carrier is
 # recorded (« fallback »); the others are never played again: PE:N:an (« ane »), PE:N:on (half [o]), PE:N:en (« an »
 # nearer [ɛ̃]), PE:N:ein (« in » nearer [i]), PE:N:ou-an (« ane »). Key = 'PE:N:' + spelling.
-NASAL_LINE_OK = {'in': 'Cherche bien le son, in !', 'un': 'Cherche bien le son, un !', 'ain': 'Cherche bien le son, in, écrit, a, i, n !'}
+NASAL_LINE_OK = {'in': 'Cherche bien le son, in !', 'un': 'Cherche bien le son, un !'}
 # the carrier lines that come before an approved phoneme (new clips, key 'PE:i:' + name). Until they are recorded the
 # parcours' own F1 instruction (« Écoute bien ce son. Où est-il écrit ? Touche-le ! », recorded) carries the phoneme,
 # as for C and G.

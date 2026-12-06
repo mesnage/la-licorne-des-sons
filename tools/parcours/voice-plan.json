@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 4071,
- "characters": 183482,
+ "count": 4067,
+ "characters": 183397,
  "clips": [
   {
    "key": "PA:029",
@@ -164,34 +164,6 @@
    "training": true
   },
   {
-   "key": "PE:N:ain",
-   "text": "Cherche bien le son, in, écrit, a, i, n !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:N:ecrit-ain",
-   "text": "écrit, a, i, n !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:N:ecrit-ein",
-   "text": "écrit, e, i, n !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:N:ecrit-en",
-   "text": "écrit, e, n !",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
    "key": "PE:N:in",
    "text": "Cherche bien le son, in !",
    "kind": "training",
@@ -215,6 +187,13 @@
   {
    "key": "PE:S2:gu",
    "text": "Où est le son… gu ?",
+   "kind": "training",
+   "day": 0,
+   "training": true
+  },
+  {
+   "key": "PE:S2:ji",
+   "text": "Où est le son… j'y ?",
    "kind": "training",
    "day": 0,
    "training": true
@@ -376,13 +355,6 @@
   {
    "key": "PE:S:ja",
    "text": "Où est le son, ja ?",
-   "kind": "training",
-   "day": 0,
-   "training": true
-  },
-  {
-   "key": "PE:S:ji",
-   "text": "Où est le son, ji ?",
    "kind": "training",
    "day": 0,
    "training": true
