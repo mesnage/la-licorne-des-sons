@@ -28,6 +28,7 @@ export function emptyProfile(id, avatar) {
     stickers: [],        // days with a sticker
     chests: [],          // chest numbers opened (chest g = missions 5g+1…5g+5 all green; one received earlier stays)
     adult: [],           // {day, at, items:[{t, ok}]} reading aloud scored by an adult
+    grand: {},           // day -> {at, done, items:[{t, ok: true|false|null}]}: « Avec un grand », five words read aloud (owner, 6 Dec)
     minutes: {},         // dayKey -> minutes (missions, revisions, workshops: the parents' daily time)
     trainingMinutes: {}, // dayKey -> minutes of « Entraînement »: kept apart, never in the daily time (owner, r2)
     training: null,      // never kept: a free practice round is not resumed (an older save's slot is dropped)
@@ -114,6 +115,7 @@ export function sanitize(p) {
   // the entries of the maps and lists: a mission done is an object, a revision a {1: time, 2: time} object…
   out.done = Object.fromEntries(Object.entries(out.done).filter(([d, v]) => /^\d+$/.test(d) && isObj(v)));
   out.rev = Object.fromEntries(Object.entries(out.rev).filter(([d, v]) => /^\d+$/.test(d) && isObj(v)));
+  out.grand = Object.fromEntries(Object.entries(out.grand).filter(([d, v]) => /^\d+$/.test(d) && isObj(v) && Array.isArray(v.items)));
   out.skills = Object.fromEntries(Object.entries(out.skills).filter(([, v]) => isObj(v)));
   out.minutes = Object.fromEntries(Object.entries(out.minutes).filter(([, v]) => Number.isFinite(v)));
   out.trainingMinutes = Object.fromEntries(Object.entries(out.trainingMinutes).filter(([, v]) => Number.isFinite(v)));

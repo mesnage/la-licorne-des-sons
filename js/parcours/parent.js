@@ -12,6 +12,7 @@ import { WORKSHOPS } from './session.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
 import { EVENTS, OBSERVATIONS, pilotNumbers, albumKeys, storyMode } from './fables.js';
 import { bedtimeMinutes } from './album.js';
+import { grandItems, grandList, grandSummary, GRAND_TEXT } from './grand.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -28,7 +29,7 @@ const PROBLEM = {
 const kid = a => avatarPicture(a) || esc(a ?? '');
 const REASON = { corrupt: 'données illisibles', newer: 'version plus récente', migration: 'avant une mise à jour', import: 'avant un import', delete: 'avant un effacement', daily: 'copie du jour' };
 
-export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null, path = null, stories = null }) {
+export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null, cards = null, path = null, stories = null }) {
   let current = 'week', cleanup = [];
   const view = { refresh: () => { if (document.body.dataset.pscreen === 'screenParent') tab(current); } };
   gate(() => {
@@ -79,14 +80,48 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const conf = confusions(p.log).slice(0, 3);
     if (conf.length) box.append(el('h3', '', 'Ce qu’elle confond'), el('p', '', conf.map(c => `« ${esc(c.a)} » et « ${esc(c.b)} » : ${c.confused} fois sur ${c.together}`).join('<br>')));
     box.append(el('h3', '', 'Lire avec elle'), el('p', 'p-small', 'Le jeu voit seulement ses choix. Qu’elle vous lise quelques mots à voix haute reste la meilleure preuve.'));
-    const last = Object.entries(p.done).filter(([, v]) => !v.placed).sort((a, b) => b[1].at - a[1].at)[0];
-    if (grown && last) {
-      const b = el('button', 'p-next secondary', `Lire les mots de la mission ${last[0]}`); b.type = 'button';
-      b.onclick = () => grown(Number(last[0]));
-      box.append(b);
-    }
+    if (cards) box.append(grandCards(p));
     const adult = (p.adult || []).slice(-3).reverse();
     if (adult.length) box.append(el('ul', 'p-list', adult.map(a => `<li>${date(a.at)}${a.day ? ` · mission ${a.day}` : ''} : ${a.items.filter(x => x.ok).length} mots bien lus sur ${a.items.length}</li>`).join('')));
+  }
+
+  /** « Avec un grand » (owner, 6 Dec): the five-word card of every mission played, the ones left « Plus tard » first. A
+   * card opens to mark the words (✓ / à revoir, saved at once), print it, or say « C'est fait ». */
+  function grandCards(p) {
+    const sec = el('section', 'p-grand-cards');
+    // the cards offered at the end of a mission (done or « Plus tard »); missions played before the card existed (or
+    // resumed from an older save) are listed apart, folded, so the list never starts with a pile of old cards
+    const has = d => !!content.missions[d - 1]?.grand;
+    const days = Object.keys(p.grand || {}).map(Number).filter(has).sort((a, b) => b - a);
+    const older = Object.keys(p.done || {}).map(Number).filter(d => has(d) && !p.done[d].placed && !p.grand?.[d]).sort((a, b) => b - a);
+    const todo = days.filter(d => !p.grand?.[d]?.done);
+    sec.append(el('h4', '', 'Avec un grand : cinq mots à lire'),
+      el('p', 'p-small', 'À la fin de chaque mission, vous écrivez cinq mots de la mission sur une feuille ou un tableau, et elle les lit à voix haute. « Plus tard » garde la carte ici. Les minutes passées sur cette carte ne comptent pas dans son temps de jeu.'),
+      el('p', 'p-week-line p-grand-count', days.length ? `${todo.length} carte${todo.length > 1 ? 's' : ''} à faire · ${days.length - todo.length} faite${days.length - todo.length > 1 ? 's' : ''}` : 'Pas encore de carte : elles arrivent à la fin des missions.'));
+    const more = older.length ? el('details', 'p-grand-older', `<summary>Missions jouées avant ces cartes (${older.length})</summary>`) : null;
+    for (const d of [...todo, ...days.filter(d => !todo.includes(d)), ...older]) {
+      const card = content.missions[d - 1].grand, saved = p.grand?.[d] || null;
+      const det = el('details', 'p-grand-card' + (saved?.done ? ' done' : ''));
+      det.dataset.day = String(d);
+      const sum = el('summary', '', `<b>Mission ${d}</b> · ${esc(card.items.join(', '))} <small>${esc(grandSummary(saved))}</small>`);
+      det.append(sum);
+      det.addEventListener('toggle', () => {
+        if (!det.open || det.querySelector('.p-grand-words')) return;
+        const items = grandItems(card, store.profile.grand?.[d]);
+        det.append(el('p', 'p-small', esc(GRAND_TEXT[card.kind] || GRAND_TEXT.mots)),
+          grandList(items, { listen: t => cards.listen(d, t), onChange: () => { cards.save(d, card, items, false); sum.querySelector('small').textContent = grandSummary(store.profile.grand?.[d]); } }));
+        const acts = el('div', 'p-grand-actions');
+        const done = el('button', 'p-next p-grand-done', '✓ C’est fait !'); done.type = 'button';
+        done.onclick = () => { cards.save(d, card, items, true); det.classList.add('done'); sum.querySelector('small').textContent = grandSummary(store.profile.grand?.[d]); det.open = false; };
+        const print = el('button', 'p-next secondary', 'Imprimer la carte'); print.type = 'button';
+        print.onclick = () => cards.print(d, card);
+        acts.append(done, print);
+        det.append(acts);
+      });
+      (older.includes(d) ? more : sec).append(det);
+    }
+    if (more) sec.append(more);
+    return sec;
   }
 
   /** « Histoires »: the switch Fables / Paillette, each written fable (its state, its bedtime story, La Fontaine's text

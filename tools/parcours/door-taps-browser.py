@@ -16,7 +16,7 @@ MP3s are answered with a silent clip; ?debug&voiced&fast. Exit code 1 on any fai
 
     python3 tools/parcours/door-taps-browser.py --url http://localhost:8080/parcours.html [--browser-path CHROME]
 """
-import argparse, base64, sys
+import argparse, base64, json, sys
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
@@ -33,7 +33,7 @@ def check(name, ok, detail=''):
     print(('ok   ' if ok else 'FAIL ') + name + ('' if ok else '  ' + detail), flush=True)
 
 READY = f"""() => {{ const r = {P}.run; return document.body.dataset.pscreen !== 'screenMission' || !!(r && r.session.steps[r.index] && !r.locked && !r.walking
-  && (document.querySelector('#pStim').children.length || document.querySelector('#pActions').children.length || document.querySelector('#pChoices').children.length)); }}"""
+  && (document.querySelector('#pStim').children.length || document.querySelector('#pActions').children.length || document.querySelector('#pChoices').children.length || document.querySelector('.p-grand'))); }}"""
 # where the right answer is, and whether a finger at its centre reaches it
 TARGET = f"""() => {{ const P = {P}, s = P.step(); if (!s || !s.options || s.answer === undefined || s.fmt === 'F6') return {{ fmt: s && s.fmt, none: true }};
   const box = document.querySelector(`#pChoices [data-id="${{CSS.escape(String(s.answer))}}"]`);
@@ -98,6 +98,15 @@ def play(pg, label, seen, rotate_at=None, rotate_to=None, back_to=None):
             tap_answer(pg, label + ' rotated', set())
             pg.set_viewport_size(back_to); pg.wait_for_timeout(300)
             rotate_at = None
+            continue
+        if fmt == 'GRAND':
+            # « Avec un grand » (owner, 6 Dec): the grown-up's « C'est fait », tapped for real
+            r = pg.evaluate("() => { const b = document.querySelector('.p-grand-done').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, h = document.elementFromPoint(x, y); return { x, y, hit: !!h?.closest?.('.p-grand-done') }; }")
+            check(f'{label} « Avec un grand » « C’est fait » hit-testable', r['hit'], json.dumps(r))
+            pg.touchscreen.tap(r['x'], r['y'])
+            try: pg.wait_for_function("document.body.dataset.pscreen !== 'screenMission'", timeout=6000); gone = True
+            except Exception: gone = False
+            check(f'{label} « Avec un grand » « C’est fait » tap taken', gone)
             continue
         if not tap_answer(pg, label, seen): pg.evaluate(f'{P}.correct()')
         pg.wait_for_timeout(80)

@@ -391,7 +391,10 @@ prompts = {
  'end': "Bravo ! La mission est finie. Paillette est très fière de toi.", 'sleep': "Paillette est fatiguée. On continue demain !",
  'chest': "Un coffre ! Qu'y a-t-il dedans ?", 'tiles_check': "Écoute ton mot.", 'listen_first': "Écoute d'abord.",
  # the narrator presents Paillette, who never speaks in words (stories_v2.py LINES['welcome'])
- 'grown': "Avec un grand : lis ces mots à voix haute.", 'welcome': "Voici Paillette ! Les Lumis des mondes se sont endormis. Tu l'aides à les réveiller ?",
+ 'grown': "Avec un grand : lis ces mots à voix haute.",
+ # « Avec un grand » (owner, 6 Dec): the last step of every mission, five words a grown-up writes and she reads aloud
+ 'grand_call': "Maintenant, va chercher un grand ! Il va t'écrire des mots, et tu vas les lire à voix haute.",
+ 'grand_done': "Bravo ! Tu as lu tes mots à voix haute, avec un grand.", 'welcome': "Voici Paillette ! Les Lumis des mondes se sont endormis. Tu l'aides à les réveiller ?",
  'f8p_legacy': None,
  'demo': "Regarde ! Je te montre. On touche la bonne réponse.",
  'tomorrow': "Demain, Paillette cherche un nouveau son. Écoute :", 'review': "Demain, on révise tous les sons. Tu es prête ?",
@@ -429,6 +432,8 @@ OPTIONAL = {
  # review E1: new instructions never lock a mission before the Mac records them (the dictation's line until then)
  'f6_order': 'f6', 'reread_listen': 'story', 'reread_together': None, 'reread_alone': None, 'reread_book': None,
  'fable_recap': None,   # Fables F1: the recap is skipped until it is recorded
+ # « Avec un grand »: until recorded, the existing « Avec un grand : lis ces mots à voix haute. » and « Bravo ! »
+ 'grand_call': 'grown', 'grand_done': 'praise1',
  **{f'rev_w{i}': None for i in range(1, 8)}, 'rev_two': None, 'rev_one': None, 'rev_end1': 'praise1', 'rev_end2': 'praise5', 'rev_vocab': None,
  **{k: None for k in UI_PROMPTS},
 }
@@ -456,6 +461,12 @@ PRIZE_PROMPTS = {'prize_coin': "Une pièce pour ta tirelire !", 'prize_chocolate
                  'prize_candies': "Des bonbons !", 'prize_tv': "Dix minutes de télé !"}
 PROMPTS.update({k: need('RI:' + k, t, 'prompt', optional=True) for k, t in PRIZE_PROMPTS.items()})
 VOICE_OPTIONAL.update({PROMPTS[k]: None for k in PRIZE_PROMPTS})
+
+from content_grand import GRAND, LETTERS as GRAND_LETTERS
+def grand_card(d):
+    items = [x.replace('+', '') for x in GRAND[d]]
+    kind = 'lettres' if d in GRAND_LETTERS else 'phrases' if any(' ' in x for x in items) else 'mots'
+    return {'kind': kind, 'items': items}
 
 missions_out = []
 bank = set()          # real words decodable so far (lowercase)
@@ -610,7 +621,10 @@ for m in V.MISSIONS:
         'hook': m['hook'], 'qtype': m['qtype'], 'hookAudio': spoken(m['hook'], 'PK:%03d' % d, 'hook'),
         # review p2: in missions 1-30 the second line of the opening is the mission's own (stories_v2.py `frame`)
         'frame': spoken(m['frame'], 'PF:%03d' % d, 'hook') if m.get('frame') else PROMPTS['frame_new' if m['kind'] == 'NEW' else 'frame'],
-        'vocab': vocab, 'home': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['home'])})
+        'vocab': vocab, 'home': re.sub(r'/([^/\s]{1,5})/', r'« \1 »', m['home']),
+        # « Avec un grand » (owner, 6 Dec): five words a grown-up writes, read aloud by the child (content_grand.py,
+        # validate.py). Text only: a parent's « Écouter » plays the word's own clip from the missions (app.js)
+        'grand': grand_card(d)})
 
 # ---- Fables (tools/parcours/fables/, one module per fable): the told layer of each written fable for its ten missions,
 # its album and the bedtime story. The game swaps the layer behind the parents' switch (js/parcours/fables.js): the

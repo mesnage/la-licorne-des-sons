@@ -23,6 +23,8 @@ export function clipSeconds(content, key) {
 }
 
 export function stepSeconds(content, step) {
+  // « Avec un grand » (owner, 6 Dec): the grown-up's time with paper and pencil, not the child's screen time (app.js tick)
+  if (step.fmt === 'GRAND') return 0;
   const c = k => clipSeconds(content, k);
   const prompt = step.intro && step.prompt ? c(content.prompts[step.prompt]) : 0;
   // spoken options: she taps each speaker and hears every option before choosing

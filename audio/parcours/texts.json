@@ -4598,5 +4598,7 @@
 "PE:i:cherche": "Cherche bien le son…",
 "PE:S2:to": "Où est le son… tôt ?",
 "PE:i:lettre": "Trouve la lettre…",
-"PE:S2:ji": "Où est le son… j'y ?"
+"PE:S2:ji": "Où est le son… j'y ?",
+"PI:grand_done": "Bravo ! Tu as lu tes mots à voix haute, avec un grand.",
+"PI:grand_call": "Maintenant, va chercher un grand ! Il va t'écrire des mots, et tu vas les lire à voix haute."
 }

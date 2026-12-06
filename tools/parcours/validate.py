@@ -1142,6 +1142,72 @@ for m in MISSIONS[:30]:
     if len(_words(f)) > 21:
         errors.append(f"D{m['day']:03d} the opening's second line has {len(_words(f))} words (21 at most)")
 
+# ---- « Avec un grand » (owner, 6 Dec): five words of each mission, written by a grown-up and read aloud by the child
+# (content_grand.py). Five different items, the new grapheme first, each decodable on its day and read by then (the
+# missions' reading words and sentences), no held-out word, no name before it is read (two at most), not the previous list again.
+from content_grand import GRAND, LETTERS as GRAND_LETTERS, REPEAT_OK as GRAND_REPEAT_OK
+_GRP = {'è': {'è', 'ê'}, 'ai': {'ai', 'ei'}, 'ain': {'ain', 'ein'}, 'oin': {'oin', 'ien'}, 's_z': {'s_z', 'ss'}, 'c_soft': {'c_soft', 'ç'}, 'er_final': {'er_final', 'ez_final'}}
+def grand_has_new(item, m):
+    """The item shows the mission's new grapheme (or its little word, its cluster word, its silent verb ending)."""
+    new = m['new']
+    if not new:
+        return True
+    toks = tokens(item)
+    if new.startswith('FW:'):
+        return any(strip(t).lower() in new[3:].split('/') for t in toks)
+    if new == 'ent_verb':
+        return any(t.endswith('+') for t in toks)
+    if new.startswith('CL'):
+        return item in m['words']
+    return any(sk in _GRP.get(new, {new}) for t in toks for _, sk in segment(t))
+def grand_errors(missions=None):
+    missions = missions or MISSIONS
+    out, read, prev = [], set(), []
+    letters_so_far = []
+    for m in missions:
+        d = m['day']
+        read |= {strip(w.rstrip('+')).lower() for w in m['words']}
+        read |= {strip(t.rstrip('+')).lower() for s in m['story'] for t in tokens(s)}
+        names = {strip(w.rstrip('+')) for x in missions if x['day'] <= d for w in x['words'] if w[:1].isupper()}
+        items = GRAND.get(d)
+        if m['kind'] == 'NEW' and m['new'] and len(m['new']) == 1:
+            letters_so_far.append(m['new'])
+        if not items:
+            out.append(f'D{d:03d} « Avec un grand »: no list of words (content_grand.py)')
+            continue
+        low = [strip(x.replace('+', '')).lower() for x in items]
+        if len(set(low)) != len(low):
+            out.append(f'D{d:03d} « Avec un grand »: an item twice {items}')
+        if d in GRAND_LETTERS:
+            if sorted(low) != sorted(letters_so_far):
+                out.append(f'D{d:03d} « Avec un grand »: a letters card lists the letters taught ({letters_so_far}), not {items}')
+        elif len(items) != 5:
+            out.append(f'D{d:03d} « Avec un grand »: {len(items)} words, five expected')
+        for x in items:
+            for t in tokens(x):
+                tl = strip(t.rstrip('+')).lower()
+                if available_day(t) > d:
+                    out.append(f"D{d:03d} « Avec un grand »: « {t} » needs day {available_day(t)} {segment(t)}")
+                if tl not in read:
+                    out.append(f'D{d:03d} « Avec un grand »: « {t} » is not read in missions 1-{d}')
+                if tl in _held_words:
+                    out.append(f'D{d:03d} « Avec un grand »: « {t} » is a held-out test word')
+                if t[:1].isupper() and strip(t.rstrip('+')) not in names:
+                    out.append(f'D{d:03d} « Avec un grand »: the name « {t} » is not read as a word by mission {d}')
+        if sum(1 for x in items if x[:1].isupper()) > 2:
+            out.append(f'D{d:03d} « Avec un grand »: more than two names {items} (words first)')
+        if m['kind'] == 'NEW' and m['new'] and not grand_has_new(items[0], m):
+            out.append(f"D{d:03d} « Avec un grand »: the first word « {items[0]} » does not show the new {m['new']}")
+        again = sorted(set(low) & {strip(x.replace('+', '')).lower() for x in prev})
+        if again and d not in GRAND_REPEAT_OK:
+            out.append(f'D{d:03d} « Avec un grand »: {again} already in the list of mission {d - 1}')
+        prev = items
+    for d in GRAND:
+        if not any(m['day'] == d for m in missions):
+            out.append(f'« Avec un grand »: a list for an unknown mission {d}')
+    return out
+errors += grand_errors()
+
 # ---- Fables (tools/parcours/fables/, one module per fable): the generic fable rules (schema, ≈ 300 characters, the
 # Lumi's coda on new sounds, no death, the moral never told, read lines decodable on their day and names told before,
 # questions answerable from what was told, albums of 6-8 pages whose captions she read); then the fable layer of the

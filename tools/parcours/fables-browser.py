@@ -256,6 +256,26 @@ with sync_playwright() as p:
             pg.evaluate("() => document.querySelector('#btnPause').click()"); pg.wait_for_timeout(200)
             pg.evaluate("() => document.querySelector('#pauseQuit').click()"); pg.wait_for_timeout(300)
             pg.evaluate("() => document.querySelector('[data-home]')?.click()"); pg.wait_for_timeout(200)
+        # « Avec un grand » (owner, 6 Dec): the fable's last mission (M10) ends with La Fontaine's moral, then the grown-up's
+        # card with the mission's five words, then the ending (fast: the flow, not the timing)
+        if w == 390:
+            pg.close(); pg = page(ctx, 'debug&voiced&fast')
+            done_upto(pg, 9)
+            pg.evaluate(f"() => {{ window.__heard = []; {P}.start(10); }}")
+            card = None
+            for _ in range(400):
+                st = pg.evaluate(f"() => ({{ s: document.body.dataset.pscreen, f: {P}.step()?.fmt, w: {P}.run?.walking, l: {P}.run?.locked }})")
+                if st['s'] == 'screenEnd': break
+                if st['f'] == 'GRAND' and pg.locator('.p-grand-done').count():
+                    pg.wait_for_timeout(300)
+                    card = pg.evaluate(f"() => ({{ words: [...document.querySelectorAll('.p-grand-word')].map(x => x.textContent), want: {P}.content.missions[9].grand.items, heard: window.__heard.slice() }})")
+                    pg.screenshot(path=f'{SH}/{tag}-m010-grand.png')
+                    pg.locator('.p-grand-done').click(); pg.wait_for_timeout(300); continue
+                if st['s'] == 'screenMission' and st['f'] and not st['w'] and not st['l']: pg.evaluate(f"() => {P}.correct()")
+                pg.wait_for_timeout(80)
+            moral = pg.evaluate(f"() => {P}.content.fables[0].album.moral?.a")
+            ok = bool(card) and card['words'] == card['want'] and moral in card['heard'] and card['heard'].index(moral) < len(card['heard']) - 1
+            check(f'{tag} M10: the moral, then « Avec un grand » with the mission\'s words, then the ending', ok and pg.evaluate("document.body.dataset.pscreen") == 'screenEnd', card)
         done_upto(pg, 100)
         pg.evaluate(f'{P}.books()'); pg.wait_for_timeout(300)
         pg.evaluate(f"{P}.readAlbum('grenouille-boeuf')"); pg.wait_for_selector('#albumReader .alb-page')

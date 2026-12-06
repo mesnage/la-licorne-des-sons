@@ -1,0 +1,62 @@
+/* « Avec un grand » (owner, 6 Dec): the last step of every mission, a calm card for the grown-up (js/parcours/grand.js,
+   steps.js GRAND), its print card (A5, the words in large print) and the cards in the parents' area. */
+body[data-fmt=GRAND] #pPanel,body[data-fmt=GRAND] #btnHelp,body[data-fmt=GRAND] #mNote{display:none!important}
+.p-grand{position:fixed;inset:0;z-index:4;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:calc(max(10px,env(safe-area-inset-top)) + 64px) 16px calc(16px + env(safe-area-inset-bottom));background:#fbf3e2f7;color:var(--ink);
+  animation:p-grand-in .35s ease-out}
+@keyframes p-grand-in{from{opacity:0}to{opacity:1}}
+.p-grand-head{display:flex;gap:14px;align-items:center;width:100%;max-width:640px}
+.p-grand-art{font-size:46px;line-height:1;flex:none;white-space:nowrap}.p-grand-art b{font-size:40px;margin-left:2px}
+.p-grand h2{margin:0;font-size:22px;color:var(--plum)}
+.p-grand-head p{margin:4px 0 0;font-size:15px;line-height:1.4;color:#5d584d}
+.p-grand-sheet{box-sizing:border-box;width:100%;max-width:640px;background:#fffdf8;border:2px solid var(--edge);border-radius:18px;box-shadow:0 4px 0 #e7d6b3;padding:6px 16px}
+.p-grand-words{list-style:none;margin:0;padding:0}
+.p-grand-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--edge)}
+.p-grand-row:last-child{border-bottom:0}
+.p-grand-word{flex:1;min-width:0;font-family:var(--read);font-weight:600;font-size:clamp(30px,8.5vw,46px);line-height:1.2;letter-spacing:.03em;color:#1f2125;overflow-wrap:anywhere}
+.p-grand-words.long .p-grand-word{font-size:clamp(20px,5.4vw,32px);letter-spacing:.01em}
+.p-grand-marks{display:flex;gap:6px;flex:none;align-items:center}
+.p-grand-ok,.p-grand-again,.p-grand-hear{min-width:46px;min-height:46px;box-sizing:border-box;border-radius:14px;border:2px solid var(--edge);background:#fff;color:#5d584d;font:600 14px system-ui,sans-serif;padding:0 9px;cursor:pointer}
+.p-grand-ok{font-size:21px}
+.p-grand-ok[aria-pressed=true]{background:#cfe8cf;border-color:var(--ok);color:#2f6b3c}
+.p-grand-again[aria-pressed=true]{background:#ffe2b8;border-color:#d79a3e;color:#7a4b0b}
+.p-grand-hear{display:inline-flex;align-items:center;justify-content:center}.p-grand-hear svg{width:20px;height:20px}
+.p-grand-actions{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center;width:100%;max-width:640px}
+.p-grand-actions .p-next{margin:0}
+.p-grand-done{min-height:60px;font-size:20px;flex:1 1 220px}
+.p-grand-later{background:none;border:0;color:#8a8577;text-decoration:underline;font:15px system-ui,sans-serif;padding:12px 8px;cursor:pointer}
+@media (max-width:420px){.p-grand{padding-left:10px;padding-right:10px}.p-grand-sheet{padding:4px 10px}.p-grand-art{font-size:36px}.p-grand-art b{font-size:32px}
+  .p-grand-ok,.p-grand-again,.p-grand-hear{min-width:42px;min-height:44px;padding:0 6px}.p-grand-again{font-size:12px}}
+/* a sideways phone: instructions and buttons on the left, the words on the right */
+@media (orientation:landscape) and (max-height:540px){
+  .p-grand{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(320px,1.4fr);grid-template-rows:auto 1fr;align-content:start;align-items:start;column-gap:18px;row-gap:10px;padding-top:calc(max(8px,env(safe-area-inset-top)) + 54px)}
+  .p-grand-head{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:4px}
+  .p-grand-art{font-size:30px}.p-grand-art b{font-size:26px}.p-grand h2{font-size:19px}.p-grand-head p{font-size:13.5px}
+  .p-grand-sheet{grid-column:2;grid-row:1/span 2;padding:2px 12px}
+  .p-grand-row{padding:2px 0}.p-grand-word{font-size:30px}.p-grand-words.long .p-grand-word{font-size:20px}
+  .p-grand-ok,.p-grand-again,.p-grand-hear{min-height:42px}
+  .p-grand-actions{grid-column:1;grid-row:2;justify-content:flex-start}
+  .p-grand-done{min-height:52px;font-size:18px;flex:1 1 100%}
+}
+
+/* the parents' area: one card per mission played */
+.p-grand-cards h4{margin:14px 0 4px;font-size:16px}
+.p-grand-card{border:1px solid var(--edge);border-radius:14px;background:#fff;margin:6px 0;padding:0 12px}
+.p-grand-card summary{cursor:pointer;padding:10px 0;font-size:15px;line-height:1.35}
+.p-grand-card summary small{display:block;color:#8a8577}
+.p-grand-card.done summary small{color:#2f6b3c}
+.p-grand-card .p-grand-word{font-size:28px}
+.p-grand-card .p-grand-words.long .p-grand-word{font-size:20px}
+.p-grand-card .p-grand-actions{justify-content:flex-start;padding:8px 0 12px}
+.p-grand-card .p-grand-done{min-height:52px;font-size:17px;flex:0 1 auto}
+
+/* the print card: A5, the words in large print, nothing else on the page */
+.p-grand-print{display:none}
+@media print{
+  body.printing-grand{background:#fff!important}
+  body.printing-grand>*:not(#grandPrint){display:none!important}
+  body.printing-grand #grandPrint{display:block!important;color:#000}
+  .p-grand-print-head{font:10pt system-ui,sans-serif;color:#555;margin:0 0 8mm}
+  .p-grand-print ol{list-style:none;margin:0;padding:0}
+  .p-grand-print li{font-family:var(--read);font-weight:600;font-size:40pt;line-height:1.15;margin:0 0 9mm;letter-spacing:.03em;break-inside:avoid}
+}

@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 //  - a common noun of a sentence (after le, la, un, une…) is not in the next day's sentences (« vélo » M26 -> M27),
 //    books apart; the cabbage of M22-M24 (THREAD) is the episode's subject and is read on purpose;
 //  - from mission 20 at least five scored reading items (books apart).
-import { buildMission, EARLY, FORMAT_FROM, isRealReading, isReading, oneSound } from '../../js/parcours/session.js';
+import { buildMission, childSteps, EARLY, FORMAT_FROM, isRealReading, isReading, oneSound } from '../../js/parcours/session.js';
 
 export const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const norm = t => String(t).toLowerCase().replace(/[^\p{L}\s]/gu, '').replace(/\s+/g, ' ').trim();
@@ -231,7 +231,7 @@ export function fableReadProblems(fabled, paillette, seeds = SEEDS) {
     if (!lines.length) continue;
     const first = paillette.missions[m.day - 1].story?.[0]?.t;
     for (const seed of seeds) {
-      const steps = buildMission(fabled, m.day, {}, { seed }).steps;
+      const steps = childSteps(buildMission(fabled, m.day, {}, { seed }).steps);   // « Avec un grand » is the grown-up's time
       if (steps.length > 22) out.push(`D${m.day} seed ${seed}: ${steps.length} steps (22 at most)`);
       for (const t of lines) if (!steps.some(st => reads(st, t))) out.push(`D${m.day} seed ${seed}: the fable's line « ${t} » is not read`);
       const before = buildMission(paillette, m.day, {}, { seed }).steps.some(st => reads(st, first));

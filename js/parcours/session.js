@@ -1113,7 +1113,7 @@ export function arrange(steps) {
 
 /** Template numbers of a built session (the tests check them over 100 missions × 20 seeds). */
 export function templateStats(session) {
-  const steps = session.steps;
+  const steps = childSteps(session.steps);
   let run = 0, maxRun = 0;
   steps.forEach((s, i) => { run = i && fmtKey(s) === fmtKey(steps[i - 1]) ? run + 1 : 1; maxRun = Math.max(maxRun, run); });
   return { scored: steps.filter(s => s.scored).length, listen: steps.filter(s => LISTEN3.has(s.fmt)).length, maxRun, steps: steps.length };
@@ -1150,8 +1150,18 @@ export function groupF9(steps) {
   return rest;
 }
 
+/** « Avec un grand » (owner, 6 Dec): the last step of every mission, after the story, the fable's moral and the word of
+ * the day, right before the ending (stone, chest): a grown-up writes five words of the mission on paper and she reads
+ * them aloud (steps.js GRAND, app.js). Never scored, never cut by the step budget (added after it), never blocks: « Plus
+ * tard » leaves the card to the parents' area. */
+/** The child's own steps (the 22-step budget, the tests): the « Avec un grand » card is the grown-up's time. */
+export const childSteps = steps => steps.filter(s => s.fmt !== 'GRAND');
+export const grandStep = m => (m.grand?.items?.length ? { fmt: 'GRAND', prompt: null, stop: 'story', grand: m.grand, day: m.day, skills: [] } : null);
+
 function finish(steps, m, seed) {
   steps = groupF9(steps);
+  const grand = grandStep(m);
+  if (grand) steps = [...steps, grand];
   return { day: m.day, seed, kind: m.kind, steps: intros(steps.map(byPieces)).map((s, i) => { const x = { ...s }; delete x.prio; delete x.alt; delete x.lead; return { ...x, id: `${m.day}-${i}`, scored: SCORED.has(x.fmt) && !x.testout ? true : !!x.testout }; }) };
 }
 

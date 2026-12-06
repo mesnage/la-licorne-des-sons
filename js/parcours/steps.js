@@ -6,6 +6,7 @@ import { clapArt } from './art.js';
 import { keepPlaced } from './gl-page.js';
 import { moralView } from './fables.js';
 import { nbsp } from './album.js';
+import { GRAND_TEXT, GRAND_TITLE, grandItems, grandList } from './grand.js';
 
 /* What a step says when it opens and when 👂 is touched, kept for the automated crawl (voice matches screen). */
 let heardKeys = null;
@@ -57,7 +58,7 @@ export function createRenderer(ctx) {
   if (window.ResizeObserver) new ResizeObserver(() => { const w = stim.clientWidth; if (w !== lastW) { lastW = w; requestAnimationFrame(refit); } }).observe(stim);
   document.fonts?.addEventListener?.('loadingdone', () => requestAnimationFrame(refit));
 
-  function clear() { pageBox?.remove(); pageBox = null; band?.remove(); band = null; stop(); stim.replaceChildren(); choices.replaceChildren(); actions.replaceChildren(); choices.className = 'p-choices'; ctx.doors([]); }
+  function clear() { pageBox?.remove(); pageBox = null; band?.remove(); band = null; grandBox?.remove(); grandBox = null; stop(); stim.replaceChildren(); choices.replaceChildren(); actions.replaceChildren(); choices.className = 'p-choices'; ctx.doors([]); }
 
   /** The child's « go on » button: a big arrow (she cannot read « On continue »; the adult hears the label). */
   function continueButton(label = 'On continue', onClick = () => ctx.next()) {
@@ -180,7 +181,7 @@ export function createRenderer(ctx) {
   /** UI F1: « une page du Grand Livre » over the world: the album's picture (painted background + drawing) in a cream
    * page with gold corners. It fades in (300 ms), leaves at a tap or when its words are said, and is removed with the
    * step (clear). Never blocks an answer: it sits above the scene but under the header and the doors' signs. */
-  let pageBox = null, band = null, seq = 0;   // seq: bumped to end a door-answers sequence (the curtain)
+  let pageBox = null, band = null, grandBox = null, seq = 0;   // seq: bumped to end a door-answers sequence (the curtain)
   function bookPage(art) {
     pageBox?.remove();
     const box = el('figure', 'p-gl-page', `<span class="p-gl-sheet"><img class="p-gl-bg" src="${esc(art.bg)}" alt="" style="object-position:${Number(art.x) || 50}% 55%" decoding="async">`
@@ -540,6 +541,42 @@ export function createRenderer(ctx) {
       show();
       speak([prompts.ui_read]);
       return { replay: () => speak([prompts.ui_read]) };
+    },
+    /** « Avec un grand » (owner, 6 Dec): the last step of every mission. The child hears « va chercher un grand »; a calm
+     * card for the grown-up holds the five words to copy (large), a ✓ / « à revoir » per word, « C'est fait ! », a print
+     * card and a discreet « Plus tard » (the card waits in the parents' area: the path never waits for an adult). The
+     * words are never said to her: she reads them. */
+    GRAND(step) {
+      const g = ctx.grand, card = step.grand, items = grandItems(card, g?.saved?.(step.day));
+      const box = el('section', 'p-grand' + (card.items.length > 3 ? '' : ' few'));
+      box.setAttribute('role', 'region'); box.setAttribute('aria-label', GRAND_TITLE);
+      box.innerHTML = `<div class="p-grand-head"><span class="p-grand-art" aria-hidden="true">🦄<b>📝</b></span><div><h2>${GRAND_TITLE}</h2><p>${esc(GRAND_TEXT[card.kind] || GRAND_TEXT.mots)}</p></div></div>`;
+      const sheet = el('div', 'p-grand-sheet');
+      sheet.append(grandList(items, { listen: t => g?.listen?.(step.day, t) || null, size: card.kind === 'phrases' ? 'long' : '' }));
+      box.append(sheet);
+      const acts = el('div', 'p-grand-actions');
+      const done = el('button', 'p-next p-grand-done', '✓ C’est fait !'); done.type = 'button';
+      const print = el('button', 'p-next secondary p-grand-print-btn', 'Imprimer la carte'); print.type = 'button';
+      const later = el('button', 'p-grand-later', 'Plus tard'); later.type = 'button';
+      later.setAttribute('aria-label', 'Plus tard : la carte attend dans l’espace des parents');
+      let gone = false;
+      const leave = async how => {
+        if (gone) return; gone = true;
+        [done, later, print].forEach(b => { b.disabled = true; });
+        g?.save?.(step.day, card, items, how === 'done');
+        if (how === 'done') await speak([prompts.grand_done]);
+        if (current === step) ctx.next();
+      };
+      done.addEventListener('click', () => leave('done'));
+      later.addEventListener('click', () => leave('later'));
+      print.addEventListener('click', () => g?.print?.(step.day, card));
+      acts.append(done, print, later);
+      box.append(acts);
+      (ctx.pageHost || document.body).append(box);
+      grandBox = box;
+      const call = () => speak([prompts.grand_call]);
+      call();
+      return { replay: call };
     },
     /** Mission 99's adult check: the child is asked to fetch a grown-up; the list only opens behind an adult gate. */
     HELDOUT(step) {

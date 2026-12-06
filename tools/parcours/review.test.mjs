@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildMission, FORMAT_FROM } from '../../js/parcours/session.js';
+import { buildMission, childSteps, FORMAT_FROM } from '../../js/parcours/session.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/parcours/parcours-v3.json')));
@@ -115,7 +115,8 @@ test('a stop is never heard alone: its letter card says its syllable (« pa »)'
 test('every mission opens on its story: the hook is said first, then what the games are for', () => {
   for (const m of content.missions) {
     if (m.kind === 'CHECK') continue;
-    const st = buildMission(content, m.day, {}, { seed: 1 }).steps;
+    const all = buildMission(content, m.day, {}, { seed: 1 }).steps, st = childSteps(all);
+    assert.equal(all.at(-1).fmt, 'GRAND', 'D' + m.day + ': « Avec un grand » closes the mission');
     assert.equal(st[0].fmt, 'HOOK', 'D' + m.day);
     assert.ok(st[0].hook.a && st[0].frame, 'D' + m.day);
     assert.equal(st.at(-1).fmt === 'VOCAB' ? st.at(-2).fmt : st.at(-1).fmt, 'STORY');
@@ -242,7 +243,7 @@ test('review p3: review sentences of 29-30 belong to the jungle (no Momo, no lam
   for (const d of [29, 30]) for (const seed of SEEDS) {
     const st = buildMission(content, d, {}, { seed }).steps;
     for (const s of st.filter(x => x.sentence)) assert.ok(!/Momo|lama|Lulu|Lili/.test(s.sentence.t), `D${d} reads « ${s.sentence.t} »`);
-    if (d === 29) assert.ok(st.length <= 22, `D29 seed ${seed}: ${st.length} steps`);
+    if (d === 29) assert.ok(childSteps(st).length <= 22, `D29 seed ${seed}: ${st.length} steps`);
   }
 });
 
@@ -335,7 +336,7 @@ test('review p5: rhymes start in mission 8, one block after a spoken example; ne
 
 test('review p5: ≤ 22 steps in 1-30; reading starts before the eleventh listening item', () => {
   for (const { d, seed, st } of P5) {
-    assert.ok(st.length <= 22, `D${d} seed ${seed}: ${st.length} steps`);
+    assert.ok(childSteps(st).length <= 22, `D${d} seed ${seed}: ${st.length} steps`);
     const first = st.findIndex(s => ['F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F8P', 'F9'].includes(s.fmt) || s.fw);
     if (first >= 0) assert.ok(st.slice(0, first).filter(s => s.fmt === 'F2').length <= 10, `D${d}: listening items before reading`);
   }

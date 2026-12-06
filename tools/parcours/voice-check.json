@@ -60384,5 +60384,25 @@
   "heard": "Où est le son J ?",
   "similarity": 0.94,
   "problems": []
+ },
+ "PI:grand_done": {
+  "file": "parcours/cfca8c81c5e721635e71.mp3",
+  "text": "Bravo ! Tu as lu tes mots à voix haute, avec un grand.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 3.55,
+  "heard": "Bravo ! Tu as lu tes mots à voix haute avec un grand.",
+  "similarity": 1.0,
+  "problems": []
+ },
+ "PI:grand_call": {
+  "file": "parcours/cba18b6e1b8cadec053a.mp3",
+  "text": "Maintenant, va chercher un grand ! Il va t'écrire des mots, et tu vas les lire à voix haute.",
+  "kind": "prompt",
+  "day": 0,
+  "seconds": 4.68,
+  "heard": "Maintenant, va chercher un grand. Il va t'écrire des mots et tu vas les lire à voix haute.",
+  "similarity": 1.0,
+  "problems": []
  }
 }

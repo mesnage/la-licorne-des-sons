@@ -73,9 +73,14 @@ def play_to_end(pg, looks=None):
         if st['s'] == 'screenMission' and not st['w'] and not st['l']:
             if looks is not None and st['i'] != last:
                 pg.wait_for_timeout(250); last = st['i']; looks.append(pg.evaluate(LOOK))
+            # « Avec un grand » (owner, 6 Dec): the mission's last step is the grown-up's card: a real tap on « C'est fait »
+            if pg.evaluate(f"() => {P}.step()?.fmt") == 'GRAND' and pg.locator('.p-grand-done').count():
+                GRAND_SEEN.append(pg.evaluate("() => ({ words: document.querySelectorAll('.p-grand-word').length, panel: getComputedStyle(document.querySelector('#pPanel')).display, wide: document.scrollingElement.scrollWidth <= innerWidth + 1 })"))
+                pg.locator('.p-grand-done').click(); pg.wait_for_timeout(300); continue
             pg.evaluate(f"() => {P}.correct()")
         pg.wait_for_timeout(120)
     return False
+GRAND_SEEN = []
 
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=args.browser_path, args=['--autoplay-policy=no-user-gesture-required'])
@@ -162,7 +167,10 @@ with sync_playwright() as pw:
             hl = pg.evaluate("() => { const h = document.querySelector('#adventureHud').getBoundingClientRect(), i = document.querySelector('#mStops .stop:not(.cur) .stop-ico').getBoundingClientRect(), g = document.querySelector('#mStops .gbar').getBoundingClientRect(); return { w: Math.round(h.width), ico: Math.round(i.width), gauge: [Math.round(g.width), Math.round(g.height)] }; }")
             check(f'{size}.hud_compact_sideways', hl['w'] <= 560 and hl['ico'] >= 32 and hl['gauge'] == [22, 6], json.dumps(hl))
         looks = []
+        GRAND_SEEN.clear()
         check(f'{size}.mission_reaches_end', play_to_end(pg, looks))
+        check(f'{size}.mission_ends_with_grownup_card', len(GRAND_SEEN) == 1 and GRAND_SEEN[0]['words'] == 5 and GRAND_SEEN[0]['panel'] == 'none' and GRAND_SEEN[0]['wide']
+              and pg.evaluate(f"() => !!{P}.store.profile.grand?.[18]?.done"), json.dumps(GRAND_SEEN))
         looks = [x for x in looks if x]
         hook = next((x for x in looks if x['fmt'] == 'HOOK'), None)
         check(f'{size}.hook_lone_gold_play', bool(hook) and hook['solo'] and hook['arrow'] and hook['arrow']['w'] >= 78, json.dumps(hook))

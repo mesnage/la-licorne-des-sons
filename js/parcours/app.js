@@ -21,6 +21,7 @@ import { plushArt, costumeArt, prizeArt } from './art.js';
 import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
 import { keepPlaced } from './gl-page.js';
+import { wordClip, printGrand } from './grand.js';
 import { applyStories, storyMode, albums, logEvent, EVENTS, chapters, albumFiles, albumFilesToKeep, fableRevision, chapterHabitat, artOf, recapFor, albumKeys } from './fables.js';
 import { openAlbum, openAlbumUnavailable, openBedtime } from './album.js';
 import { drawnPics } from './fable-pics.js';
@@ -66,6 +67,8 @@ const REV_TRACK = { id: 'parcours:rev', info: { label: 'Parcours · révisions',
 /** B1 (alpha): the 100 missions (and their short trainings) and the workshops are counted too, each under its own line. */
 const MISSION_TRACK = { id: 'parcours:mission', info: { label: 'Parcours · missions', category: 'path' } };
 const WORKSHOP_TRACK = { id: 'parcours:atelier', info: { label: 'Parcours · ateliers', category: 'path' } };
+/** « Avec un grand » (owner, 6 Dec): each word the grown-up marks (✓ = right, « à revoir » = wrong) and each card done. */
+const GRAND_TRACK = { id: 'parcours:grand', info: { label: 'Parcours · mots lus avec un grand', category: 'path' } };
 const trackOf = session => (session?.kind === 'TRAINING' ? trainingTrack(trainingData, session) : session?.kind === 'REVISION' ? REV_TRACK : session?.kind === 'WORKSHOP' ? WORKSHOP_TRACK : MISSION_TRACK);
 const tracker = (() => { if (ISOLATED) return null; try { return createTracker(window.localStorage); } catch (e) { return null; } })();
 const track = (kind, fn, ...a) => { try { tracker?.[fn](kind.id, ...a, kind.info); } catch (e) { /* tracking never blocks an answer */ } };
@@ -304,7 +307,8 @@ async function boot() {
     bookPage: kind => fablePage(run?.session, kind), pageHost: $('#screenMission'), pic: (pic, step) => fablePic(pic, step),
     // round 2: La Fontaine's words on the fable's last day, from the mission when the saved step does not carry them
     moral: () => (fableOf(run?.session) && run.session.kind !== 'REVISION' ? mission(run.session.day)?.moral || null : null),
-    adult: items => store.update(p => p.adult.push({ day: run?.session.day, at: Date.now(), items, heldout: 'H7' }))
+    adult: items => store.update(p => p.adult.push({ day: run?.session.day, at: Date.now(), items, heldout: 'H7' })),
+    grand: grandApi
   });
   ambience.attach({ world: () => world, talking: isTalking, paused: () => paused, store: () => store, content: () => content });
   wire();
@@ -347,7 +351,7 @@ function wire() {
   $('#endNext').addEventListener('click', once(() => (endTarget === 'training-again' ? (startTraining(trainingAgain) || openTraining()) : endTarget === 'training' ? openTraining() : endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
   // the ending's green button: the next revision of the mission just played (UX: two green dots, a leaf)
   $('#endRevise').addEventListener('click', once(() => { if (endRevise) startRevision(endRevise); }));
-  $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), path: () => worldModel(content, store.profile, { next: store.nextDay() }), stories: storiesApi }); });
+  $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), cards: grandApi, path: () => worldModel(content, store.profile, { next: store.nextDay() }), stories: storiesApi }); });
   $('#btnBooks').addEventListener('click', () => { releaseWorld(); books(); });
   $('#btnRoom').addEventListener('click', () => { releaseWorld(); room(); });
   $('#btnTraining .p-foot-ico').innerHTML = TRAINING_ICON;
@@ -1135,6 +1139,9 @@ const STOP_WALK_MAX = 2400;
 async function renderStep() {
   if (!run) return;
   const step = run.session.steps[run.index];
+  // « Avec un grand »: the minutes with the grown-up and the paper are not screen time (tick skips them, the daily limit too)
+  if (step?.fmt === 'GRAND' && !run.inGrand) { tick(); run.inGrand = true; }
+  else if (step?.fmt !== 'GRAND' && run.inGrand) { run.inGrand = false; if (run.tickAt) run.tickAt = Date.now(); }
   if (!step) return finishMission();
   if (step.fmt === 'MODEL' && step.skipIfTestOut && run.testOk >= 5) { run.index++; return renderStep(); }
   let fresh = false;
@@ -1295,6 +1302,7 @@ function save() {
 function tick() {
   if (!run?.tickAt || otherTab) return;
   const min = (Date.now() - run.tickAt) / 60000; run.tickAt = Date.now();
+  if (run.inGrand) return;   // « Avec un grand »: the grown-up's card is not counted in the daily play time
   // alpha r2 bug 1 (owner): « Entraînement » never uses the day's play time of the missions; its minutes are kept apart
   if (min > 0 && min < 30) (run.session?.kind === 'TRAINING' ? store.addTrainingMinutes(min) : store.addMinutes(min));
 }
@@ -1308,7 +1316,7 @@ function advance() {
 
 function leaveMission() {
   if (run?.session?.kind === 'TRAINING') return leaveTraining();
-  tick(); if (run) save(); stop(); world?.setPaused(true);
+  tick(); if (run) save(); stop(); world?.setPaused(true); delete document.body.dataset.fmt;
   if (otherTab) { otherTab = false; run = null; store.reload(); }
   home();  // a mission that was finished during its final walk shows its ending there, once
 }
@@ -1375,6 +1383,7 @@ async function retrySound() {
 async function finishMission() {
   tick();
   renderer.clear();
+  delete document.body.dataset.fmt;   // « Avec un grand » hides the panel while it is the step
   const token = run, session = run.session;
   run.finished = true;  // from now on this run is never saved again (a quit during the final walk, a reload)
   const results = Object.values(run.results);
@@ -1571,6 +1580,28 @@ function afterSpin() {
   // « La roue des trésors »: « Encore » and « Autre jeu » once the wheel has turned (no house: design r2)
   if ($('#screenEnd').classList.contains('tr-end')) { $('#endHouse').hidden = true; const o = $('#trOther'); if (o) o.hidden = false; }
 }
+
+/* ---------- « Avec un grand » (owner, 6 Dec): five words of each mission, written by a grown-up, read aloud ---------- */
+/** Saved per mission in p.grand[day] = {at, done, items: [{t, ok}]}; the parents' tracker counts each word's first mark
+ * (✓ right, « à revoir » wrong) and each card's first « C'est fait ». Never touches stones, mastery or rewards. */
+function saveGrand(day, card, items, done) {
+  let before = null;
+  store.update(p => {
+    const g = (p.grand ||= {});
+    before = g[day] || null;
+    g[day] = { at: Date.now(), done: done || !!before?.done, items: items.map(x => ({ t: x.t, ok: x.ok === true || x.ok === false ? x.ok : null })) };
+  });
+  items.forEach((x, i) => { const was = before?.items?.[i]?.ok ?? null; if ((x.ok === true || x.ok === false) && was === null) track(GRAND_TRACK, 'record', x.ok); });
+  if (done && !before?.done) track(GRAND_TRACK, 'complete');
+}
+const grandApi = {
+  saved: day => store.profile?.grand?.[day] || null,
+  /** A parent's « Écouter »: the word's own recorded clip only (no clip on this device: no button) */
+  listen: (day, t) => { const k = wordClip(content, day, t); return k && usableFiles().has(k) ? () => speak([k]) : null; },
+  save: saveGrand,
+  print: (day, card) => printGrand(day, card),
+  card: day => mission(day)?.grand || null
+};
 
 /* ---------- reading aloud with an adult (F10) ---------- */
 const grownItems = m => [...m.words.filter(w => w.tiles.length >= 2).slice(0, 5).map(w => ({ t: w.t })), ...(m.story[0] ? [{ t: m.story[0].t }] : [])].map(x => ({ ...x, ok: null }));

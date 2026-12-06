@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildMission, listenCap } from '../../js/parcours/session.js';
+import { buildMission, childSteps, listenCap } from '../../js/parcours/session.js';
 import { stepSeconds, sessionSeconds, durationsFrom, TAP } from '../../js/parcours/estimate.js';
 
 const content = JSON.parse(readFileSync(new URL('../../content/parcours/parcours-v3.json', import.meta.url)));
@@ -157,7 +157,7 @@ for (let seed = 1; seed <= 8; seed++) for (const m of content.missions) E1.push(
 test('review E1 (B14): from world 3, 22 steps at most and never the same letter question twice in a row', () => {
   for (const { m, seed, s } of E1) {
     if (m.day <= 30) continue;
-    assert.ok(s.steps.length <= 22, `D${m.day} seed ${seed}: ${s.steps.length} steps`);
+    assert.ok(childSteps(s.steps).length <= 22, `D${m.day} seed ${seed}: ${s.steps.length} steps`);
     s.steps.forEach((x, i) => {
       const p = s.steps[i - 1];
       assert.ok(!(p && x.fmt === 'F1' && p.fmt === 'F1' && !x.fw && !p.fw && x.answer === p.answer), `D${m.day} seed ${seed}: « ${x.answer} » twice`);
