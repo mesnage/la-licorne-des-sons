@@ -9,7 +9,7 @@ Jeu de lecture en français pour les enfants de 4 à 7 ans. Une seule applicatio
   voyelles nasales, lettres muettes, mots de trois niveaux, la lettre cachée), vingt questions par partie à travers
   les mondes peints, et la roue des cadeaux à la fin si les parents l’ont activée ;
 - **Ma bibliothèque** (les albums des fables, les livres), **Ma chambre** (étoiles, peluches, costumes), les coffres,
-  les révisions, et **l’espace des parents** (progrès, réglages, histoires du soir).
+  les révisions, et **l’espace des parents** (progrès, suivi jour par jour avec export CSV, réglages, histoires du soir).
 
 Toutes les voix sont enregistrées (voix de Guillaume) : jamais de synthèse vocale de l’appareil. Tout reste sur
 l’appareil, sans compte. Site 100 % statique, sans étape de compilation, installable (hors connexion).

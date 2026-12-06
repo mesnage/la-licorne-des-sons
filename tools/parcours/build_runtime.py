@@ -463,9 +463,13 @@ PROMPTS.update({k: need('RI:' + k, t, 'prompt', optional=True) for k, t in PRIZE
 VOICE_OPTIONAL.update({PROMPTS[k]: None for k in PRIZE_PROMPTS})
 
 from content_grand import GRAND, LETTERS as GRAND_LETTERS
+from content_known import SYLLABLES as GRAND_SYL
 def grand_card(d):
     items = [x.replace('+', '') for x in GRAND[d]]
     kind = 'lettres' if d in GRAND_LETTERS else 'phrases' if any(' ' in x for x in items) else 'mots'
+    # parent test A (m4): a card with syllables or a lone letter among its words is not « 5 mots »
+    if kind == 'mots' and any(len(x) == 1 or x.lower() in GRAND_SYL for x in items):
+        kind = 'melange'
     return {'kind': kind, 'items': items}
 
 missions_out = []

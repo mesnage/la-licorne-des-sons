@@ -12,9 +12,20 @@ const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4
 /** What the grown-up reads, by kind of card (missions 1-2 have letters only, mission 96 short sentences). */
 export const GRAND_TEXT = {
   mots: 'Écrivez ces 5 mots sur une feuille ou un tableau, en lettres bien lisibles. Votre enfant les lit à voix haute ; aidez-le à découper les sons si besoin.',
+  // m4 (parent test A): the first cards mix words, syllables and letters (« Ali, li, la, Lili, a »)
+  melange: 'Écrivez ces 5 petits morceaux (des mots, des syllabes, une lettre) sur une feuille ou un tableau, en lettres bien lisibles. Votre enfant les lit à voix haute ; pour une lettre seule, elle dit son son.',
   phrases: 'Écrivez ces 5 petites phrases sur une feuille ou un tableau, en lettres bien lisibles. Votre enfant les lit à voix haute ; aidez-le à découper les sons si besoin.',
-  lettres: 'Écrivez ces lettres plusieurs fois, dans le désordre (par exemple « a i a i i »), en grand. Votre enfant dit le son de chaque lettre à voix haute.'
+  lettres: 'Écrivez ces lettres plusieurs fois, dans le désordre, en grand. Votre enfant dit le son de chaque lettre à voix haute.'
 };
+/** The card's instruction: for letters, the example is made of the card's own letters (M1: only « a », never an « i »
+ * she has not met yet). */
+export function grandText(card) {
+  if (card?.kind !== 'lettres') return GRAND_TEXT[card?.kind] || GRAND_TEXT.mots;
+  const ls = (card.items || []).filter(Boolean);
+  const ex = ls.length > 1 ? [ls[1], ls[0], ls[1], ls[0], ls[0]] : [ls[0], ls[0].toUpperCase(), ls[0], ls[0]];
+  const what = ls.length > 1 ? 'Écrivez ces lettres plusieurs fois, dans le désordre' : `Écrivez la lettre « ${ls[0]} » plusieurs fois, en minuscule et en majuscule`;
+  return `${what} (par exemple « ${ex.join(' ')} »), en grand. Votre enfant dit le son de chaque lettre à voix haute.`;
+}
 export const GRAND_TITLE = 'Avec un grand';
 
 /** The card's items with the grown-up's marks: ok = true (✓), false (à revoir) or null (not marked). */

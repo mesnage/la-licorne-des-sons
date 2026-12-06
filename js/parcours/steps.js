@@ -6,7 +6,7 @@ import { clapArt } from './art.js';
 import { keepPlaced } from './gl-page.js';
 import { moralView } from './fables.js';
 import { nbsp } from './album.js';
-import { GRAND_TEXT, GRAND_TITLE, grandItems, grandList } from './grand.js';
+import { grandText, GRAND_TITLE, grandItems, grandList } from './grand.js';
 
 /* What a step says when it opens and when 👂 is touched, kept for the automated crawl (voice matches screen). */
 let heardKeys = null;
@@ -43,9 +43,16 @@ function fit(node) {
   node.style.fontSize = '';
   const box = node.parentElement;
   if (!box || !node.isConnected) return;
-  const cs = getComputedStyle(box);
-  const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  const need = node.scrollWidth;
+  const cs = getComputedStyle(box), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+  let avail = box.clientWidth - pad;
+  // B6 (parent test B, M73 « Eau eau »): a box that grows with its text (the model card) is bounded by its panel
+  const panel = box.closest('.p-panel');
+  if (panel) {
+    const ps = getComputedStyle(panel);
+    const room = panel.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - (box.offsetWidth - box.clientWidth) - pad - 8;
+    if (room > 0) avail = Math.min(avail, room);
+  }
+  const need = Math.max(node.scrollWidth, node.getBoundingClientRect().width);   // an inline span has no scrollWidth
   if (avail > 0 && need > avail) node.style.fontSize = Math.floor(parseFloat(getComputedStyle(node).fontSize) * avail / need * 0.97) + 'px';
 }
 
@@ -291,7 +298,10 @@ export function createRenderer(ctx) {
       // the model is heard, not read: no adult caption and no sound notation in the child's view (UX W6)
       // the arrow is there at once: she may go on whenever she wants (the 👂 repeats the explanation)
       const go = continueButton('J’ai compris');
-      const show = () => { big?.classList.remove('p-later'); refit(); };
+      // m1 (parent test A): while the bridge line is said the card waits, and so does ▶ (tapped at once it skipped the
+      // letter before it was ever seen); both appear together
+      if (big && bridge) go.classList.add('p-later');
+      const show = () => { big?.classList.remove('p-later'); go.classList.remove('p-later'); refit(); };
       (bridge ? speak([bridge]).then(show) : Promise.resolve(show()))
         .then(() => (stim.isConnected && current === step ? speak([step.model?.a, 400]) : null))
         // UX r3 plan, item 10: the letter lights up while its sound is said (twice), then rests
@@ -401,7 +411,8 @@ export function createRenderer(ctx) {
         slots.classList.add('p-order'); slots.style.flexWrap = 'wrap'; slots.style.rowGap = '6px';
         [...slots.children].forEach(x => Object.assign(x.style, { width: 'auto', minWidth: '2.4em', padding: '0 .3em', fontSize: 'clamp(18px, 5.2vw, 30px)' }));
       }
-      const pool = el('div', 'p-pool');
+      // A2 (parent test A): a sentence's word stones always wrap (css: .p-pool-words), never one row wider than the panel
+      const pool = el('div', wordy ? 'p-pool p-pool-words' : 'p-pool');
       const placed = [];
       let wipe = 0;
       // the « take back » arrow sits next to the word being built (like a backspace), not below the stones
@@ -424,7 +435,7 @@ export function createRenderer(ctx) {
       };
       step.tiles.forEach(t => {
         const b = el('button', 'p-stone', esc(t.g)); b.type = 'button'; b.dataset.id = t.id;
-        if (wordy) Object.assign(b.style, { minWidth: 'auto', maxWidth: 'none', flex: '0 0 auto', padding: '0 .4em', fontSize: 'clamp(20px, 5.6vw, 30px)' });
+        if (wordy) b.classList.add('p-word-stone');
         b.addEventListener('click', () => {
           if (placed.length >= step.answer.length || slots.classList.contains('shown')) return;
           placed.push(t); refresh(); if (t.s) speak([t.s]);
@@ -570,7 +581,7 @@ export function createRenderer(ctx) {
       const g = ctx.grand, card = step.grand, items = grandItems(card, g?.saved?.(step.day));
       const box = el('section', 'p-grand' + (card.items.length > 3 ? '' : ' few'));
       box.setAttribute('role', 'region'); box.setAttribute('aria-label', GRAND_TITLE);
-      box.innerHTML = `<div class="p-grand-head"><span class="p-grand-art" aria-hidden="true">🦄<b>📝</b></span><div><h2>${GRAND_TITLE}</h2><p>${esc(GRAND_TEXT[card.kind] || GRAND_TEXT.mots)}</p></div></div>`;
+      box.innerHTML = `<div class="p-grand-head"><span class="p-grand-art" aria-hidden="true">🦄<b>📝</b></span><div><h2>${GRAND_TITLE}</h2><p>${esc(grandText(card))}</p></div></div>`;
       const sheet = el('div', 'p-grand-sheet');
       sheet.append(grandList(items, { listen: t => g?.listen?.(step.day, t) || null, size: card.kind === 'phrases' ? 'long' : '' }));
       box.append(sheet);
@@ -648,7 +659,7 @@ export function createRenderer(ctx) {
   }
 
   return {
-    render(step) { clear(); current = step; heardKeys = []; let r; try { r = (R[step.fmt] || R.READ)(step) || {}; } finally { said = heardKeys; heardKeys = null; } refit(); return r; },
+    render(step) { clear(); current = step; heardKeys = []; let r; try { r = (R[step.fmt] || R.READ)(step) || {}; } finally { said = heardKeys; heardKeys = null; } refit(); requestAnimationFrame(refit); return r; },
     clear,
     /** Clip keys said when the current step opened; capture(fn) returns the keys fn says (👂). */
     get said() { return said; },

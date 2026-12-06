@@ -66,9 +66,12 @@ function pageHtml(p, fable, { print = false, last = true } = {}) {
     const m = moralView(p.moral), last = albumPages(fable).filter(x => x.kind === 'page' && !x.epilogue).pop();
     return `<article class="alb-page alb-moral" data-kind="moral">${art(last?.art || albumPages(fable)[0].art, 'alb-art alb-art-small')}<div class="alb-text">`
       + `<p class="alb-moral-title">${esc(m.title)}</p><p class="alb-moral-by">${txt(m.by)}</p>`
-      + `<blockquote class="alb-moral-q">${m.verses.map(v => `<span class="alb-verse">${txt(v)}</span>`).join('')}</blockquote>`
+      // B5 (parent test B, album 10 at 1024×768): « Écouter » comes before the verses, so four long verses never push it
+      // under the arrows; the text scrolls if it must
+      + `${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter ${m.isMoral ? 'la morale' : 'les mots de La Fontaine'}">${LISTEN}<span>Écouter</span></button>`}`
+      + `<blockquote class="alb-moral-q" data-verses="${m.verses.length}">${m.verses.map(v => `<span class="alb-verse">${txt(v)}</span>`).join('')}</blockquote>`
       + (p.moral?.meaning ? `<p class="alb-moral-meaning"><b>Ce que cela veut dire :</b> ${txt(p.moral.meaning.t || p.moral.meaning)}</p>` : '')
-      + `${print ? '' : `<button type="button" class="alb-listen" data-told aria-label="Écouter ${m.isMoral ? 'la morale' : 'les mots de La Fontaine'}">${LISTEN}<span>Écouter</span></button>`}</div></article>`;
+      + `</div></article>`;
   }
   const lines = [p.caption, ...(p.more || [])];
   const read = lines.map((l, k) => `<p class="alb-read${k ? ' alb-read-more' : ''}${l.pseudo ? ' alb-pseudo' : ''}" data-line="${k}"><span>${txt(l.t)}</span>`
@@ -89,6 +92,28 @@ function pageHtml(p, fable, { print = false, last = true } = {}) {
 }
 
 /** A page she cannot open yet (its episode is still to play): no picture, no words, a padlock and « bientôt ». */
+/** m8 (parent test A): a page never runs under the stage's edge. When the page is taller than the stage (a two-line
+ * caption at 1024×768), its picture shrinks first (never below 40 % of its width); then the told text box, which
+ * scrolls, is cut between two lines, never through one (the ▾ says there is more). */
+function fitPage(stage) {
+  const page = stage.querySelector('.alb-page'), art = page?.querySelector(':scope > .alb-art'), box = page?.querySelector('.alb-told');
+  if (!page) return;
+  if (art) art.style.maxWidth = '';
+  if (box) box.style.maxHeight = '';
+  const over = () => page.scrollHeight - stage.clientHeight > 1;
+  // the picture shrinks only where it sits above the text (portrait and tablets), not beside it (sideways phones)
+  if (art && over() && getComputedStyle(page).display !== 'grid') {
+    const w0 = art.getBoundingClientRect().width;
+    for (let w = w0 * 0.92, k = 0; over() && w > w0 * 0.4 && k < 12; w *= 0.92, k++) art.style.maxWidth = Math.floor(w) + 'px';
+  }
+  if (!box) return;
+  const p = box.querySelector('p'), cs = getComputedStyle(box), lh = p ? parseFloat(getComputedStyle(p).lineHeight) : 0;
+  if (!lh || box.scrollHeight <= box.clientHeight + 1) return;
+  const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  const lines = Math.floor((box.clientHeight - pad) / lh);
+  if (lines >= 2) box.style.maxHeight = Math.ceil(pad + lines * lh + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth)) + 'px';
+}
+
 function lockedHtml(p) {
   const what = p.kind === 'page' ? `La page ${p.n}` : p.kind === 'moral' ? (moralView(p.moral)?.isMoral ? 'La morale' : 'La page des mots de La Fontaine') : 'La dernière page';
   return `<article class="alb-page alb-locked" data-kind="locked" data-of="${p.kind}"><figure class="alb-art alb-art-small alb-art-locked">`
@@ -137,6 +162,7 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
     stage.querySelector('[data-shelve]')?.addEventListener('click', () => close());
     // UI F1: the told text is never cut without a sign: when it scrolls, a soft fade and an arrow say « there is more »
     const box = stage.querySelector('.alb-told');
+    fitPage(stage);
     if (box) {
       const more = () => box.classList.toggle('more', box.scrollHeight - box.clientHeight - box.scrollTop > 6);
       box.addEventListener('scroll', more, { passive: true });
@@ -202,7 +228,7 @@ export function openAlbum(host, fable, { speak, stop, onEvent = () => {}, onClos
   const go = d => { i = Math.max(0, Math.min(pages.length - 1, i + d)); show(); };
   host.querySelector('.alb-prev').addEventListener('click', () => go(-1));
   host.querySelector('.alb-next').addEventListener('click', () => go(1));
-  const resized = () => host.__more?.();
+  const resized = () => { fitPage(stage); host.__more?.(); };
   window.addEventListener('resize', resized);
   const keys = e => { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') close(); };
   function close() { stop(); host.hidden = true; host.innerHTML = ''; host.__more = null; document.body.classList.remove('album-open'); window.removeEventListener('keydown', keys); window.removeEventListener('resize', resized); onClose(); }

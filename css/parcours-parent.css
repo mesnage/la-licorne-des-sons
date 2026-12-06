@@ -42,3 +42,19 @@
 .p-nosound.trying .p-nosound-retry{opacity:.6}
 .p-nosound-adult{font-family:system-ui,sans-serif;font-size:13px;color:#6b665c;margin:12px 0 0}
 @media (orientation:landscape) and (max-height:540px){.p-nosound[open]{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}.p-nosound-art{width:120px;margin:0}.p-nosound-retry{margin:0}}
+
+/* « Suivi » (parent test B, M4): answers per day or week, minutes, activities, CSV (js/parcours/progress.js) */
+.p-prog-period{margin:6px 0}
+.p-prog-days,.p-prog-acts{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.p-prog-table{font-size:14px;min-width:300px}
+.p-prog-table th small{font-weight:400;color:#6b665c}
+.p-prog-table td,.p-prog-table th{white-space:nowrap}
+.p-prog-table tfoot th,.p-prog-table tfoot td{font-weight:700;border-bottom:0}
+.p-prog-empty{color:#a39c8f}
+.p-prog-bar{display:inline-flex;width:70px;height:10px;margin-right:6px;border-radius:5px;background:#f3ecdd;overflow:hidden;vertical-align:middle}
+.p-prog-bar i{display:block;height:100%}.p-prog-bar .ok{background:#6fb47a}.p-prog-bar .no{background:#e4a05a}
+.p-prog-csv{min-height:48px;margin-top:6px}
+@media (max-width:420px){.p-prog-bar{width:40px}.p-prog-table{font-size:13px}}
+.p-prog-period{display:flex;flex-wrap:wrap;gap:8px}
+.p-prog-period .chip{min-height:44px;padding:4px 14px;font-size:15px}
+@media (max-width:420px){.p-prog-table th,.p-prog-table td{padding:6px 3px}}

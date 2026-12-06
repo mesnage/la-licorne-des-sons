@@ -12,7 +12,8 @@ import { WORKSHOPS } from './session.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
 import { EVENTS, OBSERVATIONS, pilotNumbers, albumKeys } from './fables.js';
 import { bedtimeMinutes } from './album.js';
-import { grandItems, grandList, grandSummary, GRAND_TEXT } from './grand.js';
+import { grandItems, grandList, grandSummary, grandText } from './grand.js';
+import { progressView, shownMinutes } from './progress.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -29,7 +30,7 @@ const PROBLEM = {
 const kid = a => avatarPicture(a) || esc(a ?? '');
 const REASON = { corrupt: 'données illisibles', newer: 'version plus récente', migration: 'avant une mise à jour', import: 'avant un import', delete: 'avant un effacement', daily: 'copie du jour' };
 
-export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null, cards = null, path = null, stories = null }) {
+export function openParent({ content, store, onClose, show, voiceState = () => ({}), grown = null, cards = null, path = null, stories = null, tracker = null, roue = null }) {
   let current = 'week', cleanup = [];
   const view = { refresh: () => { if (document.body.dataset.pscreen === 'screenParent') tab(current); } };
   gate(() => {
@@ -52,7 +53,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       backup(box);
       return;
     }
-    ({ week, settings, stories: storiesTab })[name === 'settings' || name === 'stories' ? name : 'week'](box);
+    ({ week, settings, stories: storiesTab, suivi })[['settings', 'stories', 'suivi'].includes(name) ? name : 'week'](box);
   }
 
   /** Ses progrès: one screen. */
@@ -65,11 +66,12 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const w = weekSummary(content, p, now);
     const action = weeklyAction(content, p, now);
     box.append(el('div', 'p-action', `<h3>À faire cette semaine</h3><p>${esc(action.text)}</p>`));
-    const minutes = Math.round(Object.entries(p.minutes || {}).filter(([k]) => new Date(k + 'T12:00:00').getTime() >= now - 7 * 864e5).reduce((a, [, m]) => a + m, 0));
+    const week7 = m => shownMinutes(Object.entries(m || {}).filter(([k]) => new Date(k + 'T12:00:00').getTime() >= now - 7 * 864e5).reduce((a, [, x]) => a + (Number.isFinite(x) ? x : 0), 0));
+    const minutes = week7(p.minutes), roueMin = week7(p.trainingMinutes);
     const next = store.nextDay(), lock = voiceState().lockedFrom;
     const coming = store.finished?.() ? 'Les 100 missions sont faites : les révisions et les livres restent ouverts.'
       : `Prochaine mission : ${next} · ${esc(content.missions[next - 1].title)}${lock && next >= lock ? ' (ses voix ne sont pas encore enregistrées)' : ''}.`;
-    box.append(el('p', 'p-week-line', `Cette semaine : ${w.missions} mission${w.missions > 1 ? 's' : ''}, ${w.days} jour${w.days > 1 ? 's' : ''} de jeu, ${minutes} minutes. ${coming}`));
+    box.append(el('p', 'p-week-line', `Cette semaine : ${w.missions} mission${w.missions > 1 ? 's' : ''}, ${w.days} jour${w.days > 1 ? 's' : ''} de jeu, ${minutes} minute${minutes > 1 ? 's' : ''}${roueMin ? ` (et ${roueMin} min de La roue des trésors)` : ''}. ${coming} <small>Le détail par jour : onglet « Suivi ».</small>`));
     // one measure per sound: her first answers when she hears the sound and looks for its letter (never timed)
     box.append(el('h3', '', 'Ses sons'), el('p', 'p-small', 'Pour chaque son : ses premières réponses quand elle entend le son et cherche sa lettre. <span class="lg acquis">acquis</span> = presque toujours juste, dans au moins trois séances. <span class="lg revoir">à revoir</span> = à retravailler ensemble.'));
     const grid = el('div', 'p-sound-grid');
@@ -85,6 +87,12 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     if (adult.length) box.append(el('ul', 'p-list', adult.map(a => `<li>${date(a.at)}${a.day ? ` · mission ${a.day}` : ''} : ${a.items.filter(x => x.ok).length} mots bien lus sur ${a.items.length}</li>`).join('')));
   }
 
+  /** « Suivi » (parent test B, M4): answers per day or week, her minutes, one row per activity, the CSV. */
+  function suivi(box) {
+    if (store.problem) box.append(el('p', 'p-flags', `⚠️ ${esc(PROBLEM[store.problem] || PROBLEM.corrupt)}`));
+    progressView(box, { tracker, profile: store.profile, several: store.profiles.length > 1 });
+  }
+
   /** « Avec un grand » (owner, 6 Dec): the five-word card of every mission played, the ones left « Plus tard » first. A
    * card opens to mark the words (✓ / à revoir, saved at once), print it, or say « C'est fait ». */
   function grandCards(p) {
@@ -96,7 +104,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const older = Object.keys(p.done || {}).map(Number).filter(d => has(d) && !p.done[d].placed && !p.grand?.[d]).sort((a, b) => b - a);
     const todo = days.filter(d => !p.grand?.[d]?.done);
     sec.append(el('h4', '', 'Avec un grand : cinq mots à lire'),
-      el('p', 'p-small', 'À la fin de chaque mission, vous écrivez cinq mots de la mission sur une feuille ou un tableau, et elle les lit à voix haute. « Plus tard » garde la carte ici. Les minutes passées sur cette carte ne comptent pas dans son temps de jeu.'),
+      el('p', 'p-small', 'À la fin de chaque mission, vous écrivez cinq mots de la mission (au début : des syllabes et des lettres, les seules qu’elle sait lire) sur une feuille ou un tableau, et elle les lit à voix haute. « Plus tard » garde la carte ici. Les minutes passées sur cette carte ne comptent pas dans son temps de jeu.'),
       el('p', 'p-week-line p-grand-count', days.length ? `${todo.length} carte${todo.length > 1 ? 's' : ''} à faire · ${days.length - todo.length} faite${days.length - todo.length > 1 ? 's' : ''}` : 'Pas encore de carte : elles arrivent à la fin des missions.'));
     const more = older.length ? el('details', 'p-grand-older', `<summary>Missions jouées avant ces cartes (${older.length})</summary>`) : null;
     for (const d of [...todo, ...days.filter(d => !todo.includes(d)), ...older]) {
@@ -108,7 +116,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       det.addEventListener('toggle', () => {
         if (!det.open || det.querySelector('.p-grand-words')) return;
         const items = grandItems(card, store.profile.grand?.[d]);
-        det.append(el('p', 'p-small', esc(GRAND_TEXT[card.kind] || GRAND_TEXT.mots)),
+        det.append(el('p', 'p-small', esc(grandText(card))),
           grandList(items, { listen: t => cards.listen(d, t), onChange: () => { cards.save(d, card, items, false); sum.querySelector('small').textContent = grandSummary(store.profile.grand?.[d]); } }));
         const acts = el('div', 'p-grand-actions');
         const done = el('button', 'p-next p-grand-done', '✓ C’est fait !'); done.type = 'button';
@@ -136,7 +144,8 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     // round 2 (design r2 P3-14): three lines, the rest under « En savoir plus »
     const intro = el('details', 'p-stories-more', `<summary>En savoir plus</summary><p class="p-small">Sur sa carte, elle voit les ${chapters.length} fables ; les sept étapes de lecture restent dans « Ses progrès › Son parcours ».</p>`);
     box.append(el('h3', '', 'Les histoires des missions'),
-      el('p', 'p-small', 'Les missions racontent dix fables de Jean de La Fontaine : une fable toutes les dix missions, un épisode par mission, et un album dans « Ma bibliothèque » à la fin de chaque fable.'), intro);
+      el('p', 'p-small', 'Les missions racontent dix fables de Jean de La Fontaine : une fable toutes les dix missions, un épisode par mission, et un album dans « Ma bibliothèque » à la fin de chaque fable.'),
+      el('p', 'p-small p-lumis-note', '<b>Les Lumis :</b> dans les histoires, ce sont les petites lumières endormies dans les mots. Chaque nouveau son en réveille une (« son Lumi chante : /a/ ! ») ; sur sa carte, les étoiles « Lumis » comptent les sons réveillés dans la fable.'), intro);
     // UI F1 (alpha r1 bug 7): the state of ALL the fables; a fable whose voices are missing keeps its missions waiting
     const waiting = states.filter(x => !x.ready);
     const line = el('p', 'p-small p-stories-state', !waiting.length ? `Les missions racontent les ${states.length} fables.`
@@ -219,7 +228,8 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     }
   }
 
-  /** Seven rows of 14 (16) dots: gold = done, ringed = next; the workshops and when each one opens. */
+  /** Seven rows of 14 (16) dots (the seven reading steps; her map shows the ten fables): gold = done, ringed = next;
+ * the workshops and when each one opens. */
   function pathMap(model, next) {
     const cur = model.find(w => w.stones.some(s => s.day === next)) || model[model.length - 1];
     const m = content.missions[next - 1];
@@ -228,12 +238,12 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const ch = (content.chapters || []).find(c => c.days && next >= c.days[0] && next <= c.days[1]) || null;
     box.append(el('h3', '', 'Son parcours'), ch
       ? el('p', 'p-week-line', `Mission ${next} / 100 · Fable ${ch.n} · ${esc(ch.title)}<br><small>étape de lecture ${cur.n} sur ${model.length} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}</small>`)
-      : el('p', 'p-week-line', `Mission ${next} / 100 · Monde ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
+      : el('p', 'p-week-line', `Mission ${next} / 100 · Étape ${cur.n} · ${esc(cur.title)}${m ? ` · « ${esc(m.title)} »` : ''}`));
     // Fables mode: her map shows the ten fables; the seven worlds are the reading milestones, here for the grown-ups
-    if (content.chapters?.length) box.append(el('p', 'p-small p-path-milestones', `Sur sa carte, elle voit les ${content.chapters.length} fables de La Fontaine (dix missions chacune) ; ici, les sept étapes de lecture du parcours.`));
+    if (content.chapters?.length) box.append(el('p', 'p-small p-path-milestones', `Sur sa carte, elle voit les ${content.chapters.length} fables de La Fontaine (dix missions chacune) ; ici, les sept étapes de lecture du parcours (les lettres et les sons qu’elle apprend, dans l’ordre).`));
     const rows = el('div', 'p-pathmap-rows');
     for (const w of model) {
-      rows.append(el('div', 'p-pathmap-row', `<span>${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.green ? ' green' : ''}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}${s.status === 'done' ? (s.green ? ' · révisions faites' : ` · révisions ${s.revs} / 2`) : ''}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
+      rows.append(el('div', 'p-pathmap-row', `<span>Étape ${w.n}. ${esc(w.title)}</span><span class="p-pathmap-dots">${w.stones.map(s => `<i class="${s.status}${s.green ? ' green' : ''}${s.kind === 'NEW' ? ' new' : ''}${s.kind === 'BOOK' ? ' book' : ''}" title="${s.day} · ${esc(s.title)}${s.status === 'done' ? (s.green ? ' · révisions faites' : ` · révisions ${s.revs} / 2`) : ''}"></i>`).join('')}</span><small>${w.done} / ${w.total}</small>`));
     }
     box.append(rows);
     // revisions (2 Dec): yellow = mission done, green = its two revisions done too; a chest opens on five green stones
@@ -242,7 +252,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     // every stone's title, world by world (on a phone the child's path shows only today's card: UX r5 plan, item 15)
     const titles = el('div', 'p-pathmap-titles');
     for (const w of model) {
-      const d = el('details', 'p-pathmap-world', `<summary>Monde ${w.n} · ${esc(w.title)} <small>${w.done} / ${w.total}${w.green ? ` · ${w.green} vertes` : ''}</small></summary><ol>${w.stones.map(s => `<li class="${s.status}${s.green ? ' green' : ''}"><b>${s.day}</b> ${esc(s.title)}<span>${s.status === 'done' ? (s.green ? '✓ vert' : `✓ jaune · révisions ${s.revs} / 2`) : s.status === 'current' ? '← aujourd’hui' : ''}</span></li>`).join('')}</ol>`);
+      const d = el('details', 'p-pathmap-world', `<summary>Étape ${w.n} · ${esc(w.title)} <small>${w.done} / ${w.total}${w.green ? ` · ${w.green} vertes` : ''}</small></summary><ol>${w.stones.map(s => `<li class="${s.status}${s.green ? ' green' : ''}"><b>${s.day}</b> ${esc(s.title)}<span>${s.status === 'done' ? (s.green ? '✓ vert' : `✓ jaune · révisions ${s.revs} / 2`) : s.status === 'current' ? '← aujourd’hui' : ''}</span></li>`).join('')}</ol>`);
       if (w === cur) d.open = true;
       titles.append(d);
     }
@@ -261,13 +271,13 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     if (store.profiles.length > 1) box.append(el('p', 'p-week-line p-kid-line', `Réglages de l’enfant <span class="p-kid-pic">${kid(p.avatar)}</span> (pour un autre enfant : touchez son animal dans « Enfants » plus bas).`));
     box.append(el('h3', '', 'Jouer ensemble'), el('ul', 'p-list p-coplay', [
       'Asseyez-vous à côté d’elle : c’est elle qui touche l’écran, vous êtes son équipier.',
-      'Après une erreur, dites « Pas grave, on réécoute » (le bouton 👂). Le jeu montre la bonne réponse au deuxième essai.',
-      'Une mission par jour suffit. Si elle est fatiguée : ⏸ puis 🏠, la mission reprendra au même endroit.'
+      'Après une erreur, dites « Pas grave, on réécoute » (le bouton haut-parleur, en haut, fait réécouter la question). Le jeu montre la bonne réponse au deuxième essai.',
+      'Une mission par jour suffit. Si elle est fatiguée : le bouton pause (les deux barres, en haut) puis la maison, la mission reprendra au même endroit.'
     ].map(t => `<li>${esc(t)}</li>`).join('')));
     const nextHome = content.missions[store.nextDay() - 1]?.home;
     if (nextHome) box.append(el('p', 'p-small', `<strong>Deux minutes à la maison :</strong> ${esc(nextHome)}`));
-    row('Roue des cadeaux de la famille : bonbons, chocolat, 10 minutes de télé ou une pièce, au plus un tour par jour après une mission finie', check(s.wheel === true, (q, v) => { q.settings.wheel = v; }));
-    box.append(el('p', 'p-small', 'Désactivée au départ. Les friandises et l’écran promis en récompense peuvent faire lire « pour gagner » plutôt que pour le plaisir : le jeu a déjà ses propres surprises (autocollants, coffres, peluches).'));
+    row('Roue des cadeaux de la famille (bonbons, chocolat, 10 minutes de télé ou une pièce) : un tour après la mission du jour (au plus un par jour), et un tour après chaque partie finie de « La roue des trésors »', check(s.wheel === true, (q, v) => { q.settings.wheel = v; }));
+    box.append(el('p', 'p-small', 'Désactivée au départ. À ne pas confondre avec « La roue des trésors » (le bouton en bas de son écran d’accueil), qui est une série de petits jeux d’entraînement libres. Les friandises et l’écran promis en récompense peuvent faire lire « pour gagner » plutôt que pour le plaisir : le jeu a déjà ses propres surprises (autocollants, coffres, peluches).'));
     const lim = el('select'); [10, 15, 20, 30].forEach(n => lim.append(new Option(n + ' minutes', n, false, s.limit === n)));
     lim.onchange = () => store.update(q => { q.settings.limit = Number(lim.value); });
     row('Temps de jeu par jour', lim);
@@ -315,7 +325,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       store.createProfile({ avatar: ['🐻', '🦊', '🐰', '🐼', '🐸'][store.profiles.length % 5] }); tab('settings');
     };
     kids.append(add); box.append(kids);
-    if (store.profiles.length > 1) box.append(el('p', 'p-small', 'Chaque enfant a ses missions, ses réglages et ses coffres. Le « Suivi des progrès » du menu principal et la roue des cadeaux sont communs à toute la famille.'));
+    if (store.profiles.length > 1) box.append(el('p', 'p-small', 'Chaque enfant a ses missions, ses réglages et ses coffres. L’onglet « Suivi » (réponses par jour) et la roue des cadeaux sont communs à toute la famille ; le temps de jeu est celui de l’enfant choisi.'));
 
     const v = voiceState();
     const playable = v.lockedFrom && v.lockedFrom <= 100 ? `Elle peut jouer les missions 1 à ${v.lockedFrom - 1} ; les suivantes s’ouvriront quand leurs voix seront enregistrées (une mise à jour du jeu).` : 'Les voix des 100 missions sont prêtes.';
@@ -357,9 +367,11 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const all = clipFiles(allKeys);
     const status = el('p', 'p-small', 'Voix gardées sur l’appareil : vérification…'); sec.append(status);
     let alive = true; cleanup.push(() => { alive = false; });
-    Promise.all([countKept(nextFiles), countKept(ahead)]).then(([a, b]) => {
+    // B1 (parent test B): La roue des trésors too (its voices are kept after its first visit online, as the missions')
+    const roueFiles = roue ? roue.files().catch(() => []) : Promise.resolve([]);
+    Promise.all([countKept(nextFiles), countKept(ahead), roueFiles.then(f => countKept(f).then(n => [n, f.length]))]).then(([a, b, [r, rt]]) => {
       if (!alive) return;
-      status.textContent = `Voix gardées sur l’appareil : mission ${next} ${a === nextFiles.length ? 'prête sans connexion' : `: ${a} voix sur ${nextFiles.length}`} ; missions 1 à ${upTo} : ${b} voix sur ${ahead.length}.`;
+      status.textContent = `Voix gardées sur l’appareil : mission ${next} ${a === nextFiles.length ? 'prête sans connexion' : `: ${a} voix sur ${nextFiles.length}`} ; missions 1 à ${upTo} : ${b} voix sur ${ahead.length}${rt ? ` ; La roue des trésors : ${r === rt ? 'prête sans connexion' : `${r} voix sur ${rt}`}` : ''}.`;
     });
     const buttons = el('div', 'p-offline-buttons'); sec.append(buttons);
     const progress = el('p', 'p-small', ''); progress.setAttribute('role', 'status'); sec.append(progress);
@@ -368,7 +380,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       b.onclick = async () => {
         if (offlineState().worker !== 'ready') { progress.textContent = 'Attendez que le parcours soit gardé sur l’appareil (avec une connexion), puis réessayez.'; return; }
         buttons.querySelectorAll('button').forEach(x => { x.disabled = true; });
-        const r = await keepVoices(files, { cancelled: () => !alive, width: 3, onProgress: x => { if (alive) progress.textContent = `Téléchargement des voix : ${x.done + x.failed} / ${x.total}`; } });
+        const r = await keepVoices(typeof files === 'function' ? await files() : files, { cancelled: () => !alive, width: 3, onProgress: x => { if (alive) progress.textContent = `Téléchargement des voix : ${x.done + x.failed} / ${x.total}`; } });
         if (!alive) return;
         buttons.querySelectorAll('button').forEach(x => { x.disabled = false; });
         progress.textContent = r.skipped ? 'Le parcours n’est pas encore gardé sur l’appareil : rechargez la page avec une connexion.'
@@ -377,7 +389,8 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       buttons.append(b);
     };
     keep(ahead, `Garder les voix des missions 1 à ${upTo}`);
-    keep(all, 'Garder toutes les voix (environ 45 Mo)');
+    // every mission's voices and La roue des trésors' (measured 6 Dec: about 130 + 3 MB)
+    keep(async () => [...all, ...(roue ? await roue.files().catch(() => []) : [])], 'Garder toutes les voix (environ 135 Mo)');
     const st = el('p', 'p-small', ''); sec.append(st);
     storageState().then(x => {
       if (!alive) return;

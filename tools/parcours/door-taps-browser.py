@@ -154,7 +154,7 @@ with sync_playwright() as pw:
         pg.evaluate(f'{P}.map()'); pg.wait_for_timeout(200)
         ctx.close()
 
-    # a double tap on « J'ai compris »: the next model step is not skipped (real speed: the arrows are there at once)
+    # a double tap on « J'ai compris »: the next model step is not skipped (real speed: the arrow is there once the card is)
     ctx = context(b, 390, 844); pg = open_page(ctx, 'debug&voiced')
     pg.evaluate(f'{P}.start(12)'); pg.wait_for_function("document.body.dataset.pscreen === 'screenMission'")
     for _ in range(30):
@@ -162,6 +162,8 @@ with sync_playwright() as pw:
         if pg.evaluate(f"{P}.step().fmt === 'MODEL' && !!{P}.run.session.steps[{P}.run.index + 1] && {P}.run.session.steps[{P}.run.index + 1].fmt === 'MODEL'"): break
         pg.evaluate(f'{P}.correct()'); pg.wait_for_timeout(200)
     i = pg.evaluate(f'{P}.run.index')
+    # parent test A (m1): the arrow waits (hidden) while the bridge line before the letter card is said
+    pg.wait_for_function("() => { const a = document.querySelector('#pActions .p-arrow'); return a && getComputedStyle(a).visibility === 'visible'; }", timeout=30000)
     box = pg.locator('#pActions .p-arrow').bounding_box()
     x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
     pg.touchscreen.tap(x, y); pg.wait_for_timeout(120); pg.touchscreen.tap(x, y); pg.wait_for_timeout(900)

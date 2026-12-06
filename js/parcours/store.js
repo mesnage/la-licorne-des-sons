@@ -31,6 +31,7 @@ export function emptyProfile(id, avatar) {
     grand: {},           // day -> {at, done, items:[{t, ok: true|false|null}]}: « Avec un grand », five words read aloud (owner, 6 Dec)
     minutes: {},         // dayKey -> minutes (missions, revisions, workshops: the parents' daily time)
     trainingMinutes: {}, // dayKey -> minutes of « Entraînement »: kept apart, never in the daily time (owner, r2)
+    grandMinutes: {},    // dayKey -> minutes of « Avec un grand » (the grown-up's card): never screen time, tracker only
     training: null,      // never kept: a free practice round is not resumed (an older save's slot is dropped)
     log: [],             // last 400 first answers {day, fmt, ok, assisted, at, skills, t?, c?, o?}
     flags: [],           // parent notices
@@ -119,6 +120,7 @@ export function sanitize(p) {
   out.skills = Object.fromEntries(Object.entries(out.skills).filter(([, v]) => isObj(v)));
   out.minutes = Object.fromEntries(Object.entries(out.minutes).filter(([, v]) => Number.isFinite(v)));
   out.trainingMinutes = Object.fromEntries(Object.entries(out.trainingMinutes).filter(([, v]) => Number.isFinite(v)));
+  out.grandMinutes = Object.fromEntries(Object.entries(out.grandMinutes).filter(([, v]) => Number.isFinite(v)));
   // « Entraînement » rounds are never resumed: the slot an earlier version left in the save goes (alpha r2 bug 4)
   out.training = null;
   for (const k of ['log', 'flags', 'audio', 'adult']) out[k] = out[k].filter(isObj);
@@ -134,6 +136,8 @@ export function sanitize(p) {
   if (!(out.settings.limit > 0)) out.settings.limit = base.settings.limit;
   return out;
 }
+
+const exact = v => Math.round(v * 1e4) / 1e4;
 
 export function createStore(storage, { now = () => Date.now() } = {}) {
   let state = null, persistent = true, problem = null, protect = false, lastDaily = null;
@@ -241,10 +245,14 @@ export function createStore(storage, { now = () => Date.now() } = {}) {
       p.done[d] = { ...prev, replays: (prev.replays || 0) + 1, last: { at: now(), ...rec } };
       return false;
     },
-    addMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.minutes[k] = Math.round(((p.minutes[k] || 0) + min) * 10) / 10; }); },
-    /** « Entraînement » (owner, r2): its minutes are kept apart and never close a mission or a revision (kept to the
-     * thousandth: a tick between two answers is short and would round to 0). */
-    addTrainingMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.trainingMinutes = p.trainingMinutes || {}; p.trainingMinutes[k] = Math.round(((p.trainingMinutes[k] || 0) + min) * 1000) / 1000; }); },
+    /** Play time of missions, revisions and workshops (the parents' daily limit). Kept exact (to 1/10 000 min, under
+     * 10 ms): a tick happens at every step and a quick step lasts 2-3 s, so rounding the total to 0.1 min at each tick
+     * lost every short step (parent test A, M1). Round only for display (progress.js `shownMinutes`). */
+    addMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.minutes[k] = exact((p.minutes[k] || 0) + min); }); },
+    /** « Entraînement » (owner, r2): its minutes are kept apart and never close a mission or a revision. */
+    addTrainingMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.trainingMinutes = p.trainingMinutes || {}; p.trainingMinutes[k] = exact((p.trainingMinutes[k] || 0) + min); }); },
+    /** « Avec un grand »: the minutes with the grown-up's card, never screen time; shown in the parents' tracker only. */
+    addGrandMinutes(min) { api.update(p => { const k = dayKey(new Date(now())); p.grandMinutes = p.grandMinutes || {}; p.grandMinutes[k] = exact((p.grandMinutes[k] || 0) + min); }); },
     minutesToday() { return api.profile?.minutes[dayKey(new Date(now()))] || 0; },
     /** One mission a day: after today's mission (or the time limit), Paillette sleeps until tomorrow, unless a parent
      * granted one more today (each grant opens one more mission and lifts the time limit). */

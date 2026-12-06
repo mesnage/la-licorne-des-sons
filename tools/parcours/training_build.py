@@ -251,8 +251,11 @@ def build(need, item, emoji, manifest, plan):
         for g, (fam, words) in table.items():
             fallback = None
             if upper and g in T.SOUND_SAID:
-                # r2: C, G said by their sound (the parcours' F1 instruction + Guillaume's phoneme), never « sé » + canard
-                said = [PI_F1, 300, T.SOUND_SAID[g], 500]
+                # r2: C, G said by their sound (Guillaume's phoneme), never « sé » + canard. Parent test B (m1): in the
+                # letters' own carrier « Trouve la lettre… » (recorded, as for e), so the list sounds alike; the
+                # parcours' F1 instruction stays the fallback
+                said = [carrier['lettre'], 250, T.SOUND_SAID[g], 500]
+                fallback = [PI_F1, 300, T.SOUND_SAID[g], 500]
             elif upper and g == 'h':
                 said = [say(*T.H_LINE), 400]
             elif not upper and g in T.VOWEL_APPROVED:
