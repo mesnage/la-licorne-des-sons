@@ -20,3 +20,8 @@ CLAUDE.md
 *-recording_*.json
 docs
 .assetsignore
+
+# Local backups and downloaded tooling
+_to_delete
+sauvegardes
+*.whl

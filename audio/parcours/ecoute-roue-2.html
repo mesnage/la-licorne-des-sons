@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>À écouter — La roue des trésors</title>
+<style>
+body{font:16px/1.4 system-ui,-apple-system,sans-serif;margin:0;background:#fbf7f0;color:#2b2533}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e8dfd0;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:2}
+h1{font-size:18px;margin:0;flex:1}
+.count{color:#6b6178;font-size:14px}
+button{font:inherit;border:1px solid #d9cfe6;background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+button.main{background:#6b4bb3;color:#fff;border-color:#6b4bb3}
+main{max-width:900px;margin:0 auto;padding:12px 16px 80px}
+h2{font-size:17px;margin:28px 0 4px}
+.hint{color:#6b6178;margin:0 0 10px;font-size:14px}
+.row{background:#fff;border:1px solid #eee4d6;border-radius:14px;padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.row.ok{border-color:#7cc59a;background:#f2fbf5}.row.bad{border-color:#e48a8a;background:#fdf3f3}
+.play{width:46px;height:46px;border-radius:50%;font-size:18px;background:#f3eefc}
+.t{font-weight:600}.e{font-size:14px;color:#5b5368}.clips{font-size:12px;color:#8a8196;margin-top:2px}
+.v{display:flex;gap:6px}.v button.on.okb{background:#2f9e5b;color:#fff;border-color:#2f9e5b}.v button.on.badb{background:#d14b4b;color:#fff;border-color:#d14b4b}
+textarea{grid-column:2/4;width:100%;box-sizing:border-box;border:1px solid #e3d9cc;border-radius:8px;padding:6px;font:inherit;font-size:14px;display:none}
+.row.bad textarea{display:block}
+.miss{color:#b4462e;font-size:12px}
+</style></head><body>
+<header><h1>À écouter — La roue des trésors</h1><span class="count" id="count"></span>
+<button id="next" class="main">▶ Suivant non vérifié</button><button id="export">Exporter mon avis (JSON)</button></header>
+<main id="m"></main>
+<script>
+const G = [["1. Voyelles nasales corrigées (en, ain, ein)", "Plus de « écrit, e, n » : juste le son puis le mot.", [{"id": "nas:en/dent", "title": "Son « en » — comme dans dent", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… dent » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:an", "../phonemes-guillaume/an.mp3", "[an] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:dent", "../parcours-mots-guillaume/b6b8b68945e894663b4f.mp3", "w:dent"]], "miss": []}, {"id": "nas:en/vent", "title": "Son « en » — comme dans vent", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… vent » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:an", "../phonemes-guillaume/an.mp3", "[an] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:vent", "../parcours-mots-guillaume/0bb659563545cf4f9ca1.mp3", "w:vent"]], "miss": []}, {"id": "nas:en/tente", "title": "Son « en » — comme dans tente", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… tente » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:an", "../phonemes-guillaume/an.mp3", "[an] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:tente", "../parcours-mots-guillaume/babbfdcb1cc877aaf10f.mp3", "w:tente"]], "miss": []}, {"id": "nas:en/serpent", "title": "Son « en » — comme dans serpent", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… serpent » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:an", "../phonemes-guillaume/an.mp3", "[an] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:serpent", "../parcours-mots-guillaume/4a06bc4af469f7feb8f8.mp3", "w:serpent"]], "miss": []}, {"id": "nas:en/ventre", "title": "Son « en » — comme dans ventre", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… ventre » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:an", "../phonemes-guillaume/an.mp3", "[an] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:ventre", "../parcours-mots-guillaume/1c5fa053330516afeac7.mp3", "w:ventre"]], "miss": []}, {"id": "nas:ain/main", "title": "Son « ain » — comme dans main", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… main » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:in", "../phonemes-guillaume/in.mp3", "[in] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:main", "../parcours-mots-guillaume/6cf605df8ffafb503b45.mp3", "w:main"]], "miss": []}, {"id": "nas:ain/train", "title": "Son « ain » — comme dans train", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… train » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:in", "../phonemes-guillaume/in.mp3", "[in] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:train", "../parcours-mots-guillaume/a84bf1104e978dccaffd.mp3", "w:train"]], "miss": []}, {"id": "nas:ain/bain", "title": "Son « ain » — comme dans bain", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… bain » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:in", "../phonemes-guillaume/in.mp3", "[in] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:bain", "../parcours-mots-guillaume/0370a35269605b9da327.mp3", "w:bain"]], "miss": []}, {"id": "nas:ain/demain", "title": "Son « ain » — comme dans demain", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… demain » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:in", "../phonemes-guillaume/in.mp3", "[in] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:demain", "../parcours-mots-guillaume/2c0f3f8bc40435a65760.mp3", "w:demain"]], "miss": []}, {"id": "nas:ein/ceinture", "title": "Son « ein » — comme dans ceinture", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… ceinture » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:in", "../phonemes-guillaume/in.mp3", "[in] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:ceinture", "../parcours-mots-guillaume/39c5bd709d38a4ce6249.mp3", "w:ceinture"]], "miss": []}, {"id": "nas:ein/peinture", "title": "Son « ein » — comme dans peinture", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… peinture » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:in", "../phonemes-guillaume/in.mp3", "[in] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:peinture", "../parcours-mots-guillaume/52dde81845c802dbbb89.mp3", "w:peinture"]], "miss": []}, {"id": "nas:ein/plein", "title": "Son « ein » — comme dans plein", "expect": "« Cherche bien le son… » [son pur], puis « Comme dans… plein » — sans « écrit… »", "chain": [["PE:i:cherche", "../parcours/d0c71babfbcdde828cf8.mp3", "Cherche bien le son…"], 250, ["P:robin:in", "../phonemes-guillaume/in.mp3", "[in] son approuvé"], 450, ["PE:i:comme", "../parcours/4927ddab0a662f9489a3.mp3", "Comme dans…"], ["w:plein", "../parcours-mots-guillaume/2ff41611270f9d09456b.mp3", "w:plein"]], "miss": []}]], ["2. Syllabe « ji » ré-enregistrée", "", [{"id": "syl:ji", "title": "Syllabe « ji »", "expect": "« Où est le son… ji ? » — ji comme la lettre J", "chain": [["PE:S2:ji", "../parcours/6302b06f3b54cbe368e5.mp3", "Où est le son… j'y ?"]], "miss": []}]]];
+const KEY='ecoute-roue-v2';
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};count()};
+let cur=null;
+function stop(){ if(cur){cur.cancel=true; if(cur.a){cur.a.pause();}} cur=null }
+async function playChain(chain){
+  stop(); const me={cancel:false}; cur=me;
+  for(const x of chain){
+    if(me.cancel) return;
+    if(typeof x==='number'){ await new Promise(r=>setTimeout(r,x)); continue }
+    const a=new Audio(x[1]); me.a=a;
+    await new Promise(r=>{a.onended=r;a.onerror=r;a.play().catch(r)});
+  }
+}
+const m=document.getElementById('m'); const rows=[];
+for(const [title,hint,rs] of G){
+  const h=document.createElement('h2');h.textContent=title;m.append(h);
+  const p=document.createElement('p');p.className='hint';p.textContent=hint;m.append(p);
+  for(const r of rs){
+    const d=document.createElement('div');d.className='row';d.id=r.id;
+    const b=document.createElement('button');b.className='play';b.textContent='▶';b.onclick=()=>{playChain(r.chain)};
+    const info=document.createElement('div');
+    info.innerHTML=`<div class="t"></div><div class="e"></div><div class="clips"></div>`;
+    info.querySelector('.t').textContent=r.title;
+    info.querySelector('.e').textContent='Attendu : '+r.expect;
+    info.querySelector('.clips').textContent=r.chain.filter(x=>typeof x!=='number').map(x=>x[2]).join('  ·  ');
+    if(r.miss&&r.miss.length){const s=document.createElement('div');s.className='miss';s.textContent='Pas encore enregistré : '+r.miss.join(', ');info.append(s)}
+    const v=document.createElement('div');v.className='v';
+    const ok=document.createElement('button');ok.textContent='✓ Bon';ok.className='okb';
+    const bad=document.createElement('button');bad.textContent='✗ À refaire';bad.className='badb';
+    const ta=document.createElement('textarea');ta.placeholder='Qu’est-ce qui ne va pas ? (ex. « on entend ane »)';
+    const paint=()=>{const s=st[r.id]||{};d.classList.toggle('ok',s.v==='ok');d.classList.toggle('bad',s.v==='bad');ok.classList.toggle('on',s.v==='ok');bad.classList.toggle('on',s.v==='bad');ta.value=s.note||''};
+    ok.onclick=()=>{st[r.id]={...(st[r.id]||{}),v:'ok'};paint();save()};
+    bad.onclick=()=>{st[r.id]={...(st[r.id]||{}),v:'bad'};paint();save();ta.focus()};
+    ta.oninput=()=>{st[r.id]={...(st[r.id]||{}),note:ta.value};save()};
+    v.append(ok,bad); d.append(b,info,v,ta); m.append(d); paint(); rows.push([r,d]);
+  }
+}
+function count(){const n=rows.length,done=rows.filter(([r])=>st[r.id]&&st[r.id].v).length,bad=rows.filter(([r])=>st[r.id]&&st[r.id].v==='bad').length;document.getElementById('count').textContent=`${done}/${n} vérifiés · ${bad} à refaire`}
+count();
+document.getElementById('next').onclick=()=>{const x=rows.find(([r])=>!(st[r.id]&&st[r.id].v));if(!x)return;x[1].scrollIntoView({behavior:'smooth',block:'center'});playChain(x[0].chain)};
+document.getElementById('export').onclick=()=>{
+  const out={page:'ecoute-roue-2',date:new Date().toISOString(),items:rows.map(([r])=>({id:r.id,title:r.title,clips:r.chain.filter(x=>typeof x!=='number').map(x=>x[0]),verdict:(st[r.id]||{}).v||null,note:(st[r.id]||{}).note||''}))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='ecoute-roue-avis-2.json';a.click();
+};
+</script></body></html>

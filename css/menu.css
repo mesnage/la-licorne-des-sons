@@ -5,6 +5,8 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 .painted-game{--display:'Paillette Display',ui-rounded,'SF Pro Rounded','Nunito','Quicksand',system-ui,sans-serif;--plum:#4b3160;--plum-soft:#7b6a8a;--paper:#fffaf1;--paper-edge:#eadcc0}
 
+.missing-menu-tile{display:flex;align-items:center;gap:12px;margin-top:16px;padding:16px;border-radius:24px;background:#daf3e6;color:#4b3160;text-decoration:none;box-shadow:0 4px 0 #9fd5bc;font-family:var(--display)}
+.missing-menu-tile strong,.missing-menu-tile small{display:block}.missing-menu-tile strong{font-size:1.2rem}.missing-menu-tile small{margin-top:4px;font-size:.9rem}.missing-menu-icon{padding:12px 8px;border-radius:16px;background:#fff;font-size:1.3rem;white-space:nowrap}.missing-menu-tile>span:last-child{margin-left:auto}
 /* ---------- barre du haut ---------- */
 .painted-game[data-screen="menu"] .adventure-brand,.painted-game[data-screen="menu"] .world-name{background:var(--paper);color:var(--plum);font-family:var(--display);font-weight:600;
   border:1px solid #fff;box-shadow:0 2px 0 var(--paper-edge),0 8px 18px #2d463422}

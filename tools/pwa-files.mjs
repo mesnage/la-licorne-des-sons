@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUTPUT = 'js/pwa-files.js';
-const PAGES = ['index.html', 'curriculum.html', 'curriculum-play.html', 'meadow-preview.html', 'classic.html', 'prototype.html'];
+const PAGES = ['index.html', 'missing-letters.html', 'curriculum.html', 'curriculum-play.html', 'meadow-preview.html', 'classic.html', 'prototype.html'];
 const SKIP_AUDIO_JSON = new Set(['short-robin-provenance.json']);
 
 function walk(dir, keep) {
