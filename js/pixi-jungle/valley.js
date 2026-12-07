@@ -1,14 +1,6 @@
 /* A single WebGL pass samples the original gouache panorama in painting coordinates.
  * Only the painted lips of the falls move. The river reflects the same cliff and
  * sky, so both banks keep their colour as the light moves into evening. */
-export const vertex = `
-in vec2 aPosition;
-out vec2 vScreen;
-void main() {
-    vScreen = aPosition;
-    gl_Position = vec4(aPosition * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
-}`;
-
 export const fragment = `
 precision highp float;
 in vec2 vScreen;

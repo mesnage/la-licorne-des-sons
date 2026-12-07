@@ -1,17 +1,9 @@
-import { Application, Assets, Geometry, Mesh, Shader, Sprite, Texture } from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
-import { vertex, fragment } from './valley.js';
+import { createPaintedStage } from '../pixi-stage.js';
+import { fragment } from './valley.js';
 import { paintJungleBridge } from './bridge.js';
 import { lightCast, dressFork } from './cast.js';
 
 // Paint one morpho wing and one luminous pollen mote, then reuse their textures.
-function brushTexture(width, height, paint) {
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  paint(canvas.getContext('2d'));
-  return Texture.from(canvas);
-}
-
 function paintWing(c) {
   c.beginPath();
   c.moveTo(4, 41);
@@ -52,58 +44,22 @@ const wrap = (n, extent) => ((n % extent) + extent) % extent;
 const approach = (a, b, dt, rate) => a + (b - a) * (1 - Math.exp(-dt * rate));
 
 export async function createJungle(view, reduced) {
-  const app = new Application();
-  let owned = [];
-  let shader, geometry;
-  function dispose() {
-    if (app.renderer) app.destroy({ removeView: true }, { children: true });
-    geometry?.destroy();
-    shader?.destroy();
-    for (const texture of owned) texture.destroy(true);
-    owned = [];
-  }
-
+  const hornPosition=new Float32Array([-2,-2]);
+  const stage=await createPaintedStage(view,[
+    'assets/storybook/jungle.webp','assets/pixi-jungle/bromeliad.webp','assets/pixi-jungle/split-leaf.webp'
+  ],fragment,{uHorn:{value:hornPosition,type:'vec2<f32>'}});
   try {
-    await app.init({
-      preference: 'webgl', autoStart: false, sharedTicker: false, antialias: false,
-      resolution: Math.min(1.5, window.devicePixelRatio || 1, 1800 / Math.max(view.clientWidth, view.clientHeight, 1)),
-      autoDensity: true, background: '#8fae84', hello: false
-    });
-    const [panorama, bloom, leaves] = await Promise.all(['assets/storybook/jungle.webp',
-      'assets/pixi-jungle/bromeliad.webp', 'assets/pixi-jungle/split-leaf.webp'].map(url => Assets.load(url)));
-    const camera = new Float32Array([0, 1, 0, 1]);
-    const weather = new Float32Array(4);
-    const size = new Float32Array([1, 1]);
-    const hornPosition = new Float32Array([-2, -2]);
-    geometry = new Geometry({
-      attributes: { aPosition: { buffer: new Float32Array([0,0, 1,0, 1,1, 0,1]), format: 'float32x2' } },
-      indexBuffer: new Uint16Array([0,1,2, 0,2,3])
-    });
-    shader = Shader.from({ gl: { vertex, fragment }, resources: {
-      uPainting: panorama.source, environment: {
-        uHorn: { value: hornPosition, type: 'vec2<f32>' },
-        uSize: { value: size, type: 'vec2<f32>' }, uCamera: { value: camera, type: 'vec4<f32>' },
-        uWeather: { value: weather, type: 'vec4<f32>' }
-      }
-    } });
-    app.stage.addChild(new Mesh({ geometry, shader }));
-    const wing = brushTexture(64, 64, paintWing), glow = brushTexture(32, 32, paintMote);
-    owned = [wing, glow];
-    const sprite = (texture, ax, ay) => {
-      const s = new Sprite(texture);
-      s.anchor.set(ax, ay);
-      app.stage.addChild(s);
-      return s;
-    };
+    const {camera,weather,sprite,brush,textures:[bloom,leaves]}=stage;
+    const wing=brush(64,64,paintWing), glow=brush(32,32,paintMote);
     const butterflies = Array.from({ length: 5 }, () => [sprite(wing, .06, .65), sprite(wing, .06, .65)]);
     const pollen = Array.from({ length: reduced ? 0 : 38 }, () => sprite(glow, .5, .5));
     const plants = Array.from({ length: 5 }, () => sprite(bloom, .48, .98));
     const canopy = [sprite(leaves, .05, .01), sprite(leaves, .05, .01)];
     let time = 0, focus = 0, exposure = .08, flash = 0;
     let visit = 0, updateCastLight;
-    let lastSize = '', stillFrame = '', disposed = false;
+    let stillFrame = '';
     function draw({ dt, scroll, unit, top, progress, question, velocity = 0, horn }) {
-      if (disposed) return;
+      if (stage.destroyed) return;
       const w = Math.max(1, view.clientWidth), h = Math.max(1, view.clientHeight);
       const key = w + '/' + h;
       if (reduced) {
@@ -111,7 +67,6 @@ export async function createJungle(view, reduced) {
         if (pose === stillFrame) return;
         stillFrame = pose;
       }
-      if (key !== lastSize) { app.renderer.resize(w, h); lastSize = key; }
       visit = approach(visit, horn && !question && !velocity && !reduced ? 1 : 0, dt, .8);
       time += reduced ? 0 : dt;
       const blend = reduced || dt === 0;
@@ -121,7 +76,6 @@ export async function createJungle(view, reduced) {
       updateCastLight?.(exposure);
       flash = Math.max(0, flash - dt * .7);
       hornPosition.set(horn ? [horn.x/w, horn.y/h] : [-2, -2]);
-      size.set([w, h]);
       camera.set([scroll, unit, top, reduced ? 1 : 1 + .043 * focus + .024 * velocity + .027 * Math.exp(-time * .45)]);
       weather.set([time, exposure, flash, focus]);
       const scale = Math.min(w / 860, h / 660, 1.7);
@@ -169,15 +123,12 @@ export async function createJungle(view, reduced) {
         s.rotation = .023 * Math.sin(time * .72 + i);
         s.tint = 0x91a69c;
       }
-      app.render();
+      stage.render(w,h);
     }
-    app.canvas.className = 'pixi-valley';
-    app.canvas.setAttribute('aria-hidden', 'true');
-    view.insertBefore(app.canvas, view.querySelector('#worldA'));
     draw({ dt: 0, scroll: 0, unit: 1, top: 0, progress: 0, question: false });
-    return { draw, dressFork, paintBridge:paintJungleBridge, lightCast(...args) { updateCastLight=lightCast(...args); }, cheer() { if (!reduced) flash = 1; }, destroy() { if (!disposed) { disposed = true; dispose(); } } };
+    return { draw, dressFork, paintBridge:paintJungleBridge, lightCast(...args) { updateCastLight=lightCast(...args); }, cheer() { if (!reduced) flash = 1; }, destroy:stage.destroy };
   } catch (error) {
-    dispose();
+    stage.destroy();
     throw error;
   }
 }

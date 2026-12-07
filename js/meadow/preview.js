@@ -26,15 +26,16 @@ const readingLayout=new URLSearchParams(location.search).has('reading');
 const theme=PAINTED_WORLDS.find(t=>t.habitat===new URLSearchParams(location.search).get('habitat'))??PAINTED_WORLDS[0];
 const metrics={frames:0,slowFrames:0,workMs:0,maxWorkMs:0,paintMs:0,tiles:0,travelTiles:0};
 const perf=new URLSearchParams(location.search).has('perf');
-const habitat=theme.habitat,forest=habitat==='forest',jungle=habitat==='jungle',custom=HABITATS[habitat],indoor=habitat==='peluches';
+const habitat=theme.habitat,forest=habitat==='forest',jungle=habitat==='jungle',beach=habitat==='beach',custom=HABITATS[habitat],indoor=habitat==='peluches';
 const promenade=jungle && new URLSearchParams(location.search).has('promenade');
 document.body.dataset.habitat=habitat;
-let jungleRenderer=null;
-if(jungle && new URLSearchParams(location.search).has('pixi')){
+let landscape=null;
+if((jungle||beach) && new URLSearchParams(location.search).has('pixi')){
   try {
-    const {createJungle}=await import('../pixi-jungle/jungle.js');
-    jungleRenderer=await createJungle(document.getElementById('view'),reduced);
-    document.body.classList.add('pixi-jungle');
+    const create=jungle?(await import('../pixi-jungle/jungle.js')).createJungle:
+      (await import('../pixi-beach/beach.js')).createBeach;
+    landscape=await create(document.getElementById('view'),reduced);
+    document.body.classList.add('pixi-landscape-active');
   } catch(error) {
     console.warn('Le décor WebGL est indisponible. Chargement du monde peint.',error);
   }
@@ -142,7 +143,7 @@ let onFit=null;window.addEventListener('resize',()=>{fit();onFit?.();});fit();
 /* ---------- scenery: drawn once as vectors, then baked into bitmaps the GPU can slide ---------- */
 const GW=CAMMAX+1700,FW=1600+CAMMAX*1.38,TWD=1700+CAMMAX*1.6,layers=[];
 const MIDW=embedded?CAMMAX*.3+2200:3100, NEARW=embedded?CAMMAX*.55+2000:4300;
-let castleCanvas,castleLight,castleX=CASTLE;
+let castleCanvas,castleLight,coastalBeam,castleX=CASTLE;
 layerList=layers;
 const layer=(f,host,x1,y0,y1,o={})=>{const g=el('g',{},scratch);layers.push({g,f,host,x1,y0,y1,...o});return g;};
 const mist=(top,h,o,depth,lift=0)=>layers.push({mist:[top,h,habitat==='moon'||indoor?0:o],depth,lift});
@@ -166,7 +167,7 @@ function cloud(g,x,y,s){const c=el('g',{transform:`translate(${x} ${y}) scale(${
   el('path',{d:'M-56 6Q-56-8-30-6H84Q104-6 102 8Q80 20 24 20Q-36 20-56 6Z',fill:W.cloud.fill},c);
   el('path',{d:'M-52 4Q24 22 100 4Q78 21 24 21Q-32 21-52 4Z',fill:speck(custom?.cloudShade??'#d9c9c0',4,.7),opacity:.9},c);
   el('ellipse',{cx:2,cy:-30,rx:20,ry:7,fill:'#fff',opacity:.55},c);return c;}
-const clouds=[];for(let i=0;i<(habitat==='moon'||indoor||jungleRenderer?0:8);i++){const sc=R(.9,1.8);clouds.push({g:cloud(scratch,0,0,sc),sc,x:i*310+R(-60,60),y:i%2?R(0,150):R(-600,-30),v:R(3,8)});}
+const clouds=[];for(let i=0;i<(habitat==='moon'||indoor||landscape?0:8);i++){const sc=R(.9,1.8);clouds.push({g:cloud(scratch,0,0,sc),sc,x:i*310+R(-60,60),y:i%2?R(0,150):R(-600,-30),v:R(3,8)});}
 
 function tree(g,x,y,s,kind=0,split){const t=el('g',{transform:`translate(${f1(x)} ${f1(y)}) scale(${f1(s*10)/10})`},g);
   const tk=split?sway(t,'-16,-92,16,6','still'):t;
@@ -228,7 +229,7 @@ const meadowOnly=habitat==='meadow',groveSpots=[];
 
 const midY=x=>415+48*Math.sin(x*.0048+1.2)+14*Math.sin(x*.011+2.4);
 const nearY=x=>495+38*Math.sin(x*.0052+3.3)+12*Math.sin(x*.012+6.6);
-if(!jungleRenderer){
+if(!landscape){
 // sky washes (kept soft: baked at low resolution)
 for(let i=0;i<(indoor?0:26);i++)el('path',{d:blob(R(0,2400),i<16?R(-80,400):R(-700,-80),R(180,460),R(26,80),9,.2),fill:'#ffffff',opacity:f1(R(.08,.18))},Lsky);
 if(habitat!=='moon'&&!indoor){el('rect',{x:0,y:120,width:2400,height:330,fill:speck('#fffaf0',1,1.2),opacity:.7},Lsky);el('rect',{x:0,y:250,width:2400,height:200,fill:speck('#fffaf0',2,1.2),opacity:.7},Lsky);}
@@ -313,18 +314,36 @@ await breathe();
 }
 
 await breathe();
-// castle
+// Landmark at the end of the road.
 {const cx=CASTLE+210,cy=groundY(CASTLE+210)-36,g=el('g',{transform:`translate(${cx} ${cy})`},castleS),lg=el('g',{transform:`translate(${cx} ${cy})`},liveBehind);
+ castleLight=lg;
+ if(landscape&&beach){
+   const shift='translate(-79 -33)';
+   const island=el('g',{transform:shift},g), lights=el('g',{transform:shift},lg);
+   el('path',{d:blob(0,11,78,22,12,.06),...wa(W.stone)},island);
+   const lantern=scenery.lighthouse(island,0,9,2.7);
+   // The live beam belongs to the scene clock. Keep it out of the baked tower.
+   lantern.lastElementChild.remove();
+   const defs=el('defs',{},svg);
+   const gradient=el('linearGradient',{id:'coastal-beam',x2:'1',y2:'0'},defs);
+   el('stop',{offset:0,'stop-color':'#fff4bf','stop-opacity':.52},gradient);
+   el('stop',{offset:1,'stop-color':'#fff4bf','stop-opacity':0},gradient);
+   coastalBeam=el('path',{d:'M12-191L280-226V-153Z',fill:'url(#coastal-beam)',opacity:.23},lights);
+   const aura=el('radialGradient',{id:'coastal-aura'},defs);
+   el('stop',{offset:0,'stop-color':'#fff1bc','stop-opacity':.95},aura);
+   el('stop',{offset:1,'stop-color':'#fff1bc','stop-opacity':0},aura);
+   window.__glow=el('circle',{cy:-189,r:10,fill:'url(#coastal-aura)',opacity:0},lights);
+ }else{
  el('path',{d:blob(0,8,215,38,14,.06),...wa(W.near)},g);
  const tower=(x,w,h,roof)=>{el('rect',{x:x-w/2,y:-h,width:w,height:h,rx:6,...wa(W.castle)},g);el('rect',{x:x-w/2,y:-h,width:w*.3,height:h,rx:6,fill:W.castleS.fill,opacity:.6},g);
    el('path',{d:smooth([[x-w/2-10,-h+5],[x-w*.2,-h-w*.6],[x,-h-w*1.2],[x+w*.2,-h-w*.6],[x+w/2+10,-h+5],[x,-h+9]],true),...wa(roof)},g);
    el('rect',{x:x-7,y:-h+24,width:14,height:22,rx:7,fill:'#c98d7c',opacity:.85},g);};
  tower(-92,54,150,W.roofT);tower(92,54,150,W.roofT);el('rect',{x:-80,y:-104,width:160,height:104,rx:6,...wa(W.castle)},g);tower(0,70,214,W.roof);
  el('path',{d:'M-24 0v-40a24 24 0 0 1 48 0V0Z',...wa(W.door)},g);
- castleLight=lg;
  window.__glow=el('circle',{cx:0,cy:-306,r:10,fill:'#fdf0c0',opacity:0},lg);
  el('path',{d:'M0-322l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z',...wa(WL.ochre,2,.3)},lg);
- thrift(g,-150,6,1.1);thrift(g,160,10,1);bush(g,-190,10,.9);}
+ thrift(g,-150,6,1.1);thrift(g,160,10,1);bush(g,-190,10,.9);
+ }}
 
 await breathe();
 /* ---------- stones (answers live in the world) ---------- */
@@ -413,7 +432,7 @@ function makeUnicorn(){const g=el('g',{},actors),sh=el('ellipse',{cx:0,cy:3,rx:5
   el('circle',{cx:77,cy:-106,r:1.6,fill:'#b98f84'},head);
   return {g,sh,b,tail,head,ear,eye,hl,mouth,mane,legs:{farB,farF,nearB,nearF},x:X0,v:0,ph:0,hop:-1,tilt:0,blink:R(1,3),flick:R(2,5)};}
 const pal=makeDuck(),uni=makeUnicorn();
-jungleRenderer?.lightCast(el,svg,uni,pal);
+landscape?.lightCast(el,svg,uni,pal);
 const sparks=el('g',{},Llive);
 /* Comic beats, tap reactions and the stop's lantern posts: a handful of flat nodes, all on the scene clock. */
 const MOUTH={smile:'M66-97Q72-92 78-97',open:'M64-98Q72-86 80-98Z',flat:'M67-95Q72-96 77-95',grin:'M64-98Q72-88 80-98',o:'M68.5-96a3.5 4 0 1 0 7 0a3.5 4 0 1 0-7 0Z',yawn:'M66-98a6 8 0 1 0 12 0a6 8 0 1 0-12 0Z'};
@@ -426,7 +445,7 @@ const placePost=p=>{if(p.x!==undefined)p.place(p.x,surfaceY(p.x)-pathWidth(p.x)*
 if(promenade)castleLight.style.display='none';
 const Lfg=layer(1.38,wB,FW,480,750,{wind:1});
 const Ltop=layer(1.6,wB,0,0,0,{wind:1,noTiles:1,top:1});
-if(!jungleRenderer){
+if(!landscape){
 {const fy=x=>702+16*Math.sin(x/190)+8*Math.sin(x/61);
  el('path',{d:ridge(FW,fy,40,3),...wa(W.fg)},Lfg);fringe(Lfg,FW,fy,'#3d5c38',12,12);
  for(let i=0;i<110;i++){const x=R(-150,FW);dabs(Lfg,x,fy(x)+R(26,70),40,10,2,'#6c8f58',.45);}
@@ -450,9 +469,9 @@ const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
 }
 const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
-paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat,paintWater:!jungleRenderer,paintBridge:jungleRenderer?.paintBridge});
+paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat,paintWater:!landscape,paintBridge:landscape?.paintBridge});
 const dusk=$('dusk');
-const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:jungleRenderer?.dressFork,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
+const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:landscape?.dressFork,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
 await breathe();
 /* ---------- baking ---------- */
 function applyT(ctx,tr){for(const m of tr.matchAll(/(translate|scale|rotate)\(([^)]*)\)/g)){const v=m[2].trim().split(/[\s,]+/).map(Number);
@@ -585,7 +604,7 @@ function windify(L){const out=[];for(const c of [...L.g.querySelectorAll('.sway,
 
 for(const L of layers){
   await breathe();
-  if(jungleRenderer && !L.slot && L.g!==Lground && L.g!==crossingFront)continue;
+  if(landscape && !L.slot && L.g!==Lground && L.g!==crossingFront)continue;
   if(L.mist){const m=document.createElement('div'),[top,h,o]=L.mist;if(!o)continue;m.style.cssText=`top:${top}px;height:${h}px;width:2600px;opacity:${o};background:linear-gradient(rgba(251,243,223,0),rgba(251,243,223,.55) 55%,rgba(251,243,223,0))`;const wrap=document.createElement('div');wrap.append(m);wA.append(wrap);reliefLayers.push({node:wrap,depth:L.depth,lift:L.lift});continue;}
   L.div=document.createElement('div');L.div.className='L';L.host.append(L.div);if(L.depth)reliefLayers.push({node:L.div,depth:L.depth,lift:L.lift||0});if(L.slot)continue;if(L.top)topDiv=L.div;
   const sprites=L.wind?windify(L):[];
@@ -610,18 +629,18 @@ function sprite(build,ox=0,oy=0){const g=el('g',{},scratch);build(g);let b=null;
   for(const n of g.children)paint(ctx,n,null);g.remove();c.style.transformOrigin=`${f1(ox-x0)}px ${f1(oy-y0)}px`;return c;}
 const box=(host,...parts)=>{const d=document.createElement('div');d.className='A';d.append(...parts);host.append(d);return d;};
 await breathe();
-// Keep the jungle's wildlife on the near grassy bank as a phone rotates.
-const faunaEdge=jungleRenderer?x=>Math.max(meadowEdge(x),750-VH+stageLift+VH*.48):meadowEdge;
-const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge:faunaEdge,reduced,spacing:jungleRenderer?2.45:1,depthScale:jungleRenderer ? .68 : 1});
+// Keep wildlife on dry ground as the painted horizon shifts with the viewport.
+const faunaEdge=landscape?x=>Math.max(meadowEdge(x),750-VH+stageLift+VH*(jungle ? .48 : .45)):meadowEdge;
+const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge:faunaEdge,reduced,spacing:landscape?(jungle?2.45:1.55):1,depthScale:landscape ? .68 : 1});
 const heroInfo={x:0,y:0,scale:1,moving:false};
 const animals=dt=>{heroInfo.x=uni.x;heroInfo.y=surfaceY(uni.x)+6;heroInfo.scale=heroScale*travelScale(uni.x);heroInfo.moving=uni.v>25;fauna.update(dt,cam,VW,heroInfo);};
-const cheerAnimals=()=>{fauna.cheer();jungleRenderer?.cheer();};
+const cheerAnimals=()=>{fauna.cheer();landscape?.cheer();};
 if(fork)fork.setGuests(fauna.guests(fork.life));
 scratch.remove();fit();
 
 // A few far-off birds cross the sky; each is one tiny bitmap moved and flapped with transforms.
 const flock=[];
-if(!reduced&&!['moon','clouds','desert','peluches'].includes(habitat))for(let i=0;i<5;i++){
+if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches'].includes(habitat))for(let i=0;i<5;i++){
   const n=sprite(g=>el('path',{d:'M-11 1Q-6-7 0 0Q6-7 11 1Q6-3 0 3Q-6-3-11 1Z',fill:habitat==='ice'?'#6f8fa4':'#5f6f6a',opacity:.75},g),0,0);
   n.style.left=n.style.top='0';birdS.div.append(n);flock.push({n,x:R(0,1700),y:R(40,170)+(i%2?-R(120,420):0),v:R(14,26),p:R(0,6),s:R(.7,1.25)});}
 
@@ -700,12 +719,13 @@ function step(a,dt,target,max,snap){const want=Math.max(0,Math.min(max,(target-a
   let dx=a.v*dt;if(a.x+dx>=target){dx=Math.max(0,target-a.x);if(snap||a.v<30)a.v=0;}
   a.x+=dx;a.ph+=dx/24;return Math.min(1,a.v/110);}
 const cameraLead=()=>promenade?Math.min(170,VW*.10):170;
-function paintValley(dt,question=false,velocity=0){
-  if(!jungleRenderer)return;
+function paintLandscape(dt,question=false,velocity=0){
+  if(!landscape)return;
   const progress=embedded?(uni.x-X0)/(GAP*journeyTotal):collected/STOPS;
   const anchor=anchorOf('uni');
   const horn={x:(anchor.x+anchor.dir*65*anchor.s-cam)*K,y:(anchor.y-176*anchor.s-stageLift+VH-750)*K};
-  jungleRenderer.draw({dt,horn,scroll:cam,unit:1/K,top:750-VH+stageLift,
+  coastalBeam?.setAttribute('opacity',String(.18+.43*Math.max(0,Math.sin(T*.58))*(.2+.8*progress)));
+  landscape.draw({dt,horn,scroll:cam,unit:1/K,top:750-VH+stageLift,
     progress:Math.max(0,Math.min(1,progress)),question,velocity});
 }
 let lastStepSide=0;
@@ -714,7 +734,7 @@ let fN=0,fT=0,forkWait=0,forkTick=false;
 function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.min(.05,elapsed);last=now;const workStart=performance.now();
   if(paused){requestAnimationFrame(frame);return;}
   liveFrames++;
-  if(fork?.visible&&!journey.state().moving){paintValley(dt,true);forkWait+=dt;if(fork.state().decided||(forkTick=!forkTick)){fork.update(Math.min(.05,forkWait));forkWait=0;}layoutListener?.();requestAnimationFrame(frame);return;}
+  if(fork?.visible&&!journey.state().moving){paintLandscape(dt,true);forkWait+=dt;if(fork.state().decided||(forkTick=!forkTick)){fork.update(Math.min(.05,forkWait));forkWait=0;}layoutListener?.();requestAnimationFrame(frame);return;}
   for(const job of [...scheduled]){job.left-=dt;if(job.left<=0){scheduled.splice(scheduled.indexOf(job),1);job.fn();}}
   T+=reduced?0:dt;
   for(const [i,f] of fireflies.entries()){const x=((i+.5)/fireflies.length*VW+Math.sin(T*.35+f.phase)*30),y=750-VH+VH*(.25+(i%5)*.12)+Math.cos(T*.6+f.phase)*16;f.g.setAttribute('transform',`translate(${x} ${y})`);f.g.setAttribute('opacity',String(.4+.5*(.5+.5*Math.sin(T*1.2+f.phase))));}
@@ -734,10 +754,10 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   if(state==='finale'&&uni.v===0&&finaleT<0){finaleT=0;endEl.classList.add('on');chime();uni.hop=0;later(()=>pal.hop=0,200);}
   // camera
   const focus=embedded?uni.x+cameraLead():state==='finale'?uni.x+170:(state==='cheer'||state==='ask')&&cur<STOPS?stops[cur].x+225:uni.x+225;
-  const tc=Math.max(0,focus-VW/2);cam=(jungleRenderer&&reduced)||Math.abs(tc-cam)<.08?tc:cam+(tc-cam)*(1-Math.exp(-dt*4));
+  const tc=Math.max(0,focus-VW/2);cam=(landscape&&reduced)||Math.abs(tc-cam)<.08?tc:cam+(tc-cam)*(1-Math.exp(-dt*4));
   syncTiles(document.body.dataset.moving==='true'||state==='walk'||state==='finale'?0:1);
   for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}
-  paintValley(dt,false,w);
+  paintLandscape(dt,false,w);
   animals(reduced?0:dt);
   Llive.setAttribute('transform',`translate(${(-cam).toFixed(2)} ${(-stageLift).toFixed(2)})`);
   for(const b of flock){b.x+=b.v*dt;b.p+=dt*5.2;if(b.x>cam*.15+VW+80)b.x=cam*.15-80;if(b.x<cam*.15-120)b.x=cam*.15+VW+60;b.n.style.transform=`translate3d(${b.x.toFixed(1)}px,${(b.y+Math.sin(b.p*.31)*7).toFixed(1)}px,0) scale(${b.s.toFixed(2)},${(b.s*(.35+.65*Math.abs(Math.sin(b.p)))).toFixed(3)})`;}
@@ -752,7 +772,7 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
    u.sh.setAttribute('rx',Math.max(22,54*(1+air/160)).toFixed(1));u.sh.setAttribute('opacity',Math.max(.06,.32*(1+air/90)).toFixed(3));
    const L=u.legs,rot=(leg,a)=>leg.l.setAttribute('transform',`rotate(${a.toFixed(2)} ${leg.x} -46)`);
    const tuck=hopY?18*Math.sin(Math.PI*u.hop):0;
-   if(jungleRenderer && !reduced){
+   if(landscape && !reduced){
      // Four-beat walk: the hind hoof leads the fore hoof on each side.
      const swing=phase=>A*Math.sin(u.ph+phase);
      rot(L.nearB,swing(0)+tuck);rot(L.nearF,swing(1.38)-tuck);
@@ -803,7 +823,7 @@ if(new URLSearchParams(location.search).has('debug'))window.__meadow={
 };
 uni.x=X0-260;pal.x=X0-400;cam=0;
 if(embedded){
-  onFit=()=>{fork.resize();posts.forEach(placePost);paintValley(0,fork.visible);};
+  onFit=()=>{fork.resize();posts.forEach(placePost);paintLandscape(0,fork.visible);};
   const cancel=()=>{prepareVersion++;pinnedRange=null;journey.cancel();document.body.dataset.moving='false';uni.v=0;backwards=false;scheduled.length=0;};
   started=true;paused=false;state='external';$('start').hidden=true;uni.x=X0;pal.x=X0-128;
   window.meadowScene={
@@ -849,13 +869,13 @@ if(embedded){
     clock(){return liveFrames;},
     setPaused(value){setPaused(value);},
     react(emotion){if(emotion==='proud'){uni.hop=reduced?-1:0;pal.hop=reduced?-1:0;cheerAnimals();}else uni.tilt=1;},
-    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:jungleRenderer?'pixijs-8':'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
+    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:landscape?'pixijs-8':'painted-canvas',fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
       lanterns:{total:post.total,lit:post.lit,shown:post.shown,fork:fork.lanternState()},beats:beats.state(),liveNodes:svg.querySelectorAll('*').length,forkNodes:document.querySelectorAll('#fork svg *').length};},
-    destroy(){cancel();jungleRenderer?.destroy();jungleRenderer=null;releaseScenery();for(const c of document.querySelectorAll('canvas'))releaseCanvas(c);destroyed=true;layoutListener=null;fork.destroy();for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();fauna.destroy();hush();}
+    destroy(){cancel();landscape?.destroy();landscape=null;releaseScenery();for(const c of document.querySelectorAll('canvas'))releaseCanvas(c);destroyed=true;layoutListener=null;fork.destroy();for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();fauna.destroy();hush();}
   };
 }
 
-if(jungleRenderer)window.addEventListener('pagehide',event=>{if(!event.persisted){jungleRenderer?.destroy();jungleRenderer=null;}});
+if(landscape)window.addEventListener('pagehide',event=>{if(!event.persisted){landscape?.destroy();landscape=null;}});
 await breathe();
 syncTiles(99);
 sceneReady(window.meadowScene||null);

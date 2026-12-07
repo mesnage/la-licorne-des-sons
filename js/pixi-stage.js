@@ -1,0 +1,63 @@
+import { Application, Assets, Geometry, Mesh, Shader, Sprite, Texture } from '../assets/vendor/pixi-8.14.3/pixi.min.mjs';
+
+const vertex = `
+in vec2 aPosition;
+out vec2 vScreen;
+void main() {
+    vScreen = aPosition;
+    gl_Position = vec4(aPosition * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
+}`;
+
+// A stage belongs to a single scene iframe and renders only on its scene clock.
+export async function createPaintedStage(view, urls, fragment, extra={}) {
+  const app = new Application(), owned=[];
+  const size=new Float32Array(2), camera=new Float32Array(4), weather=new Float32Array(4);
+  let shader,geometry,destroyed=false,lastWidth=0,lastHeight=0;
+  function destroy(){
+    if(destroyed)return;
+    destroyed=true;
+    if(app.renderer)app.destroy({removeView:true},{children:true});
+    shader?.destroy();
+    geometry?.destroy();
+    for(const texture of owned)texture.destroy(true);
+  }
+  try{
+    await app.init({preference:'webgl',autoStart:false,antialias:false,autoDensity:true,
+      resolution:Math.min(1.5,window.devicePixelRatio||1,1800/Math.max(view.clientWidth,view.clientHeight,1))});
+    const [panorama,...textures]=await Promise.all(urls.map(url=>Assets.load(url)));
+    geometry=new Geometry({
+      attributes:{aPosition:{buffer:new Float32Array([0,0,1,0,1,1,0,1]),format:'float32x2'}},
+      indexBuffer:new Uint16Array([0,1,2,0,2,3])
+    });
+    shader=Shader.from({gl:{vertex,fragment},resources:{uPainting:panorama.source,environment:{
+      ...extra,uSize:{value:size,type:'vec2<f32>'},uCamera:{value:camera,type:'vec4<f32>'},uWeather:{value:weather,type:'vec4<f32>'}
+    }}});
+    app.stage.addChild(new Mesh({geometry,shader}));
+    app.canvas.className='pixi-landscape';
+    app.canvas.setAttribute('aria-hidden','true');
+    view.insertBefore(app.canvas,view.querySelector('#worldA'));
+    return {
+      textures,camera,weather,destroy,
+      get destroyed(){return destroyed;},
+      brush(w,h,draw){
+        const canvas=document.createElement('canvas');
+        canvas.width=w;canvas.height=h;
+        draw(canvas.getContext('2d'));
+        const texture=Texture.from(canvas);
+        owned.push(texture);
+        return texture;
+      },
+      sprite(texture,x,y){
+        const sprite=new Sprite(texture);
+        sprite.anchor.set(x,y);app.stage.addChild(sprite);return sprite;
+      },
+      render(w,h){
+        if(w!==lastWidth||h!==lastHeight){
+          app.renderer.resize(w,h);size.set([w,h]);
+          lastWidth=w;lastHeight=h;
+        }
+        app.render();
+      }
+    };
+  }catch(error){destroy();throw error;}
+}

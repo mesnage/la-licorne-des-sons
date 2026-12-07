@@ -1,5 +1,5 @@
 /* Run against npm run dev with Playwright available to Node.
- * node tools/parcours/pixi-jungle-browser.mjs http://localhost:8080 [/path/to/chrome]
+ * node tools/parcours/pixi-worlds-browser.mjs http://localhost:8080 [/path/to/chrome]
  */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -34,15 +34,35 @@ async function readingRound(width, height) {
     });
     await page.locator('.tr-card[data-list="voyelles"]').click();
     await ready();
-    await pick('jungle','pixijs-8');
-    await ready();
-    const [answer,index] = await page.evaluate(() => [window.__parcours.step().answer, window.__parcours.round().index]);
-    await page.locator(`[data-id="${answer}"]`).first().click();
-    await page.waitForFunction(i => window.__parcours.round().index !== i, index);
-    await ready();
+    for(const habitat of ['jungle','beach']){
+      await pick(habitat,'pixijs-8');
+      await ready();
+      const [answer,index] = await page.evaluate(() => [window.__parcours.step().answer, window.__parcours.round().index]);
+      await page.locator(`[data-id="${answer}"]`).first().click();
+      await page.waitForFunction(i => window.__parcours.round().index !== i, index);
+      await ready();
+    }
     await pick('forest','painted-canvas');
+    if(width===1024){
+      await pick('jungle','pixijs-8');
+      while(await page.evaluate(() => window.__parcours.round().index)<10){
+        await ready();
+        const i=await page.evaluate(() => window.__parcours.round().index);
+        await page.evaluate(() => window.__parcours.correct());
+        await page.waitForFunction(i => window.__parcours.round().index !== i,i);
+      }
+      await page.waitForFunction(() => window.__parcours.world?.state().habitat==='beach' &&
+        window.__parcours.world.state().renderer==='pixijs-8' && document.querySelectorAll('#pWorld iframe').length===1);
+      console.log('tenth crystal · portal from the PixiJS jungle to the PixiJS beach');
+      await page.reload();
+      await page.waitForFunction(() => window.__parcours?.content);
+      await page.evaluate(() => window.__parcours.start(52));
+      await page.waitForFunction(() => window.__parcours.world?.state().habitat==='beach' &&
+        window.__parcours.world.state().renderer==='pixijs-8' && !document.querySelector('#screenMission').hidden);
+      console.log('mission 52 · the Fables route uses the PixiJS beach');
+    }
     assert.deepEqual(errors, []);
-    console.log(`${width} × ${height} · answered in the jungle and returned to the painted forest`);
+    console.log(`${width} × ${height} · answered in the jungle and on the beach and returned to the painted forest`);
   } finally { await page.close(); }
 }
 
@@ -60,6 +80,10 @@ try {
     await page.goto(origin + '/scene.html?scene&habitat=jungle' + (mode === 'classic' ? '' : '&pixi'));
     const renderer = await page.evaluate(async () => (await window.meadowSceneReady).state().renderer);
     assert.equal(renderer, 'painted-canvas');
+    if(mode!=='missing texture'){
+      await page.goto(origin+'/scene.html?scene&habitat=beach'+(mode==='classic'?'':'&pixi'));
+      assert.equal(await page.evaluate(async () => (await window.meadowSceneReady).state().renderer),'painted-canvas');
+    }
     assert.equal(pixiRequested, mode !== 'classic');
     console.log(mode + ' · original jungle available');
     await page.close();

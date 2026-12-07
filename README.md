@@ -14,16 +14,16 @@ Jeu de lecture en français pour les enfants de 4 à 7 ans. Une seule applicatio
 Toutes les voix sont enregistrées (voix de Guillaume) : jamais de synthèse vocale de l’appareil. Tout reste sur
 l’appareil, sans compte. Site 100 % statique, sans étape de compilation, installable (hors connexion).
 
-## Expérience PixiJS 8 · La jungle des cascades
+## Mondes peints avec PixiJS 8
 
-![Paillette traverse le pont, suivie de Momo, devant les cascades peintes.](docs/pixi-jungle.webp)
+Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http://localhost:8080/index.html). Dans **La roue des trésors**, le sélecteur permet de visiter **La jungle des cascades** et **La plage des coquillages**. Le portail du dixième cristal relie les deux décors si la manche commence dans la jungle. La plage apparaît aussi dans **Les Fables enchantées**, à partir de la mission 52 du **Renard et les Raisins**.
 
-Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [la promenade dans la jungle](http://localhost:8080/pixi-jungle.html).
-Trois haltes conduisent Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière. On peut toucher les personnages, mettre la promenade en pause et la recommencer.
+![Paillette et Momo arrivent au phare de la plage des coquillages.](docs/pixi-beach.webp)
 
-Ouvrir [le jeu](http://localhost:8080/index.html), choisir **La roue des trésors**, puis sélectionner **La jungle des cascades**. Sur cette branche, la nouvelle jungle s’affiche aussi dans les missions qui utilisent ce monde. Pour comparer les deux rendus, ouvrir [le jeu avec la jungle d’origine](http://localhost:8080/index.html?classic).
+- **La plage des coquillages** reprend la peinture du littoral. La marée anime les reflets entre les rochers, les oiseaux planent au-dessus du rivage, et les herbes des dunes et les coquillages défilent au premier plan. La lumière se réchauffe en avançant vers le phare.
+- **La jungle des cascades** anime la peinture des falaises, des nuages et de leurs reflets, avec des feuillages à plusieurs profondeurs, des morphos et du pollen. La [promenade dans la jungle](http://localhost:8080/pixi-jungle.html) suit Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière.
 
-La peinture panoramique de la jungle fournit les couleurs et les coups de pinceau des falaises, des nuages et de leurs reflets. PixiJS 8.14.3 anime le paysage avec WebGL, des feuillages à plusieurs profondeurs, des morphos et du pollen. Les ponts suivent le relief du parcours. Les personnages articulés et les portes conservent leurs interactions. Le moteur et ses textures sont servis localement à la demande. Si leur chargement échoue, le jeu utilise le décor peint habituel.
+Les ponts suivent le relief du parcours. Les personnages articulés et les portes conservent leurs interactions. Le moteur et ses textures se chargent à la demande. Le jeu utilise le décor peint habituel en cas d’échec ou quand l’appareil est hors ligne. Pour comparer les deux rendus, ouvrir [le jeu avec les décors d’origine](http://localhost:8080/index.html?classic).
 
 ## Jouer sur son ordinateur
 
