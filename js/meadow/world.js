@@ -92,7 +92,7 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
     page.searchParams.set('habitat',next.habitat);
     if(parent.id==='pilotWorld')page.searchParams.set('reading','');
     if(params.has('perf'))page.searchParams.set('perf','');
-    if((next.habitat==='jungle'||next.habitat==='beach')&&!params.has('classic')&&window.navigator?.onLine!==false)page.searchParams.set('pixi','');
+    if(!params.has('classic')&&window.navigator?.onLine!==false)page.searchParams.set('pixi','');
     candidate.src=page.href;
     parent.append(candidate);
     return promise;

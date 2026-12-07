@@ -3,6 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { PAINTED_WORLDS } from '../../js/meadow/themes.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const origin = process.argv[2] || 'http://localhost:8080';
 const browser = await chromium.launch({ executablePath: process.argv[3], headless: true,
@@ -42,7 +43,7 @@ async function readingRound(width, height) {
       await page.waitForFunction(i => window.__parcours.round().index !== i, index);
       await ready();
     }
-    await pick('forest','painted-canvas');
+    await pick('forest','pixijs-8');
     if(width===1024){
       await pick('jungle','pixijs-8');
       while(await page.evaluate(() => window.__parcours.round().index)<10){
@@ -62,11 +63,37 @@ async function readingRound(width, height) {
       console.log('mission 52 · the Fables route uses the PixiJS beach');
     }
     assert.deepEqual(errors, []);
-    console.log(`${width} × ${height} · answered in the jungle and on the beach and returned to the painted forest`);
+    console.log(`${width} × ${height} · answered in the jungle and on the beach and entered the PixiJS forest`);
   } finally { await page.close(); }
 }
 
+async function checkEveryWorld(){
+  const page=await browser.newPage({viewport:{width:1024,height:666}});
+  try{
+    for(const {habitat} of PAINTED_WORLDS){
+      const errors=[];
+      const onError=error=>errors.push(error.message);
+      const onConsole=message=>{if(message.type()==='error')errors.push(message.text());};
+      page.on('pageerror',onError);page.on('console',onConsole);
+      await page.goto(origin+'/scene.html?scene&pixi&habitat='+habitat);
+      const state=await page.evaluate(async () => (await window.meadowSceneReady).state());
+      assert.equal(state.renderer,'pixijs-8',habitat);
+      await page.evaluate(async () => {
+        const scene=window.meadowScene;
+        scene.reset(20,0);
+        await scene.moveTo(1,{gentle:true});
+        scene.setRoadChoices(3,true);
+      });
+      assert.equal(await page.evaluate(() => window.meadowScene.roadLayout().length),3,habitat);
+      assert.deepEqual(errors,[],habitat+': '+errors.join(' | '));
+      page.off('pageerror',onError);page.off('console',onConsole);
+      console.log(habitat+' · GPU, travel, doors');
+    }
+  }finally{await page.close();}
+}
+
 try {
+  await checkEveryWorld();
   for (const [w,h] of [[1024,768],[390,844],[844,390]]) await readingRound(w,h);
   for (const mode of ['classic', 'missing texture', 'no WebGL']) {
     const page = await browser.newPage();

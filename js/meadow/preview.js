@@ -30,16 +30,18 @@ const habitat=theme.habitat,forest=habitat==='forest',jungle=habitat==='jungle',
 const promenade=jungle && new URLSearchParams(location.search).has('promenade');
 document.body.dataset.habitat=habitat;
 let landscape=null;
-if((jungle||beach) && new URLSearchParams(location.search).has('pixi')){
+if(new URLSearchParams(location.search).has('pixi')){
   try {
-    const create=jungle?(await import('../pixi-jungle/jungle.js')).createJungle:
-      (await import('../pixi-beach/beach.js')).createBeach;
-    landscape=await create(document.getElementById('view'),reduced);
-    document.body.classList.add('pixi-landscape-active');
+    const view=document.getElementById('view');
+    if(jungle)landscape=await (await import('../pixi-jungle/jungle.js')).createJungle(view,reduced);
+    else if(beach)landscape=await (await import('../pixi-beach/beach.js')).createBeach(view,reduced);
+    else landscape=await (await import('../pixi-worlds/world.js')).createStoryWorld(view,reduced,habitat);
+    if(landscape.panorama!==false)document.body.classList.add('pixi-landscape-active');
   } catch(error) {
     console.warn('Le décor WebGL est indisponible. Chargement du monde peint.',error);
   }
 }
+const paintedPanorama=Boolean(landscape&&landscape.panorama!==false);
 const sceneRaise=readingLayout?275:300;
 let layoutListener=null;
 const demo=!embedded&&location.hash==='#demo';
@@ -167,7 +169,7 @@ function cloud(g,x,y,s){const c=el('g',{transform:`translate(${x} ${y}) scale(${
   el('path',{d:'M-56 6Q-56-8-30-6H84Q104-6 102 8Q80 20 24 20Q-36 20-56 6Z',fill:W.cloud.fill},c);
   el('path',{d:'M-52 4Q24 22 100 4Q78 21 24 21Q-32 21-52 4Z',fill:speck(custom?.cloudShade??'#d9c9c0',4,.7),opacity:.9},c);
   el('ellipse',{cx:2,cy:-30,rx:20,ry:7,fill:'#fff',opacity:.55},c);return c;}
-const clouds=[];for(let i=0;i<(habitat==='moon'||indoor||landscape?0:8);i++){const sc=R(.9,1.8);clouds.push({g:cloud(scratch,0,0,sc),sc,x:i*310+R(-60,60),y:i%2?R(0,150):R(-600,-30),v:R(3,8)});}
+const clouds=[];for(let i=0;i<(habitat==='moon'||indoor||paintedPanorama?0:8);i++){const sc=R(.9,1.8);clouds.push({g:cloud(scratch,0,0,sc),sc,x:i*310+R(-60,60),y:i%2?R(0,150):R(-600,-30),v:R(3,8)});}
 
 function tree(g,x,y,s,kind=0,split){const t=el('g',{transform:`translate(${f1(x)} ${f1(y)}) scale(${f1(s*10)/10})`},g);
   const tk=split?sway(t,'-16,-92,16,6','still'):t;
@@ -229,7 +231,7 @@ const meadowOnly=habitat==='meadow',groveSpots=[];
 
 const midY=x=>415+48*Math.sin(x*.0048+1.2)+14*Math.sin(x*.011+2.4);
 const nearY=x=>495+38*Math.sin(x*.0052+3.3)+12*Math.sin(x*.012+6.6);
-if(!landscape){
+if(!paintedPanorama){
 // sky washes (kept soft: baked at low resolution)
 for(let i=0;i<(indoor?0:26);i++)el('path',{d:blob(R(0,2400),i<16?R(-80,400):R(-700,-80),R(180,460),R(26,80),9,.2),fill:'#ffffff',opacity:f1(R(.08,.18))},Lsky);
 if(habitat!=='moon'&&!indoor){el('rect',{x:0,y:120,width:2400,height:330,fill:speck('#fffaf0',1,1.2),opacity:.7},Lsky);el('rect',{x:0,y:250,width:2400,height:200,fill:speck('#fffaf0',2,1.2),opacity:.7},Lsky);}
@@ -445,7 +447,7 @@ const placePost=p=>{if(p.x!==undefined)p.place(p.x,surfaceY(p.x)-pathWidth(p.x)*
 if(promenade)castleLight.style.display='none';
 const Lfg=layer(1.38,wB,FW,480,750,{wind:1});
 const Ltop=layer(1.6,wB,0,0,0,{wind:1,noTiles:1,top:1});
-if(!landscape){
+if(!paintedPanorama){
 {const fy=x=>702+16*Math.sin(x/190)+8*Math.sin(x/61);
  el('path',{d:ridge(FW,fy,40,3),...wa(W.fg)},Lfg);fringe(Lfg,FW,fy,'#3d5c38',12,12);
  for(let i=0;i<110;i++){const x=R(-150,FW);dabs(Lfg,x,fy(x)+R(26,70),40,10,2,'#6c8f58',.45);}
@@ -469,7 +471,7 @@ const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
 }
 const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
-paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat,paintWater:!landscape,paintBridge:landscape?.paintBridge});
+paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat,paintWater:!paintedPanorama,paintBridge:landscape?.paintBridge});
 const dusk=$('dusk');
 const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:landscape?.dressFork,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
 await breathe();
@@ -604,7 +606,7 @@ function windify(L){const out=[];for(const c of [...L.g.querySelectorAll('.sway,
 
 for(const L of layers){
   await breathe();
-  if(landscape && !L.slot && L.g!==Lground && L.g!==crossingFront)continue;
+  if(paintedPanorama && !L.slot && L.g!==Lground && L.g!==crossingFront)continue;
   if(L.mist){const m=document.createElement('div'),[top,h,o]=L.mist;if(!o)continue;m.style.cssText=`top:${top}px;height:${h}px;width:2600px;opacity:${o};background:linear-gradient(rgba(251,243,223,0),rgba(251,243,223,.55) 55%,rgba(251,243,223,0))`;const wrap=document.createElement('div');wrap.append(m);wA.append(wrap);reliefLayers.push({node:wrap,depth:L.depth,lift:L.lift});continue;}
   L.div=document.createElement('div');L.div.className='L';L.host.append(L.div);if(L.depth)reliefLayers.push({node:L.div,depth:L.depth,lift:L.lift||0});if(L.slot)continue;if(L.top)topDiv=L.div;
   const sprites=L.wind?windify(L):[];
@@ -630,8 +632,8 @@ function sprite(build,ox=0,oy=0){const g=el('g',{},scratch);build(g);let b=null;
 const box=(host,...parts)=>{const d=document.createElement('div');d.className='A';d.append(...parts);host.append(d);return d;};
 await breathe();
 // Keep wildlife on dry ground as the painted horizon shifts with the viewport.
-const faunaEdge=landscape?x=>Math.max(meadowEdge(x),750-VH+stageLift+VH*(jungle ? .48 : .45)):meadowEdge;
-const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge:faunaEdge,reduced,spacing:landscape?(jungle?2.45:1.55):1,depthScale:landscape ? .68 : 1});
+const faunaEdge=paintedPanorama?x=>Math.max(meadowEdge(x),750-VH+stageLift+VH*(jungle ? .48 : .45)):meadowEdge;
+const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge:faunaEdge,reduced,spacing:paintedPanorama?(jungle?2.45:1.55):1,depthScale:paintedPanorama ? .68 : 1});
 const heroInfo={x:0,y:0,scale:1,moving:false};
 const animals=dt=>{heroInfo.x=uni.x;heroInfo.y=surfaceY(uni.x)+6;heroInfo.scale=heroScale*travelScale(uni.x);heroInfo.moving=uni.v>25;fauna.update(dt,cam,VW,heroInfo);};
 const cheerAnimals=()=>{fauna.cheer();landscape?.cheer();};
@@ -672,7 +674,7 @@ document.getElementById('again').addEventListener('click',()=>location.reload())
 let cur=0,state='arrive',cam=0,goal=X0,collected=0,last=performance.now(),T=0,finaleT=-1;
 let journeyTotal=20,journeyCount=0,destroyed=false,backwards=false;
 const journey=createJourney({start:X0,end:CASTLE,step:GAP,reduced});
-const fireflies=forest?Array.from({length:6},(_,i)=>{const g=el('g',{'aria-hidden':'true'},svg);el('circle',{r:11,fill:'#f4d989',opacity:.12},g);el('circle',{r:3,fill:'#fff1a9'},g);return {g,phase:i*2.4};}):[];
+const fireflies=forest&&!landscape?Array.from({length:6},(_,i)=>{const g=el('g',{'aria-hidden':'true'},svg);el('circle',{r:11,fill:'#f4d989',opacity:.12},g);el('circle',{r:3,fill:'#fff1a9'},g);return {g,phase:i*2.4};}):[];
 const journeyMarks=el('g',{'aria-hidden':'true'},liveBehind);
 const portalFront=el('g',{'aria-hidden':'true'},Llive);
 function markJourney(keepPortal=false){

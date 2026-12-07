@@ -16,14 +16,27 @@ l’appareil, sans compte. Site 100 % statique, sans étape de compilation, inst
 
 ## Mondes peints avec PixiJS 8
 
-Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http://localhost:8080/index.html). Dans **La roue des trésors**, le sélecteur permet de visiter **La jungle des cascades** et **La plage des coquillages**. Le portail du dixième cristal relie les deux décors si la manche commence dans la jungle. La plage apparaît aussi dans **Les Fables enchantées**, à partir de la mission 52 du **Renard et les Raisins**.
+Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http://localhost:8080/index.html). Dans **La roue des trésors**, commencer une manche et ouvrir le sélecteur pour essayer chacun des onze mondes. Le nouveau décor s’affiche aussi dans les missions correspondantes des **Fables enchantées**.
 
-![Paillette et Momo arrivent au phare de la plage des coquillages.](docs/pixi-beach.webp)
+![Aperçu des onze mondes du jeu en PixiJS](docs/pixi-worlds.webp)
 
-- **La plage des coquillages** reprend la peinture du littoral. La marée anime les reflets entre les rochers, les oiseaux planent au-dessus du rivage, et les herbes des dunes et les coquillages défilent au premier plan. La lumière se réchauffe en avançant vers le phare.
-- **La jungle des cascades** anime la peinture des falaises, des nuages et de leurs reflets, avec des feuillages à plusieurs profondeurs, des morphos et du pollen. La [promenade dans la jungle](http://localhost:8080/pixi-jungle.html) suit Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière.
+| Monde | Ambiance animée |
+| --- | --- |
+| La prairie peinte | Herbes en mouvement, graines dans le vent et lumière dorée sur le lac |
+| La forêt des lucioles | Rayons entre les arbres, brume et lucioles qui approchent de Paillette |
+| La jungle des cascades | Cascades et reflets, feuillages en profondeur, morphos et pollen |
+| La plage des coquillages | Marée entre les rochers, oiseaux, dunes et phare au crépuscule |
+| Le pays des glaces | Flocons, scintillements sur la glace et voile d’aurore |
+| Le voyage dans les nuages | Brumes en couches et voiles qui dérivent autour du pont arc-en-ciel |
+| La lune des petits lapins | Étoiles scintillantes, météores et rubans de lumière |
+| La vallée des dinosaures | Brume basse, trouées de soleil et feuilles qui tombent |
+| Le désert des cactus | Frémissement de chaleur et rafales de sable |
+| Le royaume des licornes | Pétales, cascade irisée et lumière rose |
+| Le monde des peluches | Lueur de fenêtre et fibres dans l’air |
 
-Les ponts suivent le relief du parcours. Les personnages articulés et les portes conservent leurs interactions. Le moteur et ses textures se chargent à la demande. Le jeu utilise le décor peint habituel en cas d’échec ou quand l’appareil est hors ligne. Pour comparer les deux rendus, ouvrir [le jeu avec les décors d’origine](http://localhost:8080/index.html?classic).
+La prairie, la forêt, la jungle, la plage, les glaces et le royaume partent de leurs panoramas peints. Les cinq autres mondes conservent leurs plans de décor existants et reçoivent une couche d’atmosphère PixiJS. Le jeu utilise le décor habituel quand WebGL est indisponible ou que l’appareil est hors ligne. [Comparer avec les décors d’origine](http://localhost:8080/index.html?classic).
+
+La [promenade dans la jungle](http://localhost:8080/pixi-jungle.html) suit Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière.
 
 ## Jouer sur son ordinateur
 
