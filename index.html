@@ -105,7 +105,7 @@
   </div>
   <div id="pWorld" class="pilot-world" aria-hidden="true"></div>
   <!-- while a world loads: its painting, the painted Paillette and duckling, the mission's title (UX r5 plan, item 4) -->
-  <div id="pPoster" class="p-poster" aria-hidden="true" hidden><img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-poster-art"><p id="posterTitle" class="p-poster-title"></p><span class="p-poster-dots"><i></i><i></i><i></i></span></div>
+  <div id="pPoster" class="p-poster" aria-hidden="true" hidden><img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-poster-art"><p id="posterTitle" class="p-poster-title"></p><p id="posterNote" class="p-adult-note" hidden></p><span class="p-poster-dots"><i></i><i></i><i></i></span></div>
   <p id="mNote" class="p-note" role="status" hidden></p>
   <button id="btnHelp" class="p-help" type="button" aria-label="Aide" hidden></button>
   <section id="pPanel" class="pilot-panel p-panel" aria-live="polite">
@@ -121,6 +121,7 @@
     <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-sheet-mascot p-end-art">
     <h1 id="endTitle"></h1>
     <div id="endCrystals" class="p-end-gems" aria-hidden="true"></div>
+    <p id="endNote" class="p-adult-note" hidden></p>
     <div id="endStrip" class="p-end-stones" hidden></div>
     <div id="endChest" class="p-chest" role="img" hidden><span class="p-chest-stage"><b id="endPlush" class="p-prize-plush"></b><span class="p-chest-icon"><i class="p-chest-lid"></i><i class="p-chest-box"></i></span><b id="endCostume" class="p-prize-costume"></b></span></div>
     <div class="p-end-actions">
@@ -172,6 +173,7 @@
   </header>
   <nav class="p-tabs" role="tablist">
     <button data-ptab="week" role="tab" type="button">Ses progrès</button>
+    <button data-ptab="suivi" role="tab" type="button" aria-label="Suivi des progrès">Suivi</button>
     <button data-ptab="settings" role="tab" type="button">Réglages</button>
     <button data-ptab="stories" role="tab" type="button">Histoires</button>
   </nav>

@@ -351,7 +351,7 @@ function wire() {
   $('#endNext').addEventListener('click', once(() => (endTarget === 'training-again' ? (startTraining(trainingAgain) || openTraining()) : endTarget === 'training' ? openTraining() : endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
   // the ending's green button: the next revision of the mission just played (UX: two green dots, a leaf)
   $('#endRevise').addEventListener('click', once(() => { if (endRevise) startRevision(endRevise); }));
-  $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), cards: grandApi, path: () => worldModel(content, store.profile, { next: store.nextDay() }), stories: storiesApi }); });
+  $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), cards: grandApi, path: () => worldModel(content, store.profile, { next: store.nextDay() }), stories: storiesApi, tracker, roue: roueVoices }); });
   $('#btnBooks').addEventListener('click', () => { releaseWorld(); books(); });
   $('#btnRoom').addEventListener('click', () => { releaseWorld(); room(); });
   $('#btnTraining .p-foot-ico').innerHTML = TRAINING_ICON;
@@ -714,8 +714,38 @@ function keepAhead(first = []) {
   // then the pictures of the albums she has opened and the thumbnails of the chapters she has reached (not installed)
   // UI F1: and the album page (and a new fable's cover) the next mission shows during its story
   const pages = [fablePage({ day: next }, 'story'), fablePage({ day: next }, 'hook')].filter(Boolean).flatMap(a => [a.bg, a.fg]);
-  keeping = keepVoices(clipFiles(keys)).then(async r => { await keepVoices([...albumFilesToKeep(content, p, { next }), ...pages]); return r; });
+  keeping = keepVoices(clipFiles(keys)).then(async r => {
+    await keepVoices([...albumFilesToKeep(content, p, { next }), ...pages]);
+    // B1 (parent test B): then every clip of La roue des trésors (about 6 MB, 326 files; too big for the installed list)
+    await keepTrainingVoices();
+    return r;
+  });
   return keeping;
+}
+/** The parents' offline section: the roue's voice files (loads its lists when needed). */
+const roueVoices = { files: async () => { trainingData = trainingData || await loadTraining(); return clipFiles(trainingKeys(trainingData)); } };
+/** Every clip La roue des trésors can say: its nine lists, its lines, the praise and « Regarde, c'est celui-là ». */
+function trainingKeys(data) {
+  return new Set([...(data?.keys || []), ...Object.values(data?.lines || {}), data?.menu, data?.mot, ...content.positive, content.prompts.show].filter(k => typeof k === 'string'));
+}
+/** B1: the roue's voices are kept on the device as the missions' are (once the worker is in control), so the whole
+ * roue plays offline after one visit online. Never blocks anything; a failure is retried at the next visit. */
+async function keepTrainingVoices() {
+  if (FAST || navigator.onLine === false) return null;
+  try { trainingData = trainingData || await loadTraining(); } catch (e) { return null; }
+  return keepVoices(clipFiles(trainingKeys(trainingData)));
+}
+/** Offline only: the roue's clips kept on this device (null online: everything recorded can be fetched). A list item
+ * whose clips are not kept is left out of the round, so an offline round never opens on « pas de son » (B1). */
+let trainingKept = null;
+addEventListener('online', () => { trainingKept = null; });
+async function trainingKeptKeys() {
+  if (navigator.onLine !== false || typeof caches === 'undefined' || !trainingData) return null;
+  const keys = [...trainingKeys(trainingData)];
+  try {
+    const kept = await Promise.all(keys.map(k => { const [file] = clipFiles([k]); return file ? caches.match(new URL(file, location.href).href) : null; }));
+    return new Set(keys.filter((k, i) => kept[i]));
+  } catch (e) { return null; }
 }
 
 /** The four revision workshops, always visible next to the adventure; a workshop opens once it has something to revise. */
@@ -797,8 +827,12 @@ function startMission(day) {
   // gate: a new correspondence waits until the previous one is secure (at most two short trainings in a row)
   const prev = previousNew(day);
   if (!ALL && m.kind === 'NEW' && prev && !p.done[day] && !gateOpen(p.skills[prev]) && p.remediations < 2) {
-    store.update(q => { q.remediations++; });
-    return begin(buildRemedial(content, day, p, prev, newSeed()), 'ui_remedial');
+    const g = content.graphemes[prev]?.g || prev;
+    // m3 (parent test A): the grown-up beside her is told why the day's mission waits (poster, ending, parents' area)
+    store.update(q => { q.remediations++; q.flags.push({ at: Date.now(), kind: 'remedial', text: `Mission ${day} : avant son nouveau son, le jeu a d’abord proposé un petit entraînement sur « ${g} », encore hésitant dans ses dernières réponses. Après son « Bravo ! », ▶ ramène au chemin, où la mission ${day} l’attend.` }); });
+    const session = buildRemedial(content, day, p, prev, newSeed());
+    session.remedialFor = { day, g };
+    return begin(session, 'ui_remedial');
   }
   if (m.kind === 'NEW' && prev && !gateOpen(p.skills[prev]) && p.remediations >= 2)
     store.update(q => { if (!q.flags.some(f => f.skill === prev)) q.flags.push({ at: Date.now(), skill: prev, text: `Le son « ${content.graphemes[prev]?.g || prev} » reste fragile après deux entraînements : prenez 2 minutes avec l’activité « À la maison ».` }); });
@@ -873,6 +907,9 @@ function enterMission(cur, notice) {
   // the scene stays alive during the opening: its camera settles on Paillette before anything stands still
   calm = false;
   $('#posterTitle').textContent = m && cur.session.kind !== 'REMEDIAL' ? m.title : ws ? ws.title : cur.session.kind === 'TRAINING' ? cur.session.title : '';
+  const rf = cur.session.kind === 'REMEDIAL' ? cur.session.remedialFor : null;
+  $('#posterNote').hidden = !rf;
+  $('#posterNote').textContent = rf ? `Pour les parents : un petit entraînement sur « ${rf.g} » d’abord, puis la mission ${rf.day}.` : '';
   const place = run.adv ? { habitat: (PAINTED_WORLDS[run.theme] || PAINTED_WORLDS[0]).habitat } : sceneOf(d || Math.min(100, store.nextDay() || 1));
   mountWorld(place.habitat);
   ambience.mission(run, place);
@@ -965,7 +1002,7 @@ function poster(on) {
   const box = $('#pPoster'); clearTimeout(poster.t);
   if (on) { box.hidden = false; box.classList.remove('gone'); return; }
   if (box.hidden) return;
-  box.classList.add('gone'); poster.t = setTimeout(() => { box.hidden = true; box.classList.remove('gone'); }, 320);
+  box.classList.add('gone'); poster.t = setTimeout(() => { box.hidden = true; box.classList.remove('gone'); }, FAST ? 320 : 780);
 }
 function mountWorld(habitat) {
   const painting = `url("${new URL(`assets/storybook/${STORYBOOK[habitat] || 'meadow.webp'}`, location.href).href}")`;
@@ -1068,20 +1105,38 @@ function signSizes(buttons) {
     return { n: Math.max(1, graphemes(label) + pics * 2), pics: Math.max(1, pics) };
   });
   const n = Math.max(1, ...sizes.map(x => x.n)), pics = Math.max(1, ...sizes.map(x => x.pics));
-  for (const b of buttons) { b.style.setProperty('--sign-n', n); b.style.setProperty('--pics', pics); }
+  for (const b of buttons) { b.style.setProperty('--sign-n', n); b.style.setProperty('--pics', pics); b.style.removeProperty('--sign-k'); }
+  signGuard.buttons = buttons;
+  requestAnimationFrame(() => fitSigns(buttons));
 }
+/** m (parent test B, 390×844: « crocodile » at 18 px): the CSS sizes a word for an average letter (0.5 em, Andika bold);
+ * a word of wide letters (« mm ») that would still overflow its sign is shrunk here, all signs alike (--sign-k). */
+const signGuard = { buttons: [] };
+function fitSigns(buttons) {
+  if (!buttons.length || !buttons[0].isConnected) return;
+  buttons.forEach(b => b.style.removeProperty('--sign-k'));
+  const k = Math.min(1, ...buttons.map(b => {
+    const l = b.querySelector('.p-label, .p-opt-label');
+    if (!l || !b.hasAttribute('data-road-door')) return 1;
+    const cs = getComputedStyle(b), room = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    return room > 0 && l.scrollWidth > room ? room / l.scrollWidth : 1;
+  }));
+  if (k < 1) buttons.forEach(b => b.style.setProperty('--sign-k', (k * 0.98).toFixed(3)));
+}
+addEventListener('resize', () => requestAnimationFrame(() => fitSigns(signGuard.buttons)));
 /** The bottom panel only shows when it holds something for her (a word, a picture, cards, tiles, an arrow); the
  * bulb is a round button of its own (UX r1 plan, item 9). */
 function panelState() {
   const panel = $('#pPanel'); if (!panel) return;
   const doors = document.body.classList.contains('road-choices');
   // the story's small Paillette is not something for her when the doors carry the answers (UX r3 plan, item 13)
-  const items = [...panel.querySelectorAll('#pStim > *, #pChoices > *, #pActions > *')].filter(n => !n.hasAttribute('data-road-door') && !(doors && n.classList.contains('p-story')));
+  // m1 (parent test A): a card and ▶ still waiting for their bridge line (p-later) are not there yet: no empty panel
+  const items = [...panel.querySelectorAll('#pStim > *, #pChoices > *, #pActions > *')].filter(n => !n.hasAttribute('data-road-door') && !n.classList.contains('p-later') && !(doors && n.classList.contains('p-story')));
   document.body.classList.toggle('p-panel-empty', !items.length);
   // nothing but the gold ▶ (the hook, an explanation without a letter): no panel, the ▶ floats alone (items 9, 11)
   document.body.classList.toggle('p-panel-solo', items.length === 1 && items[0].classList.contains('p-arrow'));
 }
-if (window.MutationObserver) new window.MutationObserver(() => requestAnimationFrame(panelState)).observe(document.getElementById('pPanel'), { childList: true, subtree: true, attributes: true, attributeFilter: ['data-road-door'] });
+if (window.MutationObserver) new window.MutationObserver(() => requestAnimationFrame(panelState)).observe(document.getElementById('pPanel'), { childList: true, subtree: true, attributes: true, attributeFilter: ['data-road-door', 'class'] });
 
 /** The mission's crystals, grouped by stop like the first curriculum's « cristaux du voyage » (UX r1 plan, item 8):
  * each stop has its drawn picture (today's in full size on a pink disc, the past ones ticked) and one small diamond
@@ -1141,7 +1196,7 @@ async function renderStep() {
   const step = run.session.steps[run.index];
   // « Avec un grand »: the minutes with the grown-up and the paper are not screen time (tick skips them, the daily limit too)
   if (step?.fmt === 'GRAND' && !run.inGrand) { tick(); run.inGrand = true; }
-  else if (step?.fmt !== 'GRAND' && run.inGrand) { run.inGrand = false; if (run.tickAt) run.tickAt = Date.now(); }
+  else if (step?.fmt !== 'GRAND' && run.inGrand) { tick(); run.inGrand = false; }
   if (!step) return finishMission();
   if (step.fmt === 'MODEL' && step.skipIfTestOut && run.testOk >= 5) { run.index++; return renderStep(); }
   let fresh = false;
@@ -1302,7 +1357,8 @@ function save() {
 function tick() {
   if (!run?.tickAt || otherTab) return;
   const min = (Date.now() - run.tickAt) / 60000; run.tickAt = Date.now();
-  if (run.inGrand) return;   // « Avec un grand »: the grown-up's card is not counted in the daily play time
+  // « Avec un grand »: the grown-up's card is not counted in the daily play time (kept apart for the parents' tracker)
+  if (run.inGrand) { if (min > 0 && min < 30) store.addGrandMinutes(min); return; }
   // alpha r2 bug 1 (owner): « Entraînement » never uses the day's play time of the missions; its minutes are kept apart
   if (min > 0 && min < 30) (run.session?.kind === 'TRAINING' ? store.addTrainingMinutes(min) : store.addMinutes(min));
 }
@@ -1415,7 +1471,8 @@ async function finishMission() {
     store.update(q => { q.current = null; q.sessions++; });
     track(MISSION_TRACK, 'complete');
     run = null;
-    return endScreen({ title: 'Bravo !', sticker: false, crystals: token.crystals });
+    const rf = session.remedialFor;
+    return endScreen({ title: 'Bravo !', sticker: false, crystals: token.crystals, note: rf ? `Pour les parents : c’était un petit entraînement sur « ${rf.g} », encore hésitant. ▶ ramène au chemin, où la mission ${rf.day} l’attend.` : null });
   }
   const d = session.day;
   let ending = null;
@@ -1454,7 +1511,7 @@ async function finishMission() {
  * sound of tomorrow), the chest every five missions, the wheel if the parents chose it, and one big gold ▶ back to
  * the path (a moon when today's time is used up; a workshop goes home). The small house always goes home. */
 let endTarget = 'home', endRevise = null;
-function endScreen({ title, sticker, chest = null, spin = false, day = null, crystals = 0, workshop = false, revision = null }) {
+function endScreen({ title, sticker, chest = null, spin = false, day = null, crystals = 0, workshop = false, revision = null, note = null }) {
   const p = store.profile;
   // B1 (alpha): an ending with a spin stays pending until the wheel has turned (a reload shows it again with its spin;
   // the house waits until then), so the spin she won is never lost
@@ -1466,6 +1523,7 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   paint('#screenEnd', w.habitat);
   show('screenEnd');
   $('#endTitle').textContent = title;
+  $('#endNote').hidden = !note; $('#endNote').textContent = note || '';
   // the crystals of the mission, drawn, filling one after the other (at most 24 drawn)
   const gems = $('#endCrystals'), n = Math.min(24, crystals || 0);
   gems.replaceChildren(...Array.from({ length: n }, (_, i) => { const g = el('i', 'p-end-gem', icon('gem')); g.style.animationDelay = (0.5 + i * 0.08) + 's'; return g; }));
@@ -1528,6 +1586,8 @@ function endScreen({ title, sticker, chest = null, spin = false, day = null, cry
   next.hidden = spin;
   $('#screenEnd').classList.toggle('p-spin-first', spin);
   $('#screenEnd').classList.toggle('p-has-chest', chest !== null);
+  // m6 (parent test A): an ending with nothing for the right column (a workshop) is one centred column
+  $('#screenEnd').classList.toggle('p-solo-end', !sticker && !revision && chest === null);
   $('#endHouse').hidden = workshop || spin;
   // a revision ends on a praise (no new line to record); a mission on its line, never « Paillette est fatiguée » while
   // its revisions are offered
@@ -1632,6 +1692,8 @@ const trainingHistory = createHistory(safeStorage(), ISOLATED ? HISTORY_KEY + '.
 /** Her chosen painted world and the worlds crossed (the online game's keys; the adults' tests keep their own). */
 const worldMemory = createWorldMemory(safeStorage(), { worlds: PAINTED_WORLDS.length, suffix: ISOLATED ? '.test' : '' });
 const voicedNow = k => usableFiles().has(k);
+/** Recorded, and (offline) kept on this device. */
+const playableNow = k => voicedNow(k) && (!trainingKept || trainingKept.has(k));
 /** The mission she has reached (science / teacher r2): her rounds draw first what she can read; everything in the
  * adults' test mode. Missions done by the placement count too (she can read them). */
 function reachedDay() {
@@ -1650,6 +1712,8 @@ async function openTraining() {
     note.hidden = false; note.textContent = 'Pour les parents : les jeux de la roue des trésors n’ont pas pu se charger. Rechargez la page avec une connexion.';
     return;
   }
+  trainingKept = await trainingKeptKeys();
+  if (navigator.onLine !== false) keepTrainingVoices();
   if (document.body.dataset.pscreen !== 'screenTraining') return;
   // owner, 6 Dec: nothing is locked, every list opens from the first lesson (what she cannot read yet is « listen and find »)
   note.hidden = true;
@@ -1660,10 +1724,11 @@ async function openTraining() {
       // only when not one question of the list can be said on this device (its voices are missing): a shake, and a line
       // for the parents; never a padlock
       nope(b);
-      note.hidden = false; note.textContent = 'Pour les parents : les voix de ce jeu ne sont pas encore sur cet appareil. Reconnectez-vous ou rechargez la page.';
+      note.hidden = false; note.textContent = trainingKept ? 'Pour les parents : sans connexion, les voix de ce jeu ne sont pas encore sur cet appareil. Ouvrez « La roue des trésors » une fois avec une connexion : ses voix seront gardées.'
+        : 'Pour les parents : les voix de ce jeu ne sont pas encore sur cet appareil. Reconnectez-vous ou rechargez la page.';
     }
   });
-  if (usableFiles().has(trainingData.menu)) speak([trainingData.menu]);
+  if (playableNow(trainingData.menu)) speak([trainingData.menu]);
 }
 /** A list that cannot open answers like a locked workshop: a little shake and the « boing ». */
 function nope(b) { b.classList.remove('pm-nope'); void b.offsetWidth; b.classList.add('pm-nope'); sfx.boing(); }
@@ -1673,11 +1738,11 @@ function nope(b) { b.classList.remove('pm-nope'); void b.offsetWidth; b.classLis
 function startTraining(id, seed = newSeed()) {
   if (!trainingData || !store.profile) return null;
   // round 3: an item plays its preferred clip chain once recorded, else the one recorded today (also in the test mode)
-  const session = buildTraining(trainingData, id, { seed, seen: trainingHistory.seen(id), reached: reachedDay(), usable: testOn ? null : voicedNow, voiced: voicedNow });
+  const session = buildTraining(trainingData, id, { seed, seen: trainingHistory.seen(id), reached: reachedDay(), usable: testOn ? null : playableNow, voiced: playableNow });
   if (!session?.steps.length) { logDiag('entraînement sans question : ' + id, where()); return null; }
   trainingHistory.mark(id, sessionItems(session));
   // round 2: the new name's opening once it is recorded, else the recorded « On s'entraîne ! », else none (never locked)
-  session.opening = trainingLine('ouverture') || (testOn || voicedNow(session.opening) ? session.opening : null);
+  session.opening = trainingLine('ouverture') || (testOn || playableNow(session.opening) ? session.opening : null);
   trainingAgain = id;
   begin(session);
   return session;
@@ -1715,7 +1780,8 @@ function finishTraining(token) {
   paint('#screenEnd', PANORAMA_OF(wantHabitat) ? wantHabitat : currentWorld(pathModel()).habitat);
   show('screenEnd');
   const scr = $('#screenEnd');
-  scr.classList.remove('p-offer', 'p-rev-end', 'p-spin-first', 'p-has-chest');
+  scr.classList.remove('p-offer', 'p-rev-end', 'p-spin-first', 'p-has-chest', 'p-solo-end');
+  $('#endNote').hidden = true;
   scr.classList.add('tr-end');
   const spin = !!token.spin;
   scr.classList.toggle('p-spin-first', spin);
@@ -1753,7 +1819,7 @@ function finishTraining(token) {
 /** A « roue des trésors » line (training.json `lines`), only once it is recorded: never a caption or device speech. */
 function trainingLine(name) {
   const k = trainingData?.lines?.[name];
-  return k && (testOn || usableFiles().has(k)) ? k : null;
+  return k && (testOn || playableNow(k)) ? k : null;
 }
 
 /* The online adventure inside the parcours scene (owner, 5 Dec; js/prototype/app.js answer(), ask(), progress()). */
@@ -1825,7 +1891,10 @@ function trainingAnswer(step, value, button) {
     if (!alive(token)) return;
     if (r.checkpoint !== r.from) {
       const line = trainingLine(r.checkpoint % PER_WORLD === REFUGE ? 'retour-refuge' : 'retour-debut');
-      const [, walked] = await Promise.all([line ? speak([line]) : null, trainingWalk(token, r.checkpoint, { returning: true })]);
+      // the walk first: it clears the panel, and renderer.clear() stops the voice, so the line starts after it (B2:
+      // started first, « Oups ! On retourne au refuge » was cancelled before a sound was heard)
+      const walking = trainingWalk(token, r.checkpoint, { returning: true });
+      const [walked] = await Promise.all([walking, line ? speak([line]) : null]);
       if (!walked || !alive(token)) return;
     }
     adv.recover(); run.index = adv.index; run.crystals = adv.index;

@@ -87,8 +87,13 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
       candidate.addEventListener('error',failed,{once:true});
     });
     loading=promise;
-    candidate.src=new window.URL('../../scene.html?scene&v=roue-2&habitat='+next.habitat+(parent.id==='pilotWorld'?'&reading':'')+(parent.ownerDocument?.location?.search.includes('perf')?'&perf':''),import.meta.url).href;
-    if(next.habitat==='jungle' && /(?:^|[?&])pixi(?:[=&]|$)/.test(parent.ownerDocument?.location?.search??''))candidate.src+='&pixi';
+    const params=new window.URL(parent.ownerDocument?.location?.search || '?',import.meta.url).searchParams;
+    const page=new window.URL('../../scene.html?scene&v=roue-2',import.meta.url);
+    page.searchParams.set('habitat',next.habitat);
+    if(parent.id==='pilotWorld')page.searchParams.set('reading','');
+    if(params.has('perf'))page.searchParams.set('perf','');
+    if(next.habitat==='jungle'&&!params.has('classic')&&window.navigator?.onLine!==false)page.searchParams.set('pixi','');
+    candidate.src=page.href;
     parent.append(candidate);
     return promise;
   }

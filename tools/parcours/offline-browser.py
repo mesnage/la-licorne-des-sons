@@ -81,7 +81,8 @@ class Server:
             self.httpd.shutdown(); self.httpd.server_close(); self.httpd = None
 
 
-QUESTION = "() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && ['#pStim', '#pChoices', '#pActions'].some(q => document.querySelector(q).children.length)) }"
+# « Avec un grand » (6 Dec) is the last step of a mission: its card is not in the panel (.p-grand)
+QUESTION = "() => { const r = window.__parcours.run; return !!(r && r.session.steps[r.index] && !r.locked && !window.__parcours.run?.walking && (['#pStim', '#pChoices', '#pActions'].some(q => document.querySelector(q).children.length) || document.querySelector('.p-grand'))) }"
 
 
 def play_to_end(pg, limit=200, t=20):

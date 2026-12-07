@@ -25,7 +25,7 @@ async function readingRound(width, height) {
     }, {habitat, renderer});
   }
   try {
-    await page.goto(origin + '/index.html?debug&voiced&fast&pixi');
+    await page.goto(origin + '/index.html?debug&voiced&fast');
     await page.locator('#setupStart').click();
     await page.waitForFunction(() => document.body.dataset.pscreen === 'screenHome');
     await page.evaluate(() => {

@@ -172,9 +172,9 @@
 .p-panel .p-choice.p-captioned .p-cap{font-family:var(--read);font-size:18px;font-weight:700;color:#35372f}
 /* « Trouve le mot… »: three written words always fit their cards in the panel (sideways phones, the opening before
  * the doors): the longer the word, the smaller (--sign-n: letters, set by app.js offerDoors) */
-.p-panel .p-choice.p-big .p-label{white-space:nowrap;font-size:min(1em, calc((100vw - 72px) / 3 / (var(--sign-n, 1) * .62)))}
-@media (orientation:landscape) and (max-height:550px){.p-panel .p-choice.p-big .p-label{font-size:min(1em, calc((58vw - 64px) / 3 / (var(--sign-n, 1) * .62)))}}
-@media (min-width:900px){.p-panel .p-choice.p-big .p-label{font-size:min(1em, calc(450px / 3 / (var(--sign-n, 1) * .62)))}}
+.p-panel .p-choice.p-big:not([data-road-door]) .p-label{white-space:nowrap;font-size:min(1em, calc((100vw - 72px) / 3 / (var(--sign-n, 1) * .62)))}
+@media (orientation:landscape) and (max-height:550px){.p-panel .p-choice.p-big:not([data-road-door]) .p-label{font-size:min(1em, calc((58vw - 64px) / 3 / (var(--sign-n, 1) * .62)))}}
+@media (min-width:900px){.p-panel .p-choice.p-big:not([data-road-door]) .p-label{font-size:min(1em, calc(450px / 3 / (var(--sign-n, 1) * .62)))}}
 /* « La lettre cachée » (owner, 6 Dec): the picture, the model (first part of a round) and the word with its empty box */
 .p-read.p-cachee{display:grid;grid-template-columns:auto auto;grid-template-areas:"pic word";align-items:center;justify-content:center;column-gap:18px;row-gap:2px;min-width:0}
 .p-read.p-cachee.with-model{grid-template-areas:"pic model" "pic word"}
@@ -186,3 +186,16 @@
 .p-cachee-slot{display:inline-block;min-width:.6em;height:.92em;vertical-align:-.1em;margin:0 .05em;border-radius:.12em;background:#f1eafa;border-bottom:.09em solid #9c7abb;color:#256b47;line-height:.92em;text-align:center}
 .p-cachee-slot.found{background:#daf3e6;border-color:#6eb693}
 @media (max-height:500px){.p-cachee-pic{font-size:40px}.p-cachee-model{font-size:18px}}
+/* m6 (parent test A): a workshop's ending (nothing on the right) is centred like a round's: Paillette, Bravo, crystals,
+ * then the house */
+#screenEnd.p-solo-end .p-end-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(480px,100%);height:auto!important;padding:26px 22px 16px!important;row-gap:10px!important;text-align:center}
+#screenEnd.p-solo-end .p-end-card>*{grid-column:auto!important;grid-row:auto!important;margin-inline:auto}
+#screenEnd.p-solo-end .p-end-art{position:static!important;translate:none!important;width:150px!important;margin:0 auto}
+#screenEnd.p-solo-end h1{margin:0}
+#screenEnd.p-solo-end .p-end-gems{justify-content:center!important;flex-wrap:wrap;max-width:360px}
+#screenEnd.p-solo-end .p-end-actions{justify-content:center!important;justify-self:auto;position:static}
+@media (orientation:landscape) and (max-height:540px){
+  #screenEnd.p-solo-end .p-end-art{width:96px!important}
+  #screenEnd.p-solo-end h1{font-size:30px}
+  #screenEnd.p-solo-end .p-end-card{padding:10px 20px 8px!important;row-gap:4px!important}
+}

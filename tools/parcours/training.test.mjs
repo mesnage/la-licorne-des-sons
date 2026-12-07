@@ -131,8 +131,9 @@ test('letters and syllables are always said inside a full sentence (« Trouve la
   const SENTENCE = /^(Trouve la lettre|Où est le son|Cherche bien le son), \S+( !| \?|, écrit, (\S, )+\S !)$/;
   for (const id of ['voyelles', 'consonnes', 'syllabes', 'nasales']) for (const it of listOf(data, id).items) for (const chain of [it.sound, it.sound0].filter(Boolean)) {
     const line = caption(chain[0]);
-    // r2: C and G are said by their sound: the parcours' F1 instruction, then Guillaume's phoneme
-    if (it.g === 'c' || it.g === 'g') { assert.equal(chain[0], 'PI:f1'); assert.match(chain[2], /^P:robin:[kg]$/); continue; }
+    // r2: C and G are said by their sound (Guillaume's phoneme); parent test B (m1): after the letters' own carrier
+    // « Trouve la lettre… », the F1 instruction only as the fallback chain
+    if (it.g === 'c' || it.g === 'g') { assert.equal(chain[0], chain === it.sound ? 'PE:i:lettre' : 'PI:f1'); assert.match(chain[2], /^P:robin:[kg]$/); continue; }
     if (it.g === 'h') { assert.equal(line, 'Trouve la lettre, H ! Elle ne chante pas.'); continue; }
     // r3: a carrier line (« Cherche bien le son… », « Trouve la lettre… », or the F1 instruction until it is recorded)
     // and then the owner's approved phoneme: the sound itself is never left to the text-to-speech

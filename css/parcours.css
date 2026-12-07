@@ -164,7 +164,7 @@ body { background: radial-gradient(at 16% 8%, rgba(255, 247, 227, 0.667), transp
 .p-grapheme{font-family:var(--read);font-size:110px;line-height:1;min-width:170px;padding:16px 26px;border-radius:30px;border:0;background:#fffdf7;box-shadow:0 6px 0 #dccba6;color:#1f2125}
 .p-grapheme.pulse{transform:scale(1.08)}
 /* review p2: the letter appears once the story's bridge line is said; drawn pictures (louche, carrefour…) sit like emoji */
-.p-grapheme.p-later{visibility:hidden}
+.p-grapheme.p-later,.p-next.p-arrow.p-later{visibility:hidden}
 svg.p-drawn{width:1em;height:1em;vertical-align:-.12em}
 /* round 2 (design r2 P1-2): a fable's drawing is sized by its own shape (inline width/height from pics.py, ≈ an emoji) */
 svg.p-fable-pic{vertical-align:-.12em}
