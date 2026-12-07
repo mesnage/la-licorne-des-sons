@@ -1,3 +1,4 @@
+import { createCloudBanks } from './cloud-sea.js';
 import { createPaintedStage } from '../pixi-stage.js';
 import { paintedFraming } from './camera.js';
 import { paintForeground, paintTreeFerns, paintGlider } from './foreground.js';
@@ -84,8 +85,10 @@ function dressedDoors({el,svg,paths,doors,live},palette){
 export async function createStoryWorld(view,reduced,habitat){
   const scene=BIOMES[habitat], plate=new Float32Array(4);
   const primal=habitat==='prehistoric', cue=new Float32Array(3);
+  const cloudSea=habitat==='clouds';
   const paintings=[scene.painting];
   if(primal)paintings.push('assets/pixi-worlds/fern-canopy.webp');
+  if(cloudSea)paintings.push('assets/pixi-worlds/cloud-tower.webp','assets/pixi-worlds/cloud-bank.webp');
   const stage=await createPaintedStage(view,paintings,atmosphere(habitat),{
     ...(primal?{uVolcano:{value:cue,type:'vec3<f32>'}}:{}),
     uPlate:{value:plate,type:'vec4<f32>'},
@@ -97,6 +100,7 @@ export async function createStoryWorld(view,reduced,habitat){
   const lamp=scene.light.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
   try{
     const {brush,sprite,camera,weather}=stage;
+    const drawClouds=cloudSea?createCloudBanks(stage):null;
     const dust=brush(48,48,c=>paintMote(c,primal?'firefly':scene.motif));
     const particles=Array.from({length:reduced?0:34},(_,i)=>{
       const item=sprite(dust,.5,.5);
@@ -109,8 +113,8 @@ export async function createStoryWorld(view,reduced,habitat){
       return item;
     });
     let skyward=0;
-    const texture=primal?brush(336,240,paintTreeFerns):brush(312,192,c=>paintForeground(c,habitat));
-    const silhouettes=Array.from({length:6},()=>sprite(texture,.5,.98));
+    const texture=cloudSea?null:primal?brush(336,240,paintTreeFerns):brush(312,192,c=>paintForeground(c,habitat));
+    const silhouettes=Array.from({length:texture?6:0},()=>sprite(texture,.5,.98));
     const gliders=[];
     if(primal&&!reduced){
       const wing=brush(72,44,paintGlider);
@@ -137,6 +141,12 @@ export async function createStoryWorld(view,reduced,habitat){
         // A single establishing pan eases onto the crater as the valley opens.
         if(!reduced)shot.cliffs-=.042*Math.exp(-time*.78);
       }
+      if(cloudSea){
+        // Keep both the sun and its castle in portrait, including late in the journey.
+        shot.span=Math.max(.43,shot.span);
+        shot.cliffs=-.096+shot.cliffs*.17-(reduced?0:.018*Math.exp(-time*.75));
+      }
+      drawClouds?.(time,scroll,unit,w,h,focus);
       plate.set([shot.shore,shot.span,shot.cliffs,shot.clouds]);
       camera.set([scroll,unit,top,1]);
       weather.set([time,dusk,flash,focus]);
@@ -157,7 +167,7 @@ export async function createStoryWorld(view,reduced,habitat){
         }
         if(primal)y=h*(.84-.68*wrap(i*.414+time*(.016+.028*depth)))+Math.cos(time*.7+seed)*9*scale;
         sprite.position.set(x,y);
-        const size=primal?.12+.25*depth:scene.motif==='vapor'?.9+depth:depth*.55+.08;
+        const size=primal?.12+.25*depth:scene.motif==='vapor'?.10+depth*.26:depth*.55+.08;
         sprite.scale.set(size*scale*(1+flash*.18));
         sprite.rotation=seed+Math.sin(time*.87+seed)*1.3;
         const pulse=scene.motif==='firefly'||scene.motif==='star'?.30+.70*Math.sin(time*(1.4+depth)+seed)**2:.77;

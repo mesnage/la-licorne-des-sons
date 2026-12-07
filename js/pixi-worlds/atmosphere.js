@@ -1,3 +1,4 @@
+import { paintedCloudDeck, sunlight } from './cloud-sea.js';
 import { volcanicSky } from './volcano.js';
 
 const effects = {
@@ -18,11 +19,7 @@ const effects = {
     float aurora=bell(q.y-(.11+.045*sin(q.x*8.+t*.11)),.003)*noise(vec2(q.x*8.-t*.07,1.3));
     ink+=dusk*aurora*vec3(.13,.25,.19)*(1.-focus*.38);
   `,
-  clouds: `
-    float silk=noise(vec2(p.x*8.+cloudDrift*2.-t*.052,p.y*19.))+noise(vec2(p.x*19.-t*.08,p.y*29.))*.4;
-    float vapor=bell(p.y-.39+.04*sin(p.x*16.),.038)*smoothstep(.32,1.06,silk);
-    ink=mix(ink,vec3(1.,.86,.79),vapor*.27);
-  `,
+  clouds: paintedCloudDeck,
   moon: `
     float curtain=bell(p.y-.19-.048*sin(p.x*13.+t*.14),.003);
     float ribbons=noise(vec2(p.x*18.+cloudDrift*6.+t*.12,p.y*6.));
@@ -103,7 +100,12 @@ void main(){
     tufts=mix(tufts,texture(uPainting,lawn+breeze).rgb,foliage*.67);
     vec3 soil=mix(tufts*.82,tufts,.27+.73*field);
     float nearPlane=smoothstep(horizon-.013,horizon+.090,q.y);
-    ink=mix(ink,soil,nearPlane);
+    ${habitat==='clouds'?`
+    float deckDepth=clamp((q.y-horizon)/(1.-horizon),0.,1.);
+    float deckX=.50+.56*(p.x-.50)+.048*sin(t*.086)+.36*cloudDrift;
+    vec3 deck=texture(uPainting,vec2(deckX,mix(uCrop.x,.964,deckDepth))).rgb;
+    ink=mix(ink,deck,nearPlane);
+    `:'ink=mix(ink,soil,nearPlane);'}
     ${channel}
     float key=bell(p.x+p.y*.32-.79,.036)*bell(q.y-.36,.15);
     float edge=1.-smoothstep(.28,.88,length((q-vec2(.54,.42))*vec2(.99,.88)));
@@ -114,6 +116,7 @@ void main(){
     float bounce=(.25*uVolcano.x+.35*uVolcano.z)*(1.-focus*.65);
     ink+=bounce*vec3(.22,.098,.029)*(.4+edge)*(.55+.45*field);
     `:''}
+    ${habitat==='clouds'?sunlight:''}
     finalColor=vec4(ink,1.);
 }`;
 }

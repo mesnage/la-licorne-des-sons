@@ -15,6 +15,8 @@ export function paintWalkingRoad({el, ground, front, route, width, scenery, dash
   const volcanic=material==='tuff';
   const sediment=volcanic?dash('#845c4a',3,.63):null;
   const grit=volcanic?speck('#ffdeaa',3,.75):null;
+  const opal=material==='opal';
+  const nacre=opal?dash('#ac9bd2',3,.8):null;
   const pitch = 216;
   for (let x = -pitch; x < width; x += pitch) {
     const tile = el('g', {transform: `translate(${x} 0)`}, ground);
@@ -29,6 +31,17 @@ export function paintWalkingRoad({el, ground, front, route, width, scenery, dash
     for(const [i,[a,b,opacity]] of [
       [-.85,1.14,.31],[-.72,.97,.99],[-.64,.81,1],[-.59,.04,.82],[.09,.73,.23],[.72,.83,.57]
     ].entries())el('path',{d:shape(a,b),fill:tones[i],opacity},tile);
+    if(opal){
+      el('path',{d:shape(-.55,.76),fill:nacre,opacity:.23},tile);
+      // Luminous inlay lies flush with the walking surface.
+      const level=d=>round(route.y(x+d)+.52*paintedRoadWidth(x+d));
+      for(let d=0;d<pitch;d+=54){
+        el('path',{d:`M${d} ${level(d)}Q${d+26} ${level(d+26)-5} ${d+54} ${level(d+54)}`,
+          stroke:'#fff0c4','stroke-width':1.5,fill:'none'},tile);
+      }
+      const d=108+24*noise(x), y=level(d);
+      el('path',{d:`M${d-9} ${y}l9 -3 9 3 -9 3Z`,fill:'#fff6d7',stroke:'#c5a5a8','stroke-width':.85},tile);
+    }
     if(volcanic){
       el('path',{d:shape(-.63,.88),fill:sediment,opacity:.36},tile);
       el('path',{d:shape(-.60,.79),fill:grit,opacity:.46},tile);
