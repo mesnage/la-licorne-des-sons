@@ -83,11 +83,17 @@ try{
   await page.locator(`#pChoices [data-id="${answer}"]`).click();
   await page.waitForFunction(i=>window.__parcours.round().index!==i,index);
   console.log('Treasure wheel · a real answer advanced the round in the kingdom');
-  await page.reload();
-  await page.waitForFunction(()=>window.__parcours?.content);
-  await page.evaluate(()=>window.__parcours.start(45));
+  await page.close();
+  const fable=await browser.newPage({viewport:{width:1024,height:768}});
+  await fable.goto(origin+'/index.html?debug&voiced&fast');
+  await fable.locator('#setupStart').click();
+  await fable.waitForFunction(()=>document.body.dataset.pscreen==='screenHome');
+  await fable.evaluate(()=>{
+    window.__parcours.store.update(p=>{p.welcomed=true;p.demoDone=true;p.helpHinted=true;p.settings.limit=999;});
+    window.__parcours.start(45);
+  });
   // A Fables hook is narration, before the first answer buttons exist.
-  await page.waitForFunction(()=>window.__parcours.worldReady &&
+  await fable.waitForFunction(()=>window.__parcours.worldReady &&
     window.__parcours.world.state().habitat==='fairy' &&
     window.__parcours.world.state().renderer==='pixijs-8' &&
     document.body.dataset.pscreen==='screenMission');
