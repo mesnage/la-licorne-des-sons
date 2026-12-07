@@ -28,7 +28,7 @@ function paintMote(c,mode) {
       c.moveTo(-4,10);c.lineTo(0,14);c.lineTo(4,10);c.stroke();
     }
   }
-  if(mode==='leaf'||mode==='petal'){
+  if(mode==='leaf'){
     c.beginPath();c.moveTo(-17,9);c.bezierCurveTo(-14,-13,4,-16,17,-10);
     c.bezierCurveTo(13,1,1,17,-17,9);c.fill();
     c.strokeStyle='#ddaa798e';c.lineWidth=1.7;
@@ -48,9 +48,9 @@ function paintMote(c,mode) {
 
 function paintForeground(c,habitat){
   c.translate(142,180);
-  const ice=habitat==='ice',forest=habitat==='forest',fairy=habitat==='fairy';
+  const ice=habitat==='ice',forest=habitat==='forest';
   const washes=ice?['#516d84','#abbecb','#d9eef6']:forest?['#334d3c','#617444','#91a65d']:
-    fairy?['#4e6f67','#708f70','#c697ae']:['#567146','#8e9b55','#c1ad77'];
+    ['#567146','#8e9b55','#c1ad77'];
   for(let i=0;i<22;i++){
     const a=i*2.39996, x=Math.cos(a)*119, y=-(.55+.45*Math.sin(a*.51))*147;
     c.beginPath();c.moveTo(i*2-21,0);
@@ -60,9 +60,9 @@ function paintForeground(c,habitat){
       c.quadraticCurveTo(x*.68,y*.56,x*.45,-3);
     }
     c.fillStyle=washes[i%3];c.fill();
-    if(ice||fairy||i%4===0){
+    if(ice||i%4===0){
       c.beginPath();c.ellipse(x*.84,y*.86,ice?3.5:5,ice?7:4,-.3,0,Math.PI*2);
-      c.fillStyle=ice?'#f2fcff':fairy?'#ffd3e7':'#f9e3ae';c.fill();
+      c.fillStyle=ice?'#f2fcff':'#f9e3ae';c.fill();
     }
   }
 }
@@ -104,7 +104,7 @@ export async function createStoryWorld(view,reduced,habitat){
     const particles=Array.from({length:reduced?0:34},(_,i)=>{
       const item=sprite(dust,.5,.5);
       const variant=i%5;
-      const tones={firefly:[0xfdf597,0xd5ec80],petal:[0xffabc8,0xffd9e8],leaf:[0xd9a963,0xb7c475],
+      const tones={firefly:[0xfdf597,0xd5ec80],leaf:[0xd9a963,0xb7c475],
         fiber:[0xffbfa6,0xffe6ce],star:[0xc4d8ff,0xffefb8]};
       const theme=tones[scene.motif];
       item.tint=theme?theme[variant%2]:parseInt(lamp,16);

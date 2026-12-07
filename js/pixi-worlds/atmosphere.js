@@ -33,14 +33,6 @@ const paintEffects = {
     lit+=glaze*pow(max(0.,streak),8.)*.18;
     float aurora=bell(q.y-(.11+.045*sin(q.x*8.+t*.11)),.003)*noise(vec2(q.x*8.-t*.07,1.3));
     ink+=dusk*aurora*vec3(.13,.25,.19)*(1.-focus*.38);
-  `,
-  fairy: `
-    float h=(p.x-(.68-.24*p.y));
-    float flow=bell(h,.0014)*bell(p.y-.49,.018)*smoothstep(.05,.18,ink.g-ink.r);
-    ink=mix(ink,texture(uPainting,p+vec2(0.,.013*sin(p.y*92.-t*5.))).rgb,flow);
-    lit+=flow*(.13+.14*sin(p.y*164.-t*3.));
-    float arc=length((q-vec2(.59,.53))*vec2(.93,1.));
-    ink+=vec3(.074,.042,.085)*bell(arc-.40,.0011)*(1.-smoothstep(.13,.46,q.y));
   `
 };
 
@@ -90,7 +82,7 @@ void main(){
     alpha*=1.-focus*.48;
     finalColor=vec4(color*alpha,alpha);
 }`;
-  const water=habitat==='fairy'?'':`
+  const water=`
     float segment=floor((wx-320.)/640.);
     float centre=640.+segment*640.;
     float bend=wy-(488.+62.*sin((centre-320.)/245.)+17.*sin(centre/470.+1.3));

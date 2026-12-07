@@ -8,6 +8,5 @@ export const BIOMES = {
   moon: { light:[.73,.79,1], dusk:[.55,.65,1], motif:'star', motion:'hover', band:[.035,.52], grade:.80 },
   prehistoric: { light:[1,.77,.39], dusk:[.68,.76,.98], motif:'leaf', motion:'fall', band:[.03,.86], grade:.62 },
   desert: { light:[1,.73,.47], dusk:[.84,.53,.82], motif:'sand', motion:'gust', band:[.43,.93], grade:.71 },
-  fairy: { painting:'assets/storybook/fairy.webp', light:[1,.74,.91], dusk:[.68,.70,1], motif:'petal', motion:'fall', band:[.025,.85], grade:.56 },
   peluches: { light:[1,.76,.53], dusk:[.72,.60,.90], motif:'fiber', motion:'float', band:[.14,.80], grade:.46 }
 };

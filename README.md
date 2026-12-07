@@ -31,10 +31,14 @@ Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http:/
 | La lune des petits lapins | Étoiles scintillantes, météores et rubans de lumière |
 | La vallée des dinosaures | Brume basse, trouées de soleil et feuilles qui tombent |
 | Le désert des cactus | Frémissement de chaleur et rafales de sable |
-| Le royaume des licornes | Pétales, cascade irisée et lumière rose |
+| Le royaume des licornes | Allée de pierre, ruisseaux, cascades irriguant le lac, pétales et papillons |
 | Le monde des peluches | Lueur de fenêtre et fibres dans l’air |
 
 La prairie, la forêt, la jungle, la plage, les glaces et le royaume partent de leurs panoramas peints. Les cinq autres mondes conservent leurs plans de décor existants et reçoivent une couche d’atmosphère PixiJS. Le jeu utilise le décor habituel quand WebGL est indisponible ou que l’appareil est hors ligne. [Comparer avec les décors d’origine](http://localhost:8080/index.html?classic).
+
+Au **Royaume des licornes**, l’allée et les ponts suivent le même relief que les sabots de Paillette et les pas de Momo. Le royaume est accessible dans le sélecteur de **La roue des trésors** et dans **Les Fables enchantées**, par exemple dès la mission 45.
+
+![Paillette et Momo traversent le pont du royaume des licornes](docs/pixi-kingdom.webp)
 
 La [promenade dans la jungle](http://localhost:8080/pixi-jungle.html) suit Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière.
 

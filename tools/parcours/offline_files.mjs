@@ -72,7 +72,7 @@ export function collectFiles() {
   const files = new Set(), queue = [];
   // The optional WebGL experiment loads on demand. A first offline visit uses the painted renderer.
   // The worker and the lists it reads are never kept by themselves.
-  const skip = new Set(['sw.js', OUTPUT, 'js/pixi-jungle/jungle.js', 'js/pixi-beach/beach.js', 'js/pixi-worlds/world.js']);
+  const skip = new Set(['sw.js', OUTPUT, 'js/pixi-jungle/jungle.js', 'js/pixi-beach/beach.js', 'js/pixi-worlds/world.js', 'js/pixi-kingdom/garden.js']);
   const add = path => { if (path && !skip.has(path) && exists(path) && !path.endsWith('.mp3') && !files.has(path)) { files.add(path); queue.push(path); } };
   ALWAYS.forEach(add);
   while (queue.length) {
