@@ -1,0 +1,60 @@
+/* Paillette 100 jours — the parents' area, its gate, the « pas de son » screen and the boot messages.
+ * Loaded after css/parcours.css (which owns the child's screens). */
+.boot-problem{max-width:560px;margin:10vh auto;padding:24px;border-radius:20px;background:#fffaf1;font-family:system-ui,sans-serif;font-size:17px;line-height:1.45;text-align:left}
+.boot-problem button,.boot-problem a{display:inline-block;margin:12px 12px 0 0;min-height:48px;padding:10px 16px;border-radius:16px;border:2px solid #eadcc0;background:#fff;font:inherit;color:#4b3160}
+
+/* tabs wrap instead of hiding « Réglages » off-screen on small phones */
+.p-parent-screen .p-tabs{flex-wrap:wrap;overflow:visible}
+.p-parent-screen .p-tabs button{flex:1 1 auto;min-height:48px}
+.p-action{background:#e9f4ea;border:2px solid #b9d9bd;border-radius:16px;padding:4px 14px;margin:8px 0 12px}
+.p-action h3{margin:8px 0 2px;font-size:17px}
+.p-table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0}
+.p-table th,.p-table td{text-align:left;padding:6px 4px;border-bottom:1px solid #eadcc0;vertical-align:top}
+.p-table th[scope=row]{font-weight:500}
+.p-list{padding-left:20px;margin:6px 0}.p-list li{margin:4px 0}
+.p-coplay li{margin:7px 0}
+.p-sound small.p-sound-name{white-space:normal;font-size:10px;color:#5d584d}
+.p-warn{background:#fff3d9;border-radius:12px;padding:8px 12px;font-size:14px}
+.p-offline-buttons,.p-backup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p-backup h3,.p-backup>p{flex-basis:100%;margin-bottom:0}
+.p-backups{flex-basis:100%}.p-backups li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.p-backups .chip{min-height:44px}
+.p-offline .p-next,.p-backup .p-next{min-height:48px}
+
+/* the adults' gate (js/parcours/gate.js): a number written in words, typed on a keypad; the same box in the parents'
+ * dialog, in « Lire avec un grand » and (compact, .p-gate-inline in css/parcours.css) in mission 99's panel */
+.p-gate{max-width:min(360px,94vw);text-align:center}
+.gate-box{text-align:center}
+.gate-box .gate-q{font-family:system-ui,sans-serif;font-size:18px;line-height:1.4}
+.gate-box.p-nope{animation:shake .45s}
+.gate-box .gate-cancel{margin-top:10px}
+.gate-typed{font:700 30px/1 ui-monospace,monospace;letter-spacing:.2em;margin:6px 0 10px;min-height:32px}
+.gate-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gate-keys .gate-key{min-height:56px;font-size:24px;margin:0}
+.gate-keys .gate-key:last-child{grid-column:2}
+.gate-msg{min-height:20px;font-size:14px;color:#8a3d2e}
+
+/* no sound: picture first, one big « try again », the house */
+.p-nosound{text-align:center;padding:18px 22px 16px}
+.p-nosound-art{position:relative;width:170px;margin:0 auto 6px}.p-nosound-art img{width:100%;filter:saturate(.7)}
+.p-nosound-art span{position:absolute;right:-8px;top:-6px;font-size:46px}
+.p-nosound-retry{display:grid;grid-auto-flow:column;place-items:center;gap:4px;width:150px;height:110px;margin:6px auto 14px;border-radius:55px;border:0;background:#8bc38f;color:#fff;font-size:44px;box-shadow:0 7px 0 #5f9c6b;cursor:pointer}
+.p-nosound.trying .p-nosound-retry{opacity:.6}
+.p-nosound-adult{font-family:system-ui,sans-serif;font-size:13px;color:#6b665c;margin:12px 0 0}
+@media (orientation:landscape) and (max-height:540px){.p-nosound[open]{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}.p-nosound-art{width:120px;margin:0}.p-nosound-retry{margin:0}}
+
+/* « Suivi » (parent test B, M4): answers per day or week, minutes, activities, CSV (js/parcours/progress.js) */
+.p-prog-period{margin:6px 0}
+.p-prog-days,.p-prog-acts{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.p-prog-table{font-size:14px;min-width:300px}
+.p-prog-table th small{font-weight:400;color:#6b665c}
+.p-prog-table td,.p-prog-table th{white-space:nowrap}
+.p-prog-table tfoot th,.p-prog-table tfoot td{font-weight:700;border-bottom:0}
+.p-prog-empty{color:#a39c8f}
+.p-prog-bar{display:inline-flex;width:70px;height:10px;margin-right:6px;border-radius:5px;background:#f3ecdd;overflow:hidden;vertical-align:middle}
+.p-prog-bar i{display:block;height:100%}.p-prog-bar .ok{background:#6fb47a}.p-prog-bar .no{background:#e4a05a}
+.p-prog-csv{min-height:48px;margin-top:6px}
+@media (max-width:420px){.p-prog-bar{width:40px}.p-prog-table{font-size:13px}}
+.p-prog-period{display:flex;flex-wrap:wrap;gap:8px}
+.p-prog-period .chip{min-height:44px;padding:4px 14px;font-size:15px}
+@media (max-width:420px){.p-prog-table th,.p-prog-table td{padding:6px 3px}}

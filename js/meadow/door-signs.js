@@ -9,7 +9,7 @@ const REMEASURE_EVERY=60; // fallback for positional changes; sizes invalidate i
 
 export function createDoorSigns(doc,currentScene){
   const view=doc?.defaultView,body=doc?.body;
-  let offered=[],signs=[],picked=-1,countdown=0;
+  let offered=[],signs=[],picked=-1,countdown=0,glideTimer=0;
   const observed=new Set();
   const observer=view?.ResizeObserver?new view.ResizeObserver(()=>{countdown=0;}):null;
   function watch(node){if(observer&&node&&!observed.has(node)){observer.observe(node);observed.add(node);}return node;}
@@ -58,7 +58,11 @@ export function createDoorSigns(doc,currentScene){
       top:Math.round(header?header.bottom:h*.08),
       hud:Math.round(counter&&counter.top<h*.4?counter.bottom:0),
       bottom:Math.round(panel&&panel.top>h*.4?panel.top:h*.8),
-      low:beside?Math.round(note&&note.top>h*.5?note.top-4:h-8):0
+      low:beside?Math.round(note&&note.top>h*.5?note.top-4:h-8):0,
+      // a host may cap Paillette's height on short screens (fraction of the height; the parcours on sideways phones)
+      hero:Number(body?.dataset?.forkHero)||0,
+      bubbleLeft:body?.dataset?.forkBubble==='left',
+      bubbleLow:body?.dataset?.forkBubble==='low'
     });
   }
   const onResize=()=>{countdown=0;if(offered.length)arrange();};
@@ -83,8 +87,10 @@ export function createDoorSigns(doc,currentScene){
         for(const [field,name] of Object.entries(VARS))button.style.setProperty(name,(slot[field]??0)+'px');
       }
     },
+    /** A new world fades in (world.js): the signs glide from the old doors to the new ones instead of jumping. */
+    glide(ms=450){if(!signs.length||!body)return;body.classList.add('road-glide');clearTimeout(glideTimer);glideTimer=setTimeout(()=>body.classList.remove('road-glide'),ms+80);},
     get active(){return signs.length>0;},
     get picked(){return signs.length?picked:-1;},
-    dispose(){offered=[];release();view?.removeEventListener?.('resize',onResize);view?.removeEventListener?.('orientationchange',onResize);}
+    dispose(){clearTimeout(glideTimer);body?.classList.remove('road-glide');offered=[];release();view?.removeEventListener?.('resize',onResize);view?.removeEventListener?.('orientationchange',onResize);}
   };
 }

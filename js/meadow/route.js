@@ -7,7 +7,7 @@ export function createRoute(habitat,groundY,{start=320,gap=640,total=30}={}){
     kind:i%3===1?'steps':cloud?'cloud':stone?'arch':'wood',index:i
   })).filter(c=>c.index%3!==2);
   function at(x){const i=Math.floor((x-start)/gap);if(i<0||i>=total||i%3===2)return null;
-    const c=crossings.find(c=>c.index===i);return Math.abs(x-c.center)<=c.half?c:null;}
+    const c=crossings.find(c=>c.index===i);return c&&Math.abs(x-c.center)<=c.half?c:null;}   // B1: x off the built route (a world left while loading) has no crossing
   function height(x){const c=at(x);if(!c)return 0;const u=(x-c.center+c.half)/(2*c.half);return -(c.kind==='steps'?10:c.kind==='cloud'?44:34)*Math.sin(Math.PI*u)**2;}
   return {crossings,at,height,y:x=>groundY(x)+height(x),
     hop(x,reduced=false){const c=at(x);if(reduced||c?.kind!=='steps')return 0;const u=(x-c.center+c.half)/(2*c.half);return 18*Math.sin(4*Math.PI*u)**2*Math.sin(Math.PI*u)**2;},

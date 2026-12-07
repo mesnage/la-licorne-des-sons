@@ -1,0 +1,93 @@
+[
+  {
+    "id": "a-back",
+    "source_word": "pâââte",
+    "char_start": 1,
+    "char_end": 4,
+    "user_notes": "On idrait le son \"an\", isole peut etre en allongeant comme \"pâââte\""
+  },
+  {
+    "id": "e",
+    "source_word": "ééé",
+    "char_start": 0,
+    "char_end": 3,
+    "user_notes": "Aucun son"
+  },
+  {
+    "id": "ou",
+    "source_word": "ouuu",
+    "char_start": 0,
+    "char_end": 4,
+    "user_notes": "Essaie peut etre de dire \"ouuu\""
+  },
+  {
+    "id": "u",
+    "source_word": "uuu",
+    "char_start": 0,
+    "char_end": 3,
+    "user_notes": "Essaie peut etre de dire \"uuu\""
+  },
+  {
+    "id": "on",
+    "source_word": "on",
+    "char_start": 0,
+    "char_end": 2,
+    "user_notes": "Cela sonne trop comme pont"
+  },
+  {
+    "id": "t",
+    "source_word": "teu",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Aucun son"
+  },
+  {
+    "id": "g",
+    "source_word": "gueule",
+    "char_start": 0,
+    "char_end": 2,
+    "user_notes": "Ce serait plsu facile d'extraire le debut de geu"
+  },
+  {
+    "id": "v",
+    "source_word": "veu",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Ce serait plus facile d'extraire le debut de veu"
+  },
+  {
+    "id": "m",
+    "source_word": "meuh",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Le mot est complet, ce serait plus facile d'extrait le son avec le debut de \"meuh\""
+  },
+  {
+    "id": "n",
+    "source_word": "ne",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Le mot est complet, on devrait avoir que la lettre N"
+  },
+  {
+    "id": "l",
+    "source_word": "le",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "C'est bizarre, peut etre essaie de l'isioler a partir de \"Le\""
+  },
+  {
+    "id": "yod",
+    "source_word": "yeux",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Aucun son"
+  },
+  {
+    "id": "w",
+    "source_word": "ouate",
+    "char_start": 0,
+    "char_end": 2,
+    "user_notes": "On dirait \"Oui\""
+  }
+]

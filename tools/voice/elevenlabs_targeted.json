@@ -1,0 +1,156 @@
+[
+  {
+    "id": "e",
+    "source_word": "été",
+    "char_start": 2,
+    "char_end": 3,
+    "user_notes": "Autre son"
+  },
+  {
+    "id": "ou",
+    "source_word": "roue",
+    "char_start": 1,
+    "char_end": 3,
+    "user_notes": "Son U"
+  },
+  {
+    "id": "u",
+    "source_word": "lune",
+    "char_start": 1,
+    "char_end": 2,
+    "user_notes": "Dit le nom de la lettre y "
+  },
+  {
+    "id": "on",
+    "source_word": "pont",
+    "char_start": 1,
+    "char_end": 3,
+    "user_notes": "Inexact"
+  },
+  {
+    "id": "p",
+    "source_word": "cap",
+    "char_start": 2,
+    "char_end": 3,
+    "user_notes": "Cela le le nom slach p slash"
+  },
+  {
+    "id": "b",
+    "source_word": "robe",
+    "char_start": 2,
+    "char_end": 3,
+    "user_notes": "Cela le le nom slach b slash"
+  },
+  {
+    "id": "t",
+    "source_word": "patte",
+    "char_start": 2,
+    "char_end": 4,
+    "user_notes": "Cela le le nom slach t slash"
+  },
+  {
+    "id": "d",
+    "source_word": "aide",
+    "char_start": 2,
+    "char_end": 3,
+    "user_notes": "Cela le le nom slach d slash"
+  },
+  {
+    "id": "k",
+    "source_word": "sac",
+    "char_start": 2,
+    "char_end": 3,
+    "user_notes": "Cela le le nom slach k slash"
+  },
+  {
+    "id": "g",
+    "source_word": "bague",
+    "char_start": 2,
+    "char_end": 4,
+    "user_notes": "Sounds more like go then like ge"
+  },
+  {
+    "id": "f",
+    "source_word": "fou",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "v",
+    "source_word": "vie",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "s",
+    "source_word": "sac",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "z",
+    "source_word": "zoo",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "j",
+    "source_word": "joue",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "m",
+    "source_word": "mot",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "n",
+    "source_word": "nez",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "l",
+    "source_word": "lit",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Sounds like the letter not like the phoneme"
+  },
+  {
+    "id": "r",
+    "source_word": "rat",
+    "char_start": 0,
+    "char_end": 1,
+    "user_notes": "Doesnt work"
+  },
+  {
+    "id": "yod",
+    "source_word": "pied",
+    "char_start": 1,
+    "char_end": 2,
+    "user_notes": "Doesnt work"
+  },
+  {
+    "id": "w",
+    "source_word": "oui",
+    "char_start": 0,
+    "char_end": 2,
+    "user_notes": "Doesnt work"
+  },
+  {
+    "id": "huit",
+    "source_word": "huit",
+    "char_start": 1,
+    "char_end": 2,
+    "user_notes": "Doesnt work"
+  }
+]

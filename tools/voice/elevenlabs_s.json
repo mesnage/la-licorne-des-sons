@@ -1,0 +1,13 @@
+{
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "voice_name": "Guillaume - Narrator",
+  "text": "ssssssss",
+  "model_id": "eleven_v4",
+  "language_code": "fr",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 42,
+  "output_format": "mp3_44100_128"
+}

@@ -18,5 +18,11 @@ CLAUDE.md
 .DS_Store
 *.tar.gz
 *-recording_*.json
+*recording_QC*.json
 docs
 .assetsignore
+
+# Local backups and downloaded tooling
+_to_delete
+sauvegardes
+*.whl

@@ -1,0 +1,483 @@
+{
+ "note": "Held glides (written by build_runtime.py). glides.py assembles every one of them from the approved sounds; `source` says which version the game plays: « assembled » (P:robin:glide:<spec>) or « tts » (the Robin take RB:<spec>). Set `source` by ear (A/B), then rebuild: the choice is kept.",
+ "count": 26,
+ "missing": [],
+ "sources": {
+  "tts": 17,
+  "assembled": 9
+ },
+ "glides": [
+  {
+   "spec": "l~a",
+   "sounds": [
+    [
+     "l",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    3
+   ],
+   "source": "tts",
+   "tts": "RB:l~a",
+   "caption": "llllaaaa"
+  },
+  {
+   "spec": "l~i",
+   "sounds": [
+    [
+     "l",
+     "i"
+    ]
+   ],
+   "words": [
+    "lit"
+   ],
+   "days": [
+    3
+   ],
+   "source": "tts",
+   "tts": "RB:l~i",
+   "caption": "lllliiii"
+  },
+  {
+   "spec": "r~a",
+   "sounds": [
+    [
+     "r",
+     "a"
+    ]
+   ],
+   "words": [
+    "rat"
+   ],
+   "days": [
+    6,
+    13
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "rrrraaaa"
+  },
+  {
+   "spec": "r~i",
+   "sounds": [
+    [
+     "r",
+     "i"
+    ]
+   ],
+   "words": [
+    "riz"
+   ],
+   "days": [
+    6,
+    14
+   ],
+   "source": "tts",
+   "tts": "RB:r~i",
+   "caption": "rrrriiii"
+  },
+  {
+   "spec": "l~o",
+   "sounds": [
+    [
+     "l",
+     "o"
+    ]
+   ],
+   "words": [],
+   "days": [
+    7
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "lllloooo"
+  },
+  {
+   "spec": "l~è",
+   "sounds": [
+    [
+     "l",
+     "e-open"
+    ]
+   ],
+   "words": [
+    "lait"
+   ],
+   "days": [
+    8
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "llllèèèè"
+  },
+  {
+   "spec": "m~a",
+   "sounds": [
+    [
+     "m",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    9
+   ],
+   "source": "tts",
+   "tts": "RB:m~a",
+   "caption": "mmmmaaaa"
+  },
+  {
+   "spec": "l~a-m~a",
+   "sounds": [
+    [
+     "l",
+     "a"
+    ],
+    [
+     "m",
+     "a"
+    ]
+   ],
+   "words": [
+    "lama"
+   ],
+   "days": [
+    10
+   ],
+   "source": "tts",
+   "tts": "RB:l~a-m~a",
+   "caption": "llllaaaa… mmmmaaaa"
+  },
+  {
+   "spec": "m~é-m~é",
+   "sounds": [
+    [
+     "m",
+     "e"
+    ],
+    [
+     "m",
+     "e"
+    ]
+   ],
+   "words": [
+    "mémé"
+   ],
+   "days": [
+    11
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "mmmméééé… mmmméééé"
+  },
+  {
+   "spec": "r~é",
+   "sounds": [
+    [
+     "r",
+     "e"
+    ]
+   ],
+   "words": [],
+   "days": [
+    11
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "rrrréééé"
+  },
+  {
+   "spec": "l~u~n",
+   "sounds": [
+    [
+     "l",
+     "u",
+     "n"
+    ]
+   ],
+   "words": [
+    "lune"
+   ],
+   "days": [
+    12,
+    23
+   ],
+   "source": "tts",
+   "tts": "RB:l~u~n",
+   "caption": "lllluuuunnnn"
+  },
+  {
+   "spec": "s~a",
+   "sounds": [
+    [
+     "s",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    15
+   ],
+   "source": "tts",
+   "tts": "RB:s~a",
+   "caption": "ssssaaaa"
+  },
+  {
+   "spec": "s~o",
+   "sounds": [
+    [
+     "s",
+     "o"
+    ]
+   ],
+   "words": [
+    "seau"
+   ],
+   "days": [
+    15
+   ],
+   "source": "tts",
+   "tts": "RB:s~o",
+   "caption": "ssssoooo"
+  },
+  {
+   "spec": "f~i",
+   "sounds": [
+    [
+     "f",
+     "i"
+    ]
+   ],
+   "words": [],
+   "days": [
+    16
+   ],
+   "source": "tts",
+   "tts": "RB:f~i",
+   "caption": "ffffiiii"
+  },
+  {
+   "spec": "f~é",
+   "sounds": [
+    [
+     "f",
+     "e"
+    ]
+   ],
+   "words": [
+    "fée"
+   ],
+   "days": [
+    16
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "fffféééé"
+  },
+  {
+   "spec": "n~i",
+   "sounds": [
+    [
+     "n",
+     "i"
+    ]
+   ],
+   "words": [],
+   "days": [
+    18
+   ],
+   "source": "tts",
+   "tts": "RB:n~i",
+   "caption": "nnnniiii"
+  },
+  {
+   "spec": "n~é",
+   "sounds": [
+    [
+     "n",
+     "e"
+    ]
+   ],
+   "words": [
+    "nez"
+   ],
+   "days": [
+    18
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "nnnnéééé"
+  },
+  {
+   "spec": "ch~a",
+   "sounds": [
+    [
+     "ch",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    21
+   ],
+   "source": "tts",
+   "tts": "RB:ch~a",
+   "caption": "chhhhaaaa"
+  },
+  {
+   "spec": "ch~a-m~o",
+   "sounds": [
+    [
+     "ch",
+     "a"
+    ],
+    [
+     "m",
+     "o"
+    ]
+   ],
+   "words": [
+    "chameau"
+   ],
+   "days": [
+    21
+   ],
+   "source": "tts",
+   "tts": "RB:ch~a-m~o",
+   "caption": "chhhhaaaa… mmmmoooo"
+  },
+  {
+   "spec": "ch~ou",
+   "sounds": [
+    [
+     "ch",
+     "ou"
+    ]
+   ],
+   "words": [],
+   "days": [
+    22
+   ],
+   "source": "tts",
+   "tts": "RB:ch~ou",
+   "caption": "chhhhouuuu"
+  },
+  {
+   "spec": "r~ou",
+   "sounds": [
+    [
+     "r",
+     "ou"
+    ]
+   ],
+   "words": [
+    "roue"
+   ],
+   "days": [
+    22
+   ],
+   "source": "tts",
+   "tts": "RB:r~ou",
+   "caption": "rrrrouuuu"
+  },
+  {
+   "spec": "m~ou~ch",
+   "sounds": [
+    [
+     "m",
+     "ou",
+     "ch"
+    ]
+   ],
+   "words": [
+    "mouche"
+   ],
+   "days": [
+    23
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "mmmmouuuuchhhh"
+  },
+  {
+   "spec": "s~ou~r~i",
+   "sounds": [
+    [
+     "s",
+     "ou",
+     "r",
+     "i"
+    ]
+   ],
+   "words": [
+    "souris"
+   ],
+   "days": [
+    24
+   ],
+   "source": "tts",
+   "tts": "RB:s~ou~r~i",
+   "caption": "ssssouuuurrrriiii"
+  },
+  {
+   "spec": "v~a",
+   "sounds": [
+    [
+     "v",
+     "a"
+    ]
+   ],
+   "words": [],
+   "days": [
+    26
+   ],
+   "source": "tts",
+   "tts": "RB:v~a",
+   "caption": "vvvvaaaa"
+  },
+  {
+   "spec": "v~a~ch",
+   "sounds": [
+    [
+     "v",
+     "a",
+     "ch"
+    ]
+   ],
+   "words": [
+    "vache"
+   ],
+   "days": [
+    26
+   ],
+   "source": "assembled",
+   "tts": null,
+   "caption": "vvvvaaaachhhh"
+  },
+  {
+   "spec": "v~é-l~o",
+   "sounds": [
+    [
+     "v",
+     "e"
+    ],
+    [
+     "l",
+     "o"
+    ]
+   ],
+   "words": [
+    "vélo"
+   ],
+   "days": [
+    27
+   ],
+   "source": "tts",
+   "tts": "RB:v~é-l~o",
+   "caption": "vvvvéééé… lllloooo"
+  }
+ ]
+}

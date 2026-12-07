@@ -34,6 +34,11 @@ function loadClip(key){
     }))
     .catch(() => null));
 }
+/* Optional mixer (the reading path sets it): voice clips go to its voice bus, the small effects below to its effects
+ * bus, and it hears when a clip starts and ends (to lower the music under speech). Without it, nothing changes. */
+let outputs = null;
+function setOutputs(o){ outputs = o || null; }
+const out = (kind, a) => { try{ return outputs?.[kind]?.() || a.destination; }catch(e){ return a.destination; } };
 let tok = 0, src = null;
 function hush(){
   tok++;
@@ -43,8 +48,9 @@ function hush(){
 function playBuf(b){
   return new Promise(res => {
     const a = audio(); if(!a || !b) return res();
-    const s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); src = s;
-    let done = false; const fin = () => { if(!done){ done = true; if(src === s) src = null; res(); } };
+    const s = a.createBufferSource(); s.buffer = b; s.connect(out('voice', a)); src = s;
+    let done = false; const fin = () => { if(!done){ done = true; if(src === s) src = null; outputs?.speaking?.(false); res(); } };
+    outputs?.speaking?.(true);
     s.onended = fin; setTimeout(fin, b.duration*1000 + 250);
     try{ s.start(0); }catch(e){ fin(); }
   });
@@ -71,7 +77,7 @@ function tone(f, t0, dur, type='sine', vol=.2, f2){
     o.type = type; o.frequency.setValueAtTime(f, t);
     if(f2) o.frequency.exponentialRampToValueAtTime(f2, t+dur);
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
-    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+    o.connect(g); g.connect(out('fx', a)); o.start(t); o.stop(t+dur+.05);
   }catch(e){}
 }
 const sfx = {
@@ -90,4 +96,4 @@ async function registerClips(newClips){
   for(const [key,file] of Object.entries(newClips)){if(manifest[key]!==file)clips.invalidate(key);manifest[key]=file;}
 }
 
-export { ready, registerClips, preload, audio, unlock, loadClip, hush, say, sfx };
+export { ready, registerClips, preload, audio, unlock, loadClip, hush, say, sfx, setOutputs };

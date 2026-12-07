@@ -1,16 +1,19 @@
 # Cloudflare : mise en cache
 /audio/*.mp3
   Cache-Control: public, max-age=86400
-/audio/manifest.json
-  Cache-Control: public, max-age=300
-/js/*
-  Cache-Control: public, max-age=300
+/audio/*.json
+  Cache-Control: no-cache
+/audio/parcours/*.json
+  Cache-Control: no-cache
 /css/*
   Cache-Control: public, max-age=300
+# Le jeu (index.html) : ses modules ne portent pas de numéro de version, ils sont donc toujours revalidés
+/js/*
+  Cache-Control: no-cache
+/content/*
+  Cache-Control: no-cache
 # Application installable : le service worker et sa liste sont toujours revalidés
 /sw.js
-  Cache-Control: no-cache
-/js/pwa-files.js
   Cache-Control: no-cache
 /manifest.webmanifest
   Content-Type: application/manifest+json

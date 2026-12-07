@@ -107,3 +107,32 @@ test('a manually queued world takes precedence at a portal boundary',async()=>{
  world.setTheme(2);assert.equal(scenes[0].state().released,true);assert.equal(scenes[0].state().dead,false);
  parent.children.at(-1).fail();assert.equal(scenes[0].state().released,false);assert.equal(scenes[0].state().paused,false);world.destroy();
  });
+
+/* roue round 2: smooth world changes */
+test('the scene on screen keeps living while the next world builds, keeping only what is on screen',async()=>{
+  const {parent,scenes}=harness();const world=createWorld(parent);parent.children[0].load();
+  const old=scenes[0];let retired=null;old.retire=v=>{retired=v===undefined?true:v;};
+  world.setPaused(false);world.setTheme(3);
+  assert.equal(retired,true,'old scenery trimmed');assert.equal(old.state().paused,false,'never frozen while the next world builds');
+  assert.equal(old.state().dead,false);assert.equal(parent.children.length,2,'the next world builds beside it');
+  parent.children.at(-1).load();
+  assert.equal(old.state().dead,true);assert.equal(parent.children.length,1);assert.equal(world.state().theme,3);
+  // a failed load wakes the retired scene up again
+  const cur=scenes.at(-1);let back=null;cur.retire=v=>{back=v;};world.setTheme(5);parent.children.at(-1).fail();
+  assert.equal(back,false);assert.equal(world.state().theme,3);world.destroy();
+});
+test('a portal\'s world builds during the walk and shows when she arrives',async()=>{
+  const {parent,scenes}=harness(true);const world=createWorld(parent);parent.children[0].load();world.reset(30,0,9);
+  const walk=world.moveTo(10);await Promise.resolve();await Promise.resolve();
+  assert.equal(parent.children.length,2,'the next world is built while she walks');
+  parent.children.at(-1).load();await Promise.resolve();
+  assert.equal(scenes[0].state().dead,false,'not shown before she reaches the portal');
+  scenes[0].arrive();
+  assert.equal(await walk,true);assert.equal(world.state().theme,1);assert.equal(world.state().crystals,10);
+  assert.equal(scenes[0].state().dead,true);assert.equal(parent.children.length,1);
+  // a walk cut short drops the world it was building
+  const back=world.moveTo(20);await Promise.resolve();await Promise.resolve();assert.equal(parent.children.length,2);
+  world.cancel();scenes.at(-2).arrive?.();parent.children.at(-1).load();await Promise.resolve();await Promise.resolve();
+  assert.equal(await back,false);assert.equal(parent.children.length,1);assert.equal(world.state().theme,1);
+  world.destroy();
+});
