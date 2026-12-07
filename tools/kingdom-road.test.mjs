@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { kingdomFraming } from '../js/pixi-kingdom/camera.js';
 import { createRoute } from '../js/meadow/route.js';
 import { kingdomGround, kingdomSlope, hoofPose } from '../js/pixi-kingdom/road.js';
 
@@ -26,5 +27,22 @@ test('a planted hoof remains in place and the walk always has support', () => {
   for(const phase of phases){
     const hoof=hoofPose(28,phase,0);
     assert.ok(hoof.x===0&&hoof.lift===0);
+  }
+});
+
+test('the kingdom horizon stays fixed and the depth planes scroll monotonically', () => {
+  for(const [w,h,unit,top] of [[1280,760,1,0],[390,844,1.64,-340],[844,390,1.92,0]]){
+    const first=kingdomFraming(0,unit,top,w,h);
+    let last=first;
+    for(let x=10;x<=19520;x+=10){
+      const next=kingdomFraming(x,unit,top,w,h);
+      assert.equal(next.shore,first.shore);
+      assert.equal(next.span,first.span);
+      assert.ok(next.cliffs>last.cliffs);
+      assert.ok(next.clouds>last.clouds);
+      assert.ok(next.cliffs-last.cliffs>next.clouds-last.clouds);
+      assert.ok(next.cliffs-last.cliffs<.001);
+      last=next;
+    }
   }
 });

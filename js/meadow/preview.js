@@ -44,6 +44,7 @@ if(new URLSearchParams(location.search).has('pixi')){
   }
 }
 const kingdom=Boolean(landscape&&habitat==='fairy');
+if(kingdom)document.body.classList.add('pixi-kingdom');
 const paintedPanorama=Boolean(landscape&&landscape.panorama!==false);
 const sceneRaise=readingLayout?275:300;
 let layoutListener=null;
@@ -443,13 +444,14 @@ const pal=makeDuck(),uni=makeUnicorn();
 if(kingdom){
   uni.g.dataset.kingdomTraveller='paillette';
   pal.g.dataset.kingdomTraveller='momo';
+  pal.facing=1;
 }
 landscape?.lightCast(el,svg,uni,pal);
 const sparks=el('g',{},Llive);
 /* Comic beats, tap reactions and the stop's lantern posts: a handful of flat nodes, all on the scene clock. */
 const MOUTH={smile:'M66-97Q72-92 78-97',open:'M64-98Q72-86 80-98Z',flat:'M67-95Q72-96 77-95',grin:'M64-98Q72-88 80-98',o:'M68.5-96a3.5 4 0 1 0 7 0a3.5 4 0 1 0-7 0Z',yawn:'M66-98a6 8 0 1 0 12 0a6 8 0 1 0-12 0Z'};
 const gagStage=el('g',{'aria-hidden':'true'},Llive);
-const anchorOf=who=>who==='pal'?{x:pal.x,y:surfaceY(pal.x)+(kingdom?19:28),s:travelScale(pal.x)*(1+(heroScale-1)*.6),dir:1}:{x:uni.x,y:surfaceY(uni.x)+(kingdom?0:6),s:heroScale*travelScale(uni.x),dir:backwards?-1:1};
+const anchorOf=who=>who==='pal'?{x:pal.x,y:surfaceY(pal.x)+(kingdom?19:28),s:travelScale(pal.x)*(1+(heroScale-1)*.6),dir:pal.facing??1}:{x:uni.x,y:surfaceY(uni.x)+(kingdom?0:6),s:heroScale*travelScale(uni.x),dir:backwards?-1:1};
 const beats=createBeats({el,stage:gagStage,uni,pal,anchor:anchorOf,burst:(x,y,n,cols)=>burst(x,y,n,cols),wave:x=>fauna.wave(x),reduced});
 const POST_DX=150,posts=[0,1].map(()=>createLanterns({el,parent:liveBehind,pole:W.trunk.hex,reduced,burst:(x,y,n)=>burst(x,y,n,['#ffd76a','#fff6c9','#e0ad4c'])}));
 let post=posts[0],postX=null,pokes=0;
@@ -739,7 +741,7 @@ function paintLandscape(dt,question=false,velocity=0){
   const anchor=anchorOf('uni');
   const horn={x:(anchor.x+anchor.dir*65*anchor.s-cam)*K,y:(anchor.y-176*anchor.s-stageLift+VH-750)*K};
   coastalBeam?.setAttribute('opacity',String(.18+.43*Math.max(0,Math.sin(T*.58))*(.2+.8*progress)));
-  landscape.draw({dt,horn,road:kingdom?surfaceY:null,scroll:cam,unit:1/K,top:750-VH+stageLift,
+  landscape.draw({dt,horn,scroll:cam,unit:1/K,top:750-VH+stageLift,
     progress:Math.max(0,Math.min(1,progress)),question,velocity});
 }
 let lastStepSide=0, walked=0;
@@ -759,12 +761,15 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
     const wasReturning=journey.state().returning,before=uni.x,completed=journey.update(dt),motion=journey.state();uni.x=motion.x;
     const dx=uni.x-before;uni.ph+=Math.abs(dx)/24;
     if(kingdom)walked+=Math.abs(dx)/(heroScale*travelScale(uni.x));
-    backwards=motion.returning;
+    if(!kingdom||motion.moving)backwards=motion.returning;
     if(document.body.dataset.moving!==String(motion.moving))document.body.dataset.moving=String(motion.moving);
     const crossing=route.at(uni.x)?.kind??'trail';if(document.body.dataset.crossing!==crossing)document.body.dataset.crossing=crossing;
     if(completed){journeyCount=motion.count;markJourney(!wasReturning);dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);uni.hop=reduced||kingdom?-1:0;if(journeyCount===journeyTotal)finaleT=0;}
     w=Math.min(1,Math.abs(dx)/Math.max(.001,dt)/170);uni.v=w*170;
-    const follow=uni.x-146+(heroScale-1)*190,delta=(follow-pal.x)*Math.min(1,dt*5);pal.x+=delta;pal.ph+=Math.abs(delta)/24;fw=Math.min(1,Math.abs(delta)/Math.max(.001,dt)/170);
+    const ahead=kingdom&&backwards?-1:1;
+    const follow=uni.x-ahead*(146-(heroScale-1)*190),delta=(follow-pal.x)*Math.min(1,dt*5);
+    pal.x+=delta;pal.ph+=Math.abs(delta)/24;fw=Math.min(1,Math.abs(delta)/Math.max(.001,dt)/170);
+    if(kingdom&&Math.abs(delta)>dt*18)pal.facing=Math.sign(delta);
   }else{w=step(uni,dt,moving?goal:uni.x,235,true);fw=step(pal,dt,uni.x-146,255,false);}
   if(!embedded&&(state==='walk'||state==='arrive')&&uni.v===0&&Math.abs(goal-uni.x)<1)openQuestion();
   if(state==='finale'&&uni.v===0&&finaleT<0){finaleT=0;endEl.classList.add('on');chime();uni.hop=0;later(()=>pal.hop=0,200);}
@@ -817,7 +822,8 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
    if(f.hop>=0){f.hop+=dt/.5;if(f.hop>=1)f.hop=-1;else hopY-=Math.sin(Math.PI*f.hop)*34;}
    hopY-=(Pm.lift||0)+(Pm.hopUp||0)*30;const sit=Pm.sit||0,ride=Pm.ride||0;let px=f.x+(Pm.x||0),py=gy;
    if(ride>0){const a=anchorOf('uni');px+=(a.x-14*a.s*a.dir-px)*ride;py+=(a.y-96*a.s-py)*ride;}
-   f.g.setAttribute('transform',`translate(${px.toFixed(2)} ${py.toFixed(2)}) scale(${(travelScale(f.x)*(1+(heroScale-1)*.6)).toFixed(3)})`);f.b.setAttribute('transform',`translate(0 ${(hopY+sit*8).toFixed(2)}) rotate(${(s*6*fw+(Pm.lean||0)).toFixed(1)} 0 -6) scale(${(1+sit*.08).toFixed(3)} ${(1-sit*.1).toFixed(3)})`);
+   const duckScale=travelScale(f.x)*(1+(heroScale-1)*.6);
+   f.g.setAttribute('transform',`translate(${px.toFixed(2)} ${py.toFixed(2)}) scale(${(duckScale*(f.facing??1)).toFixed(3)} ${duckScale.toFixed(3)})`);f.b.setAttribute('transform',`translate(0 ${(hopY+sit*8).toFixed(2)}) rotate(${(s*6*fw+(Pm.lean||0)).toFixed(1)} 0 -6) scale(${(1+sit*.08).toFixed(3)} ${(1-sit*.1).toFixed(3)})`);
    f.legs.forEach((l,i)=>l.setAttribute('transform',`translate(0 ${(-sit*8).toFixed(2)}) rotate(${((i%2?1:-1)*26*fw*s).toFixed(1)} ${f.pivots[i]} -13)`));
    f.tail.setAttribute('transform',`rotate(${(Math.sin(T*3)*9+s*8*fw).toFixed(1)} -18 -22)`);
    f.head.setAttribute('transform',`rotate(${(Math.sin(T*1.3+1)*2.5-(state==='ask'?5:0)+(Pm.head||0)).toFixed(1)} 18 -34)`);
@@ -884,7 +890,7 @@ if(embedded){
     },
     /** A comic beat from gags.js; false under reduced motion (the host then only plays a giggle). */
     gag(id){return beats.start(id);},
-    reset(total,count=0,lazy=false){cancel();beats.clear();for(const p of posts)p.setup(0);postX=null;fork.lanterns(0,0);journey.reset(total,count);journeyTotal=journey.state().total;journeyCount=journey.state().count;uni.x=journey.state().x;walked=0;castleX=journey.positionAt(journeyTotal);castleCanvas.style.transform=`translate(${castleX-CASTLE}px,${groundY(castleX+210)-groundY(CASTLE+210)}px)`;castleLight.setAttribute('transform',`translate(${castleX+210} ${groundY(castleX+210)-36})`);pal.x=uni.x-146;cam=Math.max(0,uni.x+cameraLead()-VW/2);finaleT=count===total?0:-1;uni.hop=pal.hop=-1;uni.tilt=0;markJourney();if(lazy)hurry=true;const jobs=syncTiles(99,cam,!lazy);if(!jobs.length)hurry=false;for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);return lazy?Promise.all(jobs):undefined;},
+    reset(total,count=0,lazy=false){cancel();beats.clear();for(const p of posts)p.setup(0);postX=null;fork.lanterns(0,0);journey.reset(total,count);journeyTotal=journey.state().total;journeyCount=journey.state().count;uni.x=journey.state().x;walked=0;if(kingdom){backwards=false;pal.facing=1;}castleX=journey.positionAt(journeyTotal);castleCanvas.style.transform=`translate(${castleX-CASTLE}px,${groundY(castleX+210)-groundY(CASTLE+210)}px)`;castleLight.setAttribute('transform',`translate(${castleX+210} ${groundY(castleX+210)-36})`);pal.x=uni.x-146;cam=Math.max(0,uni.x+cameraLead()-VW/2);finaleT=count===total?0:-1;uni.hop=pal.hop=-1;uni.tilt=0;markJourney();if(lazy)hurry=true;const jobs=syncTiles(99,cam,!lazy);if(!jobs.length)hurry=false;for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);return lazy?Promise.all(jobs):undefined;},
     async moveTo(count,options={}){cancel();const version=prepareVersion;finaleT=-1;await preparePath(journey.positionAt(count),true);if(destroyed||version!==prepareVersion)return false;const arrived=await journey.moveTo(count,options);if(version===prepareVersion)pinnedRange=null;return arrived;},
     cancel,
     releaseScenery,

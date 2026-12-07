@@ -1,6 +1,7 @@
 import { createPaintedStage } from '../pixi-stage.js';
 import { lightCast } from '../pixi-jungle/cast.js';
 import { falls } from './falls.js';
+import { kingdomFraming } from './camera.js';
 
 const wrap = x => x-Math.floor(x);
 const ease = (a,b,dt,speed) => dt ? a+(b-a)*(1-Math.exp(-dt*speed)) : b;
@@ -115,21 +116,28 @@ function dressDoors({el,svg,paths,doors,live}){
 }
 
 export async function createKingdom(view,reduced){
-  const bank=new Float32Array([.50,.50]);
+  const framing=new Float32Array([.50,.50,0,0]);
   const stage=await createPaintedStage(view,['assets/storybook/fairy.webp'],falls,{
-    uBank:{value:bank,type:'vec2<f32>'}
+    uFraming:{value:framing,type:'vec4<f32>'}
   });
   try {
     const {brush,sprite,camera,weather}=stage;
     const wing=brush(56,44,paintWing);
     const drift=brush(40,40,c=>{c.translate(20,20);petal(c,13,'#fff3df','#db91b3');});
+    const glow=brush(48,48,c=>{
+      const light=c.createRadialGradient(24,24,0,24,24,24);
+      light.addColorStop(0,'#fff9d8');light.addColorStop(.21,'#ffe9bdc0');
+      light.addColorStop(.50,'#b3eddf45');light.addColorStop(1,'#b3eddf00');
+      c.fillStyle=light;c.fillRect(0,0,48,48);
+    });
     const bough=brush(438,215,paintBough), verge=brush(294,180,paintVerge);
     const branches=[sprite(bough,.03,.02),sprite(bough,.03,.02)];
     const banks=Array.from({length:7},()=>sprite(verge,.5,.98));
+    const spray=Array.from({length:reduced?0:14},()=>sprite(glow,.5,.5));
     const petals=Array.from({length:reduced?0:26},()=>sprite(drift,.5,.5));
     const butterflies=Array.from({length:reduced?0:3},()=>[sprite(wing,.06,.65),sprite(wing,.06,.65)]);
-    let t=0, focus=0, dusk=.04, flash=0, grade, still='';
-    function draw({dt,scroll,unit,top,progress,question,velocity=0,horn,road}){
+    let t=0, focus=0, dusk=.04, flash=0, visit=0, grade, still='';
+    function draw({dt,scroll,unit,top,progress,question,velocity=0,horn}){
       if(stage.destroyed)return;
       const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);
       const pose=[w,h,scroll,unit,top,progress,question].join('/');
@@ -140,18 +148,18 @@ export async function createKingdom(view,reduced){
       focus=ease(focus,Number(question),step,3.8);
       dusk=ease(dusk,.06+.69*progress,step,1.45);
       grade?.(dusk*.63);
-      camera.set([scroll,unit,top,reduced?1:1+.052*focus+.026*velocity+.021*Math.exp(-t*.6)]);
-      const bankAt = fraction => Math.min(.60,Math.max(.36,
-        ((road?.(scroll+w*unit*fraction)??488)-top-121)/(h*unit)));
-      bank.set([bankAt(.18),bankAt(.83)]);
+      const shot=kingdomFraming(scroll,unit,top,w,h);
+      camera.set([scroll,unit,top,1]);
+      framing.set([shot.shore,shot.span,shot.cliffs,shot.clouds]);
       weather.set([t,dusk,flash,focus]);
       const scale=Math.min(w/720,h/640,1.65);
       for(const [i,s] of branches.entries()){
-        s.position.set(i?w+16:-16,-8);
+        const travel=scroll/(scroll+750)*w*.084;
+        s.position.set((i?w+34:-13)-travel,-12);
         const k=scale*(i?.64:.84);
         s.scale.set(i?-k:k,k);
-        s.rotation=(i?-.09:.052)+Math.sin(t*.92+i)*.033;
-        s.tint=0xffefeb;
+        s.rotation=(i?-.09:.052)+Math.sin(t*.79+i)*.014;
+        s.tint=i?0xeed4ed:0xf4dddf;
         s.alpha=.91-.24*focus;
       }
       for(const [i,s] of banks.entries()){
@@ -165,6 +173,15 @@ export async function createKingdom(view,reduced){
         s.rotation=Math.sin(t*.83+i*1.36)*.042;
         s.alpha=far?.66:1;
       }
+      // Droplets rise from the same world layer as the lower painted falls.
+      const basin=w*(.5+(.622-.634-shot.cliffs)/shot.span), height=h*shot.shore*.92;
+      for(const [i,s] of spray.entries()){
+        const seed=i*2.39996, life=wrap(i*.618+t*(.24+(i%3)*.035));
+        s.position.set(basin+(Math.sin(seed)*105*life+Math.sin(t*.52+seed)*9)*scale,
+          height-42*life*scale+Math.cos(seed)*13*scale);
+        s.scale.set(scale*(.13+life*.19));
+        s.alpha=Math.sin(life*Math.PI)*(.38+flash*.18)*(1-.67*focus);
+      }
       for(const [i,s] of petals.entries()){
         const p=i*2.39996,z=.25+(i%8)*.10, y=wrap(i*.618+t*(.034+.025*z));
         const breeze=Math.sin(t*.46+p)*43*scale;
@@ -174,17 +191,20 @@ export async function createKingdom(view,reduced){
         s.rotation=y*9+Math.sin(t*.89+p);
         s.alpha=Math.sin(y*Math.PI)*(.47+.37*z)*(1-focus*.66);
       }
+      visit=ease(visit,horn&&!question?1:0,step,2.1);
       for(const [i,pair] of butterflies.entries()){
         const a=t*(.92+i*.19)+i*2.39996;
-        const hovering=i===0&&horn&&!question;
-        const x=hovering?horn.x+(22+45*Math.cos(a))*scale:w*(.34+i*.19)+Math.sin(a*.66)*50*scale;
-        const y=hovering?horn.y-(21+14*Math.sin(a*1.3))*scale:h*(.39+i*.08)+Math.sin(a*1.7)*17*scale;
+        const perch=i===0&&horn?visit:0;
+        const driftX=w*(.34+i*.19)+Math.sin(a*.66)*50*scale;
+        const driftY=h*(.39+i*.08)+Math.sin(a*1.7)*17*scale;
+        const x=driftX+((horn?.x??driftX)+(22+45*Math.cos(a))*scale-driftX)*perch;
+        const y=driftY+((horn?.y??driftY)-(21+14*Math.sin(a*1.3))*scale-driftY)*perch;
         for(const [j,s] of pair.entries()){
           const dir=j?1:-1,k=(.17+i*.028)*scale;
           s.position.set(x,y);
           s.scale.set(dir*k*(.19+.81*Math.abs(Math.sin(t*6.8+i))),k);
           s.rotation=Math.sin(a)*.23-dir*.19;
-          s.alpha=(1-.79*focus)*(.74+i*.075)*(hovering?1-velocity*.38:1);
+          s.alpha=(1-.79*focus)*(.74+i*.075)*(1-perch*velocity*.3);
         }
       }
       stage.render(w,h);

@@ -38,6 +38,8 @@ La prairie, la forêt, la jungle, la plage, les glaces et le royaume partent de 
 
 Au **Royaume des licornes**, l’allée et les ponts suivent le même relief que les sabots de Paillette et les pas de Momo. Le royaume est accessible dans le sélecteur de **La roue des trésors** et dans **Les Fables enchantées**, par exemple dès la mission 45.
 
+La caméra du royaume garde l’horizon à la même hauteur pendant le déplacement et à l’ouverture des portes. Les nuages, les falaises, le jardin et les fleurs au premier plan défilent à des vitesses différentes. Les shaders animent les cascades, la brume et les brins d’herbe dans leurs zones respectives.
+
 ![Paillette et Momo traversent le pont du royaume des licornes](docs/pixi-kingdom.webp)
 
 La [promenade dans la jungle](http://localhost:8080/pixi-jungle.html) suit Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière.
