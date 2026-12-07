@@ -106,7 +106,9 @@ const STOPS=6, GAP=640, X0=320, CASTLE=X0+STOPS*GAP+260, CAMMAX=(embedded?X0+30*
 // The route bends through a broad clearing, rather than tracking the meadow edge.
 const groundY=paintedPanorama?paintedGround:x=>488+62*Math.sin((x-X0)/245)+17*Math.sin(x/470+1.3);
 const route=createRoute(habitat,groundY);
-const surfaceY=route.y;
+const iceSea=landscape?.ice;
+const surfaceY=iceSea?.y??route.y;
+const travellerX=iceSea?.x??(x=>x);
 const meadowEdge=x=>272+28*Math.sin(x/380)+13*Math.sin(x/155);
 const pathWidth=paintedPanorama?paintedRoadWidth:x=>66+22*(.5+.5*Math.sin((x-X0)/245));
 const travelScale=x=>1+.065*Math.sin((x-X0)/245);
@@ -450,7 +452,7 @@ const sparks=el('g',{},Llive);
 /* Comic beats, tap reactions and the stop's lantern posts: a handful of flat nodes, all on the scene clock. */
 const MOUTH={smile:'M66-97Q72-92 78-97',open:'M64-98Q72-86 80-98Z',flat:'M67-95Q72-96 77-95',grin:'M64-98Q72-88 80-98',o:'M68.5-96a3.5 4 0 1 0 7 0a3.5 4 0 1 0-7 0Z',yawn:'M66-98a6 8 0 1 0 12 0a6 8 0 1 0-12 0Z'};
 const gagStage=el('g',{'aria-hidden':'true'},Llive);
-const anchorOf=who=>who==='pal'?{x:pal.x,y:surfaceY(pal.x)+(paintedPanorama?19:28),s:travelScale(pal.x)*(1+(heroScale-1)*.6),dir:pal.facing??1}:{x:uni.x,y:surfaceY(uni.x)+(paintedPanorama?0:6),s:heroScale*travelScale(uni.x),dir:backwards?-1:1};
+const anchorOf=who=>who==='pal'?{x:travellerX(pal.x),y:surfaceY(pal.x)+(paintedPanorama?19:28),s:travelScale(pal.x)*(1+(heroScale-1)*.6),dir:pal.facing??1}:{x:travellerX(uni.x),y:surfaceY(uni.x)+(paintedPanorama?0:6),s:heroScale*travelScale(uni.x),dir:backwards?-1:1};
 const beats=createBeats({el,stage:gagStage,uni,pal,anchor:anchorOf,burst:(x,y,n,cols)=>burst(x,y,n,cols),wave:x=>fauna.wave(x),reduced});
 const POST_DX=150,posts=[0,1].map(()=>createLanterns({el,parent:liveBehind,pole:W.trunk.hex,reduced,burst:(x,y,n)=>burst(x,y,n,['#ffd76a','#fff6c9','#e0ad4c'])}));
 let post=posts[0],postX=null,pokes=0;
@@ -482,8 +484,8 @@ const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
 }
 const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
-if(paintedPanorama)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,dash,speck,style:ROAD_STYLES[habitat]});
-else paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat});
+if(paintedPanorama&&!iceSea)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,dash,speck,style:ROAD_STYLES[habitat]});
+else if(!paintedPanorama)paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat});
 const dusk=$('dusk');
 const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:landscape?.dressFork,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
 await breathe();
@@ -622,6 +624,7 @@ for(const L of layers){
   if(paintedPanorama && !L.slot && L.g!==Lground && L.g!==crossingFront)continue;
   if(L.mist){const m=document.createElement('div'),[top,h,o]=L.mist;if(!o)continue;m.style.cssText=`top:${top}px;height:${h}px;width:2600px;opacity:${o};background:linear-gradient(rgba(251,243,223,0),rgba(251,243,223,.55) 55%,rgba(251,243,223,0))`;const wrap=document.createElement('div');wrap.append(m);wA.append(wrap);reliefLayers.push({node:wrap,depth:L.depth,lift:L.lift});continue;}
   L.div=document.createElement('div');L.div.className='L';if(paintedPanorama&&L.g===Lground)L.div.dataset.paintedRoad='';L.host.append(L.div);if(L.depth)reliefLayers.push({node:L.div,depth:L.depth,lift:L.lift||0});if(L.slot)continue;if(L.top)topDiv=L.div;
+  if(iceSea&&L.g===Lground){iceSea.mount(L.div);L.noTiles=true;}
   const sprites=L.wind?windify(L):[];
   L.sprites=sprites;
   tileIndex.set(L.g,[...L.g.children].map(n=>{
@@ -645,8 +648,8 @@ function sprite(build,ox=0,oy=0){const g=el('g',{},scratch);build(g);let b=null;
 const box=(host,...parts)=>{const d=document.createElement('div');d.className='A';d.append(...parts);host.append(d);return d;};
 await breathe();
 // Keep wildlife on dry ground as the painted horizon shifts with the viewport.
-const faunaEdge=paintedPanorama?x=>surfaceY(x)-(habitat==='prehistoric'?111:92):meadowEdge;
-const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY,pathWidth,meadowEdge:faunaEdge,reduced,coats:landscape?.faunaCoats,spacing:paintedPanorama?(jungle?2.45:habitat==='prehistoric'?1.72:1.55):1,depthScale:paintedPanorama?(habitat==='prehistoric'?.91:.68):1});
+const faunaEdge=iceSea?x=>surfaceY(x)-32:paintedPanorama?x=>surfaceY(x)-(habitat==='prehistoric'?111:92):meadowEdge;
+const fauna=createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY:iceSea?surfaceY:groundY,pathWidth:iceSea?()=>24:pathWidth,meadowEdge:faunaEdge,reduced,coats:landscape?.faunaCoats,spacing:paintedPanorama?(jungle?2.45:habitat==='prehistoric'?1.72:1.55):1,depthScale:paintedPanorama?(habitat==='prehistoric'?.91:.68):1});
 const heroInfo={x:0,y:0,scale:1,moving:false};
 const animals=dt=>{heroInfo.x=uni.x;heroInfo.y=surfaceY(uni.x)+6;heroInfo.scale=heroScale*travelScale(uni.x);heroInfo.moving=uni.v>25;fauna.update(dt,cam,VW,heroInfo);};
 const cheerAnimals=()=>{fauna.cheer();landscape?.cheer();};
@@ -792,12 +795,13 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   {const u=uni,gy=surfaceY(u.x)+(paintedPanorama?0:6-route.hop(u.x,reduced)*Math.min(1,w*2));
    const A=26*w,s=Math.sin(u.ph),bob=paintedPanorama?0:-Math.abs(s)*4*w+Math.sin(T*1.6)*1.2*(1-w);
    let hopY=0,sx=1,sy=1;if(u.hop>=0){u.hop+=dt/.62;if(u.hop>=1)u.hop=-1;else{const h=u.hop;hopY=-Math.sin(Math.PI*h)*52;const q=Math.sin(Math.PI*2*h);sy=1+.10*q;sx=1-.07*q;}}
+   if(iceSea&&!reduced)hopY-=iceSea.step(u.x)*w;
    const lift=M.lift||0,air=hopY-lift;if(M.sy){sy*=M.sy;sx/=Math.sqrt(M.sy);}
-   u.g.setAttribute('transform',`translate(${u.x.toFixed(2)} ${gy.toFixed(2)}) rotate(${(paintedPanorama?surfaceSlope(route,u.x):route.tilt(u.x)).toFixed(2)}) scale(${((backwards?-1:1)*(M.flip?-1:1)*heroScale*travelScale(u.x)).toFixed(3)} ${(heroScale*travelScale(u.x)).toFixed(3)})`);
-   u.b.setAttribute('transform',`translate(0 ${(bob+air).toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) rotate(${((paintedPanorama?0:-1.5*w)+ (hopY?-4*Math.sin(Math.PI*u.hop):0)+(M.lean||0)).toFixed(2)} 0 -60)`);
+   u.g.setAttribute('transform',`translate(${travellerX(u.x).toFixed(2)} ${gy.toFixed(2)}) rotate(${(iceSea?0:paintedPanorama?surfaceSlope(route,u.x):route.tilt(u.x)).toFixed(2)}) scale(${((backwards?-1:1)*(M.flip?-1:1)*heroScale*travelScale(u.x)).toFixed(3)} ${(heroScale*travelScale(u.x)).toFixed(3)})`);
+   u.b.setAttribute('transform',`translate(0 ${(bob+air).toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) rotate(${((paintedPanorama?0:-1.5*w)+ (u.hop>=0?-4*Math.sin(Math.PI*u.hop):0)+(M.lean||0)).toFixed(2)} 0 -60)`);
    u.sh.setAttribute('rx',Math.max(22,54*(1+air/160)).toFixed(1));u.sh.setAttribute('opacity',Math.max(.06,.32*(1+air/90)).toFixed(3));
    const L=u.legs,rot=(leg,a)=>leg.l.setAttribute('transform',`rotate(${a.toFixed(2)} ${leg.x} -46)`);
-   const tuck=hopY?18*Math.sin(Math.PI*u.hop):0;
+   const tuck=u.hop>=0?18*Math.sin(Math.PI*u.hop):0;
    if(paintedPanorama && !reduced && !air && !M.lean){
      // The planted portion cancels travel in world space. Only the swinging hoof lifts.
      for(const [leg,phase] of [[L.nearB,0],[L.nearF,.24],[L.farB,.50],[L.farF,.74]]){
@@ -813,7 +817,7 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
      rot(L.farB,swing(Math.PI)+tuck*.6);rot(L.farF,swing(Math.PI+1.38)-tuck*.6);
    }else{rot(L.nearF,A*s-tuck);rot(L.farB,A*s*.9+tuck);rot(L.farF,-A*s-tuck*.6);rot(L.nearB,-A*s*.9+tuck*.6);}
    u.tilt=Math.max(0,u.tilt-dt*1.3);const tl=Math.sin(u.tilt*Math.PI)*-13;
-   u.head.setAttribute('transform',`rotate(${(Math.sin(u.ph*2)*2.2*w+Math.sin(T*1.1)*1.6*(1-w)+tl-11*skyward*(1-w*.6)-(hopY?6*Math.sin(Math.PI*u.hop):0)+(M.head||0)).toFixed(2)} 24 -72)`);
+   u.head.setAttribute('transform',`rotate(${(Math.sin(u.ph*2)*2.2*w+Math.sin(T*1.1)*1.6*(1-w)+tl-11*skyward*(1-w*.6)-(u.hop>=0?6*Math.sin(Math.PI*u.hop):0)+(M.head||0)).toFixed(2)} 24 -72)`);
    u.tail.setAttribute('transform',`rotate(${(Math.sin(T*2.1)*7+s*9*w+(hopY?-18*Math.sin(Math.PI*u.hop):0)+(M.tail||0)).toFixed(2)} -40 -74)`);
    u.mane.setAttribute('transform',`translate(${(-2.5*w+Math.sin(T*1.7)*.8+(M.mane||0)).toFixed(2)} ${(Math.sin(u.ph*2+1)*1.6*w).toFixed(2)})`);
    u.blink-=dt;const bl=u.blink<0&&u.blink>-.13;if(u.blink<-.13)u.blink=R(2.2,4.6);const shut=bl||hopY||(M.eyes||0)>.5;u.eye.setAttribute('ry',shut?1.2:7.4);u.hl.setAttribute('opacity',shut?0:1);
@@ -824,7 +828,8 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   // duckling companion
   {const f=pal,gy=surfaceY(f.x)+(paintedPanorama?19:28-route.hop(f.x,reduced)*Math.min(1,fw*2)),s=Math.sin(f.ph*1.5);let hopY=-Math.abs(s)*(paintedPanorama?3:7)*fw;
    if(f.hop>=0){f.hop+=dt/.5;if(f.hop>=1)f.hop=-1;else hopY-=Math.sin(Math.PI*f.hop)*34;}
-   hopY-=(Pm.lift||0)+(Pm.hopUp||0)*30;const sit=Pm.sit||0,ride=Pm.ride||0;let px=f.x+(Pm.x||0),py=gy;
+   if(iceSea&&!reduced)hopY-=iceSea.step(f.x)*fw;
+   hopY-=(Pm.lift||0)+(Pm.hopUp||0)*30;const sit=Pm.sit||0,ride=Pm.ride||0;let px=travellerX(f.x)+(Pm.x||0),py=gy;
    if(ride>0){const a=anchorOf('uni');px+=(a.x-14*a.s*a.dir-px)*ride;py+=(a.y-96*a.s-py)*ride;}
    const duckScale=travelScale(f.x)*(1+(heroScale-1)*.6);
    f.g.setAttribute('transform',`translate(${px.toFixed(2)} ${py.toFixed(2)}) scale(${(duckScale*(f.facing??1)).toFixed(3)} ${duckScale.toFixed(3)})`);f.b.setAttribute('transform',`translate(0 ${(hopY+sit*8).toFixed(2)}) rotate(${(s*6*fw+(Pm.lean||0)).toFixed(1)} 0 -6) scale(${(1+sit*.08).toFixed(3)} ${(1-sit*.1).toFixed(3)})`);

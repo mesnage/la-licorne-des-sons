@@ -1,3 +1,4 @@
+import { createIceSea, iceArt, iceLandings } from './ice-sea.js';
 import { createCloudBanks } from './cloud-sea.js';
 import { createPaintedStage } from '../pixi-stage.js';
 import { paintedFraming } from './camera.js';
@@ -86,7 +87,9 @@ export async function createStoryWorld(view,reduced,habitat){
   const scene=BIOMES[habitat], plate=new Float32Array(4);
   const primal=habitat==='prehistoric', cue=new Float32Array(3);
   const cloudSea=habitat==='clouds';
+  const polar=habitat==='ice';
   const paintings=[scene.painting];
+  if(polar)paintings.push(...iceArt);
   if(primal)paintings.push('assets/pixi-worlds/fern-canopy.webp');
   if(cloudSea)paintings.push('assets/pixi-worlds/cloud-tower.webp','assets/pixi-worlds/cloud-bank.webp');
   const stage=await createPaintedStage(view,paintings,atmosphere(habitat),{
@@ -100,6 +103,7 @@ export async function createStoryWorld(view,reduced,habitat){
   const lamp=scene.light.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
   try{
     const {brush,sprite,camera,weather}=stage;
+    const ice=polar?createIceSea(stage):null;
     const drawClouds=cloudSea?createCloudBanks(stage):null;
     const dust=brush(48,48,c=>paintMote(c,primal?'firefly':scene.motif));
     const particles=Array.from({length:reduced?0:34},(_,i)=>{
@@ -113,7 +117,7 @@ export async function createStoryWorld(view,reduced,habitat){
       return item;
     });
     let skyward=0;
-    const texture=cloudSea?null:primal?brush(336,240,paintTreeFerns):brush(312,192,c=>paintForeground(c,habitat));
+    const texture=cloudSea||polar?null:primal?brush(336,240,paintTreeFerns):brush(312,192,c=>paintForeground(c,habitat));
     const silhouettes=Array.from({length:texture?6:0},()=>sprite(texture,.5,.98));
     const gliders=[];
     if(primal&&!reduced){
@@ -146,6 +150,7 @@ export async function createStoryWorld(view,reduced,habitat){
         shot.span=Math.max(.43,shot.span);
         shot.cliffs=-.096+shot.cliffs*.17-(reduced?0:.018*Math.exp(-time*.75));
       }
+      ice?.draw(time,scroll,unit,w,h,shot.shore,focus);
       drawClouds?.(time,scroll,unit,w,h,focus);
       plate.set([shot.shore,shot.span,shot.cliffs,shot.clouds]);
       camera.set([scroll,unit,top,1]);
@@ -206,9 +211,9 @@ export async function createStoryWorld(view,reduced,habitat){
       stage.render(w,h);
     }
     draw({dt:0,scroll:0,unit:1,top:0,progress:0,question:false});
-    return {draw,get skyward(){return skyward;},faunaCoats:primal?dinosaurCoats:undefined,destroy:stage.destroy,cheer(){if(!reduced)flash=1;},
+    return {draw,ice,get skyward(){return skyward;},faunaCoats:primal?dinosaurCoats:undefined,destroy:stage.destroy,cheer(){if(!reduced)flash=1;},
       lightCast(...args){grade=lightCast(...args);},
-      dressFork(parts){dressedDoors(parts,'#'+lamp);}
+      dressFork(parts){dressedDoors(parts,'#'+lamp);if(polar)iceLandings(parts);}
     };
   }catch(error){stage.destroy();throw error;}
 }

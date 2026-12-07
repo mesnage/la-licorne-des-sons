@@ -285,7 +285,7 @@ export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,shade='#2
     const live=el('g',{},svg);
     duck=makeDuck(live);duck.x=hx+(tall?hs*104:-hs*96);duck.y=hy-hs*4;duck.s=hs*.92;
     hero=makeHero(live);hero.x=hx;hero.y=hy;hero.s=hs;hero.walk=0;hero.cheer=0;hero.no=0;hero.react=null;duck.sit=0;
-    finishArt?.({el,svg,paths,deco,doors,live});
+    finishArt?.({el,svg,paths,deco,doors,live,layout:m});
     // lantern post at the side of the clearing, clear of the doors, the friends and the question panel
     {const py=m.bottom-12,ps=clamp(Math.min(dh/180,(py-base-14)/205),.42,1.1),px=w-24*ps-Math.max(6,w*.025);
      post=createLanterns({el,parent:live,pole:W.trunk?.hex??'#8a6a52',reduced,burst:(x,y,k)=>burst(x,y,k)});post.setup(lamp.total,lamp.lit);post.place(px,py,ps);}

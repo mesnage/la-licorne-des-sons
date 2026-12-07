@@ -1,3 +1,4 @@
+import { polarWater } from './ice-sea.js';
 import { paintedCloudDeck, sunlight } from './cloud-sea.js';
 import { volcanicSky } from './volcano.js';
 
@@ -12,13 +13,7 @@ const effects = {
     lit+=bell(p.x+p.y*.34-.71,.0025)*bell(p.y-.29,.105)*(.3+.7*veil)*.28;
     ink=mix(ink,vec3(.69,.75,.53),veil*bell(p.y-.43,.004)*.20);
   `,
-  ice: `
-    float glaze=(1.-smoothstep(.15,.43,abs(ink.r-ink.b)))*bell(p.y-.55,.037);
-    float streak=sin(p.x*81.+sin(p.y*32.)+t*.32)*sin(p.y*532.-t*1.7);
-    lit+=glaze*pow(max(0.,streak),8.)*.16;
-    float aurora=bell(q.y-(.11+.045*sin(q.x*8.+t*.11)),.003)*noise(vec2(q.x*8.-t*.07,1.3));
-    ink+=dusk*aurora*vec3(.13,.25,.19)*(1.-focus*.38);
-  `,
+  ice: '',
   clouds: paintedCloudDeck,
   moon: `
     float curtain=bell(p.y-.19-.048*sin(p.x*13.+t*.14),.003);
@@ -43,7 +38,7 @@ const effects = {
 };
 
 export function atmosphere(habitat) {
-  const hasWater=!['clouds','moon','peluches'].includes(habitat);
+  const hasWater=!['ice','clouds','moon','peluches'].includes(habitat);
   const channel=hasWater?`
     float segment=floor((wx-320.)/640.);
     float centre=640.+segment*640.;
@@ -105,7 +100,7 @@ void main(){
     float deckX=.50+.56*(p.x-.50)+.048*sin(t*.086)+.36*cloudDrift;
     vec3 deck=texture(uPainting,vec2(deckX,mix(uCrop.x,.964,deckDepth))).rgb;
     ink=mix(ink,deck,nearPlane);
-    `:'ink=mix(ink,soil,nearPlane);'}
+    `:habitat==='ice'?polarWater:'ink=mix(ink,soil,nearPlane);'}
     ${channel}
     float key=bell(p.x+p.y*.32-.79,.036)*bell(q.y-.36,.15);
     float edge=1.-smoothstep(.28,.88,length((q-vec2(.54,.42))*vec2(.99,.88)));
