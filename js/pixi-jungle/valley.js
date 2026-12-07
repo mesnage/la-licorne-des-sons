@@ -26,10 +26,12 @@ float waterfall(vec2 p, vec2 lip, vec2 foot, float width) {
 void main() {
     float time=uWeather.x, dusk=uWeather.y, focus=uWeather.w;
     vec2 q=(vScreen-vec2(.52,.56))/uCamera.w+vec2(.52,.56);
-    float span=clamp(uSize.x/uSize.y*.387,.21,1.16);
+    float span=clamp(uSize.x/uSize.y*.387,.26,.88);
     float z=smoothstep(.31,.98,q.y);
-    float pan=uCamera.x*.000038+.048*sin(uCamera.x*.0012)*z*z;
-    vec2 p=vec2(mirror(.58+(q.x-.5)*span+pan),clamp(q.y*.95+.017,0.,.999));
+    float along=max(0.,uCamera.x);
+    float pan=.11*along/(along+2200.)*(.44+.56*z*z);
+    float aim=clamp(.58+pan,.004+span*.5,.996-span*.5);
+    vec2 p=vec2(aim+(q.x-.5)*span,clamp(q.y*.95+.017,0.,.999));
     float flow=waterfall(p,vec2(.678,.078),vec2(.663,.277),.029)
              + waterfall(p,vec2(.527,.218),vec2(.508,.327),.024)
              + waterfall(p,vec2(.332,.215),vec2(.323,.299),.009)
@@ -57,7 +59,7 @@ void main() {
     ink=mix(ink,ink*vec3(1.05,.92,.79)+vec3(.095,.064,.016),trail*.86*(1.-focus));
     float segment=floor((wx-320.)/640.);
     float centre=640.+segment*640.;
-    float path=488.+62.*sin((centre-320.)/245.)+17.*sin(centre/470.+1.3);
+    float path=488.+32.*sin((centre-320.)/245.)+10.*sin(centre/470.+1.3);
     float d=wy-path;
     float down=smoothstep(-195.,210.,d);
     float riverX=wx-centre-52.*sin(d*.008)-.18*d;

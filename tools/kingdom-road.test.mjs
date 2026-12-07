@@ -1,17 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { kingdomFraming } from '../js/pixi-kingdom/camera.js';
+import { paintedFraming } from '../js/pixi-worlds/camera.js';
 import { createRoute } from '../js/meadow/route.js';
-import { kingdomGround, kingdomSlope, hoofPose } from '../js/pixi-kingdom/road.js';
+import { paintedGround, surfaceSlope, hoofPose } from '../js/pixi-worlds/route.js';
 
 test('the kingdom route stays continuous at both bridge approaches', () => {
-  const route=createRoute('fairy',kingdomGround);
+  const route=createRoute('fairy',paintedGround);
   for(const {center,half} of route.crossings){
     for(const x of [center-half,center+half]){
       assert.ok(Math.abs(route.y(x-.1)-route.y(x+.1))<.1);
-      assert.ok(Math.abs(kingdomSlope(route,x-.1)-kingdomSlope(route,x+.1))<.2);
+      assert.ok(Math.abs(surfaceSlope(route,x-.1)-surfaceSlope(route,x+.1))<.2);
     }
-    assert.ok(route.y(center)<kingdomGround(center));
+    assert.ok(route.y(center)<paintedGround(center));
   }
 });
 
@@ -32,10 +32,10 @@ test('a planted hoof remains in place and the walk always has support', () => {
 
 test('the kingdom horizon stays fixed and the depth planes scroll monotonically', () => {
   for(const [w,h,unit,top] of [[1280,760,1,0],[390,844,1.64,-340],[844,390,1.92,0]]){
-    const first=kingdomFraming(0,unit,top,w,h);
+    const first=paintedFraming(0,unit,top,w,h);
     let last=first;
     for(let x=10;x<=19520;x+=10){
-      const next=kingdomFraming(x,unit,top,w,h);
+      const next=paintedFraming(x,unit,top,w,h);
       assert.equal(next.shore,first.shore);
       assert.equal(next.span,first.span);
       assert.ok(next.cliffs>last.cliffs);

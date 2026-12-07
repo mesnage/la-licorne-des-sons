@@ -48,8 +48,12 @@ const SPEC={
   gibbon:{kit:'sitter',ape:1},meerkat:{kit:'sitter'},
   parasaurolophus:{kit:'biped',L:92,H:46,leg:40,crest:1},tyrannosaurus:{kit:'biped',L:104,H:54,leg:46,rex:1}
 };
-export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pathWidth,meadowEdge,shadow:shadowColor='#2f4636',reduced=false,spacing=1,depthScale=1}){
-  const species=FAUNA[habitat]??FAUNA.meadow,washes=new Map();
+export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pathWidth,meadowEdge,shadow:shadowColor='#2f4636',reduced=false,spacing=1,depthScale=1,coats}){
+  const natives=FAUNA[habitat]??FAUNA.meadow,washes=new Map();
+  const species=coats?natives.map(animal=>{
+    const tint=coats[animal.id];
+    return tint?{...animal,coat:tint[0],accent:tint[1]}:animal;
+  }):natives;
   const tint=(hex,k=1)=>{const key=hex+k;if(!washes.has(key))washes.set(key,wash(k===1?hex:shadeHex(hex,k),{amp:.014,grain:.016}));return washes.get(key);};
   /* ---- drawing helpers ---- */
   const paintOf=w=>typeof w==='string'?w:w.fill;

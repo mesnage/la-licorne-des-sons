@@ -1,7 +1,7 @@
 import { createPaintedStage } from '../pixi-stage.js';
 import { lightCast } from '../pixi-jungle/cast.js';
 import { falls } from './falls.js';
-import { kingdomFraming } from './camera.js';
+import { paintedFraming } from '../pixi-worlds/camera.js';
 
 const wrap = x => x-Math.floor(x);
 const ease = (a,b,dt,speed) => dt ? a+(b-a)*(1-Math.exp(-dt*speed)) : b;
@@ -148,7 +148,7 @@ export async function createKingdom(view,reduced){
       focus=ease(focus,Number(question),step,3.8);
       dusk=ease(dusk,.06+.69*progress,step,1.45);
       grade?.(dusk*.63);
-      const shot=kingdomFraming(scroll,unit,top,w,h);
+      const shot=paintedFraming(scroll,unit,top,w,h);
       camera.set([scroll,unit,top,1]);
       framing.set([shot.shore,shot.span,shot.cliffs,shot.clouds]);
       weather.set([t,dusk,flash,focus]);
@@ -174,7 +174,8 @@ export async function createKingdom(view,reduced){
         s.alpha=far?.66:1;
       }
       // Droplets rise from the same world layer as the lower painted falls.
-      const basin=w*(.5+(.622-.634-shot.cliffs)/shot.span), height=h*shot.shore*.92;
+      const aim=Math.max(.003+shot.span/2,Math.min(.997-shot.span/2,.634+shot.cliffs));
+      const basin=w*(.5+(.622-aim)/shot.span), height=h*shot.shore*.92;
       for(const [i,s] of spray.entries()){
         const seed=i*2.39996, life=wrap(i*.618+t*(.24+(i%3)*.035));
         s.position.set(basin+(Math.sin(seed)*105*life+Math.sin(t*.52+seed)*9)*scale,

@@ -35,7 +35,7 @@ async function readingRound(width, height) {
     });
     await page.locator('.tr-card[data-list="voyelles"]').click();
     await ready();
-    for(const habitat of ['jungle','beach']){
+    for(const habitat of ['jungle','beach','prehistoric']){
       await pick(habitat,'pixijs-8');
       await ready();
       const [answer,index] = await page.evaluate(() => [window.__parcours.step().answer, window.__parcours.round().index]);
@@ -55,16 +55,42 @@ async function readingRound(width, height) {
       await page.waitForFunction(() => window.__parcours.world?.state().habitat==='beach' &&
         window.__parcours.world.state().renderer==='pixijs-8' && document.querySelectorAll('#pWorld iframe').length===1);
       console.log('tenth crystal · portal from the PixiJS jungle to the PixiJS beach');
-      await page.reload();
-      await page.waitForFunction(() => window.__parcours?.content);
-      await page.evaluate(() => window.__parcours.start(52));
-      await page.waitForFunction(() => window.__parcours.world?.state().habitat==='beach' &&
-        window.__parcours.world.state().renderer==='pixijs-8' && !document.querySelector('#screenMission').hidden);
-      console.log('mission 52 · the Fables route uses the PixiJS beach');
+      const fable=await browser.newPage({viewport:{width,height}});
+      try{
+        await fable.goto(origin+'/index.html?debug&voiced&fast');
+        await fable.locator('#setupStart').click();
+        await fable.waitForFunction(()=>document.body.dataset.pscreen==='screenHome');
+        await fable.evaluate(()=>{
+          window.__parcours.store.update(p=>{p.welcomed=true;p.demoDone=true;p.helpHinted=true;p.settings.limit=999;});
+          window.__parcours.start(52);
+        });
+        await fable.waitForFunction(() => window.__parcours.worldReady &&
+          window.__parcours.world.state().habitat==='beach' &&
+          window.__parcours.world.state().renderer==='pixijs-8' &&
+          document.body.dataset.pscreen==='screenMission');
+        console.log('mission 52 · the Fables route uses the PixiJS beach');
+      }finally{await fable.close();}
     }
     assert.deepEqual(errors, []);
-    console.log(`${width} × ${height} · answered in the jungle and on the beach and entered the PixiJS forest`);
+    console.log(`${width} × ${height} · answered in the jungle, on the beach, and in the dinosaur valley`);
   } finally { await page.close(); }
+}
+
+function travelsOnPaint(){
+  for(const name of ['paillette','momo']){
+    const actor=document.querySelector('[data-road-traveller="'+name+'"]');
+    const {e:x,f:y}=actor.getScreenCTM();
+    const tile=[...document.querySelectorAll('[data-painted-road] .T canvas')].find(tile=>{
+      const r=tile.getBoundingClientRect();
+      return x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom;
+    });
+    if(!tile)return false;
+    const r=tile.getBoundingClientRect();
+    const {data}=tile.getContext('2d').getImageData(Math.floor((x-r.left)*tile.width/r.width),
+      Math.floor((y-r.top)*tile.height/r.height),1,1);
+    if(data[3]<225)return false;
+  }
+  return true;
 }
 
 async function checkEveryWorld(){
@@ -78,16 +104,17 @@ async function checkEveryWorld(){
       await page.goto(origin+'/scene.html?scene&pixi&habitat='+habitat);
       const state=await page.evaluate(async () => (await window.meadowSceneReady).state());
       assert.equal(state.renderer,'pixijs-8',habitat);
-      await page.evaluate(async () => {
-        const scene=window.meadowScene;
-        scene.reset(20,0);
-        await scene.moveTo(1,{gentle:true});
-        scene.setRoadChoices(3,true);
-      });
+      await page.waitForFunction(()=>window.meadowScene.clock()>1);
+      assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
+      await page.evaluate(()=>{window.travel=window.meadowScene.moveTo(1);});
+      await page.waitForFunction(()=>window.meadowScene.state().moving&&
+        Math.abs(window.meadowScene.state().position.x-640)<45);
+      assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters mid-crossing');
+      await page.evaluate(async ()=>{await window.travel;window.meadowScene.setRoadChoices(3,true);});
       assert.equal(await page.evaluate(() => window.meadowScene.roadLayout().length),3,habitat);
       assert.deepEqual(errors,[],habitat+': '+errors.join(' | '));
       page.off('pageerror',onError);page.off('console',onConsole);
-      console.log(habitat+' · GPU, travel, doors');
+      console.log(habitat+' · GPU, grounded crossing, doors');
     }
   }finally{await page.close();}
 }

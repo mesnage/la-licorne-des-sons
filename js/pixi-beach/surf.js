@@ -12,10 +12,12 @@ uniform vec4 uWeather;
 void main() {
     float t=uWeather.x, dusk=uWeather.y, focus=uWeather.w;
     vec2 q=(vScreen-vec2(.52,.56))/uCamera.w+vec2(.52,.56);
-    float width=clamp(uSize.x/uSize.y*.37,.26,1.);
-    float shift=.11*sin(uCamera.x*.00035);
+    float width=clamp(uSize.x/uSize.y*.37,.26,.91);
+    float along=max(0.,uCamera.x);
+    float shift=.11*along/(along+2600.);
     float depth=smoothstep(.22,.96,q.y);
-    vec2 p=vec2(clamp(.49+(q.x-.5)*width+shift*(.36+depth),.003,.997),
+    float aim=clamp(.49+shift*(.36+depth),.003+width*.5,.997-width*.5);
+    vec2 p=vec2(aim+(q.x-.5)*width,
         clamp(q.y*.95+.013,.003,.997));
     float cloud=1.-smoothstep(.10,.18,p.y);
     vec3 painted=texture(uPainting,p).rgb;
@@ -44,7 +46,7 @@ void main() {
     float wy=vScreen.y*uSize.y*uCamera.y+uCamera.z;
     float segment=floor((wx-320.)/640.);
     float centre=640.+segment*640.;
-    float path=488.+62.*sin((centre-320.)/245.)+17.*sin(centre/470.+1.3);
+    float path=488.+32.*sin((centre-320.)/245.)+10.*sin(centre/470.+1.3);
     float river=wx-centre-48.*sin((wy-path)*.009)-.12*(wy-path);
     float inlet=smoothstep(.35,.52,q.y)*(1.-smoothstep(.76,.97,q.y));
     float poolWidth=(24.+62.*smoothstep(-120.,170.,wy-path)+9.*sin(wy*.027))*inlet;

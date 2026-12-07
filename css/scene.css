@@ -112,6 +112,6 @@
 /* Keep the original painted planes in worlds with an effects-only Pixi stage. */
 #view > .pixi-atmosphere { z-index:1 }
 
-/* The kingdom crosses into its question tableau on a held camera. */
-.pixi-kingdom #fork, .pixi-kingdom #fork.on { transform:none }
-.pixi-kingdom #fork.on:not(.instant) { transition:opacity .34s ease }
+/* The painted worlds cross into its question tableau on a held camera. */
+.pixi-landscape-active #fork, .pixi-landscape-active #fork.on { transform:none }
+.pixi-landscape-active #fork.on:not(.instant) { transition:opacity .34s ease }

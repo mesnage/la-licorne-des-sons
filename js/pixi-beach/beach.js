@@ -1,6 +1,5 @@
 import { createPaintedStage } from '../pixi-stage.js';
 import { lightCast } from '../pixi-jungle/cast.js';
-import { paintJungleBridge } from '../pixi-jungle/bridge.js';
 import { surf } from './surf.js';
 
 function paintDune(c) {
@@ -78,7 +77,7 @@ export async function createBeach(view,reduced) {
     const shells=Array.from({length:6},()=>sprite(shell,.5,.75));
     const grasses=Array.from({length:4},()=>sprite(dune,.5,.98));
     let time=0, focus=0, dusk=.08, flash=0, still='', grade;
-    function draw({dt,scroll,unit,top,progress,question,velocity=0}){
+    function draw({dt,scroll,unit,top,progress,question}){
       if(stage.destroyed)return;
       const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),key=w+'/'+h;
       const pose=[key,scroll,unit,top,progress,question].join('/');
@@ -90,7 +89,7 @@ export async function createBeach(view,reduced) {
       dusk=approach(dusk,.06+.83*progress,step,1.4);
       flash=Math.max(0,flash-step*.64);
       grade?.(dusk*.82);
-      camera.set([scroll,unit,top,reduced?1:1+.055*focus+.025*velocity+.023*Math.exp(-time*.5)]);
+      camera.set([scroll,unit,top,1]);
       weather.set([time,dusk,flash,focus]);
       const scale=Math.min(w/900,h/630,1.6);
       for(const [i,pair] of birds.entries()){
@@ -128,7 +127,7 @@ export async function createBeach(view,reduced) {
       stage.render(w,h);
     }
     draw({dt:0,scroll:0,unit:1,top:0,progress:0,question:false});
-    return {draw,destroy:stage.destroy,dressFork,paintBridge:paintJungleBridge,
+    return {draw,destroy:stage.destroy,dressFork,
       lightCast(...args){grade=lightCast(...args);}, cheer(){if(!reduced)flash=1;}};
   }catch(error){stage.destroy();throw error;}
 }

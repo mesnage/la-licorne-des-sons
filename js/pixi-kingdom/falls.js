@@ -26,7 +26,8 @@ void main(){
     float t=uWeather.x,dusk=uWeather.y,focus=uWeather.w;
     vec2 q=vScreen;
     float horizon=uFraming.x;
-    float x=clamp(.634+(q.x-.50)*uFraming.y+uFraming.z,.003,.997);
+    float aim=clamp(.634+uFraming.z,.003+.5*uFraming.y,.997-.5*uFraming.y);
+    float x=aim+(q.x-.50)*uFraming.y;
     // Geometry is rigid. Only the water, grass tips and veils of cloud sample animated coordinates.
     float y=q.y<=horizon ? .86*q.y/horizon : .86+1.12*(q.y-horizon);
     vec2 p=vec2(x,clamp(y,.002,.995));

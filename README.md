@@ -29,12 +29,14 @@ Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http:/
 | Le pays des glaces | Flocons, scintillements sur la glace et voile d’aurore |
 | Le voyage dans les nuages | Brumes en couches et voiles qui dérivent autour du pont arc-en-ciel |
 | La lune des petits lapins | Étoiles scintillantes, météores et rubans de lumière |
-| La vallée des dinosaures | Brume basse, trouées de soleil et feuilles qui tombent |
+| La vallée des dinosaures | Volcan sous la brume, fougères au vent, passage de reptiles volants |
 | Le désert des cactus | Frémissement de chaleur et rafales de sable |
 | Le royaume des licornes | Allée de pierre, ruisseaux, cascades irriguant le lac, pétales et papillons |
-| Le monde des peluches | Lueur de fenêtre et fibres dans l’air |
+| Le monde des peluches | Tapis cousu, coussins et lueur de fenêtre |
 
-La prairie, la forêt, la jungle, la plage, les glaces et le royaume partent de leurs panoramas peints. Les cinq autres mondes conservent leurs plans de décor existants et reçoivent une couche d’atmosphère PixiJS. Le jeu utilise le décor habituel quand WebGL est indisponible ou que l’appareil est hors ligne. [Comparer avec les décors d’origine](http://localhost:8080/index.html?classic).
+Les onze mondes ont un panorama illustré et une route dessinée à partir du même relief que les pas de Paillette et de Momo. Les nuages, les paysages et le premier plan défilent à des vitesses différentes. Les animations restent locales pour que l’horizon et les portes restent stables. Le jeu utilise le décor habituel quand WebGL est indisponible ou que l’appareil est hors ligne. [Comparer avec les décors d’origine](http://localhost:8080/index.html?classic).
+
+La vallée des dinosaures, le voyage dans les nuages, la lune, le désert et le monde des peluches ont de nouvelles peintures. Dans la vallée, les dinosaures se déplacent devant les mesas et le volcan, pendant que des reptiles volants planent au-dessus du sentier. [Voir les illustrations et les prompts de création](docs/pixi-landscapes.md).
 
 Au **Royaume des licornes**, l’allée et les ponts suivent le même relief que les sabots de Paillette et les pas de Momo. Le royaume est accessible dans le sélecteur de **La roue des trésors** et dans **Les Fables enchantées**, par exemple dès la mission 45.
 

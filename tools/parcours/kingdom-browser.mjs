@@ -9,14 +9,14 @@ const browser=await chromium.launch({executablePath:process.argv[3],headless:tru
   args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 
 function roadContact(){
-  const view=document.querySelector('[data-kingdom-traveller="paillette"]');
+  const view=document.querySelector('[data-road-traveller="paillette"]');
   const stage=window.meadowScene.state();
   const transform=view.transform.baseVal.getItem(0).matrix;
   // A motion update and its accompanying SVG pose must use the same height.
   if(Math.abs(transform.f-stage.position.y)>.07)return false;
   function paintedUnder(traveller){
     const {e:x,f:y}=traveller.getScreenCTM();
-    for(const tile of document.querySelectorAll('[data-kingdom-road] .T canvas')){
+    for(const tile of document.querySelectorAll('[data-painted-road] .T canvas')){
       const r=tile.getBoundingClientRect();
       if(x<r.left||x>=r.right||y<r.top||y>=r.bottom)continue;
       const [red,green,blue,alpha]=tile.getContext('2d').getImageData(
@@ -26,7 +26,7 @@ function roadContact(){
     }
     return false;
   }
-  return paintedUnder(view)&&paintedUnder(document.querySelector('[data-kingdom-traveller="momo"]'));
+  return paintedUnder(view)&&paintedUnder(document.querySelector('[data-road-traveller="momo"]'));
 }
 
 async function checkCrossing(width,height,reducedMotion='no-preference'){

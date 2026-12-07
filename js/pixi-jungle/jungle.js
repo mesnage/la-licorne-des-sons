@@ -1,6 +1,5 @@
 import { createPaintedStage } from '../pixi-stage.js';
 import { fragment } from './valley.js';
-import { paintJungleBridge } from './bridge.js';
 import { lightCast, dressFork } from './cast.js';
 
 // Paint one morpho wing and one luminous pollen mote, then reuse their textures.
@@ -76,7 +75,7 @@ export async function createJungle(view, reduced) {
       updateCastLight?.(exposure);
       flash = Math.max(0, flash - dt * .7);
       hornPosition.set(horn ? [horn.x/w, horn.y/h] : [-2, -2]);
-      camera.set([scroll, unit, top, reduced ? 1 : 1 + .043 * focus + .024 * velocity + .027 * Math.exp(-time * .45)]);
+      camera.set([scroll, unit, top, 1]);
       weather.set([time, exposure, flash, focus]);
       const scale = Math.min(w / 860, h / 660, 1.7);
       for (const [i, pair] of butterflies.entries()) {
@@ -126,7 +125,7 @@ export async function createJungle(view, reduced) {
       stage.render(w,h);
     }
     draw({ dt: 0, scroll: 0, unit: 1, top: 0, progress: 0, question: false });
-    return { draw, dressFork, paintBridge:paintJungleBridge, lightCast(...args) { updateCastLight=lightCast(...args); }, cheer() { if (!reduced) flash = 1; }, destroy:stage.destroy };
+    return { draw, dressFork, lightCast(...args) { updateCastLight=lightCast(...args); }, cheer() { if (!reduced) flash = 1; }, destroy:stage.destroy };
   } catch (error) {
     stage.destroy();
     throw error;

@@ -1,5 +1,6 @@
 import { createPaintedStage } from '../pixi-stage.js';
-import { paintJungleBridge } from '../pixi-jungle/bridge.js';
+import { paintedFraming } from './camera.js';
+import { paintForeground, paintTreeFerns, paintGlider } from './foreground.js';
 import { lightCast } from '../pixi-jungle/cast.js';
 import { BIOMES } from './biomes.js';
 import { atmosphere } from './atmosphere.js';
@@ -7,6 +8,14 @@ import { atmosphere } from './atmosphere.js';
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const wrap=value=>value-Math.floor(value);
 const blend=(from,to,dt,speed)=>dt?from+(to-from)*(1-Math.exp(-dt*speed)):to;
+
+const dinosaurCoats={
+  brachiosaurus:['#578f85','#c7d39b'],
+  stegosaurus:['#698557','#e3a771'],
+  triceratops:['#917861','#edcb9b'],
+  parasaurolophus:['#a47b90','#f0c5ab'],
+  tyrannosaurus:['#6d8978','#dfbd86']
+};
 
 function paintMote(c,mode) {
   const halo=c.createRadialGradient(24,24,0,24,24,24);
@@ -46,29 +55,8 @@ function paintMote(c,mode) {
   c.restore();
 }
 
-function paintForeground(c,habitat){
-  c.translate(142,180);
-  const ice=habitat==='ice',forest=habitat==='forest';
-  const washes=ice?['#516d84','#abbecb','#d9eef6']:forest?['#334d3c','#617444','#91a65d']:
-    ['#567146','#8e9b55','#c1ad77'];
-  for(let i=0;i<22;i++){
-    const a=i*2.39996, x=Math.cos(a)*119, y=-(.55+.45*Math.sin(a*.51))*147;
-    c.beginPath();c.moveTo(i*2-21,0);
-    if(ice){c.lineTo(x*.52,y*.73);c.lineTo(x,y);c.lineTo(x*1.12,y*.61);}
-    else {
-      c.quadraticCurveTo(x*.19,y*.63,x,y);
-      c.quadraticCurveTo(x*.68,y*.56,x*.45,-3);
-    }
-    c.fillStyle=washes[i%3];c.fill();
-    if(ice||i%4===0){
-      c.beginPath();c.ellipse(x*.84,y*.86,ice?3.5:5,ice?7:4,-.3,0,Math.PI*2);
-      c.fillStyle=ice?'#f2fcff':'#f9e3ae';c.fill();
-    }
-  }
-}
-
-function dressedDoors({el,svg,paths,doors,live},palette,panorama){
-  if(panorama)paths.setAttribute('opacity','.61');
+function dressedDoors({el,svg,paths,doors,live},palette){
+  paths.setAttribute('opacity','.88');
   const defs=el('defs',{},svg);
   const glaze=el('linearGradient',{id:'story-door-wash',x1:'0',x2:'.3',y1:'0',y2:'1'},defs);
   el('stop',{offset:0,'stop-color':'#fff4d8','stop-opacity':.27},glaze);
@@ -92,8 +80,11 @@ function dressedDoors({el,svg,paths,doors,live},palette,panorama){
 }
 
 export async function createStoryWorld(view,reduced,habitat){
-  const scene=BIOMES[habitat], panorama=Boolean(scene.painting);
-  const stage=await createPaintedStage(view,scene.painting?[scene.painting]:[],atmosphere(habitat,panorama),{
+  const scene=BIOMES[habitat], plate=new Float32Array(4);
+  const stage=await createPaintedStage(view,[scene.painting],atmosphere(habitat),{
+    uPlate:{value:plate,type:'vec4<f32>'},
+    uCrop:{value:new Float32Array([scene.lift,scene.aim]),type:'vec2<f32>'},
+    uLawn:{value:new Float32Array(scene.lawn),type:'vec4<f32>'},
     uLight:{value:new Float32Array(scene.light),type:'vec3<f32>'},
     uDusk:{value:new Float32Array(scene.dusk),type:'vec3<f32>'}
   });
@@ -110,10 +101,13 @@ export async function createStoryWorld(view,reduced,habitat){
       item.tint=theme?theme[variant%2]:parseInt(lamp,16);
       return item;
     });
-    const silhouettes=[];
-    if(panorama){
-      const texture=brush(284,184,c=>paintForeground(c,habitat));
-      for(let i=0;i<4;i++)silhouettes.push(sprite(texture,.5,.98));
+    const primal=habitat==='prehistoric';
+    const texture=primal?brush(336,240,paintTreeFerns):brush(312,192,c=>paintForeground(c,habitat));
+    const silhouettes=Array.from({length:6},()=>sprite(texture,.5,.98));
+    const gliders=[];
+    if(primal&&!reduced){
+      const wing=brush(72,44,paintGlider);
+      for(let i=0;i<3;i++)gliders.push([sprite(wing,.06,.70),sprite(wing,.06,.70)]);
     }
     let time=0, focus=0,dusk=.07,flash=0,still='',grade;
     function draw({dt,scroll,unit,top,progress,question,velocity=0,horn}){
@@ -129,7 +123,9 @@ export async function createStoryWorld(view,reduced,habitat){
       focus=blend(focus,Number(question),step,3.2);
       dusk=blend(dusk,.08+progress*scene.grade,step,1.5);
       grade?.(dusk);
-      camera.set([scroll,unit,top,reduced?1:1+.038*focus+.025*velocity]);
+      const shot=paintedFraming(scroll,unit,top,w,h);
+      plate.set([shot.shore,shot.span,shot.cliffs,shot.clouds]);
+      camera.set([scroll,unit,top,1]);
       weather.set([time,dusk,flash,focus]);
       const scale=clamp(Math.min(w/810,h/630),.39,1.65);
       const [sky,floor]=scene.band;
@@ -153,19 +149,35 @@ export async function createStoryWorld(view,reduced,habitat){
         const pulse=scene.motif==='firefly'||scene.motif==='star'?.30+.70*Math.sin(time*(1.4+depth)+seed)**2:.77;
         sprite.alpha=pulse*(.35+.44*depth)*(1-focus*.65);
       }
+      for(const [i,pair] of gliders.entries()){
+        const seed=i*2.39996;
+        const x=wrap(i*.36+.16+time*(.023+i*.006)-scroll*.12/(unit*(w+150)))*(w+150)-75;
+        const y=h*(.24+i*.047)+Math.sin(time*.49+seed)*15*scale;
+        const flap=.50+.48*Math.cos(time*(3+i*.2)+seed);
+        const beat=Math.sin(time*.43+seed)>.0?.77:flap;
+        for(const [side,s] of pair.entries()){
+          const dir=side?1:-1,k=(.17+i*.041)*scale;
+          s.position.set(x,y);s.scale.set(dir*k,k*beat);
+          s.rotation=dir*.13+Math.sin(time*.47+seed)*.22;
+          s.alpha=(.72+i*.06)*(1-focus*.66);
+        }
+      }
       for(const [i,plant] of silhouettes.entries()){
-        const bend=habitat==='ice'?.006:.041, spacing=Math.max(w*.53,h*.42);
-        plant.position.set(wrap(i/4-scroll*1.2/(unit*spacing*4))*spacing*4-spacing*.19,h+17*scale);
-        plant.scale.set((i%2?-1:1)*scale*(.73+i*.083),scale*(.73+i*.083));
-        plant.rotation=Math.sin(time*.97+i*1.33)*bend;
-        plant.alpha=.88-focus*.29;
+        const far=i>=4, bend=['ice','moon','peluches'].includes(habitat)?.006:.033;
+        const spacing=Math.max(w*.51,h*.34), count=far?2:4, depth=far?.59:1.28;
+        const x=wrap((i%4)/count+Number(far)*.15-scroll*depth/(unit*spacing*count))*spacing*count-spacing*.22;
+        plant.position.set(x,far?h*.83:h+19*scale);
+        const k=scale*(far?.49:.78+i%3*.15)*(primal?1.20:1);
+        plant.scale.set((i%2?-1:1)*k,k);
+        plant.rotation=Math.sin(time*.94+i*1.61)*bend;
+        plant.alpha=(far?.66:.94)*(1-focus*.31);
       }
       stage.render(w,h);
     }
     draw({dt:0,scroll:0,unit:1,top:0,progress:0,question:false});
-    return {draw,panorama,paintBridge:habitat==='forest'||habitat==='meadow'?paintJungleBridge:undefined,destroy:stage.destroy,cheer(){if(!reduced)flash=1;},
+    return {draw,faunaCoats:primal?dinosaurCoats:undefined,destroy:stage.destroy,cheer(){if(!reduced)flash=1;},
       lightCast(...args){grade=lightCast(...args);},
-      dressFork(parts){dressedDoors(parts,'#'+lamp,panorama);}
+      dressFork(parts){dressedDoors(parts,'#'+lamp);}
     };
   }catch(error){stage.destroy();throw error;}
 }
