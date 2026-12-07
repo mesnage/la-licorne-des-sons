@@ -7,24 +7,44 @@ export const paintedGround = x => 488 + 32 * Math.sin((x - 320) / 245) + 10 * Ma
 export const paintedRoadWidth = x => 57 + 9 * Math.sin(x / 212);
 export const surfaceSlope = (route, x) => Math.atan((route.y(x + 2) - route.y(x - 2)) / 4) * 180 / Math.PI;
 
-export function paintWalkingRoad({el, ground, front, route, width, scenery, style}) {
+export function paintWalkingRoad({el, ground, front, route, width, scenery, dash, speck, style}) {
   const tones=style?.surfaces??['#496950','#a79388','#e6d3bc','#f4e3cd','#e6cad0','#bba79f'];
   const rail=style?.rail??'#9c7590', rope=style?.rope??'#ebd1b3';
   const leaves=style?.grass??'#637d58', bloom=style?.flower;
   const material=style?.material??'stone';
+  const volcanic=material==='tuff';
+  const sediment=volcanic?dash('#845c4a',3,.63):null;
+  const grit=volcanic?speck('#ffdeaa',3,.75):null;
   const pitch = 216;
   for (let x = -pitch; x < width; x += pitch) {
     const tile = el('g', {transform: `translate(${x} 0)`}, ground);
     const shape = (a,b) => {
       const row = (edge) => Array.from({length:19}, (_,i) => {
         const d = (pitch + .8) * i / 18, wx=x+d;
-        return [round(d),round(route.y(wx) + edge * paintedRoadWidth(wx))];
+        const chip=volcanic?4*Math.sin(wx*.083)+2*Math.sin(wx*.269):0;
+        return [round(d),round(route.y(wx) + edge * (paintedRoadWidth(wx)+chip))];
       });
       return 'M' + [...row(a), ...row(b).reverse()].map(pt=>pt.join(' ')).join('L') + 'Z';
     };
     for(const [i,[a,b,opacity]] of [
       [-.85,1.14,.31],[-.72,.97,.99],[-.64,.81,1],[-.59,.04,.82],[.09,.73,.23],[.72,.83,.57]
     ].entries())el('path',{d:shape(a,b),fill:tones[i],opacity},tile);
+    if(volcanic){
+      el('path',{d:shape(-.63,.88),fill:sediment,opacity:.36},tile);
+      el('path',{d:shape(-.60,.79),fill:grit,opacity:.46},tile);
+      for(let j=0;j<9;j++){
+        const d=10+j*24, wx=x+d, y=route.y(wx), edge=paintedRoadWidth(wx);
+        const rock=y+edge*(.63+.13*noise(wx)), size=8+6*Math.abs(noise(wx+1));
+        el('path',{d:`M${d-size} ${rock}l5 -4 10 -2 ${size} 3 -6 5 -11 1Z`,fill:tones[j%2?1:4],opacity:.69},tile);
+        el('path',{d:`M${d-size} ${rock}l5 -4 10 -2 5 1Z`,fill:tones[3],opacity:.83},tile);
+      }
+      // Shallow, alternating three-toed impressions follow the herd across the tuff.
+      if(Math.cos(x*.004)>0)for(let j=0;j<3;j++){
+        const d=34+j*61, y=route.y(x+d)-13+(j%2)*11;
+        el('path',{d:`M${d} ${y}q-5 -2 -5 -5l5 2 3 -5 1 4 5 -2q-1 4 -5 5l-2 2Z`,
+          fill:tones[1],opacity:.50},tile);
+      }
+    }
     // Dry brush and pale, hand-set paving stones. Shared tile edges use the same height.
     for(let i=0;i<33;i++){
       const d=5+i*6.4, wx=x+d, y=route.y(wx), edge=paintedRoadWidth(wx);

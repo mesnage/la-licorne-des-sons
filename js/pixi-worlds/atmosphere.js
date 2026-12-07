@@ -1,3 +1,5 @@
+import { volcanicSky } from './volcano.js';
+
 const effects = {
   meadow: `
     float ripple=smoothstep(.02,.13,ink.b-ink.r)*bell(p.y-.52,.003);
@@ -29,14 +31,7 @@ const effects = {
     float tail=bell(d.y-d.x*.24,.000012)*smoothstep(-.16,0.,d.x)*(1.-smoothstep(0.,.013,d.x));
     ink+=curtain*ribbons*vec3(.057,.133,.16)+tail*vec3(.39,.46,.54)*(1.-focus);
   `,
-  prehistoric: `
-    float fog=noise(vec2(p.x*15.+cloudDrift*4.-t*.10,p.y*29.))*bell(p.y-.48,.012);
-    float shaft=bell(p.x+.41*p.y-.76,.010);
-    ink=mix(ink,vec3(.79,.76,.64),fog*.24);
-    lit+=shaft*bell(p.y-.36,.14)*.23;
-    float ash=smoothstep(.52,.92,noise(vec2(p.x*16.+t*.24,p.y*26.-t*.12)))*bell(p.y-.24,.014);
-    ink=mix(ink,vec3(.62,.47,.48),ash*.19);
-  `,
+  prehistoric: volcanicSky,
   desert: `
     float gust=noise(vec2(p.x*15.-t*.59,p.y*36.+sin(t*.19)));
     float drift=bell(p.y-.50+.052*sin(p.x*8.),.038);
@@ -75,6 +70,7 @@ uniform vec4 uCamera;
 uniform vec4 uWeather;
 uniform vec4 uPlate;
 uniform vec2 uCrop;
+${habitat==='prehistoric'?'uniform vec3 uVolcano;':''}
 uniform vec4 uLawn;
 uniform vec3 uLight;
 uniform vec3 uDusk;
@@ -114,6 +110,10 @@ void main(){
     ink=mix(ink,ink*(.55+.45*uDusk)+.052*uDusk,dusk*.79);
     ink*=.80+.20*edge;
     ink+=(lit+.10*key+.04*uWeather.z)*uLight;
+    ${habitat==='prehistoric'?`
+    float bounce=(.25*uVolcano.x+.35*uVolcano.z)*(1.-focus*.65);
+    ink+=bounce*vec3(.22,.098,.029)*(.4+edge)*(.55+.45*field);
+    `:''}
     finalColor=vec4(ink,1.);
 }`;
 }

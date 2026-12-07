@@ -5,6 +5,8 @@ import { lightCast } from '../pixi-jungle/cast.js';
 import { BIOMES } from './biomes.js';
 import { atmosphere } from './atmosphere.js';
 
+import { volcanicCue } from './volcano.js';
+
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const wrap=value=>value-Math.floor(value);
 const blend=(from,to,dt,speed)=>dt?from+(to-from)*(1-Math.exp(-dt*speed)):to;
@@ -81,7 +83,11 @@ function dressedDoors({el,svg,paths,doors,live},palette){
 
 export async function createStoryWorld(view,reduced,habitat){
   const scene=BIOMES[habitat], plate=new Float32Array(4);
-  const stage=await createPaintedStage(view,[scene.painting],atmosphere(habitat),{
+  const primal=habitat==='prehistoric', cue=new Float32Array(3);
+  const paintings=[scene.painting];
+  if(primal)paintings.push('assets/pixi-worlds/fern-canopy.webp');
+  const stage=await createPaintedStage(view,paintings,atmosphere(habitat),{
+    ...(primal?{uVolcano:{value:cue,type:'vec3<f32>'}}:{}),
     uPlate:{value:plate,type:'vec4<f32>'},
     uCrop:{value:new Float32Array([scene.lift,scene.aim]),type:'vec2<f32>'},
     uLawn:{value:new Float32Array(scene.lawn),type:'vec4<f32>'},
@@ -91,7 +97,7 @@ export async function createStoryWorld(view,reduced,habitat){
   const lamp=scene.light.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
   try{
     const {brush,sprite,camera,weather}=stage;
-    const dust=brush(48,48,c=>paintMote(c,scene.motif));
+    const dust=brush(48,48,c=>paintMote(c,primal?'firefly':scene.motif));
     const particles=Array.from({length:reduced?0:34},(_,i)=>{
       const item=sprite(dust,.5,.5);
       const variant=i%5;
@@ -99,9 +105,10 @@ export async function createStoryWorld(view,reduced,habitat){
         fiber:[0xffbfa6,0xffe6ce],star:[0xc4d8ff,0xffefb8]};
       const theme=tones[scene.motif];
       item.tint=theme?theme[variant%2]:parseInt(lamp,16);
+      if(primal)item.tint=[0xffcb74,0xff9459,0xffe6a3][i%3];
       return item;
     });
-    const primal=habitat==='prehistoric';
+    let skyward=0;
     const texture=primal?brush(336,240,paintTreeFerns):brush(312,192,c=>paintForeground(c,habitat));
     const silhouettes=Array.from({length:6},()=>sprite(texture,.5,.98));
     const gliders=[];
@@ -109,6 +116,7 @@ export async function createStoryWorld(view,reduced,habitat){
       const wing=brush(72,44,paintGlider);
       for(let i=0;i<3;i++)gliders.push([sprite(wing,.06,.70),sprite(wing,.06,.70)]);
     }
+    const canopy=primal?[sprite(stage.textures[0],0,0),sprite(stage.textures[0],0,0)]:[];
     let time=0, focus=0,dusk=.07,flash=0,still='',grade;
     function draw({dt,scroll,unit,top,progress,question,velocity=0,horn}){
       if(stage.destroyed)return;
@@ -124,6 +132,11 @@ export async function createStoryWorld(view,reduced,habitat){
       dusk=blend(dusk,.08+progress*scene.grade,step,1.5);
       grade?.(dusk);
       const shot=paintedFraming(scroll,unit,top,w,h);
+      if(primal){
+        skyward=volcanicCue(time,reduced,cue);
+        // A single establishing pan eases onto the crater as the valley opens.
+        if(!reduced)shot.cliffs-=.042*Math.exp(-time*.78);
+      }
       plate.set([shot.shore,shot.span,shot.cliffs,shot.clouds]);
       camera.set([scroll,unit,top,1]);
       weather.set([time,dusk,flash,focus]);
@@ -142,8 +155,9 @@ export async function createStoryWorld(view,reduced,habitat){
           x+=(horn.x+Math.sin(time+seed)*52*scale-x)*near;
           y+=(horn.y+Math.cos(time*.81+seed)*23*scale-y)*near;
         }
+        if(primal)y=h*(.84-.68*wrap(i*.414+time*(.016+.028*depth)))+Math.cos(time*.7+seed)*9*scale;
         sprite.position.set(x,y);
-        const size=scene.motif==='vapor'?.9+depth:depth*.55+.08;
+        const size=primal?.12+.25*depth:scene.motif==='vapor'?.9+depth:depth*.55+.08;
         sprite.scale.set(size*scale*(1+flash*.18));
         sprite.rotation=seed+Math.sin(time*.87+seed)*1.3;
         const pulse=scene.motif==='firefly'||scene.motif==='star'?.30+.70*Math.sin(time*(1.4+depth)+seed)**2:.77;
@@ -158,7 +172,7 @@ export async function createStoryWorld(view,reduced,habitat){
         for(const [side,s] of pair.entries()){
           const dir=side?1:-1,k=(.17+i*.041)*scale;
           s.position.set(x,y);s.scale.set(dir*k,k*beat);
-          s.rotation=dir*.13+Math.sin(time*.47+seed)*.22;
+          s.rotation=(primal?skyward*.12:0)+dir*.13+Math.sin(time*.47+seed)*.22;
           s.alpha=(.72+i*.06)*(1-focus*.66);
         }
       }
@@ -172,10 +186,17 @@ export async function createStoryWorld(view,reduced,habitat){
         plant.rotation=Math.sin(time*.94+i*1.61)*bend;
         plant.alpha=(far?.66:.94)*(1-focus*.31);
       }
+      for(const [i,fronds] of canopy.entries()){
+        const slide=scroll/(scroll+1500);
+        const k=Math.min(w/810,h/630)*(i?.62:.87);
+        fronds.position.set(i?w+10+w*.07*slide:-12-w*.13*slide,-8*k-focus*17*k);
+        fronds.scale.set(i?-k:k,k);
+        fronds.rotation=(i?-1:1)*.012*Math.sin(time*.66+i);
+      }
       stage.render(w,h);
     }
     draw({dt:0,scroll:0,unit:1,top:0,progress:0,question:false});
-    return {draw,faunaCoats:primal?dinosaurCoats:undefined,destroy:stage.destroy,cheer(){if(!reduced)flash=1;},
+    return {draw,get skyward(){return skyward;},faunaCoats:primal?dinosaurCoats:undefined,destroy:stage.destroy,cheer(){if(!reduced)flash=1;},
       lightCast(...args){grade=lightCast(...args);},
       dressFork(parts){dressedDoors(parts,'#'+lamp);}
     };

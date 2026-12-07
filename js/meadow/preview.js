@@ -482,7 +482,7 @@ const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
 }
 const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
-if(paintedPanorama)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,style:ROAD_STYLES[habitat]});
+if(paintedPanorama)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,dash,speck,style:ROAD_STYLES[habitat]});
 else paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat});
 const dusk=$('dusk');
 const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:landscape?.dressFork,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
@@ -769,7 +769,11 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
     const follow=uni.x-ahead*(146-(heroScale-1)*190),delta=(follow-pal.x)*Math.min(1,dt*5);
     pal.x+=delta;pal.ph+=Math.abs(delta)/24;fw=Math.min(1,Math.abs(delta)/Math.max(.001,dt)/170);
     if(paintedPanorama)pal.facing=Math.abs(delta)>dt*18?Math.sign(delta):ahead;
-  }else{w=step(uni,dt,moving?goal:uni.x,235,true);fw=step(pal,dt,uni.x-146,255,false);}
+  }else{
+    const before=uni.x;
+    w=step(uni,dt,moving?goal:uni.x,235,true);fw=step(pal,dt,uni.x-146,255,false);
+    if(paintedPanorama)walked+=Math.abs(uni.x-before)/(heroScale*travelScale(uni.x));
+  }
   if(!embedded&&(state==='walk'||state==='arrive')&&uni.v===0&&Math.abs(goal-uni.x)<1)openQuestion();
   if(state==='finale'&&uni.v===0&&finaleT<0){finaleT=0;endEl.classList.add('on');chime();uni.hop=0;later(()=>pal.hop=0,200);}
   // camera
@@ -782,6 +786,7 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   Llive.setAttribute('transform',`translate(${(-cam).toFixed(2)} ${(-stageLift).toFixed(2)})`);
   for(const b of flock){b.x+=b.v*dt;b.p+=dt*5.2;if(b.x>cam*.15+VW+80)b.x=cam*.15-80;if(b.x<cam*.15-120)b.x=cam*.15+VW+60;b.n.style.transform=`translate3d(${b.x.toFixed(1)}px,${(b.y+Math.sin(b.p*.31)*7).toFixed(1)}px,0) scale(${b.s.toFixed(2)},${(b.s*(.35+.65*Math.abs(Math.sin(b.p)))).toFixed(3)})`;}
   for(const c of clouds){c.x+=c.v*(reduced?0:dt);if(c.x>2500)c.x=-240;c.n.style.transform=`translate3d(${(c.x-110*c.sc).toFixed(1)}px,${(c.y-52*c.sc).toFixed(1)}px,0)`;}
+  const skyward=landscape?.skyward??0;
   // unicorn (plus the comic beat or tap reaction of the moment)
   const bm=beats.update(dt),M=bm.uni,Pm=bm.pal;for(const p of posts)p.update(dt);
   {const u=uni,gy=surfaceY(u.x)+(paintedPanorama?0:6-route.hop(u.x,reduced)*Math.min(1,w*2));
@@ -808,11 +813,11 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
      rot(L.farB,swing(Math.PI)+tuck*.6);rot(L.farF,swing(Math.PI+1.38)-tuck*.6);
    }else{rot(L.nearF,A*s-tuck);rot(L.farB,A*s*.9+tuck);rot(L.farF,-A*s-tuck*.6);rot(L.nearB,-A*s*.9+tuck*.6);}
    u.tilt=Math.max(0,u.tilt-dt*1.3);const tl=Math.sin(u.tilt*Math.PI)*-13;
-   u.head.setAttribute('transform',`rotate(${(Math.sin(u.ph*2)*2.2*w+Math.sin(T*1.1)*1.6*(1-w)+tl-(hopY?6*Math.sin(Math.PI*u.hop):0)+(M.head||0)).toFixed(2)} 24 -72)`);
+   u.head.setAttribute('transform',`rotate(${(Math.sin(u.ph*2)*2.2*w+Math.sin(T*1.1)*1.6*(1-w)+tl-11*skyward*(1-w*.6)-(hopY?6*Math.sin(Math.PI*u.hop):0)+(M.head||0)).toFixed(2)} 24 -72)`);
    u.tail.setAttribute('transform',`rotate(${(Math.sin(T*2.1)*7+s*9*w+(hopY?-18*Math.sin(Math.PI*u.hop):0)+(M.tail||0)).toFixed(2)} -40 -74)`);
    u.mane.setAttribute('transform',`translate(${(-2.5*w+Math.sin(T*1.7)*.8+(M.mane||0)).toFixed(2)} ${(Math.sin(u.ph*2+1)*1.6*w).toFixed(2)})`);
    u.blink-=dt;const bl=u.blink<0&&u.blink>-.13;if(u.blink<-.13)u.blink=R(2.2,4.6);const shut=bl||hopY||(M.eyes||0)>.5;u.eye.setAttribute('ry',shut?1.2:7.4);u.hl.setAttribute('opacity',shut?0:1);
-   u.flick-=dt;const fl=u.flick<0?Math.sin(Math.min(1,-u.flick/.35)*Math.PI)*-16:0;if(u.flick<-.35)u.flick=R(3,7);u.ear.setAttribute('transform',`rotate(${(fl+(M.ear||0)).toFixed(1)} 42 -134)`);
+   u.flick-=dt;const fl=u.flick<0?Math.sin(Math.min(1,-u.flick/.35)*Math.PI)*-16:0;if(u.flick<-.35)u.flick=R(3,7);u.ear.setAttribute('transform',`rotate(${(fl-9*skyward+(M.ear||0)).toFixed(1)} 42 -134)`);
    const md=M.mouth==='smile'?MOUTH.grin:MOUTH[M.mouth]??(hopY||state==='finale'&&finaleT>=0?MOUTH.open:u.tilt>0?MOUTH.flat:MOUTH.smile);
    if(u.md!==md){u.md=md;u.mouth.setAttribute('d',md);u.mouth.setAttribute('fill',md===MOUTH.o||md===MOUTH.yawn?'#a9736c':'none');}
    if(w>.4){const side=s>0?1:-1;if(side!==lastStepSide){lastStepSide=side;tone(150,0,.05,.022);}}}
@@ -825,7 +830,7 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
    f.g.setAttribute('transform',`translate(${px.toFixed(2)} ${py.toFixed(2)}) scale(${(duckScale*(f.facing??1)).toFixed(3)} ${duckScale.toFixed(3)})`);f.b.setAttribute('transform',`translate(0 ${(hopY+sit*8).toFixed(2)}) rotate(${(s*6*fw+(Pm.lean||0)).toFixed(1)} 0 -6) scale(${(1+sit*.08).toFixed(3)} ${(1-sit*.1).toFixed(3)})`);
    f.legs.forEach((l,i)=>l.setAttribute('transform',`translate(0 ${(-sit*8).toFixed(2)}) rotate(${((i%2?1:-1)*26*fw*s).toFixed(1)} ${f.pivots[i]} -13)`));
    f.tail.setAttribute('transform',`rotate(${(Math.sin(T*3)*9+s*8*fw).toFixed(1)} -18 -22)`);
-   f.head.setAttribute('transform',`rotate(${(Math.sin(T*1.3+1)*2.5-(state==='ask'?5:0)+(Pm.head||0)).toFixed(1)} 18 -34)`);
+   f.head.setAttribute('transform',`rotate(${(Math.sin(T*1.3+1)*2.5-15*skyward*(1-fw*.45)-(state==='ask'?5:0)+(Pm.head||0)).toFixed(1)} 18 -34)`);
    f.blink-=dt;const bl=f.blink<0&&f.blink>-.12;if(f.blink<-.12)f.blink=R(2,5);f.eye.setAttribute('ry',bl||f.hop>=0?.9:4.8);f.hl.setAttribute('opacity',bl?0:1);}
   // particles
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=1-p.t/p.life;
