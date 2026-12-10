@@ -8,25 +8,27 @@ const origin=process.argv[2]||'http://localhost:8080';
 const browser=await chromium.launch({executablePath:process.argv[3],headless:true,
   args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 
-function roadContact(){
-  const view=document.querySelector('[data-road-traveller="paillette"]');
-  const stage=window.meadowScene.state();
-  const transform=view.transform.baseVal.getItem(0).matrix;
-  // A motion update and its accompanying SVG pose must use the same height.
-  if(Math.abs(transform.f-stage.position.y)>.07)return false;
-  function paintedUnder(traveller){
-    const {e:x,f:y}=traveller.getScreenCTM();
-    for(const tile of document.querySelectorAll('[data-painted-road] .T canvas')){
-      const r=tile.getBoundingClientRect();
-      if(x<r.left||x>=r.right||y<r.top||y>=r.bottom)continue;
-      const [red,green,blue,alpha]=tile.getContext('2d').getImageData(
-        Math.floor((x-r.left)*tile.width/r.width),Math.floor((y-r.top)*tile.height/r.height),1,1
-      ).data;
-      return red>185&&green>158&&blue>133&&alpha>200;
-    }
-    return false;
-  }
-  return paintedUnder(view)&&paintedUnder(document.querySelector('[data-road-traveller="momo"]'));
+async function roadContact(page){
+  await page.evaluate(()=>window.meadowScene.setPaused(true));
+  try{
+    const points=await page.evaluate(()=>{
+      const actors=['paillette','momo'].map(name=>document.querySelector('[data-road-traveller="'+name+'"]'));
+      const pose=actors[0].transform.baseVal.getItem(0).matrix;
+      if(Math.abs(pose.f-window.meadowScene.state().position.y)>.07)return [];
+      return actors.map(node=>{const m=node.getScreenCTM();return [Math.floor(m.e),Math.floor(m.f)];});
+    });
+    if(points.length!==2)return false;
+    const pixels=await page.screenshot({style:'#view > :not(.pixi-landscape){visibility:hidden!important}',scale:'css'});
+    return await page.evaluate(async({data,points})=>{
+      const image=document.createElement('img');image.src='data:image/png;base64,'+data;await image.decode();
+      const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+      const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+      return points.every(([x,y])=>{
+        const [r,g,b]=ctx.getImageData(x,y,1,1).data;
+        return r>150&&r>g+3&&g>b+6;
+      });
+    },{data:pixels.toString('base64'),points});
+  }finally{await page.evaluate(()=>window.meadowScene.setPaused(false));}
 }
 
 async function checkCrossing(width,height,reducedMotion='no-preference'){
@@ -38,7 +40,7 @@ async function checkCrossing(width,height,reducedMotion='no-preference'){
     await page.goto(origin+'/scene.html?scene&pixi&habitat=fairy');
     assert.equal(await page.evaluate(async ()=>(await window.meadowSceneReady).state().renderer),'pixijs-8');
     await page.waitForFunction(()=>window.meadowScene.clock()>1);
-    assert.ok(await page.evaluate(roadContact),'both travellers stand on painted paving');
+    assert.ok(await roadContact(page),'both travellers stand on painted paving');
     if(reducedMotion==='reduce'){
       assert.ok(await page.evaluate(()=>window.meadowScene.moveTo(1)));
       await page.waitForFunction(()=>!window.meadowScene.state().moving);
@@ -47,7 +49,7 @@ async function checkCrossing(width,height,reducedMotion='no-preference'){
         await page.evaluate(({to,returning})=>{window.crossing=window.meadowScene.moveTo(to,{returning});},{to,returning});
         await page.waitForFunction(()=>window.meadowScene.state().moving&&
           Math.abs(window.meadowScene.state().position.x-640)<45);
-        assert.ok(await page.evaluate(roadContact),returning?'both travellers stay on the bridge returning':'both travellers stay on the bridge going out');
+        assert.ok(await roadContact(page),returning?'both travellers stay on the bridge returning':'both travellers stay on the bridge going out');
         assert.ok(await page.evaluate(()=>window.crossing));
       }
     }

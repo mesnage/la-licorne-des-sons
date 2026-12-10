@@ -25,11 +25,11 @@ Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http:/
 | La prairie peinte | Herbes en mouvement, graines dans le vent et lumière dorée sur le lac |
 | La forêt des lucioles | Rayons entre les arbres, brume et lucioles qui approchent de Paillette |
 | La jungle des cascades | Cascades et reflets, feuillages en profondeur, morphos et pollen |
-| La plage des coquillages | Marée entre les rochers, oiseaux, dunes et phare au crépuscule |
+| [La plage des coquillages](docs/pixi-shell-beach.md) | Vagues aux sabots de Paillette, récifs de granit et écume au clair de lune |
 | Le pays des glaces | Flocons, scintillements sur la glace et voile d’aurore |
 | Le voyage dans les nuages | Brumes en couches et voiles qui dérivent autour du pont arc-en-ciel |
 | La lune des petits lapins | Étoiles scintillantes, météores et rubans de lumière |
-| La vallée des dinosaures | Volcan sous la brume, fougères au vent, passage de reptiles volants |
+| La vallée des dinosaures | Quatre plans de profondeur, clairière en perspective, troupeau animé, une journée de l’aube à la nuit des lucioles |
 | Le désert des cactus | Frémissement de chaleur et rafales de sable |
 | Le royaume des licornes | Allée de pierre, ruisseaux, cascades irriguant le lac, pétales et papillons |
 | Le monde des peluches | Tapis cousu, coussins et lueur de fenêtre |
@@ -45,6 +45,14 @@ La caméra du royaume garde l’horizon à la même hauteur pendant le déplacem
 ![Paillette et Momo traversent le pont du royaume des licornes](docs/pixi-kingdom.webp)
 
 La [promenade dans la jungle](http://localhost:8080/pixi-jungle.html) suit Paillette et Momo de la clairière du matin aux dernières lueurs sur la rivière.
+
+### La vallée des dinosaures, tout en PixiJS
+
+Depuis le 7 décembre 2026, cette vallée est aussi le monde des dinosaures du jeu de lecture (La roue des trésors et les Fables enchantées) : Paillette, Momo, les lanternes et les portes restent ceux du jeu, tout le reste du tableau vient de `js/pixi-valley/game.js`. L’ancien panorama prend le relais tout seul si la vallée ne peut pas se charger.
+
+La [promenade dans la vallée](http://localhost:8080/pixi-valley.html) est un essai graphique à part, hors du jeu de lecture : quatre haltes, de l’aube à la nuit des lucioles. La peinture de la vallée y est découpée en quatre plans de profondeur (ciel, volcan, mesas, bosquet) ; les fougères et les cycas de la peinture sont replantés dans la clairière et plient sous le vent ; Paillette, Momo et cinq dinosaures sont animés dans Pixi (cou et queue souples, sabots posés, crinière qui suit) ; la lumière change avec l’heure et la corne de Paillette éclaire la nuit. Toucher un personnage le fait sauter de joie. [Notes et pistes d’intégration](docs/pixi-valley.md).
+
+![Les quatre haltes de la vallée des dinosaures](docs/pixi-valley.webp)
 
 ## Jouer sur son ordinateur
 

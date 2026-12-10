@@ -116,6 +116,11 @@ function dressDoors({el,svg,paths,doors,live}){
 }
 
 export async function createKingdom(view,reduced){
+  try{
+    const {createRealm}=await import('./realm.js');
+    return await createRealm(view,reduced,{dress:dressDoors,lightCast,paintWing});
+  }catch(error){console.warn('Le nouveau royaume est indisponible. Chargement du jardin peint.',error);}
+
   const framing=new Float32Array([.50,.50,0,0]);
   const stage=await createPaintedStage(view,['assets/storybook/fairy.webp'],falls,{
     uFraming:{value:framing,type:'vec4<f32>'}

@@ -84,6 +84,61 @@ function dressedDoors({el,svg,paths,doors,live},palette){
 }
 
 export async function createStoryWorld(view,reduced,habitat){
+  if(habitat==='meadow'){
+    try{
+      const {createMeadow}=await import('../pixi-meadow/game.js');
+      return await createMeadow(view,reduced,{lightCast,dress:parts=>dressedDoors(parts,'#ffe5ac')});
+    }catch(error){console.warn('La nouvelle prairie est indisponible. Chargement du panorama.',error);}
+  }
+  if(habitat==='clouds'){
+    try{
+      const {createVoyage}=await import('../pixi-clouds/game.js');
+      return await createVoyage(view,reduced,{lightCast,dress:parts=>dressedDoors(parts,'#e4e6ff')});
+    }catch(error){console.warn('Le voyage dans les nuages est indisponible. Chargement du panorama.',error);}
+  }
+  if(habitat==='peluches'){
+    try{
+      const {createPlush}=await import('../pixi-plush/game.js');
+      return await createPlush(view,reduced,{lightCast,dress:parts=>dressedDoors(parts,'#ffe2b6')});
+    }catch(error){console.warn('La chambre est indisponible. Chargement du panorama.',error);}
+  }
+  if(habitat==='desert'){
+    try{
+      const {createDesert}=await import('../pixi-desert/game.js');
+      return await createDesert(view,reduced,{lightCast,dress:parts=>dressedDoors(parts,'#ffe5ac')});
+    }catch(error){console.warn('L’oasis est indisponible. Chargement du panorama.',error);}
+  }
+  if(habitat==='forest'){
+    try{
+      const {createCanopy}=await import('../pixi-canopy/game.js');
+      return await createCanopy(view,reduced,{lightCast,dress:parts=>dressedDoors(parts,'#efda9a')});
+    }catch(error){console.warn('La canopée est indisponible. Chargement de la clairière.',error);}
+  }
+  if(habitat==='forest'){
+    try{
+      const {createForest}=await import('../pixi-forest/game.js');
+      return await createForest(view,reduced,{lightCast,dress:parts=>dressedDoors(parts,'#ffe8a3')});
+    }catch(error){console.warn('La clairière est indisponible. Chargement du panorama.',error);}
+  }
+  if(habitat==='moon'){
+    try{
+      const {createMoon}=await import('../pixi-moon/game.js');
+      return await createMoon(view,reduced,{lightCast,dress:parts=>dressedDoors(parts,'#c7dcff')});
+    }catch(error){console.warn('Le bassin lunaire est indisponible. Chargement du panorama.',error);}
+  }
+  if(habitat==='ice'){
+    try{
+      const {createPolarWorld}=await import('../pixi-polar/game.js');
+      return await createPolarWorld(view,reduced,{lightCast,dress:parts=>{dressedDoors(parts,'#cef4fc');iceLandings(parts);}});
+    }catch(error){console.warn('Le détroit polaire est indisponible. Chargement du panorama.',error);}
+  }
+  if(habitat==='prehistoric'){
+    // The valley has its own stage (js/pixi-valley/game.js). The panorama below stays as its safety net.
+    try{
+      const {createValleyWorld}=await import('../pixi-valley/game.js');
+      return await createValleyWorld(view,reduced,{coats:dinosaurCoats,lightCast,dress:parts=>dressedDoors(parts,'#ffc463')});
+    }catch(error){console.warn('La nouvelle vallée est indisponible. Chargement du panorama.',error);}
+  }
   const scene=BIOMES[habitat], plate=new Float32Array(4);
   const primal=habitat==='prehistoric', cue=new Float32Array(3);
   const cloudSea=habitat==='clouds';

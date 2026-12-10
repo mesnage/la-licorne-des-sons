@@ -15,6 +15,11 @@ async function readingRound(width, height) {
   page.on('pageerror', e => errors.push(e.message));
   const ready = () => page.waitForFunction(() => window.__parcours.run?.adv && !window.__parcours.run.walking &&
     !window.__parcours.run.locked && document.querySelector('#pChoices').children.length);
+  async function answerHere(){
+    const [answer,index] = await page.evaluate(() => [window.__parcours.step().answer, window.__parcours.round().index]);
+    await page.locator(`[data-id="${answer}"]`).first().click();
+    await page.waitForFunction(i => window.__parcours.round().index !== i, index);
+  }
   async function pick(habitat, renderer) {
     await page.locator('#btnWorld').click();
     await page.locator(`.p-world-option[data-habitat="${habitat}"]`).click();
@@ -35,12 +40,10 @@ async function readingRound(width, height) {
     });
     await page.locator('.tr-card[data-list="voyelles"]').click();
     await ready();
-    for(const habitat of ['jungle','beach','prehistoric']){
+    for(const habitat of ['clouds','peluches','desert','forest','jungle','beach','prehistoric','moon','ice']){
       await pick(habitat,'pixijs-8');
       await ready();
-      const [answer,index] = await page.evaluate(() => [window.__parcours.step().answer, window.__parcours.round().index]);
-      await page.locator(`[data-id="${answer}"]`).first().click();
-      await page.waitForFunction(i => window.__parcours.round().index !== i, index);
+      await answerHere();
       await ready();
     }
     await pick('forest','pixijs-8');
@@ -71,8 +74,11 @@ async function readingRound(width, height) {
         console.log('mission 52 · the Fables route uses the PixiJS beach');
       }finally{await fable.close();}
     }
+    await pick('meadow','pixijs-8');
+    await ready();
+    await answerHere();
     assert.deepEqual(errors, []);
-    console.log(`${width} × ${height} · answered in the jungle, on the beach, and in the dinosaur valley`);
+    console.log(`${width} × ${height} · answered in the painted meadow, among the clouds, in the nursery, in the desert, in the forest, in the jungle, on the beach, in the dinosaur valley, on the Moon, and on the ice floes`);
   } finally { await page.close(); }
 }
 
@@ -105,13 +111,36 @@ async function checkEveryWorld(){
       const state=await page.evaluate(async () => (await window.meadowSceneReady).state());
       assert.equal(state.renderer,'pixijs-8',habitat);
       await page.waitForFunction(()=>window.meadowScene.clock()>1);
-      assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
+      // The valley and polar strait both draw their walking surfaces in Pixi.
+      const gpuRoad=state.road==='gpu';
+      assert.equal(gpuRoad,['meadow','clouds','peluches','desert','forest','beach','prehistoric','moon','ice','fairy'].includes(habitat),habitat+' · road renderer');
+      if(gpuRoad){
+        assert.equal(await page.evaluate(()=>document.querySelectorAll('[data-painted-road] .T canvas').length),0,habitat+' · no baked road');
+        assert.match(String(await page.evaluate(()=>window.meadowScene.pokeTargets().animal?.species)),habitat==='meadow'?/rabbit|hedgehog|roe-deer|bee|butterfly/:habitat==='clouds'?/swallow|swift|crane|albatross|eagle/:habitat==='peluches'?/teddy-|plush-bunny/:habitat==='desert'?/fennec|camel|tortoise|meerkat|jerboa/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='forest'?/scarlet-macaw|blue-and-yellow-macaw/:habitat==='moon'?/moon-|star-fox|comet-owl/:habitat==='fairy'?/unicorn|pegasus|dragon|phoenix|jackalope/:habitat==='ice'?/penguin|fox|bear|walrus|owl/:/saurus|triceratops|parasaurolophus/,'the wildlife has tap targets');
+      }
+      else assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
+      if(habitat==='beach'){
+        const soles=page.locator('[data-surf-contact]');
+        assert.equal(await soles.count(),4,'the four hooves sample the tidal wash');
+        await page.waitForFunction(()=>[...document.querySelectorAll('[data-surf-contact]')].some(g=>Number(g.getAttribute('opacity'))>.45));
+        await page.waitForFunction(()=>[...document.querySelectorAll('[data-surf-contact]')].every(g=>Number(g.getAttribute('opacity'))===0));
+      }
       await page.evaluate(()=>{window.travel=window.meadowScene.moveTo(1);});
       await page.waitForFunction(()=>window.meadowScene.state().moving&&
         Math.abs(window.meadowScene.state().position.x-640)<45);
-      assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters mid-crossing');
+      if(!gpuRoad)assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters mid-crossing');
       await page.evaluate(async ()=>{await window.travel;window.meadowScene.setRoadChoices(3,true);});
       assert.equal(await page.evaluate(() => window.meadowScene.roadLayout().length),3,habitat);
+      if(['forest','desert','peluches'].includes(habitat)){
+        const species=habitat==='forest'?'blue-and-yellow-macaw':habitat==='peluches'?'teddy-panda':'jerboa';
+        await page.evaluate(()=>{window.meadowScene.setRoadChoices(0,true);window.meadowScene.reset(10,10);});
+        await page.waitForFunction(name=>window.meadowScene.pokeTargets().animal?.species===name,species);
+        const response=await page.evaluate(()=>{
+          const scene=window.meadowScene,owl=scene.pokeTargets().animal;
+          return scene.poke(owl.x+owl.width*.5,owl.y+owl.height*.6);
+        });
+        assert.equal(response?.species,species,'the final clearing responds to a tap');
+      }
       assert.deepEqual(errors,[],habitat+': '+errors.join(' | '));
       page.off('pageerror',onError);page.off('console',onConsole);
       console.log(habitat+' · GPU, grounded crossing, doors');

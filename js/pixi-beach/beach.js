@@ -1,28 +1,11 @@
 import { createPaintedStage } from '../pixi-stage.js';
 import { lightCast } from '../pixi-jungle/cast.js';
+import { createRoute } from '../meadow/route.js';
+import { paintedGround } from '../pixi-worlds/route.js';
+import { reefs } from './reefs.js';
+import { shoreBase } from './tide.js';
+import { shoreHooves } from './hooves.js';
 import { surf } from './surf.js';
-
-function paintDune(c) {
-  const base=220, height=235;
-  for(let i=0;i<36;i++){
-    const seed=i*2.39996, root=base+Math.sin(seed*.42)*52;
-    const dx=Math.cos(seed)*118, dy=55+82*(.5+.5*Math.sin(seed*1.13));
-    c.beginPath();c.moveTo(root,height);
-    c.quadraticCurveTo(root+dx*.33,height-dy*.91,root+dx,height-dy);
-    c.quadraticCurveTo(root+dx*.64,height-dy*.69,root+4,height);
-    c.fillStyle=['#4a5542','#697249','#92925a','#b0a86a'][i%4];
-    c.fill();
-  }
-  for(const [x,y] of [[121,152],[159,132],[190,146],[234,117],[273,151],[300,169]]){
-    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x-3,height-43,base+(x-base)*.57,height);
-    c.lineWidth=2;c.strokeStyle='#5e6847';c.stroke();
-    for(let i=0;i<12;i++){
-      const a=i*2.39996, r=Math.sqrt(i)*2.5;
-      c.beginPath();c.ellipse(x+Math.cos(a)*r,y+Math.sin(a)*r*.58,3.5,2.4,a,0,Math.PI*2);
-      c.fillStyle=['#bc6b80','#d9919e','#f2bac1'][i%3];c.fill();
-    }
-  }
-}
 
 function paintWing(c) {
   c.beginPath();c.moveTo(3,29);c.quadraticCurveTo(32,5,73,4);
@@ -48,86 +31,75 @@ function paintShell(c) {
   c.restore();
 }
 
-function dressFork({el,svg,paths,deco}) {
-  paths.setAttribute('opacity','.42');
-  deco.setAttribute('display','none');
-  const defs=el('defs',{},svg);
-  const gold=el('linearGradient',{id:'beach-path',x2:'.3',y2:'1'},defs);
-  for(const [offset,color] of [[0,'#fff2d6'],[.7,'#f3d09e'],[1,'#da9f7e']]){
-    el('stop',{offset,'stop-color':color},gold);
-  }
-  for(const node of paths.querySelectorAll('[fill="#fbeecb"]'))node.setAttribute('fill','url(#beach-path)');
-}
-
 const wrap=(x,w)=>((x%w)+w)%w;
 const approach=(a,b,dt,rate)=>dt?a+(b-a)*(1-Math.exp(-dt*rate)):b;
 
 export async function createBeach(view,reduced) {
-  const stage=await createPaintedStage(view,['assets/storybook/beach.webp'],surf);
+  const route=createRoute('beach',paintedGround,{total:0}), heights=new Float32Array(64);
+  const ripples=new Float32Array(4*4);
+  const stage=await createPaintedStage(view,['assets/pixi-beach/atlantic-bay.webp','assets/storybook/beach.webp','assets/pixi-beach/granite-reef.webp'],surf,{
+    uShoreHeights:{value:heights,type:'vec4<f32>',size:16},
+    uRipples:{value:ripples,type:'vec4<f32>',size:4},
+    uHorizon:{value:.58,type:'f32'}
+  },{maxDensity:2,maxEdge:2560,textureUniforms:['uBeach']});
   try{
-    const {camera,weather,sprite,brush}=stage;
-    const dune=brush(440,240,paintDune), wing=brush(76,38,paintWing), shell=brush(64,48,paintShell);
-    const spray=brush(16,16,c=>{
-      const g=c.createRadialGradient(8,8,0,8,8,8);
-      g.addColorStop(0,'#fff8df');g.addColorStop(.24,'#fff4dbbb');g.addColorStop(1,'#fff4db00');
-      c.fillStyle=g;c.fillRect(0,0,16,16);
-    });
-    const birds=Array.from({length:4},()=>[sprite(wing,.06,.75),sprite(wing,.06,.75)]);
-    const mist=Array.from({length:reduced?0:26},()=>sprite(spray,.5,.5));
-    const shells=Array.from({length:6},()=>sprite(shell,.5,.75));
-    const grasses=Array.from({length:4},()=>sprite(dune,.5,.98));
-    let time=0, focus=0, dusk=.08, flash=0, still='', grade;
-    function draw({dt,scroll,unit,top,progress,question}){
+    const wing=stage.brush(76,38,paintWing),shell=stage.brush(64,48,paintShell);
+    const drawReefs=reefs(stage,stage.textures[1]);
+    const birds=Array.from({length:6},()=>[stage.sprite(wing,.06,.75),stage.sprite(wing,.06,.75)]);
+    const shells=Array.from({length:10},()=>stage.sprite(shell,.5,.75));
+    let time=0,focus=0,flash=0,night=0,still='',grade,hooves;
+    let lastX=NaN,lastSpan=0,doorFloor=.5;
+    function draw({dt=0,scroll=0,unit=1,top=0,progress=0,question=false,hero}){
       if(stage.destroyed)return;
-      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),key=w+'/'+h;
-      const pose=[key,scroll,unit,top,progress,question].join('/');
+      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),span=w*unit;
+      const stops=hero?Math.max(0,(hero.x-320)/640):progress*10;
+      const day=stops>0&&stops%10<.00001?1:(stops%10)/10;
+      const pose=[w,h,scroll,unit,top,day,question].join('/');
       if(reduced&&still===pose)return;
       still=pose;
-      const step=reduced?0:dt;
-      time+=step;
-      focus=approach(focus,Number(question),step,3.4);
-      dusk=approach(dusk,.06+.83*progress,step,1.4);
-      flash=Math.max(0,flash-step*.64);
-      grade?.(dusk*.82);
-      camera.set([scroll,unit,top,1]);
-      weather.set([time,dusk,flash,focus]);
+      time+=reduced?0:dt;
+      focus=approach(focus,Number(question),reduced?0:dt,9);
+      flash=Math.max(0,flash-dt*.72);
+      const dusk=Math.sin(Math.PI*Math.min(1,day/.94))**2;
+      const u=Math.max(0,Math.min(1,(day-.72)/.255));
+      night=u*u*(3-2*u);
+      grade?.((.42*dusk+.90*night)*(1-.32*focus));
+      if(scroll!==lastX||span!==lastSpan){
+        for(let i=0;i<heights.length;i++)heights[i]=shoreBase(route.y(scroll+span*i/(heights.length-1)));
+        lastX=scroll;lastSpan=span;
+      }
+      stage.camera.set([scroll,unit,top,doorFloor]);stage.weather.set([time,day,flash,focus]);
+      drawReefs({w,h,scroll,unit,top,time,night,focus});
       const scale=Math.min(w/900,h/630,1.6);
       for(const [i,pair] of birds.entries()){
-        const seed=i*2.39996;
-        const x=wrap(w*(.23+i*.28)+time*(12+i*2)-scroll*.075/unit,w+110)-55;
-        const y=h*(.12+i*.031)+Math.sin(time*.49+seed)*15*scale;
-        const flap=time*(3+i*.2)+seed, gliding=Math.sin(time*.47+seed)>.08;
+        const seed=i*2.39996,flap=time*(3+i*.2)+seed,glide=Math.sin(time*.47+seed)>.08;
+        const x=wrap(w*(.23+i*.061)+time*(12+i*.65)-scroll*.075/unit,w+110)-55;
+        const y=h*(.12+i*.009)+Math.sin(time*.49+seed)*9*scale;
         for(const [side,s] of pair.entries()){
-          const dir=side?1:-1;
-          s.position.set(x,y);
-          s.scale.set(dir*scale*(.18+i*.033),scale*(.16+i*.029)*(gliding?.76:.5+.48*Math.cos(flap)));
+          const dir=side?1:-1;s.position.set(x,y);
+          s.scale.set(dir*scale*(.13+i*.014),scale*(.13+i*.014)*(glide?.76:.5+.48*Math.cos(flap)));
           s.rotation=dir*.13+Math.sin(time*.48+seed)*.24;
-          s.alpha=(.68+i*.07)*(1-focus*.65);
+          s.alpha=(.68+i*.036)*(1-focus*.65)*(1-night);
         }
       }
-      for(const [i,s] of mist.entries()){
-        const z=wrap(time*.42+i*.618,1);
-        s.position.set(wrap(w*(i*.382)+time*8-scroll*.18/unit,w+30)-15,h*(.35-z*.065)+Math.sin(i*9.5+time)*h*.034);
-        s.scale.set(.28+scale*z*.65);
-        s.alpha=Math.sin(z*Math.PI)*(.34+flash*.23)*(1-.66*focus);
-      }
+      const pitch=Math.max(195,span/8),first=Math.floor(scroll/pitch)-1;
       for(const [i,s] of shells.entries()){
-        s.position.set(wrap(w*(.09+i*.193)-scroll*(.61+i*.078)/unit,w+60)-30,h*(.63+(i%3)*.10));
-        s.scale.set((.24+i%3*.065)*scale);
-        s.rotation=(i%2?1:-1)*(.18+i*.06);
-        s.tint=dusk>.5?0xe9c5b8:0xfff0da;
-        s.visible=focus<.75;
+        const cell=first+i,seed=Math.sin(cell*13.39),wx=(cell+.36+seed*.23)*pitch;
+        s.position.set((wx-scroll)/unit,(route.y(wx)+64+32*seed-top)/unit);
+        s.scale.set((.14+.047*seed)/unit);s.rotation=seed*.75;
+        s.tint=night>.54?0x8e9bb9:0xffe6c8;s.alpha=1-focus;
       }
-      for(const [i,s] of grasses.entries()){
-        const spacing=Math.max(w*.49,h*.46);
-        s.position.set(wrap(i*spacing-scroll*1.14/unit,spacing*grasses.length)-spacing*.21,h+27*scale);
-        s.scale.set((i%2?1:-1)*scale*(.73+i*.07),scale*(.73+i*.07));
-        s.rotation=Math.sin(time*.86+i*2.5)*.043;
-      }
+      if(question)hooves?.(time,1,night);
       stage.render(w,h);
     }
-    draw({dt:0,scroll:0,unit:1,top:0,progress:0,question:false});
-    return {draw,destroy:stage.destroy,dressFork,
-      lightCast(...args){grade=lightCast(...args);}, cheer(){if(!reduced)flash=1;}};
+    draw({});
+    return {road:'gpu',route,ownsArrivalLight:true,draw,destroy:stage.destroy,
+      dressFork({paths,deco,doors,layout}){
+        paths.setAttribute('opacity','0');deco.setAttribute('display','none');
+        doorFloor=Math.min(...doors.map(d=>d.y))/Math.max(1,layout.h);
+        still='';
+      },
+      lightCast(el,svg,uni,pal){grade=lightCast(el,svg,uni,pal);hooves=shoreHooves(el,uni,route,ripples,reduced);},
+      afterPose(){hooves?.(time,focus,night);},cheer(){if(!reduced)flash=1;}};
   }catch(error){stage.destroy();throw error;}
 }

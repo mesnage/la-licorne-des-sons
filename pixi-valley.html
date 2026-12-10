@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3a2c4a">
+  <title>La vallée des dinosaures · La Licorne des Sons</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="css/pixi-valley.css">
+</head>
+<body>
+  <main id="valley">
+    <header>
+      <a href="index.html" aria-label="Ouvrir le jeu de lecture">La Licorne des Sons</a>
+      <button id="still" aria-pressed="false" disabled>Pause</button>
+    </header>
+    <footer>
+      <div>
+        <p>La vallée des dinosaures</p>
+        <h1 id="chapter" aria-live="polite">L’aube sur la vallée</h1>
+        <div id="trail" aria-label="Première halte sur quatre"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button id="walk" disabled>Vers les grandes fougères <span aria-hidden="true">→</span></button>
+    </footer>
+    <div id="bars" aria-hidden="true"><i></i><i></i></div>
+    <div id="shade" aria-hidden="true"></div>
+    <p id="status" role="status">La vallée s’éveille…</p>
+  </main>
+  <script type="module" src="js/pixi-valley/explore.js"></script>
+</body>
+</html>

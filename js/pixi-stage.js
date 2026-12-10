@@ -9,7 +9,7 @@ void main() {
 }`;
 
 // A stage belongs to a single scene iframe and renders only on its scene clock.
-export async function createPaintedStage(view, urls, fragment, extra={}) {
+export async function createPaintedStage(view, urls, fragment, extra={}, {maxDensity=1.5,maxEdge=1800,textureUniforms=[]}={}) {
   const app = new Application(), owned=[];
   const size=new Float32Array(2), camera=new Float32Array(4), weather=new Float32Array(4);
   let shader,geometry,destroyed=false,lastWidth=0,lastHeight=0;
@@ -24,13 +24,15 @@ export async function createPaintedStage(view, urls, fragment, extra={}) {
   const opaque=urls.length>0;
   try{
     await app.init({preference:'webgl',autoStart:false,antialias:false,autoDensity:true,backgroundAlpha:opaque?1:0,
-      resolution:Math.min(1.5,window.devicePixelRatio||1,1800/Math.max(view.clientWidth,view.clientHeight,1))});
+      resolution:Math.min(maxDensity,window.devicePixelRatio||1,maxEdge/Math.max(view.clientWidth,view.clientHeight,1))});
     const [panorama,...textures]=await Promise.all(urls.map(url=>Assets.load(url)));
     geometry=new Geometry({
       attributes:{aPosition:{buffer:new Float32Array([0,0,1,0,1,1,0,1]),format:'float32x2'}},
       indexBuffer:new Uint16Array([0,1,2,0,2,3])
     });
-    shader=Shader.from({gl:{vertex,fragment},resources:{...(panorama?{uPainting:panorama.source}:{}),environment:{
+    shader=Shader.from({gl:{vertex,fragment},resources:{
+      ...Object.fromEntries(textureUniforms.map((key,i)=>[key,textures[i].source])),
+      ...(panorama?{uPainting:panorama.source}:{}),environment:{
       ...extra,uSize:{value:size,type:'vec2<f32>'},uCamera:{value:camera,type:'vec4<f32>'},uWeather:{value:weather,type:'vec4<f32>'}
     }}});
     app.stage.addChild(new Mesh({geometry,shader}));
@@ -43,6 +45,7 @@ export async function createPaintedStage(view, urls, fragment, extra={}) {
     }
     return {
       textures,camera,weather,destroy,
+      add(node){app.stage.addChild(node);},
       get destroyed(){return destroyed;},
       brush(w,h,draw){
         const canvas=document.createElement('canvas');

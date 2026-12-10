@@ -41,7 +41,7 @@ function indexAt(x){
 const dx=(i,t)=>4.5*Math.sin(t*.40+i*1.47);
 const deck=(i,t)=>492+13*Math.sin(i*.65)+3.6*Math.sin(t*.84+i*1.18);
 
-export function createIceSea(stage){
+export function createIceSea(stage,gpu=false){
   const textures=stage.textures;
   const wake=stage.brush(260,30,c=>{
     for(let i=0;i<4;i++){
@@ -60,6 +60,22 @@ export function createIceSea(stage){
   const splashes=[drops(0),drops(1),drops(2)];
   const reflections=Array.from({length:3},()=>textures.slice(0,3).map(tex=>stage.sprite(tex,.5,.88)));
   const bergs=Array.from({length:3},()=>textures.slice(0,3).map(tex=>stage.sprite(tex,.50,.88)));
+  const floes=Array.from({length:gpu?18:0},()=>stage.sprite(textures[3],0,.43));
+  function gpuFloes(scroll,unit,w,top,focus,tint){
+    const first=Math.floor(scroll/interval)-2;
+    const count=Math.ceil(w*unit/interval)+5;
+    for(let n=0;n<Math.max(count,floes.length);n++){
+      const i=first+n, variant=(i%3+3)%3;
+      const tile=floes[n]??(floes[n]=stage.sprite(textures[3+variant],0,.43));
+      tile.visible=n<count&&focus<.995;
+      if(!tile.visible)continue;
+      tile.texture=textures[3+variant];
+      tile.width=(seam(i)-seam(i-1)-8)/unit;
+      tile.height=(102+14*Math.cos(i*1.41))/unit;
+      tile.position.set((seam(i-1)+4+dx(i,time)-scroll)/unit,(deck(i,time)-top)/unit);
+      tile.tint=tint;tile.alpha=1-focus;
+    }
+  }
   let time=0, layer;
   const visible=new Map();
   // Centre-to-centre distances match the journey stops. Blend across the
@@ -87,13 +103,13 @@ export function createIceSea(stage){
     }
   }
   return {
-    mount(host){layer=document.createElement('div');layer.className='T';host.append(layer);},
+    mount(host){if(gpu)return;layer=document.createElement('div');layer.className='T';host.append(layer);},
     x:x=>x+sample(x,dx), y:x=>sample(x,deck),
     step(x){
       const i=indexAt(x), gap=Math.min(Math.abs(x-seam(i)),Math.abs(x-seam(i-1)));
       return 13*ease(1-gap/28);
     },
-    draw(t,scroll,unit,w,h,shore,focus){
+    draw(t,scroll,unit,w,h,shore,focus,top=0,tint=0xffffff){
       time=t;
       for(const [i,parts] of bergs.entries()){
         const size=Math.max(h*.30,w*.24)*[.73,1.10,1.38][i];
@@ -122,10 +138,11 @@ export function createIceSea(stage){
           reflection.position.copyFrom(part.position);
           reflection.scale.set(part.scale.x,-part.scale.y*.38);reflection.rotation=-part.rotation;
           reflection.alpha=.19;reflection.tint=0x9dc7d4;
+          part.tint=tint;
           part.alpha=(.82+i*.073)*(1-.16*focus);
         }
       }
-      drawFloes(scroll,unit,w);
+      if(gpu)gpuFloes(scroll,unit,w,top,focus,tint);else drawFloes(scroll,unit,w);
     }
   };
 }

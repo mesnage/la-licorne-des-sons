@@ -50,7 +50,7 @@ export function paintCrossings(route,{el,ground,front,groundY,habitat}){
     const curve=(off,x0=-h,x1=h,step=12)=>{const pts=[];for(let x=x0;x<x1;x+=step)pts.push([x,y(x)+off]);pts.push([x1,y(x1)+off]);return pts;};
     const d=pts=>pts.map(([x,yy],i)=>`${i?'L':'M'}${r(x)} ${r(yy)}`).join('');
     const band=(o1,o2,x0=-h,x1=h)=>d(curve(o1,x0,x1))+d(curve(o2,x0,x1).reverse()).replace('M','L')+'Z';
-    if(c.kind!=='cloud'){
+    if(c.kind!=='cloud'&&habitat!=='peluches'){
       // a stream wide enough to deserve its crossing, with banks, current lines and things growing in it
       const k=h/(c.kind==='steps'?78:92),X=x=>r((x-82)*k),river=`M${X(35)} ${base-290}Q${X(85)} ${base-70} ${X(32)} ${base+25}Q${X(-16)} ${base+160} ${X(88)} 1300L${X(204)} 1300Q${X(89)} ${base+140} ${X(131)} ${base+25}Q${X(181)} ${base-80} ${X(45)} ${base-290}Z`;
       fill(g,river,T.bank,{stroke:T.bank,'stroke-width':13,'stroke-linejoin':'round',opacity:.55});
@@ -73,8 +73,10 @@ export function paintCrossings(route,{el,ground,front,groundY,habitat}){
       const plush=habitat==='peluches',light=plush?'#fbe3ea':icy?'#f4fbfc':habitat==='moon'?'#dad8f2':habitat==='desert'?'#f0dcb6':'#e4dfcc',side=plush?'#ecb9c6':icy?'#b5d6e4':habitat==='moon'?'#8f8bc4':habitat==='desert'?'#c7a574':'#aaa791',rim=plush?'#d99fb0':icy?'#8fb9cf':habitat==='moon'?'#6f6aa8':habitat==='desert'?'#a8875a':'#8c8a75';
       for(let i=0;i<=4;i++){const x=-h+i*h/2,yy=y(x)+10,rr=45+(i%2?4:-2),ry=25;
         // ripples, then a thick stone: dark side, pale flat top, moss or snow, and a highlight
-        line(g,`M${r(x-rr-16)} ${r(yy+24)}a${r(rr+16)} 13 0 0 0 ${r(2*rr+32)} 0`,T.foam,2.4,{opacity:.8});
-        line(g,`M${r(x-rr-4)} ${r(yy+40)}q${r(rr*.5)} 9 ${r(rr)} 6`,T.foam,2,{opacity:.55});
+        if(!plush){
+          line(g,`M${r(x-rr-16)} ${r(yy+24)}a${r(rr+16)} 13 0 0 0 ${r(2*rr+32)} 0`,T.foam,2.4,{opacity:.8});
+          line(g,`M${r(x-rr-4)} ${r(yy+40)}q${r(rr*.5)} 9 ${r(rr)} 6`,T.foam,2,{opacity:.55});
+        }
         fill(g,`M${r(x-rr)} ${r(yy)}Q${r(x-rr-3)} ${r(yy+25)} ${r(x-rr*.62)} ${r(yy+34)}Q${r(x)} ${r(yy+44)} ${r(x+rr*.62)} ${r(yy+34)}Q${r(x+rr+3)} ${r(yy+25)} ${r(x+rr)} ${r(yy)}Z`,side,{stroke:rim,'stroke-width':2,'stroke-linejoin':'round'});
         for(const dx of [-.5,.05,.5])line(g,`M${r(x+rr*dx)} ${r(yy+ry-3)}q2 7 -1 12`,rim,1.6,{opacity:.5});
         oval(g,x,yy,rr,ry,light,{stroke:rim,'stroke-width':2});

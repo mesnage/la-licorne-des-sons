@@ -8,3 +8,6 @@ __pycache__/
 # Local ElevenLabs credentials
 .env.local
 tools/voice/previews/
+
+# modèles et planches intermédiaires de tools/pixi-valley/build_layers.py
+tools/pixi-valley/work/

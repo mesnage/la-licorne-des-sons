@@ -18,6 +18,12 @@ pages, the standalone « La lettre cachée » page and the Paillette stories wer
   migrations, backups), `voice.js` / `voicecheck.js` (recorded clips only, voice guard), `offline.js`, `support.js`.
 - `js/meadow/` — the painted world, drawn in `scene.html` (an iframe; `world.js` swaps scenes, `crossroads.js` the
   doors, `door-signs.js` the answer signs, `fauna.js`, `route.js`, `scenery.js`, `habitats.js`, eleven worlds).
+- `js/pixi-valley/` — the dinosaur valley drawn in PixiJS 8 (depth planes cut from the panorama by
+  `tools/pixi-valley/build_layers.py`, clearing with its trail, painted plants, a herd of Pixi rigs, light pass).
+  `game.js` is the game's "prehistoric" world (called by `js/pixi-worlds/world.js`, which keeps the old panorama as
+  its fallback; the scene keeps Paillette, Momo, lanterns and doors; `landscape.road` / `landscape.herd` are the hooks
+  in `js/meadow/preview.js`). `world.js` + `pixi-valley.html` are the standalone promenade. No voice. Notes:
+  `docs/pixi-valley.md`.
 - `js/audio.js` + `audio-cache.js` (Web Audio player), `js/reward-store.js` (family wheel « roue des cadeaux »: ten
   equal segments, `SEGMENTS` = 5 coin, 2 chocolate, 2 candies, 1 TV), `js/learning/tracker.js` (parents' tracker
   `licorne.suivi.v1`, shared by the family on the device), `js/illustrations.js`. CSS: `css/parcours*.css`, `css/scene.css`.

@@ -10,7 +10,7 @@ import { reactionFor } from './gags.js?v=monde-21';
 const NS='http://www.w3.org/2000/svg';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>v*v*(3-2*v),r1=n=>Math.round(n*10)/10;
 
-export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,shade='#2f4636',reduced=false,R=(a,b)=>a+Math.random()*(b-a),speck=()=>'none',shadeHex=h=>h}){
+export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,paintHouse=null,shade='#2f4636',reduced=false,R=(a,b)=>a+Math.random()*(b-a),speck=()=>'none',shadeHex=h=>h}){
   const style=STYLE[habitat]??'stone',crown=CROWN[style],spread=SPREAD[style];
   const el=(tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.append(n);return n;};
   const root=document.createElement('div');root.id='fork';root.setAttribute('aria-hidden','true');
@@ -143,7 +143,7 @@ export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,shade='#2
     E(g,0,3,Math.min(sw,hw*1.5),dh*.05,speck(shade,4),{opacity:.8});
     const glow=el('g',{opacity:0},g);
     E(glow,0,-dh*.55,dw*.95,dh*.75,'#fff3b8',{opacity:.5});E(glow,0,-dh*.55,dw*.7,dh*.6,'#fff9dc',{opacity:.6});
-    house(g,dw,dh,k,i,sw);
+    if(paintHouse)paintHouse({el,g,dw,dh});else house(g,dw,dh,k,i,sw);
     // door frame
     if(FRAME[style])el('path',{d:arch(hw,dh),fill:FRAME[style],stroke:shadeHex(FRAME[style],.72),'stroke-width':1.8,'stroke-linejoin':'round'},g);else P(g,arch(hw,dh),W.stone);
     const fr=hw*.82,frH=dh-hw*.18;

@@ -1,0 +1,42 @@
+@font-face{font-family:Fredoka;src:url(../assets/fonts/fredoka-latin.woff2)}
+:root{color-scheme:dark;font:500 16px Fredoka,system-ui,sans-serif;color:#fff4d5;background:#3a2c4a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;overscroll-behavior:none}
+main{position:absolute;inset:0;overflow:hidden;background:#6a5578 url(../assets/pixi-worlds/prehistoric-panorama.webp) 58% 50%/cover;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.valley-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+main.ready .valley-canvas{opacity:1}
+#shade{position:absolute;inset:0;background:#1c1428;opacity:0;pointer-events:none;transition:opacity .8s ease}
+main.dark #shade{opacity:1}
+header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none;transition:opacity .7s ease,transform .7s ease}
+header{top:0;padding:max(17px,env(safe-area-inset-top)) 4vw 46px;background:linear-gradient(#2a1d3aa6,transparent)}
+header a{color:inherit;text-decoration:none;font:italic 600 clamp(17px,2vw,26px) Georgia,serif;text-shadow:0 1px 5px #2a1d3a}
+header a,button{pointer-events:auto}
+footer{bottom:0;align-items:end;padding:62px 5vw max(28px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#231a35d9)}
+footer p{margin:0 0 .45em;font-size:clamp(13px,1.2vw,17px);letter-spacing:.08em}
+h1{font:500 clamp(30px,4.7vw,70px)/1.07 Georgia,'Times New Roman',serif;color:#fff4d7;margin:0;text-wrap:balance;transition:opacity .5s ease,transform .5s ease}
+h1.turn{opacity:0;transform:translateY(10px)}
+button{font:inherit;border:0;border-radius:32px;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#still{padding:9px 18px;border:1px solid #fff6cf8c;background:#3a2a4a9c;color:#fff6dd}
+#walk{color:#3b2a3c;background:#f9e6ae;padding:12px 24px;box-shadow:0 3px 0 #94704a;font-size:clamp(16px,1.6vw,21px);white-space:nowrap;transition:opacity .4s ease,transform .2s ease}
+#walk:active{transform:translateY(2px);box-shadow:0 1px 0 #94704a}
+#walk span{padding-left:12px}
+button:disabled{opacity:.6;cursor:default}
+#trail{display:flex;gap:7px;margin-top:16px}
+#trail i{width:26px;height:4px;border-radius:3px;background:#fff3cb55;transition:background .6s ease}
+#trail i:first-child,#trail i.lit{background:#f9d782}
+/* While Paillette walks the frame narrows like a storybook plate and the words step aside. */
+#bars i{position:absolute;left:0;right:0;height:9vh;background:#1c1428;transition:transform .9s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+#bars i:first-child{top:0;transform:translateY(-101%)}
+#bars i:last-child{bottom:0;transform:translateY(101%)}
+main.travel #bars i{transform:none}
+main.travel header,main.travel footer{opacity:0}
+main.travel footer{transform:translateY(14px)}
+main.opening header,main.opening footer{opacity:0}
+#status{position:absolute;top:44%;left:50%;transform:translateX(-50%);margin:0;background:#3a2a4aee;color:#fff3ce;padding:12px 20px;border-radius:24px;text-align:center;transition:opacity .6s ease}
+main.ready #status:not(.fallback){opacity:0;pointer-events:none}
+#status.fallback{top:65px;font-size:13px;padding:6px 12px;pointer-events:none}
+@media(max-width:600px){footer{align-items:flex-start;flex-direction:column;gap:18px;padding:60px 6vw max(24px,env(safe-area-inset-bottom))}#trail{margin-top:11px}}
+@media(max-height:460px){footer{padding-top:18px;padding-bottom:12px}h1{font-size:29px}#trail{margin-top:7px}header{padding-top:8px}#bars i{height:6vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
