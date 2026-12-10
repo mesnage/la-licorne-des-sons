@@ -1,10 +1,8 @@
-// Floor depth is measured from the skirting board (0) to the camera (1).
-// At these contact lines the floor shader and sprite roots use identical projections.
-export const roomDepth=Object.freeze({
-  wall:.105,rail:.36,rug:1,front:1.24,
-  wallLine:.025,railLine:.135,rugLine:.25,frontLine:.965
+// Fixed coordinates on the dollhouse set, in the walking rig's world units.
+// The camera trucks parallel to the back wall. Painted perspective supplies
+// depth; everything resting in the room receives the same camera translation.
+export const roomLayout=Object.freeze({
+  skirting:292,rail:361,runnerBack:415,runnerFront:612,panelWidth:1710,panelOffset:515
 });
-export function floorY(shore,h,line){return h*(shore+(1-shore)*line);}
-export function projectedX(station,depth,scroll,unit,w){
-  return w*.5+(station-(scroll+w*unit*.5)*depth)/unit;
-}
+export const screenX=(x,{scroll,unit})=>(x-scroll)/unit;
+export const screenY=(y,{top,unit})=>(y-top)/unit;

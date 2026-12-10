@@ -1,83 +1,85 @@
-import {roomDepth as D,floorY,projectedX} from './layout.js';
-import {woodenRailway} from './train.js';
 import {createPaintedStage} from '../pixi-stage.js';
-import {paintedFraming} from '../pixi-worlds/camera.js';
-import {createTrail} from '../pixi-kingdom/trail.js';
-import {room,ribbon} from './paint.js';
+import {roomLayout,screenX,screenY} from './layout.js';
+import {woodenRailway} from './train.js';
+import {room} from './paint.js';
 import {friends,cast,route} from './friends.js';
-import {furnishings,feltMobile} from './nursery.js';
-const clamp=x=>Math.max(0,Math.min(1,x)),wrap=x=>x-Math.floor(x);
+import {furnishings,hangingMobiles} from './nursery.js';
+
+const clamp=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>{const n=clamp(x);return n*n*(3-2*n);};
 
 export async function createPlush(view,reduced,{dress,lightCast}){
- const frame=new Float32Array(4),names=['nursery','shelf','tent','chest','basket','horse','books',...cast.map(a=>a[0]),'sleeping','picture','engine','wagon','coach'];
- const stage=await createPaintedStage(view,names.map(n=>'assets/pixi-plush/'+n+'.webp'),room,{uRoom:{value:frame,type:'vec4<f32>'}});
- let trail;
- try{
-   const pictures=Array.from({length:3},()=>stage.sprite(stage.textures[12],.5,.5));
-   const furniture=stage.textures.slice(0,6),back=furnishings(stage,furniture,false);
-   const canopy=stage.sprite(furniture[1],.5,1);
-   const glow=stage.brush(64,64,c=>{
-     const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fffae5');g.addColorStop(.12,'#fff2bfed');
-     g.addColorStop(.45,'#ffd18261');g.addColorStop(1,'#ffbd6500');c.fillStyle=g;c.fillRect(0,0,64,64);
-   });
-   const lamplights=Array.from({length:6},()=>stage.sprite(glow,.5,.5));
-   const train=woodenRailway(stage,stage.textures.slice(13,16));
-   trail=createTrail(stage,route,ribbon);
-   let time=0,flash=0,focus=0,grade,last='',destroyed=false;
-   const signal=()=>{flash=1;};
-   const toys=friends(stage,stage.textures.slice(6,11),stage.textures[11],reduced,signal);
-   const front=furnishings(stage,furniture,true),mobile=feltMobile(stage);
-   const lint=Array.from({length:reduced?0:24},()=>stage.sprite(glow,.5,.5));
-   const lamp=stage.sprite(glow,.5,.5);
-   function draw({dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
-     if(destroyed)return;
-     const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),motionDt=dt;
-     if(reduced){const pose=[w,h,scroll,unit,top,hero.x,question,flash].join('/');if(last===pose&&!flash)return;last=pose;dt=0;}
-     time+=dt;flash=Math.max(0,flash-motionDt*.37);
-     focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-dt*6)):Number(question);
-     const stops=Math.max(0,(hero.x-320)/640);
-     const day=stops>0&&stops%10<.00001?1:(stops%10)/10,night=smooth((day-.55)/.45);
-     const hx=horn?.x??w*.42,hy=horn?.y??h*.46,shore=paintedFraming(scroll,unit,top,w,h).shore-.085;
-     frame.set([shore,hx/w,hy/h,flash]);stage.camera.set([scroll,unit,top,1]);stage.weather.set([time,day,flash,focus]);
-     const shade=night*(1-.48*focus),rgb=[1-.46*shade,1-.42*shade,1-.18*shade];
-     const tint=(Math.round(rgb[0]*255)<<16)|(Math.round(rgb[1]*255)<<8)|Math.round(rgb[2]*255);
-     grade?.(.075+.63*shade);trail.draw(scroll,top,unit,w,h,rgb,focus);
-     const scene={scroll,unit,w,h,shore,focus,tint,time,night,flash};
-     // Frames share the window wall's projection and pass behind the furniture.
-     const wallCenter=(scroll+w*unit*.5)*D.wall,repeat=Math.floor(wallCenter/1420);
-     for(const [i,p] of pictures.entries()){
-       p.height=h*.158;p.width=p.height*p.texture.width/p.texture.height;
-       p.position.set(w*.5+((repeat+i-1)*1420+370-wallCenter)/unit,h*.17);
-       p.tint=tint;p.alpha=.98;
-     }
-     back(scene);train(scene);
-     const end=320+6400*Math.max(1,Math.ceil(stops/10));
-     canopy.height=Math.min(h*.50,w*.70);canopy.width=canopy.height*canopy.texture.width/canopy.texture.height;
-     const tentLine=.075,tentDepth=D.wall+(D.rail-D.wall)*smooth((tentLine-D.wallLine)/(D.railLine-D.wallLine));
-     canopy.position.set(projectedX(end*tentDepth+w*unit*.29,tentDepth,scroll,unit,w),floorY(shore,h,tentLine));
-     canopy.tint=tint;canopy.alpha=1-focus;
-     for(const [i,s] of lamplights.entries()){
-       const v=i/5,level=i%3,x=(i<3?-1:1)*[.198,.138,.119][level];
-       s.position.set(canopy.x+canopy.width*x,canopy.y-canopy.height*(.346+level*.097));
-       const pulse=Math.max(0,1-Math.abs((1-flash)*1.6-v)*4.)*Number(flash>0);
-       s.width=s.height=Math.min(w*.09,h*.10)*(.38+.55*pulse);
-       s.alpha=(night*.72+pulse*.54)*(1-focus);
-     }
-     toys.draw({time,dt,motionDt,hero,scroll,unit,top,w,h,focus,tint,tent:{x:canopy.x+.13*canopy.width,y:canopy.y+4/unit,arrival:day}});
-     front(scene);mobile(scene);
-     for(const [i,s] of lint.entries()){
-       const z=.24+(i%6)*.11,a=time*.58+i*2.39;
-       s.position.set(w*wrap(i*.618+time*.009*z-scroll*z/(w*unit)),h*(.18+wrap(i*.413)*.57)+Math.sin(a)*8/unit);
-       s.scale.set((.039+.059*z)/unit);s.alpha=(.20+.14*Math.sin(a))*(1-focus);
-     }
-     lamp.position.set(hx,hy);lamp.scale.set((.9+night*1.55)/unit);lamp.alpha=night*.55*(1-focus);
-     stage.render(w,h);
-   }
-   draw({});
-   return {draw,herd:toys.herd,road:'gpu',ownsArrivalLight:true,
-     dressFork(parts){dress(parts);parts.paths.setAttribute('opacity','0');parts.deco.setAttribute('display','none');},
-     lightCast(...args){grade=lightCast(...args);},cheer:signal,
-     destroy(){if(destroyed)return;destroyed=true;stage.destroy();trail.destroy();}};
- }catch(error){stage.destroy();trail?.destroy();throw error;}
+  const names=['window-seat','puppet-theatre','wool-runner','tent','chest','basket','horse','books','felt-mobile','quilt-box',
+    ...cast.map(a=>a[0]),'sleeping','engine','wagon','coach'];
+  const stage=await createPaintedStage(view,names.map(n=>'assets/pixi-plush/'+n+'.webp'),room,{},
+    {maxDensity:2,maxEdge:2560,textureUniforms:['uTheatre','uWool']});
+  try{
+    const art=Object.fromEntries(names.slice(1).map((name,i)=>[name,stage.textures[i]]));
+    const tent=stage.sprite(art.tent,.5,1);
+    const glow=stage.brush(64,64,c=>{
+      const g=c.createRadialGradient(32,32,0,32,32,32);
+      g.addColorStop(0,'#fffae5');g.addColorStop(.12,'#fff2bfed');g.addColorStop(.45,'#ffd18261');g.addColorStop(1,'#ffbd6500');
+      c.fillStyle=g;c.fillRect(0,0,64,64);
+    });
+    const stars=Array.from({length:6},()=>stage.sprite(glow,.5,.5));
+    const mobiles=hangingMobiles(stage,art['felt-mobile']);
+    const train=woodenRailway(stage,[art.engine,art.wagon,art.coach]);
+    let time=0,flash=0,focus=0,grade,last='',doorFloor=.5;
+    const signal=()=>{flash=1;};
+    const toys=friends(stage,cast.map(([name])=>art[name]),art.sleeping,reduced,signal);
+    const props=furnishings(stage,art);
+    const lint=Array.from({length:reduced?0:26},()=>stage.sprite(glow,.5,.5));
+    const lamp=stage.sprite(glow,.5,.5);
+    function draw({dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
+      if(stage.destroyed)return;
+      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),motionDt=dt;
+      if(reduced){const pose=[w,h,scroll,unit,top,hero.x,question,flash].join('/');if(last===pose&&!flash)return;last=pose;dt=0;}
+      time+=dt;flash=Math.max(0,flash-motionDt*.37);
+      focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-dt*9)):Number(question);
+      const stops=Math.max(0,(hero.x-320)/640);
+      const day=stops>0&&stops%10<.00001?1:(stops%10)/10,night=smooth((day-.55)/.45);
+      // The reverse view tilts down to place the answer doors on the runner.
+      const cameraTop=top+focus*(500-doorFloor*h*unit-top);
+      stage.camera.set([scroll,unit,cameraTop,1]);stage.weather.set([time,day,flash,focus]);
+      const shade=night*(1-.38*focus),rgb=[1-.48*shade,1-.42*shade,1-.25*shade];
+      const tint=(Math.round(rgb[0]*255)<<16)|(Math.round(rgb[1]*255)<<8)|Math.round(rgb[2]*255);
+      grade?.(.075+.63*shade);
+      const scene={scroll,unit,w,h,top:cameraTop,time,dt,hero,night,focus,tint,reduced};
+      const end=320+6400*Math.max(1,Math.ceil(stops/10));
+      tent.height=190/unit;tent.width=tent.height*art.tent.width/art.tent.height;
+      tent.position.set(screenX(end+126,scene),screenY(roomLayout.rail-18,scene));
+      tent.tint=tint;tent.alpha=1-focus;
+      for(const [i,s] of stars.entries()){
+        const level=i%3,x=(i<3?-1:1)*[.198,.138,.119][level];
+        s.position.set(tent.x+tent.width*x,tent.y-tent.height*(.346+level*.097));
+        const pulse=Math.max(0,1-Math.abs((1-flash)*1.6-i/5)*4.)*Number(flash>0);
+        s.width=s.height=(18+18*pulse)/unit;s.alpha=(night*.72+pulse*.54)*(1-focus);
+      }
+      mobiles(scene);
+      train(scene);
+      toys.draw({...scene,motionDt,tent:{x:tent.x+.13*tent.width,y:tent.y+7/unit,arrival:day}});
+      props(scene);
+      const bayWidth=roomLayout.panelWidth,period=bayWidth*2;
+      const bay=(.50*bayWidth-roomLayout.panelOffset)+period*Math.round((scroll+w*unit*.5-(.50*bayWidth-roomLayout.panelOffset))/period);
+      for(const [i,s] of lint.entries()){
+        const phase=time*(.34+.09*(i%3))+i*2.39;
+        const y=188+((i*71+time*2.8)%372);
+        const x=bay+(y-290)*.43+Math.sin(phase)*17+(i*.618%1-.5)*239;
+        s.position.set(screenX(x,scene),screenY(y,scene));s.width=s.height=(3+(i%4)*.7)/unit;
+        s.alpha=(.15+.22*(.5+.5*Math.sin(phase)))*(1-focus)*(.95-.58*night);
+      }
+      lamp.position.set(horn?.x??0,horn?.y??0);lamp.scale.set((.8+night*.9)/unit);lamp.alpha=horn?night*.46*(1-focus):0;
+      stage.render(w,h);
+    }
+    draw({});
+    return {draw,route,herd:toys.herd,road:'gpu',ownsArrivalLight:true,
+      paintHouse({el,g,dw,dh}){
+        el('rect',{x:-dw*.53,y:-dh*1.10,width:dw*1.06,height:dh*1.10,fill:'#765849'},g);
+        el('image',{href:'assets/pixi-plush/theatre-door.webp',x:-dw*.64,y:-dh*1.26,
+          width:dw*1.28,height:dh*1.285,preserveAspectRatio:'none'},g);
+      },
+      dressFork(parts){dress(parts);parts.paths.setAttribute('opacity','0');parts.deco.setAttribute('display','none');
+        doorFloor=Math.min(...parts.doors.map(d=>d.y))/Math.max(1,parts.layout.h);last='';},
+      lightCast(...args){grade=lightCast(...args);},cheer:signal,destroy:stage.destroy};
+  }catch(error){stage.destroy();throw error;}
 }

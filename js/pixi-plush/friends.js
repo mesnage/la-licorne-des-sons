@@ -1,7 +1,7 @@
 import {MeshPlane} from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
 import {createRoute} from '../meadow/route.js';
 import {paintedGround} from '../pixi-worlds/route.js';
-export const route=createRoute('peluches',paintedGround);
+export const route=createRoute('peluches',paintedGround,{total:0});
 export const cast=[
  ['cocoa','teddy-cocoa',90,840],['rose','teddy-rose',79,1720],['bunny','plush-bunny',73,1180],
  ['panda','teddy-panda',86,2340],['honey','teddy-honey',80,0]

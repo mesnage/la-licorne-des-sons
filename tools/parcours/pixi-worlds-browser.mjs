@@ -99,6 +99,46 @@ function travelsOnPaint(){
   return true;
 }
 
+async function checkPlushRoom(page){
+  const result=await page.evaluate(async()=>{
+    const {createPlush}=await import('./js/pixi-plush/game.js');
+    const {roomLayout}=await import('./js/pixi-plush/layout.js');
+    const width=840,height=680,shift=64;
+    const host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-2000px;top:0;width:840px;height:680px';
+    document.body.append(host);
+    const room=await createPlush(host,false,{});
+    try{
+      const capture=document.createElement('canvas');capture.width=width;capture.height=height;
+      const ctx=capture.getContext('2d',{willReadFrequently:true});
+      const read=()=>{
+        ctx.drawImage(host.querySelector('canvas'),0,0,width,height);
+        return ctx.getImageData(0,0,width,height).data;
+      };
+      const pose={unit:1,top:0,scroll:0,dt:0,hero:{x:320,moving:false}};
+      room.draw(pose);const first=read();
+      pose.scroll=shift;room.draw(pose);const truck=read();
+      function difference(a,b,offset,x0,x1,y0,y1){
+        let sum=0,count=0;
+        for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){
+          const index=(y*width+x)*4;
+          for(let c=0;c<3;c++)sum+=Math.abs(a[index+offset*4+c]-b[index+c]);
+          count+=3;
+        }
+        return sum/count;
+      }
+      const rows=[126,roomLayout.skirting-3,roomLayout.rail,503,645];
+      const drift=rows.map(y=>difference(first,truck,shift,8,width-shift-8,y,y+8));
+      pose.dt=1/12;
+      for(let i=0;i<18;i++)room.draw(pose);
+      const moving=read();
+      return {drift,train:difference(truck,moving,0,122,525,roomLayout.rail-51,roomLayout.rail)};
+    }finally{room.destroy();host.remove();}
+  });
+  assert.ok(result.drift.every(d=>d<1.6),'the painted wall, baseboard, railway, rug and furniture register during a camera truck');
+  assert.ok(result.train>2,'the wooden train moves on the rail while the camera is parked');
+}
+
 async function checkEveryWorld(){
   const page=await browser.newPage({viewport:{width:1024,height:666}});
   try{
@@ -119,6 +159,7 @@ async function checkEveryWorld(){
         assert.match(String(await page.evaluate(()=>window.meadowScene.pokeTargets().animal?.species)),habitat==='meadow'?/rabbit|hedgehog|roe-deer|bee|butterfly/:habitat==='clouds'?/swallow|swift|crane|albatross|eagle/:habitat==='peluches'?/teddy-|plush-bunny/:habitat==='desert'?/fennec|camel|tortoise|meerkat|jerboa/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='forest'?/scarlet-macaw|blue-and-yellow-macaw/:habitat==='moon'?/moon-|star-fox|comet-owl/:habitat==='fairy'?/unicorn|pegasus|dragon|phoenix|jackalope/:habitat==='ice'?/penguin|fox|bear|walrus|owl/:/saurus|triceratops|parasaurolophus/,'the wildlife has tap targets');
       }
       else assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
+      if(habitat==='peluches')await checkPlushRoom(page);
       if(habitat==='beach'){
         const soles=page.locator('[data-surf-contact]');
         assert.equal(await soles.count(),4,'the four hooves sample the tidal wash');

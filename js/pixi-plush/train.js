@@ -1,5 +1,5 @@
 import {Container,Sprite} from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
-import {roomDepth as D,floorY} from './layout.js';
+import {roomLayout,screenX,screenY} from './layout.js';
 
 export function woodenRailway(stage,textures){
   const root=new Container();stage.add(root);
@@ -17,6 +17,11 @@ export function woodenRailway(stage,textures){
   const dowel=stage.brush(20,6,c=>{c.fillStyle='#774b38';c.fillRect(0,0,20,6);c.fillStyle='#e0b27a';c.fillRect(0,0,20,2);});
   const cotton=stage.brush(48,40,c=>{const g=c.createRadialGradient(24,20,0,24,20,22);g.addColorStop(0,'#fff2dcce');g.addColorStop(.51,'#f2dfc5a5');g.addColorStop(1,'#eee0d300');c.fillStyle=g;c.fillRect(0,0,48,40);});
   const shade=stage.brush(120,20,c=>{c.scale(1,1/6);const g=c.createRadialGradient(60,60,0,60,60,60);g.addColorStop(0,'#543447a8');g.addColorStop(1,'#54344700');c.fillStyle=g;c.fillRect(0,0,120,120);});
+  const headlight=sprite(stage.brush(180,42,c=>{
+    c.scale(1,.24);const g=c.createRadialGradient(84,84,0,84,84,82);
+    g.addColorStop(0,'#ffdea2a8');g.addColorStop(.52,'#f8be673a');g.addColorStop(1,'#e7a44d00');
+    c.fillStyle=g;c.fillRect(0,0,180,180);
+  }));
   const cars=textures.map((texture,i)=>{
     const width=[96,79,85][i],r=i===0?10:8,shadow=sprite(shade),link=sprite(dowel);
     const wheels=Array.from({length:i===0?3:2},()=>sprite(disc));
@@ -28,14 +33,23 @@ export function woodenRailway(stage,textures){
     const g=c.createRadialGradient(26,26,0,26,26,26);g.addColorStop(0,'#fffada');g.addColorStop(.21,'#ffe7a4d9');g.addColorStop(.62,'#ffc47140');g.addColorStop(1,'#ffb75600');c.fillStyle=g;c.fillRect(0,0,52,52);
   }));
   const puffs=Array.from({length:6},()=>sprite(cotton));
-  return ({time,scroll,unit,w,h,shore,focus,tint,night} )=>{
-    // Wheel rotation is relative to the track, so the camera cannot spin a stopped wheel.
-    const magnification=Math.min(1.30/unit,h/398,w/335);
-    const distance=time*65,span=w/magnification+570;
-    const phase=distance-(scroll+w*unit*.5)*D.rail/(unit*magnification)+w*.87/magnification+83;
-    const engineX=(((phase%span)+span)%span-70)*magnification;
-    const baseline=floorY(shore,h,D.railLine);
-    root.position.set(engineX,baseline);root.scale.set(magnification);root.alpha=1-.60*focus;
+  // The train works a short push-pull service alongside the walking route.
+  // Its axle angle integrates signed travel on the rails, including reversals.
+  let engineWorld=NaN,lastHero=NaN,velocity=0,distance=0;
+  const scale=1.02;
+  return scene=>{
+    const {time,dt,unit,hero,reduced,focus,tint,night}=scene;
+    const goal=hero.x+125+(reduced?0:142*Math.sin(time*.30));
+    if(!Number.isFinite(engineWorld)||Math.abs(hero.x-lastHero)>400||reduced){
+      engineWorld=goal;velocity=0;
+    }else{
+      const demand=Math.max(-325,Math.min(325,(goal-engineWorld)*2.1));
+      velocity+=(demand-velocity)*(1-Math.exp(-dt*3.1));
+      const travel=velocity*dt;engineWorld+=travel;distance+=travel/scale;
+    }
+    lastHero=hero.x;
+    root.position.set(screenX(engineWorld,scene),screenY(roomLayout.rail,scene));
+    root.scale.set(scale/unit);root.alpha=1-.76*focus;
     let x=0;
     for(const [i,car] of cars.entries()){
       const {width,r,body,shadow,link,wheels}=car;
@@ -50,11 +64,13 @@ export function woodenRailway(stage,textures){
     rod.position.set(engine.r*.42*Math.cos(spin),-engine.r+engine.r*.42*Math.sin(spin));
     rod.width=engine.width*.65;rod.height=2.9;rod.tint=tint;
     lens.position.set(engine.width*.468,-engine.r-engine.body.height*.42);
+    headlight.position.set(engine.width*.99,-1);headlight.width=128;headlight.height=17;
+    headlight.alpha=night*(1-focus*.65);
     lens.scale.set(.32+night*.53);lens.alpha=.15+.75*night;
     for(const [i,p] of puffs.entries()){
       const age=(time*.65+i/puffs.length)%1;
       p.position.set(engine.width*.30-age*47,-engine.body.height-engine.r-age*22);
-      p.scale.set(.09+.33*age);p.alpha=(1-age)*Math.sin(Math.PI*age)*(.65-.20*night);
+      p.scale.set(.09+.33*age);p.alpha=reduced?0:(1-age)*Math.sin(Math.PI*age)*(.28+.40*Math.min(1,Math.abs(velocity)/85))*(1-night*.26);
     }
   };
 }

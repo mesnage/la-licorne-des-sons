@@ -32,7 +32,7 @@ Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http:/
 | La vallée des dinosaures | Quatre plans de profondeur, clairière en perspective, troupeau animé, une journée de l’aube à la nuit des lucioles |
 | Le désert des cactus | Frémissement de chaleur et rafales de sable |
 | Le royaume des licornes | Allée de pierre, ruisseaux, cascades irriguant le lac, pétales et papillons |
-| Le monde des peluches | Tapis cousu, coussins et lueur de fenêtre |
+| [Le monde des peluches](docs/pixi-plush.md) | Chambre de jeux peinte, tapis brodé, petit train en bois et théâtre de marionnettes |
 
 Les onze mondes ont un panorama illustré et une route dessinée à partir du même relief que les pas de Paillette et de Momo. Les nuages, les paysages et le premier plan défilent à des vitesses différentes. Les animations restent locales pour que l’horizon et les portes restent stables. Le jeu utilise le décor habituel quand WebGL est indisponible ou que l’appareil est hors ligne. [Comparer avec les décors d’origine](http://localhost:8080/index.html?classic).
 
