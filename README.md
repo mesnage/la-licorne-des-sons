@@ -24,7 +24,7 @@ Sur la branche `pixijs-engine`, lancer `npm run dev` puis ouvrir [le jeu](http:/
 | --- | --- |
 | La prairie peinte | Herbes en mouvement, graines dans le vent et lumière dorée sur le lac |
 | La forêt des lucioles | Rayons entre les arbres, brume et lucioles qui approchent de Paillette |
-| La jungle des cascades | Cascades et reflets, feuillages en profondeur, morphos et pollen |
+| [La jungle des cascades](docs/pixi-jungle.md) | Ponts de corde entre les îlots, cascades étagées et dauphins dans la lumière de la canopée |
 | [La plage des coquillages](docs/pixi-shell-beach.md) | Vagues aux sabots de Paillette, récifs de granit et écume au clair de lune |
 | Le pays des glaces | Flocons, scintillements sur la glace et voile d’aurore |
 | Le voyage dans les nuages | Brumes en couches et voiles qui dérivent autour du pont arc-en-ciel |

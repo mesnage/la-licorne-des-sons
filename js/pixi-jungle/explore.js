@@ -1,7 +1,7 @@
 // The same scene and journey contract used by the reading game, without creating a saved round.
 const stops = [
-  ['La clairière du matin', 'Vers la rivière'],
-  ['Le gué des papillons', 'Suivre Momo'],
+  ['Les îlots du matin', 'Traverser le pont'],
+  ['Le lac des dauphins', 'Suivre Momo'],
   ['La dernière lumière', 'Recommencer']
 ];
 const frame = document.getElementById('jungle');

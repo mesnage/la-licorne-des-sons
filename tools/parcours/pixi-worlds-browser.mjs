@@ -153,13 +153,31 @@ async function checkEveryWorld(){
       await page.waitForFunction(()=>window.meadowScene.clock()>1);
       // The valley and polar strait both draw their walking surfaces in Pixi.
       const gpuRoad=state.road==='gpu';
-      assert.equal(gpuRoad,['meadow','clouds','peluches','desert','forest','beach','prehistoric','moon','ice','fairy'].includes(habitat),habitat+' · road renderer');
+      assert.equal(gpuRoad,['meadow','clouds','peluches','desert','forest','jungle','beach','prehistoric','moon','ice','fairy'].includes(habitat),habitat+' · road renderer');
       if(gpuRoad){
         assert.equal(await page.evaluate(()=>document.querySelectorAll('[data-painted-road] .T canvas').length),0,habitat+' · no baked road');
-        assert.match(String(await page.evaluate(()=>window.meadowScene.pokeTargets().animal?.species)),habitat==='meadow'?/rabbit|hedgehog|roe-deer|bee|butterfly/:habitat==='clouds'?/swallow|swift|crane|albatross|eagle/:habitat==='peluches'?/teddy-|plush-bunny/:habitat==='desert'?/fennec|camel|tortoise|meerkat|jerboa/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='forest'?/scarlet-macaw|blue-and-yellow-macaw/:habitat==='moon'?/moon-|star-fox|comet-owl/:habitat==='fairy'?/unicorn|pegasus|dragon|phoenix|jackalope/:habitat==='ice'?/penguin|fox|bear|walrus|owl/:/saurus|triceratops|parasaurolophus/,'the wildlife has tap targets');
+        assert.match(String(await page.evaluate(()=>window.meadowScene.pokeTargets().animal?.species)),habitat==='meadow'?/rabbit|hedgehog|roe-deer|bee|butterfly/:habitat==='clouds'?/swallow|swift|crane|albatross|eagle/:habitat==='peluches'?/teddy-|plush-bunny/:habitat==='desert'?/fennec|camel|tortoise|meerkat|jerboa/:habitat==='jungle'?/hornbill|river-dolphin/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='forest'?/scarlet-macaw|blue-and-yellow-macaw/:habitat==='moon'?/moon-|star-fox|comet-owl/:habitat==='fairy'?/unicorn|pegasus|dragon|phoenix|jackalope/:habitat==='ice'?/penguin|fox|bear|walrus|owl/:/saurus|triceratops|parasaurolophus/,'the wildlife has tap targets');
       }
       else assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
       if(habitat==='peluches')await checkPlushRoom(page);
+      if(habitat==='jungle'){
+        const encounter=await page.evaluate(async()=>{
+          const {createJungle}=await import('./js/pixi-jungle/jungle.js');
+          const view=document.createElement('div');
+          view.style.cssText='position:fixed;left:-1200px;width:800px;height:600px';
+          document.body.append(view);
+          let jungle;
+          try{
+            jungle=await createJungle(view,false);
+            for(let i=0;i<32;i++){
+              jungle.draw({dt:.18});
+              const box=jungle.herd.targets().find(t=>t.species==='river-dolphin');
+              if(box)return jungle.herd.poke(box.x+box.width*.5,box.y+box.height*.5);
+            }
+          }finally{jungle?.destroy();view.remove();}
+        });
+        assert.equal(encounter,'river-dolphin','a breaching dolphin responds to a tap');
+      }
       if(habitat==='beach'){
         const soles=page.locator('[data-surf-contact]');
         assert.equal(await soles.count(),4,'the four hooves sample the tidal wash');
@@ -169,6 +187,7 @@ async function checkEveryWorld(){
       await page.evaluate(()=>{window.travel=window.meadowScene.moveTo(1);});
       await page.waitForFunction(()=>window.meadowScene.state().moving&&
         Math.abs(window.meadowScene.state().position.x-640)<45);
+      if(habitat==='jungle')assert.equal(await page.locator('body').getAttribute('data-crossing'),'rope');
       if(!gpuRoad)assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters mid-crossing');
       await page.evaluate(async ()=>{await window.travel;window.meadowScene.setRoadChoices(3,true);});
       assert.equal(await page.evaluate(() => window.meadowScene.roadLayout().length),3,habitat);
