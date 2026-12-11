@@ -49,7 +49,7 @@ export async function createPaintedStage(view, urls, fragment, extra={}, {maxDen
       view.append(app.canvas);
     }
     return {
-      textures,camera,weather,destroy,
+      panorama,textures,camera,weather,destroy,
       add(node){app.stage.addChild(node);},
       get destroyed(){return destroyed;},
       brush(w,h,draw){

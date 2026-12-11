@@ -1,4 +1,3 @@
-import {Assets} from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
 import {createPaintedStage} from '../pixi-stage.js';
 import {crossings} from './crossings.js';
 import {sky} from './sky.js';
@@ -10,7 +9,7 @@ export async function createVoyage(view,reduced,{dress,lightCast}){
  const stage=await createPaintedStage(view,[atlas],sky);
  let release,birds;
  try{
-   release=crossings(stage,Assets.get(atlas),size);
+   release=crossings(stage,stage.panorama,size);
    birds=flyingBirds(stage,reduced);
    const glow=stage.brush(64,64,ctx=>{
      const g=ctx.createRadialGradient(32,32,0,32,32,32);
