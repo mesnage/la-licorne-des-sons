@@ -8,12 +8,13 @@
  * the herd, the small life and the light of the hour. It answers the same calls
  * as the other painted worlds (draw, cheer, lightCast, dressFork, destroy). */
 import { Application, Assets, Container, Filter, Geometry, GlProgram, Mesh, Shader, Sprite } from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
+import { worldAssetUrl } from '../pixi-stage.js';
 import * as glsl from './shaders.js';
 import { TAU, clamp, lerp, smooth, ease, between, createKit } from './paint.js';
 import { createDinosaur, createGlider } from './dinosaurs.js';
 import { hourAt } from './hours.js';
 
-const ART = 'assets/pixi-valley/';
+const ART = worldAssetUrl('assets/pixi-valley/');
 const HORIZON = 330, BAND = [420, 562], P0 = .30;          // world y: horizon, the flat band around the trail
 const BEHIND = (1 - P0) / (BAND[0] - HORIZON), AHEAD = .7 / 158;
 const TILE = 300, LAP = 4800, START = 320, HALT = 640;
@@ -44,7 +45,7 @@ export async function createValleyWorld(view, reduced, { dress, lightCast, coats
     const names = ['sky', 'far', 'mesa', 'grove', 'grass', 'cycad-full', 'bush-left-full', 'bush-right-full', 'horsetails'];
     const art = {};
     await Promise.all([...names.map(async name => { const url = ART + name + '.webp'; art[name] = await Assets.load(url); loaded.push(url); }),
-      (async () => { const url = 'assets/pixi-worlds/fern-canopy.webp'; art.canopy = await Assets.load(url); loaded.push(url); })()]);
+      (async () => { const url = worldAssetUrl('assets/pixi-worlds/fern-canopy.webp'); art.canopy = await Assets.load(url); loaded.push(url); })()]);
     art.sky.source.autoGenerateMipmaps = true; art.sky.source.updateMipmaps?.();
     art.grass.source.autoGenerateMipmaps = true; art.grass.source.addressMode = 'repeat'; art.grass.source.updateMipmaps?.();
     app.canvas.className = 'pixi-landscape';

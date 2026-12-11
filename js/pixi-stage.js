@@ -1,5 +1,10 @@
 import { Application, Assets, Geometry, Mesh, Shader, Sprite, Texture } from '../assets/vendor/pixi-8.14.3/pixi.min.mjs';
 
+// Pixi treats an extensionless document URL such as /scene as a directory.
+// Resolve from this module so textures also work under a GitHub Pages project path.
+const gameRoot = new window.URL('../', import.meta.url);
+export const worldAssetUrl = path => new window.URL(path, gameRoot).href;
+
 const vertex = `
 in vec2 aPosition;
 out vec2 vScreen;
@@ -25,7 +30,7 @@ export async function createPaintedStage(view, urls, fragment, extra={}, {maxDen
   try{
     await app.init({preference:'webgl',autoStart:false,antialias:false,autoDensity:true,backgroundAlpha:opaque?1:0,
       resolution:Math.min(maxDensity,window.devicePixelRatio||1,maxEdge/Math.max(view.clientWidth,view.clientHeight,1))});
-    const [panorama,...textures]=await Promise.all(urls.map(url=>Assets.load(url)));
+    const [panorama,...textures]=await Promise.all(urls.map(url=>Assets.load(worldAssetUrl(url))));
     geometry=new Geometry({
       attributes:{aPosition:{buffer:new Float32Array([0,0,1,0,1,1,0,1]),format:'float32x2'}},
       indexBuffer:new Uint16Array([0,1,2,0,2,3])

@@ -142,12 +142,17 @@ async function checkPlushRoom(page){
 async function checkEveryWorld(){
   const page=await browser.newPage({viewport:{width:1024,height:666}});
   try{
+    // Cloudflare serves scene.html at /scene. Keep that address in the browser while serving the local HTML.
+    await page.route(url=>url.pathname===new URL('scene',origin+'/').pathname,async route=>{
+      const response=await route.fetch({url:origin+'/scene.html'+new URL(route.request().url()).search});
+      await route.fulfill({response});
+    });
     for(const {habitat} of PAINTED_WORLDS){
       const errors=[];
       const onError=error=>errors.push(error.message);
       const onConsole=message=>{if(message.type()==='error')errors.push(message.text());};
       page.on('pageerror',onError);page.on('console',onConsole);
-      await page.goto(origin+'/scene.html?scene&pixi&habitat='+habitat);
+      await page.goto(origin+'/scene?scene&pixi&habitat='+habitat);
       const state=await page.evaluate(async () => (await window.meadowSceneReady).state());
       assert.equal(state.renderer,'pixijs-8',habitat);
       await page.waitForFunction(()=>window.meadowScene.clock()>1);

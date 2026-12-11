@@ -8,13 +8,14 @@
  * One light pass tints the clearing and everyone on it with the hour of the day
  * and with the glow of Paillette's horn. */
 import { Application, Assets, Container, Filter, Geometry, GlProgram, Mesh, Shader, Sprite } from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
+import { worldAssetUrl } from '../pixi-stage.js';
 import * as glsl from './shaders.js';
 import { TAU, clamp, lerp, smooth, ease, between, createKit, spring } from './paint.js';
 import { createPaillette, createMomo } from './cast.js';
 import { createDinosaur, createGlider } from './dinosaurs.js';
 import { HOURS, hourAt } from './hours.js';
 
-const ART = 'assets/pixi-valley/';
+const ART = worldAssetUrl('assets/pixi-valley/');
 const P0 = .30, ZK = 750, TILE = 300;                       // far scale of the clearing, its depth constant, grass tile
 export const STOPS = [420, 1320, 2260, 3180];
 const MID = (STOPS[0] + STOPS[3]) / 2;
