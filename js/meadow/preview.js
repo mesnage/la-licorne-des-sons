@@ -44,6 +44,12 @@ if(new URLSearchParams(location.search).has('pixi')){
     console.warn('Le décor WebGL est indisponible. Chargement du monde peint.',error);
   }
 }
+if(!embedded&&forest&&landscape){
+  document.querySelector('#start h1').textContent=theme.name;
+  document.querySelector('#start p').textContent='Marche sur les branches avec Paillette. Écoute la lettre et touche la bonne pierre.';
+  document.getElementById('note').textContent=theme.name;
+  document.title=theme.name+' · La Licorne des Sons';
+}
 const paintedPanorama=Boolean(landscape);
 const sceneRaise=readingLayout?275:300;
 let layoutListener=null;

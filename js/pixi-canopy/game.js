@@ -1,7 +1,7 @@
 import {createPaintedStage} from '../pixi-stage.js';
 import {canopyAir} from './air.js';
 import {sky} from './light.js';
-import {createBough} from './bough.js';
+import {createBough,route,trunkPitch,trunkOrigin} from './bough.js';
 import {scenery,trees} from './scenery.js';
 import {macaws} from './macaws.js';
 
@@ -9,24 +9,28 @@ const smooth=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3
 export async function createCanopy(view,reduced,{dress,lightCast}){
  const size=new Float32Array(2);
  const names=['gorge','citadel','kapok','fork','liana','limb','body','wing','scarlet','gold','crowns','body-gold','wing-gold','landing','gateway'];
- const stage=await createPaintedStage(view,names.map(n=>'assets/pixi-canopy/'+n+'.webp'),sky,{},{maxDensity:2,maxEdge:2560});
- const [city,kapok,fork,liana,bark,body,wing,scarlet,gold,crowns,goldBody,goldWing,terrace]=stage.textures;
+ const urls=names.map(n=>'assets/pixi-canopy/'+n+'.webp');
+ urls.push('assets/pixi-jungle/bromeliad.webp');
+ const stage=await createPaintedStage(view,urls,sky,{},{maxDensity:2,maxEdge:2560});
+ const [city,kapok,fork,liana,bark,body,wing,scarlet,gold,crowns,goldBody,goldWing,terrace,,bloom]=stage.textures;
  let scene,branch,birds,air;
  try{
    scene=scenery(stage,size);
-   birds=macaws(stage,[[body,wing],[goldBody,goldWing]],[scarlet,gold],reduced);
+   birds=macaws(stage,[[body,wing],[goldBody,goldWing]],[scarlet,gold],bark,reduced);
    const stragglers=birds.flight(12,.14,-1,.88);
+   const ridge=scene.painting(crowns,5,.43);
    const citadel=scene.painting(city,0,.20);
    const canopy=scene.painting(crowns,3,.20);
    const outbound=birds.flight(29,.25,1,.48);
    const middle=trees(scene,[kapok,fork],false);
-   const parents=trees(scene,[kapok,fork],true);
    const returning=birds.flight(21,.48,-1,.32);
    air=canopyAir(stage,size,reduced);
+   const vines=Array.from({length:3},()=>scene.painting(liana,2,0));
+   const parents=trees(scene,[kapok,fork],true);
+   const epiphytes=Array.from({length:6},()=>scene.painting(bloom,6,0));
+   const roost=birds.residents();
    branch=createBough(stage,bark,size);
    const landing=scene.painting(terrace,4,0);
-   const roost=birds.residents();
-   const vines=Array.from({length:3},()=>scene.painting(liana,2,0));
    const glow=stage.brush(64,64,c=>{
      const g=c.createRadialGradient(32,32,0,32,32,32);
      g.addColorStop(0,'#fffdd1');g.addColorStop(.13,'#fff2a1ed');g.addColorStop(.40,'#edee816a');g.addColorStop(1,'#daef8c00');
@@ -49,31 +53,41 @@ export async function createCanopy(view,reduced,{dress,lightCast}){
      const shade=night*(1-.39*focus);
      const tint=(255-Math.round(113*shade))*65536+(255-Math.round(95*shade+33*dusk))*256+255-Math.round(52*shade+53*dusk);
      const frame={w,h,dt,time,unit,top,scroll,night,focus,tint};
-     const cityH=h*(.40+.09*smooth(.28,.92,day)),cityW=cityH*city.width/city.height;
-     // Keep the lost city on the opposite ridge as the camera closes the distance.
-     const lag=scroll+w*unit*.5-hero.x;
-     const cx=w*(.43+.06*day)-lag*.069/unit;
-     citadel(cx-cityW*.5,h*.598-cityH,cityW,cityH,0,1-focus*.28);
-     canopy(0,h*.485,w,h*.53,0,1.);
-     stragglers(frame);outbound(frame);middle(frame);parents(frame);returning(frame);
+     const center=scroll+w*unit*.5;
+     const ridgeY=h*.56,cityH=Math.min(h*.395,355/unit),cityW=cityH*city.width/city.height;
+     // Both the masonry and its underlying ridge use the same world-space projection.
+     const cx=w*.5+(172-center*.148)/unit;
+     ridge(0,ridgeY-cityH*.72,w,h*.85,cx/w,1);
+     citadel(cx-cityW*.5,ridgeY-cityH*.88,cityW,cityH,0,1-focus*.28);
+     canopy(0,ridgeY-cityH*.11,w,h*.60,0,1);
+     stragglers(frame);outbound(frame);middle(frame);returning(frame);parents(frame);
+     // Epiphytes grow in moss pockets along the rear lip, sharing its slope and camera.
+     const firstPlant=Math.floor(scroll/730)-1;
+     epiphytes.forEach((place,i)=>{
+       const cell=firstPlant+i,wx=cell*730+74+Math.sin(cell*13.8)*121;
+       const width=(124+33*Math.cos(cell*3.1))/unit,height=width*bloom.height/bloom.width;
+       const dir=cell%2===0?1:-1;
+       place((wx-scroll)/unit-width*.46*dir,(route.y(wx)-top-18)/unit-height*.96,
+         width*dir,height,cell,1-focus);
+     });
+     roost(frame);
      branch.draw(scroll,w*unit);
      const landingH=Math.max((h*(1-doorFloor)+8)/.77,w*.51),landingW=Math.max(w+4,landingH*1.5);
      landing((w-landingW)*.5,h*doorFloor-landingH*.23,landingW,landingH,0,focus);
-     roost(frame);
-     const pitch=1060,center=(scroll+w*unit*.5)*1.23;
-     const first=Math.floor((center-w*unit*.5)/pitch)-1;
+     const first=Math.floor((scroll-trunkOrigin)/trunkPitch)-1;
      for(const [i,drawVine] of vines.entries()){
-       const id=first+i,width=Math.min(366/unit,h*.53);
-       const x=w*.5+((id+.22)*pitch-center)/unit;
-       const dir=id%2===0?1:-1;
-       drawVine(x,-width*.30,width*dir,width*.68,id,1-focus*.88);
+       const id=first+i,wx=trunkOrigin+id*trunkPitch,dir=id%2===0?1:-1;
+       const height=1180+110*(.5+.5*Math.sin(id*13.47));
+       const width=(284+42*Math.cos(id*3.03))/unit;
+       const x=(wx-scroll+dir*.17*height)/unit;
+       drawVine(x,(route.y(wx)-height*.40-top)/unit,width*dir,width*liana.height/liana.width,id,1-focus*.88);
      }
      grade?.((.07+.81*night+.19*dusk)*(1-.42*focus));
      lamp.position.set(horn?.x??0,horn?.y??0);lamp.scale.set(1.82/unit);lamp.alpha=horn?night*.69*(1-focus):0;
      stage.render(w,h);
    }
    draw({});
-   return {road:'gpu',ownsArrivalLight:true,draw,fauna:birds.fauna,cheer(){flash=1;},
+   return {route,road:'gpu',ownsArrivalLight:true,draw,fauna:birds.fauna,cheer(){flash=1;},
      paintHouse({el,g,dw,dh}){
        el('image',{href:'assets/pixi-canopy/gateway.webp',x:-dw*.72,y:-dh*1.24,width:dw*1.44,height:dh*1.29,preserveAspectRatio:'none'},g);
      },

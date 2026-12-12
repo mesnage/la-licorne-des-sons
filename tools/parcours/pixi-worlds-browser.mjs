@@ -167,6 +167,29 @@ async function checkMeadowWildlife(page){
   assert.ok(samples.walkerLift<.05,'the deer and hedgehog keep contact with the grass');
 }
 
+async function checkForestPerch(page){
+  const first=await page.evaluate(()=>window.meadowScene.pokeTargets().animal);
+  const tap=async box=>{
+    const hit=await page.evaluate(b=>window.meadowScene.poke(b.x+b.width*.5,b.y+b.height*.5),box);
+    assert.equal(hit?.species,box.species);
+  };
+  await tap(first);
+  await page.waitForFunction(origin=>{
+    const b=window.meadowScene.pokeTargets().animal;
+    return b?.species===origin.species&&b.y<origin.y-origin.height*.48;
+  },first);
+  await page.waitForFunction(origin=>{
+    const b=window.meadowScene.pokeTargets().animal;
+    return b?.species===origin.species&&b.x>origin.x+origin.width*.8&&b.y>origin.y-origin.height*.4;
+  },first);
+  await page.waitForTimeout(220);
+  await tap(await page.evaluate(()=>window.meadowScene.pokeTargets().animal));
+  await page.waitForFunction(origin=>{
+    const b=window.meadowScene.pokeTargets().animal;
+    return b?.species===origin.species&&Math.abs(b.x-origin.x)<1&&Math.abs(b.y-origin.y)<1;
+  },first);
+}
+
 async function checkEveryWorld(){
   const page=await browser.newPage({viewport:{width:1024,height:666}});
   try{
@@ -193,6 +216,7 @@ async function checkEveryWorld(){
       }
       else assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
       if(habitat==='meadow')await checkMeadowWildlife(page);
+      if(habitat==='forest')await checkForestPerch(page);
       if(habitat==='peluches')await checkPlushRoom(page);
       if(habitat==='jungle'){
         const encounter=await page.evaluate(async()=>{

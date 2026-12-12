@@ -16,14 +16,29 @@ ${light}
 void main(){
  vec2 sampleUV=uv;float t=uWeather.x,kind=uLayer.x,haze=uLayer.y;
  // Leaf clusters move around their attachment points; trunk and masonry are rigid.
- if(kind>.5&&kind<3.5){
-   float flex=kind>1.5?smoothstep(.03,.94,uv.y):1.-smoothstep(.24,.57,uv.y);
-   sampleUV.x+=flex*(.0038*sin(uv.y*11.+t*.88+uLayer.z)+.0023*sin(uv.x*17.+t*.57));
-   sampleUV.y+=flex*.0026*sin(uv.x*18.+t*.70+uLayer.z);
- }
- if(kind>2.5&&kind<3.5){
-   float world=uv.x*uSize.x/(uSize.y*1.86)+uCamera.x*.27/(uCamera.y*uSize.y*1.86);
-   sampleUV.x=1.-abs(mod(world+.29,2.)-1.);
+ if(kind==1.){
+   // Fade the breeze out before the upper branches reach the trunk.
+   float leaves=(1.-smoothstep(.19,.48,uv.y))*smoothstep(.13,.34,abs(uv.x-.48)+.17*(1.-uv.y));
+   float wind=sin(uv.y*9.+t*.73+uLayer.z)+.38*sin(uv.x*13.+t*.43);
+   vec3 pigment=texture(uArt,uv).rgb;
+   leaves*=smoothstep(-.01,.12,pigment.g-pigment.r+.045);
+   sampleUV+=leaves*vec2(.0038*wind,.0018*sin(uv.x*15.+t*.67+uLayer.z));
+ }else if(kind==6.){
+   float tip=1.-smoothstep(.42,.91,uv.y);
+   sampleUV.x+=tip*tip*.009*sin(t*.71+uLayer.z+uv.y);
+ }else if(kind==2.){
+   float tip=smoothstep(.04,.94,uv.y);
+   sampleUV.x+=tip*tip*(.0048*sin(t*.71+uLayer.z)+.0018*sin(t*1.16+uv.y*3.));
+ }else if(kind==3.||kind==5.){
+   float depth=kind==3.?.255:.148;
+   float x=((screen.x-.5)*uSize.x*uCamera.y+(uCamera.x+.5*uSize.x*uCamera.y)*depth)/1680.;
+   sampleUV.x=1.-abs(mod(x+(kind==3.?.54:1.13),2.)-1.);
+   if(kind==5.){
+     // The wooded buttress rises under the citadel and follows it around the far side of the valley.
+     float across=(screen.x-uLayer.z)*uSize.x*uCamera.y/420.;
+     sampleUV.y=(uv.y-.30*(1.-exp(-across*across)))*1.25;
+     sampleUV.y=clamp(sampleUV.y,-.01,.998);
+   }
  }
  if(any(lessThan(sampleUV,vec2(0)))||any(greaterThan(sampleUV,vec2(1))))discard;
  vec4 paint=texture(uArt,sampleUV);float a=paint.a*uLayer.w;if(a<.003)discard;
@@ -34,7 +49,8 @@ void main(){
  float footing=kind<.5?smoothstep(.70,1.,uv.y):0.;
  vec3 air=mix(vec3(.64,.81,.76),vec3(.18,.31,.40),night());
  c=mix(c,air,haze*(.65+.35*vapor)+footing*.21);
- if(kind<.5)a*=1.-smoothstep(.87,1.,uv.y);
+ if(kind<.5)a*=1.-smoothstep(.74,.97,uv.y);
+ if(kind==2.)a*=smoothstep(.005,.15,uv.y)*smoothstep(0.,.09,uv.x)*(1.-smoothstep(.89,1.,uv.x));
  finalColor=vec4(c*a,a);
 }`;
 
@@ -70,7 +86,7 @@ export function trees(scene,textures,near){
      const height=near?(1180+110*seed)/unit:(.54+.14*seed)*h;
      const width=height*(near?.99:1.39),bottom=near?(route.y(wx)-top)/unit+height*.37:h*(1.145+.085*seed);
      for(const [j,place] of pair.entries()){
-       place(x-width*.5,bottom-height,width,height,cell,which===j?(1-focus*(near?.93:.38)):0);
+       place(x-width*(near&&which===1?.423:.5),bottom-height,width,height,cell,which===j?(1-focus*(near?.93:.38)):0);
      }
    }
  };

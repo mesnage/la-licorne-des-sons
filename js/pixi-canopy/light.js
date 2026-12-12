@@ -44,10 +44,13 @@ void main(){
  vec2 q=vScreen;float cam=uCamera.x/(uCamera.y*uSize.y),aspect=uSize.x/uSize.y,t=uWeather.x;
  vec2 p=vec2((q.x-.5)*aspect,q.y);
  float cloudMask=1.-smoothstep(.28,.435,q.y);
- float drift=t*.0018*cloudMask;
- vec2 uv=vec2(.5+(p.x+cam*.068)/3.+drift,.035+q.y*.938);
+
+ vec2 uv=vec2(.5+(p.x+cam*.068)/3.,.035+q.y*.938);
  uv.x=1.-abs(mod(uv.x,2.)-1.);
  vec3 ink=texture(uPainting,uv).rgb;
+ // Only pale sky vapour changes. The silhouette of the gorge stays in register with its ridge.
+ float vapour=cloudMask*smoothstep(.53,.82,min(ink.b,ink.r))*smoothstep(.01,.17,ink.b-ink.g+.10);
+ ink=mix(ink,texture(uPainting,uv+vec2(.0028*sin(t*.14+uv.y*18.),0.)).rgb,vapour);
  float l=dot(ink,vec3(.25,.55,.20)),n=night(),s=sunset();
  vec3 evening=mix(ink*vec3(.87,.64,.68),vec3(1.,.66,.47)*l,.48+.30*cloudMask);
  vec3 nocturne=mix(vec3(.037,.067,.145),vec3(.33,.51,.58),l*l);
