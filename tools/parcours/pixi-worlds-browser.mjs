@@ -74,11 +74,12 @@ async function readingRound(width, height) {
         console.log('mission 52 · the Fables route uses the PixiJS beach');
       }finally{await fable.close();}
     }
+    await pick('candy','pixijs-8');await ready();await answerHere();await ready();
     await pick('meadow','pixijs-8');
     await ready();
     await answerHere();
     assert.deepEqual(errors, []);
-    console.log(`${width} × ${height} · answered in the painted meadow, among the clouds, in the nursery, in the desert, in the forest, in the jungle, on the beach, in the dinosaur valley, on the Moon, and on the ice floes`);
+    console.log(`${width} × ${height} · answered in the painted meadow, among the clouds, in the nursery, in the candy village, in the desert, in the forest, in the jungle, on the beach, in the dinosaur valley, on the Moon, and on the ice floes`);
   } finally { await page.close(); }
 }
 
@@ -214,10 +215,10 @@ async function checkEveryWorld(){
       await page.waitForFunction(()=>window.meadowScene.clock()>1);
       // The valley and polar strait both draw their walking surfaces in Pixi.
       const gpuRoad=state.road==='gpu';
-      assert.equal(gpuRoad,['meadow','clouds','peluches','desert','forest','jungle','beach','prehistoric','moon','ice','fairy'].includes(habitat),habitat+' · road renderer');
+      assert.equal(gpuRoad,['meadow','clouds','peluches','candy','desert','forest','jungle','beach','prehistoric','moon','ice','fairy'].includes(habitat),habitat+' · road renderer');
       if(gpuRoad){
         assert.equal(await page.evaluate(()=>document.querySelectorAll('[data-painted-road] .T canvas').length),0,habitat+' · no baked road');
-        assert.match(String(await page.evaluate(()=>window.meadowScene.pokeTargets().animal?.species)),habitat==='meadow'?/rabbit|hedgehog|roe-deer|bee|butterfly/:habitat==='clouds'?/swallow|swift|crane|albatross|eagle/:habitat==='peluches'?/teddy-|plush-bunny/:habitat==='desert'?/fennec|camel|tortoise|meerkat|jerboa/:habitat==='jungle'?/hornbill|river-dolphin/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='forest'?/scarlet-macaw|blue-and-yellow-macaw/:habitat==='moon'?/moon-|star-fox|comet-owl/:habitat==='fairy'?/unicorn|pegasus|dragon|phoenix|jackalope/:habitat==='ice'?/penguin|fox|bear|walrus|owl/:/saurus|triceratops|parasaurolophus/,'the wildlife has tap targets');
+        assert.match(String(await page.evaluate(()=>window.meadowScene.pokeTargets().animal?.species)),habitat==='candy'?/gingerbread/:habitat==='meadow'?/rabbit|hedgehog|roe-deer|bee|butterfly/:habitat==='clouds'?/swallow|swift|crane|albatross|eagle/:habitat==='peluches'?/teddy-|plush-bunny/:habitat==='desert'?/fennec|camel|tortoise|meerkat|jerboa/:habitat==='jungle'?/hornbill|river-dolphin/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='forest'?/scarlet-macaw|blue-and-yellow-macaw/:habitat==='moon'?/moon-|star-fox|comet-owl/:habitat==='fairy'?/unicorn|pegasus|dragon|phoenix|jackalope/:habitat==='ice'?/penguin|fox|bear|walrus|owl/:/saurus|triceratops|parasaurolophus/,'the wildlife has tap targets');
       }
       else assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
       if(habitat==='meadow')await checkMeadowWildlife(page);

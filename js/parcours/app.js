@@ -33,7 +33,7 @@ const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const HABITAT_ID = { meadow: 0, forest: 1, jungle: 2, beach: 3, ice: 4, clouds: 5, moon: 6, prehistoric: 7, desert: 8, fairy: 9, peluches: 10 };
+const HABITAT_ID = { meadow: 0, forest: 1, jungle: 2, beach: 3, ice: 4, clouds: 5, moon: 6, prehistoric: 7, desert: 8, fairy: 9, peluches: 10, candy: 11 };
 export const PLUSH = ['🧸 Ourson Caramel', '🐰 Lapin Câlin', '🦊 Renard Roux', '🐼 Panda Doux', '🐨 Koala Kiwi', '🦁 Lion Léon', '🐷 Cochon Rose', '🐸 Grenouille Gigi',
   '🐧 Pingouin Pom', '🦉 Hibou Hugo', '🐶 Chien Chouquette', '🐱 Chat Moustache', '🦄 Licorne Étoile', '🐢 Tortue Tilda', '🐘 Éléphant Elio', '🦒 Girafe Gaïa',
   '🐳 Baleine Bulle', '🐵 Singe Sacha', '🦔 Hérisson Hop', '🐭 Souris Mimi'];
@@ -1005,7 +1005,7 @@ function poster(on) {
   box.classList.add('gone'); poster.t = setTimeout(() => { box.hidden = true; box.classList.remove('gone'); }, FAST ? 320 : 780);
 }
 function mountWorld(habitat) {
-  const painting = `url("${new URL(`assets/storybook/${STORYBOOK[habitat] || 'meadow.webp'}`, location.href).href}")`;
+  const painting = `url("${new URL(`assets/storybook/${habitat === 'candy' ? habitat + '.webp' : STORYBOOK[habitat] || 'meadow.webp'}`, location.href).href}")`;
   // the world's painting shows at once and stays if the live scene cannot load; the scene covers it when painted
   $('#pWorld').style.background = `#cfe3d6 ${painting} center/cover no-repeat`;
   $('#pPoster').style.setProperty('--poster', painting);

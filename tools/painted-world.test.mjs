@@ -83,7 +83,7 @@ test('a failed world load restores the previous playable scene and allows retry'
 });
 
 test('portals advance every ten crystals, wrap worlds and preserve progress',async()=>{
-  const {parent}=harness();const world=createWorld(parent);parent.children[0].load();world.reset(30,10,9);parent.children.at(-1).load();
+  const {parent}=harness();const world=createWorld(parent);parent.children[0].load();world.reset(30,11,9);parent.children.at(-1).load();
   const first=world.moveTo(10);await Promise.resolve();await Promise.resolve();parent.children.at(-1).load();
   assert.equal(await first,true);assert.equal(world.state().theme,0);assert.equal(world.state().crystals,10);
   const second=world.moveTo(20);await Promise.resolve();await Promise.resolve();parent.children.at(-1).load();
