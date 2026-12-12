@@ -658,7 +658,7 @@ const box=(host,...parts)=>{const d=document.createElement('div');d.className='A
 await breathe();
 // Keep wildlife on dry ground as the painted horizon shifts with the viewport.
 const faunaEdge=iceSea?x=>surfaceY(x)-32:paintedPanorama?x=>surfaceY(x)-(habitat==='prehistoric'?111:92):meadowEdge;
-const wildlife=landscape?.fauna??createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundY:iceSea?surfaceY:groundY,pathWidth:iceSea?()=>24:pathWidth,meadowEdge:faunaEdge,reduced,coats:landscape?.faunaCoats,spacing:paintedPanorama?(jungle?2.45:habitat==='prehistoric'?1.72:1.55):1,depthScale:paintedPanorama?(habitat==='prehistoric'?.91:.68):1});
+const wildlife=landscape?.fauna??createFauna(habitat,{el,sprite,box,wash,shadeHex,shadow:scenery.shade,host:rabS.div,groundLane:landscape?.groundLane,groundY:iceSea?surfaceY:groundY,pathWidth:iceSea?()=>24:pathWidth,meadowEdge:faunaEdge,reduced,coats:landscape?.faunaCoats,spacing:paintedPanorama?(jungle?2.45:habitat==='prehistoric'?1.72:1.55):1,depthScale:paintedPanorama?(habitat==='prehistoric'?.91:.68):1});
 // A landscape may bring its own animals to the walking view (the dinosaur valley's herd): the scene's own
 // stay hidden there and only sit at the doors of the question view.
 const herd=landscape?.herd;

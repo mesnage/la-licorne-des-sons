@@ -23,6 +23,46 @@ vec3 curtain(vec2 p,float t,float seed){
  col=mix(col,vec3(.83,.28,.84),smoothstep(.085,.18,above));
  return (body*col+lip*vec3(.12,.77,.45)*.55)*(.48+.52*noise(vec2(u*6.,seed+t*.045)));
 }
+// The spectral bands overlap like washes. At a second reflection their order reverses.
+float bell(float x){return exp(-x*x);}
+vec3 bowSpectrum(float across){
+ vec3 red=vec3(1.,.26,.25)*bell((across-.76)*2.65);
+ vec3 amber=vec3(1.,.78,.20)*bell((across-.33)*3.25);
+ vec3 green=vec3(.23,.89,.53)*bell((across+.06)*3.2);
+ vec3 blue=vec3(.22,.62,1.)*bell((across+.47)*3.1);
+ vec3 violet=vec3(.64,.36,.91)*bell((across+.82)*3.5);
+ return min(vec3(1.),red+amber+green+blue+violet);
+}
+float bowRadius(vec2 p,float aspect,float horizon,float cam,float day){
+ // The centre drifts with the remote rain bank. The crown and both feet belong to one arc.
+ float evening=smoothstep(.35,.76,day);
+ float cx=(.11-.21*evening)*aspect-.022*cam;
+ float height=min(.42,horizon-.050);
+ float halfSpan=clamp(aspect*.46,.235,1.05);
+ return length(vec2((p.x-cx)/halfSpan,(p.y-horizon-.045)/(height+.045)));
+}
+vec3 rainbows(vec3 sky,vec2 p,float aspect,float horizon,float cam,float day,float cloud,float focus){
+ if(day>=.86||p.y>horizon+.015)return sky;
+ float r=bowRadius(p,aspect,horizon,cam,day),width=.061;
+ if(r<.71||r>1.31)return sky;
+ float mist=wash(vec2((p.x+.023*cam)*3.8,p.y*9.));
+ float sunshower=(.78+.22*cos(day*8.6))*(1.-smoothstep(.72,.86,day));
+ float energy=sunshower*(.78+.22*mist)*(1.-.39*focus);
+ // A darker band separates the bows. The diffuse inner glow is strongest near the primary.
+ sky*=1.-energy*.13*smoothstep(1.026,1.08,r)*(1.-smoothstep(1.13,1.21,r));
+ sky=mix(sky,vec3(1.,.96,.81),energy*.12*exp(-abs(r-.95)*10.));
+ float primary=(r-1.)/width,secondary=(1.174-r)/(width*1.14);
+ // Coloured light is scattered into the existing sky; the transparent edges keep its local sky colour.
+ vec3 dye=bowSpectrum(primary);
+ dye/=max(.001,max(dye.r,max(dye.g,dye.b)));
+ float density=energy*(1.-smoothstep(.73,1.45,abs(primary)))*(.97-.16*cloud);
+ vec3 illuminated=mix(sky,.22+.78*dye,.48)+(1.-sky)*dye*.55;
+ sky=mix(sky,illuminated,density*.93);
+ vec3 echo=bowSpectrum(secondary);
+ echo/=max(.001,max(echo.r,max(echo.g,echo.b)));
+ sky=mix(sky,mix(sky,.32+.68*echo,.52)+(1.-sky)*echo*.28,energy*.39*(1.-smoothstep(.70,1.44,abs(secondary))));
+ return sky+vec3(1.,.91,.73)*(.074*energy*exp(-abs(primary)*.86));
+}
 vec4 strip(vec2 uv,float row){
  if(uv.y<0.)return vec4(0);
  float x=1.-abs(mod(uv.x,2.)-1.);
@@ -33,8 +73,11 @@ void main(){
  float t=uWeather.x,day=uWeather.y,focus=uWeather.w,aspect=uSize.x/uSize.y;
  float night=smoothstep(.745,.947,day),sunset=smoothstep(.46,.725,day)*(1.-smoothstep(.755,.925,day));
  float dawn=1.-smoothstep(.015,.25,day),cam=uCamera.x/(uSize.y*uCamera.y);
- float horizon=clamp((310.-uCamera.z)/(uSize.y*uCamera.y),.31,.45);
- vec2 p=vec2((vScreen.x-.5)*aspect,vScreen.y),sun=vec2((.22+.64*day-.5)*aspect,
+ float viewHeight=uSize.y*uCamera.y;
+ float turfEdge=(358.-uCamera.z)/viewHeight;
+ float horizon=min(clamp((310.-uCamera.z)/viewHeight,.31,.45),turfEdge-.104);
+ float bankDepth=clamp((turfEdge-horizon)/.171,.59,1.);
+ vec2 p=vec2((vScreen.x-.5)*aspect,vScreen.y),sun=vec2((.090+1.025*day-.5)*aspect,
    horizon-.185-.173*sin(min(day/.74,1.)*3.14159)+.23*smoothstep(.705,.848,day));
  vec2 ray=p-sun;
  vec3 top=mix(vec3(.25,.57,.81),vec3(.51,.58,.80),dawn);
@@ -53,6 +96,7 @@ void main(){
  vec3 vapor=mix(vec3(.96,.93,.91),vec3(.62,.69,.83),smoothstep(.50,.8,billow)*.73);
  vapor=mix(vapor,mix(vec3(1.,.68,.46),vec3(.61,.35,.47),smoothstep(.51,.75,billow)),sunset);
  c=mix(c,vapor,cloudAlpha*(1.-night*.94));
+ c=rainbows(c,p,aspect,horizon,cam,day,cloudAlpha,focus);
  // Small painted cumulus drift across the solar disc and behind the mountains.
  float air=p.x+cam*.056+t*.011;
  vec2 cloudUV=vec2(fract(air/.99+.87), (p.y-.066-.044*sin(floor(air/.99+.87)*2.1))/.168);
@@ -83,30 +127,42 @@ void main(){
  float glint=exp(-abs(ray.x)*7.)*smoothstep(.36,.75,ripples)*solar;
  vec3 water=mix(vec3(.46,.66,.72),vec3(.76,.49,.48),sunset);
  water=mix(water,vec3(.065,.19,.23)+curtain(vec2(skyPoint.x,(shore-p.y)*1.8+.21),t,1.)*.32,night);
+ // Only broken facets of the lake return the bow's colours below the rain bank.
+ if(p.y>shore&&p.y<shore+.12&&day<.80){
+   float mirror=bowRadius(vec2(p.x,2.*shore-p.y),aspect,horizon,cam,day);
+   float band=(mirror-1.)/.075;
+   water+=bowSpectrum(band)*.15*smoothstep(.46,.79,ripples)*solar*(1.-focus);
+ }
  c=mix(c,water+glint*rays*.49+(ripples-.5)*.095,smoothstep(shore-.004,shore,p.y));
- float castleX=(uCamera.w*.5-.19)*aspect;
+ float castleX=.25*aspect-cam*.036;
  vec2 castleUV=vec2((p.x-castleX)/.35+.5,(p.y-horizon+.126)/.169);
  if(castleUV.x>0.&&castleUV.x<1.&&castleUV.y<1.){
    vec4 castle=strip(castleUV,3.);
    c=lay(c,castle,.9*(1.-smoothstep(.78,1.,castleUV.y)),grade+light*.14);
  }
- vec4 village=strip(vec2((p.x+cam*.235)/2.07+.22,(p.y-horizon-.026-.028*sin((p.x+cam*.235)*3.1))/.141),1.);
+ vec4 village=strip(vec2((p.x+cam*.235)/2.07+.22,((p.y-horizon)/bankDepth-.026-.028*sin((p.x+cam*.235)*3.1))/.141),1.);
  c=lay(c,village,1.,grade+light*.17);
- vec4 hedge=strip(vec2((p.x+cam*.47)/1.96+.62,(p.y-horizon-.060-.022*sin((p.x+cam*.47)*4.))/.175),2.);
+ vec4 hedge=strip(vec2((p.x+cam*.47)/1.96+.62,((p.y-horizon)/bankDepth-.060-.022*sin((p.x+cam*.47)*4.))/.175),2.);
  c=lay(c,hedge,1.,grade+light*.15);
  // The turf and trail share world coordinates, even late in a long journey.
  vec2 world=vec2(uCamera.x+vScreen.x*uSize.x*uCamera.y,uCamera.z+p.y*uSize.y*uCamera.y);
- float floorLine=horizon+.171+.018*sin((p.x+cam*.57)*4.6);
- vec2 field=world/vec2(1020.,560.);
+ float floorLine=horizon+bankDepth*(.171+.008*sin((p.x+cam*.47)*4.));
+ // Ground perspective changes outside the walking lane. At hoof height the turf moves 1:1 with the trail.
+ float depth=mix(1.,1.16,smoothstep(.78,.97,p.y));
+ vec2 field=vec2(world.x+(uCamera.x+.5*uSize.x*uCamera.y)*(depth-1.),world.y)/vec2(1020.,560.);
  float gust=sin(world.x*.010-t*1.14+world.y*.022);
- vec2 soilUV=fract(field+vec2(.0024*gust,.0014*gust));
+ vec2 soilUV=1.-abs(mod(field,2.)-1.);
  vec3 turf=texture(uPainting,vec2(soilUV.x,(4.+clamp(soilUV.y,.002,.997))/6.)).rgb;
  float ridge=dot(turf,vec3(.29,.57,.14));
  vec3 lawn=turf*mix(mix(vec3(.99,1.,.96),vec3(.94,.70,.65),sunset),vec3(.24,.38,.55),night);
+ // Atmospheric haze joins the distant grass to the hill, then clears along the walking lane.
+ float distanceMist=1.-smoothstep(floorLine-.02,floorLine+.115,p.y);
+ lawn=mix(lawn,mix(vec3(.64,.74,.49),vec3(.23,.36,.41),night)*grade,distanceMist*.42);
  lawn+=night*vec3(.012,.054,.04)*ridge*(.6+.4*gust);
  lawn+=light*rays*(.07+.24*ridge)+.026*ridge*(1.-night)*gust;
  lawn=mix(lawn,mix(vec3(.59,.68,.37),vec3(.36,.44,.47),night),focus*.65);
- c=mix(c,lawn,smoothstep(floorLine-.027,floorLine+.041,p.y));
+ float fringe=.004*(noise(vec2((p.x+cam*.47)*62.,4.))-.5);
+ c=mix(c,lawn,smoothstep(floorLine-.030+fringe,floorLine+.032+fringe,p.y));
  c+=light*rays*.06*(1.-focus);
  finalColor=vec4(c,1.);
 }`;

@@ -48,7 +48,7 @@ const SPEC={
   gibbon:{kit:'sitter',ape:1},meerkat:{kit:'sitter'},
   parasaurolophus:{kit:'biped',L:92,H:46,leg:40,crest:1},tyrannosaurus:{kit:'biped',L:104,H:54,leg:46,rex:1}
 };
-export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pathWidth,meadowEdge,shadow:shadowColor='#2f4636',reduced=false,spacing=1,depthScale=1,coats}){
+export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,groundLane,pathWidth,meadowEdge,shadow:shadowColor='#2f4636',reduced=false,spacing=1,depthScale=1,coats}){
   const natives=FAUNA[habitat]??FAUNA.meadow,washes=new Map();
   const species=coats?natives.map(animal=>{
     const tint=coats[animal.id];
@@ -172,7 +172,16 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
     const [fb,ff,nb,nf]=legs.map(l=>l.node),grazeDeg=p.neck?Math.min(64,34+leg*.6):hy<by?14:8;
     return {shadow:[len*.56,Math.max(4.5,len*.07)],nodes:[fb,ff,up1,nb,nf,up2],
       pose(q,cheer){const bob=`translate(0,${(-Math.abs(Math.sin(q.phase))*1.5*q.walk).toFixed(2)}px)`;up1.style.transform=up2.style.transform=bob;
-        const a=q.stride,tuck=q.air*34;rot(nf,a+tuck);rot(fb,a*.9-tuck*.9);rot(ff,-a+tuck*.8);rot(nb,-a*.9-tuck);
+        const a=q.stride,tuck=q.air*34;
+        if(groundLane&&q.walk>0){
+          // A swinging rigid leg shortens vertically. Lower the stance hoof to the turf and lift its opposite.
+          const plant=(node,angle,swing)=>{
+            const drop=-hip*(1-Math.cos(angle*Math.PI/180))-Math.max(0,swing)*q.walk*leg*.17;
+            node.style.transform=`translateY(${drop.toFixed(2)}px) rotate(${angle.toFixed(2)}deg)`;
+          };
+          const swing=-Math.cos(q.phase);
+          plant(nf,a,swing);plant(fb,a*.9,swing);plant(ff,-a,-swing);plant(nb,-a*.9,-swing);
+        }else{rot(nf,a+tuck);rot(fb,a*.9-tuck*.9);rot(ff,-a+tuck*.8);rot(nb,-a*.9-tuck);}
         rot(headG,q.head*(p.neck?.7:.55)+q.graze*grazeDeg-cheer*10);rot(ears,q.ear-cheer*12+q.air*10);rot(tail,q.tail*(p.tail==='dino'?.45:1)+q.air*-14);
         if(trunk)rot(trunk,Math.sin(q.phase*.5)*8+q.tail*.9-cheer*70);if(wings)rot(wings,-8+q.tail*.5-cheer*38-q.air*20);show(lid,q.blink);}};
   }
@@ -389,8 +398,12 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
   function rig(s,index,target=host){
     const p=SPEC[s.id]??Q({}),T={coat:tint(s.coat),dark:tint(s.coat,.81),acc:tint(s.accent)};
     const kit=KITS[p.kit](s,p,T),[rx,ry]=kit.shadow;
-    const shadow=part(g=>E(g,0,1.5,rx,ry,shadowColor,{opacity:.3}),0,1.5),air=grp(0,0,...kit.nodes);
+    const shadow=part(g=>{
+      E(g,0,1.5,rx,ry,shadowColor,{opacity:groundLane ? .17 : .3});
+      if(groundLane)E(g,0,.7,rx*.60,ry*.57,shadowColor,{opacity:.20});
+    },0,1.5),air=grp(0,0,...kit.nodes);
     const root=box(target,shadow,air);
+    if(groundLane)root.style.filter='brightness(var(--meadow-wildlife-light,1))';
     root.dataset.species=s.id;root.setAttribute('aria-label',s.name);root.style.pointerEvents='none';
     // Sizes differ on purpose: big animals tower, small ones stay small (but readable for a five-year-old).
     const flyer=p.kit==='flyer'||p.kit==='bee'||p.kit==='butterfly',boost=flyer?1.25:rx<30?1.16:rx<50?1.12:1.22;
@@ -449,7 +462,9 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
         if(actor.hidden){actor.hidden=false;root.style.display='';}
         // the little one repeats its parent's loop a moment later, a few steps behind
         const p=faunaPose(s,seconds*actor.pace-(parent?.9:0),parent?parent.index:index,reduced);
-        let x=home+p.x-(parent?p.facing*parent.reach*.42:0);
+        // Keep the youngster on its own patch when the parent turns.
+        const familyOffset=parent?parent.reach*.42*(groundLane?1:p.facing):0;
+        let x=home+p.x-familyOffset;
         const lane=anchor.tall?.2:anchor.small?(anchor.index%2?.7:.42):(anchor.index%2?.5:.3);
         const edge=meadowEdge(x),band=groundY(x)-pathWidth(x)*.72-edge;
         let foot=edge+16+Math.max(0,band-34)*lane+(parent?7:0),depth=.84+.2*lane,lift=p.lift,cheer=0;
@@ -480,12 +495,30 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,pa
           }
           if(actor.greet>0){actor.greet=Math.max(0,actor.greet-dt/.55);cheer=Math.sin((1-actor.greet)*Math.PI);}
         }
+        let incline=0;
+        if(groundLane&&!actor.flyer){
+          // Sample after following Paillette: the blended x can be on a different part of a hill.
+          const follow=actor.join*actor.join*(3-2*actor.join);
+          const groundDepth=lane+(1-lane)*follow;
+          foot=groundLane(x,groundDepth)+(parent?6:0);
+          incline=Math.atan2(groundLane(x+4,groundDepth)-groundLane(x-4,groundDepth),8)*180/Math.PI;
+          if(actor.mode==='walk'){
+            const scale=s.size*depth*actor.boost*actor.size*depthScale;
+            const distance=Math.min(40,Math.abs(x-actor.wx))/scale;
+            actor.stepPhase=(actor.stepPhase??0)+distance/Math.max(3,Math.abs(SPEC[s.id].leg)*.42);
+            p.phase=actor.stepPhase;
+            p.walk=reduced||!dt?0:Math.min(1,distance/(dt*24));
+            p.stride=Math.sin(p.phase)*23*p.walk;
+          }
+          lift=actor.mode==='hop'?17*p.air:0;
+        }
         actor.wx=x;
         // tapped: turn round for a moment (an instant flip, like every turn here)
         if(actor.turn>0){actor.turn=Math.max(0,actor.turn-dt);if(!reduced)p.facing*=-1;}
         const party=celebration>0?Math.sin(Math.min(1,Math.max(0,(1-celebration)-index*.035)/.6)*Math.PI):0;cheer=Math.max(cheer,party);
-        const k=s.size*depth*actor.boost*actor.size*depthScale;root.style.transform=`translate3d(${x.toFixed(2)}px,${foot.toFixed(2)}px,0) scale(${(p.facing*k).toFixed(3)},${k.toFixed(3)})`;
-        lift+=cheer*(p.flying?10:15);
+        const tilt=incline?' rotate('+incline.toFixed(2)+'deg)':'';
+        const k=s.size*depth*actor.boost*actor.size*depthScale;root.style.transform=`translate3d(${x.toFixed(2)}px,${foot.toFixed(2)}px,0)${tilt} scale(${(p.facing*k).toFixed(3)},${k.toFixed(3)})`;
+        lift+=cheer*(p.flying?10:groundLane?0:15);
         air.style.transform=`translate(0,${(-lift).toFixed(2)}px) rotate(${p.roll.toFixed(2)}deg) scale(${(1-p.squash*.6).toFixed(3)},${(1+p.squash).toFixed(3)})`;
         shadow.style.opacity=Math.max(.2,1-lift/110).toFixed(2);
         kit.pose(p,cheer);

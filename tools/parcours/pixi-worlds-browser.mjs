@@ -139,6 +139,34 @@ async function checkPlushRoom(page){
   assert.ok(result.train>2,'the wooden train moves on the rail while the camera is parked');
 }
 
+async function checkMeadowWildlife(page){
+  const samples=await page.evaluate(async()=>{
+    const {createRoute}=await import('./js/meadow/route.js');
+    const {paintedGround,paintedRoadWidth}=await import('./js/pixi-worlds/route.js');
+    const route=createRoute('meadow',paintedGround),species=new Set();
+    let worst=0,walkerLift=0;
+    for(const halt of [0,1,3,7,10]){
+      window.meadowScene.reset(10,halt);
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      for(const actor of document.querySelectorAll('#worldA [data-species]')){
+        const name=actor.dataset.species;
+        if(!['rabbit','roe-deer','hedgehog'].includes(name)||actor.style.display==='none')continue;
+        const pos=new window.DOMMatrix(actor.style.transform);
+        const verge=route.y(pos.e)-paintedRoadWidth(pos.e)*.63;
+        // Front to back, the grassy lane is 20 units deep. Young animals stand six units nearer.
+        worst=Math.max(worst,verge-20-pos.f,pos.f-verge-6);
+        if(name!=='rabbit')walkerLift=Math.max(walkerLift,Math.abs(new window.DOMMatrix(actor.lastElementChild.style.transform).f));
+        species.add(name);
+      }
+    }
+    window.meadowScene.reset(10,0);
+    return {species:[...species].sort(),worst,walkerLift};
+  });
+  assert.deepEqual(samples.species,['hedgehog','rabbit','roe-deer']);
+  assert.ok(samples.worst<.05,'meadow wildlife stands on its verge at every sampled halt');
+  assert.ok(samples.walkerLift<.05,'the deer and hedgehog keep contact with the grass');
+}
+
 async function checkEveryWorld(){
   const page=await browser.newPage({viewport:{width:1024,height:666}});
   try{
@@ -164,6 +192,7 @@ async function checkEveryWorld(){
         assert.match(String(await page.evaluate(()=>window.meadowScene.pokeTargets().animal?.species)),habitat==='meadow'?/rabbit|hedgehog|roe-deer|bee|butterfly/:habitat==='clouds'?/swallow|swift|crane|albatross|eagle/:habitat==='peluches'?/teddy-|plush-bunny/:habitat==='desert'?/fennec|camel|tortoise|meerkat|jerboa/:habitat==='jungle'?/hornbill|river-dolphin/:habitat==='beach'?/shore-crab|sea-turtle|sandpiper|hermit-crab|harbor-seal/:habitat==='forest'?/scarlet-macaw|blue-and-yellow-macaw/:habitat==='moon'?/moon-|star-fox|comet-owl/:habitat==='fairy'?/unicorn|pegasus|dragon|phoenix|jackalope/:habitat==='ice'?/penguin|fox|bear|walrus|owl/:/saurus|triceratops|parasaurolophus/,'the wildlife has tap targets');
       }
       else assert.ok(await page.evaluate(travelsOnPaint),habitat+' · painted surface under both characters');
+      if(habitat==='meadow')await checkMeadowWildlife(page);
       if(habitat==='peluches')await checkPlushRoom(page);
       if(habitat==='jungle'){
         const encounter=await page.evaluate(async()=>{
