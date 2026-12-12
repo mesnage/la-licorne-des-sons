@@ -1,10 +1,12 @@
 # Le royaume des licornes
 
-[Open the kingdom](../scene.html?scene&pixi&habitat=fairy) or [watch the gameplay capture](royal-garden.mp4). The clip cuts between halts to show the night and the answer screen.
+[Open the kingdom](../scene.html?pixi&habitat=fairy) or [watch the gameplay capture](royal-garden.mp4). The clip cuts between halts to show the night and the answer screen.
 
 The existing kingdom illustration supplies the rainbow sky, distant ridges, castle grounds, waterfall terraces and flowering banks. The shader animates the falls, brook, mist and light. The trail is a Pixi mesh built from the same route height and width functions used by the game. Hoof contact is checked by sampling the rendered trail under the two travellers while the game is paused at a known pose.
 
 The foal follows Paillette, rests during long stops and wakes when tapped. The mare bows if Paillette pauses nearby. The Pegasus descends to greet her, the fairy dragon breathes sparks, the jackalope bounds through the grass and the phoenix glides overhead. At night the windows light up, fireflies gather at the horn, and at questions the herd and trail fade into a clearing.
+
+Tap a crystal garden to send a sparkling rainbow to the horn. The flowers and crystals grow along the near bank in trail coordinates. At dusk a curtain of light rises behind the castle. The standalone walk fits this cycle into six letters. Adventure mode keeps ten halts per day. Reduced motion keeps the gardens still.
 
 ## Artwork
 

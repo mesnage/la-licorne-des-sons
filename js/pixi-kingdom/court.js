@@ -8,7 +8,7 @@ export const residents=[
   ['jackalope','jackalope',54,2390],['pegasus','pegasus',112,1370],
   ['phoenix','phoenix',103,0],['foal','unicorn',94,0]
 ];
-export function createCourt(stage,textures,reduced,sleepTexture){
+export function createCourt(stage,textures,reduced,sleepTexture,preview){
  const shade=stage.brush(112,28,c=>{
    c.scale(1,.25);const g=c.createRadialGradient(56,56,1,56,56,56);
    g.addColorStop(0,'#38354fc9');g.addColorStop(1,'#38354f00');c.fillStyle=g;c.fillRect(0,0,112,112);
@@ -29,9 +29,9 @@ export function createCourt(stage,textures,reduced,sleepTexture){
  let follower,rest=0,stride=0,width=0,height=0;
  function draw({time,dt,responseDt,hero,scroll,unit,top,w,h,focus,tint,night}){
    sleeper.visible=false; width=w;height=h;rest=hero.moving?0:rest+dt;
-   const goal=hero.x+148,change=goal-(follower??goal);
+   const goal=hero.x+158,change=goal-(follower??goal);
    const snap=follower===undefined||Math.abs(change)>650||reduced;
-   const dx=snap?0:change*(1-Math.exp(-dt*2.7));
+   const dx=snap?0:change*(1-Math.exp(-dt*7));
    follower=snap?goal:follower+dx;stride+=dx/15;
    for(const a of group){
      const {name,mesh,shadow,tw,th}=a,foal=name==='foal',peg=name==='pegasus',bird=name==='phoenix';
@@ -40,13 +40,15 @@ export function createCourt(stage,textures,reduced,sleepTexture){
      const near=smooth(1-Math.abs(hero.x-wx)/390), greeting=near*smooth(rest/.9);
      const restPose=foal?smooth((rest-3.1)/1.8)*(1-a.joy):0;
      const motion=foal?Math.min(1,Math.abs(dx)/Math.max(.001,dt)/115):0;
-     const turn=foal&&motion>.22?Math.sign(dx):hero.x>wx?1:-1;
+     // Hold the travelling pose until the hooves settle.
+     const turn=foal&&(motion>.04||hero.moving)?(dx<0?-1:1):hero.x>wx?1:-1;
      if(Math.abs(hero.x-wx)>35)a.turn=turn;
-     const air=peg?45+60*(1-greeting)+13*Math.cos(time*.81):0;
-     const x=bird?((.73+time*.033)%1)*(w+230)-115:(wx-scroll)/unit;
-     const floor=(kingdomRoute.y(wx)-(foal?44:90)-top)/unit;
+     const air=peg?(115+16*Math.cos(time*.81))*(1-greeting):0;
+     const flight=.73+time*.038-scroll*.21/(unit*(w+280));
+     const x=bird?(flight-Math.floor(flight))*(w+280)-140:(wx-scroll)/unit;
+     const floor=(kingdomRoute.y(wx)-(foal&&!preview?22:76)-top)/unit;
      const leap=name==='jackalope'?Math.max(0,Math.sin(time*1.6))**5*13:0;
-     const y=bird?h*(.15+.09*Math.sin(time*.49)):floor-(air+(reduced?0:leap+12*Math.sin(a.joy*Math.PI)))/unit;
+     const y=bird?h*(.21+.047*Math.sin(time*.49))+34/unit:floor-(air+(reduced?0:leap+12*Math.sin(a.joy*Math.PI)))/unit;
      const size=a.height/unit*(bird?.65+.35*night:1);
      a.joy=Math.max(0,a.joy-responseDt*.91);a.wx=wx;a.box=null;
      const show=(1-focus)*(bird?.69+.31*night:1);
@@ -69,13 +71,14 @@ export function createCourt(stage,textures,reduced,sleepTexture){
      for(let j=0;j<a.original.length;j+=2){
        const ox=a.original[j],oy=a.original[j+1],u=ox/tw,v=oy/th;
        const head=smooth((u-.56)/.32)*(1-v),leg=smooth((v-.59)/.34);
-       const toe=Math.sin(stride+Math.floor(u*6)*1.62)*leg*motion;
+       const gait=stride+(u>.52?Math.PI:0);
+       const toe=Math.cos(gait)*leg*motion;
        const tail=(1-smooth(u/.38))*Math.sin(time*2.2+v*4.)*(reduced?0:1);
-       const wing=(peg||bird)?(1-smooth(v/.68))*(1-smooth((u-.4)/.48)):0;
+       const wing=(peg||bird)?(peg?1-.94*greeting:1)*(1-smooth(v/.68))*(1-smooth((u-.4)/.48)):0;
        const ear=name==='jackalope'?head*cycle:0;
        const breathe=reduced?0:Math.sin(time*1.9+wx*.001)*.009;
        a.buffer.data[j]=ox+tw*(toe*.083+tail*.024+head*bow*.064+wing*cycle*.045+ear*.028);
-       a.buffer.data[j+1]=oy+th*(head*(.28*bow+.25*restPose)-Math.max(0,toe)*.079+
+       a.buffer.data[j+1]=oy+th*(head*(.28*bow+.25*restPose)-Math.max(0,-Math.sin(gait))*leg*motion*.079+
          wing*cycle*.19+(1-v)*(restPose*.17+breathe-.095*a.joy)+tail*.012);
      }
      a.buffer.update();

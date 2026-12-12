@@ -115,10 +115,10 @@ function dressDoors({el,svg,paths,doors,live}){
   }
 }
 
-export async function createKingdom(view,reduced){
+export async function createKingdom(view,reduced,preview=false){
   try{
     const {createRealm}=await import('./realm.js');
-    return await createRealm(view,reduced,{dress:dressDoors,lightCast,paintWing});
+    return await createRealm(view,reduced,{dress:dressDoors,lightCast,paintWing,paintVerge,preview});
   }catch(error){console.warn('Le nouveau royaume est indisponible. Chargement du jardin peint.',error);}
 
   const framing=new Float32Array([.50,.50,0,0]);

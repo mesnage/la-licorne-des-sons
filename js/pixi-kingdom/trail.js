@@ -33,7 +33,14 @@ void main(){
  float line=abs(fract(x/39.+.045*sin(y*4.))-.5);
  vec3 slab=mix(vec3(.86,.78,.70),vec3(.69,.62,.56),smoothstep(.46,.49,line)*.79);
  slab+=.033*(sand-.5)+.095*exp(-abs(edge-.78)*63.);
- stone=mix(stone,slab,vCrossing*.89);
+ // A double gilded edge and inset opals follow the curved bridge.
+ float rim=1.-smoothstep(.012,.049,abs(edge-.71));
+ float opal=abs(fract(x/39.)-.5)*2.+abs(edge-.7)*7.;
+ slab+=.045*cos(vec3(0.,2.,4.)+x*.047+y*2.);
+ slab=mix(slab,vec3(.84,.59,.28),rim*.86);
+ slab=mix(slab,vec3(1.,.91,.59),1.-smoothstep(.39,.50,opal));
+ slab=mix(slab,vec3(.36,.79,.80),1.-smoothstep(.21,.32,opal));
+ stone=mix(stone,slab,vCrossing*.97);
  stone*=uHour.rgb;float a=coverage*uHour.a;
  finalColor=vec4(stone*a,a);
 }`;

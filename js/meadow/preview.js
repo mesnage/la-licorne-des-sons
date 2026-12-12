@@ -37,21 +37,21 @@ if(new URLSearchParams(location.search).has('pixi')){
     const view=document.getElementById('view');
     if(jungle)landscape=await (await import('../pixi-jungle/jungle.js')).createJungle(view,reduced);
     else if(beach)landscape=await (await import('../pixi-beach/beach.js')).createBeach(view,reduced);
-    else if(habitat==='fairy')landscape=await (await import('../pixi-kingdom/garden.js')).createKingdom(view,reduced);
+    else if(habitat==='fairy')landscape=await (await import('../pixi-kingdom/garden.js')).createKingdom(view,reduced,!embedded);
     else landscape=await (await import('../pixi-worlds/world.js')).createStoryWorld(view,reduced,habitat);
     if(landscape.panorama!==false)document.body.classList.add('pixi-landscape-active');
   } catch(error) {
     console.warn('Le décor WebGL est indisponible. Chargement du monde peint.',error);
   }
 }
-if(!embedded&&(forest||jungle||indoor)&&landscape){
+if(!embedded&&(forest||jungle||indoor||habitat==='fairy')&&landscape){
   document.querySelector('#start h1').textContent=theme.name;
   if(indoor){
     svg.setAttribute('aria-label','Paillette traverse la chambre des peluches');
     document.querySelector('#end span').textContent='Bonne nuit, les peluches !';
   }
-  const invitation=indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
-  document.querySelector('#start p').textContent=invitation+(indoor?' Écoute la lettre et choisis le bon cube.':' Écoute la lettre et touche la bonne pierre.');
+  const invitation=habitat==='fairy'?'Touche les cristaux pour envoyer un arc-en-ciel à Paillette.':indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
+  document.querySelector('#start p').textContent=invitation+(indoor?' Écoute la lettre et choisis le bon cube.':habitat==='fairy'?' Écoute la lettre et touche le bon joyau.':' Écoute la lettre et touche la bonne pierre.');
   document.getElementById('note').textContent=theme.name;
   document.title=theme.name+' · La Licorne des Sons';
 }
@@ -151,7 +151,7 @@ function fit(){const a=innerWidth/innerHeight;VW=Math.max(640,Math.min(1500,750*
   fitRelief();
   const portrait=Math.max(0,Math.min(1,(.95-a)/.35));
   stageLift=Math.max(0,VH-750)*.12+(embedded||landscape?.paintBlock?sceneRaise*portrait:0);
-  heroScale=1+portrait*((jungle||indoor)&&landscape ? .10 : .24);stoneScale=landscape?.paintBlock?1:1+portrait*.10;
+  heroScale=1+portrait*((jungle||indoor||habitat==='fairy')&&landscape ? .10 : .24);stoneScale=landscape?.paintBlock?1:1+portrait*.10;
   for(const stone of answerStones)stone.g.setAttribute('transform',`translate(${stone.x} ${stone.y}) scale(${stoneScale})`);
   if(layerList)for(const L of layerList)if(L.tiles&&L.tiles.size&&needBottom(L)>(L.bottom??0)+1)dropTiles(L);
   $('skyg').style.background=custom?`linear-gradient(${custom.sky[0]} 0%,${custom.sky[1]} ${(h*.6).toFixed(1)}%,${custom.sky[2]} ${(h*.97).toFixed(1)}%)`:jungle?`linear-gradient(#73b4a6 0%,#b5d8b7 ${(h*.6).toFixed(1)}%,#eee1b5 ${(h*.97).toFixed(1)}%)`:forest?`linear-gradient(#496e61 0%,#9cb399 ${(h*.6).toFixed(1)}%,#e5d7a6 ${(h*.97).toFixed(1)}%)`:`linear-gradient(#8fcbc9 0%,#c9e6dc ${(h*.6).toFixed(1)}%,#f6ecd0 ${(h*.97).toFixed(1)}%)`;}
@@ -683,7 +683,7 @@ if(herd||landscape?.fauna)rabS.div.style.display='none';
 const fauna=herd?{species:wildlife.species,update(){},cheer:()=>herd.cheer(),poke:(x,y)=>herd.poke(x,y),targets:()=>herd.targets(),wave:x=>herd.wave(x),
   guests:(...args)=>wildlife.guests(...args),destroy:()=>wildlife.destroy()}:wildlife;
 const heroInfo={x:0,y:0,scale:1,moving:false};
-if(!embedded&&indoor&&herd){
+if(!embedded&&(indoor||habitat==='fairy')&&herd){
   $('view').addEventListener('pointerdown',event=>{
     if(started&&!paused&&!event.target.closest('.stone,button,a'))herd.poke(event.clientX,event.clientY);
   });
@@ -695,7 +695,7 @@ scratch.remove();fit();
 
 // A few far-off birds cross the sky; each is one tiny bitmap moved and flapped with transforms.
 const flock=[];
-if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches'].includes(habitat))for(let i=0;i<5;i++){
+if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches','fairy'].includes(habitat))for(let i=0;i<5;i++){
   const n=sprite(g=>el('path',{d:'M-11 1Q-6-7 0 0Q6-7 11 1Q6-3 0 3Q-6-3-11 1Z',fill:habitat==='ice'?'#6f8fa4':'#5f6f6a',opacity:.75},g),0,0);
   n.style.left=n.style.top='0';birdS.div.append(n);flock.push({n,x:R(0,1700),y:R(40,170)+(i%2?-R(120,420):0),v:R(14,26),p:R(0,6),s:R(.7,1.25)});}
 

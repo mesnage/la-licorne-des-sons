@@ -18,13 +18,21 @@ void main(){
  float gold=sin(day*3.14159),rose=exp(-pow((day-.64)*6.,2.));
  sky=mix(sky,sky*vec3(1.,.86,.86)+vec3(.08,.02,.006),rose*.85);
  sky=mix(sky,vec3(.030,.042,.12)+sky*.067,night);
- vec2 star=q*uSize/3.;float glint=hash(floor(star));
- sky+=night*step(.9972,glint)*(.4+.4*sin(t*.71+glint*91.))*vec3(.76,.80,.96);
+ vec2 star=q*uSize/6.;float glint=hash(floor(star));
+ sky+=night*step(.989,glint)*exp(-dot(fract(star)-.5,fract(star)-.5)*24.)*(.4+.4*sin(t*.71+glint*91.))*vec3(.76,.80,.96);
  vec2 aspect=vec2(uSize.x/uSize.y,1.);
  vec2 r=(q-vec2(.83-.29*day,.095+.07*(1.-gold)))*aspect;
  sky+=(1.-night)*exp(-length(r)*11.)*vec3(.40,.27,.11);
  vec2 moon=(q-vec2(.73,.095))*aspect;
  sky+=night*(1.-smoothstep(.017,.019,length(moon)))*smoothstep(.014,.017,length(moon+vec2(.008,-.004)))*vec3(.86,.89,.98);
+ // Spectral corona behind the towers, turning to dancing curtains at dusk.
+ float arc=length((q-vec2(.55,.41))*vec2(1.03,1.))-.387;
+ vec3 spectrum=.62+.38*cos(arc*84.+vec3(0.,2.1,4.2));
+ float veil=noise(vec2(q.x*24.+t*.26,q.y*2.-t*.32));
+ sky+=spectrum*exp(-abs(arc)*27.)*(.22+.24*uWeather.z)*(1.-night);
+ float ribbon=q.y-.09-.044*sin(q.x*8.+t*.38)-.035*veil;
+ sky+=night*vec3(.21,.76,.72)*exp(-abs(ribbon)*23.)*(.14+.66*veil);
+ sky+=night*vec3(.57,.25,.78)*exp(-abs(ribbon+.06)*24.)*veil;
  vec4 ridge=layer(1.,p+vec2(-.029*pan,0.));
  vec3 colour=over(sky,ridge);
  vec3 ambient=mix(vec3(1.,.97-.07*rose,.97-.10*rose),vec3(.25,.32,.54),night);
@@ -68,12 +76,17 @@ void main(){
  float width=19.+21.*smoothstep(-52.,123.,downstream)+3.*sin(downstream*.053);
  float reach=step(0.,segment)*(1.-step(1.5,mod(segment,3.)))*
    smoothstep(-160.,-98.,downstream)*(1.-smoothstep(122.,178.,downstream))*(1.-focus);
+ float gravel=noise(vec2(wx*.13,wy*.21));
+ width+=7.*(gravel-.5);
+ float margin=abs(across)-width;
+ float bank=(1.-smoothstep(1.,13.,abs(margin)))*reach;
+ colour=mix(colour,ambient*mix(vec3(.24,.35,.27),vec3(.87,.78,.62),gravel),bank*.86);
  float brookMask=(1.-smoothstep(width-2.,width+3.,abs(across)))*reach;
  float wave=pow(max(0.,sin(downstream*.52-t*2.7+sin(across*.22)*1.6)),9.);
  vec3 stream=mix(vec3(.23,.48,.48),vec3(.50,.75,.68),noise(vec2(wx*.018,wy*.064+t*.22)));
- colour=mix(colour,(stream+wave*.13)*ambient,brookMask*.94);
+ colour=mix(colour,(stream+wave*.13+vec3(.44,.55,.49)*exp(-abs(margin+3.)*.28)*gravel)*ambient,brookMask*.94);
  float shafts=smoothstep(.3,.72,noise(vec2(atan(r.x,max(.0002,r.y))*8.6-t*.10,3.8)))*exp(-length(r)*2.8)*smoothstep(.0,.06,r.y);
- colour=mix(colour,vec3(1.,.91,.73),shafts*(1.-night)*.27);
+ colour=mix(colour,vec3(1.,.91,.73),shafts*(.39-.22*night)*(1.-focus*.7));
  float lamp=exp(-length((q-uRealm.yz)*aspect)*11.);
  colour+=night*(1.-focus)*lamp*vec3(.49,.29,.12);
  colour=mix(colour,mix(turf,vec3(.67,.74,.60),.44),focus*smoothstep(shore-.01,shore+.21,q.y)*.87);
