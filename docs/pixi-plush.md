@@ -1,16 +1,26 @@
 # Le monde des peluches
 
-[Enter the nursery](../scene.html?scene&pixi&habitat=peluches) · [Watch the gameplay capture](plush-nursery.mp4)
+[Enter the nursery](../scene.html?pixi&habitat=peluches) · [Watch the gameplay capture](plush-nursery.mp4)
 
 Paillette walks along a woven runner through a playroom with a window seat, a puppet theatre and a dollmaker’s table. The paintings include the furniture’s contact shadows. The room, foreground props, carpet and railway share the same camera translation. The two painted sections meet at a common skirting board and dado. On tall screens a hanging mobile and a quilt box frame the room.
 
 A wooden locomotive pulls a bunny wagon and a teddy coach on a push–pull railway behind Paillette. Its axles turn with signed travel on the rails, including when it reverses. It coasts towards Paillette as she walks and shunts near her when she stops. In reduced motion the train parks at the current halt. Bedtime brings moonlight to the window seat, lamplight to the worktable and a warm pool of light ahead of the engine.
 
-Ourson miel walks beside Paillette, naps during long pauses and wakes to a tap. The cocoa bear waves, the bunny bounces, and the rose bear carries a felt heart. At the tenth halt, the star-holding panda waits at the lilac tent. The question doors are framed as little puppet theatres standing on the rug.
+Eight passengers ride a wooden Ferris wheel near the window. Tap its hub to wind it up. Each seat hangs from a separate pin and swings as the speed changes. A teddy aviator swings overhead on two strings. The fox and giraffe take turns bowing on the puppet stage. At bedtime the fairy lights come on and a star projector turns across the room.
+
+On the near side of the rug, tap a ball to see three diminishing bounces, a rocking horse to set its curved runners moving or a spinning top to speed up its painted belt. A tap on the engine sends a puff of cotton steam up the chimney. The toys pause under reduced motion. The standalone walk uses six rounds of wooden letter blocks. In the full game, the floor clears and a seated plush joins the child at the three theatre doors.
+
+Ourson miel walks beside Paillette, naps during long pauses and wakes to a tap. The cocoa bear waves, the bunny pops out of a spring-loaded box, and the rose bear carries a felt heart. At the tenth halt, the star-holding panda waits at the lilac tent. The question doors are framed as little puppet theatres standing on the rug.
 
 ## Artwork
 
 The original plush toys, furniture cutouts and wooden train are reused. The following six paintings were made with the built-in ImageGen tool and encoded as WebP. The renderer is in [js/pixi-plush](../js/pixi-plush).
+
+### [toybox](../assets/pixi-plush/toybox.webp)
+
+The built-in ImageGen tool generated the twelve-toy atlas with a transparent background. Its final prompt follows.
+
+> Create a single high resolution landscape PNG TRANSPARENT sprite atlas for a lavish French illustrated children's book game. Exactly TWELVE isolated vintage toys evenly arranged in a perfectly aligned rectangular grid, FOUR columns and THREE rows, each occupying its own invisible equal square cell on a 4:3 canvas. All objects centered inside their cells with 10% transparent padding, never touching. No floor shadows, backgrounds, sparkle marks, lettering or grid. Richly detailed hand-painted gouache, silky pigment strokes, dark honey outlines, fine gold accents with ivory, cranberry red, deep teal, cornflower and golden ochre, warm highlights upper left. Lush, sweet, charming, tactile textile, lacquered wood and brass. Front view with just slight glimpse of top faces. Top row left to right: (1) a seated soft plush sky-blue baby elephant with upturned trunk, embroidered eyes, yellow bow, pink ears; (2) a tall joyful patchwork stuffed giraffe sitting, golden ochre with chestnut patches; (3) a sitting adorable plump rust red stuffed fox with white belly and blue scarf; (4) a rosy-cheeked cloth doll with auburn wool curls, lace dress in rich teal. Middle row left to right: (1) red wooden toy biplane side view pointing right with little teddy bear aviator, no propeller; (2) a round striped classic red cream and blue beach ball, perfectly circular silhouette; (3) an upright classic painted wooden spinning top with a knob on top, pointed at bottom, decorated with horizontal red and teal bands and small golden diamond patterns; (4) single friendly turquoise and gold vintage tin robot with square head, antenna and red push buttons standing on both feet. Bottom row left to right: (1) a fairytale castle built entirely from colourful wooden toy blocks with pointed turrets and a central arch; (2) a large tipped over wicker hamper overflowing with colourful little stuffed animals; (3) a little red and gold striped marching drum with crossed sticks; (4) a beautiful multicoloured stacking ring toy with round wooden knob. Include all 12 toys only, equal cell size. No props outside of the toy silhouettes. These will be cut up for individual animated sprites. True alpha background.
 
 ### [window-seat](../assets/pixi-plush/window-seat.webp)
 

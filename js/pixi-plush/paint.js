@@ -78,5 +78,23 @@ void main(){
  color+=vec3(.77,.85,.85)*night*panes*crescent;
  vec2 lightUV=(vec2(b,wallY)-vec2(.806,.225))*vec2(2.2,1.);
  color+=vec3(.82,.43,.13)*exp(-length(lightUV)*10.)*night*(1.-windowRoom);
+ // At bedtime a star projector slowly turns across the walls and the rug.
+ // The projected shapes follow the room camera and fade during questions.
+ if(night>.001&&focus<.99){
+   vec2 panel=vec2(mod(world.x+210.,840.)-420.,world.y-130.);
+   float angle=.16*sin(t*.23)+.00035*panel.y;
+   vec2 p=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*panel;
+   vec2 id=floor(p/108.);
+   float seed=hash(id);
+   vec2 delta=mod(p,108.)-54.+(vec2(seed,hash(id+17.))-.5)*49.;
+   float r=length(delta);
+   float starAngle=atan(delta.y,delta.x)+t*.13+seed*9.;
+   float wedge=mod(starAngle+ .62832,1.25664)-.62832;
+   float star=r*(cos(wedge)+2.4*abs(sin(wedge)));
+   float shape=1.-smoothstep(8.+seed*10.,12.+seed*10.,star);
+   float beam=gauss(panel.x/326.)*(1.-smoothstep(325.,740.,panel.y));
+   float sparkle=beam*(.62+.38*sin(t*.91+seed*53.))*(.47*shape+.22*gauss(r/22.));
+   color+=mix(vec3(.62,.85,1.),vec3(1.,.79,.4),seed)*sparkle*night*(1.-focus);
+ }
  finalColor=vec4(color,1.);
 }`;

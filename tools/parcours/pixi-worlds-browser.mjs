@@ -132,10 +132,15 @@ async function checkPlushRoom(page){
       pose.dt=1/12;
       for(let i=0;i<18;i++)room.draw(pose);
       const moving=read();
-      return {drift,train:difference(truck,moving,0,122,525,roomLayout.rail-51,roomLayout.rail)};
+      const taps=[[773,169],[278,650],[440,637],[759,592]].map(([x,y])=>room.herd.poke(x-shift,y));
+      room.draw({...pose,question:true,dt:0});
+      const duringQuestion=room.herd.poke(773-shift,169);
+      return {drift,taps,duringQuestion,train:difference(truck,moving,0,122,525,roomLayout.rail-51,roomLayout.rail)};
     }finally{room.destroy();host.remove();}
   });
   assert.ok(result.drift.every(d=>d<1.6),'the painted wall, baseboard, railway, rug and furniture register during a camera truck');
+  assert.deepEqual(result.taps,['wheel','ball','top','horse'],'moving toys respond in room coordinates');
+  assert.equal(result.duringQuestion,null,'the puppet theatre keeps the answer area clear');
   assert.ok(result.train>2,'the wooden train moves on the rail while the camera is parked');
 }
 

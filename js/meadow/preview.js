@@ -44,9 +44,14 @@ if(new URLSearchParams(location.search).has('pixi')){
     console.warn('Le décor WebGL est indisponible. Chargement du monde peint.',error);
   }
 }
-if(!embedded&&(forest||jungle)&&landscape){
+if(!embedded&&(forest||jungle||indoor)&&landscape){
   document.querySelector('#start h1').textContent=theme.name;
-  document.querySelector('#start p').textContent=(jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.')+' Écoute la lettre et touche la bonne pierre.';
+  if(indoor){
+    svg.setAttribute('aria-label','Paillette traverse la chambre des peluches');
+    document.querySelector('#end span').textContent='Bonne nuit, les peluches !';
+  }
+  const invitation=indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
+  document.querySelector('#start p').textContent=invitation+(indoor?' Écoute la lettre et choisis le bon cube.':' Écoute la lettre et touche la bonne pierre.');
   document.getElementById('note').textContent=theme.name;
   document.title=theme.name+' · La Licorne des Sons';
 }
@@ -145,8 +150,8 @@ function fit(){const a=innerWidth/innerHeight;VW=Math.max(640,Math.min(1500,750*
   if(topDiv)topDiv.style.top=(750-VH).toFixed(1)+'px';
   fitRelief();
   const portrait=Math.max(0,Math.min(1,(.95-a)/.35));
-  stageLift=Math.max(0,VH-750)*.12+(embedded?sceneRaise*portrait:0);
-  heroScale=1+portrait*(jungle&&landscape ? .10 : .24);stoneScale=1+portrait*.10;
+  stageLift=Math.max(0,VH-750)*.12+(embedded||landscape?.paintBlock?sceneRaise*portrait:0);
+  heroScale=1+portrait*((jungle||indoor)&&landscape ? .10 : .24);stoneScale=landscape?.paintBlock?1:1+portrait*.10;
   for(const stone of answerStones)stone.g.setAttribute('transform',`translate(${stone.x} ${stone.y}) scale(${stoneScale})`);
   if(layerList)for(const L of layerList)if(L.tiles&&L.tiles.size&&needBottom(L)>(L.bottom??0)+1)dropTiles(L);
   $('skyg').style.background=custom?`linear-gradient(${custom.sky[0]} 0%,${custom.sky[1]} ${(h*.6).toFixed(1)}%,${custom.sky[2]} ${(h*.97).toFixed(1)}%)`:jungle?`linear-gradient(#73b4a6 0%,#b5d8b7 ${(h*.6).toFixed(1)}%,#eee1b5 ${(h*.97).toFixed(1)}%)`:forest?`linear-gradient(#496e61 0%,#9cb399 ${(h*.6).toFixed(1)}%,#e5d7a6 ${(h*.97).toFixed(1)}%)`:`linear-gradient(#8fcbc9 0%,#c9e6dc ${(h*.6).toFixed(1)}%,#f6ecd0 ${(h*.97).toFixed(1)}%)`;}
@@ -378,18 +383,22 @@ const stops=embedded?[]:targets.map((t,i)=>{
   const opts=shuffle([t,...shuffle(LETTERS.filter(l=>l!==t)).slice(0,2)]);
   const x0=X0+i*GAP;
   const stones=opts.map((letter,k)=>{
-    const x=x0+185+k*140,y=surfaceY(x)-34;
+    const x=x0+(landscape?.paintBlock?151+k*120:185+k*140),y=surfaceY(x)+(landscape?.paintBlock?39:-34);
     const g=el('g',{class:'stone',transform:`translate(${x} ${y}) scale(${stoneScale})`,role:'button','aria-hidden':'true','aria-label':'Lettre '+letter.toUpperCase()},liveBehind);
+    if(landscape?.paintBlock)g.style.visibility='hidden';
     const blooms=el('g',{},g);
-    for(let b=0;b<7;b++){const f=b%3===1?thrift(blooms,-58+b*19,R(4,10),R(.7,.95),WL):flower(blooms,-58+b*19+R(-4,4),R(2,10),R(.8,1.25),pick(['#e59aa4','#e0ad4c','#fbf3e4','#f2c4bd']));
+    if(!landscape?.paintBlock)for(let b=0;b<7;b++){const f=b%3===1?thrift(blooms,-58+b*19,R(4,10),R(.7,.95),WL):flower(blooms,-58+b*19+R(-4,4),R(2,10),R(.8,1.25),pick(['#e59aa4','#e0ad4c','#fbf3e4','#f2c4bd']));
       const w=el('g',{class:'bloom'},blooms);w.style.transitionDelay=(b*70)+'ms';w.append(f);}
     el('ellipse',{cx:0,cy:4,rx:58,ry:9,fill:'#2c4a2c',opacity:.2},g);
     const inner=el('g',{class:'inner'},g);
-    el('path',{class:'body',d:'M-52 0Q-58-56-30-84Q0-104 32-84Q58-58 52 0Q0 10-52 0Z',...wa(WL.stone,3,.3)},inner);
-    el('path',{d:'M52 0Q58-58 32-84Q44-52 30-6Q44-2 52 0Z',fill:'#8f8672',opacity:.28},inner);
-    for(let q=0;q<4;q++)el('circle',{cx:f1(R(-40,-16)),cy:f1(R(-70,-52)),r:f1(R(2,4.5)),fill:'#d9a441',opacity:.55},inner);
-    for(const a of [-46,-38,36,44])el('path',{d:`M${a} 2q-2-10 ${a<0?-5:5}-15`,stroke:'#587a48','stroke-width':3,'stroke-linecap':'round',fill:'none'},inner);
-    el('path',{class:'ring',d:'M-52 0Q-58-56-30-84Q0-104 32-84Q58-58 52 0Q0 10-52 0Z',fill:'none',stroke:'#b9506b','stroke-width':4,opacity:0},inner);
+    if(landscape?.paintBlock)landscape.paintBlock(el,inner,k);
+    else{
+      el('path',{class:'body',d:'M-52 0Q-58-56-30-84Q0-104 32-84Q58-58 52 0Q0 10-52 0Z',...wa(WL.stone,3,.3)},inner);
+      el('path',{d:'M52 0Q58-58 32-84Q44-52 30-6Q44-2 52 0Z',fill:'#8f8672',opacity:.28},inner);
+      for(let q=0;q<4;q++)el('circle',{cx:f1(R(-40,-16)),cy:f1(R(-70,-52)),r:f1(R(2,4.5)),fill:'#d9a441',opacity:.55},inner);
+      for(const a of [-46,-38,36,44])el('path',{d:`M${a} 2q-2-10 ${a<0?-5:5}-15`,stroke:'#587a48','stroke-width':3,'stroke-linecap':'round',fill:'none'},inner);
+      el('path',{class:'ring',d:'M-52 0Q-58-56-30-84Q0-104 32-84Q58-58 52 0Q0 10-52 0Z',fill:'none',stroke:'#b9506b','stroke-width':4,opacity:0},inner);
+    }
     const t=el('text',{x:-4,y:-26,'text-anchor':'middle','font-size':56,'font-weight':700,fill:C.ink},inner);
     t.textContent=letter.toUpperCase();
     const s=el('tspan',{'font-size':42,dx:5,'font-weight':600},t);s.textContent=letter;
@@ -674,6 +683,11 @@ if(herd||landscape?.fauna)rabS.div.style.display='none';
 const fauna=herd?{species:wildlife.species,update(){},cheer:()=>herd.cheer(),poke:(x,y)=>herd.poke(x,y),targets:()=>herd.targets(),wave:x=>herd.wave(x),
   guests:(...args)=>wildlife.guests(...args),destroy:()=>wildlife.destroy()}:wildlife;
 const heroInfo={x:0,y:0,scale:1,moving:false};
+if(!embedded&&indoor&&herd){
+  $('view').addEventListener('pointerdown',event=>{
+    if(started&&!paused&&!event.target.closest('.stone,button,a'))herd.poke(event.clientX,event.clientY);
+  });
+}
 const animals=dt=>{heroInfo.x=uni.x;heroInfo.y=surfaceY(uni.x)+6;heroInfo.scale=heroScale*travelScale(uni.x);heroInfo.moving=uni.v>25;fauna.update(dt,cam,VW,heroInfo);};
 const cheerAnimals=()=>{fauna.cheer();landscape?.cheer();};
 if(fork)fork.setGuests(fauna.guests(fork.life));
@@ -742,6 +756,7 @@ function markJourney(keepPortal=false){
 }
 
 function openQuestion(){const s=stops[cur];state='ask';targetEl.textContent=s.target.toUpperCase();prompt.classList.remove('away');
+  if(landscape?.paintBlock)for(const st of s.stones)st.g.style.visibility='visible';
   s.stones.forEach(st=>{st.g.classList.add('live');st.g.setAttribute('tabindex',0);st.g.removeAttribute('aria-hidden');});ask();
   if(demo)later(()=>choose(cur,s.stones.find(st=>st.letter===s.target)),900);}
 function burst(x,y,n,cols){for(let i=0;i<n;i++){const a=R(-Math.PI,0),sp=R(60,210);
@@ -755,6 +770,7 @@ function choose(i,stone){if(paused||state!=='ask'||i!==cur)return;const s=stops[
   burst(stone.x,stone.y-70,22,['#e0ad4c','#fbf3e4','#e59aa4','#6fbfb8']);
   gems.children[collected++].classList.add('got');uni.hop=0;later(()=>pal.hop=0,160);cheerAnimals();
   dusk.style.opacity=(collected/STOPS*.16).toFixed(3);
+  if(landscape?.paintBlock)later(()=>{for(const st of s.stones)st.g.style.visibility='hidden';},reduced?250:820);
   later(()=>{cur++;if(cur<STOPS){goal=stops[cur].x;state='walk';}else{goal=CASTLE;state='finale';}},reduced?300:950);}
 function step(a,dt,target,max,snap){const want=Math.max(0,Math.min(max,(target-a.x)*2.4+14));a.v+=(want-a.v)*Math.min(1,dt*5);
   let dx=a.v*dt;if(a.x+dx>=target){dx=Math.max(0,target-a.x);if(snap||a.v<30)a.v=0;}
@@ -803,7 +819,8 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   if(!embedded&&(state==='walk'||state==='arrive')&&uni.v===0&&Math.abs(goal-uni.x)<1)openQuestion();
   if(state==='finale'&&uni.v===0&&finaleT<0){finaleT=0;endEl.classList.add('on');chime();uni.hop=0;later(()=>pal.hop=0,200);}
   // camera
-  const focus=embedded?uni.x+cameraLead():state==='finale'?uni.x+170:(state==='cheer'||state==='ask')&&cur<STOPS?stops[cur].x+225:uni.x+225;
+  const lead=landscape?.paintBlock?Math.min(225,VW*.21):225;
+  const focus=embedded?uni.x+cameraLead():state==='finale'?uni.x+170:(state==='cheer'||state==='ask')&&cur<STOPS?stops[cur].x+lead:uni.x+lead;
   const tc=Math.max(0,focus-VW/2);cam=(landscape&&reduced)||Math.abs(tc-cam)<.08?tc:cam+(tc-cam)*(1-Math.exp(-dt*4));
   syncTiles(document.body.dataset.moving==='true'||state==='walk'||state==='finale'?0:1);
   for(const L of layers)if(L.div&&L.f){const x=(-cam*L.f).toFixed(2);if(x!==L.lastX){L.lastX=x;L.div.style.transform=`translate3d(${x}px,0,0)`;}}

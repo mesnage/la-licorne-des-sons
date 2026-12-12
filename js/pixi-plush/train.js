@@ -37,7 +37,7 @@ export function woodenRailway(stage,textures){
   // Its axle angle integrates signed travel on the rails, including reversals.
   let engineWorld=NaN,lastHero=NaN,velocity=0,distance=0;
   const scale=1.02;
-  return scene=>{
+  return (scene,play)=>{
     const {time,dt,unit,hero,reduced,focus,tint,night}=scene;
     const goal=hero.x+125+(reduced?0:142*Math.sin(time*.30));
     if(!Number.isFinite(engineWorld)||Math.abs(hero.x-lastHero)>400||reduced){
@@ -50,6 +50,7 @@ export function woodenRailway(stage,textures){
     lastHero=hero.x;
     root.position.set(screenX(engineWorld,scene),screenY(roomLayout.rail,scene));
     root.scale.set(scale/unit);root.alpha=1-.76*focus;
+    const whistle=play('train',engineWorld-93,roomLayout.rail-36,284,78,0);
     let x=0;
     for(const [i,car] of cars.entries()){
       const {width,r,body,shadow,link,wheels}=car;
@@ -66,11 +67,11 @@ export function woodenRailway(stage,textures){
     lens.position.set(engine.width*.468,-engine.r-engine.body.height*.42);
     headlight.position.set(engine.width*.99,-1);headlight.width=128;headlight.height=17;
     headlight.alpha=night*(1-focus*.65);
-    lens.scale.set(.32+night*.53);lens.alpha=.15+.75*night;
+    lens.scale.set(.32+night*.53);lens.alpha=Math.min(1,.15+.75*night+.73*whistle);
     for(const [i,p] of puffs.entries()){
-      const age=(time*.65+i/puffs.length)%1;
-      p.position.set(engine.width*.30-age*47,-engine.body.height-engine.r-age*22);
-      p.scale.set(.09+.33*age);p.alpha=reduced?0:(1-age)*Math.sin(Math.PI*age)*(.28+.40*Math.min(1,Math.abs(velocity)/85))*(1-night*.26);
+      const age=(time*.65-whistle+i/puffs.length+1)%1;
+      p.position.set(engine.width*.30-age*47,-engine.body.height-engine.r-age*(22+whistle*45));
+      p.scale.set(.09+(.33+whistle*.44)*age);p.alpha=reduced?0:(1-age)*Math.sin(Math.PI*age)*(.28+.34*whistle+.40*Math.min(1,Math.abs(velocity)/85))*(1-night*.26);
     }
   };
 }
