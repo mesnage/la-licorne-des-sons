@@ -227,14 +227,24 @@ async function checkEveryWorld(){
           let jungle;
           try{
             jungle=await createJungle(view,false);
+            const perch=()=>jungle.herd.targets().find(t=>t.species==='hornbill');
+            const bird=perch();
+            const tapped=jungle.herd.poke(bird.x+bird.width*.5,bird.y+bird.height*.5);
+            jungle.draw({dt:.32});
+            const lift=perch().y-bird.y;
+            jungle.draw({dt:.14,scroll:80});
+            const travel=bird.x-perch().x;
             for(let i=0;i<32;i++){
               jungle.draw({dt:.18});
               const box=jungle.herd.targets().find(t=>t.species==='river-dolphin');
-              if(box)return jungle.herd.poke(box.x+box.width*.5,box.y+box.height*.5);
+              if(box)return {tapped,lift,travel,dolphin:jungle.herd.poke(box.x+box.width*.5,box.y+box.height*.5)};
             }
           }finally{jungle?.destroy();view.remove();}
         });
-        assert.equal(encounter,'river-dolphin','a breaching dolphin responds to a tap');
+        assert.equal(encounter.tapped,'hornbill');
+        assert.equal(encounter.lift,0,'the hornbill stays on the cap when tapped');
+        assert.equal(encounter.travel,80,'the post and bird share the deck camera');
+        assert.equal(encounter.dolphin,'river-dolphin','a breaching dolphin responds to a tap');
       }
       if(habitat==='beach'){
         const soles=page.locator('[data-surf-contact]');

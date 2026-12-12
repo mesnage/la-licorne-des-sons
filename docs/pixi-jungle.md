@@ -1,14 +1,14 @@
 # La jungle des cascades
 
-[Walk through the jungle](../pixi-jungle.html) · [Watch the gameplay capture](waterfall-jungle.mp4)
+[Play the jungle](../scene.html?pixi&habitat=jungle) · [Walk through the jungle](../pixi-jungle.html) · [Watch the gameplay capture](waterfall-jungle.mp4)
 
 ![Paillette crossing the lake on a suspended wooden bridge](pixi-jungle.webp)
 
-Paillette and Momo cross a chain of mossy islands. The bridge planks and both travellers sample the same sagging curve. The camera looks between the two handrails, with the far rope behind the travellers and the near rope in front of their legs.
+Paillette and Momo cross a chain of mossy islands. The planks follow the sag of the ropes. Paillette plants each hoof on the curve below it, and Momo tilts with the deck. At each landing a hornbill looks down from the wooden cap of the far post. Tap it to see it nod while its feet stay planted. The opposite post carries the lanterns. The camera looks between the two handrails, with the far rope behind the travellers and the near rope in front of their legs.
 
 Across the lake, threads of water descend a painted cliff. A second shelf of waterfalls moves behind stands of rainforest trees as the camera travels. Smaller springs spill from the islands underfoot. Each fall has moving streaks in its water and the lake has a separate ripple pattern. The canopy admits warm shafts of sunlight during the day. At the final halt, mist and ripples pick up the moonlight.
 
-River dolphins surface in two lanes. Adults and calves breach in succession, turning nose-down as they re-enter the lake. The waterline hides the submerged part of the animal and the splash opens into rings. In reduced motion the dolphins rest at the surface. During reading questions a mossy terrace comes forward and the root arches frame the answer signs.
+A pod of river dolphins breaches behind the nearer trees. Out in front of the islands, another dolphin follows a longer arc across the open water. Each animal turns along its trajectory, with a rippling reflection underneath. The waterline hides the submerged part of the animal and the splash opens into rings. In reduced motion the dolphins rest at the surface. During reading questions a mossy terrace comes forward and the root arches frame the answer signs.
 
 ## Artwork
 

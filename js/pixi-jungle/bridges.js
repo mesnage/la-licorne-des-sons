@@ -1,6 +1,6 @@
 // The same curve is sampled for the woven handrails, painted planks and both walkers.
-export const firstHalt=320,spacing=640,abutment=73;
-const levels=[470,447,483,456],sags=[42,54,46,57];
+export const firstHalt=320,spacing=640,abutment=166;
+const levels=[470,447,483,456],sags=[29,33,31,34];
 const variant=i=>((i%levels.length)+levels.length)%levels.length;
 export const bankY=i=>levels[variant(i)];
 const span=spacing-2*abutment;
@@ -11,9 +11,23 @@ function localY(i,x){
 }
 export const route={
   y(wx){const i=Math.floor((wx-firstHalt)/spacing);return localY(i,wx-firstHalt-i*spacing);},
+  // Sample the plank below each planted hoof. On the curved section a
+  // straight tangent through the belly can miss the deck by several pixels.
+  footOffset(wx,dx,angle,scale){
+    const c=Math.cos(angle),s=Math.sin(angle);
+    const y=route.y(wx),local=dx*scale;
+    let offset=0;
+    for(let i=0;i<2;i++){
+      const deck=route.y(wx+local*c-offset*s);
+      offset=(deck-y-local*s)/c;
+    }
+    return offset/scale;
+  },
   at(wx){const x=((wx-firstHalt)%spacing+spacing)%spacing;return x>abutment&&x<spacing-abutment?{kind:'rope'}:null;}
 };
-const top=333,height=274;
+// The rear post and its cap carry both the handrail and the hornbill.
+export const perchX=abutment-8,perchY=-109;
+const top=316,height=290;
 function paintSpan(c,i,front,grain){
   const density=2;c.scale(density,density);c.translate(0,-top);
   const y=x=>localY(i,x);
@@ -28,11 +42,17 @@ function paintSpan(c,i,front,grain){
   const along=(x0,x1,offset,sag=0)=>Array.from({length:19},(_,j)=>{
     const u=j/18,x=x0+(x1-x0)*u;return [x,y(x)+offset+sag*Math.sin(Math.PI*u)];
   });
-  const from=abutment-8,to=spacing-abutment+8,sections=6,edge=front?34:-25;
+  const from=perchX,to=spacing-perchX,sections=6,edge=front?34:-25;
   if(!front){
+    for(const x of [from,to]){
+      c.save();c.translate(x+5,y(x)+8);c.scale(1,.54);
+      const shade=c.createRadialGradient(0,0,2,0,0,54);
+      shade.addColorStop(0,'#2d2014aa');shade.addColorStop(1,'#2d201400');
+      c.fillStyle=shade;c.fillRect(-54,-54,108,108);c.restore();
+    }
     rope(along(from,to,36),7);
-    for(let n=0;n<27;n++){
-      const left=from+(to-from)*n/27,right=from+(to-from)*(n+1)/27-.9;
+    for(let n=0;n<18;n++){
+      const left=from+(to-from)*n/18,right=from+(to-from)*(n+1)/18-.9;
       const v=.5+.5*Math.sin(n*17.81+i*2.7),lean=10+3.1*v;
       const corners=[[left,y(left)-26],[right,y(right)-27],[right+lean,y(right)+32+v*3],[left+lean,y(left)+34]];
       const fill=(pts,color)=>{c.fillStyle=color;c.beginPath();pts.forEach(([x,yy],j)=>j?c.lineTo(x,yy):c.moveTo(x,yy));c.closePath();c.fill();};
@@ -55,10 +75,19 @@ function paintSpan(c,i,front,grain){
   }
   const postH=front?55:71;
   for(let n=0;n<=sections;n++){
-    const x=from+(to-from)*n/sections,yy=y(x)+edge;
+    const x=from+(to-from)*n/sections+(front?11:0),yy=y(x)+edge;
     if(n===0||n===sections){
-      stroke([[x+2,yy+7],[x-1,yy-postH-7]],'#62452e',8);
-      stroke([[x,yy+4],[x-2,yy-postH-8]],'#cc9c61',4);
+      const cap=front?yy-postH-9:yy-edge+perchY;
+      const foot=yy+(front?11:5);
+      stroke([[x,foot],[x,cap+3]],'#543723',12);
+      stroke([[x-1,foot-1],[x-1,cap+3]],'#92633b',8);
+      stroke([[x-3,foot-4],[x-3,cap+3]],'#d79e60',2);
+      for(const lift of [5,8,11])stroke([[x-6,foot-lift],[x+5,foot-lift+2]],'#d4ae73',2.4);
+      if(!front){
+        stroke([[x-13,cap+3],[x+13,cap+3]],'#573727',8);
+        stroke([[x-13,cap+2],[x+13,cap+2]],'#dfb779',3);
+        stroke([[x-10,cap+1],[x+8,cap+1]],'#9ba44d',2);
+      }
     }else{
       rope([[x,yy+2],[x-1,yy-postH]],2.2);
     }

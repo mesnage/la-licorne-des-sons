@@ -1,7 +1,7 @@
 import {Geometry,Mesh,Shader} from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
 
 const vertex=`
-in vec2 aPosition;out vec2 uv;out float waterDepth;
+in vec2 aPosition;in float aMirror;out vec2 uv;out float waterDepth,mirror;
 uniform vec2 uSize;uniform vec4 uBody,uPose;
 void main(){
  uv=aPosition;
@@ -11,10 +11,15 @@ void main(){
  float c=cos(uPose.x),s=sin(uPose.x);
  vec2 pt=vec2((p.x*c-p.y*s)*uPose.y,p.x*s+p.y*c)+uBody.xy;
  waterDepth=pt.y-uPose.z;
+ mirror=aMirror;
+ if(mirror>.5){
+   pt.y=uPose.z-waterDepth*.27;
+   pt.x+=2.*sin(waterDepth*.27+uPose.w);
+ }
  gl_Position=vec4((pt/uSize)*vec2(2.,-2.)+vec2(-1,1),0,1);
 }`;
 const fragment=`
-precision highp float;in vec2 uv;in float waterDepth;out vec4 finalColor;
+precision highp float;in vec2 uv;in float waterDepth,mirror;out vec4 finalColor;
 uniform sampler2D uArt;uniform vec4 uLight;
 void main(){
  vec4 paint=texture(uArt,uv);
@@ -22,14 +27,28 @@ void main(){
  if(a<.003)discard;
  vec3 ink=paint.rgb/max(.001,paint.a);
  ink=mix(ink,vec3(.69,.90,.86),smoothstep(-4.,0.,waterDepth)*.38);
+ if(mirror>.5){
+   float ripple=.58+.42*sin(gl_FragCoord.y*2.7+uv.x*13.);
+   ink=mix(ink,vec3(.07,.38,.42),.55);
+   a*=.46*ripple*exp(waterDepth*.009);
+ }
  finalColor=vec4(ink*uLight.rgb*a,a);
 }`;
 
 export function dolphinPods(stage,texture,size,reduced,near=false){
- const vertices=[],indices=[];
- for(let j=0;j<=1;j++)for(let i=0;i<=16;i++)vertices.push(i/16,j);
- for(let i=0;i<16;i++)indices.push(i,i+1,i+17,i+1,i+18,i+17);
- const geom=new Geometry({attributes:{aPosition:{buffer:new Float32Array(vertices),format:'float32x2'}},indexBuffer:new Uint16Array(indices)});
+ // The underside uses the same pose and water clipping as the breaching body.
+ const vertices=[],indices=[],mirror=[];
+ for(const flip of [1,0]){
+   const base=mirror.length;
+   for(let j=0;j<=1;j++)for(let i=0;i<=24;i++){
+     vertices.push(i/24,j);mirror.push(flip);
+   }
+   for(let i=base;i<base+24;i++)indices.push(i,i+1,i+25,i+1,i+26,i+25);
+ }
+ const geom=new Geometry({attributes:{
+   aPosition:{buffer:new Float32Array(vertices),format:'float32x2'},
+   aMirror:{buffer:new Float32Array(mirror),format:'float32'}
+ },indexBuffer:new Uint16Array(indices)});
  const rings=stage.brush(180,46,c=>{
    c.lineWidth=2;c.strokeStyle='#d5fff2d6';
    for(const [rx,ry,a,b] of [[81,16,.20,2.77],[70,13,3.54,5.88],[43,8,-.4,1.96],[33,6,2.5,4.7]]){
@@ -51,45 +70,59 @@ export function dolphinPods(stage,texture,size,reduced,near=false){
    return {mesh,shader,body,pose,light,wakes:[0,1].map(()=>({rim:stage.sprite(rings,.5,.5),drops:stage.sprite(spray,.5,1)}))};
  }));
  let boxes=[];
- function draw({w,h,unit,scroll,shore,time,focus,night,flash}){
+ function draw({w,h,unit,scroll,top,shore,time,focus,night,flash}){
    boxes=[];
-   const pitch=near?780:558,depth=near?.78:.46,center=(scroll+w*unit*.5)*depth;
+   const pitch=near?820:598,depth=near?1.13:.32,center=(scroll+w*unit*.5)*depth;
    const start=Math.floor((center-w*unit*.5)/pitch)-1;
    pods.forEach((family,j)=>{
-     const cell=start+j,seed=Math.sin(cell*13.4),period=5.1+.44*seed,wx=(cell+.22)*pitch;
-     const anchor=w*.5+(wx-center+(near?242:0))/unit;
-     const water=near?Math.min(h*.953,Math.max(h*.92,h*shore+251/unit)):h*shore+(92+seed*19)/unit;
+     const cell=start+j,seed=Math.sin(cell*13.4),period=4.26+.38*seed,wx=(cell+.28)*pitch;
+     const anchor=w*.5+(wx-center+(near?360:0))/unit;
+     // The front lane runs beyond the island toes. Even at the crest of a
+     // leap the animal clears the rock, including on an ultrawide viewport.
+     const water=near?(706-top+Math.max(0,h*unit-750)*.22+seed*5)/unit:h*shore+(68+seed*9)/unit;
      family.forEach((animal,k)=>{
        const {mesh,body,pose,light,wakes}=animal;
-       const clock=time/period+(near?.18:.37)+cell*.29-k*.143;
-       const cycle=Math.floor(clock),phase=clock-cycle,flight=.58;
+       const duration=near?1.93:k?1.43:1.75;
+       const clock=(time+(near?.48:1.07)+cell*1.41-k*.59)/period;
+       const cycle=Math.floor(clock),elapsed=(clock-cycle)*period;
        const dir=(cycle+cell)%2===0?1:-1;
-       const length=(near?148:k?74:109)/unit,reach=(near?229:k?135:185)/unit,lift=near?Math.min(h*.12,81/unit):(k?48:71)/unit;
+       const length=(near?144:k?70:102)/unit,reach=(near?323:k?201:273)/unit;
+       const lift=(near?58:k?37:55)/unit,sink=.53*length,rise=lift+sink;
        const line=water+k*13/unit,base=anchor-k*dir*39/unit;
-       const u=Math.min(1,phase/flight),angle=Math.PI*u;
-       const sink=.53*length,rise=lift+sink;
-       const x=base+dir*(u-.5)*reach,y=reduced?line-length*.045:line+sink-rise*Math.sin(angle);
-       const tilt=reduced?-.05:Math.atan2(-rise*Math.PI*Math.cos(angle),reach)*.85;
+       // Constant forward velocity and uniform gravity. Rotate along the tangent,
+       // then let the tail finish the dive a fraction of a beat after the head.
+       const u=reduced?.5:Math.min(1,elapsed/duration);
+       const x=base+dir*(u-.5)*reach,y=reduced?line-length*.045:line+sink-4*rise*u*(1-u);
+       const tilt=reduced?-.05:Math.atan2(4*rise*(2*u-1),reach)*.91;
        body.set([x,y,length,length*texture.height/texture.width]);
        pose.set([tilt,dir,line,reduced?.22:u*5.6+time*.64+k]);
        light.set([1-.48*night,1-.38*night,1-.21*night,1-focus]);
-       mesh.visible=(reduced||phase<flight)&&focus<.99&&x>-length&&x<w+length;
+       mesh.visible=(reduced||elapsed<duration)&&focus<.99&&x>-length&&x<w+length;
        if(mesh.visible&&x>0&&x<w&&y<line-2&&focus<.1){
          const bw=length*.72,bh=Math.min(length*.46,line-y+length*.18);
          boxes.push({x:x-bw/2,y:y-length*.18,width:bw,height:bh,species:'river-dolphin'});
        }
-       const hit=Math.asin(sink/rise)/Math.PI;
+       // The nose breaks the surface before the centre crosses it. Project
+       // the leading half of the body onto the local flight tangent.
+       const crossingSpeed=4*Math.sqrt(lift*rise);
+       const pitch=Math.atan2(crossingSpeed,reach)*.91;
+       const lead=length*.46;
+       const hit=.5*(1-Math.sqrt(lift/rise));
        wakes.forEach(({rim,drops},side)=>{
-         const at=side?1-hit:hit,age=(phase-at*flight)*period;
+         const at=side?1-hit:hit;
+         const firstContact=at-lead*Math.sin(pitch)/crossingSpeed;
+         const age=elapsed-firstContact*duration;
          const visible=!reduced&&age>0&&age<1.38&&focus<.99;
          rim.visible=drops.visible=visible;
          if(!visible)return;
-         const impact=base+dir*(at-.5)*reach;
-         rim.position.set(impact,line);rim.width=(13+age*(k?69:90))/unit;rim.height=rim.width*.18;
+         const impact=base+dir*((firstContact-.5)*reach+lead*Math.cos(pitch));
+         rim.position.set(impact,line);rim.width=(17+Math.sqrt(age)*(k?82:119))/unit;rim.height=rim.width*.18;
          rim.alpha=(1-age/1.38)*(.78+.18*flash)*(1-focus);
-         drops.position.set(impact,line+1/unit);drops.width=(15+Math.min(age,1)*73)/unit;
-         drops.height=(8+Math.sin(Math.PI*Math.min(1,age/.66))*(k?26:42))/unit;
-         drops.alpha=Math.max(0,1-age/.66)*(1-focus);
+         drops.position.set(impact-dir*age*18/unit,line+1/unit);
+         drops.width=(22+Math.min(age,1)*(side?141:116))/unit;
+         const splash=Math.min(1,age/.78);
+         drops.height=(6+4*splash*(1-splash)*(k?25:side?53:37))/unit;
+         drops.alpha=(1-splash*splash)*(1-focus)*(.96-.36*night);
        });
      });
    });

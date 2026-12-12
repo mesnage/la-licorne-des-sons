@@ -533,7 +533,8 @@ export function createFauna(habitat,{el,sprite,box,wash,shadeHex,host,groundY,gr
           place(x,y,scale,facing,t,cheer=0){
             a.root.style.display='';const p=faunaPose(a.s,t,a.index,reduced);
             p.walk=0;p.stride=0;p.air=0;p.graze=0;p.squash=p.flying?p.squash:Math.sin(t*1.6)*.02;if(!p.flying){p.roll=0;p.head=p.head*.6-5;}
-            const k=scale*a.boost,lift=(p.flying?Math.min(46,p.lift):0)+cheer*16;
+            const k=scale*a.boost;
+            const lift=p.flying?Math.min(46,p.lift)+cheer*16:habitat==='jungle'?0:cheer*16;
             a.root.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(facing*k).toFixed(3)},${k.toFixed(3)})`;
             a.air.style.transform=`translate(0,${(-lift).toFixed(2)}px) rotate(${p.roll.toFixed(2)}deg) scale(${(1-p.squash*.6).toFixed(3)},${(1+p.squash).toFixed(3)})`;
             a.kit.pose(p,cheer);

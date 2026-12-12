@@ -2,8 +2,9 @@ import {createPaintedStage} from '../pixi-stage.js';
 import {canopyAir} from '../pixi-canopy/air.js';
 import {lightCast,dressFork} from './cast.js';
 import {fragment,waterline} from './valley.js';
-import {firstHalt,spacing,abutment,bankY,route,crossings} from './bridges.js';
+import {firstHalt,spacing,perchX,perchY,bankY,route,crossings} from './bridges.js';
 import {bankRow,scenery} from './scenery.js';
+import {hornbills} from './hornbills.js';
 import {dolphinPods} from './dolphins.js';
 
 function paintWing(c) {
@@ -49,22 +50,22 @@ export async function createJungle(view,reduced){
     const [falls,tree,dolphin,islet,hornbill,bloom,leaves,spring,wood]=stage.textures;
     const terrace=stage.textures[stage.textures.length-1];
     scene=scenery(stage,size);
-    const cataracts=bankRow(scene,falls,{kind:0,depth:.24,pitch:875,offset:525,height:168,water:29,haze:.14});
-    const farTrees=bankRow(scene,tree,{kind:1,depth:.34,pitch:940,offset:-10,height:192,water:48,haze:.16});
+    const cataracts=bankRow(scene,falls,{kind:0,depth:.24,pitch:875,offset:525,height:190,water:29,haze:.16});
     pods=dolphinPods(stage,dolphin,size,reduced);
+    const farTrees=bankRow(scene,tree,{kind:1,depth:.39,pitch:940,offset:-10,height:202,water:95,haze:.21});
     const palms=bankRow(scene,tree,{kind:1,depth:.62,pitch:1390,offset:870,height:298,water:130,haze:.05});
     air=canopyAir(stage,size,reduced);
-    nearPods=dolphinPods(stage,dolphin,size,reduced,true);
-    const islands=Array.from({length:8},()=>[islet,spring].map((tex,i)=>({reflection:scene.card(tex,3),isle:scene.card(tex,i===0?2:4)})));
+    const islands=Array.from({length:8},()=>[islet,spring].map((tex,i)=>scene.shoreline(tex,i===0?2:4)));
     walk=crossings(stage,wood);
+    nearPods=dolphinPods(stage,dolphin,size,reduced,true);
     const landing=scene.card(terrace,2);
-    const birds=Array.from({length:6},()=>stage.sprite(hornbill,.44,.77));
+    const birds=hornbills(stage,hornbill,reduced);
     const wing=stage.brush(64,68,paintWing);
     const morphos=Array.from({length:5},()=>[stage.sprite(wing,.06,.65),stage.sprite(wing,.06,.65)]);
-    const vines=Array.from({length:4},()=>stage.sprite(leaves,.08,.04));
-    const plants=Array.from({length:4},()=>stage.sprite(bloom,.5,.98));
+    const vines=Array.from({length:6},()=>stage.sprite(leaves,.08,.04));
+    const plants=Array.from({length:6},()=>stage.sprite(bloom,.5,.98));
     const promenade=new window.URLSearchParams(location.search).has('promenade');
-    let time=0,focus=0,flash=0,last='',grade,doorFloor=.5,perches=[],visit=0;
+    let time=0,focus=0,flash=0,last='',grade,doorFloor=.5,visit=0;
     function draw({dt=0,scroll=0,unit=1,top=0,progress=0,question=false,velocity=0,hero={x:320},horn}){
       if(stage.destroyed)return;
       const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);
@@ -83,37 +84,31 @@ export async function createJungle(view,reduced){
       size.set([w,h]);stage.camera.set([scroll,unit,top,shore]);stage.weather.set([time,day,flash,focus]);
       hornPosition.set(horn?[horn.x/w,horn.y/h]:[-2,-2]);grade?.((.09+.84*shade));
       const frame={w,h,unit,top,scroll,time,night,flash,focus,tint,shore};
-      cataracts(frame);farTrees(frame);pods.draw(frame);palms(frame);
+      cataracts(frame);pods.draw(frame);farTrees(frame);palms(frame);
       const first=Math.floor((scroll-firstHalt)/spacing);
       islands.forEach((pair,j)=>{
-        const id=first+j,x=(firstHalt+id*spacing-scroll)/unit,H=(179+11*Math.cos(id*3.1))/unit;
-        const W=(338+15*Math.sin(id*2.7))/unit,dir=id%2?1:-1;
-        pair.forEach(({reflection,isle},k)=>{
+        const id=first+j,x=(firstHalt+id*spacing-scroll)/unit;
+        const W=(421+12*Math.sin(id*2.7))/unit,dir=id%2?1:-1;
+        pair.forEach((place,k)=>{
           const visible=Math.abs(id)%3===1?k===0:k===1;
-          const roof=(bankY(id)-top)/unit-H*(k===0?.22:.24),x0=x-dir*W*.5;
-          const alpha=visible?1-focus:0;
-          reflection(x0,roof+H*1.20,dir*W,-H*.20,id,alpha*.50);
-          isle(x0,roof,dir*W,H,id,alpha);
+          const base=(615+7*Math.sin(id*3.6)-top)/unit;
+          const H=(base-(bankY(id)-top)/unit)/(k===0?.78:.76);
+          place(x-dir*W*.5,base,dir*W,H,id,visible?1-focus:0);
         });
       });
       walk.draw(frame);nearPods.draw(frame);
       const landH=Math.max((h*(1-doorFloor)+8)/.77,w*.51),landW=Math.max(w+4,landH*1.5);
       landing((w-landW)*.5,h*doorFloor-landH*.23,landW,landH,0,focus);
-      perches=[];
-      birds.forEach((b,j)=>{
-        const id=first+j,x=(firstHalt+id*spacing+abutment-8-scroll)/unit;
-        b.height=72/unit;b.width=b.height*hornbill.width/hornbill.height;
-        b.position.set(x,(bankY(id)-103)/unit-top/unit-(reduced?0:Math.sin(flash*Math.PI)*9/unit));
-        b.rotation=(reduced?0:.027*Math.sin(time*1.37+id))+flash*.05;b.alpha=1-focus;b.tint=tint;
-        b.visible=id>=0&&x> -b.width&&x<w+b.width&&focus<.99;
-        if(b.visible&&focus<.2&&x>b.width*.45&&x<w-b.width*.55)
-          perches.push({x:x-b.width*.44,y:b.y-b.height*.74,width:b.width*.92,height:b.height*.81,species:'hornbill'});
-      });
+      birds.draw(frame,hero);
       morphos.forEach((pair,i)=>{
-        const phase=time*.75+i*2.4,plane=.27+i*.085,span=w+95;
+        const phase=time*(.67+i*.046)+i*2.4,plane=.27+i*.085,span=w+95;
         let x=(((.12+i*.233)*w-scroll*plane/unit+18*Math.sin(phase)/unit)%span+span)%span-35;
-        let y=h*(.39+i*.046)+Math.sin(phase*1.43)*11/unit;
-        if(i===0&&horn){x+=(horn.x+8/unit-x)*visit;y+=(horn.y-7/unit-y)*visit;}
+        let y=h*shore+(-72+i*22+Math.sin(phase*1.43)*18)/unit;
+        if(i===0&&horn){
+          // This butterfly follows a continuous path around the horn, even across a camera wrap.
+          x=horn.x+(10+Math.sin(phase)*57*(1-visit))/unit;
+          y=horn.y+(-9+Math.cos(phase*1.43)*27*(1-visit))/unit;
+        }
         pair.forEach((s,j)=>{
           s.position.set(x,y);s.scale.set((j?1:-1)*(.18+.05*i)*(.25+.75*Math.abs(Math.sin(time*5.7+i)))/unit,(.17+.04*i)/unit);
           s.rotation=Math.sin(phase)*.24;s.alpha=(1-focus)*(.78-.42*night);
@@ -132,13 +127,14 @@ export async function createJungle(view,reduced){
       }
       stage.render(w,h);
     }
-    const targets=()=>[...perches,...nearPods.targets(),...pods.targets()];
-    function cheer(){flash=1;}
+    const targets=()=>[...birds.targets(),...nearPods.targets(),...pods.targets()];
+    function cheer(){birds.answer(null);flash=1;}
     draw({});
-    return {draw,route,road:'gpu',ownsArrivalLight:true,
+    return {draw,route,lanternMount:{x:-perchX,y:perchY},companionGap:123,companionLane:4,road:'gpu',ownsArrivalLight:true,
       herd:{species:['hornbill','river-dolphin'],targets,cheer,wave(){if(!targets().length)return null;cheer();return targets()[0].species;},
         poke(x,y){const match=targets().find(b=>x>=b.x-4&&x<=b.x+b.width+4&&y>=b.y-4&&y<=b.y+b.height+4);
-          if(match)cheer();return match?.species??null;}},
+          if(!match)return null;
+          birds.answer(match.id);flash=1;return match.species;}},
       paintHouse({el,g,dw,dh}){
         el('image',{href:'assets/pixi-jungle/jungle-gate.webp',x:-dw*.69,y:-dh*1.26,
           width:dw*1.38,height:dh*1.29,preserveAspectRatio:'none'},g);
