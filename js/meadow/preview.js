@@ -54,7 +54,7 @@ if(!embedded&&(forest||jungle||indoor||candy||habitat==='fairy')&&landscape){
   }
   if(candy){
     svg.setAttribute('aria-label','Paillette et les bonshommes en pain d’épice');
-    document.querySelector('#end span').textContent='Bravo, petit pâtissier !';
+    document.querySelector('#end span').textContent='Bravo, quelle gourmandise !';
   }
   const invitation=candy?'Touche les sucettes, les biscuits et la fontaine au chocolat.':habitat==='fairy'?'Touche les cristaux pour envoyer un arc-en-ciel à Paillette.':indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
   document.querySelector('#start p').textContent=invitation+(candy?' Écoute la lettre et touche le bon biscuit.':indoor?' Écoute la lettre et choisis le bon cube.':habitat==='fairy'?' Écoute la lettre et touche le bon joyau.':' Écoute la lettre et touche la bonne pierre.');
@@ -128,7 +128,7 @@ const surfaceY=iceSea?.y??route.y;
 const travellerX=iceSea?.x??(x=>x);
 const meadowEdge=x=>272+28*Math.sin(x/380)+13*Math.sin(x/155);
 const pathWidth=paintedPanorama?paintedRoadWidth:x=>66+22*(.5+.5*Math.sin((x-X0)/245));
-const travelScale=x=>forest&&landscape?.route?.footOffset?1:1+.065*Math.sin((x-X0)/245);
+const travelScale=x=>(forest||candy)&&landscape?.route?.footOffset?1:1+.065*Math.sin((x-X0)/245);
 const f1=v=>v.toFixed(1),pt=p=>f1(p[0])+' '+f1(p[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
 function smooth(pts,close){const n=pts.length;if(close){let d='M'+pt(mid(pts[n-1],pts[0]));for(let i=0;i<n;i++)d+='Q'+pt(pts[i])+' '+pt(mid(pts[i],pts[(i+1)%n]));return d+'Z';}
   let d='M'+pt(pts[0]);for(let i=1;i<n-1;i++)d+='Q'+pt(pts[i])+' '+pt(mid(pts[i],pts[i+1]));return d+'L'+pt(pts[n-1]);}
@@ -849,7 +849,7 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
    u.sh.setAttribute('rx',Math.max(22,54*(1+air/160)).toFixed(1));u.sh.setAttribute('opacity',Math.max(.06,.32*(1+air/90)).toFixed(3));
    const L=u.legs,rot=(leg,a)=>leg.l.setAttribute('transform',`rotate(${a.toFixed(2)} ${leg.x} -46)`);
    const tuck=u.hop>=0?18*Math.sin(Math.PI*u.hop):0;
-   if(paintedPanorama && (!reduced || (forest&&route.footOffset)) && !air && !M.lean){
+   if(paintedPanorama && (!reduced || ((forest||candy)&&route.footOffset)) && !air && !M.lean){
      // The planted portion cancels travel in world space. Only the swinging hoof lifts.
      for(const [leg,phase] of [[L.nearB,0],[L.nearF,.24],[L.farB,.50],[L.farF,.74]]){
        const {x,lift}=hoofPose(walked,phase,reduced?0:w);
