@@ -1,4 +1,4 @@
-import {Geometry,Mesh,Shader} from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
+import {Container,Geometry,Mesh,Shader} from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
 import {light} from './light.js';
 import {route,trunkPitch,trunkOrigin} from './bough.js';
 
@@ -46,7 +46,7 @@ void main(){
  float beam=shafts(screen);
  vec3 c=canopyLight(ink,screen,beam);
  float vapor=noise(vec2(screen.x*5.+t*.067,screen.y*17.));
- float footing=kind<.5?smoothstep(.70,1.,uv.y):0.;
+ float footing=kind<.5?smoothstep(.63,.91,uv.y):0.;
  vec3 air=mix(vec3(.64,.81,.76),vec3(.18,.31,.40),night());
  c=mix(c,air,haze*(.65+.35*vapor)+footing*.21);
  if(kind<.5)a*=1.-smoothstep(.74,.97,uv.y);
@@ -57,28 +57,33 @@ void main(){
 export function scenery(stage,size){
  const geom=new Geometry({attributes:{aPosition:{buffer:new Float32Array([0,0,1,0,1,1,0,1]),format:'float32x2'}},indexBuffer:new Uint16Array([0,1,2,0,2,3])});
  const shaders=[];
- function painting(texture,kind,haze){
+ function painting(texture,kind,haze,row){
    const rect=new Float32Array(4),layer=new Float32Array([kind,haze,0,1]);
    const shader=Shader.from({gl:{vertex,fragment},resources:{uArt:texture.source,paint:{
      uRect:{value:rect,type:'vec4<f32>'},uLayer:{value:layer,type:'vec4<f32>'},uSize:{value:size,type:'vec2<f32>'},
      uCamera:{value:stage.camera,type:'vec4<f32>'},uWeather:{value:stage.weather,type:'vec4<f32>'}
    }}});
-   const mesh=new Mesh({geometry:geom,shader});stage.add(mesh);shaders.push(shader);
+   const mesh=new Mesh({geometry:geom,shader});if(row)row.addChild(mesh);else stage.add(mesh);shaders.push(shader);
    return (x,y,width,height,seed,alpha=1)=>{
      rect.set([x,y,width,height]);layer[2]=seed;layer[3]=alpha;
      mesh.visible=alpha>.003&&Math.max(x,x+width)>0&&Math.min(x,x+width)<size[0];
    };
  }
- return {painting,destroy(){for(const shader of shaders)shader.destroy();geom.destroy();}};
+ return {painting,row(){const group=new Container();stage.add(group);return group;},destroy(){for(const shader of shaders)shader.destroy();geom.destroy();}};
 }
 
 // World-space rows. Each tree keeps its place on the slope, including when
 // the camera turns back; the walkable limbs share the parents' full camera speed.
 export function trees(scene,textures,near){
  const pitch=near?trunkPitch:580,depth=near?1:.44;
- const items=Array.from({length:6},()=>textures.map(tex=>scene.painting(tex,1,near?.035:.28)));
+ // Reserve the draw order now. Adding trees on resize must never put
+ // a distant crown in front of the walkable branch.
+ const row=scene.row(),items=[];
  return ({scroll,unit,top,w,h,focus})=>{
    const center=(scroll+w*unit*.5)*depth;
+   // Cover both edges on wide screens before recycling an offscreen tree.
+   const count=Math.ceil(w*unit/pitch)+5;
+   while(items.length<count)items.push(textures.map(tex=>scene.painting(tex,1,near?.035:.28,row)));
    const first=Math.floor((center-w*unit*.5)/pitch)-2;
    for(const [i,pair] of items.entries()){
      const cell=first+i,which=((cell%2)+2)%2,seed=Math.sin(cell*13.47)*.5+.5;

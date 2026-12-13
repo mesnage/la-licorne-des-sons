@@ -44,13 +44,12 @@ export function macaws(stage,plumage,portraits,bark,reduced){
        const pairY=Math.sin(pair*9.37+initial)*22+(i%2?7:-7);
        const x=(leader+direction*((order-.5)*span+11*Math.sin(turn+seed)))/unit;
        const y=h*(.15+depth*.28)+(32*Math.sin(turn)+pairY+3*Math.sin(turn*1.6+seed))/unit;
-       const phase=time*(1.68+.46*seed)+seed*4.;
-       // A continuous beat envelope carries the wings into an extended glide, then back into flight.
-       const wave=.5+.5*Math.sin(time*.72+pair*.93+seed);
-       const beating=Math.min(1,Math.max(0,(wave-.25)*2.1)+joy*.65);
-       const extension=.48+(Math.cos(phase*2*Math.PI)-.48)*beating;
-       const frame=Math.round(Math.acos(Math.max(-1,Math.min(1,extension)))/(2*Math.PI)*poses);
-       const tex=wrap(phase)<.5?frame:(poses-frame)%poses;
+       // Four complete beats finish at the same spread-wing pose that
+       // begins the glide. Pairs share the glide, with a slight stagger.
+       const rate=1.86+.25*wrap(pair*.618+depth);
+       const cycle=wrap((time*rate+pair*.93+seed*.25)/6);
+       const beat=Math.min(4,cycle*6);
+       const tex=(4+Math.round(beat*poses))%poses;
        b.texture=sheets[(pair+(direction>0?0:1))%3===0?1:0][tex];
        const length=(29+depth*64)*(.8+.34*seed)/unit,scale=length/cellW;
        b.scale.set(direction*scale,scale);
@@ -87,23 +86,28 @@ export function macaws(stage,plumage,portraits,bark,reduced){
        const which=halt%2===0?1:0,visit=visits.get(halt);
        const side=visit?.side??0;
        const a=gripAt(site,side),b=gripAt(site,1-side);
-       const flight=visit?.start!=null?Math.min(1,(time-visit.start)/.93):0;
-       const wingbeat=Math.min(1,flight/.16,(1-flight)/.18),arc=Math.sin(Math.PI*flight);
+       const elapsed=visit?.start!=null?Math.max(0,time-visit.start):0;
+       const flight=Math.min(1,Math.max(0,(elapsed-.10)/.82));
+       const wingbeat=Math.min(1,flight/.105,(1-flight)/.12);
+       const arc=4*flight*(1-flight);
        const u=flight*flight*(3-2*flight),height=(87+8*which)/unit;
        const x=(a.x+(b.x-a.x)*u-scroll)/unit;
        const foot=(a.y+(b.y-a.y)*u-top)/unit;
        wood.position.set((site.x-scroll)/unit,(site.y-top)/unit);
        wood.scale.set(site.dir*site.scale/(2*unit),site.scale/(2*unit));wood.tint=tint;wood.alpha=1-focus;
-       shadow.position.set(x,foot+1/unit);shadow.width=height*.24;shadow.height=height*.063;
-       shadow.alpha=(1-focus)*(1-arc)*(.68-.24*night);
+       // A contact shadow belongs to a grip, never the gap between the twigs.
+       const support=flight<.5?a:b;
+       shadow.position.set((support.x-scroll)/unit,(support.y-top+1)/unit);shadow.width=height*.24;shadow.height=height*.063;
+       shadow.alpha=(1-focus)*(1-wingbeat)*(.68-.24*night);
        const facing=b.x>=a.x?1:-1;
        const birdY=foot-arc*(59+4*which)/unit;
+       const crouch=elapsed>0&&elapsed<.10?.085*Math.sin(Math.PI*elapsed/.10):0;
        flyer.visible=wingbeat>.002;
        if(flyer.visible){
          flyer.texture=sheets[which][Math.floor(wrap(flight*2.9)*poses)];
          const scale=height*.97/cellW;
          flyer.scale.set(facing*scale,scale);flyer.rotation=-facing*Math.cos(flight*Math.PI)*.34;
-         flyer.position.set(x,birdY-height*.22);flyer.alpha=wingbeat*(1-focus);flyer.tint=tint;
+         flyer.position.set(x,birdY-height*.24);flyer.alpha=wingbeat*(1-focus);flyer.tint=tint;
        }
        bird.visible=wingbeat<.998;
        if(bird.visible){
@@ -112,10 +116,11 @@ export function macaws(stage,plumage,portraits,bark,reduced){
          const breath=reduced?0:.006*Math.sin(time*1.53+halt);
          const settle=flight>.82?.05*Math.sin(Math.PI*(flight-.82)/.18):0;
          const bow=reduced?0:Math.sin(joy*Math.PI)*.048;
-         const heading=flight>0?facing:visit?.heading??site.dir;
-         bird.scale.set(heading*scale,scale*(1+breath-settle-bow));
+         // Turn in the air so the planted tail and beak never teleport at takeoff.
+         const heading=flight>.5?facing:visit?.heading??site.dir;
+         bird.scale.set(heading*scale,scale*(1+breath-settle-bow-crouch));
          bird.rotation=reduced?0:.014*Math.sin(time*.76+halt)*Math.pow(.5+.5*Math.sin(time*.39+halt),5);
-         bird.position.set(x,birdY);bird.alpha=(1-wingbeat)*(1-focus);bird.tint=tint;
+         bird.position.set((support.x-scroll)/unit,(support.y-top)/unit);bird.alpha=(1-wingbeat)*(1-focus);bird.tint=tint;
        }
        if(flight===1){visit.side=1-side;visit.heading=facing;visit.start=null;}
        if(x>6&&x<w-6&&focus<.2){

@@ -57,17 +57,17 @@ export async function createCanopy(view,reduced,{dress,lightCast}){
      const ridgeY=h*.56,cityH=Math.min(h*.395,355/unit),cityW=cityH*city.width/city.height;
      // Both the masonry and its underlying ridge use the same world-space projection.
      const cx=w*.5+(172-center*.148)/unit;
-     ridge(0,ridgeY-cityH*.72,w,h*.85,cx/w,1);
+     ridge(0,ridgeY-cityH*.83,w,h*.85,cx/w,1);
      citadel(cx-cityW*.5,ridgeY-cityH*.88,cityW,cityH,0,1-focus*.28);
-     canopy(0,ridgeY-cityH*.11,w,h*.60,0,1);
+     canopy(0,ridgeY-cityH*.23,w,h*.60,0,1);
      stragglers(frame);outbound(frame);middle(frame);returning(frame);parents(frame);
      // Epiphytes grow in moss pockets along the rear lip, sharing its slope and camera.
-     const firstPlant=Math.floor(scroll/730)-1;
+     const firstPlant=Math.floor(scroll/526)-1;
      epiphytes.forEach((place,i)=>{
-       const cell=firstPlant+i,wx=cell*730+74+Math.sin(cell*13.8)*121;
-       const width=(124+33*Math.cos(cell*3.1))/unit,height=width*bloom.height/bloom.width;
+       const cell=firstPlant+i,wx=cell*526+104+Math.sin(cell*13.8)*77;
+       const width=(151+33*Math.cos(cell*3.1))/unit,height=width*bloom.height/bloom.width;
        const dir=cell%2===0?1:-1;
-       place((wx-scroll)/unit-width*.46*dir,(route.y(wx)-top-18)/unit-height*.96,
+       place((wx-scroll)/unit-width*.49*dir,(route.y(wx)-top-12)/unit-height*.98,
          width*dir,height,cell,1-focus);
      });
      roost(frame);
@@ -87,7 +87,7 @@ export async function createCanopy(view,reduced,{dress,lightCast}){
      stage.render(w,h);
    }
    draw({});
-   return {route,road:'gpu',ownsArrivalLight:true,draw,fauna:birds.fauna,cheer(){flash=1;},
+   return {route,companionLane:9,road:'gpu',ownsArrivalLight:true,draw,fauna:birds.fauna,cheer(){flash=1;},
      paintHouse({el,g,dw,dh}){
        el('image',{href:'assets/pixi-canopy/gateway.webp',x:-dw*.72,y:-dh*1.24,width:dw*1.44,height:dh*1.29,preserveAspectRatio:'none'},g);
      },

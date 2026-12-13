@@ -1,10 +1,8 @@
 import {Geometry,Mesh,Shader} from '../../assets/vendor/pixi-8.14.3/pixi.min.mjs';
-import {createRoute} from '../meadow/route.js';
-import {paintedGround} from '../pixi-worlds/route.js';
+import {route,trunkPitch,trunkOrigin} from './support.js';
 import {light} from './light.js';
 
-export const route=createRoute('forest',paintedGround);
-export const trunkPitch=1290,trunkOrigin=-118;
+export {route,trunkPitch,trunkOrigin};
 const vertex=`
 in vec2 aPosition;in vec2 aBark;in float aFork;out vec2 bark;out vec2 screen;out float fork;
 uniform vec4 uCamera,uWeather;uniform vec2 uSize;
@@ -71,9 +69,10 @@ export function createBough(stage,texture,size){
      const tree=Math.round(phase),base=tree*trunkPitch+trunkOrigin,dx=x-base;
      const reach=375+54*Math.sin(tree*2.7+Math.sign(dx)),u=Math.min(1,Math.abs(dx)/reach);
      // A second limb leaves the trunk below the trail, then grows into the underside of the walking bough.
-     const startY=route.y(base)+232,joinY=route.y(base+Math.sign(dx)*reach)+36;
+     const startY=route.y(base)+215,joinY=route.y(base+Math.sign(dx)*reach)+18;
      const top=startY+(joinY-startY)*u+Math.sin(Math.PI*u)*(28+16*Math.cos(tree));
-     const girth=98-56*u,coverage=Math.min(1,Math.abs(dx)/66,Math.max(0,(1-u)*7));
+     // The lower limb disappears inside the solid upper one, never in mid-air.
+     const girth=122-64*u,coverage=Math.min(1,Math.abs(dx)/34,Math.max(0,(1-u)*16));
      rows.forEach((v,j)=>{
        const lower=i*rows.length+j,upper=strip+lower;
        xy[2*lower]=x;xy[2*lower+1]=top+v*girth;

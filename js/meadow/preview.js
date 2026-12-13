@@ -128,7 +128,7 @@ const surfaceY=iceSea?.y??route.y;
 const travellerX=iceSea?.x??(x=>x);
 const meadowEdge=x=>272+28*Math.sin(x/380)+13*Math.sin(x/155);
 const pathWidth=paintedPanorama?paintedRoadWidth:x=>66+22*(.5+.5*Math.sin((x-X0)/245));
-const travelScale=x=>1+.065*Math.sin((x-X0)/245);
+const travelScale=x=>forest&&landscape?.route?.footOffset?1:1+.065*Math.sin((x-X0)/245);
 const f1=v=>v.toFixed(1),pt=p=>f1(p[0])+' '+f1(p[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
 function smooth(pts,close){const n=pts.length;if(close){let d='M'+pt(mid(pts[n-1],pts[0]));for(let i=0;i<n;i++)d+='Q'+pt(pts[i])+' '+pt(mid(pts[i],pts[(i+1)%n]));return d+'Z';}
   let d='M'+pt(pts[0]);for(let i=1;i<n-1;i++)d+='Q'+pt(pts[i])+' '+pt(mid(pts[i],pts[i+1]));return d+'L'+pt(pts[n-1]);}
@@ -689,9 +689,9 @@ if(herd||landscape?.fauna)rabS.div.style.display='none';
 const fauna=herd?{species:wildlife.species,update(){},cheer:()=>herd.cheer(),poke:(x,y)=>herd.poke(x,y),targets:()=>herd.targets(),wave:x=>herd.wave(x),
   guests:(...args)=>wildlife.guests(...args),destroy:()=>wildlife.destroy()}:wildlife;
 const heroInfo={x:0,y:0,scale:1,moving:false};
-if(!embedded&&(indoor||candy||habitat==='fairy')&&herd){
+if(!embedded&&(forest||indoor||candy||habitat==='fairy')&&(herd||landscape?.fauna)){
   $('view').addEventListener('pointerdown',event=>{
-    if(started&&!paused&&!event.target.closest('.stone,button,a'))herd.poke(event.clientX,event.clientY);
+    if(started&&!paused&&!event.target.closest('.stone,button,a'))fauna.poke(event.clientX,event.clientY);
   });
 }
 const animals=dt=>{heroInfo.x=uni.x;heroInfo.y=surfaceY(uni.x)+6;heroInfo.scale=heroScale*travelScale(uni.x);heroInfo.moving=uni.v>25;fauna.update(dt,cam,VW,heroInfo);};
@@ -701,7 +701,7 @@ scratch.remove();fit();
 
 // A few far-off birds cross the sky; each is one tiny bitmap moved and flapped with transforms.
 const flock=[];
-if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches','fairy','candy'].includes(habitat))for(let i=0;i<5;i++){
+if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches','fairy','candy','forest'].includes(habitat))for(let i=0;i<5;i++){
   const n=sprite(g=>el('path',{d:'M-11 1Q-6-7 0 0Q6-7 11 1Q6-3 0 3Q-6-3-11 1Z',fill:habitat==='ice'?'#6f8fa4':'#5f6f6a',opacity:.75},g),0,0);
   n.style.left=n.style.top='0';birdS.div.append(n);flock.push({n,x:R(0,1700),y:R(40,170)+(i%2?-R(120,420):0),v:R(14,26),p:R(0,6),s:R(.7,1.25)});}
 
@@ -849,10 +849,10 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
    u.sh.setAttribute('rx',Math.max(22,54*(1+air/160)).toFixed(1));u.sh.setAttribute('opacity',Math.max(.06,.32*(1+air/90)).toFixed(3));
    const L=u.legs,rot=(leg,a)=>leg.l.setAttribute('transform',`rotate(${a.toFixed(2)} ${leg.x} -46)`);
    const tuck=u.hop>=0?18*Math.sin(Math.PI*u.hop):0;
-   if(paintedPanorama && !reduced && !air && !M.lean){
+   if(paintedPanorama && (!reduced || (forest&&route.footOffset)) && !air && !M.lean){
      // The planted portion cancels travel in world space. Only the swinging hoof lifts.
      for(const [leg,phase] of [[L.nearB,0],[L.nearF,.24],[L.farB,.50],[L.farF,.74]]){
-       const {x,lift}=hoofPose(walked,phase,w);
+       const {x,lift}=hoofPose(walked,phase,reduced?0:w);
        const dx=(leg.x+x)*(backwards?-1:1);
        const deck=route.footOffset?.(u.x,dx,slope*Math.PI/180,heroScale*travelScale(u.x))??0;
        const angle=-Math.atan2(x,46+deck-lift)*180/Math.PI;
