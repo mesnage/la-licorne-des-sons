@@ -17,7 +17,7 @@ for (let d = 1; d <= 100; d++) {
 
 test('each fable unlocks independently after all ten stones are green', () => {
   for (let unit = 1; unit <= 10; unit++) {
-    const p = structuredClone(profile);
+    const p = globalThis.structuredClone(profile);
     delete p.rev[unit * 10 - 4][2];
     assert.equal(buildUnitReview(content, unit, p, 1), null);
     assert.ok(unitReady(p, unit % 10 + 1));
@@ -25,7 +25,7 @@ test('each fable unlocks independently after all ten stones are green', () => {
 });
 
 test('each round covers every mission twice with voiced, answerable questions', () => {
-  const before = structuredClone(profile);
+  const before = globalThis.structuredClone(profile);
   for (let unit = 1; unit <= 10; unit++) {
     const rounds = new Set();
     for (let seed = 1; seed <= 8; seed++) {
