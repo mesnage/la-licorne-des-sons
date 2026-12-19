@@ -141,6 +141,12 @@ def main():
         del manifest[k]                                  # glides no longer in the plan are dropped
     for r in rows:
         manifest[r['key']] = r['file']
+    # Preserve the reviewed replacements when rebuilding synthetic glides.
+    overrides = os.path.join(os.path.dirname(MANIFEST), 'voice-provenance.json')
+    if os.path.isfile(overrides):
+        for key, entry in json.load(open(overrides, encoding='utf-8')).items():
+            if key.startswith(KEY) and key in manifest:
+                manifest[key] = entry['file']
     open(MANIFEST, 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print('manifest updated; now run build_runtime.py and node tools/parcours/offline_files.mjs')
     return 1 if bad else 0

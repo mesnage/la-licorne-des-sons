@@ -27942,14 +27942,17 @@
   "problems": []
  },
  "RS3:9522404dcb": {
-  "file": "parcours/e84928ab93def0c1f561.mp3",
+  "file": "parcours/recovered-7107c80581b1710bf2f5.mp3",
   "text": "Momo a ri.",
   "kind": "variant",
   "day": 8,
-  "seconds": 1.41,
-  "heard": "Momo a l'air.",
-  "similarity": 0.76,
-  "problems": []
+  "seconds": 1.23,
+  "heard": "Momo Ari",
+  "similarity": 0.94,
+  "problems": [],
+  "source_commit": "85e36883",
+  "source_key": "PS3:9522404dcb",
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
  },
  "RS3:9e231aa2d4": {
   "file": "parcours/42b6a5e8361f6fe925ba.mp3",
@@ -32190,14 +32193,15 @@
   "problems": []
  },
  "RB:r~i": {
-  "file": "parcours/0553629c9642b76ea61f.mp3",
+  "file": "parcours/review-4a5bea0c171a2cbbf4ef49.mp3",
   "text": "rrrrrriiiiii",
   "kind": "blend",
   "day": 6,
-  "seconds": 1.8,
-  "heard": "Rrrrrry",
-  "similarity": 0.63,
-  "problems": []
+  "seconds": 0.757625,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "PK:006": {
   "file": "parcours/7204ad57f75ff922febb.mp3",
@@ -32534,16 +32538,15 @@
   "problems": []
  },
  "RB:l~u~n": {
-  "file": "parcours/44400ca721cf8f8204b8.mp3",
+  "file": "parcours/review-d125ab8d9f0606423d5bb5.mp3",
   "text": "lllllluuuuuunnnnnn",
   "kind": "blend",
   "day": 12,
-  "seconds": 1.96,
-  "heard": "Loon",
-  "similarity": 0.18,
-  "problems": [
-   "heard « Loon »"
-  ]
+  "seconds": 0.78375,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "PK:021": {
   "file": "parcours/e251f291add767da3f15.mp3",
@@ -32708,16 +32711,15 @@
   "problems": []
  },
  "RB:s~ou~r~i": {
-  "file": "parcours/173347509101070027ab.mp3",
+  "file": "parcours/review-57c6d60a7d0d57eab25eb8.mp3",
   "text": "ssssouuuurrrriiii",
   "kind": "blend",
   "day": 24,
-  "seconds": 2.27,
-  "heard": "Suri.",
-  "similarity": 0.38,
-  "problems": [
-   "heard « Suri. »"
-  ]
+  "seconds": 0.88825,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RB:ch~ou": {
   "file": "parcours/4f571ba897675958cba0.mp3",
@@ -33084,36 +33086,39 @@
   "problems": []
  },
  "RW:lulu": {
-  "file": "parcours/f149b502ce27e772eefa.mp3",
+  "file": "parcours/review-074e9c8bf58091fa98778e.mp3",
   "text": "Lulu",
   "kind": "word",
   "day": 9,
-  "seconds": 0.76,
-  "heard": "L'idée",
-  "similarity": 0.2,
-  "problems": [
-   "heard « L'idée »"
-  ]
+  "seconds": 0.72,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Owner approved 2026-12-19"
  },
  "RW:marché": {
-  "file": "parcours/dadec8de95836d93505e.mp3",
+  "file": "parcours/recovered-751ba6ad7e1b00890103.mp3",
   "text": "marché",
   "kind": "word",
   "day": 21,
   "seconds": 0.91,
   "heard": "Marcher",
   "similarity": 0.77,
-  "problems": []
+  "problems": [],
+  "source_commit": "85e36883",
+  "source_key": "PW:marché",
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
  },
  "RW:pou": {
-  "file": "parcours/ba49ccfb3f3e81ec7d17.mp3",
+  "file": "parcours/review-22df0bc5e212a7ef092785.mp3",
   "text": "pou",
   "kind": "word",
   "day": 30,
-  "seconds": 0.76,
-  "heard": "Pou",
-  "similarity": 1.0,
-  "problems": []
+  "seconds": 0.72,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Owner approved 2026-12-19"
  },
  "RB:ba-teau": {
   "file": "parcours/fad9288e4b1b0b050471.mp3",
@@ -33190,14 +33195,15 @@
   "problems": []
  },
  "RB:to-mate": {
-  "file": "parcours/e9e5617d0021eac70fd3.mp3",
+  "file": "parcours/review-9e8ab86165bf1981c50cea.mp3",
   "text": "to… mate",
   "kind": "blend",
   "day": 8,
-  "seconds": 2.12,
-  "heard": "To mate",
-  "similarity": 1.0,
-  "problems": []
+  "seconds": 0.914375,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RB:ca-mion": {
   "file": "parcours/16f949a3e9e1b4d12885.mp3",
@@ -33310,16 +33316,15 @@
   "problems": []
  },
  "RB:sa-pin": {
-  "file": "parcours/af7b22e09f01712931e0.mp3",
+  "file": "parcours/review-06404d5bdbd85abe0094eb.mp3",
   "text": "saaa… pain",
   "kind": "blend",
   "day": 15,
-  "seconds": 2.43,
-  "heard": "... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ...",
-  "similarity": 0.0,
-  "problems": [
-   "heard « ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... »"
-  ]
+  "seconds": 0.809875,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RW:seau": {
   "file": "parcours/66dbfce83b982650ea60.mp3",
@@ -33334,16 +33339,15 @@
   ]
  },
  "RB:fu-sée": {
-  "file": "parcours/db910a33eb8ad972e121.mp3",
+  "file": "parcours/review-2ffba9520e9216294e4288.mp3",
   "text": "fuuu… zéééé",
   "kind": "blend",
   "day": 16,
-  "seconds": 2.19,
-  "heard": "...",
-  "similarity": 0.0,
-  "problems": [
-   "heard « ... »"
-  ]
+  "seconds": 0.88825,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RW:fée": {
   "file": "parcours/7f06cdb20783634aae96.mp3",
@@ -33768,14 +33772,15 @@
   "problems": []
  },
  "RB:mo-to": {
-  "file": "parcours/831f249cc489fe02cb3f.mp3",
+  "file": "parcours/review-f36c45e4bf2552e7418851.mp3",
   "text": "mo… to",
   "kind": "blend",
   "day": 7,
-  "seconds": 1.57,
-  "heard": "More too.",
-  "similarity": 0.77,
-  "problems": []
+  "seconds": 0.809875,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RB:ba-nane": {
   "file": "parcours/324ea8ada2d706627f00.mp3",
@@ -43432,14 +43437,15 @@
   "problems": []
  },
  "RB:ro-bot": {
-  "file": "parcours/32982ccf872339478100.mp3",
+  "file": "parcours/review-4fcd3c72cb6a1d6959e2b0.mp3",
   "text": "ro… bot",
   "kind": "blend",
   "day": 7,
-  "seconds": 1.8,
-  "heard": "robot",
-  "similarity": 0.91,
-  "problems": []
+  "seconds": 0.862125,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RX:rolu": {
   "file": "parcours/d1a82cf235202e8ecfa8.mp3",
@@ -44280,14 +44286,15 @@
   "problems": []
  },
  "RB:li-on": {
-  "file": "parcours/3c0e3bd4b75be16742d2.mp3",
+  "file": "parcours/review-9ee524afab27601f94a961.mp3",
   "text": "li… on",
   "kind": "blend",
   "day": 4,
-  "seconds": 1.72,
-  "heard": "Li An",
-  "similarity": 0.8,
-  "problems": []
+  "seconds": 0.67925,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RX:ari": {
   "file": "parcours/3eb9029d7c295301f996.mp3",
@@ -44298,14 +44305,15 @@
   "problems": []
  },
  "RB:o-range": {
-  "file": "parcours/cc8038e3ae0df5cdd254.mp3",
+  "file": "parcours/review-de165057caf8d000f95303.mp3",
   "text": "o… range",
   "kind": "blend",
   "day": 9,
-  "seconds": 1.65,
-  "heard": "\"O range\"",
-  "similarity": 1.0,
-  "problems": []
+  "seconds": 0.99275,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Edited Guillaume audio, pending listening"
  },
  "RX:lolal": {
   "file": "parcours/2245041657961e75eb18.mp3",
@@ -56502,54 +56510,65 @@
   ]
  },
  "RW:mari": {
-  "file": "parcours/b57c0f8367bcf8a53f9f.mp3",
+  "file": "parcours/recovered-f28177f5491fd0c16786.mp3",
   "text": "mari",
   "kind": "word",
   "day": 0,
   "seconds": 0.84,
   "heard": "Marie",
   "similarity": 0.89,
-  "problems": []
+  "problems": [],
+  "source_commit": "85e36883",
+  "source_key": "PW:mari",
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
  },
  "RW:sofa": {
-  "file": "parcours/568e3f255737e7b20798.mp3",
+  "file": "parcours/recovered-788ee73b5f967d6d3912.mp3",
   "text": "sofa",
   "kind": "word",
   "day": 0,
-  "seconds": 0.99,
+  "seconds": 0.91,
   "heard": "sofa",
   "similarity": 1.0,
-  "problems": []
+  "problems": [],
+  "source_commit": "85e36883",
+  "source_key": "PW:sofa",
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
  },
  "RW:menu": {
-  "file": "parcours/2731affd625837b3c0db.mp3",
+  "file": "parcours/recovered-8274a746a3ec18e33aa8.mp3",
   "text": "menu",
   "kind": "word",
   "day": 0,
   "seconds": 0.91,
   "heard": "menu",
   "similarity": 1.0,
-  "problems": []
+  "problems": [],
+  "source_commit": "85e36883",
+  "source_key": "PW:menu",
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
  },
  "RW:puma": {
-  "file": "parcours/f7c85e5d4fc7563de785.mp3",
+  "file": "parcours/review-60ad7bf9b9dfe55fb25c41.mp3",
   "text": "puma",
   "kind": "word",
   "day": 0,
-  "seconds": 0.84,
-  "heard": "Tuna",
-  "similarity": 0.5,
-  "problems": []
+  "seconds": 0.8,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Owner approved 2026-12-19"
  },
  "RW:épi": {
-  "file": "parcours/424fa7ca62a2a12aef01.mp3",
+  "file": "parcours/review-49076f3ed7e7b1aad8e121.mp3",
   "text": "épi",
   "kind": "word",
   "day": 0,
-  "seconds": 0.84,
-  "heard": "Képi",
-  "similarity": 0.86,
-  "problems": []
+  "seconds": 0.8,
+  "heard": "",
+  "similarity": null,
+  "problems": [],
+  "review": "Owner approved 2026-12-19"
  },
  "RW:salami": {
   "file": "parcours/d6737ad956a128adc013.mp3",

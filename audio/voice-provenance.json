@@ -1,0 +1,450 @@
+{
+ "w:renard": {
+  "file": "parcours-mots-guillaume/recovered-8f1fdba56254faa2bb0b.mp3",
+  "sha256": "8f1fdba56254faa2bb0beeb36847282d402fbcc7b67c6b014bd75bd836a6b6b5",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "renard",
+  "source_commit": "85e36883",
+  "source_key": "PW:renard",
+  "source_file": "parcours/31eab563f18d51017224.mp3",
+  "replaces": "mot-robin-44473343908041b4ac2c.mp3",
+  "saved_transcript": "Renard",
+  "duration_seconds": 0.88,
+  "review": "Owner approved 2026-12-19"
+ },
+ "RS3:9522404dcb": {
+  "file": "parcours/recovered-7107c80581b1710bf2f5.mp3",
+  "sha256": "7107c80581b1710bf2f58957e7a185b9a4a692619e14cc4d6745a3b01335c49a",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "Momo a ri.",
+  "source_commit": "85e36883",
+  "source_key": "PS3:9522404dcb",
+  "source_file": "parcours/b1922073a709f79775b0.mp3",
+  "replaces": "parcours/e84928ab93def0c1f561.mp3",
+  "saved_transcript": "Momo Ari",
+  "duration_seconds": 1.2,
+  "review": "Owner approved 2026-12-19"
+ },
+ "RW:marché": {
+  "file": "parcours/recovered-751ba6ad7e1b00890103.mp3",
+  "sha256": "751ba6ad7e1b0089010333d0be35ee41ac20af9198574e5ecdeca366b227d6a2",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "marché",
+  "source_commit": "85e36883",
+  "source_key": "PW:marché",
+  "source_file": "parcours/f946f136eac1c3d26d7c.mp3",
+  "replaces": "parcours/dadec8de95836d93505e.mp3",
+  "saved_transcript": "Marcher",
+  "duration_seconds": 0.88,
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
+ },
+ "RW:mari": {
+  "file": "parcours/recovered-f28177f5491fd0c16786.mp3",
+  "sha256": "f28177f5491fd0c167869ec0c81b06a1f6798237a55736f6de5465b4a04f06ab",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "mari",
+  "source_commit": "85e36883",
+  "source_key": "PW:mari",
+  "source_file": "parcours/795eb8ab77be23f32054.mp3",
+  "replaces": "parcours/b57c0f8367bcf8a53f9f.mp3",
+  "saved_transcript": "Marie",
+  "duration_seconds": 0.8,
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
+ },
+ "RW:menu": {
+  "file": "parcours/recovered-8274a746a3ec18e33aa8.mp3",
+  "sha256": "8274a746a3ec18e33aa82cf5f03eb7923a24470381fba85a833871e5deb14f09",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "menu",
+  "source_commit": "85e36883",
+  "source_key": "PW:menu",
+  "source_file": "parcours/ee9b498ba5e90007d2c5.mp3",
+  "replaces": "parcours/2731affd625837b3c0db.mp3",
+  "saved_transcript": "menu",
+  "duration_seconds": 0.88,
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
+ },
+ "RW:sofa": {
+  "file": "parcours/recovered-788ee73b5f967d6d3912.mp3",
+  "sha256": "788ee73b5f967d6d39127d2a939992ee169dbde3085c4a4ba7b5e684bf0b1f86",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "sofa",
+  "source_commit": "85e36883",
+  "source_key": "PW:sofa",
+  "source_file": "parcours/6f82462b8038baab2518.mp3",
+  "replaces": "parcours/568e3f255737e7b20798.mp3",
+  "saved_transcript": "sofa",
+  "duration_seconds": 0.88,
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
+ },
+ "w:lit": {
+  "file": "parcours-mots-guillaume/bbf905486f1cb408f0a9.mp3",
+  "sha256": "c1a4b4ef4a8b98b294d9e72f5f9dc3d8b4d2d0b14192c66d42b3cdb5fbe0729e",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "lit",
+  "source_key": "SY:li",
+  "replaces": "parcours-mots-guillaume/87412d700287e1a8fc50.mp3",
+  "review": "owner-approved homophone /li/ on 2026-12-19"
+ },
+ "RW:lulu": {
+  "file": "parcours/review-074e9c8bf58091fa98778e.mp3",
+  "sha256": "074e9c8bf58091fa98778e8e697b3a44e909871d7a6359581b424fde9738e2a2",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "85e36883:audio/parcours/d32fa2b3a7964f2ae61e.mp3",
+  "method": "approved candidate",
+  "replaces": "parcours/f149b502ce27e772eefa.mp3",
+  "review": "Owner approved 2026-12-19",
+  "duration_seconds": 0.72
+ },
+ "RW:pou": {
+  "file": "parcours/review-22df0bc5e212a7ef092785.mp3",
+  "sha256": "22df0bc5e212a7ef09278552e8167c7555313fe5cfb0ecdcd7de4fe38d8993f6",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "85e36883:audio/parcours/3414eff02c90f4db8bc6.mp3",
+  "method": "approved candidate",
+  "replaces": "parcours/ba49ccfb3f3e81ec7d17.mp3",
+  "review": "Owner approved 2026-12-19",
+  "duration_seconds": 0.72
+ },
+ "RW:puma": {
+  "file": "parcours/review-60ad7bf9b9dfe55fb25c41.mp3",
+  "sha256": "60ad7bf9b9dfe55fb25c4135a39f288522b1ba1ca2d82992de69dcc3040dd45a",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "85e36883:audio/parcours/ff1b8738ff621d32cec7.mp3",
+  "method": "approved candidate",
+  "replaces": "parcours/f7c85e5d4fc7563de785.mp3",
+  "review": "Owner approved 2026-12-19",
+  "duration_seconds": 0.8
+ },
+ "RW:épi": {
+  "file": "parcours/review-49076f3ed7e7b1aad8e121.mp3",
+  "sha256": "49076f3ed7e7b1aad8e121f26002503ee33c3e2344c7e08ebbb215ed31cd7640",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "85e36883:audio/parcours/0afed5db7f2eb43e9122.mp3",
+  "method": "approved candidate",
+  "replaces": "parcours/424fa7ca62a2a12aef01.mp3",
+  "review": "Owner approved 2026-12-19",
+  "duration_seconds": 0.8
+ },
+ "P:robin:long:o": {
+  "file": "phonemes-guillaume/o-reviewed.mp3",
+  "sha256": "9666ec6473cc77cc18bd6d7e9d87902f4960fc04eedb461926338a8684b74731",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "audio/parcours/ac3a38b541ad302d96ef.mp3",
+  "method": "approved candidate",
+  "replaces": "phonemes-guillaume/o.mp3",
+  "review": "Owner approved 2026-12-19",
+  "duration_seconds": 0.64
+ },
+ "w:chat": {
+  "file": "parcours-mots-guillaume/review-7aefaf1633255dd0911aa0.mp3",
+  "sha256": "7aefaf1633255dd0911aa0341bbbb2b782c675fa0826a08c044ea5bf44e98350",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "audio/parcours/0182304f76b7fb98560f.mp3",
+  "method": "approved candidate",
+  "replaces": "parcours-mots-guillaume/b9f4c651c20c6e068e81.mp3",
+  "review": "Owner approved 2026-12-19",
+  "duration_seconds": 0.8
+ },
+ "SY:to": {
+  "file": "parcours-mots-guillaume/review-f8e6b7c3faaaac6923aa4a.mp3",
+  "sha256": "f8e6b7c3faaaac6923aa4ae8c1743da362b478b9df015abbb524889a32a31459",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "audio/parcours/76e8271e22caf6eb90fe.mp3 (crop 1.54–1.97 s)",
+  "method": "approved candidate",
+  "replaces": "parcours-mots-guillaume/692f56e06b583350467e.mp3",
+  "review": "Owner approved 2026-12-19",
+  "duration_seconds": 0.47025
+ },
+ "RB:to-mate": {
+  "file": "parcours/review-9e8ab86165bf1981c50cea.mp3",
+  "sha256": "9e8ab86165bf1981c50cead69c9cc318ac34b37da2bef5ab7f5da10cf1c161a3",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:tomate",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/e9e5617d0021eac70fd3.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.914375,
+  "cuts": [
+   0.164,
+   0.62
+  ]
+ },
+ "P:robin:glide:l~è": {
+  "file": "phonemes-guillaume/review-7a90cbd0abb1bb4c5c230b.mp3",
+  "sha256": "7a90cbd0abb1bb4c5c230bd6d74d96c54177b4624edf850959e5ba308979b829",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:lait",
+  "method": "areverse,silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB:start_silence=0.035,areverse,atempo=0.76,apad=pad_dur=0.045",
+  "replaces": "phonemes-guillaume/glides/l_e-open.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.60075
+ },
+ "RB:l~u~n": {
+  "file": "parcours/review-d125ab8d9f0606423d5bb5.mp3",
+  "sha256": "d125ab8d9f0606423d5bb5f8b26f5684098206fb18d11b65145dbe93def0be12",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:lune",
+  "method": "areverse,silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB:start_silence=0.035,areverse,atempo=0.76,apad=pad_dur=0.045",
+  "replaces": "parcours/44400ca721cf8f8204b8.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.78375
+ },
+ "RB:o-range": {
+  "file": "parcours/review-de165057caf8d000f95303.mp3",
+  "sha256": "de165057caf8d000f95303d62a5c61c0092ec66e996e44eb2292556b3643098c",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:orange",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/cc8038e3ae0df5cdd254.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.99275,
+  "cuts": [
+   0.157,
+   0.68
+  ]
+ },
+ "RB:fu-sée": {
+  "file": "parcours/review-2ffba9520e9216294e4288.mp3",
+  "sha256": "2ffba9520e9216294e42886e529f48ee4c2f7bcb51104f7b64504db26ad5a4c5",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:fusée",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/db910a33eb8ad972e121.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.88825,
+  "cuts": [
+   0.295,
+   0.6
+  ]
+ },
+ "RB:ro-bot": {
+  "file": "parcours/review-4fcd3c72cb6a1d6959e2b0.mp3",
+  "sha256": "4fcd3c72cb6a1d6959e2b02d8e67617b27260ffc7078c9e9f647a740333c3436",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:robot",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/32982ccf872339478100.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.862125,
+  "cuts": [
+   0.3,
+   0.58
+  ]
+ },
+ "SY:gu": {
+  "file": "parcours-mots-guillaume/gu-aigu-0fc0b199acb5.mp3",
+  "sha256": "0fc0b199acb5bdf48313cd9935ab373bc1e5963b77b1580ad082505d446b8669",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "ElevenLabs Guillaume, final syllable of aigu",
+  "method": "atrim=start=0.143:end=0.51,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=0.26:d=0.08,volume=5dB,adelay=30:all=1,apad=pad_dur=0.06",
+  "replaces": "parcours-mots-guillaume/review-93c5fe1c5ca835aec2a312.mp3",
+  "review": "Nouvelle prise de Guillaume, gu de aigu, à écouter",
+  "duration_seconds": 0.4963265306122449,
+  "request": {
+   "text": "Aigu. Gu, gu, gu.",
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "seed": 67,
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   }
+  },
+  "source_sha256": "34a6c51ac6a53a1af657b68c1664aab37bb081e2090264b96af4b66bc5e4e1e4"
+ },
+ "P:robin:glide:m~ou~ch": {
+  "file": "phonemes-guillaume/review-5db3ae2af5d8d7667a528b.mp3",
+  "sha256": "5db3ae2af5d8d7667a528b73afb2a59dff7ee5dcfa698dbc0ea837fdc9e4c391",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:mouche",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "phonemes-guillaume/glides/m_ou_ch.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.836,
+  "cuts": [
+   0.26,
+   0.6
+  ]
+ },
+ "P:robin:glide:n~é": {
+  "file": "phonemes-guillaume/review-ec9011ca8e84f2881f3b83.mp3",
+  "sha256": "ec9011ca8e84f2881f3b839e895a5c455333e58db3e7056f8f46b726561b2459",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:nez",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "phonemes-guillaume/glides/n_e.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.67925,
+  "cuts": [
+   0.13,
+   0.46
+  ]
+ },
+ "RB:r~i": {
+  "file": "parcours/review-4a5bea0c171a2cbbf4ef49.mp3",
+  "sha256": "4a5bea0c171a2cbbf4ef4947758597842fabd2387832e2712363760b9d085482",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:riz",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/0553629c9642b76ea61f.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.757625,
+  "cuts": [
+   0.18,
+   0.52
+  ]
+ },
+ "RB:s~ou~r~i": {
+  "file": "parcours/review-57c6d60a7d0d57eab25eb8.mp3",
+  "sha256": "57c6d60a7d0d57eab25eb8093b3f1faae2e8ece5e954e2572481ae0307a544da",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:souris",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/173347509101070027ab.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.88825,
+  "cuts": [
+   0.34,
+   0.59
+  ]
+ },
+ "RB:sa-pin": {
+  "file": "parcours/review-06404d5bdbd85abe0094eb.mp3",
+  "sha256": "06404d5bdbd85abe0094eb110a954b74132be0dea6769b518f8f778335478767",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:sapin",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/af7b22e09f01712931e0.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.809875,
+  "cuts": [
+   0.31,
+   0.54
+  ]
+ },
+ "P:robin:glide:f~é": {
+  "file": "phonemes-guillaume/review-2f004349315fda6140d646.mp3",
+  "sha256": "2f004349315fda6140d646b30aa84900647b5a20e2de02207a0e9fa24abe4d7a",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "RW:fée",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "phonemes-guillaume/glides/f_e.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.653125,
+  "cuts": [
+   0.21,
+   0.45
+  ]
+ },
+ "RB:mo-to": {
+  "file": "parcours/review-f36c45e4bf2552e7418851.mp3",
+  "sha256": "f36c45e4bf2552e74188512417ff8351398e5a7bc06e70097b3f3b926c93becb",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:moto",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "parcours/831f249cc489fe02cb3f.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.809875,
+  "cuts": [
+   0.25,
+   0.515
+  ]
+ },
+ "P:robin:glide:r~a": {
+  "file": "phonemes-guillaume/review-40a4e923e3f82e642be132.mp3",
+  "sha256": "40a4e923e3f82e642be1329cac39dfbe8b1087232e5bd8f8268172b0e96739d2",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:rat",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "phonemes-guillaume/glides/r_a.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.67925,
+  "cuts": [
+   0.15,
+   0.45
+  ]
+ },
+ "P:robin:glide:v~a~ch": {
+  "file": "phonemes-guillaume/review-163c7d6d890e09a739dd0a.mp3",
+  "sha256": "163c7d6d890e09a739dd0ad8bcbc935d07175aaff3fedc06f47eb9bfecbe3ccf",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:vache",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "phonemes-guillaume/glides/v_a_ch.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.966625,
+  "cuts": [
+   0.14,
+   0.28,
+   0.65
+  ]
+ },
+ "RB:li-on": {
+  "file": "parcours/review-9ee524afab27601f94a961.mp3",
+  "sha256": "9ee524afab27601f94a9617c2518eb7da22e11e7f5fd902c51aa57733fb053f8",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "w:lion",
+  "method": "areverse,silenceremove=start_periods=1:start_duration=0.012:start_threshold=-48dB:start_silence=0.035,areverse,atempo=0.76,apad=pad_dur=0.045",
+  "replaces": "parcours/3c0e3bd4b75be16742d2.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.67925
+ },
+ "SY:go": {
+  "file": "parcours-mots-guillaume/review-d812c5283eb7c9942c182a.mp3",
+  "sha256": "d812c5283eb7c9942c182a21be15b67f75b4512c29164cdd5a254668191ae698",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "PE:S:go",
+  "method": "atrim=start=0.833:end=1.39,asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st=0.5319999999999999:d=0.025",
+  "replaces": "parcours-mots-guillaume/cf874d1fa48387e6bec1.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.60075
+ },
+ "P:robin:glide:m~é-m~é": {
+  "file": "phonemes-guillaume/review-63c99618494b1e8b11d2fb.mp3",
+  "sha256": "63c99618494b1e8b11d2fb4d0438eb66be11d90cf80c54dbe7b9647a10916020",
+  "voice": "Guillaume",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "source": "RW:mémé",
+  "method": "Short faded breaks at source boundaries, 82% tempo",
+  "replaces": "phonemes-guillaume/glides/m_e__m_e.mp3",
+  "review": "Edited Guillaume audio, pending listening",
+  "duration_seconds": 0.862125,
+  "cuts": [
+   0.268,
+   0.56
+  ]
+ }
+}

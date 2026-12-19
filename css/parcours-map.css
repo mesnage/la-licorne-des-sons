@@ -243,7 +243,7 @@ body[data-pscreen=screenMission] .p-test-badge{top:auto;bottom:max(6px,env(safe-
 }
 @keyframes pm-ring{50%{scale:1.08;opacity:.55}}
 /* when the world is finished: the next world waits at the end of the path */
-.pm-arrival{min-height:120px;justify-items:center}
+.pm-unit-review,.pm-arrival{min-height:120px;justify-items:center}
 .pm-nextworld{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border:0;border-radius:28px;background:linear-gradient(118deg,var(--gold-a),var(--gold-b));box-shadow:0 5px 0 var(--gold-edge);color:var(--gold-ink);cursor:pointer}
 .pm-nextworld img{width:96px;height:70px;object-fit:cover;border-radius:18px;border:3px solid #fffdf6}
 .pm-nextworld span{display:flex;flex-direction:column;text-align:left}

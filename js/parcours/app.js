@@ -1,3 +1,4 @@
+import { buildUnitReview, unitReady } from './unit-review.js';
 /* Paillette · 100 missions pour apprendre à lire — controller (screens, mission runner, rewards). */
 import { buildMission, buildRemedial, buildWorkshop, workshopOpen, WORKSHOPS, check, STOPS, STOP_LABELS } from './session.js';
 import { illustration } from '../illustrations.js';
@@ -348,7 +349,7 @@ function wire() {
   $('#worldsContinue').addEventListener('click', once(() => openMap()));
   // the ending's big ▶ goes back to the path, where Paillette walks to her new stone (a workshop's goes home)
   // after a revision it opens on that mission's stone (green now: it grows green there)
-  $('#endNext').addEventListener('click', once(() => (endTarget === 'training-again' ? (startTraining(trainingAgain) || openTraining()) : endTarget === 'training' ? openTraining() : endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
+  $('#endNext').addEventListener('click', once(() => (endTarget === 'training-again' ? (unitAgain ? chooseUnitWorld(unitAgain) : startTraining(trainingAgain) || openTraining()) : endTarget === 'training' ? openTraining() : endTarget === 'home' ? home() : typeof endTarget === 'object' && endTarget ? openMap(null, endTarget) : openMap(null, { hopFrom: endTarget }))));
   // the ending's green button: the next revision of the mission just played (UX: two green dots, a leaf)
   $('#endRevise').addEventListener('click', once(() => { if (endRevise) startRevision(endRevise); }));
   $('#btnParent').addEventListener('click', () => { releaseWorld(); parentView = openParent({ content, store, onClose: home, show, voiceState, grown: d => withGrown(mission(d)), cards: grandApi, path: () => worldModel(content, store.profile, { next: store.nextDay() }), stories: storiesApi, tracker, roue: roueVoices }); });
@@ -362,7 +363,7 @@ function wire() {
   $('#pauseWorld').innerHTML = icon('worlds');
   $('#pauseWorld').addEventListener('click', () => { if (!run?.adv || run.walking || run.locked) return sfx.boing(); leaving = true; pickerFromPause = true; $('#pauseDialog').close(); openWorldPicker(); });
   $('#worldClose').innerHTML = icon('play');
-  $('#worldClose').addEventListener('click', () => $('#worldDialog').close());
+  $('#worldClose').addEventListener('click', () => pendingUnit ? chooseWorld(worldMemory.start) : $('#worldDialog').close());
   $('#worldDialog').addEventListener('close', () => closedWorldPicker());
   $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
   $('#screenHome .p-hero-art').addEventListener('load', () => placeZz());
@@ -577,6 +578,7 @@ function drawMap(n, model = pathModel(), { hopFrom = null, ceremony = false, gre
       if (tired || voiceless) return speak([content.prompts.sleep]);
       const m = mission(store.nextDay()); if (m?.titleAudio) speak([m.titleAudio]);
     },
+    onUnitReview: once(chooseUnitWorld),
     onNextWorld: next => openMap(next),
     // Fables: the chapter's album stone (open once the fable's last mission is done) opens the album over the library
     onAlbum: id => { const f = (content.fables || []).find(x => x.id === id); if (!f) return sfx.boing(); releaseWorld(); books(); readAlbum(f, { back: () => openMap(f.n) }); }
@@ -898,7 +900,7 @@ function enterMission(cur, notice) {
   run = { ...cur, slot: slotOf(cur.session), crystals: cur.crystals || 0, tickAt: Date.now(), tries: 0, assisted: false, lastStop: null, locked: false };
   // « La roue des trésors » (owner, 5 Dec): the online adventure, in her chosen world (or the next one after the last
   // worlds crossed, like the online game)
-  if (cur.session.kind === 'TRAINING') { run.adv = createRound(cur.session.steps.length); run.theme = worldMemory.start; }
+  if (cur.session.kind === 'TRAINING') { run.adv = createRound(cur.session.steps.length); run.theme = cur.session.theme ?? worldMemory.start; }
   show('screenMission');
   const d = cur.session.day, m = d ? mission(d) : null;
   const ws = WORKSHOPS.find(w => w.id === cur.session.workshop);
@@ -1687,7 +1689,25 @@ function withGrown(m) {
 }
 
 /* ---------- « La roue des trésors » (owner, 4–5 Dec; first « Entraînement »): free practice lists, js/parcours/training.js ---------- */
-let trainingData = null, trainingAgain = null;
+let trainingData = null, trainingAgain = null, unitAgain = null, pendingUnit = null;
+
+function chooseUnitWorld(unit) {
+  if (!unitReady(store.profile, unit)) return sfx.boing();
+  stop();
+  pendingUnit = unit;
+  fillWorldPicker(worldMemory.start);
+}
+
+async function startUnitReview(unit, theme) {
+  const profile = store.profile, screen = document.body.dataset.pscreen;
+  try { trainingData = trainingData || await loadTraining(); } catch { /* optional round narration */ }
+  if (store.profile !== profile || document.body.dataset.pscreen !== screen || run) return;
+  const session = buildUnitReview(content, unit, profile, newSeed());
+  if (!session) return sfx.boing();
+  session.theme = theme;
+  session.opening = trainingLine('ouverture') || null;
+  begin(session);
+}
 const trainingHistory = createHistory(safeStorage(), ISOLATED ? HISTORY_KEY + '.test' : HISTORY_KEY);
 /** Her chosen painted world and the worlds crossed (the online game's keys; the adults' tests keep their own). */
 const worldMemory = createWorldMemory(safeStorage(), { worlds: PAINTED_WORLDS.length, suffix: ISOLATED ? '.test' : '' });
@@ -1773,7 +1793,9 @@ function leaveTraining() {
  * mission), then ▶ « Encore » (the same list again) and « Autre jeu » (back to the lists). No stone, no chest, and a
  * mission's pending ending is left untouched (never endScreen()). */
 function finishTraining(token) {
-  const crystals = token.session.steps.length, list = listOf(trainingData, token.session.list);
+  unitAgain = token.session.unit || null;
+  const crystals = token.session.steps.length;
+  const list = unitAgain ? { title: token.session.title, books: 3, tone: 'rose' } : listOf(trainingData, token.session.list);
   trainingDone(token);
   run = null;
   // the painting of the world she finished in (her path's world when that one has no painting here)
@@ -1797,16 +1819,18 @@ function finishTraining(token) {
   $('#endSpin').onclick = once(() => spinWheel());
   const next = $('#endNext');
   next.innerHTML = `${icon('play')}<span class="tr-btn-label">Encore</span>`;
-  next.setAttribute('aria-label', 'Encore : la même liste');
+  next.setAttribute('aria-label', unitAgain ? 'Rejouer la grande révision' : 'Encore : la même liste');
   next.classList.remove('p-tomorrow-night', 'p-end-workshop', 'p-after-spin');
   next.hidden = spin;
   let other = $('#trOther');
   if (!other) {
     other = el('button', 'p-icon-btn tr-other', `${TRAINING_ICON}<span class="tr-btn-label">Autre jeu</span>`);
     other.id = 'trOther'; other.type = 'button'; other.setAttribute('aria-label', 'Choisir un autre jeu');
-    other.addEventListener('click', once(() => openTraining()));
+    other.addEventListener('click', once(() => unitAgain ? openMap(unitAgain) : openTraining()));
     $('#screenEnd .p-end-actions').append(other);
   }
+  other.querySelector('.tr-btn-label').textContent = unitAgain ? 'Carte' : 'Autre jeu';
+  other.setAttribute('aria-label', unitAgain ? 'Retour à la carte' : 'Choisir un autre jeu');
   other.hidden = spin;
   $('#endHouse').hidden = true;
   endTarget = 'training-again'; endRevise = null;
@@ -1940,7 +1964,9 @@ let pickerFromPause = false;
 function openWorldPicker() {
   if (!run?.adv || document.body.dataset.pscreen !== 'screenMission' || run.walking || run.locked || noSound) { sfx.boing(); return; }
   if (!paused) { setPaused(true); pausedAt = Date.now(); tick(); run.tickAt = null; stop(); world?.setPaused(true); ambience.pause(); }
-  const current = HABITAT_ID[wantHabitat] ?? 0;
+  fillWorldPicker(HABITAT_ID[wantHabitat] ?? 0);
+}
+function fillWorldPicker(current) {
   const box = $('#worldChoices');
   if (!box.children.length) {
     for (const t of PAINTED_WORLDS) {
@@ -1956,6 +1982,13 @@ function openWorldPicker() {
 }
 function chooseWorld(id) {
   const t = PAINTED_WORLDS.find(x => x.id === id);
+  if (t && pendingUnit) {
+    const unit = pendingUnit;
+    pendingUnit = null;
+    $('#worldDialog').close();
+    worldMemory.choose(id);
+    return startUnitReview(unit, id);
+  }
   if (!t || !run?.adv) return;
   if (t.habitat !== wantHabitat) {
     if (world && worldReady) world.setTheme(id); else mountWorld(t.habitat);
@@ -1967,6 +2000,7 @@ function chooseWorld(id) {
 }
 /** The picker closes (its ▶, a world chosen, Escape): the round goes on, the question is heard again. */
 function closedWorldPicker() {
+  pendingUnit = null;
   if (!paused || !run) return;
   if (pickerFromPause) { pickerFromPause = false; }
   setPaused(false);

@@ -1,0 +1,42 @@
+import { buildMission, intros } from './session.js';
+import { itemKey, isGreen } from './revision.js';
+import { rng, shuffle } from './rng.js';
+
+const daysOf = unit => Array.from({ length: 10 }, (_, i) => 10 * (unit - 1) + i + 1);
+export const unitReady = (profile, unit) => Number.isInteger(unit) && unit >= 1 && unit <= 10 &&
+  daysOf(unit).every(day => isGreen(profile, day));
+
+const formats = new Set(['F1', 'F2', 'F4', 'F5', 'F7', 'F8', 'F8P', 'F9']);
+const listening = step => step.fmt === 'F1' || step.fmt === 'F2';
+
+// Two passes through all ten missions. Keep self-contained questions with recorded
+// prompts and their original answer choices. Avoid a repeated target where possible.
+export function buildUnitReview(content, unit, profile, seed) {
+  if (!unitReady(profile, unit)) return null;
+  const random = rng(seed), used = new Set(), steps = [];
+  const pools = daysOf(unit).map(day => {
+    const m = content.missions[day - 1];
+    const candidates = buildMission(content, day, {}, { seed: Math.floor(random() * 0xffffffff) })
+      .steps.filter(s => s.scored && s.options?.length && formats.has(s.fmt));
+    const targets = new Set([...m.words, ...m.pseudo].map(w => w.t.toLowerCase()));
+    return { day, candidates, targets, skill: m.new };
+  });
+  for (const first of [true, false]) {
+    const order = shuffle(pools, random);
+    if (steps.at(-1)?.sourceDay === order[0].day) order.reverse();
+    for (const pool of order) {
+      const { day, candidates, targets, skill } = pool;
+      const score = s => (used.has(itemKey(s)) ? -100 : 0) +
+        (skill && (s.answer === skill || s.skills?.includes(skill)) ? 6 : 0) +
+        (listening(s) === first ? 5 : 0) + (targets.has(s.word?.t?.toLowerCase()) ? 4 : 0) +
+        (s.fmt === steps.at(-1)?.fmt ? -2 : 0);
+      const pick = shuffle(candidates, random).sort((a,b) => score(b) - score(a))[0];
+      if (!pick) return null;
+      candidates.splice(candidates.indexOf(pick), 1);
+      used.add(itemKey(pick));
+      steps.push({ ...pick, sourceDay: day, id: 'U' + unit + '-' + steps.length, stop: 'warm' });
+    }
+  }
+  return { kind: 'TRAINING', unit, day: 0, seed, list: 'unite-' + unit,
+    title: 'Grande révision · Fable ' + unit, steps: intros(steps) };
+}

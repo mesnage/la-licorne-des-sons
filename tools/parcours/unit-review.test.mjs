@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildUnitReview, unitReady } from '../../js/parcours/unit-review.js';
+import { sessionNeeds, usableClips } from '../../js/parcours/voicecheck.js';
+import { check } from '../../js/parcours/session.js';
+
+const read = path => JSON.parse(readFileSync(new URL('../../' + path, import.meta.url)));
+const content = read('content/parcours/parcours-v3.json');
+const main = read('audio/manifest.json'), parcours = read('audio/parcours/manifest.json');
+const { files } = usableClips(content, { main: main.clips || main, parcours: parcours.clips || parcours, texts: read('audio/parcours/texts.json') });
+const profile = { done: {}, rev: {} };
+for (let d = 1; d <= 100; d++) {
+  profile.done[d] = true;
+  profile.rev[d] = { 1: 1, 2: 2 };
+}
+
+test('each fable unlocks independently after all ten stones are green', () => {
+  for (let unit = 1; unit <= 10; unit++) {
+    const p = structuredClone(profile);
+    delete p.rev[unit * 10 - 4][2];
+    assert.equal(buildUnitReview(content, unit, p, 1), null);
+    assert.ok(unitReady(p, unit % 10 + 1));
+  }
+});
+
+test('each round covers every mission twice with voiced, answerable questions', () => {
+  const before = structuredClone(profile);
+  for (let unit = 1; unit <= 10; unit++) {
+    const rounds = new Set();
+    for (let seed = 1; seed <= 8; seed++) {
+      const session = buildUnitReview(content, unit, profile, seed);
+      assert.equal(session.kind, 'TRAINING');
+      assert.equal(session.steps.length, 20);
+      for (let day = unit * 10 - 9; day <= unit * 10; day++)
+        assert.equal(session.steps.filter(s => s.sourceDay === day).length, 2);
+      for (const step of session.steps)
+        assert.equal(step.options.filter(o => check(step, o.id)).length, 1, step.fmt);
+      assert.deepEqual([...sessionNeeds(content, session)].filter(k => !files.has(k)), []);
+      rounds.add(JSON.stringify(session.steps.map(s => [s.sourceDay, s.fmt, s.answer])));
+    }
+    assert.ok(rounds.size > 1);
+  }
+  assert.deepEqual(profile, before);
+});

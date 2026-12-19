@@ -12,8 +12,8 @@ A clip is (re)generated when it is missing, when its text in the plan changed si
 (audio/parcours/texts.json keeps the text of every clip), or when it is listed in --redo.
 
 Voice: « Guillaume – Narrator » (French, standard accent, male, made for educational voice-overs), the voice
-already auditioned for the phoneme tests (tools/voice/ELEVENLABS.md): Robin's own voice is not available on
-ElevenLabs. `--voice robin` uses the earlier Robin plan instead. Reads tools/parcours/voice-plan.json (written by
+already auditioned for the phoneme tests (tools/voice/ELEVENLABS.md). All new recordings use Guillaume.
+Reads tools/parcours/voice-plan.json (written by
 build_runtime.py). Writes audio/parcours/<hash>.mp3 and merges
 audio/parcours/manifest.json after every saved clip, so an interrupted run keeps what was generated.
 Every clip is "pending human listening": run the listening page (audio/parcours/review.html) before the pilot.
@@ -26,7 +26,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'voice'))
 PLAN = HERE / 'voice-plan.json'
-ROBIN = ROOT / 'tools' / 'voice' / 'previews' / 'robin-full-game-plan.json'
 OUT = ROOT / 'audio' / 'parcours'
 GUILLAUME = {'voice_id': 'ohItIVrXTBI80RrUECOD', 'voice_name': 'Guillaume - Narrator', 'model_id': 'eleven_v4', 'language_code': 'fr',
              'voice_settings': {'stability': 0.5, 'similarity_boost': 0.75}, 'seed': 42, 'output_format': 'mp3_44100_128'}
@@ -34,6 +33,8 @@ WORKERS = 3   # ElevenLabs Starter allows 3 requests at a time
 
 
 def main():
+    if '--robin-r' in sys.argv or '--voice' in sys.argv:
+        sys.exit('This project uses Guillaume for all new voice recordings.')
     plan = json.loads(PLAN.read_text(encoding='utf-8'))
     OUT.mkdir(parents=True, exist_ok=True)
     manifest_path = OUT / 'manifest.json'
@@ -65,18 +66,16 @@ def main():
         print('Dry run. Add --generate to send the requests.')
         return
     from elevenlabs_s import request  # reads ELEVENLABS_API_KEY from .env.local, never prints it
-    # Dec 1: the owner wants one voice, Guillaume, for everything (R keys included). --robin-r restores the old split.
-    robin = json.loads(ROBIN.read_text()) if '--robin-r' in sys.argv else None
-    voice_of = lambda key: robin if robin and key.startswith('R') else GUILLAUME
-    print('Voices: ' + ('Robin for R keys, Guillaume for the rest' if robin else 'Guillaume for every clip'), flush=True)
+    print('Guillaume for every clip', flush=True)
+    provenance_path = ROOT / 'audio' / 'voice-provenance.json'
+    provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
     lock, done, stop = threading.Lock(), [0], threading.Event()
 
     def one(clip):
         if stop.is_set():
             return
-        name = hashlib.sha256((clip['key'] + '|' + clip['text'] + ('|redo' if clip['key'] in redo else '')).encode()).hexdigest()[:20] + '.mp3'
         try:
-            voice = voice_of(clip['key'])
+            voice = GUILLAUME
             body = {k: voice[k] for k in ['model_id', 'language_code', 'voice_settings', 'seed']}
             body.update(text=clip['text'], **({'seed': voice['seed'] + 7} if clip['key'] in redo else {}))
             raw, headers = request('/v1/text-to-speech/' + voice['voice_id'] + '?output_format=' + voice['output_format'], body)
@@ -84,8 +83,14 @@ def main():
             stop.set(); print(f'Stopped at {clip["key"]} (mission {clip.get("day", 0)}): {str(e)[:120]}', flush=True); return
         if not raw or 'audio/' not in headers.get('Content-Type', ''):
             stop.set(); print('Unexpected response for ' + clip['key'] + ': stopped, nothing retried.', flush=True); return
+        sha = hashlib.sha256(raw).hexdigest()
+        name = 'guillaume-' + sha[:24] + '.mp3'
         (OUT / name).write_bytes(raw)
         with lock:
+            provenance[clip['key']] = {'file': 'parcours/' + name, 'sha256': sha,
+                'voice': voice['voice_name'], 'voice_id': voice['voice_id'], 'text': clip['text'],
+                'request': body, 'review': 'pending listening'}
+            provenance_path.write_text(json.dumps(provenance, ensure_ascii=False, indent=1) + '\n')
             manifest[clip['key']] = 'parcours/' + name
             texts[clip['key']] = clip['text']
             manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1))

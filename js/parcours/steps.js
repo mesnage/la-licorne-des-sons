@@ -2,6 +2,7 @@
  * and progression live in app.js / session.js. */
 import { speak as voice, stop, sfx } from './voice.js';
 import { adultGate } from './gate.js';
+import { helpTiles, helpParts } from './blend-help.js';
 import { clapArt } from './art.js';
 import { keepPlaced } from './gl-page.js';
 import { moralView } from './fables.js';
@@ -345,17 +346,23 @@ export function createRenderer(ctx) {
     F3(step) {
       stim.append(el('div', 'p-read', wordHTML(step.word, { tiles: true })));
       const tiles = [...stim.querySelectorAll('.p-tile')];
-      let next = 0;
+      let next = 0, playing = false;
       const go = continueButton(); go.disabled = true;
       // the tile to touch next is circled; the class is ours (« hint » is a global 12 px class in style.css)
       const cue = () => tiles.forEach((t, i) => t.classList.toggle('p-cue', i === next));
       tiles.forEach((t, i) => {
         t.tabIndex = 0; t.setAttribute('role', 'button');
         t.addEventListener('click', async () => {
+          if (playing || !t.isConnected) return;
           if (i !== next) { tiles[next]?.classList.remove('p-nudge'); void t.offsetWidth; tiles[next]?.classList.add('p-nudge'); return; }
-          t.classList.add('lit'); next++; cue();
-          const s = step.word.tiles[i].s;
-          await speak(s ? [s] : []);
+          playing = true;
+          t.classList.add('lit');
+          const sound = step.word.tiles[i].s;
+          const played = sound ? await speak([sound]) : true;
+          playing = false;
+          if (!t.isConnected) return;
+          if (!played) { t.classList.remove('lit'); return; }
+          next++; cue();
           if (next === tiles.length) {
             // real blending: she says the word herself first; the voice says it only when she taps to check
             stim.querySelector('.p-word').classList.add('joined');
@@ -653,9 +660,10 @@ export function createRenderer(ctx) {
   }
   function blendHelp(word) {
     const read = stim.querySelector('.p-read');
-    read.innerHTML = wordHTML(word, { tiles: true });
+    const tiles = helpTiles(word);
+    read.innerHTML = wordHTML({ ...word, tiles }, { tiles: true });
     fit(read.firstElementChild);
-    speak(word.tiles.map(t => t.s).filter(Boolean).flatMap(s => [s, 250]));
+    speak(helpParts(tiles));
   }
 
   return {

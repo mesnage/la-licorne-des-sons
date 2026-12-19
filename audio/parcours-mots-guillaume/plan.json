@@ -121,9 +121,11 @@
  },
  "SY:go": {
   "text": "go",
-  "file": "parcours-mots-guillaume/cf874d1fa48387e6bec1.mp3",
-  "heard": "Go.",
-  "similarity": 1.0
+  "file": "parcours-mots-guillaume/review-d812c5283eb7c9942c182a.mp3",
+  "heard": "",
+  "similarity": null,
+  "review": "Edited Guillaume audio, pending listening",
+  "seconds": 0.60075
  },
  "SY:gros": {
   "text": "gros",
@@ -133,9 +135,11 @@
  },
  "SY:gu": {
   "text": "gu",
-  "file": "parcours-mots-guillaume/1a9a8f525151bb1735b6.mp3",
-  "heard": "Go !",
-  "similarity": 0.5
+  "file": "parcours-mots-guillaume/gu-aigu-0fc0b199acb5.mp3",
+  "heard": "",
+  "similarity": null,
+  "review": "Nouvelle prise de Guillaume, gu de aigu, à écouter",
+  "seconds": 0.4963265306122449
  },
  "SY:ja": {
   "text": "ja",
@@ -307,9 +311,11 @@
  },
  "SY:to": {
   "text": "to",
-  "file": "parcours-mots-guillaume/692f56e06b583350467e.mp3",
-  "heard": "T'as eu.",
-  "similarity": 0.22
+  "file": "parcours-mots-guillaume/review-f8e6b7c3faaaac6923aa4a.mp3",
+  "heard": "",
+  "similarity": null,
+  "review": "Owner approved 2026-12-19",
+  "seconds": 0.47025
  },
  "SY:tu": {
   "text": "tu",
@@ -589,9 +595,11 @@
  },
  "w:chat": {
   "text": "chat",
-  "file": "parcours-mots-guillaume/b9f4c651c20c6e068e81.mp3",
-  "heard": "Chat",
-  "similarity": 1.0
+  "file": "parcours-mots-guillaume/review-7aefaf1633255dd0911aa0.mp3",
+  "heard": "",
+  "similarity": null,
+  "review": "Owner approved 2026-12-19",
+  "seconds": 0.8
  },
  "w:chemin": {
   "text": "chemin",
@@ -1039,9 +1047,12 @@
  },
  "w:lit": {
   "text": "lit",
-  "file": "parcours-mots-guillaume/87412d700287e1a8fc50.mp3",
-  "heard": "littéralement",
-  "similarity": 0.38
+  "file": "parcours-mots-guillaume/bbf905486f1cb408f0a9.mp3",
+  "heard": "Li",
+  "similarity": 1.0,
+  "review": "Human approved SY:li (19 Dec 2026); exact French homophone /li/.",
+  "source_key": "SY:li",
+  "replaces": "parcours-mots-guillaume/87412d700287e1a8fc50.mp3"
  },
  "w:livre": {
   "text": "livre",
@@ -1720,5 +1731,14 @@
   "file": "parcours-mots-guillaume/e501dc434e911c2cc9d0.mp3",
   "heard": "Coxinelle",
   "similarity": 0.84
+ },
+ "w:renard": {
+  "text": "renard",
+  "file": "parcours-mots-guillaume/recovered-8f1fdba56254faa2bb0b.mp3",
+  "heard": "Renard",
+  "similarity": 1.0,
+  "source_commit": "85e36883",
+  "source_key": "PW:renard",
+  "review": "historical Guillaume recording; matching intended text and acceptable saved transcript, pending fresh listening"
  }
 }

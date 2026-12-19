@@ -464,6 +464,7 @@ export function trainingVoiced(data, listId, usable) {
 /** The parents' tracker line of a list (« La roue des trésors · Lettres · Voyelles »): never a mission's or a revision's.
  * Its id keeps the first name (« entrainement:<list> »), so the counts kept before the new name stay on the same line. */
 export function trainingTrack(data, session) {
+  if (session?.unit) return { id: 'revision-unite-' + session.unit, info: { label: session.title, category: 'path' } };
   const list = listOf(data, session?.list);
   const group = data?.groups?.find(g => g.id === list?.group);
   const gt = group?.title.replace(/^(Les|La|Le) /, '');
