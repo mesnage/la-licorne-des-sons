@@ -66,11 +66,9 @@ L’ancienne adresse `parcours.html` ouvre `index.html`.
 
 ## Mettre en ligne
 
-- **Cloudflare** : `wrangler.jsonc` publie le dossier tel quel ; `.assetsignore` exclut les outils, `_headers` règle
-  les caches.
-- **GitHub Pages** : Settings → Pages → branche `main`, dossier `/ (root)`. Tous les chemins sont relatifs.
+Le [jeu principal](https://la-licorne-des-sons.robin-mesnage.workers.dev/) et l’adresse historique en `-pixijs` utilisent le même code. Garder la même adresse pour retrouver les progrès enregistrés dans le navigateur.
 
-Envoyer les fichiers avec `git` (le dossier `audio/` contient plus de 3 500 voix).
+Après avoir poussé `main` sur GitHub, lancer **`npm run release`** avec Node 22 et une session Cloudflare connectée. La commande vérifie la branche, teste une copie des fichiers suivis par Git, publie cette copie aux deux adresses puis compare les fichiers clés. Un push seul lance les tests GitHub. Pour vérifier les deux sites sans publier, utiliser `npm run release -- --verify`. Si une publication échoue en cours de route, relancer la commande complète après correction.
 
 ## Structure
 

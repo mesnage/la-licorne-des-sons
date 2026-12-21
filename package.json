@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "release": "bash tools/release.sh",
     "dev": "python3 tools/serve.py",
     "build": "python3 tools/parcours/build_runtime.py && node tools/parcours/offline_files.mjs",
     "offline": "node tools/parcours/offline_files.mjs",
