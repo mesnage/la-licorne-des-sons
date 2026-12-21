@@ -15,10 +15,12 @@ for (let d = 1; d <= 100; d++) {
   profile.rev[d] = { 1: 1, 2: 2 };
 }
 
-test('each fable unlocks independently after all ten stones are green', () => {
+test('each fable unlocks independently after ten completed missions without revisions', () => {
   for (let unit = 1; unit <= 10; unit++) {
     const p = globalThis.structuredClone(profile);
-    delete p.rev[unit * 10 - 4][2];
+    p.rev = {};
+    assert.ok(buildUnitReview(content, unit, p, 1));
+    delete p.done[unit * 10 - 4];
     assert.equal(buildUnitReview(content, unit, p, 1), null);
     assert.ok(unitReady(p, unit % 10 + 1));
   }
