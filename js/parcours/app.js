@@ -1,6 +1,6 @@
-import { buildUnitReview, unitReady } from './unit-review.js';
+import { buildUnitReview, unitReady, recentReviews } from './unit-review.js';
 /* Paillette · 100 missions pour apprendre à lire — controller (screens, mission runner, rewards). */
-import { buildMission, buildRemedial, buildWorkshop, workshopOpen, WORKSHOPS, check, STOPS, STOP_LABELS } from './session.js';
+import { buildMission, buildRemedial, WORKSHOPS, check, STOPS, STOP_LABELS } from './session.js';
 import { illustration } from '../illustrations.js';
 import { createStore, dayKey, STORE_KEY } from './store.js';
 import { gateOpen, status } from './mastery.js';
@@ -483,7 +483,7 @@ function home() {
   $('#homeZz').hidden = !asleep;
   if (asleep) requestAnimationFrame(placeZz);
   if (tired && p.welcomed) speak([content.prompts.sleep]);
-  workshops(p);
+  homeReviews(p);
   $('#homeProfiles').replaceChildren(...store.profiles.filter(x => x.id !== p.id).map(x => {
     const b = el('button', 'avatar small', avatarPicture(x.avatar) || esc(x.avatar)); b.type = 'button'; b.setAttribute('aria-label', 'Changer de joueur');
     b.addEventListener('click', () => { store.select(x.id); home(); }); return b;
@@ -750,33 +750,17 @@ async function trainingKeptKeys() {
   } catch (e) { return null; }
 }
 
-/** The four revision workshops, always visible next to the adventure; a workshop opens once it has something to revise. */
-function workshops(p) {
-  $('#homeWorkshops').replaceChildren(...WORKSHOPS.map(w => {
-    const open = ALL || workshopOpen(w, p);
-    // titles only for the child; a locked workshop is greyed with a drawn padlock (when it opens: parents' area)
-    const b = el('button', 'p-workshop' + (open ? '' : ' locked'), `<span class="p-workshop-ico">${illustration(w.icon, 'p-workshop-icon')}</span><b>${w.title}</b>${open ? '' : `<span class="p-workshop-lock">${icon('lock')}</span>`}`);
-    b.type = 'button'; b.dataset.workshop = w.id;
-    // a locked workshop answers like a future stone: a little shake and the « boing » (UX r3 plan, item 6)
-    if (!open) b.setAttribute('aria-disabled', 'true');
-    b.setAttribute('aria-label', open ? w.title : `${w.title} (après la mission ${w.after})`);
-    b.addEventListener('click', open ? once(() => startWorkshop(w)) : () => { b.classList.remove('pm-nope'); void b.offsetWidth; b.classList.add('pm-nope'); sfx.boing(); });
+function homeReviews(profile) {
+  const list = $('#homeReviews');
+  const chapters = recentReviews(profile, chapterModel(content, profile));
+  $('#reviewsTitle').hidden = list.hidden = !chapters.length;
+  list.replaceChildren(...chapters.map(c => {
+    const b = el('button', 'p-workshop', `<span class="p-workshop-ico"><img alt="" src="${esc(c.thumbs[0])}"></span><b><small>Fable ${c.n}</small>${esc(c.name)}</b>`);
+    b.type = 'button';
+    b.dataset.unit = c.n;
+    b.addEventListener('click', once(() => chooseUnitWorld(c.n)));
     return b;
   }));
-}
-
-function startWorkshop(w) {
-  // B1 (alpha): the parents' daily time covers the workshops too (as the revisions): none once today's minutes are used
-  if (!ALL && store.revisionResting()) return speak([content.prompts.sleep]);
-  // a workshop may revise games a little ahead of the adventure: draw again (a few times) if one has no voice yet
-  let session = null;
-  for (let i = 0; i < 6; i++) {
-    session = buildWorkshop(content, w.id, store.profile, { seed: newSeed() + i });
-    if (testOn || !coverage(sessionKeys(session)).missing.length) break;
-  }
-  // (a workshop opens only once it has something to revise: an empty one is a bug, logged for the parents' diagnostics)
-  if (!session.steps.length) { logDiag('atelier sans exercice : ' + w.id, where()); return; }
-  begin(session);
 }
 
 /** Paillette introduces herself once (after a tap, so the audio is unlocked); tapping her plays it again. */
@@ -1025,7 +1009,7 @@ function mountWorld(habitat) {
       onReady() { const t = run?.adv ? worldTrack() : track; worldReady = true; world.reset(t.length, HABITAT_ID[wantHabitat] ?? target, t.at); world.setPaused(paused); if (sceneHabitat === wantHabitat) sceneArrived(); },
       onBiome(b) {
         sceneHabitat = b.habitat;
-        // « La roue des trésors »: the world changes during the round (the portal at ten crystals, the picker)
+        // « La roue des trésors »: the world changes during the round (manual choice)
         if (run?.adv && document.body.dataset.pscreen === 'screenMission') { wantHabitat = b.habitat; trainingBiome(b); }
         if (worldReady && b.habitat === wantHabitat) sceneArrived();
       },
@@ -1847,14 +1831,14 @@ function trainingLine(name) {
 }
 
 /* The online adventure inside the parcours scene (owner, 5 Dec; js/prototype/app.js answer(), ask(), progress()). */
-/** The HUD of a round: ten crystals of this world (the fifth ringed: the refuge) and one dot per world of the round
+/** The HUD of a round: twenty crystals (refuges at 5, 10 and 15) and one dot per world of the round
  * (no text, no number: she counts the crystals); the world's button beside « Réécouter ». */
 function hudTraining() {
   const box = $('#mStops'), adv = run.adv, worlds = Math.ceil(adv.total / PER_WORLD);
   box.classList.add('tr-hud');
   if (box.dataset.key !== 'roue') {
     box.dataset.key = 'roue';
-    box.innerHTML = `<span class="tr-worlds">${'<i></i>'.repeat(worlds)}</span><span class="tr-gems">${Array.from({ length: PER_WORLD }, (_, i) => `<b class="gem${i === REFUGE - 1 ? ' refuge' : ''}"></b>`).join('')}</span>`;
+    box.innerHTML = `<span class="tr-worlds">${'<i></i>'.repeat(worlds)}</span><span class="tr-gems">${Array.from({ length: PER_WORLD }, (_, i) => `<b class="gem${(i + 1) % REFUGE === 0 && i + 1 < PER_WORLD ? ' refuge' : ''}"></b>`).join('')}</span>`;
   }
   const k = adv.inWorld;
   box.querySelectorAll('.tr-gems .gem').forEach((g, i) => {
@@ -1863,7 +1847,7 @@ function hudTraining() {
     g.classList.toggle('on', on);
   });
   box.querySelectorAll('.tr-worlds i').forEach((d, i) => { d.className = i < adv.world || adv.finished ? 'past' : i === adv.world ? 'cur' : ''; });
-  box.setAttribute('aria-label', `Monde ${adv.world + 1} sur ${worlds} : ${k} cristaux sur ${PER_WORLD}, refuge à ${REFUGE}`);
+  box.setAttribute('aria-label', `Monde ${adv.world + 1} sur ${worlds} : ${k} cristaux sur ${PER_WORLD}, refuge tous les ${REFUGE} cristaux`);
   $('#mGems').textContent = adv.index;
   box.dataset.ready = '1';
   const busy = !!(run.walking || run.locked);
@@ -1874,13 +1858,13 @@ function hudTraining() {
   btn.setAttribute('aria-label', 'Choisir un monde. Monde actuel : ' + theme.name);
   $('#pauseWorld').hidden = false; $('#pauseWorld').disabled = busy;
 }
-/** A new world arrived (the portal at ten crystals, or her choice): its music, its button. */
+/** A new world arrived (her choice): its music, its button. */
 function trainingBiome(b) {
   ambience.habitat(b.habitat);
   if (run?.adv) hud();
 }
 /** One answer of a round, as the online game grades it: right, Paillette walks one step (the crystal lands when she
- * arrives; the tenth opens the portal to the next world); wrong, the door rattles and she goes back to the refuge or
+ * arrives; a refuge every five crystals); wrong, the door rattles and she goes back to the refuge or
  * to the world's start, whose questions come again (the crystals lost come back as she answers them). A question
  * missed twice shows its answer first (the parcours' « Regarde, c'est celui-là ») so a round never loops. */
 function trainingAnswer(step, value, button) {
@@ -1914,7 +1898,7 @@ function trainingAnswer(step, value, button) {
   first.then(() => wait(FAST ? 0 : 250)).then(whenRunning).then(async () => {
     if (!alive(token)) return;
     if (r.checkpoint !== r.from) {
-      const line = trainingLine(r.checkpoint % PER_WORLD === REFUGE ? 'retour-refuge' : 'retour-debut');
+      const line = trainingLine(r.checkpoint > 0 ? 'retour-refuge' : 'retour-debut');
       // the walk first: it clears the panel, and renderer.clear() stops the voice, so the line starts after it (B2:
       // started first, « Oups ! On retourne au refuge » was cancelled before a sound was heard)
       const walking = trainingWalk(token, r.checkpoint, { returning: true });
@@ -1928,7 +1912,7 @@ function trainingAnswer(step, value, button) {
   return false;
 }
 /** After a right answer (or a question passed because its voice file cannot load): one step on, the crystal lands,
- * the refuge or the new world is said, then the next question or the ending. */
+ * the refuge is announced, then the next question or the ending. */
 async function trainingForward(token) {
   const adv = run?.adv;
   if (!adv || !alive(token) || !(await trainingWalk(token, adv.index + 1))) return;
@@ -1936,13 +1920,12 @@ async function trainingForward(token) {
   sfx.gem();
   run.locked = false; hud();
   if (adv.finished) return finishMission();
-  // the portal opened onto a new world, or the refuge is reached (online: « Refuge atteint ! »)
-  const line = adv.inWorld === 0 ? trainingLine('monde') : adv.inWorld === REFUGE ? trainingLine('refuge') : null;
+  const line = adv.index % REFUGE === 0 ? trainingLine('refuge') : null;
   if (line) { run.walking = true; hud(); await speak([line]); await whenRunning(); if (!alive(token)) return; run.walking = false; }
   renderStep();
 }
 /** Paillette walks to crystal `to` (back to a checkpoint with `returning`), with the online game's comic beat of that
- * crystal on the way; the tenth crystal's walk ends in the next world (js/meadow/world.js opens its portal). */
+ * crystal on the way; stay in the chosen world for the full round. */
 async function trainingWalk(token, to, opts = {}) {
   renderer.clear(); $('#btnHelp').hidden = true; panelState();
   run.walking = true; sceneCalm(false); hud();

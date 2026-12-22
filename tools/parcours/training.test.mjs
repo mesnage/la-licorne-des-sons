@@ -260,7 +260,7 @@ test('the new name everywhere the child or the parents see it', () => {
 });
 
 test('a round is the online adventure: 20 crystals, refuge at 5, mistakes go back to the refuge or the world start', () => {
-  assert.equal(ROUND, 20); assert.equal(PER_WORLD, 10); assert.equal(REFUGE, 5);
+  assert.equal(ROUND, 20); assert.equal(PER_WORLD, 20); assert.equal(REFUGE, 5);
   assert.deepEqual([0, 3, 4, 5, 9, 10, 14, 15, 19].map(checkpointFor), [0, 0, 0, 5, 5, 10, 10, 15, 15]);
   const r = createRound(20);
   for (let i = 0; i < 7; i++) { assert.deepEqual(r.grade(true), { correct: true, firstTry: true, firstCompletion: true, last: false }); assert.ok(r.next()); }
@@ -274,15 +274,15 @@ test('a round is the online adventure: 20 crystals, refuge at 5, mistakes go bac
   r.grade(true); r.next(); r.grade(true); r.next();
   const again = r.grade(true); assert.equal(again.firstTry, false); r.next();
   assert.equal(r.score, 7, 'seven first-try answers (0-6), never counted twice');
-  // second world: a mistake before its refuge goes back to its start (10), never to the first world
+  // a mistake after halfway returns to the second refuge
   while (r.index < 12) { r.grade(true); r.next(); }
-  assert.equal(r.world, 1); assert.equal(r.inWorld, 2);
+  assert.equal(r.world, 0); assert.equal(r.inWorld, 12);
   const miss = r.grade(false); assert.deepEqual(miss, { correct: false, firstMistake: true, checkpoint: 10, from: 12 });
   r.recover();
   assert.equal(r.grade(false).firstMistake, true, 'question 10 missed for the first time');
   r.recover(); assert.equal(r.index, 10);
   while (!r.finished) { const g = r.grade(true); if (r.index === 19) assert.ok(g.last); r.next(); }
-  assert.equal(r.index, 20); assert.equal(r.inWorld, 10); assert.equal(r.world, 1); assert.equal(r.grade(true), null);
+  assert.equal(r.index, 20); assert.equal(r.inWorld, 20); assert.equal(r.world, 0); assert.equal(r.grade(true), null);
 });
 
 test('the online comic beats on the walks fit each painted world', () => {

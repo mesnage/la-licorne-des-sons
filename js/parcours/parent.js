@@ -8,7 +8,6 @@ import { keysIn, missionNeeds } from './voicecheck.js';
 import { confusions, soundRows, weekSummary, weeklyAction } from './insights.js';
 import { adultGate } from './gate.js';
 import { avatarPicture } from './icons.js';
-import { WORKSHOPS } from './session.js';
 import { offlineState, onOfflineChange, keepVoices, countKept, persistStorage, storageState, installed, apple, canPrompt, promptInstall } from './offline.js';
 import { EVENTS, OBSERVATIONS, pilotNumbers, albumKeys } from './fables.js';
 import { bedtimeMinutes } from './album.js';
@@ -257,7 +256,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
       titles.append(d);
     }
     box.append(titles);
-    box.append(el('p', 'p-small', 'Les ateliers de révision s’ouvrent au fil des missions : ' + WORKSHOPS.map(w => `${w.title.toLowerCase()} ${w.after ? `après la mission ${w.after}` : 'dès le début'}`).join(', ') + '.'));
+    box.append(el('p', 'p-small', 'Après les dix missions d’une fable, sa grande révision s’ouvre. Les quatre dernières fables terminées sont accessibles depuis l’accueil.'));
     return box;
   }
 
@@ -281,7 +280,7 @@ export function openParent({ content, store, onClose, show, voiceState = () => (
     const lim = el('select'); [10, 15, 20, 30].forEach(n => lim.append(new Option(n + ' minutes', n, false, s.limit === n)));
     lim.onchange = () => store.update(q => { q.settings.limit = Number(lim.value); });
     row('Temps de jeu par jour', lim);
-    box.append(el('p', 'p-small', 'Ce temps compte les missions, les révisions et les ateliers : quand il est écoulé, Paillette dort jusqu’au lendemain.'));
+    box.append(el('p', 'p-small', 'Ce temps compte les missions et les révisions : quand il est écoulé, Paillette dort jusqu’au lendemain.'));
     // B1 (alpha): one more mission per explicit tap, then the button rests (a double tap gave two); a counter shows
     // how many were granted today
     const grants = () => (store.profile.extraToday || []).filter(k => k === dayKey()).length;

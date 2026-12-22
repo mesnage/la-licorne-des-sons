@@ -6,8 +6,7 @@
  * nor « touch the picture » any more.
  *
  * Owner, 5 Dec: a round is the online game's adventure (js/prototype/app.js, model.js AdventureSession): twenty
- * questions, Paillette walks one step at every right answer, ten crystals a world and then the portal to the next
- * world, a refuge at five; a mistake takes her back to the refuge or to the world's start, and the questions from there
+ * questions, Paillette walks one step at every right answer, one world per round, a refuge every five crystals; a mistake takes her back to the refuge or to the world's start, and the questions from there
  * are asked again. Every finished round earns one spin of the family wheel (when the parents turned it on). The world
  * can be chosen and changed during the round (the online game's world picker and its saved choice).
  *
@@ -540,9 +539,9 @@ export function renderTrainingScreen(box, data, { onPick, reached = Infinity } =
 }
 
 /* ---------- the online adventure (owner, 5 Dec): js/prototype/model.js AdventureSession, checkpointFor, gagFor ---------- */
-/** Twenty questions, ten crystals a world, a refuge at five (the online game's phonics modes). */
-export const ROUND = 20, PER_WORLD = 10, REFUGE = 5;
-/** Where a mistake takes her back: the refuge (5, 15) or the start of the world (0, 10). */
+/** Twenty questions, one world and three refuges (the online game's phonics modes). */
+export const ROUND = 20, PER_WORLD = ROUND, REFUGE = 5;
+/** Where a mistake takes her back: the latest refuge or the start. */
 export const checkpointFor = n => Math.floor(Math.max(0, Math.floor(n)) / REFUGE) * REFUGE;
 /** One round as the online adventure plays it. `index` is both the question on screen and her crystals so far (she
  * walks one step per right answer). grade(ok) → a right answer {correct, firstTry, firstCompletion, last} (then next()),
@@ -554,7 +553,7 @@ export function createRound(total = ROUND) {
   return {
     get index() { return index; }, get total() { return total; }, get phase() { return phase; }, get score() { return score; },
     get finished() { return phase === 'finished'; }, get checkpoint() { return back; },
-    /** The world of the round she is in (0, 1) and her crystals in it (0–10). */
+    /** The current world and collected crystals. */
     get world() { return Math.min(Math.ceil(total / PER_WORLD) - 1, Math.floor(index / PER_WORLD)); },
     get inWorld() { return index >= total ? Math.min(PER_WORLD, total - Math.floor((total - 1) / PER_WORLD) * PER_WORLD) : index % PER_WORLD; },
     missed: i => mistakes.has(i),

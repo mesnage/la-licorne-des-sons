@@ -40,14 +40,14 @@ export async function createDesert(view,reduced,{dress,lightCast}){
    });
    const moths=Array.from({length:reduced?0:4},()=>[stage.sprite(wing,.06,.80),stage.sprite(wing,.06,.80)]);
    const lamp=stage.sprite(halo,.5,.5);
-   function draw({dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
+   function draw({progress=0,dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
      if(destroyed)return;
      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),motionDt=dt;
      if(reduced){const pose=[w,h,scroll,unit,top,hero.x,question,ring].join('/');if(last===pose&&!ring)return;last=pose;dt=0;}
      time+=dt;ring=Math.max(0,ring-motionDt*.42);
      focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-dt*6)):Number(question);
      const stops=Math.max(0,(hero.x-320)/640);
-     const day=stops>0&&stops%10<.00001?1:(stops%10)/10,night=smooth((day-.57)/.43);
+     const day=progress,night=smooth((day-.57)/.43);
      const hx=horn?.x??w*.42,hy=horn?.y??h*.46,shore=paintedFraming(scroll,unit,top,w,h).shore;
      const arrival=smooth((day-.65)/.35);
      const oasisStation=320+6400*Math.max(1,Math.ceil(stops/10));

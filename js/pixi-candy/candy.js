@@ -66,7 +66,7 @@ function cottage({el,g,dw,dh}){
  el('path',{d:'M'+(-w*1.16)+' '+(-dh)+'L0 '+(-dh*1.38)+'L'+w*1.16+' '+(-dh)+'Z',fill:'#dd4752',stroke:'#fff8eb','stroke-width':8,'stroke-linejoin':'round'},g);
  for(const d of [-1,1])for(let i=0;i<9;i++)el('circle',{cx:d*w*.91,cy:-dh*(.07+i*.107),r:dw*.052,fill:i%2?'#ff5362':'#fffbdd'},g);
 }
-export async function createCandy(view,reduced,preview){
+export async function createCandy(view,reduced){
  const stage=await createPaintedStage(view,['assets/storybook/candy.webp','assets/pixi-candy/confiserie.webp'],sky);
  const colors=['#ec3155','#21adae','#9d51cd'];
  const sheet=stage.textures[0].source.resource;
@@ -123,8 +123,7 @@ export async function createCandy(view,reduced,preview){
    time+=dt;burst=Math.max(0,burst-dt*.84);
    focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-7*dt)):Number(question);
    const w=view.clientWidth,h=view.clientHeight;
-   const stop=Math.max(0,(hero.x-320)/640);
-   const day=preview?progress:stop&&stop%10===0?1:stop%10/10;
+   const day=progress;
    const night=Math.max(0,Math.min(1,(day-.55)*2.3))*(1-.5*focus);
    const dusk=Math.exp(-((day-.62)**2)*52);
    grade?.(.65*night+.11*dusk);stage.weather.set([time,night,focus,dusk]);stage.camera.set([scroll,unit,top,0]);

@@ -20,7 +20,7 @@ export async function createVoyage(view,reduced,{dress,lightCast}){
    const motes=Array.from({length:reduced?0:21},()=>stage.sprite(glow,.5,.5));
    const lamp=stage.sprite(glow,.5,.5);
    let time=0,focus=0,flash=0,grade,lastPose='';
-   function draw({dt=0,scroll=0,unit=1,top=0,hero={x:320},question=false,horn}){
+   function draw({progress=0,dt=0,scroll=0,unit=1,top=0,hero={x:320},question=false,horn}){
      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);
      if(reduced){
        const pose=[w,h,scroll,unit,top,hero.x,question,horn?.x,horn?.y].join('/');
@@ -29,8 +29,7 @@ export async function createVoyage(view,reduced,{dress,lightCast}){
      }else time+=dt;
      flash=Math.max(0,flash-dt*.72);
      focus=reduced||!dt?Number(question):focus+(Number(question)-focus)*(1-Math.exp(-dt*6.4));
-     const stops=Math.max(0,(hero.x-320)/640);
-     const day=stops&&stops%10<.00001?1:(stops%10)/10;
+     const day=progress;
      const night=Math.max(0,Math.min(1,(day-.75)/.22));
      size.set([w,h]);stage.camera.set([scroll,unit,top,hero.x]);stage.weather.set([time,day,flash,focus]);
      birds.draw({time,dt,w,h,scroll,unit,focus,night});

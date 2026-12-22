@@ -48,7 +48,7 @@ export async function createPlush(view,reduced,{dress,lightCast}){
     const lint=Array.from({length:reduced?0:26},()=>stage.sprite(glow,.5,.5));
     const playroom=playtime(stage,reduced);
     const lamp=stage.sprite(glow,.5,.5);
-    function draw({dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
+    function draw({progress=0,dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
       if(stage.destroyed)return;
       dt=Math.max(0,dt);
       const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),motionDt=dt;
@@ -56,7 +56,7 @@ export async function createPlush(view,reduced,{dress,lightCast}){
       time+=dt;flash=Math.max(0,flash-motionDt*.37);
       focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-dt*9)):Number(question);
       const stops=Math.max(0,(hero.x-320)/640);
-      const day=standalone?clamp((hero.x-320)/(finalStop-320)):stops>0&&stops%10<.00001?1:(stops%10)/10;
+      const day=standalone?clamp((hero.x-320)/(finalStop-320)):progress;
       const night=smooth((day-.55)/.45);
       // The reverse view tilts down to place the answer doors on the runner.
       const cameraTop=top+focus*(500-doorFloor*h*unit-top);

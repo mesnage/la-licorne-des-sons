@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildUnitReview, unitReady } from '../../js/parcours/unit-review.js';
+import { buildUnitReview, unitReady, recentReviews } from '../../js/parcours/unit-review.js';
 import { sessionNeeds, usableClips } from '../../js/parcours/voicecheck.js';
 import { check } from '../../js/parcours/session.js';
 
@@ -44,4 +44,13 @@ test('each round covers every mission twice with voiced, answerable questions', 
     assert.ok(rounds.size > 1);
   }
   assert.deepEqual(profile, before);
+});
+
+test('home shows at most four unlocked fables by completion time', () => {
+  const chapters = Array.from({ length: 10 }, (_, i) => ({ n: i + 1 }));
+  assert.deepEqual(recentReviews({}, chapters), []);
+  const p = globalThis.structuredClone(profile);
+  p.done[7] = { at: 1000 };
+  delete p.done[99];
+  assert.deepEqual(recentReviews(p, chapters).map(c => c.n), [1, 9, 8, 7]);
 });

@@ -52,8 +52,7 @@ export async function createBeach(view,reduced) {
     function draw({dt=0,scroll=0,unit=1,top=0,progress=0,question=false,hero}){
       if(stage.destroyed)return;
       const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),span=w*unit;
-      const stops=hero?Math.max(0,(hero.x-320)/640):progress*10;
-      const day=stops>0&&stops%10<.00001?1:(stops%10)/10;
+      const day=progress;
       const pose=[w,h,scroll,unit,top,day,question].join('/');
       if(reduced&&still===pose)return;
       still=pose;

@@ -735,24 +735,12 @@ let journeyTotal=20,journeyCount=0,destroyed=false,backwards=false;
 const journey=createJourney({start:X0,end:CASTLE,step:GAP,reduced});
 const fireflies=forest&&!landscape?Array.from({length:6},(_,i)=>{const g=el('g',{'aria-hidden':'true'},svg);el('circle',{r:11,fill:'#f4d989',opacity:.12},g);el('circle',{r:3,fill:'#fff1a9'},g);return {g,phase:i*2.4};}):[];
 const journeyMarks=el('g',{'aria-hidden':'true'},liveBehind);
-const portalFront=el('g',{'aria-hidden':'true'},Llive);
-function markJourney(keepPortal=false){
+function markJourney(){
   document.body.dataset.crystals=String(journeyCount);
-  if(keepPortal&&journeyCount>0&&journeyCount%10===0&&journeyCount<journeyTotal)return;
-  journeyMarks.replaceChildren();portalFront.replaceChildren();
+  journeyMarks.replaceChildren();
   if(!embedded||promenade)return;
   if(journeyCount>=journeyTotal)return;
   const x=journey.positionAt(journeyCount+1),y=surfaceY(x)-100;
-  if((journeyCount+1)%10===0&&journeyCount+1<journeyTotal){
-    const portal=el('g',{'data-world-portal':'entrance',transform:`translate(${x} ${surfaceY(x)})`},journeyMarks);
-    el('ellipse',{cx:0,cy:-98,rx:67,ry:106,fill:'#9ccfd2',opacity:.45},portal);
-    el('ellipse',{cx:0,cy:-98,rx:72,ry:112,fill:'none',stroke:'#d0b2df','stroke-width':15},portal);
-    el('ellipse',{cx:0,cy:-98,rx:62,ry:102,fill:'none',stroke:'#fff2b8','stroke-width':5},portal);
-    for(let i=0;i<9;i++){const a=Math.PI+i*Math.PI/8;el('circle',{cx:Math.cos(a)*72,cy:-98+Math.sin(a)*112,r:4,fill:'#fff9df'},portal);}
-    const front=el('g',{transform:`translate(${x} ${surfaceY(x)})`},portalFront);
-    el('path',{d:'M0 -210A72 112 0 0 1 0 14',fill:'none',stroke:'#d0b2df','stroke-width':15},front);
-    el('path',{d:'M0 -200A62 102 0 0 1 0 4',fill:'none',stroke:'#fff2b8','stroke-width':5},front);
-  }
   const gem=el('g',{'data-journey-crystal':'next',class:'gem',transform:`translate(${x} ${y})`},journeyMarks),bob=el('g',{class:'gem-bob'},gem);
   el('ellipse',{cx:0,cy:92,rx:20,ry:4.6,fill:scenery.shade,opacity:.3},gem);
   el('circle',{class:'gem-halo',cx:0,cy:20,r:38,fill:'#fff6c9',opacity:.3},bob);
@@ -805,13 +793,13 @@ function frame(now){if(destroyed)return;const elapsed=(now-last)/1000,dt=Math.mi
   const moving=state==='walk'||state==='finale'||state==='arrive';
   let w,fw;
   if(embedded){
-    const wasReturning=journey.state().returning,before=uni.x,completed=journey.update(dt),motion=journey.state();uni.x=motion.x;
+    const before=uni.x,completed=journey.update(dt),motion=journey.state();uni.x=motion.x;
     const dx=uni.x-before;uni.ph+=Math.abs(dx)/24;
     if(paintedPanorama)walked+=Math.abs(dx)/(heroScale*travelScale(uni.x));
     if(!paintedPanorama||motion.moving)backwards=motion.returning;
     if(document.body.dataset.moving!==String(motion.moving))document.body.dataset.moving=String(motion.moving);
     const crossing=route.at(uni.x)?.kind??'trail';if(document.body.dataset.crossing!==crossing)document.body.dataset.crossing=crossing;
-    if(completed){journeyCount=motion.count;markJourney(!wasReturning);dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);uni.hop=reduced||paintedPanorama?-1:0;if(journeyCount===journeyTotal)finaleT=0;}
+    if(completed){journeyCount=motion.count;markJourney();dusk.style.opacity=(journeyCount/journeyTotal*.16).toFixed(3);uni.hop=reduced||paintedPanorama?-1:0;if(journeyCount===journeyTotal)finaleT=0;}
     w=Math.min(1,Math.abs(dx)/Math.max(.001,dt)/170);uni.v=w*170;
     const ahead=paintedPanorama&&backwards?-1:1;
     const follow=uni.x-ahead*(landscape?.companionGap??(146-(heroScale-1)*190)),delta=(follow-pal.x)*Math.min(1,dt*5);
@@ -963,7 +951,7 @@ if(embedded){
     clock(){return liveFrames;},
     setPaused(value){setPaused(value);},
     react(emotion){if(emotion==='proud'){uni.hop=reduced?-1:0;pal.hop=reduced?-1:0;cheerAnimals();}else uni.tilt=1;},
-    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:Math.floor(Math.min(journeyCount,journeyTotal-1)/10),worldCrystals:journeyCount%10,position:{x:uni.x,y:paintedPanorama?surfaceY(uni.x):groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:landscape?'pixijs-8':'painted-canvas',road:landscape?.road??(landscape?'tiles':'painted'),fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
+    state(){return {ready:true,progress:journeyCount/journeyTotal,crystals:journeyCount,moving:journey.state().moving,paused,habitat,theme:theme.id,worldIndex:0,worldCrystals:journeyCount,position:{x:uni.x,y:paintedPanorama?surfaceY(uni.x):groundY(uni.x)},birdSeconds:T,animalKinds:fauna.species,renderer:landscape?'pixijs-8':'painted-canvas',road:landscape?.road??(landscape?'tiles':'painted'),fork:fork.state(),camera:{scrollX:cam},canvasCount:document.querySelectorAll('canvas').length,
       lanterns:{total:post.total,lit:post.lit,shown:post.shown,fork:fork.lanternState()},beats:beats.state(),liveNodes:svg.querySelectorAll('*').length,forkNodes:document.querySelectorAll('#fork svg *').length};},
     destroy(){cancel();landscape?.destroy();landscape=null;releaseScenery();for(const c of document.querySelectorAll('canvas'))releaseCanvas(c);destroyed=true;layoutListener=null;fork.destroy();for(const job of bakeQueue)job.resolve(false);bakeQueue=[];pendingBakes.clear();fauna.destroy();hush();}
   };

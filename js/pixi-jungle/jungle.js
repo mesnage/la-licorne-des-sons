@@ -64,7 +64,6 @@ export async function createJungle(view,reduced){
     const morphos=Array.from({length:5},()=>[stage.sprite(wing,.06,.65),stage.sprite(wing,.06,.65)]);
     const vines=Array.from({length:6},()=>stage.sprite(leaves,.08,.04));
     const plants=Array.from({length:6},()=>stage.sprite(bloom,.5,.98));
-    const promenade=new window.URLSearchParams(location.search).has('promenade');
     let time=0,focus=0,flash=0,last='',grade,doorFloor=.5,visit=0;
     function draw({dt=0,scroll=0,unit=1,top=0,progress=0,question=false,velocity=0,hero={x:320},horn}){
       if(stage.destroyed)return;
@@ -76,8 +75,7 @@ export async function createJungle(view,reduced){
       flash=Math.max(0,flash-dt*.72);
       focus=dt&&!reduced?focus+(Number(question)-focus)*(1-Math.exp(-dt*12)):Number(question);
       visit+=((!velocity&&!question&&horn&&!reduced?1:0)-visit)*(1-Math.exp(-dt*.82));
-      const stops=Math.max(0,(hero.x-firstHalt)/spacing);
-      const day=promenade?progress:stops&&stops%10<.00001?1:(stops%10)/10;
+      const day=progress;
       const night=smooth((day-.71)/.255),shade=night*(1-.38*focus);
       const tint=((255-Math.round(118*shade))<<16)|((255-Math.round(93*shade))<<8)|255-Math.round(64*shade);
       const shore=waterline(top,unit,h);

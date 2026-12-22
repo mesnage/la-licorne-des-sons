@@ -38,7 +38,7 @@ export async function createCanopy(view,reduced,{dress,lightCast}){
    });
    const lamp=stage.sprite(glow,.5,.5);
    let time=0,focus=0,flash=0,grade,last='',doorFloor=.45;
-   function draw({dt=0,hero={x:320},scroll=0,unit=1,top=0,question=false,horn}){
+   function draw({progress=0,dt=0,hero={x:320},scroll=0,unit=1,top=0,question=false,horn}){
      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);
      if(reduced){
        const pose=[w,h,scroll,unit,top,hero.x,question,horn?.x,horn?.y].join('/');
@@ -46,8 +46,7 @@ export async function createCanopy(view,reduced,{dress,lightCast}){
      }else time+=dt;
      flash=Math.max(0,flash-dt*.72);
      focus=reduced||!dt?Number(question):focus+(Number(question)-focus)*(1-Math.exp(-dt*15));
-     const stops=Math.max(0,(hero.x-320)/640);
-     const day=stops&&stops%10<.00001?1:(stops%10)/10;
+     const day=progress;
      const night=smooth(.71,.965,day),dusk=smooth(.40,.69,day)*(1-smooth(.73,.93,day));
      size.set([w,h]);stage.camera.set([scroll,unit,top,doorFloor]);stage.weather.set([time,day,flash,focus]);
      const shade=night*(1-.39*focus);

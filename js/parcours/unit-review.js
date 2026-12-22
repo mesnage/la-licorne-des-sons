@@ -6,6 +6,12 @@ const daysOf = unit => Array.from({ length: 10 }, (_, i) => 10 * (unit - 1) + i 
 export const unitReady = (profile, unit) => Number.isInteger(unit) && unit >= 1 && unit <= 10 &&
   daysOf(unit).every(day => !!profile?.done?.[day]);
 
+export function recentReviews(profile, chapters) {
+  const completedAt = unit => Math.max(...daysOf(unit).map(day => profile.done[day].at || 0));
+  return chapters.filter(c => unitReady(profile, c.n))
+    .sort((a, b) => completedAt(b.n) - completedAt(a.n) || b.n - a.n).slice(0, 4);
+}
+
 const formats = new Set(['F1', 'F2', 'F4', 'F5', 'F7', 'F8', 'F8P', 'F9']);
 const listening = step => step.fmt === 'F1' || step.fmt === 'F2';
 

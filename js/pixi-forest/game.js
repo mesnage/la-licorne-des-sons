@@ -28,15 +28,14 @@ export async function createForest(view,reduced,{dress,lightCast}){
    const bough=stage.sprite(stage.textures[9],0,0);
    const swarm=Array.from({length:reduced?24:58},()=>stage.sprite(halo,.5,.5));
    const hornLamp=stage.sprite(halo,.5,.5);
-   function draw({dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
+   function draw({progress=0,dt=0,scroll=0,unit=1,top=0,hero={x:320,moving:false},horn,question=false}){
      if(destroyed)return;
      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight),motionDt=dt;
      if(reduced){const pose=[w,h,scroll,unit,top,hero.x,question,wave].join('/');
        if(last===pose&&!wave)return;last=pose;dt=0;}
      time+=dt;wave=Math.max(0,wave-motionDt*.33);
      focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-dt*6)):Number(question);
-     const stops=Math.max(0,(hero.x-320)/640);
-     const day=stops>0&&stops%10<.00001?1:(stops%10)/10,night=smooth((day-.53)/.47);
+     const day=progress,night=smooth((day-.53)/.47);
      const hx=horn?.x??w*.42,hy=horn?.y??h*.46,shore=paintedFraming(scroll,unit,top,w,h).shore;
      frame.set([shore,hx/w,hy/h,wave]);stage.camera.set([scroll,unit,top,1]);stage.weather.set([time,day,wave,focus]);
      const shade=night*(1-.5*focus),rgb=[1-.51*shade,1-.38*shade,1-.18*shade];

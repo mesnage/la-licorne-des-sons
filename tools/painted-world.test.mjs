@@ -82,13 +82,14 @@ test('a failed world load restores the previous playable scene and allows retry'
   world.setTheme(2);parent.children.at(-1).load();assert.equal(world.state().theme,2);assert.equal(await world.moveTo(7),true);world.destroy();
 });
 
-test('portals advance every ten crystals, wrap worlds and preserve progress',async()=>{
-  const {parent}=harness();const world=createWorld(parent);parent.children[0].load();world.reset(30,11,9);parent.children.at(-1).load();
-  const first=world.moveTo(10);await Promise.resolve();await Promise.resolve();parent.children.at(-1).load();
-  assert.equal(await first,true);assert.equal(world.state().theme,0);assert.equal(world.state().crystals,10);
-  const second=world.moveTo(20);await Promise.resolve();await Promise.resolve();parent.children.at(-1).load();
-  assert.equal(await second,true);assert.equal(world.state().theme,1);assert.equal(world.state().crystals,20);
-  assert.equal(await world.moveTo(30),true);assert.equal(world.state().theme,1);
+test('all twenty crystals keep the chosen scenery through nightfall',async()=>{
+  const {parent}=harness();const world=createWorld(parent);parent.children[0].load();world.reset(20,11,0);parent.children.at(-1).load();
+  const scene=parent.children.at(-1);
+  for(let i=1;i<=20;i++){
+    assert.equal(await world.moveTo(i),true);
+    assert.equal(parent.children.at(-1),scene);
+    assert.equal(world.state().theme,11);assert.equal(world.state().crystals,i);
+  }
   world.destroy();
 });
 test('returning to ten and replaying that stop do not trigger another portal',async()=>{
@@ -120,19 +121,4 @@ test('the scene on screen keeps living while the next world builds, keeping only
   // a failed load wakes the retired scene up again
   const cur=scenes.at(-1);let back=null;cur.retire=v=>{back=v;};world.setTheme(5);parent.children.at(-1).fail();
   assert.equal(back,false);assert.equal(world.state().theme,3);world.destroy();
-});
-test('a portal\'s world builds during the walk and shows when she arrives',async()=>{
-  const {parent,scenes}=harness(true);const world=createWorld(parent);parent.children[0].load();world.reset(30,0,9);
-  const walk=world.moveTo(10);await Promise.resolve();await Promise.resolve();
-  assert.equal(parent.children.length,2,'the next world is built while she walks');
-  parent.children.at(-1).load();await Promise.resolve();
-  assert.equal(scenes[0].state().dead,false,'not shown before she reaches the portal');
-  scenes[0].arrive();
-  assert.equal(await walk,true);assert.equal(world.state().theme,1);assert.equal(world.state().crystals,10);
-  assert.equal(scenes[0].state().dead,true);assert.equal(parent.children.length,1);
-  // a walk cut short drops the world it was building
-  const back=world.moveTo(20);await Promise.resolve();await Promise.resolve();assert.equal(parent.children.length,2);
-  world.cancel();scenes.at(-2).arrive?.();parent.children.at(-1).load();await Promise.resolve();await Promise.resolve();
-  assert.equal(await back,false);assert.equal(parent.children.length,1);assert.equal(world.state().theme,1);
-  world.destroy();
 });

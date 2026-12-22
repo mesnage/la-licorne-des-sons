@@ -66,7 +66,7 @@
 .tr-worlds i{display:block;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #d6c3da}
 .tr-worlds i.cur{background:#f59ab8;box-shadow:0 0 0 2px #c96b80}
 .tr-worlds i.past{background:#ffd25e;box-shadow:0 0 0 2px #e0a630}
-.parcours .p-hud .tr-gems{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;max-width:none}
+.parcours .p-hud .tr-gems{display:grid;grid-template-columns:repeat(10,auto);align-items:center;gap:5px;max-width:none}
 .parcours .p-hud .tr-gems .gem{width:13px;height:13px;margin:3px;flex:none}
 .parcours .p-hud .tr-gems .gem.refuge{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc94d}
 /* the mission screen of a round: the world's button sits beside « Réécouter », the HUD makes room for it */

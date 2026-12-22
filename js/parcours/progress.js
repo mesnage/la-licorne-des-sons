@@ -18,7 +18,7 @@ export const GROUPS = [
 export const groupOf = id => GROUPS.find(g => g.test(id));
 /** The three kinds of minutes kept per child (store.js). */
 export const MINUTES = [
-  { id: 'play', field: 'minutes', label: 'Temps de jeu', csv: 'Temps de jeu (missions, révisions, ateliers)' },
+  { id: 'play', field: 'minutes', label: 'Temps de jeu', csv: 'Temps de jeu (missions et révisions)' },
   { id: 'roue', field: 'trainingMinutes', label: 'Roue des trésors', csv: 'Temps · La roue des trésors' },
   { id: 'grand', field: 'grandMinutes', label: 'Avec un grand', csv: 'Temps · Avec un grand (hors écran)' }
 ];
@@ -117,7 +117,7 @@ export function progressView(box, { tracker, profile, several = false, now = () 
   box.append(el('h3', '', 'Suivi des progrès'));
   if (!tracker) { box.append(el('p', 'p-small', 'Le suivi n’est pas tenu dans le mode test (adultes) : il reste celui de sa progression.')); return; }
   const snap = tracker.snapshot();
-  box.append(el('p', 'p-small', `Ses réponses (justes du premier coup ou non) dans les missions, les révisions, les ateliers, La roue des trésors et « Avec un grand », et son temps. ${several ? 'Les réponses sont celles de toute la famille sur cet appareil ; le temps est celui de l’enfant choisi.' : 'Tout reste sur cet appareil.'}`));
+  box.append(el('p', 'p-small', `Ses réponses (justes du premier coup ou non) dans les missions, les révisions, La roue des trésors et « Avec un grand », et son temps. ${several ? 'Les réponses sont celles de toute la famille sur cet appareil ; le temps est celui de l’enfant choisi.' : 'Tout reste sur cet appareil.'}`));
   let period = 'day';
   const toggle = el('div', 'chips p-prog-period');
   const table = el('div', 'p-prog-days');
@@ -137,7 +137,7 @@ export function progressView(box, { tracker, profile, several = false, now = () 
     toggle.append(b);
   }
   draw();
-  box.append(toggle, table, el('p', 'p-small', '<b>Réponses</b> : justes · à revoir (barre verte et orange). <b>Jeu</b> : les missions, les révisions et les ateliers (c’est ce temps que limite le réglage « Temps de jeu par jour »). <b>Roue</b> : La roue des trésors, et <b>Grand</b> : la carte « Avec un grand », comptées à part, sans limite.'));
+  box.append(toggle, table, el('p', 'p-small', '<b>Réponses</b> : justes · à revoir (barre verte et orange). <b>Jeu</b> : les missions et les révisions (c’est ce temps que limite le réglage « Temps de jeu par jour »). <b>Roue</b> : La roue des trésors, et <b>Grand</b> : la carte « Avec un grand », comptées à part, sans limite.'));
 
   const acts = activityRows(snap);
   box.append(el('h3', '', 'Par activité'));

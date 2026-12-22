@@ -31,7 +31,7 @@ export async function createMoon(view,reduced,{dress,lightCast}){
    const constellation=stage.sprite(drawing,.5,.5);
    const hornLamp=stage.sprite(light,.5,.5);
    let time=0,focus=0,grade,flash=0,last='',destroyed=false;
-   function draw({dt=0,scroll=0,unit=1,top=0,question=false,horn,hero={x:320,moving:false}}){
+   function draw({progress=0,dt=0,scroll=0,unit=1,top=0,question=false,horn,hero={x:320,moving:false}}){
      if(destroyed)return;
      const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);
      const responseDt=dt;
@@ -41,8 +41,7 @@ export async function createMoon(view,reduced,{dress,lightCast}){
      }
      time+=dt;flash=Math.max(0,flash-responseDt*.46);
      focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-dt*5.2)):Number(question);
-     const stops=Math.max(0,(hero.x-320)/640);
-     const day=stops>0&&stops%10<.00001?1:(stops%10)/10;
+     const day=progress;
      const night=smooth((day-.57)/.41),rose=Math.exp(-((day-.64)**2)*36);
      const shade=night*(1-focus*.44);
      const rgb=[1-.54*shade,1-.42*shade-.10*rose,1-.21*shade-.08*rose];

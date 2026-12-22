@@ -36,8 +36,7 @@ export async function createPolarWorld(view,reduced,{lightCast,dress}){
       time+=dt;flash=Math.max(0,flash-dt*.72);
       focus=dt?focus+(Number(question)-focus)*(1-Math.exp(-dt*5)):Number(question);
       // A stop belongs to the day just completed until the next crossing starts.
-      const stops=Math.max(0,(hero.x-320)/640);
-      const day=stops>0&&stops%10<.00001?1:(stops%10)/10;
+      const day=progress;
       const night=smooth((day-.57)/.41), dusk=Math.sin(Math.PI*smooth((day-.38)/.58));
       const shade=night*(1-focus*.28);
       const tint=tintOf(1-.48*shade,1-.34*shade-.10*dusk,1-.12*shade-.12*dusk);

@@ -10,25 +10,20 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
   let lamp={total:0,lit:0}; // the stop's lantern post, re-applied when a new scene arrives
   /* Roue round 2 (owner, 5 Dec: « not smooth at all between worlds »). A world change never freezes, blanks or cuts:
    * the scene on screen keeps living (retire(): it keeps only what is on screen) while the next one builds hidden;
-   * the new scene then fades in over it and the old one is destroyed once covered. `gate`: the portal's world is built
-   * during the walk to the portal and shown when she arrives. `retiring` (the scene fading out) and `openGate` are
-   * dropped as soon as they are done or superseded: no closure keeps a previous scene alive (memory pass 20). */
-  let retiring=null,openGate=null;
+   * the new scene fades in and the old one is destroyed once covered. */
+  let retiring=null;
   const FADE=450;
   const reduced=()=>!!parent.ownerDocument?.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   function finishRetiring(){if(!retiring)return;const r=retiring;retiring=null;clearTimeout(r.timer);r.scene?.destroy();r.frame?.remove();}
   const signs=createDoorSigns(parent.ownerDocument??document,()=>scene);
-  function loadTheme(next,{portal=false,gate=null,at=null}={}){
+  function loadTheme(next){
     if(disposed)return Promise.resolve(false);
     if(frame&&biome.id===next.id)return loading??Promise.resolve(true);
     const version=++loadVersion;
-    openGate?.(false);openGate=null;
     pendingResolve?.(false);pendingResolve=null;
     if(frame&&frame!==sceneFrame)frame.remove();
     const oldBiome=sceneBiome;biome=next;
-    // the scene on screen stays alive (not paused) and keeps only what is on screen while the next one builds; at a
-    // portal it is still walking: it lets go of its scenery when she arrives (below)
-    if(!gate){scene?.retire?scene.retire():scene?.releaseScenery?.();}
+    scene?.retire?scene.retire():scene?.releaseScenery?.();
     const candidate=document.createElement('iframe');
     candidate.className='painted-scene';candidate.title=next.name;
     candidate.tabIndex=-1;candidate.setAttribute('aria-hidden','true');
@@ -55,13 +50,8 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
         let loaded=null;try{loaded=candidate.contentWindow.meadowScene||await candidate.contentWindow.meadowSceneReady;}catch(e){loaded=null;}
         if(disposed||version!==loadVersion){candidate.remove();resolve(false);return;}
         if(!loaded){fail();return;}
-        // her place on the road is painted while hidden, a tile at a time between frames (never one long task while
-        // the world on screen is moving); a portal's world waits (built, hidden) until she reaches the portal
-        const settle=()=>{const p=loaded.reset?.(total,at??count,true);return p?.then?p.catch(()=>{}):null;};
-        let wait=!gate||at!=null?settle():null;if(wait)await wait;
-        if(gate&&!await gate){if(version===loadVersion){candidate.remove();frame=sceneFrame;biome=oldBiome;loading=null;pendingResolve=null;scene?.retire?.(false);}else candidate.remove();resolve(false);return;}
-        if(disposed||version!==loadVersion){candidate.remove();resolve(false);return;}
-        if(gate&&at!==count&&(wait=settle()))await wait;
+        const wait=loaded.reset?.(total,count,true);
+        if(wait?.then)await wait.catch(()=>{});
         if(disposed||version!==loadVersion){candidate.remove();resolve(false);return;}
         finishRetiring();
         const oldScene=scene,oldFrame=sceneFrame;
@@ -77,7 +67,6 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
           candidate.style.transition=`opacity ${FADE}ms ease-out`;candidate.style.opacity='1';
           retiring={scene:oldScene,frame:oldFrame,timer:setTimeout(finishRetiring,FADE+60)};
         }else{oldScene?.destroy();oldFrame?.remove();}
-        if(portal&&!fade)candidate.classList.add('portal-arrival');
         document.body.dataset.paintedHabitat=next.habitat;
         loading=null;pendingResolve=null;onBiome({...next,number:next.id+1});
         if(first){first=false;onReady();}
@@ -110,24 +99,15 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
       signs.clear();const version=++moveVersion;travelling=version;
       if(loading&&!await loading){if(travelling===version)travelling=0;return false;}
       if(disposed||version!==moveVersion)return false;
-      // the walk to a portal: the next world builds (hidden) while she walks, and shows when she arrives
-      const crossing=!options?.returning&&at>count&&at%10===0&&at<total;
-      let early=null;
-      if(crossing){
-        let open;const gate=new Promise(r=>{open=r;});
-        early=loadTheme(paintedWorld((biome.id+1)%PAINTED_WORLDS.length),{portal:true,gate,at});
-        openGate=ok=>{openGate=null;open(ok);};
-      }
       const arrived=await (scene?.moveTo(at,options)??false);
       if(version===moveVersion){
         travelling=0;
         if(arrived){
           count=at;
           const next=queuedTheme;queuedTheme=null;
-          if(next&&!(early&&next.id===biome.id)){openGate?.(false);await loadTheme(next,{portal:crossing});}
-          else if(early){scene?.retire?.();openGate?.(true);await early;}
-        }else openGate?.(false);
-      }else if(early)openGate?.(false);
+          if(next)await loadTheme(next);
+        }
+      }
       return arrived&&version===moveVersion;
     },
     cancel(){++moveVersion;travelling=0;queuedTheme=null;scene?.cancel();},
@@ -150,6 +130,6 @@ export function createWorld(parent,{onReady=()=>{},onBiome=()=>{},onError=()=>{}
       void loadTheme(paintedWorld(id));return true;
     },
     state(){return {...(scene?.state()??{ready:false}),habitat:biome.habitat,theme:biome.id,pendingTheme:queuedTheme?.id??null};},
-    destroy(){signs.dispose();disposed=true;openGate?.(false);finishRetiring();scene?.destroy();++loadVersion;++moveVersion;pendingResolve?.(false);parent.replaceChildren();scene=null;}
+    destroy(){signs.dispose();disposed=true;finishRetiring();scene?.destroy();++loadVersion;++moveVersion;pendingResolve?.(false);parent.replaceChildren();scene=null;}
   };
 }

@@ -66,7 +66,7 @@ test('B4: answers and minutes per day and per week, activities grouped, CSV with
   assert.ok(csv.endsWith('\r\n'));
   const lines = csv.slice(1).trim().split('\r\n');
   assert.ok(lines.includes('2026-12-06;Missions;Missions;parcours:mission;5;1;83;1;'));
-  assert.ok(lines.includes('2026-12-06;Temps;Temps de jeu (missions, révisions, ateliers);temps:play;;;;;7,3'), lines.join('\n'));
+  assert.ok(lines.includes('2026-12-06;Temps;Temps de jeu (missions et révisions);temps:play;;;;;7,3'), lines.join('\n'));
   assert.ok(lines.includes('2026-12-06;Temps;Temps · La roue des trésors;temps:roue;;;;;3,5'));
   assert.ok(lines.includes('2026-12-04;Temps;Temps · Avec un grand (hors écran);temps:grand;;;;;2,0'));
   assert.ok(lines.findIndex(l => l.startsWith('2026-12-04')) < lines.findIndex(l => l.startsWith('2026-12-06')), 'days in order');
