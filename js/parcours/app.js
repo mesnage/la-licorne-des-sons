@@ -797,7 +797,7 @@ function snackBurst(pet, crumbs, carrot) {
 }
 
 function bindSnacks() {
-  const registered = registerClips({ 'snack:merci': 'paillette-merci-lena.mp3' });
+  const registered = registerClips({ 'snack:merci': 'paillette-merci-lena-jessica.mp3' });
   const pet = $('#petPaillette'), tray = $('#snacks'), hero = pet.querySelector('img');
   let eating = false;
   pet.onclick = () => {
@@ -863,7 +863,7 @@ function bindSnacks() {
           .map(transform => ({ transform, easing: 'ease-in-out' })), 1050);
       }
       sfx.sparkle();
-      await wait(160);
+      await wait(430);
       if (active()) await Promise.all([say(['snack:merci']), wait(1550)]);
     } finally {
       food.remove();
