@@ -83,6 +83,7 @@ function tone(f, t0, dur, type='sine', vol=.2, f2){
 const sfx = {
   ding(){ [784,988,1319,1568].forEach((f,i)=>tone(f,i*.08,.4,'triangle',.16)); },
   boing(){ tone(330,0,.4,'sine',.22,110); },
+  nibble(i){ tone(680+i*120,0,.07,'triangle',.13,180); tone(320+i*70,.05,.08,'sine',.14,120); },
   hop(){ tone(380,0,.18,'sine',.14,820); },
   gem(){ [1568,2093,2637].forEach((f,i)=>tone(f,i*.07,.3,'sine',.1)); },
   sparkle(){ for(let i=0;i<6;i++) tone(1400+Math.random()*1600,i*.05,.18,'sine',.06); },

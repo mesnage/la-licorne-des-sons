@@ -1,3 +1,4 @@
+import { registerClips, preload, say } from '../audio.js?v=review-16';
 import { buildUnitReview, unitReady, recentReviews } from './unit-review.js';
 /* Paillette · 100 missions pour apprendre à lire — controller (screens, mission runner, rewards). */
 import { buildMission, buildRemedial, WORKSHOPS, check, STOPS, STOP_LABELS } from './session.js';
@@ -168,6 +169,7 @@ window.addEventListener('popstate', () => {
 });
 
 function show(id) {
+  snackTurn++;
   snackMenu(false);
   $('#bootStatus').hidden = true;
   // UI F1: the end-of-fable moment belongs to the path: it never stays over another screen
@@ -773,12 +775,37 @@ function snackMenu(open) {
   $('#petPaillette').setAttribute('aria-expanded', String(open));
 }
 
+let snackTurn = 0;
+function snackBurst(pet, crumbs, carrot) {
+  const colors = crumbs ? [carrot ? '#ff942b' : '#ff5269', '#ffedb9'] : ['#ff588c', '#ffc533', '#44dbce', '#ab7cff'];
+  const count = crumbs ? 5 : 14;
+  for (let i = 0; i < count; i++) {
+    const bit = el('span', crumbs ? 'snack-crumb' : 'snack-star', crumbs ? '' : i % 3 ? '✦' : '♥');
+    bit.setAttribute('aria-hidden', 'true');
+    bit.style.color = colors[i % colors.length];
+    pet.append(bit);
+    const angle = crumbs ? i * .65 : i * 2.4;
+    const radius = crumbs ? 24 + i * 3 : pet.clientWidth * (.19 + (i % 5) * .045);
+    const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
+    const anim = bit.animate([
+      { transform: 'scale(.2)' },
+      { transform: `translate(${x}px,${y - 16}px) rotate(25deg)`, opacity: 1, offset: .62 },
+      { transform: `translate(${x * 1.15}px,${y + (crumbs ? 14 : -36)}px) rotate(65deg) scale(.5)`, opacity: 0 }
+    ], { duration: crumbs ? 350 : 780 + i * 34, easing: 'ease-out' });
+    anim.onfinish = () => bit.remove();
+  }
+}
+
 function bindSnacks() {
+  const registered = registerClips({ 'snack:merci': 'paillette-merci-lena.mp3' });
   const pet = $('#petPaillette'), tray = $('#snacks'), hero = pet.querySelector('img');
   let eating = false;
   pet.onclick = () => {
     if (hero.classList.contains('p-asleep')) return welcome();
-    if (!eating) snackMenu(tray.hidden);
+    if (!eating) {
+      snackMenu(tray.hidden);
+      if (!tray.hidden) registered.then(() => preload(['snack:merci']));
+    }
   };
   document.addEventListener('pointerdown', e => {
     if (!tray.hidden && !$('#mascot').contains(e.target)) snackMenu(false);
@@ -789,6 +816,9 @@ function bindSnacks() {
   for (const button of tray.children) button.onclick = async () => {
     if (eating || tray.hidden) return;
     eating = true;
+    const turn = snackTurn;
+    const carrot = button.dataset.snack === 'carotte';
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rect = button.getBoundingClientRect(), box = pet.getBoundingClientRect();
     const food = button.querySelector('svg').cloneNode(true);
     food.classList.add('snack-bite');
@@ -797,24 +827,51 @@ function bindSnacks() {
     const dy = rect.top + rect.height / 2 - (box.top + box.height * .44);
     snackMenu(false);
     pet.focus({ preventScroll: true });
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) food.animate([{ transform: `translate(${dx}px,${dy}px) rotate(-25deg)` }, { transform: 'none' }], 390);
-    await wait(400);
-    if (!still) {
-      hero.classList.remove('talking');
-      hero.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(0)' }], { duration: 260, iterations: 2 });
-      food.animate([{ scale: 1 }, { scale: .58 }, { scale: 0 }], { duration: 460, easing: 'steps(3)' });
-    }
-    await wait(still ? 0 : 460);
-    food.remove();
-    if (document.body.dataset.pscreen === 'screenHome') {
-      sfx.sparkle();
-      $('#snackReply').textContent = 'Paillette a mangé la ' + button.dataset.snack + ' !';
+    stop();
+    hero.classList.remove('talking');
+    const reply = $('#snackReply');
+    const active = () => turn === snackTurn && document.body.dataset.pscreen === 'screenHome';
+    try {
+      if (!still) {
+        sfx.hop();
+        food.animate([
+          { transform: `translate(${dx}px,${dy}px) rotate(-35deg)` },
+          { transform: `translate(${dx * .38}px,${Math.min(dy, 0) - 30}px) rotate(${carrot ? 55 : 165}deg) scale(1.25)` },
+          { transform: `rotate(${carrot ? -20 : 360}deg)` }
+        ], { duration: 520, easing: 'ease-in-out', fill: 'forwards' });
+      }
+      await wait(520);
+      const bites = carrot ? 3 : 2;
+      for (let i = 0; i < bites; i++) {
+        if (!active()) return;
+        sfx.nibble(i);
+        if (!still) {
+          hero.animate([{ transform: 'none' }, { transform: 'rotate(3deg) scale(1.03,.96)' }, { transform: 'none' }], 235);
+          food.style.scale = String(1 - (i + 1) / bites);
+          snackBurst(pet, true, carrot);
+        }
+        await wait(255);
+      }
+      food.remove();
+      if (!active()) return;
+      reply.textContent = 'Merci, Léna !';
+      reply.classList.remove('p-sr');
       $('#snackHeart').hidden = false;
-      await wait(850);
+      if (!still) {
+        snackBurst(pet, false);
+        hero.animate(['none', 'scale(1.08,.88)', 'translateY(-15%) rotate(-7deg)', 'scale(1.04,.94)', 'translateY(-7%) rotate(4deg)', 'none']
+          .map(transform => ({ transform, easing: 'ease-in-out' })), 1050);
+      }
+      sfx.sparkle();
+      await wait(160);
+      if (active()) await Promise.all([say(['snack:merci']), wait(1550)]);
+    } finally {
+      food.remove();
+      reply.classList.add('p-sr');
+      reply.textContent = '';
       $('#snackHeart').hidden = true;
+      eating = false;
     }
-    eating = false;
   };
 }
 

@@ -1148,3 +1148,11 @@ body[data-fmt=HELDOUT] .p-panel #pActions{position:sticky;bottom:0;z-index:2;pad
 .review-book:is([data-unit="3"],[data-unit="4"],[data-unit="7"]) img{object-position:center 85%}
 .review-book:is([data-unit="5"],[data-unit="6"],[data-unit="8"],[data-unit="9"]) img{object-position:center 60%}
 .review-book:is([data-unit="1"],[data-unit="2"],[data-unit="9"]):not(:only-child) .review-number{left:auto;right:11px}
+.snack-crumb,.snack-star{position:absolute;pointer-events:none;translate:-50% -50%}
+.snack-crumb{left:91%;top:44%;width:7px;height:7px;border-radius:40%;background:currentColor}
+.snack-star{left:65%;top:30%;font:clamp(17px,3vw,34px)/1 system-ui;text-shadow:0 1px 3px white}
+#snackReply:not(.p-sr){position:absolute;bottom:105%;left:47%;translate:-50%;padding:12px 20px;white-space:nowrap;border-radius:24px;background:#fffaf1;color:#704381;box-shadow:0 4px #e9cdb6,0 8px 18px #3a245228;font:600 clamp(18px,2.4vw,27px)/1.1 var(--display)}
+#snackReply:not(.p-sr)::after{content:"";position:absolute;top:98%;left:68%;border:10px solid transparent;border-top-color:#fffaf1}
+@media(max-width:699px){
+  #snackReply:not(.p-sr){bottom:55%;left:-7%;padding:9px 12px;font-size:16px}
+}
