@@ -168,6 +168,7 @@ window.addEventListener('popstate', () => {
 });
 
 function show(id) {
+  snackMenu(false);
   $('#bootStatus').hidden = true;
   // UI F1: the end-of-fable moment belongs to the path: it never stays over another screen
   if (id !== 'screenMap') document.querySelectorAll('.p-chapter-moment').forEach(n => { clearTimeout(n.t); n.remove(); });
@@ -365,7 +366,7 @@ function wire() {
   $('#worldClose').innerHTML = icon('play');
   $('#worldClose').addEventListener('click', () => pendingUnit ? chooseWorld(worldMemory.start) : $('#worldDialog').close());
   $('#worldDialog').addEventListener('close', () => closedWorldPicker());
-  $('#screenHome .p-hero-art').addEventListener('click', () => welcome());
+  bindSnacks();
   $('#screenHome .p-hero-art').addEventListener('load', () => placeZz());
   $('#btnPause').addEventListener('click', () => openPause());
   $('#pauseResume').addEventListener('click', () => resumeFromPause());
@@ -755,7 +756,10 @@ function homeReviews(profile) {
   const chapters = recentReviews(profile, chapterModel(content, profile));
   $('#reviewsTitle').hidden = list.hidden = !chapters.length;
   list.replaceChildren(...chapters.map(c => {
-    const b = el('button', 'p-workshop', `<span class="p-workshop-ico"><img alt="" src="${esc(c.thumbs[0])}"></span><b><small>Fable ${c.n}</small>${esc(c.name)}</b>`);
+    const b = el('button', 'review-book', `
+      <img alt="" src="${esc(c.thumbs[0])}">
+      <span class="review-number"><span class="p-sr">Fable </span>${c.n}</span>
+      <span class="review-name">${esc(c.name)}${icon('play')}</span>`);
     b.type = 'button';
     b.dataset.unit = c.n;
     b.addEventListener('click', once(() => chooseUnitWorld(c.n)));
@@ -763,7 +767,57 @@ function homeReviews(profile) {
   }));
 }
 
-/** Paillette introduces herself once (after a tap, so the audio is unlocked); tapping her plays it again. */
+// The snack is a short home-screen interaction. No currency or profile data.
+function snackMenu(open) {
+  $('#snacks').hidden = !open;
+  $('#petPaillette').setAttribute('aria-expanded', String(open));
+}
+
+function bindSnacks() {
+  const pet = $('#petPaillette'), tray = $('#snacks'), hero = pet.querySelector('img');
+  let eating = false;
+  pet.onclick = () => {
+    if (hero.classList.contains('p-asleep')) return welcome();
+    if (!eating) snackMenu(tray.hidden);
+  };
+  document.addEventListener('pointerdown', e => {
+    if (!tray.hidden && !$('#mascot').contains(e.target)) snackMenu(false);
+  });
+  $('#mascot').onkeydown = e => {
+    if (e.key === 'Escape') { snackMenu(false); pet.focus(); }
+  };
+  for (const button of tray.children) button.onclick = async () => {
+    if (eating || tray.hidden) return;
+    eating = true;
+    const rect = button.getBoundingClientRect(), box = pet.getBoundingClientRect();
+    const food = button.querySelector('svg').cloneNode(true);
+    food.classList.add('snack-bite');
+    pet.append(food);
+    const dx = rect.left + rect.width / 2 - (box.left + box.width * .91);
+    const dy = rect.top + rect.height / 2 - (box.top + box.height * .44);
+    snackMenu(false);
+    pet.focus({ preventScroll: true });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) food.animate([{ transform: `translate(${dx}px,${dy}px) rotate(-25deg)` }, { transform: 'none' }], 390);
+    await wait(400);
+    if (!still) {
+      hero.classList.remove('talking');
+      hero.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(0)' }], { duration: 260, iterations: 2 });
+      food.animate([{ scale: 1 }, { scale: .58 }, { scale: 0 }], { duration: 460, easing: 'steps(3)' });
+    }
+    await wait(still ? 0 : 460);
+    food.remove();
+    if (document.body.dataset.pscreen === 'screenHome') {
+      sfx.sparkle();
+      $('#snackReply').textContent = 'Paillette a mangé la ' + button.dataset.snack + ' !';
+      $('#snackHeart').hidden = false;
+      await wait(850);
+      $('#snackHeart').hidden = true;
+    }
+    eating = false;
+  };
+}
+
 function welcome() {
   const hero = $('#screenHome .p-hero-art');
   if (hero.classList.contains('p-asleep')) return speak([content.prompts.sleep]);

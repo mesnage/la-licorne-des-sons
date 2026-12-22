@@ -258,7 +258,7 @@ export function renderPath(host, world, model, opts, handlers) {
   if (world.kind === 'fable' && world.stones.length === 10 && finished) {
     const row = el('li', 'pm-row pm-unit-review');
     row.style.setProperty('--stop', '50%');
-    const play = el('button', 'pm-nextworld', `${icon('gem')}<span><small>Les 10 missions</small><strong>Grande révision</strong></span>${icon('play', 'pm-go')}`);
+    const play = el('button', 'pm-nextworld', `<img alt="" src="${esc(world.thumbs[0])}"><span><small>Les 10 missions</small><strong>Grande révision</strong></span>${icon('play', 'pm-go')}`);
     play.type = 'button';
     play.addEventListener('click', () => handlers.onUnitReview?.(world.n));
     row.append(play);

@@ -45,7 +45,32 @@
     <span class="p-who"><span id="homeAvatar" class="avatar big"></span><span id="homeProfiles" class="chips"></span></span>
     <button id="btnParent" class="p-pill" type="button" aria-label="Espace des parents">Parents</button>
   </header>
-  <img src="assets/storybook/paillette-et-caneton.svg" alt="Paillette" class="p-hero-art p-home-mascot">
+  <div class="p-home-mascot" id="mascot">
+    <button id="petPaillette" type="button" aria-label="Paillette" aria-expanded="false" aria-controls="snacks">
+      <img src="assets/storybook/paillette-et-caneton.svg" alt="" class="p-hero-art" draggable="false">
+    </button>
+    <div id="snacks" role="group" aria-label="Le goûter de Paillette" hidden>
+      <button type="button" aria-label="Donner une pomme" data-snack="pomme">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 24Q35 13 27 7" fill="none" stroke="#874733" stroke-width="5" stroke-linecap="round"/>
+          <path d="M33 16Q34 2 52 5Q48 18 33 16" fill="#63af54"/>
+          <path d="M32 20C8 8 1 36 17 55Q23 62 32 57Q42 62 48 54C64 33 54 9 32 20" fill="#d94057"/>
+          <path d="M32 20C12 10 5 31 14 46Q32 61 48 40Q58 13 32 20" fill="#ff6862"/>
+          <path d="M16 33Q17 26 23 25" stroke="#fff1d3" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="Donner une carotte" data-snack="carotte">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M38 26Q22 4 35 4Q40 3 40 17Q48 -2 54 5Q60 10 47 19Q64 13 61 23Q59 30 38 26" fill="#55a850"/>
+          <path d="M6 57Q15 23 29 17C40 13 55 27 47 37Q37 50 10 60Q4 62 6 57" fill="#ef7929"/>
+          <path d="M6 57Q15 23 29 17Q40 14 42 27Q36 42 6 57" fill="#ffab37"/>
+          <path d="M22 24l7 6m5 7 6 6M14 40l5 4" stroke="#d96725" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <span id="snackHeart" aria-hidden="true" hidden>♥</span>
+    <span class="p-sr" id="snackReply" role="status"></span>
+  </div>
   <span id="homeZz" class="p-home-zz" aria-hidden="true" hidden>z<b>z</b><i>z</i></span>
   <section class="p-sheet p-home-card">
     <h1 class="p-title">Joue avec Paillette</h1>
@@ -57,7 +82,7 @@
       <span id="homeTired" class="p-adv-moon" hidden></span>
     </button>
     <h2 id="reviewsTitle" class="p-section">Grandes révisions</h2>
-    <div id="homeReviews" class="p-workshops" role="group" aria-labelledby="reviewsTitle"></div>
+    <div id="homeReviews" class="review-shelf" role="group" aria-labelledby="reviewsTitle"></div>
     <nav class="p-home-foot" aria-label="Mes trésors">
       <button id="btnBooks" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma bibliothèque</span></button>
       <button id="btnRoom" class="p-foot-btn" type="button"><span class="p-foot-ico"></span><span>Ma chambre</span></button>
