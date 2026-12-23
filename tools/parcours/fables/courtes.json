@@ -1,0 +1,801 @@
+[
+  {
+    "id": "lievre-tortue",
+    "title": "Le Lièvre et la Tortue",
+    "cast": [
+      "Le lièvre",
+      "La tortue"
+    ],
+    "episodes": [
+      {
+        "day": 1,
+        "tale": "Le lièvre traverse le pré en trois bonds. La tortue avance tout doucement.",
+        "question": "Qui avance doucement ?",
+        "correct": "La tortue",
+        "other": "Le lièvre"
+      },
+      {
+        "day": 2,
+        "tale": "Le lièvre rit en regardant la tortue. « À cette vitesse, tu arriveras demain ! »",
+        "question": "Qui se moque de la tortue ?",
+        "correct": "Le lièvre",
+        "other": "La tortue"
+      },
+      {
+        "day": 3,
+        "tale": "La tortue lève la tête. « Et si on faisait la course ? » Le lièvre accepte.",
+        "question": "Que propose la tortue ?",
+        "correct": "Une course",
+        "other": "Une sieste"
+      },
+      {
+        "day": 4,
+        "tale": "La tortue montre un grand arbre. « Le premier qui touche cet arbre a gagné ! »",
+        "question": "Que faut-il toucher pour gagner ?",
+        "correct": "Le grand arbre",
+        "other": "Une fleur"
+      },
+      {
+        "day": 5,
+        "tale": "« Partez ! » Le lièvre bondit. La tortue fait un petit pas, puis un autre.",
+        "question": "Qui bondit au départ ?",
+        "correct": "Le lièvre",
+        "other": "La tortue"
+      },
+      {
+        "day": 6,
+        "tale": "Le lièvre se retourne. La tortue est loin derrière. Elle avance toujours, pas à pas.",
+        "question": "Qui est devant ?",
+        "correct": "Le lièvre",
+        "other": "La tortue"
+      },
+      {
+        "day": 7,
+        "tale": "« J’ai le temps », pense le lièvre. Il se couche dans l’herbe et s’endort.",
+        "question": "Que fait le lièvre dans l’herbe ?",
+        "correct": "Il dort",
+        "other": "Il mange"
+      },
+      {
+        "day": 8,
+        "tale": "Le lièvre dort encore. Sans faire de bruit, la tortue passe devant lui.",
+        "question": "Qui passe devant le lièvre ?",
+        "correct": "La tortue",
+        "other": "Le lièvre"
+      },
+      {
+        "day": 9,
+        "tale": "Le lièvre ouvre les yeux. La tortue est presque arrivée ! Vite, il court vers l’arbre.",
+        "question": "Que fait le lièvre à son réveil ?",
+        "correct": "Il court",
+        "other": "Il se rendort"
+      },
+      {
+        "day": 10,
+        "tale": "La tortue touche l’arbre la première. Le lièvre arrive juste après. « Bravo ! » dit-il, tout essoufflé.",
+        "question": "Qui a gagné la course ?",
+        "correct": "La tortue",
+        "other": "Le lièvre"
+      }
+    ]
+  },
+  {
+    "id": "cigale-fourmi",
+    "title": "La Cigale et la Fourmi",
+    "cast": [
+      "La cigale",
+      "La fourmi"
+    ],
+    "episodes": [
+      {
+        "day": 11,
+        "tale": "C’est l’été. Au soleil, la cigale chante du matin jusqu’au soir.",
+        "question": "Qui chante au soleil ?",
+        "correct": "La cigale",
+        "other": "La fourmi"
+      },
+      {
+        "day": 12,
+        "tale": "Au pied d’une fleur, la fourmi trouve une graine. Elle la porte sur son dos.",
+        "question": "Que porte la fourmi ?",
+        "correct": "Une graine",
+        "other": "Une feuille"
+      },
+      {
+        "day": 13,
+        "tale": "« Viens chanter ! » dit la cigale. La fourmi répond qu’elle prépare son repas pour l’hiver.",
+        "question": "Qui prépare son repas pour l’hiver ?",
+        "correct": "La fourmi",
+        "other": "La cigale"
+      },
+      {
+        "day": 14,
+        "tale": "La fourmi rentre chez elle. Elle range ses graines dans un petit coin bien sec.",
+        "question": "Où la fourmi range-t-elle ses graines ?",
+        "correct": "Dans sa maison",
+        "other": "Dans la rivière"
+      },
+      {
+        "day": 15,
+        "tale": "La cigale chante encore. Le vent se lève et les feuilles jaunes tombent autour d’elle.",
+        "question": "Que voit tomber la cigale ?",
+        "correct": "Des feuilles",
+        "other": "Des graines"
+      },
+      {
+        "day": 16,
+        "tale": "La neige recouvre le pré. La cigale grelotte et se frotte les pattes.",
+        "question": "La cigale a-t-elle froid ou chaud ?",
+        "correct": "Froid",
+        "other": "Chaud"
+      },
+      {
+        "day": 17,
+        "tale": "La cigale a faim. Elle cherche des graines sous la neige. Elle n’en trouve aucune.",
+        "question": "Que cherche la cigale ?",
+        "correct": "Des graines",
+        "other": "Des fleurs"
+      },
+      {
+        "day": 18,
+        "tale": "Toc, toc ! La cigale frappe chez la fourmi. « Peux-tu me prêter quelques graines ? »",
+        "question": "Chez qui la cigale frappe-t-elle ?",
+        "correct": "Chez la fourmi",
+        "other": "Chez elle"
+      },
+      {
+        "day": 19,
+        "tale": "« Que faisais-tu cet été ? » demande la fourmi. « Je chantais », répond la cigale.",
+        "question": "Que faisait la cigale en été ?",
+        "correct": "Elle chantait",
+        "other": "Elle dormait"
+      },
+      {
+        "day": 20,
+        "tale": "« Alors, danse maintenant ! » La fourmi ferme sa porte. La cigale repart sans une graine.",
+        "question": "Que fait la fourmi ?",
+        "correct": "Elle ferme la porte",
+        "other": "Elle partage ses graines"
+      }
+    ]
+  },
+  {
+    "id": "loup-chien",
+    "title": "Le Loup et le Chien",
+    "cast": [
+      "Le loup",
+      "Le chien"
+    ],
+    "episodes": [
+      {
+        "day": 21,
+        "tale": "Dans la forêt, le loup cherche à manger. Son ventre fait un grand bruit. Il a tellement faim !",
+        "question": "Où le loup cherche-t-il à manger ?",
+        "correct": "Dans la forêt",
+        "other": "Dans une cuisine"
+      },
+      {
+        "day": 22,
+        "tale": "Au bord du chemin, le loup rencontre un chien bien rond. Son poil brille au soleil.",
+        "question": "Qui a le ventre bien rond ?",
+        "correct": "Le chien",
+        "other": "Le loup"
+      },
+      {
+        "day": 23,
+        "tale": "« Chez moi, ma gamelle est pleine chaque soir », dit le chien. Le loup se lèche les babines.",
+        "question": "Que trouve le chien chaque soir ?",
+        "correct": "Une gamelle pleine",
+        "other": "Une gamelle vide"
+      },
+      {
+        "day": 24,
+        "tale": "« Viens avec moi ! » propose le chien. Le loup se met en route à côté de lui.",
+        "question": "Que fait le loup après cette invitation ?",
+        "correct": "Il suit le chien",
+        "other": "Il reste sur place"
+      },
+      {
+        "day": 25,
+        "tale": "En chemin, le loup remarque une drôle de marque sur le cou du chien. Il manque des poils.",
+        "question": "Où le chien a-t-il perdu des poils ?",
+        "correct": "Sur le cou",
+        "other": "Sur la queue"
+      },
+      {
+        "day": 26,
+        "tale": "« C’est mon collier qui frotte », explique le chien. Il montre au loup la marque autour de son cou.",
+        "question": "Qu’est-ce qui frotte sur le cou du chien ?",
+        "correct": "Son collier",
+        "other": "Une branche"
+      },
+      {
+        "day": 27,
+        "tale": "« Le soir, une chaîne me retient près de ma niche », dit le chien. Le loup s’arrête net.",
+        "question": "Qu’est-ce qui retient le chien ?",
+        "correct": "Une chaîne",
+        "other": "Une couverture"
+      },
+      {
+        "day": 28,
+        "tale": "« Peux-tu courir librement ? » demande le loup. « Non, ma chaîne me retient près de ma niche. »",
+        "question": "Où le chien doit-il rester le soir ?",
+        "correct": "Près de sa niche",
+        "other": "Au fond des bois"
+      },
+      {
+        "day": 29,
+        "tale": "Le loup pense au bon repas. Puis il regarde la forêt. « Je préfère courir où je veux ! »",
+        "question": "Que choisit le loup ?",
+        "correct": "Courir librement",
+        "other": "Avoir une gamelle pleine"
+      },
+      {
+        "day": 30,
+        "tale": "Le chien rentre vers sa niche. Le loup file entre les arbres, libre de choisir son chemin.",
+        "question": "Qui repart dans la forêt ?",
+        "correct": "Le loup",
+        "other": "Le chien"
+      }
+    ]
+  },
+  {
+    "id": "lion-rat",
+    "title": "Le Lion et le Rat",
+    "cast": [
+      "Le lion",
+      "Le rat"
+    ],
+    "episodes": [
+      {
+        "day": 31,
+        "tale": "Le lion dort au soleil. Un petit rat lui grimpe sur le dos et lui chatouille les oreilles.",
+        "question": "Où le rat grimpe-t-il ?",
+        "correct": "Sur le dos du lion",
+        "other": "Sur un arbre"
+      },
+      {
+        "day": 32,
+        "tale": "Le lion ouvre un œil et attrape le rat sous sa patte. « Laisse-moi partir ! » supplie le rat.",
+        "question": "Que demande le rat au lion ?",
+        "correct": "De le laisser partir",
+        "other": "De le porter"
+      },
+      {
+        "day": 33,
+        "tale": "« Un jour, je t’aiderai », promet le rat. Le lion rit. Comment un si petit rat pourrait-il l’aider ?",
+        "question": "Que promet le rat ?",
+        "correct": "D’aider le lion",
+        "other": "De réveiller le lion"
+      },
+      {
+        "day": 34,
+        "tale": "Le lion soulève sa grosse patte. Le petit rat s’échappe et disparaît dans les hautes herbes.",
+        "question": "Que fait le rat quand le lion lève sa patte ?",
+        "correct": "Il s’échappe",
+        "other": "Il s’endort"
+      },
+      {
+        "day": 35,
+        "tale": "Le lendemain, le lion marche sur un filet caché dans l’herbe. Les cordes se resserrent autour de lui.",
+        "question": "Qu’est-ce qui emprisonne le lion ?",
+        "correct": "Un filet",
+        "other": "Un buisson"
+      },
+      {
+        "day": 36,
+        "tale": "Le lion tire de toutes ses forces. Les cordes tiennent bon. Alors le lion pousse un grand cri.",
+        "question": "Que fait le lion après avoir tiré sur les cordes ?",
+        "correct": "Il crie",
+        "other": "Il dort"
+      },
+      {
+        "day": 37,
+        "tale": "Le rat entend le cri du lion. Il accourt et trouve son grand ami prisonnier du filet.",
+        "question": "Que fait le rat en entendant le cri du lion ?",
+        "correct": "Il accourt",
+        "other": "Il se cache"
+      },
+      {
+        "day": 38,
+        "tale": "Le rat ouvre la bouche. Avec ses petites dents, il ronge une corde, puis une autre. Crac !",
+        "question": "Avec quoi le rat coupe-t-il les cordes ?",
+        "correct": "Ses dents",
+        "other": "Ses pattes"
+      },
+      {
+        "day": 39,
+        "tale": "Une dernière corde casse. Le lion sort du filet et pose doucement son nez contre celui du rat.",
+        "question": "Que fait le lion quand la corde casse ?",
+        "correct": "Il sort du filet",
+        "other": "Il se cache sous le filet"
+      },
+      {
+        "day": 40,
+        "tale": "« Merci de m’avoir libéré ! » dit le lion. Le rat sourit. Il a tenu sa promesse.",
+        "question": "Pourquoi le lion remercie-t-il le rat ?",
+        "correct": "Le rat l’a libéré",
+        "other": "Le rat lui a apporté à manger"
+      }
+    ]
+  },
+  {
+    "id": "rat-ville-champs",
+    "title": "Le Rat de ville et le Rat des champs",
+    "cast": [
+      "Le rat de ville",
+      "Le rat des champs"
+    ],
+    "episodes": [
+      {
+        "day": 41,
+        "tale": "Le rat des champs habite dans un pré. Un matin, le rat de ville vient lui rendre visite.",
+        "question": "Qui vient en visite ?",
+        "correct": "Le rat de ville",
+        "other": "Le rat des champs"
+      },
+      {
+        "day": 42,
+        "tale": "Le rat des champs pose deux noix sur une feuille. Il en offre une au rat de ville.",
+        "question": "Qu’offre le rat des champs ?",
+        "correct": "Une noix",
+        "other": "Un morceau de fromage"
+      },
+      {
+        "day": 43,
+        "tale": "Le rat de ville croque la noix. « Chez moi, il y a aussi du fromage. Viens goûter ! »",
+        "question": "Qui propose de goûter du fromage ?",
+        "correct": "Le rat de ville",
+        "other": "Le rat des champs"
+      },
+      {
+        "day": 44,
+        "tale": "Les deux rats quittent le pré. Ils suivent un chemin qui les mène à la ville.",
+        "question": "Où vont les deux rats ?",
+        "correct": "En ville",
+        "other": "Au bord de la mer"
+      },
+      {
+        "day": 45,
+        "tale": "Les deux rats se glissent sous une porte. Dans la grande salle, ils découvrent une table pleine de bonnes choses.",
+        "question": "Par où passent les deux rats ?",
+        "correct": "Sous la porte",
+        "other": "Par la fenêtre"
+      },
+      {
+        "day": 46,
+        "tale": "Sur la table, le rat des champs renifle un gros morceau de fromage. Il en prend une petite bouchée.",
+        "question": "Que fait le rat des champs après avoir senti le fromage ?",
+        "correct": "Il le goûte",
+        "other": "Il le cache"
+      },
+      {
+        "day": 47,
+        "tale": "Boum ! La porte claque. Les deux rats sursautent. Ils lâchent le fromage et courent se cacher sous un meuble.",
+        "question": "Pourquoi les rats se sauvent-ils ?",
+        "correct": "La porte a claqué",
+        "other": "Le fromage est trop chaud"
+      },
+      {
+        "day": 48,
+        "tale": "Le silence revient. Le rat de ville remonte sur la table. Le rat des champs reste caché, le cœur tout agité.",
+        "question": "Qui retourne sur la table ?",
+        "correct": "Le rat de ville",
+        "other": "Le rat des champs"
+      },
+      {
+        "day": 49,
+        "tale": "« Encore du fromage ? » demande le rat de ville. « Je préfère manger en paix », répond le rat des champs.",
+        "question": "Que préfère le rat des champs ?",
+        "correct": "Manger au calme",
+        "other": "Avoir plus de fromage"
+      },
+      {
+        "day": 50,
+        "tale": "De retour dans son pré, le rat des champs croque une noix. Quel plaisir de manger sans avoir peur !",
+        "question": "Pourquoi le rat des champs est-il content de rentrer ?",
+        "correct": "Il peut manger tranquillement",
+        "other": "Il a rapporté du fromage"
+      }
+    ]
+  },
+  {
+    "id": "renard-raisins",
+    "title": "Le Renard et les Raisins",
+    "cast": [
+      "Le renard"
+    ],
+    "episodes": [
+      {
+        "day": 51,
+        "tale": "Un renard marche depuis le matin. Son ventre gargouille. Il s’arrête près d’une vigne pour chercher de quoi manger.",
+        "question": "Pourquoi le renard s’arrête-t-il ?",
+        "correct": "Il a faim",
+        "other": "Il veut dormir"
+      },
+      {
+        "day": 52,
+        "tale": "Au-dessus de son museau, le renard aperçoit une belle grappe de raisins. Les grains sont gros et bien ronds.",
+        "question": "Où se trouvent les raisins ?",
+        "correct": "Au-dessus du renard",
+        "other": "Par terre"
+      },
+      {
+        "day": 53,
+        "tale": "Le renard se dresse sur ses pattes de derrière. Il tend le cou. Les raisins sont encore trop haut.",
+        "question": "Pourquoi le renard tend-il le cou ?",
+        "correct": "Pour atteindre les raisins",
+        "other": "Pour regarder ses pattes"
+      },
+      {
+        "day": 54,
+        "tale": "Le renard plie les pattes et saute. Ses dents se referment dans le vide. La grappe est toujours là !",
+        "question": "Qu’a attrapé le renard en sautant ?",
+        "correct": "Rien du tout",
+        "other": "Un grain de raisin"
+      },
+      {
+        "day": 55,
+        "tale": "Le renard recule de trois pas. Il prend son élan, court et bondit. Son museau frôle une feuille.",
+        "question": "Que touche le renard cette fois ?",
+        "correct": "Une feuille",
+        "other": "La grappe"
+      },
+      {
+        "day": 56,
+        "tale": "Le renard saute plusieurs fois. À bout de souffle, il s’assoit sous la vigne. Les raisins pendent toujours au-dessus de lui.",
+        "question": "Pourquoi le renard s’assoit-il ?",
+        "correct": "Il est fatigué",
+        "other": "Il a fini son repas"
+      },
+      {
+        "day": 57,
+        "tale": "Le renard regarde la grappe. Il voudrait manger les raisins, mais il n’arrive pas à sauter assez haut. Il fronce le nez.",
+        "question": "Pourquoi le renard n’arrive-t-il pas à manger les raisins ?",
+        "correct": "Ils sont trop haut",
+        "other": "Ils sont tombés dans l’eau"
+      },
+      {
+        "day": 58,
+        "tale": "« Bah ! Ces raisins sont sûrement trop verts ! » dit le renard. Pourtant, il n’en a pas goûté un seul.",
+        "question": "Le renard a-t-il goûté les raisins ?",
+        "correct": "Non, aucun",
+        "other": "Oui, toute la grappe"
+      },
+      {
+        "day": 59,
+        "tale": "Le renard s’éloigne de la vigne. « Je n’en veux plus ! » Pourtant, il jette encore un regard vers les raisins.",
+        "question": "Que fait le renard avant de partir ?",
+        "correct": "Il regarde encore la grappe",
+        "other": "Il emporte la grappe"
+      },
+      {
+        "day": 60,
+        "tale": "Le renard repart le ventre vide. Il dit que les raisins sont mauvais. En vérité, ils étaient trop haut pour lui.",
+        "question": "Pourquoi le renard repart-il sans raisins ?",
+        "correct": "Il ne pouvait pas les atteindre",
+        "other": "Il les a goûtés et détestés"
+      }
+    ]
+  },
+  {
+    "id": "chene-roseau",
+    "title": "Le Chêne et le Roseau",
+    "cast": [
+      "Le chêne",
+      "Le roseau"
+    ],
+    "episodes": [
+      {
+        "day": 61,
+        "tale": "Au bord de la rivière pousse un grand chêne. À ses pieds, un roseau tout fin se balance doucement.",
+        "question": "Qui a la tige toute fine ?",
+        "correct": "Le roseau",
+        "other": "Le chêne"
+      },
+      {
+        "day": 62,
+        "tale": "« Regarde mon gros tronc ! » dit le chêne. « Même quand le vent souffle, je ne bouge pas. » Le roseau écoute.",
+        "question": "De quoi le chêne est-il fier ?",
+        "correct": "De son gros tronc",
+        "other": "De ses fleurs"
+      },
+      {
+        "day": 63,
+        "tale": "Un petit vent souffle sur la rivière. Le roseau se penche au ras de l’eau. Le chêne reste bien droit.",
+        "question": "Que fait le roseau quand le vent souffle ?",
+        "correct": "Il se penche",
+        "other": "Il reste tout droit"
+      },
+      {
+        "day": 64,
+        "tale": "« Viens près de moi », dit le chêne au roseau. « Mes grandes branches te protégeront du vent. »",
+        "question": "Pourquoi le chêne propose-t-il son aide ?",
+        "correct": "Pour abriter le roseau",
+        "other": "Pour faire tomber le roseau"
+      },
+      {
+        "day": 65,
+        "tale": "« Regarde bien », dit le roseau. « Le vent me plie, puis je me redresse. Ma tige ne casse pas. »",
+        "question": "Que fait le roseau après avoir plié ?",
+        "correct": "Il se redresse",
+        "other": "Il se casse"
+      },
+      {
+        "day": 66,
+        "tale": "De gros nuages couvrent le ciel. Le vent souffle plus fort. Les branches du chêne commencent à trembler.",
+        "question": "Pourquoi les branches tremblent-elles ?",
+        "correct": "Le vent devient plus fort",
+        "other": "Le soleil revient"
+      },
+      {
+        "day": 67,
+        "tale": "La tempête éclate. Le roseau se courbe si bas que le bout de sa tige touche presque la rivière.",
+        "question": "Pourquoi le roseau se courbe-t-il si bas ?",
+        "correct": "Le vent le pousse",
+        "other": "Il cherche à boire"
+      },
+      {
+        "day": 68,
+        "tale": "Le chêne résiste de toutes ses forces. Le vent secoue ses branches. Sous le tronc, la terre commence à se soulever.",
+        "question": "Que se passe-t-il sous le chêne ?",
+        "correct": "La terre se soulève",
+        "other": "La terre se couvre de neige"
+      },
+      {
+        "day": 69,
+        "tale": "Une dernière rafale secoue le chêne. Crac ! Ses racines sortent de terre. Le grand arbre tombe au bord de l’eau.",
+        "question": "Pourquoi le chêne tombe-t-il ?",
+        "correct": "Ses racines sortent de terre",
+        "other": "Il perd quelques feuilles"
+      },
+      {
+        "day": 70,
+        "tale": "Le vent se calme. Le roseau se redresse, tout entier. Il a plié sans casser. Le chêne reste couché près de lui.",
+        "question": "Comment le roseau a-t-il résisté au vent ?",
+        "correct": "Il a plié sans casser",
+        "other": "Il est resté tout raide"
+      }
+    ]
+  },
+  {
+    "id": "corbeau-renard",
+    "title": "Le Corbeau et le Renard",
+    "cast": [
+      "Le corbeau",
+      "Le renard"
+    ],
+    "episodes": [
+      {
+        "day": 71,
+        "tale": "Un corbeau se pose sur une branche. Il tient dans son bec un beau morceau de fromage. Quelle bonne odeur !",
+        "question": "Que tient le corbeau dans son bec ?",
+        "correct": "Du fromage",
+        "other": "Du pain"
+      },
+      {
+        "day": 72,
+        "tale": "Un renard passe sous l’arbre. Il lève le museau et renifle. La bonne odeur du fromage lui donne faim.",
+        "question": "Pourquoi le renard lève-t-il le museau ?",
+        "correct": "Il sent le fromage",
+        "other": "Il entend chanter"
+      },
+      {
+        "day": 73,
+        "tale": "Le renard voit le fromage dans le bec du corbeau. La branche est bien trop haute pour lui. Il réfléchit.",
+        "question": "Pourquoi le renard ne peut-il pas prendre le fromage ?",
+        "correct": "La branche est trop haute",
+        "other": "Le fromage est caché"
+      },
+      {
+        "day": 74,
+        "tale": "« Bonjour, beau corbeau ! Quelles plumes magnifiques ! » dit le renard. Le corbeau se redresse, tout fier de ce compliment.",
+        "question": "Comment se sent le corbeau ?",
+        "correct": "Il est fier",
+        "other": "Il est triste"
+      },
+      {
+        "day": 75,
+        "tale": "Le renard veut le fromage. Il a une idée. Si le corbeau ouvre le bec, le fromage tombera !",
+        "question": "Que veut obtenir le renard ?",
+        "correct": "Le fromage",
+        "other": "Une plume"
+      },
+      {
+        "day": 76,
+        "tale": "« Avec de si belles plumes, tu dois avoir une voix merveilleuse ! » dit le renard. « Chante un peu pour moi ! »",
+        "question": "Que demande le renard au corbeau ?",
+        "correct": "De chanter",
+        "other": "De s’envoler"
+      },
+      {
+        "day": 77,
+        "tale": "Le corbeau veut montrer sa belle voix. Il gonfle sa poitrine et se prépare à chanter, le fromage encore dans le bec.",
+        "question": "Pourquoi le corbeau gonfle-t-il sa poitrine ?",
+        "correct": "Il se prépare à chanter",
+        "other": "Il a froid"
+      },
+      {
+        "day": 78,
+        "tale": "« Croâ ! » Le corbeau ouvre grand le bec pour chanter. Aussitôt, le morceau de fromage tombe de la branche.",
+        "question": "Pourquoi le fromage tombe-t-il ?",
+        "correct": "Le corbeau ouvre le bec",
+        "other": "La branche casse"
+      },
+      {
+        "day": 79,
+        "tale": "Le renard attrape le fromage et le dévore. Le corbeau comprend enfin pourquoi le renard voulait tant l’entendre chanter.",
+        "question": "Pourquoi le renard voulait-il entendre le corbeau chanter ?",
+        "correct": "Pour faire tomber le fromage",
+        "other": "Pour apprendre la chanson"
+      },
+      {
+        "day": 80,
+        "tale": "Le corbeau baisse la tête. Le renard l’a trompé avec de jolis mots et lui a pris son fromage. Quelle honte !",
+        "question": "Pourquoi le corbeau a-t-il honte ?",
+        "correct": "Il s’est laissé tromper",
+        "other": "Il a oublié sa chanson"
+      }
+    ]
+  },
+  {
+    "id": "renard-cigogne",
+    "title": "Le Renard et la Cigogne",
+    "cast": [
+      "Le renard",
+      "La cigogne"
+    ],
+    "episodes": [
+      {
+        "day": 81,
+        "tale": "Le renard invite la cigogne à dîner. « Je prépare une bonne soupe ! » La cigogne se réjouit. Elle adore la soupe.",
+        "question": "Pourquoi la cigogne est-elle contente ?",
+        "correct": "Elle aime la soupe",
+        "other": "Elle va préparer un gâteau"
+      },
+      {
+        "day": 82,
+        "tale": "Le renard veut faire une farce à la cigogne. Il verse la soupe dans deux assiettes toutes plates.",
+        "question": "Dans quoi le renard sert-il la soupe ?",
+        "correct": "Des assiettes plates",
+        "other": "Des bols profonds"
+      },
+      {
+        "day": 83,
+        "tale": "Le renard lèche son assiette. La cigogne essaie de boire, mais son long bec tape contre le fond. Toc, toc !",
+        "question": "Pourquoi la cigogne a-t-elle du mal à boire ?",
+        "correct": "Son bec tape contre l’assiette",
+        "other": "La soupe est gelée"
+      },
+      {
+        "day": 84,
+        "tale": "La cigogne rentre le ventre vide. Elle regarde son long bec, puis un vase au col étroit. Une idée lui vient.",
+        "question": "Quel objet donne une idée à la cigogne ?",
+        "correct": "Un vase",
+        "other": "Une cuillère"
+      },
+      {
+        "day": 85,
+        "tale": "À son tour, la cigogne invite le renard à dîner. Il sent la soupe chaude et se lèche déjà les babines.",
+        "question": "Pourquoi le renard se lèche-t-il les babines ?",
+        "correct": "La soupe lui donne envie de manger",
+        "other": "Il vient de finir son repas"
+      },
+      {
+        "day": 86,
+        "tale": "La cigogne verse la soupe dans deux grands vases. Elle glisse son long bec dans le sien et boit à petites gorgées.",
+        "question": "Comment la cigogne atteint-elle la soupe ?",
+        "correct": "Avec son long bec",
+        "other": "Avec une paille"
+      },
+      {
+        "day": 87,
+        "tale": "Le renard essaie de glisser son museau dans le vase. L’ouverture est trop petite. Même le bout de sa langue n’atteint pas la soupe.",
+        "question": "Pourquoi le renard ne peut-il pas boire ?",
+        "correct": "Son museau est trop large",
+        "other": "Le vase est vide"
+      },
+      {
+        "day": 88,
+        "tale": "Le renard regarde la cigogne finir sa soupe. Son ventre gargouille. Il se souvient du jour où la cigogne est repartie sans manger.",
+        "question": "De quoi le renard se souvient-il ?",
+        "correct": "La cigogne aussi avait eu faim",
+        "other": "La cigogne avait trop mangé"
+      },
+      {
+        "day": 89,
+        "tale": "Le renard baisse les oreilles. « Je t’ai fait la même farce avec mes assiettes plates », dit-il. Il a honte.",
+        "question": "Pourquoi le renard a-t-il honte ?",
+        "correct": "Il a fait la même farce",
+        "other": "Il a cassé le vase"
+      },
+      {
+        "day": 90,
+        "tale": "Le renard rentre chez lui le ventre vide. « La prochaine fois, je choisirai un plat où nous pourrons manger tous les deux. »",
+        "question": "Que veut faire le renard la prochaine fois ?",
+        "correct": "Partager le repas",
+        "other": "Garder la soupe pour lui"
+      }
+    ]
+  },
+  {
+    "id": "grenouille-boeuf",
+    "title": "La Grenouille qui veut se faire aussi grosse que le Bœuf",
+    "cast": [
+      "La grenouille",
+      "Le bœuf"
+    ],
+    "episodes": [
+      {
+        "day": 91,
+        "tale": "Une petite grenouille saute au bord de la mare. Dans le pré, un énorme bœuf broute tranquillement. La grenouille lève les yeux.",
+        "question": "Pourquoi la grenouille lève-t-elle les yeux ?",
+        "correct": "Le bœuf est très grand",
+        "other": "Le bœuf est sous l’eau"
+      },
+      {
+        "day": 92,
+        "tale": "« Comme tu es grand ! » dit la grenouille au bœuf. Elle regarde ses petites pattes. Elle voudrait être aussi grosse que lui.",
+        "question": "Que souhaite la grenouille ?",
+        "correct": "Devenir aussi grosse que le bœuf",
+        "other": "Devenir encore plus petite"
+      },
+      {
+        "day": 93,
+        "tale": "La grenouille prend une grande bouffée d’air. Son ventre s’arrondit comme un ballon. Elle espère devenir aussi grosse que le bœuf.",
+        "question": "Pourquoi la grenouille gonfle-t-elle son ventre ?",
+        "correct": "Pour devenir plus grosse",
+        "other": "Pour plonger au fond de la mare"
+      },
+      {
+        "day": 94,
+        "tale": "« Suis-je aussi grosse que toi ? » demande la grenouille. Le bœuf baisse la tête pour la voir. « Pas encore ! »",
+        "question": "Pourquoi le bœuf baisse-t-il la tête ?",
+        "correct": "La grenouille est encore petite",
+        "other": "Il veut se coucher"
+      },
+      {
+        "day": 95,
+        "tale": "La grenouille regarde le gros ventre du bœuf. Le sien est bien plus petit. Alors elle aspire encore un peu d’air.",
+        "question": "Pourquoi la grenouille reprend-elle de l’air ?",
+        "correct": "Elle se trouve encore trop petite",
+        "other": "Elle veut se dégonfler"
+      },
+      {
+        "day": 96,
+        "tale": "La grenouille a tellement gonflé son ventre que ses pattes ne touchent plus le sol. Impossible de sauter !",
+        "question": "Pourquoi la grenouille ne peut-elle plus sauter ?",
+        "correct": "Ses pattes ne touchent plus le sol",
+        "other": "Elle a trop sommeil"
+      },
+      {
+        "day": 97,
+        "tale": "« Attention ! » dit le bœuf. La grenouille sent que son ventre tire de partout. Elle décide de laisser sortir l’air.",
+        "question": "Pourquoi la grenouille veut-elle se dégonfler ?",
+        "correct": "Son ventre lui fait mal",
+        "other": "Elle veut grossir davantage"
+      },
+      {
+        "day": 98,
+        "tale": "Pffff ! L’air s’échappe d’un coup. La grenouille fait un petit tour en l’air et retombe dans la mare. Plouf !",
+        "question": "Qu’est-ce qui a fait décoller la grenouille ?",
+        "correct": "L’air qui s’est échappé",
+        "other": "Un coup de patte du bœuf"
+      },
+      {
+        "day": 99,
+        "tale": "La grenouille retrouve sa petite taille. Elle bondit sur une feuille qui flotte sur l’eau. « Trop petite pour moi ! » dit le bœuf.",
+        "question": "Pourquoi le bœuf ne peut-il pas monter sur la feuille ?",
+        "correct": "Il est trop gros",
+        "other": "Il est trop petit"
+      },
+      {
+        "day": 100,
+        "tale": "La grenouille saute de feuille en feuille. « Comme c’est bon d’être petite ! » Le bœuf la regarde faire et lui sourit.",
+        "question": "Pourquoi la grenouille aime-t-elle sa petite taille ?",
+        "correct": "Elle peut sauter de feuille en feuille",
+        "other": "Elle peut devenir plus grosse que le bœuf"
+      }
+    ]
+  }
+]
