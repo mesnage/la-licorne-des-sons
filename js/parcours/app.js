@@ -20,7 +20,7 @@ import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
 import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama, PANORAMA } from './map.js';
 const PANORAMA_OF = h => !!PANORAMA[h];
 import { plushArt, costumeArt, prizeArt } from './art.js';
-import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
+import { itemKey, buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
 import { keepPlaced } from './gl-page.js';
 import { wordClip, printGrand } from './grand.js';
@@ -35,7 +35,7 @@ const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const HABITAT_ID = { meadow: 0, forest: 1, jungle: 2, beach: 3, ice: 4, clouds: 5, moon: 6, prehistoric: 7, desert: 8, fairy: 9, peluches: 10, candy: 11 };
+const HABITAT_ID = { meadow: 0, forest: 1, jungle: 2, beach: 3, ice: 4, clouds: 5, moon: 6, prehistoric: 7, desert: 8, fairy: 9, peluches: 10, candy: 11, reef: 12 };
 export const PLUSH = ['🧸 Ourson Caramel', '🐰 Lapin Câlin', '🦊 Renard Roux', '🐼 Panda Doux', '🐨 Koala Kiwi', '🦁 Lion Léon', '🐷 Cochon Rose', '🐸 Grenouille Gigi',
   '🐧 Pingouin Pom', '🦉 Hibou Hugo', '🐶 Chien Chouquette', '🐱 Chat Moustache', '🦄 Licorne Étoile', '🐢 Tortue Tilda', '🐘 Éléphant Elio', '🦒 Girafe Gaïa',
   '🐳 Baleine Bulle', '🐵 Singe Sacha', '🦔 Hérisson Hop', '🐭 Souris Mimi'];
@@ -1102,7 +1102,7 @@ function poster(on) {
   box.classList.add('gone'); poster.t = setTimeout(() => { box.hidden = true; box.classList.remove('gone'); }, FAST ? 320 : 780);
 }
 function mountWorld(habitat) {
-  const painting = `url("${new URL(`assets/storybook/${habitat === 'candy' ? habitat + '.webp' : STORYBOOK[habitat] || 'meadow.webp'}`, location.href).href}")`;
+  const painting = `url("${new URL(`assets/storybook/${habitat === 'reef' ? 'beach.webp' : habitat === 'candy' ? habitat + '.webp' : STORYBOOK[habitat] || 'meadow.webp'}`, location.href).href}")`;
   // the world's painting shows at once and stays if the live scene cannot load; the scene covers it when painted
   $('#pWorld').style.background = `#cfe3d6 ${painting} center/cover no-repeat`;
   $('#pPoster').style.setProperty('--poster', painting);
@@ -1797,8 +1797,10 @@ async function startUnitReview(unit, theme) {
   const profile = store.profile, screen = document.body.dataset.pscreen;
   try { trainingData = trainingData || await loadTraining(); } catch { /* optional round narration */ }
   if (store.profile !== profile || document.body.dataset.pscreen !== screen || run) return;
-  const session = buildUnitReview(content, unit, profile, newSeed());
+  const history = 'unit:' + profile.id + ':' + unit;
+  const session = buildUnitReview(content, unit, profile, newSeed(), trainingHistory.seen(history));
   if (!session) return sfx.boing();
+  trainingHistory.mark(history, session.steps.map(itemKey));
   session.theme = theme;
   session.opening = trainingLine('ouverture') || null;
   begin(session);

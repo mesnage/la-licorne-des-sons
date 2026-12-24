@@ -1,9 +1,13 @@
+import { REEF_SPECIES } from '../js/meadow/reef.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {FAUNA,faunaPose} from '../js/meadow/fauna-data.js';
 import {PAINTED_WORLDS} from '../js/meadow/themes.js';
-test('every playable world has exactly five distinct species',()=>{
-  for(const world of PAINTED_WORLDS){const species=FAUNA[world.habitat];assert.equal(species.length,5,world.habitat);assert.equal(new Set(species.map(s=>s.id)).size,5);}
+test('five distinct species on land and six on the reef',()=>{
+  assert.ok(PAINTED_WORLDS.some(w => w.habitat === 'reef' && w.id === 12));
+  assert.equal(new Set(REEF_SPECIES).size,6);
+  assert.deepEqual(REEF_SPECIES.slice(0,2),['baleine','dauphin']);
+  for(const world of PAINTED_WORLDS.filter(w => w.habitat !== 'reef')){const species=FAUNA[world.habitat];assert.equal(species.length,5,world.habitat);assert.equal(new Set(species.map(s=>s.id)).size,5);}
   assert.deepEqual(FAUNA.prehistoric.map(s=>s.id),['brachiosaurus','stegosaurus','triceratops','parasaurolophus','tyrannosaurus']);
   assert.ok(FAUNA.jungle.some(s=>s.id==='asian-elephant'));
   assert.ok(FAUNA.ice.some(s=>s.id==='polar-bear'));assert.ok(FAUNA.ice.some(s=>s.id==='emperor-penguin'));

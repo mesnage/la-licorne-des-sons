@@ -294,7 +294,7 @@ test('the online comic beats on the walks fit each painted world', () => {
   }
   assert.equal(gagFor(2, 'meadow'), 'prout'); assert.equal(gagFor(6, 'moon'), 'moonhop'); assert.equal(gagFor(16, 'beach'), 'splash');
   assert.equal(gagFor(10, 'meadow'), null, 'the portal walk has no beat');
-  assert.equal(PAINTED_WORLDS.length, 12);
+  assert.equal(PAINTED_WORLDS.length, 13);
 });
 
 test('the chosen world is kept (the online game\'s key), else the next world after those crossed', () => {
@@ -302,9 +302,9 @@ test('the chosen world is kept (the online game\'s key), else the next world aft
   const w = createWorldMemory(storage);
   assert.equal(w.start, 0);
   w.complete(2); assert.equal(w.completed, 2); assert.equal(w.start, 2);
-  w.complete(2); w.complete(2); w.complete(2); w.complete(2); w.complete(2); assert.equal(w.start, 12 % 12);
+  w.complete(2); w.complete(2); w.complete(2); w.complete(2); w.complete(2); assert.equal(w.start, 12 % 13);
   w.choose(10); assert.equal(m.get('licorne.world-choice.v1'), '10'); assert.equal(w.start, 10, 'her choice wins');
-  w.choose(11); w.choose(12); w.choose(-1); w.choose(2.5); assert.equal(w.chosen, 11, 'never a world that does not exist');
+  w.choose(11); w.choose(12); w.choose(13); w.choose(-1); w.choose(2.5); assert.equal(w.chosen, 12, 'never a world that does not exist');
   m.set('licorne.world-choice.v1', '"x"'); assert.equal(w.chosen, null);
   const t = createWorldMemory(storage, { suffix: '.test' }); t.choose(3);
   assert.equal(m.get('licorne.world-choice.v1.test'), '3'); assert.equal(createWorldMemory(storage).chosen, null, 'adults\' tests keep their own');

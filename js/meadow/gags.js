@@ -13,7 +13,7 @@ export const GAGS = [
   { id: 'butterfly', d: 3, cues: [[1.15, 'babble', 'hmm'], [1.85, 'babble', 'sneeze']], not: ['ice', 'moon'] },
   { id: 'crown', d: 2.4, cues: [[0.4, 'sfx', 'sparkle'], [0.65, 'babble', 'cheer']], only: ['meadow', 'forest', 'jungle', 'fairy'] },
   { id: 'splash', d: 2.2, cues: [[0.75, 'sfx', 'splash'], [1.15, 'babble', 'giggle']], not: ['peluches', 'moon', 'clouds'] },
-  { id: 'bubble', d: 2.8, cues: [[0.2, 'sfx', 'slide'], [2, 'sfx', 'pop'], [2.3, 'babble', 'giggle']], only: ['ice', 'clouds', 'fairy', 'beach'] },
+  { id: 'bubble', d: 2.8, cues: [[0.2, 'sfx', 'slide'], [2, 'sfx', 'pop'], [2.3, 'babble', 'giggle']], only: ['ice', 'clouds', 'fairy', 'beach', 'reef'] },
   { id: 'moonhop', d: 2.6, cues: [[0, 'sfx', 'boing'], [1.2, 'sfx', 'boing'], [2.1, 'babble', 'giggle']], only: ['moon'] },
   { id: 'sneeze', d: 2, cues: [[0.12, 'babble', 'sneeze'], [1.5, 'babble', 'giggle']] },
   { id: 'hiccups', d: 2.4, cues: [[0.3, 'sfx', 'hic'], [1, 'sfx', 'hic'], [1.7, 'sfx', 'hic'], [2.05, 'babble', 'giggle']] },

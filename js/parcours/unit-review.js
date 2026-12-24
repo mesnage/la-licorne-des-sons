@@ -1,5 +1,5 @@
 import { buildMission, intros } from './session.js';
-import { itemKey } from './revision.js';
+import { itemKey, buildRevision } from './revision.js';
 import { rng, shuffle } from './rng.js';
 
 const daysOf = unit => Array.from({ length: 10 }, (_, i) => 10 * (unit - 1) + i + 1);
@@ -17,13 +17,16 @@ const listening = step => step.fmt === 'F1' || step.fmt === 'F2';
 
 // Two passes through all ten missions. Keep self-contained questions with recorded
 // prompts and their original answer choices. Avoid a repeated target where possible.
-export function buildUnitReview(content, unit, profile, seed) {
+export function buildUnitReview(content, unit, profile, seed, seen = {}) {
   if (!unitReady(profile, unit)) return null;
   const random = rng(seed), used = new Set(), steps = [];
   const pools = daysOf(unit).map(day => {
     const m = content.missions[day - 1];
-    const candidates = buildMission(content, day, {}, { seed: Math.floor(random() * 0xffffffff) })
-      .steps.filter(s => s.scored && s.options?.length && formats.has(s.fmt));
+    const draw = () => ({ seed: Math.floor(random() * 0xffffffff) });
+    const questions = [buildMission(content, day, {}, draw()),
+      buildRevision(content, day, 1, {}, draw()), buildRevision(content, day, 2, {}, draw())]
+      .flatMap(session => session.steps).filter(s => s.scored && s.options?.length && formats.has(s.fmt));
+    const candidates = [...new Map(shuffle(questions, random).map(s => [itemKey(s), s])).values()];
     const targets = new Set([...m.words, ...m.pseudo].map(w => w.t.toLowerCase()));
     return { day, candidates, targets, skill: m.new };
   });
@@ -32,7 +35,8 @@ export function buildUnitReview(content, unit, profile, seed) {
     if (steps.at(-1)?.sourceDay === order[0].day) order.reverse();
     for (const pool of order) {
       const { day, candidates, targets, skill } = pool;
-      const score = s => (used.has(itemKey(s)) ? -100 : 0) +
+      const score = s => (used.has(itemKey(s)) ? -1000 : 0) -
+        20 * Math.min(20, seen[itemKey(s)] || 0) +
         (skill && (s.answer === skill || s.skills?.includes(skill)) ? 6 : 0) +
         (listening(s) === first ? 5 : 0) + (targets.has(s.word?.t?.toLowerCase()) ? 4 : 0) +
         (s.fmt === steps.at(-1)?.fmt ? -2 : 0);

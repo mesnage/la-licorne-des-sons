@@ -1,3 +1,4 @@
+import { itemKey } from '../../js/parcours/revision.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -53,4 +54,14 @@ test('home shows at most four unlocked fables by completion time', () => {
   p.done[7] = { at: 1000 };
   delete p.done[99];
   assert.deepEqual(recentReviews(p, chapters).map(c => c.n), [1, 9, 8, 7]);
+});
+
+test('a replay changes the targets themselves, not just their order', () => {
+  for (let unit = 1; unit <= 10; unit++) {
+    const first = buildUnitReview(content, unit, profile, 42);
+    const seen = Object.fromEntries(first.steps.map(s => [itemKey(s), 1]));
+    const replay = buildUnitReview(content, unit, profile, 43, seen);
+    assert.ok(replay.steps.filter(s => !seen[itemKey(s)]).length >= 16);
+    assert.deepEqual([...sessionNeeds(content, replay)].filter(k => !files.has(k)), []);
+  }
 });

@@ -576,13 +576,13 @@ export function createRound(total = ROUND) {
 /** The comic beat of a walk (online gagFor, with the parcours' beats of js/meadow/gags.js): a colored prout, the
  * rainbow, the habitat's own beat at the sixth crystal, the trampoline and the magic hat; null on the other walks. */
 export function gagFor(crystal, habitat) {
-  if (crystal % 10 === 6 && habitat) return { meadow: 'butterfly', forest: 'crown', jungle: 'crown', beach: 'splash', ice: 'bubble', clouds: 'bubble', moon: 'moonhop', prehistoric: 'boing', desert: 'butterfly', fairy: 'bubble', peluches: 'boing', candy: 'boing' }[habitat] || null;
+  if (crystal % 10 === 6 && habitat) return { meadow: 'butterfly', forest: 'crown', jungle: 'crown', beach: 'splash', ice: 'bubble', clouds: 'bubble', moon: 'moonhop', prehistoric: 'boing', desert: 'butterfly', fairy: 'bubble', peluches: 'boing', candy: 'boing', reef: 'bubble' }[habitat] || null;
   return [null, 'prout', null, 'rainbow', null, null, 'boing', null, 'hat', null][(crystal - 1 + 10) % 10] || null;
 }
 /** The painted world chosen in the picker (shared with the online game: licorne.world-choice.v1) and the worlds
  * completed (licorne.adventure.v1, which gives the next starting world when none was chosen), like the online game. */
 export const WORLD_CHOICE_KEY = 'licorne.world-choice.v1', JOURNEY_KEY = 'licorne.adventure.v1';
-export function createWorldMemory(storage, { worlds = 12, suffix = '' } = {}) {
+export function createWorldMemory(storage, { worlds = 13, suffix = '' } = {}) {
   const get = k => { try { return JSON.parse(storage?.getItem(k + suffix) ?? 'null'); } catch (e) { return null; } };
   const set = (k, v) => { try { storage?.setItem(k + suffix, JSON.stringify(v)); } catch (e) { /* the choice is only a preference */ } };
   return {

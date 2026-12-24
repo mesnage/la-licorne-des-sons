@@ -33,10 +33,11 @@ const candy=habitat==='candy';
 const promenade=jungle && new URLSearchParams(location.search).has('promenade');
 document.body.dataset.habitat=habitat;
 let landscape=null;
-if(new URLSearchParams(location.search).has('pixi')){
+if(habitat==='reef'||new URLSearchParams(location.search).has('pixi')){
   try {
     const view=document.getElementById('view');
-    if(candy)landscape=await (await import('../pixi-candy/candy.js')).createCandy(view,reduced,!embedded);
+    if(habitat==='reef')landscape=(await import('./reef.js')).createReef(view,reduced);
+    else if(candy)landscape=await (await import('../pixi-candy/candy.js')).createCandy(view,reduced,!embedded);
     else if(jungle)landscape=await (await import('../pixi-jungle/jungle.js')).createJungle(view,reduced);
     else if(beach)landscape=await (await import('../pixi-beach/beach.js')).createBeach(view,reduced);
     else if(habitat==='fairy')landscape=await (await import('../pixi-kingdom/garden.js')).createKingdom(view,reduced,!embedded);
@@ -46,8 +47,12 @@ if(new URLSearchParams(location.search).has('pixi')){
     console.warn('Le décor WebGL est indisponible. Chargement du monde peint.',error);
   }
 }
-if(!embedded&&(forest||jungle||indoor||candy||habitat==='fairy')&&landscape){
+if(!embedded&&(forest||jungle||indoor||habitat==='reef'||candy||habitat==='fairy')&&landscape){
   document.querySelector('#start h1').textContent=theme.name;
+  if(habitat==='reef'){
+    svg.setAttribute('aria-label','Le récif des baleines');
+    document.querySelector('#end span').textContent='Bravo, le récif scintille !';
+  }
   if(indoor){
     svg.setAttribute('aria-label','Paillette traverse la chambre des peluches');
     document.querySelector('#end span').textContent='Bonne nuit, les peluches !';
@@ -56,7 +61,7 @@ if(!embedded&&(forest||jungle||indoor||candy||habitat==='fairy')&&landscape){
     svg.setAttribute('aria-label','Paillette et les bonshommes en pain d’épice');
     document.querySelector('#end span').textContent='Bravo, quelle gourmandise !';
   }
-  const invitation=candy?'Touche les sucettes, les biscuits et la fontaine au chocolat.':habitat==='fairy'?'Touche les cristaux pour envoyer un arc-en-ciel à Paillette.':indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
+  const invitation=habitat==='reef'?'Nage avec les baleines et les dauphins.':candy?'Touche les sucettes, les biscuits et la fontaine au chocolat.':habitat==='fairy'?'Touche les cristaux pour envoyer un arc-en-ciel à Paillette.':indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
   document.querySelector('#start p').textContent=invitation+(candy?' Écoute la lettre et touche le bon biscuit.':indoor?' Écoute la lettre et choisis le bon cube.':habitat==='fairy'?' Écoute la lettre et touche le bon joyau.':' Écoute la lettre et touche la bonne pierre.');
   document.getElementById('note').textContent=theme.name;
   document.title=theme.name+' · La Licorne des Sons';
@@ -515,7 +520,7 @@ const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
 }
 const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
-if(paintedPanorama&&!iceSea&&!landscape.road)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,dash,speck,style:ROAD_STYLES[habitat]});
+if(paintedPanorama&&!iceSea&&!landscape.road)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,dash,speck,style:ROAD_STYLES[habitat==='reef'?'beach':habitat]});
 else if(!paintedPanorama)paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat});
 const dusk=$('dusk');
 const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:landscape?.dressFork,paintHouse:landscape?.paintHouse,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
@@ -701,7 +706,7 @@ scratch.remove();fit();
 
 // A few far-off birds cross the sky; each is one tiny bitmap moved and flapped with transforms.
 const flock=[];
-if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches','fairy','candy','forest'].includes(habitat))for(let i=0;i<5;i++){
+if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches','fairy','candy','reef','forest'].includes(habitat))for(let i=0;i<5;i++){
   const n=sprite(g=>el('path',{d:'M-11 1Q-6-7 0 0Q6-7 11 1Q6-3 0 3Q-6-3-11 1Z',fill:habitat==='ice'?'#6f8fa4':'#5f6f6a',opacity:.75},g),0,0);
   n.style.left=n.style.top='0';birdS.div.append(n);flock.push({n,x:R(0,1700),y:R(40,170)+(i%2?-R(120,420):0),v:R(14,26),p:R(0,6),s:R(.7,1.25)});}
 
