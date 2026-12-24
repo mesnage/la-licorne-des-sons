@@ -1,3 +1,5 @@
+import { lightenReading, shortPages, readingLimit } from './short-reading.js';
+import { noteReview, reviewKey } from './consolidation.js';
 import { registerClips, preload, say } from '../audio.js?v=review-16';
 import { buildUnitReview, unitReady, recentReviews } from './unit-review.js';
 /* Paillette · 100 missions pour apprendre à lire — controller (screens, mission runner, rewards). */
@@ -20,7 +22,7 @@ import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
 import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama, PANORAMA } from './map.js';
 const PANORAMA_OF = h => !!PANORAMA[h];
 import { plushArt, costumeArt, prizeArt } from './art.js';
-import { itemKey, buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
+import { buildRevision, completeRevision, openChest, nextRevision, revCount, isGreen, chestDay, nextChest, REVISIONS } from './revision.js';
 import { createTracker } from '../learning/tracker.js?v=suivi-1';
 import { keepPlaced } from './gl-page.js';
 import { wordClip, printGrand } from './grand.js';
@@ -963,6 +965,7 @@ function startRevision(day, n = null) {
 
 /** `notice`: the name of a spoken prompt (« ui_resume »…), shown and said when the mission opens. */
 function begin(session, notice) {
+  session = lightenReading(content, session);
   // last line of the voice guard: the session as built (with the words it borrows) must be fully voiced
   const cov = coverage(sessionKeys(session));
   if (cov.missing.length && !testOn) {
@@ -990,6 +993,7 @@ function resume() { enterMission(store.profile.current, 'ui_resume'); }
 
 /** Notices are said, not only written: she cannot read them (UX W5). */
 function enterMission(cur, notice) {
+  cur.session = lightenReading(content, cur.session);
   setPaused(false);
   resetFailures();
   run = { ...cur, slot: slotOf(cur.session), crystals: cur.crystals || 0, tickAt: Date.now(), tries: 0, assisted: false, lastStop: null, locked: false };
@@ -1761,7 +1765,7 @@ const grandApi = {
 };
 
 /* ---------- reading aloud with an adult (F10) ---------- */
-const grownItems = m => [...m.words.filter(w => w.tiles.length >= 2).slice(0, 5).map(w => ({ t: w.t })), ...(m.story[0] ? [{ t: m.story[0].t }] : [])].map(x => ({ ...x, ok: null }));
+const grownItems = m => [...m.words.filter(w => w.tiles.length >= 2).slice(0, 5).map(w => ({ t: w.t })), ...(m.story[0] ? [{ t: shortPages(content, m.day, m.story)[0].t }] : [])].map(x => ({ ...x, ok: null }));
 /** The child hears « Va chercher un grand », the list opens behind an adult gate; only ✓ marks, no ✗ in front of her. */
 function withGrown(m) {
   const box = $('#grownDialog'), gate = box.querySelector('.grown-gate'), body = box.querySelector('.grown-body');
@@ -1800,7 +1804,7 @@ async function startUnitReview(unit, theme) {
   const history = 'unit:' + profile.id + ':' + unit;
   const session = buildUnitReview(content, unit, profile, newSeed(), trainingHistory.seen(history));
   if (!session) return sfx.boing();
-  trainingHistory.mark(history, session.steps.map(itemKey));
+  session.history = history;
   session.theme = theme;
   session.opening = trainingLine('ouverture') || null;
   begin(session);
@@ -1985,6 +1989,13 @@ function trainingAnswer(step, value, button) {
   const r = adv.grade(ok);
   if (!r) return false;
   run.tries++;
+  if (token.session.unit && !token.results[step.id]) {
+    token.results[step.id] = {ok};
+    if (!token.silent && !token.assisted) {
+      trainingHistory.mark(token.session.history, [reviewKey(step)]);
+      store.update(p => noteReview(p, token.session.unit, step, ok));
+    }
+  }
   // the parents' tracker counts every answer given with the sound (online: tracker.record at every answer)
   if (!run.silent && !run.assisted) track(trackOf(run.session), 'record', ok);
   tick();
@@ -2191,7 +2202,7 @@ const storiesApi = {
 };
 function readBook(m) {
   const box = $('#bookReader'); box.hidden = false;
-  box.innerHTML = `<div class="book-pages">${m.story.map((s, i) => `<section class="book-page"><p>${esc(s.t)}</p><button type="button" class="p-listen" data-a="${esc(s.a)}" aria-label="Écouter">${icon('chapter-sounds')}</button><small>${i + 1}</small></section>`).join('')}<section class="book-page narr"><p>${esc(m.narr.t)}</p></section></div><div class="book-tools"><button type="button" class="p-next" data-print>Imprimer</button><button type="button" class="p-next" data-close>Fermer</button></div>`;
+  box.innerHTML = `<div class="book-pages">${shortPages(content, m.day, m.story).map((s, i) => `<section class="book-page"><p>${esc(s.t)}</p><button type="button" class="p-listen" data-a="${esc(s.a)}" aria-label="Écouter">${icon('chapter-sounds')}</button><small>${i + 1}</small></section>`).join('')}${Number.isFinite(readingLimit(m.day)) ? '' : '<section class="book-page narr"><p>' + esc(m.narr.t) + '</p></section>'}</div><div class="book-tools"><button type="button" class="p-next" data-print>Imprimer</button><button type="button" class="p-next" data-close>Fermer</button></div>`;
   box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => speak([b.dataset.a])));
   box.querySelector('[data-print]').addEventListener('click', () => { document.body.classList.add('printing-book'); window.print(); setTimeout(() => document.body.classList.remove('printing-book'), 500); });
   box.querySelector('[data-close]').addEventListener('click', () => { box.hidden = true; });

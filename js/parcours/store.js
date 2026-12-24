@@ -123,6 +123,12 @@ export function sanitize(p) {
   out.grandMinutes = Object.fromEntries(Object.entries(out.grandMinutes).filter(([, v]) => Number.isFinite(v)));
   // « Entraînement » rounds are never resumed: the slot an earlier version left in the save goes (alpha r2 bug 4)
   out.training = null;
+  if (out.consolidation) {
+    out.consolidation = Object.fromEntries(Object.entries(out.consolidation)
+      .filter(([unit, rows]) => /^(?:[1-9]|10)$/.test(unit) && Array.isArray(rows))
+      .map(([unit,rows]) => [unit, rows.filter(r => isObj(r) && typeof r.key === 'string' &&
+        typeof r.variant === 'string' && typeof r.ok === 'boolean').slice(-400)]));
+  }
   for (const k of ['log', 'flags', 'audio', 'adult']) out[k] = out[k].filter(isObj);
   for (const k of ['stickers', 'chests']) out[k] = out[k].filter(Number.isInteger);
   if (out.extraToday !== undefined && !Array.isArray(out.extraToday)) delete out.extraToday;
