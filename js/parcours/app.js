@@ -1,3 +1,4 @@
+import { shortStories } from './short-stories.js';
 import { lightenReading, shortPages, readingLimit } from './short-reading.js';
 import { noteReview, reviewKey } from './consolidation.js';
 import { registerClips, preload, say } from '../audio.js?v=review-16';
@@ -225,13 +226,18 @@ const worldOf = d => content.worlds.find(w => w.missions.includes(d));
  * or begun with the Paillette stories (removed on 6 Dec 2026: `stories: 'paillette'`), resumes with its fable: its
  * opening and its story become today's (same reading steps, same place in the mission), and the parents are told once
  * (« Histoires »). */
-function syncToldLayer() {
+function syncToldLayer(previousQuestions) {
   const p = store.profile, cur = p?.current, sess = cur?.session;
-  if (!sess?.day || sess.stories === 'fables' || ['REVISION', 'WORKSHOP', 'REMEDIAL'].includes(sess.kind)) return;
-  const m = mission(sess.day);
-  if (!m) return;
+  if (!sess?.day || (sess.stories === 'fables' && sess.shortEdition) || ['WORKSHOP', 'REMEDIAL'].includes(sess.kind)) return;
+  if (!mission(sess.day)) return;
   let changed = false;
-  const steps = sess.steps.map(st => {
+  const steps = sess.steps.map((st, i) => {
+    const m = previousQuestions.get(st.q?.a) || mission(sess.day);
+    if (st.kind === 'phrase' && sess.day <= 40 && st.item?.n > 3) {
+      const item = content.shortStories.counts.filter(x => x.n === 2 + i % 2)[0];
+      return { ...st, item: { ...item, t: content.captions[item.a], pic: null }, answer: String(item.n),
+        options: [1, 2, 3].map(n => ({ id: String(n), label: '●'.repeat(n), caption: String(n), audio: 'PI:num' + n })) };
+    }
     if (st.fmt === 'HOOK' && m.hookAudio && st.hook?.a !== m.hookAudio) { changed = true; return { ...st, hook: { t: m.hook, a: m.hookAudio }, frame: m.frame }; }
     if (st.fmt === 'STORY' && m.narr?.a && st.narr?.a !== m.narr.a) {
       changed = true;
@@ -241,8 +247,8 @@ function syncToldLayer() {
     return st;
   });
   store.update(q => {
-    q.current = { ...q.current, session: { ...sess, steps, stories: 'fables' } };
-    if (changed && m.fable) q.toldResumed = { day: sess.day, at: Date.now(), seen: false };
+    q.current = { ...q.current, recap: null, session: { ...sess, steps, stories: 'fables', shortEdition: true } };
+    if (changed && mission(sess.day).fable) q.toldResumed = { day: sess.day, at: Date.now(), seen: false };
   });
 }
 /** UI F1: the fable a mission tells (Fables mode, a mission of the path: not a workshop, a revision or a remedial). */
@@ -285,8 +291,11 @@ async function boot() {
   // an old browser was told what it lacks (support.js): nothing more would work there
   if (window.__parcoursUnsupported) return;
   registerOffline();
+  let previousQuestions;
   try {
     content = await (await fetch('content/parcours/parcours-v3.json', { cache: 'no-cache' })).json();
+    previousQuestions = new Map(content.missions.map(m => [m.q?.a, m]));
+    shortStories(content);
   } catch (e) { $('#bootStatus').textContent = 'Le parcours ne peut pas se charger. Recharge la page.'; return; }
   store = createStore(safeStorage());
   setFast(FAST);
@@ -294,7 +303,7 @@ async function boot() {
   testOn = testMode(store.profile); setTestMode(testOn);
   // Les Fables enchantées: each fable's album pictures, and its state for the parents (voices recorded or not)
   storiesNow = applyStories(content, { usable: k => usableFiles().has(k) });
-  syncToldLayer();
+  syncToldLayer(previousQuestions);
   // a fable picture not on the device yet (offline, see readAlbum): a chapter's thumbnail falls back to its habitat's,
   // any other drawing is hidden, so nothing shows a broken image
   document.addEventListener('error', e => {
@@ -979,6 +988,7 @@ function begin(session, notice) {
   begins++;
   // UI F1: the told layer the mission started with (the fables; an older save has none, or « paillette »: syncToldLayer)
   if (!session.stories) session.stories = 'fables';
+  session.shortEdition = true;
   const cur = { session, index: 0, results: {}, sessionId: id, startedAt: Date.now(), v: SESSION_VERSION };
   // Fables F1 (teacher r1 P1-4): back after two days or more, the previous episode is heard again before the title
   const recap = recapNow(session);

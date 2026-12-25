@@ -91,8 +91,7 @@ SYL_SAY = {'to': 'Où est le son… tôt ?', 'no': 'Où est le son… nos ?', 'g
            'ji': "Où est le son… j'y ?"}
 
 # ---------- Lettres muettes: the last letter is written, not heard ----------
-SILENT = ['chat', 'rat', 'lit', 'nid', 'riz', 'nez', 'pied', 'lait', 'loup', 'souris', 'tapis', 'radis', 'robot',
-          'chocolat', 'chaud', 'dos', 'pot', 'gros', 'petit', 'bout', 'escargot', 'drap', 'sirop', 'canard']
+SILENT = ['chat', 'rat', 'lit', 'nid', 'riz', 'nez', 'pied', 'lait', 'loup', 'souris', 'tapis', 'radis', 'robot', 'chaud', 'dos', 'pot', 'gros', 'petit', 'bout', 'drap', 'sirop', 'canard', 'dent', 'vent', 'grand', 'froid', 'bois', 'bas', 'vert', 'gris', 'rond', 'long', 'bras', 'nuit']
 # segment.py does not know these spellings (« ie » of pied, final z of riz): their pronunciation is given here and they
 # are only offered as « listen, find the written word » (no blending help needs their tiles)
 MANUAL_PH = {'pied': 'p j e', 'riz': 'R i'}
@@ -151,21 +150,12 @@ MANUAL_DAY = {'pied': 82, 'riz': 82}
 
 # ---------- Mots, three levels (checked with segment.py by training_build.py) ----------
 # Niveau 1: simple sounds put together (consonant + vowel syllables only, no silent letter, no digraph but ch).
-WORDS_1 = ['papa', 'pipi', 'caca', 'dodu', 'moto', 'lama', 'vélo', 'café', 'bébé', 'canapé', 'domino', 'judo', 'sofa',
-           'puma', 'coco', 'dodo', 'tutu', 'papi', 'mémé', 'midi', 'joli', 'ami', 'épi', 'été', 'pâté', 'numéro',
-           'samedi', 'lavabo', 'tipi', 'pédalo', 'salami', 'bobo', 'menu', 'mari']
+WORDS_1 = ['papa', 'pipi', 'caca', 'dodu', 'moto', 'lama', 'vélo', 'café', 'bébé', 'judo', 'sofa', 'puma', 'coco', 'dodo', 'tutu', 'papi', 'mémé', 'midi', 'joli', 'ami', 'épi', 'été', 'pâté', 'tipi', 'bobo', 'menu', 'mari', 'ravi', 'sali', 'salé', 'lavé', 'fini', 'chéri', 'caché', 'raté', 'tiré', 'mimé', 'ramé', 'filé', 'jeté', 'relu']
 # Niveau 2: harder (digraphs ou / oi / au / eau / ch, clusters, silent letters, closed syllables), at most two
 # syllables, no nasal vowel.
-WORDS_2 = ['chat', 'lit', 'loup', 'roue', 'poule', 'chou', 'mouche', 'vache', 'bol', 'sac', 'mur', 'lune', 'robe', 'rose',
-           'poire', 'roi', 'fleur', 'feu', 'bateau', 'gâteau', 'cadeau', 'chapeau', 'château', 'oiseau', 'étoile', 'voiture',
-           'tortue', 'tulipe', 'cheval', 'chèvre', 'crabe', 'fraise', 'frite', 'glace', 'plage', 'plume', 'pluie', 'arbre',
-           'tigre', 'livre', 'souris', 'fourmi', 'bougie', 'carotte', 'banane', 'tomate', 'girafe', 'pirate', 'valise']
+WORDS_2 = ['chat', 'lit', 'loup', 'roue', 'poule', 'chou', 'mouche', 'vache', 'bol', 'sac', 'mur', 'lune', 'robe', 'rose', 'poire', 'roi', 'fleur', 'feu', 'bateau', 'gâteau', 'cadeau', 'oiseau', 'étoile', 'tortue', 'tulipe', 'cheval', 'chèvre', 'crabe', 'fraise', 'frite', 'glace', 'plage', 'plume', 'pluie', 'arbre', 'tigre', 'livre', 'souris', 'fourmi', 'bougie', 'banane', 'tomate', 'girafe', 'genou', 'valise', 'auto', 'balle', 'bleu', 'blé', 'bouche', 'cabane', 'carte', 'cloche', 'clé', 'cou', 'crêpe', 'dune', 'eau', 'fil', 'four', 'fusée', 'fée', 'fête', 'gare', 'jeu', 'jupe', 'laine', 'nez', 'sol', 'tapis']
 # Niveau 3: more varied words, with nasal vowels, often longer.
-WORDS_3 = ['mouton', 'lapin', 'poisson', 'ballon', 'bonbon', 'jardin', 'dauphin', 'éléphant', 'pantalon', 'papillon',
-           'champignon', 'maison', 'citron', 'cochon', 'dragon', 'serpent', 'tambour', 'trompette', 'téléphone',
-           'crocodile', 'coccinelle', 'parapluie', 'chocolat', 'montagne', 'fontaine', 'raisin', 'sapin', 'requin',
-           'savon', 'violon', 'avion', 'lion', 'train', 'pain', 'main', 'tente', 'gant', 'orange', 'panda', 'singe',
-           'lampe', 'jambon', 'melon', 'coussin', 'poussin', 'lutin', 'patin', 'magicien', 'casserole', 'rivière']
+WORDS_3 = ['mouton', 'lapin', 'poisson', 'ballon', 'bonbon', 'jardin', 'dauphin', 'maison', 'citron', 'cochon', 'dragon', 'serpent', 'tambour', 'raisin', 'sapin', 'requin', 'savon', 'violon', 'avion', 'lion', 'train', 'pain', 'main', 'tente', 'gant', 'orange', 'panda', 'singe', 'lampe', 'jambon', 'melon', 'coussin', 'poussin', 'lutin', 'patin', 'rivière', 'bain', 'bouton', 'brun', 'chaton', 'chemin', 'chien', 'coin', 'copain', 'danse', 'dent', 'dessin', 'enfant', 'jambe', 'jeton', 'maman', 'matin', 'moulin', 'ombre', 'ongle', 'pin', 'plante', 'point', 'pont', 'rond', 'salon', 'vent']
 
 # pictures an emoji shows wrongly for these words (🐻 for papa, 🐻👓 for papi): no picture, they are read or heard
 NO_PIC = {'papa', 'papi', 'sofa'}
@@ -196,8 +186,7 @@ CACHEE = {
         ('rose', 0), ('bébé', 0), ('tutu', 0), ('coco', 0)],
     2: [('tigre', 1), ('livre', 1), ('tortue', 1), ('tulipe', 1), ('puma', 1), ('valise', 1), ('girafe', 1),
         ('canard', 1), ('cochon', 1), ('judo', 1), ('bébé', 1), ('requin', 1)],
-    3: [('domino', 2), ('banane', 2), ('tomate', 2), ('canapé', 2), ('carotte', 2), ('crocodile', 5), ('papillon', 2),
-        ('téléphone', 2), ('chocolat', 3), ('parapluie', 2), ('pantalon', 3), ('casserole', 5)],
+    3: [('domino', 2), ('banane', 2), ('tomate', 2), ('canapé', 2), ('cabane', 2), ('patin', 2), ('mouton', 3), ('savon', 2), ('sapin', 2), ('lapin', 2), ('melon', 2), ('citron', 2), ('bouton', 3)],
 }
 # the three parts of a round of twenty (6 + 7 + 7), the page's level names kept for the parents
 CACHEE_LEVELS = [{'level': 1, 'name': 'Je découvre', 'n': 6, 'model': True},
@@ -231,7 +220,7 @@ LISTS = {
     'muettes': {'title': 'Lettres muettes', 'detail': 'chat, lit, pied…', 'glyph': 'cha', 'mute': 't', 'tone': 'sand'},
     'mots-1': {'title': 'Niveau 1', 'detail': 'papa, moto, vélo…', 'books': 1, 'tone': 'mint', 'level': 1},
     'mots-2': {'title': 'Niveau 2', 'detail': 'chat, poire, bateau…', 'books': 2, 'tone': 'sky', 'level': 2},
-    'mots-3': {'title': 'Niveau 3', 'detail': 'mouton, lapin, éléphant…', 'books': 3, 'tone': 'lavender', 'level': 3},
+    'mots-3': {'title': 'Niveau 3', 'detail': 'mouton, lapin, dauphin…', 'books': 3, 'tone': 'lavender', 'level': 3},
     'cachee': {'title': 'La lettre cachée', 'detail': 'l_ne, mo_o, to_ate…', 'glyph': 'a_c', 'tone': 'rose',
                'note': 'Il manque une lettre : on retrouve laquelle. Au début le mot est écrit en entier pour aider.'},
 }

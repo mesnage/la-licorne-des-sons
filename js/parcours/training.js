@@ -383,6 +383,9 @@ export function buildTraining(data, listId, { seed = 1, seen = {}, reached = Inf
   const ranked = shuffle(list.items, R).sort((a, b) => {
     const ra = readable(a, reached), rb = readable(b, reached);
     if (ra !== rb) return rb - ra;
+    // A child may replay a level for weeks at the same mission. Rotate the
+    // listening top-ups too, using reading order to break ties within each cycle.
+    if (!ra && list.kind === 'word') return times(a) - times(b) || (a.day ?? 0) - (b.day ?? 0);
     return ra ? times(a) - times(b) : (a.day ?? 0) - (b.day ?? 0) || times(a) - times(b);
   });
   // a letter at most twice (a few readable consonants still fill a round); twenty questions on three readable nasal

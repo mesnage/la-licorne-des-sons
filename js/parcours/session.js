@@ -350,8 +350,15 @@ function oralSteps(oral, b, R) {
     const c = oral.items.find(x => !x.same);
     if (c && oral.items.every(x => !x.same)) steps.splice(Math.floor(R() * (steps.length + 1)), 0, { ...base, prompt: 'f2_paire', pair: [c.pair[0], c.pair[0]], item: c, options: same, answer: 'pareil' });
   } else if (oral.kind === 'phrase') {
-    oral.items.forEach(it => {
-      const opts = [...new Set([it.n - 1, it.n, it.n + 1].filter(n => n >= 1 && n <= 6))];
+    // Draw lengths before sentences so a large set of three-word phrases
+    // doesn't make three an easy guess on every turn.
+    const sizes = oral.pool && shuffle([...new Set(oral.pool.map(it => it.n))], R);
+    const items = sizes ? oral.items.map((_, i) => {
+      const pool = oral.pool.filter(it => it.n === sizes[i % sizes.length]);
+      return pool[Math.floor(R() * pool.length)];
+    }) : oral.items;
+    items.forEach(it => {
+      const opts = oral.pool && it.n <= 3 ? [1, 2, 3] : [...new Set([it.n - 1, it.n, it.n + 1].filter(n => n >= 1 && n <= 6))];
       steps.push({ ...base, prompt: 'f2_phrase', item: it, options: opts.map(n => ({ id: String(n), label: '●'.repeat(n), caption: String(n), audio: 'PI:num' + n })), answer: String(it.n) });
     });
   } else if (oral.kind === 'fusion') {

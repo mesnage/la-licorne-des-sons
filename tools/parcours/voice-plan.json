@@ -1,7 +1,7 @@
 {
  "note": "Clips to generate with tools/parcours/voice_build.py (Robin, ElevenLabs). Pending human listening.",
- "count": 3263,
- "characters": 126426,
+ "count": 3739,
+ "characters": 144265,
  "clips": [
   {
    "key": "PA:029",
@@ -3892,6 +3892,2850 @@
    "text": "Les mots de la page de la grenouille et du bœuf s'effacent un peu : tu les fais briller encore ?",
    "kind": "prompt",
    "day": 100
+  },
+  {
+   "key": "PFS:00dffdf6a3e6d2d213",
+   "text": "Le lièvre ouvre les yeux. La tortue est presque arrivée ! Vite, il court vers l’arbre.",
+   "kind": "fable",
+   "day": 9
+  },
+  {
+   "key": "PFS:00f2b21d11c826da8c",
+   "text": "Elle peut devenir plus grosse que le bœuf",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:00f59e7ef674b7f99e",
+   "text": "Il veut dormir",
+   "kind": "fable",
+   "day": 51
+  },
+  {
+   "key": "PFS:016357d60eb6cc2954",
+   "text": "Près de sa niche",
+   "kind": "fable",
+   "day": 28
+  },
+  {
+   "key": "PFS:0306f7a8679a6b2297",
+   "text": "La cigogne rentre le ventre vide. Elle regarde son long bec, puis un vase au col étroit. Une idée lui vient.",
+   "kind": "fable",
+   "day": 84
+  },
+  {
+   "key": "PFS:034921157e90fa56e4",
+   "text": "Merci !",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:0361874aca3b723189",
+   "text": "Où la fourmi range-t-elle ses graines ?",
+   "kind": "fable",
+   "day": 14
+  },
+  {
+   "key": "PFS:037e72a9f786762ddd",
+   "text": "La grenouille est encore petite",
+   "kind": "fable",
+   "day": 94
+  },
+  {
+   "key": "PFS:03cb85e69089f0452a",
+   "text": "Où vont les deux rats ?",
+   "kind": "fable",
+   "day": 44
+  },
+  {
+   "key": "PFS:03e7eb6afcfbe08e6b",
+   "text": "La porte",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:04ab78b32df0c0ada9",
+   "text": "Bravo, tu as terminé cette histoire !",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:04e2c73face1464126",
+   "text": "La vigne",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:05b2a8c7fd3b13df25",
+   "text": "Sous la porte",
+   "kind": "fable",
+   "day": 45
+  },
+  {
+   "key": "PFS:06e625a2d34c588df0",
+   "text": "La grenouille prend une grande bouffée d’air. Son ventre s’arrondit comme un ballon. Elle espère devenir aussi grosse que le bœuf.",
+   "kind": "fable",
+   "day": 93
+  },
+  {
+   "key": "PFS:08c5802a376d199d16",
+   "text": "Le filet",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:08f0134efe56b4cb7f",
+   "text": "Où le loup cherche-t-il à manger ?",
+   "kind": "fable",
+   "day": 21
+  },
+  {
+   "key": "PFS:09caf42bb03114f176",
+   "text": "Le rat l’a libéré",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:0a45bb6a1373564b58",
+   "text": "Pourquoi la grenouille lève-t-elle les yeux ?",
+   "kind": "fable",
+   "day": 91
+  },
+  {
+   "key": "PFS:0a67e35ea266eb2ad8",
+   "text": "Le chat miaule.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:0b04e26d47acfdd310",
+   "text": "Un vase",
+   "kind": "fable",
+   "day": 84
+  },
+  {
+   "key": "PFS:0b43f9e781d4947139",
+   "text": "Bravo !",
+   "kind": "fable",
+   "day": 10
+  },
+  {
+   "key": "PFS:0babbb1a734161c73a",
+   "text": "Il est fatigué",
+   "kind": "fable",
+   "day": 56
+  },
+  {
+   "key": "PFS:0bef719cbfce949900",
+   "text": "Que fait le rat en entendant le cri du lion ?",
+   "kind": "fable",
+   "day": 37
+  },
+  {
+   "key": "PFS:0bfa3ade0e50dd01fa",
+   "text": "Des graines",
+   "kind": "fable",
+   "day": 15
+  },
+  {
+   "key": "PFS:0c43f714cf9c3bc88c",
+   "text": "Du fromage",
+   "kind": "fable",
+   "day": 71
+  },
+  {
+   "key": "PFS:0c74632e10289f49f8",
+   "text": "Le lièvre traverse le pré en trois bonds. La tortue avance tout doucement.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:0c89442a20f4eac057",
+   "text": "La niche",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:0d6094842b182f1b13",
+   "text": "Le lion tire de toutes ses forces. Les cordes tiennent bon. Alors le lion pousse un grand cri.",
+   "kind": "fable",
+   "day": 36
+  },
+  {
+   "key": "PFS:0dfe76d3eaaa6b5ee1",
+   "text": "Que demande le renard au corbeau ?",
+   "kind": "fable",
+   "day": 76
+  },
+  {
+   "key": "PFS:0e236016a0fab9b93d",
+   "text": "Il accourt",
+   "kind": "fable",
+   "day": 37
+  },
+  {
+   "key": "PFS:10302a67b80a082fa7",
+   "text": "Une cuillère",
+   "kind": "fable",
+   "day": 84
+  },
+  {
+   "key": "PFS:10bc1a0f4d301ffb11",
+   "text": "Comment le roseau a-t-il résisté au vent ?",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:11ba308edbdae1a231",
+   "text": "La tempête éclate. Le roseau se courbe si bas que le bout de sa tige touche presque la rivière.",
+   "kind": "fable",
+   "day": 67
+  },
+  {
+   "key": "PFS:13fdafdd59f6e48519",
+   "text": "« Viens chanter ! » dit la cigale. La fourmi répond qu’elle prépare son repas pour l’hiver.",
+   "kind": "fable",
+   "day": 13
+  },
+  {
+   "key": "PFS:141a200431437f3f02",
+   "text": "Pourquoi la grenouille veut-elle se dégonfler ?",
+   "kind": "fable",
+   "day": 97
+  },
+  {
+   "key": "PFS:155bcb37099d7e45f9",
+   "text": "Le rat des champs",
+   "kind": "fable",
+   "day": 41
+  },
+  {
+   "key": "PFS:159d6a6558e377547b",
+   "text": "Le bec",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:160913139a1a5f7c69",
+   "text": "Qu’est-ce qui frotte sur le cou du chien ?",
+   "kind": "fable",
+   "day": 26
+  },
+  {
+   "key": "PFS:1615b187809cff91d5",
+   "text": "Pourquoi la grenouille reprend-elle de l’air ?",
+   "kind": "fable",
+   "day": 95
+  },
+  {
+   "key": "PFS:1706b81201f8969f7b",
+   "text": "Où le chien doit-il rester le soir ?",
+   "kind": "fable",
+   "day": 28
+  },
+  {
+   "key": "PFS:17d23e6e8a52bcad62",
+   "text": "Il a plié sans casser",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:1b8ef2cfc9020aedb8",
+   "text": "Le loup court.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:1bd536b4f5eb812dd3",
+   "text": "Avec une paille",
+   "kind": "fable",
+   "day": 86
+  },
+  {
+   "key": "PFS:1be267abb192b130e8",
+   "text": "Elle veut se dégonfler",
+   "kind": "fable",
+   "day": 95
+  },
+  {
+   "key": "PFS:1becae7a2515577ca9",
+   "text": "De le laisser partir",
+   "kind": "fable",
+   "day": 32
+  },
+  {
+   "key": "PFS:1c430369b9ef93bdc6",
+   "text": "Le renard saute plusieurs fois. À bout de souffle, il s’assoit sous la vigne. Les raisins pendent toujours au-dessus de lui.",
+   "kind": "fable",
+   "day": 56
+  },
+  {
+   "key": "PFS:1c7bed14114657a365",
+   "text": "Les deux rats se glissent sous une porte. Dans la grande salle, ils découvrent une table pleine de bonnes choses.",
+   "kind": "fable",
+   "day": 45
+  },
+  {
+   "key": "PFS:1cba8aed9cba2a31da",
+   "text": "Le bœuf est sous l’eau",
+   "kind": "fable",
+   "day": 91
+  },
+  {
+   "key": "PFS:1cdd245d97fc1855bb",
+   "text": "De s’envoler",
+   "kind": "fable",
+   "day": 76
+  },
+  {
+   "key": "PFS:1da09c562b89870148",
+   "text": "Elle chantait",
+   "kind": "fable",
+   "day": 19
+  },
+  {
+   "key": "PFS:1e319c5fc26408f1c8",
+   "text": "Bravo, ta pierre est verte !",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:1e7aa10d64acb38c24",
+   "text": "Le ventre vide",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:1f1b31c00c74462a0d",
+   "text": "Que fait le roseau quand le vent souffle ?",
+   "kind": "fable",
+   "day": 63
+  },
+  {
+   "key": "PFS:1fcd6e7e8a0b16c153",
+   "text": "La tortue marche.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:20781c60a8cbd0b050",
+   "text": "La grenouille regarde le gros ventre du bœuf. Le sien est bien plus petit. Alors elle aspire encore un peu d’air.",
+   "kind": "fable",
+   "day": 95
+  },
+  {
+   "key": "PFS:21462c3253195f83fe",
+   "text": "Pourquoi le renard tend-il le cou ?",
+   "kind": "fable",
+   "day": 53
+  },
+  {
+   "key": "PFS:21705cd49c5ed7d40e",
+   "text": "Il les a goûtés et détestés",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:221953c91dfc88e230",
+   "text": "Que fait le lièvre dans l’herbe ?",
+   "kind": "fable",
+   "day": 7
+  },
+  {
+   "key": "PFS:222649457aa552591d",
+   "text": "Le renard veut faire une farce à la cigogne. Il verse la soupe dans deux assiettes toutes plates.",
+   "kind": "fable",
+   "day": 82
+  },
+  {
+   "key": "PFS:22493d56daa8bf4832",
+   "text": "Le lièvre",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:22c16a6fc2f5dd789b",
+   "text": "Paillette saute.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:23a6a46a38913380e8",
+   "text": "Ils sont tombés dans l’eau",
+   "kind": "fable",
+   "day": 57
+  },
+  {
+   "key": "PFS:23ce51fcf65986e94a",
+   "text": "Où le rat grimpe-t-il ?",
+   "kind": "fable",
+   "day": 31
+  },
+  {
+   "key": "PFS:24a54af839028f2d5c",
+   "text": "Dans sa maison",
+   "kind": "fable",
+   "day": 14
+  },
+  {
+   "key": "PFS:24b3bae4b9773d6b13",
+   "text": "La tortue lève la tête. « Et si on faisait la course ? » Le lièvre accepte.",
+   "kind": "fable",
+   "day": 3
+  },
+  {
+   "key": "PFS:261d54fe07aa1d8ac3",
+   "text": "Une graine",
+   "kind": "fable",
+   "day": 12
+  },
+  {
+   "key": "PFS:27d6c27fa11d159d9e",
+   "text": "Le renard recule de trois pas. Il prend son élan, court et bondit. Son museau frôle une feuille.",
+   "kind": "fable",
+   "day": 55
+  },
+  {
+   "key": "PFS:27fb4be82a53a541ef",
+   "text": "Son collier",
+   "kind": "fable",
+   "day": 26
+  },
+  {
+   "key": "PFS:282ae4c9321380835b",
+   "text": "Oui, toute la grappe",
+   "kind": "fable",
+   "day": 58
+  },
+  {
+   "key": "PFS:283af519ca8b6de49a",
+   "text": "Le Renard et la Cigogne",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:2950f5c6835a22d2d2",
+   "text": "Que promet le rat ?",
+   "kind": "fable",
+   "day": 33
+  },
+  {
+   "key": "PFS:296ea6e33e70c93300",
+   "text": "Le renard lèche son assiette. La cigogne essaie de boire, mais son long bec tape contre le fond. Toc, toc !",
+   "kind": "fable",
+   "day": 83
+  },
+  {
+   "key": "PFS:29c613de5fef4f3dd6",
+   "text": "Chez elle",
+   "kind": "fable",
+   "day": 18
+  },
+  {
+   "key": "PFS:2a826ca59412512b03",
+   "text": "Que fait la fourmi ?",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:2a914baa07fabcdda7",
+   "text": "Il est triste",
+   "kind": "fable",
+   "day": 74
+  },
+  {
+   "key": "PFS:2abcc9b31de2f3e600",
+   "text": "Les deux rats quittent le pré. Ils suivent un chemin qui les mène à la ville.",
+   "kind": "fable",
+   "day": 44
+  },
+  {
+   "key": "PFS:2b2d3325639c888928",
+   "text": "Dans quoi le renard sert-il la soupe ?",
+   "kind": "fable",
+   "day": 82
+  },
+  {
+   "key": "PFS:2b6f06fe51e12ffe3a",
+   "text": "Le petit rat dort.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:2bccc4735d1e5c32e7",
+   "text": "Pourquoi les branches tremblent-elles ?",
+   "kind": "fable",
+   "day": 66
+  },
+  {
+   "key": "PFS:2c0ce9d0417096a40d",
+   "text": "Pourquoi le renard s’arrête-t-il ?",
+   "kind": "fable",
+   "day": 51
+  },
+  {
+   "key": "PFS:2c2a6fbaf5c7dd2777",
+   "text": "« Merci de m’avoir libéré ! » dit le lion. Le rat sourit. Il a tenu sa promesse.",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:2d8437d1cbc315fc15",
+   "text": "La branche casse",
+   "kind": "fable",
+   "day": 78
+  },
+  {
+   "key": "PFS:2db0a297c137605908",
+   "text": "Le fromage",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:2e036998b0be510454",
+   "text": "Il sent le fromage",
+   "kind": "fable",
+   "day": 72
+  },
+  {
+   "key": "PFS:2e09147f457ffd1d80",
+   "text": "Un arbre",
+   "kind": "fable",
+   "day": 10
+  },
+  {
+   "key": "PFS:2e31024ad78cc34d57",
+   "text": "Il veut se coucher",
+   "kind": "fable",
+   "day": 94
+  },
+  {
+   "key": "PFS:2f5a9f1bf311ea80a0",
+   "text": "Chaud",
+   "kind": "fable",
+   "day": 16
+  },
+  {
+   "key": "PFS:305b31923b6b5db2dc",
+   "text": "Qui propose de goûter du fromage ?",
+   "kind": "fable",
+   "day": 43
+  },
+  {
+   "key": "PFS:30718e7c784533bd82",
+   "text": "Boum ! La porte claque. Les deux rats sursautent. Ils lâchent le fromage et courent se cacher sous un meuble.",
+   "kind": "fable",
+   "day": 47
+  },
+  {
+   "key": "PFS:30aba53dbf41aa83bb",
+   "text": "Elle partage ses graines",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:31364e2c9f69802303",
+   "text": "De quoi le renard se souvient-il ?",
+   "kind": "fable",
+   "day": 88
+  },
+  {
+   "key": "PFS:313d739c250036691c",
+   "text": "Avoir une gamelle pleine",
+   "kind": "fable",
+   "day": 29
+  },
+  {
+   "key": "PFS:31e0d2b210b921d47e",
+   "text": "Il se cache",
+   "kind": "fable",
+   "day": 37
+  },
+  {
+   "key": "PFS:31e8d6e500a9b771ac",
+   "text": "Le tronc",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:31ee44cda6271d6036",
+   "text": "Le vase est vide",
+   "kind": "fable",
+   "day": 87
+  },
+  {
+   "key": "PFS:32befcf53df2866a0c",
+   "text": "Que veut faire le renard la prochaine fois ?",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:3308b1d44af3ec71b3",
+   "text": "Lili rit.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:33352ba139e96c0069",
+   "text": "On révise ensemble ?",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:3382e3d6d2ae9981a2",
+   "text": "Il croque",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:338469bfa5e8b81b51",
+   "text": "Le vent se calme. Le roseau se redresse, tout entier. Il a plié sans casser. Le chêne reste couché près de lui.",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:33e2509aa7f5f7c1ec",
+   "text": "Il peut manger tranquillement",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:34141290592623aa72",
+   "text": "Il le cache",
+   "kind": "fable",
+   "day": 46
+  },
+  {
+   "key": "PFS:3419af5391c30adf22",
+   "text": "Il se prépare à chanter",
+   "kind": "fable",
+   "day": 77
+  },
+  {
+   "key": "PFS:34f2c4889694267f59",
+   "text": "Du pain",
+   "kind": "fable",
+   "day": 71
+  },
+  {
+   "key": "PFS:350d266e93da35d02c",
+   "text": "Le rat des champs habite dans un pré. Un matin, le rat de ville vient lui rendre visite.",
+   "kind": "fable",
+   "day": 41
+  },
+  {
+   "key": "PFS:355a3c874ab40e8ffa",
+   "text": "La cigale a-t-elle froid ou chaud ?",
+   "kind": "fable",
+   "day": 16
+  },
+  {
+   "key": "PFS:36a6d479edec5578e0",
+   "text": "Sur la table, le rat des champs renifle un gros morceau de fromage. Il en prend une petite bouchée.",
+   "kind": "fable",
+   "day": 46
+  },
+  {
+   "key": "PFS:37a0efd64375a28296",
+   "text": "Le renard mange.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:37cc813499f3b6ecce",
+   "text": "La cigale a faim. Elle cherche des graines sous la neige. Elle n’en trouve aucune.",
+   "kind": "fable",
+   "day": 17
+  },
+  {
+   "key": "PFS:37f72ff8cf773da0cf",
+   "text": "La grenouille retrouve sa petite taille. Elle bondit sur une feuille qui flotte sur l’eau. « Trop petite pour moi ! » dit le bœuf.",
+   "kind": "fable",
+   "day": 99
+  },
+  {
+   "key": "PFS:382f232e0e48f8f0bf",
+   "text": "Le renard baisse les oreilles. « Je t’ai fait la même farce avec mes assiettes plates », dit-il. Il a honte.",
+   "kind": "fable",
+   "day": 89
+  },
+  {
+   "key": "PFS:3837969d1de4b588a0",
+   "text": "Par où passent les deux rats ?",
+   "kind": "fable",
+   "day": 45
+  },
+  {
+   "key": "PFS:3979f88b300321fb95",
+   "text": "Le lièvre rit en regardant la tortue. « À cette vitesse, tu arriveras demain ! »",
+   "kind": "fable",
+   "day": 2
+  },
+  {
+   "key": "PFS:3a9c4f90778dfc5c76",
+   "text": "Il regarde encore la grappe",
+   "kind": "fable",
+   "day": 59
+  },
+  {
+   "key": "PFS:3aaa715762dc39f064",
+   "text": "Il est trop petit",
+   "kind": "fable",
+   "day": 99
+  },
+  {
+   "key": "PFS:3ad06c09f13c3db896",
+   "text": "Des feuilles",
+   "kind": "fable",
+   "day": 15
+  },
+  {
+   "key": "PFS:3bb2f65a98811f8173",
+   "text": "À son tour, la cigogne invite le renard à dîner. Il sent la soupe chaude et se lèche déjà les babines.",
+   "kind": "fable",
+   "day": 85
+  },
+  {
+   "key": "PFS:3c06a284cd90417464",
+   "text": "Le Rat de ville et le Rat des champs",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:3c6c96db010c2f74f8",
+   "text": "« Bonjour, beau corbeau ! Quelles plumes magnifiques ! » dit le renard. Le corbeau se redresse, tout fier de ce compliment.",
+   "kind": "fable",
+   "day": 74
+  },
+  {
+   "key": "PFS:3ca6983c510aba02ac",
+   "text": "La gamelle",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:3cdb25836322f9d55c",
+   "text": "Que faisait la cigale en été ?",
+   "kind": "fable",
+   "day": 19
+  },
+  {
+   "key": "PFS:3d1b4080b1c22cdb07",
+   "text": "« Attention ! » dit le bœuf. La grenouille sent que son ventre tire de partout. Elle décide de laisser sortir l’air.",
+   "kind": "fable",
+   "day": 97
+  },
+  {
+   "key": "PFS:3d3adde807e3a46a01",
+   "text": "Un buisson",
+   "kind": "fable",
+   "day": 35
+  },
+  {
+   "key": "PFS:3de15de928af6a182d",
+   "text": "Que porte la fourmi ?",
+   "kind": "fable",
+   "day": 12
+  },
+  {
+   "key": "PFS:3fb9e4811fde933755",
+   "text": "Que fait le roseau après avoir plié ?",
+   "kind": "fable",
+   "day": 65
+  },
+  {
+   "key": "PFS:408b8e02b6d7089980",
+   "text": "Le Chêne et le Roseau",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:40a4a3f76f5efe2fc0",
+   "text": "Le rat entend le cri du lion. Il accourt et trouve son grand ami prisonnier du filet.",
+   "kind": "fable",
+   "day": 37
+  },
+  {
+   "key": "PFS:40aedfec1c88ed3c49",
+   "text": "La branche est trop haute",
+   "kind": "fable",
+   "day": 73
+  },
+  {
+   "key": "PFS:41063eb583ac67c5ad",
+   "text": "Le silence revient. Le rat de ville remonte sur la table. Le rat des champs reste caché, le cœur tout agité.",
+   "kind": "fable",
+   "day": 48
+  },
+  {
+   "key": "PFS:419c423b3c89a1ee6e",
+   "text": "« Suis-je aussi grosse que toi ? » demande la grenouille. Le bœuf baisse la tête pour la voir. « Pas encore ! »",
+   "kind": "fable",
+   "day": 94
+  },
+  {
+   "key": "PFS:41f21f37244a3a8f53",
+   "text": "Il sort du filet",
+   "kind": "fable",
+   "day": 39
+  },
+  {
+   "key": "PFS:43b1c544f1e6f436a9",
+   "text": "La cigale chante.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:45556038a6f61f70cb",
+   "text": "Il a fait la même farce",
+   "kind": "fable",
+   "day": 89
+  },
+  {
+   "key": "PFS:45b1e7139279b14552",
+   "text": "Pourquoi le renard n’arrive-t-il pas à manger les raisins ?",
+   "kind": "fable",
+   "day": 57
+  },
+  {
+   "key": "PFS:469e4763b9e3922606",
+   "text": "Une noix",
+   "kind": "fable",
+   "day": 42
+  },
+  {
+   "key": "PFS:46c1e3f9e6cf4c8a6f",
+   "text": "Le lapin saute.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:46d2f572343d00fd8c",
+   "text": "« Viens près de moi », dit le chêne au roseau. « Mes grandes branches te protégeront du vent. »",
+   "kind": "fable",
+   "day": 64
+  },
+  {
+   "key": "PFS:46e30bf37507bffad0",
+   "text": "Il se casse",
+   "kind": "fable",
+   "day": 65
+  },
+  {
+   "key": "PFS:48bc66695c2981d1b4",
+   "text": "Comment la cigogne atteint-elle la soupe ?",
+   "kind": "fable",
+   "day": 86
+  },
+  {
+   "key": "PFS:496f78b3f1fa94907a",
+   "text": "Au bord du chemin, le loup rencontre un chien bien rond. Son poil brille au soleil.",
+   "kind": "fable",
+   "day": 22
+  },
+  {
+   "key": "PFS:4aaff24f9666204e2d",
+   "text": "Pourquoi le renard ne peut-il pas prendre le fromage ?",
+   "kind": "fable",
+   "day": 73
+  },
+  {
+   "key": "PFS:4ac35f5fa13e1801ba",
+   "text": "Elle va préparer un gâteau",
+   "kind": "fable",
+   "day": 81
+  },
+  {
+   "key": "PFS:4acfb9f11a38bd59e0",
+   "text": "Le rat lui a apporté à manger",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:4bddde03eae94a94c6",
+   "text": "Pourquoi le renard repart-il sans raisins ?",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:4c6216c8cdaee1d874",
+   "text": "Pourquoi le chêne tombe-t-il ?",
+   "kind": "fable",
+   "day": 69
+  },
+  {
+   "key": "PFS:4cd485a28aa7f31cd7",
+   "text": "Pourquoi le renard s’assoit-il ?",
+   "kind": "fable",
+   "day": 56
+  },
+  {
+   "key": "PFS:4d3b09ce87b3f89175",
+   "text": "La grenouille",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:4d93adb8788720911e",
+   "text": "« Viens avec moi ! » propose le chien. Le loup se met en route à côté de lui.",
+   "kind": "fable",
+   "day": 24
+  },
+  {
+   "key": "PFS:4dbe8755b90e65b47c",
+   "text": "Avec quoi le rat coupe-t-il les cordes ?",
+   "kind": "fable",
+   "day": 38
+  },
+  {
+   "key": "PFS:4e0c63e265d89591fb",
+   "text": "Au pied d’une fleur, la fourmi trouve une graine. Elle la porte sur son dos.",
+   "kind": "fable",
+   "day": 12
+  },
+  {
+   "key": "PFS:4e4636a7c8ecb33642",
+   "text": "Qui a le ventre bien rond ?",
+   "kind": "fable",
+   "day": 22
+  },
+  {
+   "key": "PFS:4f3682c35b0cfe5e89",
+   "text": "« J’ai le temps », pense le lièvre. Il se couche dans l’herbe et s’endort.",
+   "kind": "fable",
+   "day": 7
+  },
+  {
+   "key": "PFS:4fbdae84bca3efabe2",
+   "text": "Pourquoi le renard ne peut-il pas boire ?",
+   "kind": "fable",
+   "day": 87
+  },
+  {
+   "key": "PFS:5032930aa7458ab5ad",
+   "text": "La grenouille saute de feuille en feuille. « Comme c’est bon d’être petite ! » Le bœuf la regarde faire et lui sourit.",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:505c5589f0852d4175",
+   "text": "Le Lion et le Rat",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:520d85415e0f871861",
+   "text": "Le Loup et le Chien",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:5330d9f4d2a7f18e4d",
+   "text": "Il file",
+   "kind": "fable",
+   "day": 10
+  },
+  {
+   "key": "PFS:534b7580d290e34da5",
+   "text": "Il se penche",
+   "kind": "fable",
+   "day": 63
+  },
+  {
+   "key": "PFS:538c404a045bf688c9",
+   "text": "Il a froid",
+   "kind": "fable",
+   "day": 77
+  },
+  {
+   "key": "PFS:53d4b91e6b2f970d32",
+   "text": "Elle a trop sommeil",
+   "kind": "fable",
+   "day": 96
+  },
+  {
+   "key": "PFS:55333ee0b127304028",
+   "text": "Qu’offre le rat des champs ?",
+   "kind": "fable",
+   "day": 42
+  },
+  {
+   "key": "PFS:5697bd5d37a62a79b9",
+   "text": "Une petite grenouille saute au bord de la mare. Dans le pré, un énorme bœuf broute tranquillement. La grenouille lève les yeux.",
+   "kind": "fable",
+   "day": 91
+  },
+  {
+   "key": "PFS:56baeb5d7a5cb7619e",
+   "text": "Libre !",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:56d046f31e8a1264ee",
+   "text": "Le lièvre se retourne. La tortue est loin derrière. Elle avance toujours, pas à pas.",
+   "kind": "fable",
+   "day": 6
+  },
+  {
+   "key": "PFS:575eb2228dc75bb271",
+   "text": "Lola marche vite.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:5768d113015fbe119d",
+   "text": "Au-dessus du renard",
+   "kind": "fable",
+   "day": 52
+  },
+  {
+   "key": "PFS:57941f13b3b1499a8f",
+   "text": "Il cherche à boire",
+   "kind": "fable",
+   "day": 67
+  },
+  {
+   "key": "PFS:57c0f6158d90064adc",
+   "text": "Pour apprendre la chanson",
+   "kind": "fable",
+   "day": 79
+  },
+  {
+   "key": "PFS:57fb5a50595e55bb57",
+   "text": "Pourquoi le renard voulait-il entendre le corbeau chanter ?",
+   "kind": "fable",
+   "day": 79
+  },
+  {
+   "key": "PFS:582ee346a533cc9fc4",
+   "text": "Une branche",
+   "kind": "fable",
+   "day": 26
+  },
+  {
+   "key": "PFS:587c4227b777f36500",
+   "text": "La Grenouille qui veut se faire aussi grosse que le Bœuf",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:59f3a57fda83d2a88b",
+   "text": "Quel objet donne une idée à la cigogne ?",
+   "kind": "fable",
+   "day": 84
+  },
+  {
+   "key": "PFS:5b68d118f4b5b7a236",
+   "text": "Son ventre lui fait mal",
+   "kind": "fable",
+   "day": 97
+  },
+  {
+   "key": "PFS:5be87fb7fada2039cf",
+   "text": "Que touche le renard cette fois ?",
+   "kind": "fable",
+   "day": 55
+  },
+  {
+   "key": "PFS:5bf223f25d6c91db7b",
+   "text": "Le renard regarde la grappe. Il voudrait manger les raisins, mais il n’arrive pas à sauter assez haut. Il fronce le nez.",
+   "kind": "fable",
+   "day": 57
+  },
+  {
+   "key": "PFS:5c4c6a4a3618804c17",
+   "text": "Que fait le rat des champs après avoir senti le fromage ?",
+   "kind": "fable",
+   "day": 46
+  },
+  {
+   "key": "PFS:5c8b76caa3f84ba4a2",
+   "text": "La cigogne",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:5e08bcb1f29d6bde30",
+   "text": "La grenouille a tellement gonflé son ventre que ses pattes ne touchent plus le sol. Impossible de sauter !",
+   "kind": "fable",
+   "day": 96
+  },
+  {
+   "key": "PFS:5e7266eab7e04dc826",
+   "text": "Il chante",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:5ead3cc784baa50b25",
+   "text": "« Partez ! » Le lièvre bondit. La tortue fait un petit pas, puis un autre.",
+   "kind": "fable",
+   "day": 5
+  },
+  {
+   "key": "PFS:5fbc36bfae7044e124",
+   "text": "L’air qui s’est échappé",
+   "kind": "fable",
+   "day": 98
+  },
+  {
+   "key": "PFS:60e2b990e49e139075",
+   "text": "À toi de jouer !",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:60f37684d2b1a9b602",
+   "text": "Elle saute",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:625024faf6fd98026e",
+   "text": "Qu’a attrapé le renard en sautant ?",
+   "kind": "fable",
+   "day": 54
+  },
+  {
+   "key": "PFS:62e20b039b665849a1",
+   "text": "Le grand arbre",
+   "kind": "fable",
+   "day": 4
+  },
+  {
+   "key": "PFS:636b5c62e84a917805",
+   "text": "Attention !",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:63f19e32ceab811a09",
+   "text": "Le chêne",
+   "kind": "fable",
+   "day": 61
+  },
+  {
+   "key": "PFS:6493cfa1aeb9de6fe2",
+   "text": "Trop haut !",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:64bc41874ed8751104",
+   "text": "La neige",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:64e7438af42cc92b89",
+   "text": "Le soleil brille.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:65d3ff9b2e17041b40",
+   "text": "Un petit vent souffle sur la rivière. Le roseau se penche au ras de l’eau. Le chêne reste bien droit.",
+   "kind": "fable",
+   "day": 63
+  },
+  {
+   "key": "PFS:660e3b7a0b2eb060a4",
+   "text": "Nina chante.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:66b5fd84de975ae983",
+   "text": "Le lion dort.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:66b74f14f798c10064",
+   "text": "Il a fini son repas",
+   "kind": "fable",
+   "day": 56
+  },
+  {
+   "key": "PFS:66c2b320c194109102",
+   "text": "Une assiette",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:66c2bdcb2b964c8a3d",
+   "text": "La tortue montre un grand arbre. « Le premier qui touche cet arbre a gagné ! »",
+   "kind": "fable",
+   "day": 4
+  },
+  {
+   "key": "PFS:671d9b5533788e049a",
+   "text": "Il suit le chien",
+   "kind": "fable",
+   "day": 24
+  },
+  {
+   "key": "PFS:69740a65971091ab02",
+   "text": "Une gamelle pleine",
+   "kind": "fable",
+   "day": 23
+  },
+  {
+   "key": "PFS:69f5935c1e82ac8e8c",
+   "text": "Pourquoi la cigogne est-elle contente ?",
+   "kind": "fable",
+   "day": 81
+  },
+  {
+   "key": "PFS:6a14971314ca37c41a",
+   "text": "La cigale chante encore. Le vent se lève et les feuilles jaunes tombent autour d’elle.",
+   "kind": "fable",
+   "day": 15
+  },
+  {
+   "key": "PFS:6ab2c2cfd808f9c579",
+   "text": "Le chien",
+   "kind": "fable",
+   "day": 22
+  },
+  {
+   "key": "PFS:6ac6c7bc8545c31872",
+   "text": "Lulu joue.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:6bff0c32d5a88f2485",
+   "text": "De réveiller le lion",
+   "kind": "fable",
+   "day": 33
+  },
+  {
+   "key": "PFS:6c3ff9a3003e0248c3",
+   "text": "Qui prépare son repas pour l’hiver ?",
+   "kind": "fable",
+   "day": 13
+  },
+  {
+   "key": "PFS:6c94747ae254a8e1cb",
+   "text": "Que trouve le chien chaque soir ?",
+   "kind": "fable",
+   "day": 23
+  },
+  {
+   "key": "PFS:6cc7d602683cc4e214",
+   "text": "Le soleil revient",
+   "kind": "fable",
+   "day": 66
+  },
+  {
+   "key": "PFS:6cda2cb1f5c19133a3",
+   "text": "Il a rapporté du fromage",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:6d83d66c8bec8d789b",
+   "text": "Sur le dos du lion",
+   "kind": "fable",
+   "day": 31
+  },
+  {
+   "key": "PFS:6dddf5dc06ff080c3b",
+   "text": "La Cigale et la Fourmi",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:6df0bd0194a1dddab7",
+   "text": "Le lion dort au soleil. Un petit rat lui grimpe sur le dos et lui chatouille les oreilles.",
+   "kind": "fable",
+   "day": 31
+  },
+  {
+   "key": "PFS:6f22dc10e1b5e713da",
+   "text": "Le fromage est caché",
+   "kind": "fable",
+   "day": 73
+  },
+  {
+   "key": "PFS:6f449a1c3b6e3d5d93",
+   "text": "Le bœuf",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:6feb2d85e42f31c330",
+   "text": "La fourmi",
+   "kind": "fable",
+   "day": 11
+  },
+  {
+   "key": "PFS:70d205a8e476992aa3",
+   "text": "Au bord de la mer",
+   "kind": "fable",
+   "day": 44
+  },
+  {
+   "key": "PFS:7266a72a35aceb9ed5",
+   "text": "Pourquoi le rat des champs est-il content de rentrer ?",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:72748db89df51aad6c",
+   "text": "Le renard s’éloigne de la vigne. « Je n’en veux plus ! » Pourtant, il jette encore un regard vers les raisins.",
+   "kind": "fable",
+   "day": 59
+  },
+  {
+   "key": "PFS:72c2ed5e898d1b4c55",
+   "text": "La soupe",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:7312fe042154364a9b",
+   "text": "Elle peut sauter de feuille en feuille",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:7343b7c42610dbf324",
+   "text": "Froid",
+   "kind": "fable",
+   "day": 16
+  },
+  {
+   "key": "PFS:739e14ea20d23a4aa7",
+   "text": "La pluie tombe.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:73eada17443b72f699",
+   "text": "D’aider le lion",
+   "kind": "fable",
+   "day": 33
+  },
+  {
+   "key": "PFS:73fe3048ca3cd5e0aa",
+   "text": "Courir librement",
+   "kind": "fable",
+   "day": 29
+  },
+  {
+   "key": "PFS:741c1c977b01d777e5",
+   "text": "Pourquoi la grenouille aime-t-elle sa petite taille ?",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:747eca84d1d90e2e2d",
+   "text": "Son museau est trop large",
+   "kind": "fable",
+   "day": 87
+  },
+  {
+   "key": "PFS:74a5fd4d37e7f59a24",
+   "text": "Ses racines sortent de terre",
+   "kind": "fable",
+   "day": 69
+  },
+  {
+   "key": "PFS:74ea71a66f55fc9bcd",
+   "text": "Momo mime.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:757bf118873e22026b",
+   "text": "Sur un arbre",
+   "kind": "fable",
+   "day": 31
+  },
+  {
+   "key": "PFS:77fddac686de902733",
+   "text": "Le lion",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:790f9578806b07da41",
+   "text": "Que souhaite la grenouille ?",
+   "kind": "fable",
+   "day": 92
+  },
+  {
+   "key": "PFS:7a0dc115196760ca32",
+   "text": "Le fromage est trop chaud",
+   "kind": "fable",
+   "day": 47
+  },
+  {
+   "key": "PFS:7a55199301a4772597",
+   "text": "Pour devenir plus grosse",
+   "kind": "fable",
+   "day": 93
+  },
+  {
+   "key": "PFS:7b71536bea49c05160",
+   "text": "« Regarde mon gros tronc ! » dit le chêne. « Même quand le vent souffle, je ne bouge pas. » Le roseau écoute.",
+   "kind": "fable",
+   "day": 62
+  },
+  {
+   "key": "PFS:7b9f96355b7bd1ed1c",
+   "text": "Il crie",
+   "kind": "fable",
+   "day": 36
+  },
+  {
+   "key": "PFS:7bbf2828ec90bb5d51",
+   "text": "Une sieste",
+   "kind": "fable",
+   "day": 3
+  },
+  {
+   "key": "PFS:7be0ee651fa3b6bc6b",
+   "text": "La soupe est gelée",
+   "kind": "fable",
+   "day": 83
+  },
+  {
+   "key": "PFS:7c21a91647e66ca27f",
+   "text": "Le Lièvre et la Tortue",
+   "kind": "fable",
+   "day": 10
+  },
+  {
+   "key": "PFS:7c7a48ecf76c4da17f",
+   "text": "Le rat ouvre la bouche. Avec ses petites dents, il ronge une corde, puis une autre. Crac !",
+   "kind": "fable",
+   "day": 38
+  },
+  {
+   "key": "PFS:7ce0949d1c011af6d7",
+   "text": "Le vent souffle.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:7d1871c8cd3840f615",
+   "text": "Où le chien a-t-il perdu des poils ?",
+   "kind": "fable",
+   "day": 25
+  },
+  {
+   "key": "PFS:7dc59dc21075a5e25e",
+   "text": "Ils sont trop haut",
+   "kind": "fable",
+   "day": 57
+  },
+  {
+   "key": "PFS:7ec506182ae4843402",
+   "text": "Il a faim",
+   "kind": "fable",
+   "day": 51
+  },
+  {
+   "key": "PFS:807f849dbc4e0154d4",
+   "text": "Le raisin",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:811c71124c818f939e",
+   "text": "Il se cache sous le filet",
+   "kind": "fable",
+   "day": 39
+  },
+  {
+   "key": "PFS:8141082c8d2f702793",
+   "text": "Il s’échappe",
+   "kind": "fable",
+   "day": 34
+  },
+  {
+   "key": "PFS:8193b774f7232ef408",
+   "text": "Devenir encore plus petite",
+   "kind": "fable",
+   "day": 92
+  },
+  {
+   "key": "PFS:824754d323e4683ef3",
+   "text": "Il dort",
+   "kind": "fable",
+   "day": 7
+  },
+  {
+   "key": "PFS:825594276e1afbffb9",
+   "text": "Il est resté tout raide",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:845bed21598d856b06",
+   "text": "Non, aucun",
+   "kind": "fable",
+   "day": 58
+  },
+  {
+   "key": "PFS:84fb60e4f59a7c0877",
+   "text": "Il reste tout droit",
+   "kind": "fable",
+   "day": 63
+  },
+  {
+   "key": "PFS:857041978145a5d88e",
+   "text": "Qui a gagné la course ?",
+   "kind": "fable",
+   "day": 10
+  },
+  {
+   "key": "PFS:858ef94fed0a5e2c16",
+   "text": "Pourquoi le bœuf ne peut-il pas monter sur la feuille ?",
+   "kind": "fable",
+   "day": 99
+  },
+  {
+   "key": "PFS:86941a3fa40ad3cd72",
+   "text": "Une couverture",
+   "kind": "fable",
+   "day": 27
+  },
+  {
+   "key": "PFS:86e39c8497b329921e",
+   "text": "De le porter",
+   "kind": "fable",
+   "day": 32
+  },
+  {
+   "key": "PFS:875057fd6e94879d36",
+   "text": "« Chez moi, ma gamelle est pleine chaque soir », dit le chien. Le loup se lèche les babines.",
+   "kind": "fable",
+   "day": 23
+  },
+  {
+   "key": "PFS:89a3ecc0de4fe40520",
+   "text": "En ville",
+   "kind": "fable",
+   "day": 44
+  },
+  {
+   "key": "PFS:89b05732a46f064d28",
+   "text": "Le lion ouvre un œil et attrape le rat sous sa patte. « Laisse-moi partir ! » supplie le rat.",
+   "kind": "fable",
+   "day": 32
+  },
+  {
+   "key": "PFS:89d4f8f0ea4e797a30",
+   "text": "Le lion soulève sa grosse patte. Le petit rat s’échappe et disparaît dans les hautes herbes.",
+   "kind": "fable",
+   "day": 34
+  },
+  {
+   "key": "PFS:89de5074b1247a5159",
+   "text": "Il reste sur place",
+   "kind": "fable",
+   "day": 24
+  },
+  {
+   "key": "PFS:8a42b6aa795264a164",
+   "text": "Ses dents",
+   "kind": "fable",
+   "day": 38
+  },
+  {
+   "key": "PFS:8a495b60d66e05a368",
+   "text": "Que fait le loup après cette invitation ?",
+   "kind": "fable",
+   "day": 24
+  },
+  {
+   "key": "PFS:8a6acdbf2afa64db00",
+   "text": "Pour faire tomber le roseau",
+   "kind": "fable",
+   "day": 64
+  },
+  {
+   "key": "PFS:8a6cced3043e8621a1",
+   "text": "Partager le repas",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:8ae6bcef3c35c9e5bd",
+   "text": "Où se trouvent les raisins ?",
+   "kind": "fable",
+   "day": 52
+  },
+  {
+   "key": "PFS:8c4d9590a5632988a0",
+   "text": "De son gros tronc",
+   "kind": "fable",
+   "day": 62
+  },
+  {
+   "key": "PFS:8d18f7fe826b5bb1fe",
+   "text": "« C’est mon collier qui frotte », explique le chien. Il montre au loup la marque autour de son cou.",
+   "kind": "fable",
+   "day": 26
+  },
+  {
+   "key": "PFS:8ddd25b037593d21b1",
+   "text": "Le rat des champs pose deux noix sur une feuille. Il en offre une au rat de ville.",
+   "kind": "fable",
+   "day": 42
+  },
+  {
+   "key": "PFS:8df8296af25237d244",
+   "text": "Le renard court.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:8e13b1757c29de48ae",
+   "text": "Il est fier",
+   "kind": "fable",
+   "day": 74
+  },
+  {
+   "key": "PFS:8ed1bc7c20957d49b4",
+   "text": "Pourquoi la cigogne a-t-elle du mal à boire ?",
+   "kind": "fable",
+   "day": 83
+  },
+  {
+   "key": "PFS:8ef3259d65738676b8",
+   "text": "Pourquoi la grenouille gonfle-t-elle son ventre ?",
+   "kind": "fable",
+   "day": 93
+  },
+  {
+   "key": "PFS:8f263eede03ab5ab78",
+   "text": "Un corbeau se pose sur une branche. Il tient dans son bec un beau morceau de fromage. Quelle bonne odeur !",
+   "kind": "fable",
+   "day": 71
+  },
+  {
+   "key": "PFS:8f5ca002e6145696d7",
+   "text": "Que fait le lion quand la corde casse ?",
+   "kind": "fable",
+   "day": 39
+  },
+  {
+   "key": "PFS:907a4435f2d750b29b",
+   "text": "Le renard",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:90d4239811d0fe6b91",
+   "text": "« Encore du fromage ? » demande le rat de ville. « Je préfère manger en paix », répond le rat des champs.",
+   "kind": "fable",
+   "day": 49
+  },
+  {
+   "key": "PFS:912d9ec87ac59c0bd2",
+   "text": "Elle veut grossir davantage",
+   "kind": "fable",
+   "day": 97
+  },
+  {
+   "key": "PFS:91337c36df49169d91",
+   "text": "Pour atteindre les raisins",
+   "kind": "fable",
+   "day": 53
+  },
+  {
+   "key": "PFS:921263a770e0324315",
+   "text": "Les dents",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:92b5e61c101aca749c",
+   "text": "« Alors, danse maintenant ! » La fourmi ferme sa porte. La cigale repart sans une graine.",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:92cb7f02367f8c67a0",
+   "text": "Il vient de finir son repas",
+   "kind": "fable",
+   "day": 85
+  },
+  {
+   "key": "PFS:92e2799f9b8e48bed7",
+   "text": "La cigogne aussi avait eu faim",
+   "kind": "fable",
+   "day": 88
+  },
+  {
+   "key": "PFS:93700cb4a19649e360",
+   "text": "Pourquoi le renard a-t-il honte ?",
+   "kind": "fable",
+   "day": 89
+  },
+  {
+   "key": "PFS:9530130b506e1b4f31",
+   "text": "Le chien aboie.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:954f45b3be4f60f344",
+   "text": "Le rat marche.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:95ca9a10b9d1036d65",
+   "text": "Elle aime la soupe",
+   "kind": "fable",
+   "day": 81
+  },
+  {
+   "key": "PFS:9642cde7c422a1c93c",
+   "text": "C’est l’été. Au soleil, la cigale chante du matin jusqu’au soir.",
+   "kind": "fable",
+   "day": 11
+  },
+  {
+   "key": "PFS:96a9de6943137501dd",
+   "text": "Le vent devient plus fort",
+   "kind": "fable",
+   "day": 66
+  },
+  {
+   "key": "PFS:96c45ca49af7ca9ec2",
+   "text": "Qu’est-ce qui emprisonne le lion ?",
+   "kind": "fable",
+   "day": 35
+  },
+  {
+   "key": "PFS:9751c147acecf02118",
+   "text": "Il le goûte",
+   "kind": "fable",
+   "day": 46
+  },
+  {
+   "key": "PFS:9768ac3906cf62373e",
+   "text": "« Le soir, une chaîne me retient près de ma niche », dit le chien. Le loup s’arrête net.",
+   "kind": "fable",
+   "day": 27
+  },
+  {
+   "key": "PFS:97e144035e5c7bdbb1",
+   "text": "Au-dessus de son museau, le renard aperçoit une belle grappe de raisins. Les grains sont gros et bien ronds.",
+   "kind": "fable",
+   "day": 52
+  },
+  {
+   "key": "PFS:98026850d23ad2007b",
+   "text": "Manger au calme",
+   "kind": "fable",
+   "day": 49
+  },
+  {
+   "key": "PFS:981bd0b070b098565e",
+   "text": "Dans la forêt",
+   "kind": "fable",
+   "day": 21
+  },
+  {
+   "key": "PFS:98375ffde585e987d3",
+   "text": "Pourquoi le renard lève-t-il le museau ?",
+   "kind": "fable",
+   "day": 72
+  },
+  {
+   "key": "PFS:9894db38db7123cad1",
+   "text": "Le Renard et les Raisins",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:98ee07a36fe909cb3a",
+   "text": "« Peux-tu courir librement ? » demande le loup. « Non, ma chaîne me retient près de ma niche. »",
+   "kind": "fable",
+   "day": 28
+  },
+  {
+   "key": "PFS:9921bb24e7d2c2bf10",
+   "text": "Le renard attrape le fromage et le dévore. Le corbeau comprend enfin pourquoi le renard voulait tant l’entendre chanter.",
+   "kind": "fable",
+   "day": 79
+  },
+  {
+   "key": "PFS:993261b0237c1d53ba",
+   "text": "Pour faire tomber le fromage",
+   "kind": "fable",
+   "day": 79
+  },
+  {
+   "key": "PFS:99d52099a97d0c7835",
+   "text": "Pourquoi le lion remercie-t-il le rat ?",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:9a1c30cbec16b2d4ff",
+   "text": "« Avec de si belles plumes, tu dois avoir une voix merveilleuse ! » dit le renard. « Chante un peu pour moi ! »",
+   "kind": "fable",
+   "day": 76
+  },
+  {
+   "key": "PFS:9a6da464c714caccc9",
+   "text": "Il s’endort",
+   "kind": "fable",
+   "day": 34
+  },
+  {
+   "key": "PFS:9b4a1a22fb6d30d8e0",
+   "text": "Garder la soupe pour lui",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:9bbbb07003811a514e",
+   "text": "Le renard a-t-il goûté les raisins ?",
+   "kind": "fable",
+   "day": 58
+  },
+  {
+   "key": "PFS:9bfdc41faf1ec3e05a",
+   "text": "La grappe",
+   "kind": "fable",
+   "day": 55
+  },
+  {
+   "key": "PFS:9cd595ec42045a3307",
+   "text": "Le renard voit le fromage dans le bec du corbeau. La branche est bien trop haute pour lui. Il réfléchit.",
+   "kind": "fable",
+   "day": 73
+  },
+  {
+   "key": "PFS:9cef283f3be940b515",
+   "text": "Que fait le rat quand le lion lève sa patte ?",
+   "kind": "fable",
+   "day": 34
+  },
+  {
+   "key": "PFS:9d025ed7fe1c529664",
+   "text": "Le bœuf est très grand",
+   "kind": "fable",
+   "day": 91
+  },
+  {
+   "key": "PFS:9d8c6d13f7608c8ac7",
+   "text": "La fourmi avance.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:9e268bfd8517f76683",
+   "text": "Des fleurs",
+   "kind": "fable",
+   "day": 17
+  },
+  {
+   "key": "PFS:9eaa9fb113073f164c",
+   "text": "Que fait le lion après avoir tiré sur les cordes ?",
+   "kind": "fable",
+   "day": 36
+  },
+  {
+   "key": "PFS:9ebc90690c464b1264",
+   "text": "Le loup",
+   "kind": "fable",
+   "day": 22
+  },
+  {
+   "key": "PFS:9f12f74b48975d7197",
+   "text": "Chez la fourmi",
+   "kind": "fable",
+   "day": 18
+  },
+  {
+   "key": "PFS:9fa3db825b1dc335df",
+   "text": "Que propose la tortue ?",
+   "kind": "fable",
+   "day": 3
+  },
+  {
+   "key": "PFS:a07a957fd0d129cab0",
+   "text": "Elle se trouve encore trop petite",
+   "kind": "fable",
+   "day": 95
+  },
+  {
+   "key": "PFS:a1396c416da9458cb4",
+   "text": "Le calme",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:a2143d1b0d185b8305",
+   "text": "Le renard se dresse sur ses pattes de derrière. Il tend le cou. Les raisins sont encore trop haut.",
+   "kind": "fable",
+   "day": 53
+  },
+  {
+   "key": "PFS:a216608c3673eb86d9",
+   "text": "Le chêne résiste de toutes ses forces. Le vent secoue ses branches. Sous le tronc, la terre commence à se soulever.",
+   "kind": "fable",
+   "day": 68
+  },
+  {
+   "key": "PFS:a240fc3e2f493138e6",
+   "text": "Ses pattes ne touchent plus le sol",
+   "kind": "fable",
+   "day": 96
+  },
+  {
+   "key": "PFS:a32ddd1b7857c82156",
+   "text": "De quoi le chêne est-il fier ?",
+   "kind": "fable",
+   "day": 62
+  },
+  {
+   "key": "PFS:a34c4f69cef67a14c7",
+   "text": "En chemin, le loup remarque une drôle de marque sur le cou du chien. Il manque des poils.",
+   "kind": "fable",
+   "day": 25
+  },
+  {
+   "key": "PFS:a386710ccf748891f5",
+   "text": "La soupe lui donne envie de manger",
+   "kind": "fable",
+   "day": 85
+  },
+  {
+   "key": "PFS:a3cf37be56d47c3436",
+   "text": "Un coup de patte du bœuf",
+   "kind": "fable",
+   "day": 98
+  },
+  {
+   "key": "PFS:a4da660cd1c15473b2",
+   "text": "Qu’est-ce qui retient le chien ?",
+   "kind": "fable",
+   "day": 27
+  },
+  {
+   "key": "PFS:a5655901608d25e4bb",
+   "text": "Le museau",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:a692794671b1c05098",
+   "text": "Toc, toc !",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:a778d16719c0c9a620",
+   "text": "Qui repart dans la forêt ?",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:a9783a38c08ebd0b60",
+   "text": "Sur le cou",
+   "kind": "fable",
+   "day": 25
+  },
+  {
+   "key": "PFS:aa2830955fdabc3dc7",
+   "text": "La cigogne verse la soupe dans deux grands vases. Elle glisse son long bec dans le sien et boit à petites gorgées.",
+   "kind": "fable",
+   "day": 86
+  },
+  {
+   "key": "PFS:aa2f0078a17f2316ad",
+   "text": "Un filet",
+   "kind": "fable",
+   "day": 35
+  },
+  {
+   "key": "PFS:aa3a1118f9ffbce192",
+   "text": "Le lendemain, le lion marche sur un filet caché dans l’herbe. Les cordes se resserrent autour de lui.",
+   "kind": "fable",
+   "day": 35
+  },
+  {
+   "key": "PFS:aac2436b300fc14844",
+   "text": "Sur la queue",
+   "kind": "fable",
+   "day": 25
+  },
+  {
+   "key": "PFS:aac2af04d3fe6e1a66",
+   "text": "Une dernière corde casse. Le lion sort du filet et pose doucement son nez contre celui du rat.",
+   "kind": "fable",
+   "day": 39
+  },
+  {
+   "key": "PFS:aaddbf691fbd1f2be4",
+   "text": "Pourquoi le bœuf baisse-t-il la tête ?",
+   "kind": "fable",
+   "day": 94
+  },
+  {
+   "key": "PFS:aae7698a1bfe3c0b91",
+   "text": "Comment se sent le corbeau ?",
+   "kind": "fable",
+   "day": 74
+  },
+  {
+   "key": "PFS:aaf2a6598085730e4b",
+   "text": "Qu’est-ce qui a fait décoller la grenouille ?",
+   "kind": "fable",
+   "day": 98
+  },
+  {
+   "key": "PFS:aaf86670c31175797a",
+   "text": "Devenir aussi grosse que le bœuf",
+   "kind": "fable",
+   "day": 92
+  },
+  {
+   "key": "PFS:ac814b403de2194002",
+   "text": "Elle dormait",
+   "kind": "fable",
+   "day": 19
+  },
+  {
+   "key": "PFS:ad1414d4df0713f812",
+   "text": "Que préfère le rat des champs ?",
+   "kind": "fable",
+   "day": 49
+  },
+  {
+   "key": "PFS:aebd307d1b93f5ffd6",
+   "text": "Il ne pouvait pas les atteindre",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:aebdaf82e1bd9a4e89",
+   "text": "Le renard invite la cigogne à dîner. « Je prépare une bonne soupe ! » La cigogne se réjouit. Elle adore la soupe.",
+   "kind": "fable",
+   "day": 81
+  },
+  {
+   "key": "PFS:aeec0afe21c68d6fc7",
+   "text": "La porte a claqué",
+   "kind": "fable",
+   "day": 47
+  },
+  {
+   "key": "PFS:b0da285cfb080d62bd",
+   "text": "Il mange",
+   "kind": "fable",
+   "day": 7
+  },
+  {
+   "key": "PFS:b20456eada126e13fa",
+   "text": "Le pré",
+   "kind": "fable",
+   "day": 10
+  },
+  {
+   "key": "PFS:b31f694a8af3c16ad0",
+   "text": "Que tient le corbeau dans son bec ?",
+   "kind": "fable",
+   "day": 71
+  },
+  {
+   "key": "PFS:b3cfc1fc51901c11ca",
+   "text": "Le renard veut le fromage. Il a une idée. Si le corbeau ouvre le bec, le fromage tombera !",
+   "kind": "fable",
+   "day": 75
+  },
+  {
+   "key": "PFS:b42c2e1802bae451c8",
+   "text": "La terre se couvre de neige",
+   "kind": "fable",
+   "day": 68
+  },
+  {
+   "key": "PFS:b44760c401b24933ea",
+   "text": "Encore petite",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:b4ba2dd9a5889c13ad",
+   "text": "Il a cassé le vase",
+   "kind": "fable",
+   "day": 89
+  },
+  {
+   "key": "PFS:b525ef7f264d7b4ee7",
+   "text": "Une feuille",
+   "kind": "fable",
+   "day": 12
+  },
+  {
+   "key": "PFS:b72583f309e718b9e5",
+   "text": "De retour dans son pré, le rat des champs croque une noix. Quel plaisir de manger sans avoir peur !",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:b7880f63b460b7e922",
+   "text": "Chez qui la cigale frappe-t-elle ?",
+   "kind": "fable",
+   "day": 18
+  },
+  {
+   "key": "PFS:b7d6dc285809e1f25a",
+   "text": "Pourquoi le corbeau gonfle-t-il sa poitrine ?",
+   "kind": "fable",
+   "day": 77
+  },
+  {
+   "key": "PFS:b99638ebbcf62e7f02",
+   "text": "Qui retourne sur la table ?",
+   "kind": "fable",
+   "day": 48
+  },
+  {
+   "key": "PFS:ba244c4fb56f4ea928",
+   "text": "Pourquoi la grenouille ne peut-elle plus sauter ?",
+   "kind": "fable",
+   "day": 96
+  },
+  {
+   "key": "PFS:bb5572a28b10b8583f",
+   "text": "Pour regarder ses pattes",
+   "kind": "fable",
+   "day": 53
+  },
+  {
+   "key": "PFS:bc1f9729651ba4818d",
+   "text": "Le lion ouvre les yeux.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:bc6768066b443a939d",
+   "text": "Ses pattes",
+   "kind": "fable",
+   "day": 38
+  },
+  {
+   "key": "PFS:bce60829ae5889648f",
+   "text": "Pourquoi les rats se sauvent-ils ?",
+   "kind": "fable",
+   "day": 47
+  },
+  {
+   "key": "PFS:bd380d271391b885fb",
+   "text": "Il perd quelques feuilles",
+   "kind": "fable",
+   "day": 69
+  },
+  {
+   "key": "PFS:bdc6008be8104e9d0f",
+   "text": "Qui se moque de la tortue ?",
+   "kind": "fable",
+   "day": 2
+  },
+  {
+   "key": "PFS:be90262d0b1c85137f",
+   "text": "Le corbeau veut montrer sa belle voix. Il gonfle sa poitrine et se prépare à chanter, le fromage encore dans le bec.",
+   "kind": "fable",
+   "day": 77
+  },
+  {
+   "key": "PFS:c0ba442a50203328a2",
+   "text": "Qui bondit au départ ?",
+   "kind": "fable",
+   "day": 5
+  },
+  {
+   "key": "PFS:c0dd377bf67f1e674d",
+   "text": "Avec son long bec",
+   "kind": "fable",
+   "day": 86
+  },
+  {
+   "key": "PFS:c15e646f04b4896c32",
+   "text": "Par terre",
+   "kind": "fable",
+   "day": 52
+  },
+  {
+   "key": "PFS:c2c6ef75bf982f58bf",
+   "text": "Que demande le rat au lion ?",
+   "kind": "fable",
+   "day": 32
+  },
+  {
+   "key": "PFS:c36a10cd458b0cadab",
+   "text": "Pourquoi le corbeau a-t-il honte ?",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:c37fd2837d5f8cc6dc",
+   "text": "Pour abriter le roseau",
+   "kind": "fable",
+   "day": 64
+  },
+  {
+   "key": "PFS:c38179c6cb3b1f8968",
+   "text": "« Comme tu es grand ! » dit la grenouille au bœuf. Elle regarde ses petites pattes. Elle voudrait être aussi grosse que lui.",
+   "kind": "fable",
+   "day": 92
+  },
+  {
+   "key": "PFS:c43d2f3512ecaf4a08",
+   "text": "Elle ferme la porte",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:c44f76839cbec5b2a1",
+   "text": "Pourquoi le roseau se courbe-t-il si bas ?",
+   "kind": "fable",
+   "day": 67
+  },
+  {
+   "key": "PFS:c4996ffda689b63d2d",
+   "text": "Une fleur",
+   "kind": "fable",
+   "day": 4
+  },
+  {
+   "key": "PFS:c4f37c6f6ffd105148",
+   "text": "La tempête",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:c525093c7839860aa5",
+   "text": "Des assiettes plates",
+   "kind": "fable",
+   "day": 82
+  },
+  {
+   "key": "PFS:c63c70e025d038cd38",
+   "text": "Dans une cuisine",
+   "kind": "fable",
+   "day": 21
+  },
+  {
+   "key": "PFS:c6569bd5ed03be8457",
+   "text": "Une plume",
+   "kind": "fable",
+   "day": 75
+  },
+  {
+   "key": "PFS:c65eea8baea95da651",
+   "text": "Un morceau de fromage",
+   "kind": "fable",
+   "day": 42
+  },
+  {
+   "key": "PFS:c6b249ad3520ff2a79",
+   "text": "Il emporte la grappe",
+   "kind": "fable",
+   "day": 59
+  },
+  {
+   "key": "PFS:c6ee34212f83706cee",
+   "text": "Un renard marche depuis le matin. Son ventre gargouille. Il s’arrête près d’une vigne pour chercher de quoi manger.",
+   "kind": "fable",
+   "day": 51
+  },
+  {
+   "key": "PFS:c6f99329f515b824b3",
+   "text": "Qui chante au soleil ?",
+   "kind": "fable",
+   "day": 11
+  },
+  {
+   "key": "PFS:c71ca54e00042cff6b",
+   "text": "De ses fleurs",
+   "kind": "fable",
+   "day": 62
+  },
+  {
+   "key": "PFS:c84b4b4a05bc6716d5",
+   "text": "Pourquoi le renard se lèche-t-il les babines ?",
+   "kind": "fable",
+   "day": 85
+  },
+  {
+   "key": "PFS:c951bf2407ac5ab6cf",
+   "text": "Une course",
+   "kind": "fable",
+   "day": 3
+  },
+  {
+   "key": "PFS:c97a6319ab5dda6602",
+   "text": "Des bols profonds",
+   "kind": "fable",
+   "day": 82
+  },
+  {
+   "key": "PFS:ca872772a3d58059b4",
+   "text": "Le corbeau baisse la tête. Le renard l’a trompé avec de jolis mots et lui a pris son fromage. Quelle honte !",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:cb0e9dad8519e9599d",
+   "text": "Le rat dort.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:cbad58d52150d381e5",
+   "text": "Au calme",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:cbb8eeaaa47968a036",
+   "text": "Le Corbeau et le Renard",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:cc10c1e9962715afa5",
+   "text": "Une chaîne",
+   "kind": "fable",
+   "day": 27
+  },
+  {
+   "key": "PFS:cd79c87864ea069d33",
+   "text": "Le rat de ville croque la noix. « Chez moi, il y a aussi du fromage. Viens goûter ! »",
+   "kind": "fable",
+   "day": 43
+  },
+  {
+   "key": "PFS:cda439032c78d103e6",
+   "text": "Le rat",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:cdb2076797d20a4535",
+   "text": "Le lièvre dort encore. Sans faire de bruit, la tortue passe devant lui.",
+   "kind": "fable",
+   "day": 8
+  },
+  {
+   "key": "PFS:cf22b80c4eacef965b",
+   "text": "Les feuilles",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:cf9f63d852d0bff2e0",
+   "text": "Le roseau",
+   "kind": "fable",
+   "day": 61
+  },
+  {
+   "key": "PFS:d008f988a7a35e4626",
+   "text": "Il se redresse",
+   "kind": "fable",
+   "day": 65
+  },
+  {
+   "key": "PFS:d0cc8a6c02ec8650c8",
+   "text": "Le souffle",
+   "kind": "fable",
+   "day": 100
+  },
+  {
+   "key": "PFS:d180e5806595655c1f",
+   "text": "La corde casse",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:d24f7669a536130c48",
+   "text": "Deux noix",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:d296c9e9023a4e7538",
+   "text": "Il entend chanter",
+   "kind": "fable",
+   "day": 72
+  },
+  {
+   "key": "PFS:d347df07b1fe11b7e8",
+   "text": "Le corbeau",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:d36fb4f4c432d4684c",
+   "text": "La cigale",
+   "kind": "fable",
+   "day": 11
+  },
+  {
+   "key": "PFS:d38609b4ff141a83ed",
+   "text": "Qui passe devant le lièvre ?",
+   "kind": "fable",
+   "day": 8
+  },
+  {
+   "key": "PFS:d3b1bb0cd79b909ad9",
+   "text": "Le chien joue.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:d3b2c0986ee313d24c",
+   "text": "Les oreilles",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:d3bf2cc63bb8f459b9",
+   "text": "Il s’est laissé tromper",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:d40df03c2ef33e0fc8",
+   "text": "La cigogne avait trop mangé",
+   "kind": "fable",
+   "day": 88
+  },
+  {
+   "key": "PFS:d57706e5ca3d414a2a",
+   "text": "Le renard saute.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:d5f4e80b52efd87929",
+   "text": "Il est trop gros",
+   "kind": "fable",
+   "day": 99
+  },
+  {
+   "key": "PFS:d7e1954f68876af94f",
+   "text": "« Croâ ! » Le corbeau ouvre grand le bec pour chanter. Aussitôt, le morceau de fromage tombe de la branche.",
+   "kind": "fable",
+   "day": 78
+  },
+  {
+   "key": "PFS:d8892457f8ab815364",
+   "text": "Les nuages",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:d8c18bbb69ec43d77b",
+   "text": "De gros nuages couvrent le ciel. Le vent souffle plus fort. Les branches du chêne commencent à trembler.",
+   "kind": "fable",
+   "day": 66
+  },
+  {
+   "key": "PFS:d922d3e8306c924886",
+   "text": "Elle chante",
+   "kind": "fable",
+   "day": 20
+  },
+  {
+   "key": "PFS:da08e2942b91e0dc83",
+   "text": "Le renard regarde la cigogne finir sa soupe. Son ventre gargouille. Il se souvient du jour où la cigogne est repartie sans manger.",
+   "kind": "fable",
+   "day": 88
+  },
+  {
+   "key": "PFS:db732cbe7839ebc5d0",
+   "text": "La ruse",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:db743c1d6247c6a209",
+   "text": "Le chat dort.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:db774611757264bbf9",
+   "text": "Que veut obtenir le renard ?",
+   "kind": "fable",
+   "day": 75
+  },
+  {
+   "key": "PFS:de6e961a28fdbf7db6",
+   "text": "Le chien rentre vers sa niche. Le loup file entre les arbres, libre de choisir son chemin.",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:de85f2687f7d7ff855",
+   "text": "Boum !",
+   "kind": "fable",
+   "day": 50
+  },
+  {
+   "key": "PFS:de9f0ad8540dc9e04c",
+   "text": "La tortue touche l’arbre la première. Le lièvre arrive juste après. « Bravo ! » dit-il, tout essoufflé.",
+   "kind": "fable",
+   "day": 10
+  },
+  {
+   "key": "PFS:df14aa3b784bd7bb0c",
+   "text": "La lune brille.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:df5e0dea746357da27",
+   "text": "La tortue",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:dfd371a74d4e7d82fe",
+   "text": "Que cherche la cigale ?",
+   "kind": "fable",
+   "day": 17
+  },
+  {
+   "key": "PFS:e03e71bb7080e76fb7",
+   "text": "Les pattes",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:e13c1a0595995750a9",
+   "text": "Qui a la tige toute fine ?",
+   "kind": "fable",
+   "day": 61
+  },
+  {
+   "key": "PFS:e268a2a27be2311064",
+   "text": "Que faut-il toucher pour gagner ?",
+   "kind": "fable",
+   "day": 4
+  },
+  {
+   "key": "PFS:e3b06f66c930dfd6bf",
+   "text": "Un grain de raisin",
+   "kind": "fable",
+   "day": 54
+  },
+  {
+   "key": "PFS:e40b35db376ad9fee8",
+   "text": "« Un jour, je t’aiderai », promet le rat. Le lion rit. Comment un si petit rat pourrait-il l’aider ?",
+   "kind": "fable",
+   "day": 33
+  },
+  {
+   "key": "PFS:e4e467b5ae8869e535",
+   "text": "Pourquoi le fromage tombe-t-il ?",
+   "kind": "fable",
+   "day": 78
+  },
+  {
+   "key": "PFS:e50e3bca9febde2cdb",
+   "text": "Au bord de la rivière pousse un grand chêne. À ses pieds, un roseau tout fin se balance doucement.",
+   "kind": "fable",
+   "day": 61
+  },
+  {
+   "key": "PFS:e51d762794663d64bb",
+   "text": "Les racines",
+   "kind": "fable",
+   "day": 70
+  },
+  {
+   "key": "PFS:e6104b802d77db545d",
+   "text": "Écoute la suite de ton histoire.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:e6cf38762135a20df1",
+   "text": "Il se rendort",
+   "kind": "fable",
+   "day": 9
+  },
+  {
+   "key": "PFS:e766a24b85ad1be0d8",
+   "text": "Qui avance doucement ?",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:e8101e70270c8c4551",
+   "text": "Que choisit le loup ?",
+   "kind": "fable",
+   "day": 29
+  },
+  {
+   "key": "PFS:e889746af4ccddc634",
+   "text": "Une gamelle vide",
+   "kind": "fable",
+   "day": 23
+  },
+  {
+   "key": "PFS:e916a37bb12e481975",
+   "text": "Un renard passe sous l’arbre. Il lève le museau et renifle. La bonne odeur du fromage lui donne faim.",
+   "kind": "fable",
+   "day": 72
+  },
+  {
+   "key": "PFS:e9d0075e7ec66b4916",
+   "text": "« Regarde bien », dit le roseau. « Le vent me plie, puis je me redresse. Ma tige ne casse pas. »",
+   "kind": "fable",
+   "day": 65
+  },
+  {
+   "key": "PFS:e9f9fdc06e47254475",
+   "text": "Que voit tomber la cigale ?",
+   "kind": "fable",
+   "day": 15
+  },
+  {
+   "key": "PFS:ea55c1e3c6705d1722",
+   "text": "Le rat de ville",
+   "kind": "fable",
+   "day": 41
+  },
+  {
+   "key": "PFS:ea5f58df2a9ed6db37",
+   "text": "Le cou",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:ec4051e85b4b616f98",
+   "text": "Que fait le lièvre à son réveil ?",
+   "kind": "fable",
+   "day": 9
+  },
+  {
+   "key": "PFS:ec4e41f67759e19704",
+   "text": "Que fait le renard avant de partir ?",
+   "kind": "fable",
+   "day": 59
+  },
+  {
+   "key": "PFS:ec70dd1be333ef94b2",
+   "text": "Rien du tout",
+   "kind": "fable",
+   "day": 54
+  },
+  {
+   "key": "PFS:eca5bc63376fef05c2",
+   "text": "Pourquoi le chêne propose-t-il son aide ?",
+   "kind": "fable",
+   "day": 64
+  },
+  {
+   "key": "PFS:eced9e11954fb161dc",
+   "text": "Le collier",
+   "kind": "fable",
+   "day": 30
+  },
+  {
+   "key": "PFS:ed1f56ea9d567b4c79",
+   "text": "Pffff ! L’air s’échappe d’un coup. La grenouille fait un petit tour en l’air et retombe dans la mare. Plouf !",
+   "kind": "fable",
+   "day": 98
+  },
+  {
+   "key": "PFS:edc698273c7412484c",
+   "text": "Le renard plie les pattes et saute. Ses dents se referment dans le vide. La grappe est toujours là !",
+   "kind": "fable",
+   "day": 54
+  },
+  {
+   "key": "PFS:eea75e9a6582a1cda7",
+   "text": "La neige recouvre le pré. La cigale grelotte et se frotte les pattes.",
+   "kind": "fable",
+   "day": 16
+  },
+  {
+   "key": "PFS:eeb29e767f51b0f8df",
+   "text": "Il a oublié sa chanson",
+   "kind": "fable",
+   "day": 80
+  },
+  {
+   "key": "PFS:ef8e34ae27773e77ef",
+   "text": "Le vent le pousse",
+   "kind": "fable",
+   "day": 67
+  },
+  {
+   "key": "PFS:f16b8854d2b7bc32c1",
+   "text": "Dans la rivière",
+   "kind": "fable",
+   "day": 14
+  },
+  {
+   "key": "PFS:f30214ee3c4e5a5327",
+   "text": "Le renard rentre chez lui le ventre vide. « La prochaine fois, je choisirai un plat où nous pourrons manger tous les deux. »",
+   "kind": "fable",
+   "day": 90
+  },
+  {
+   "key": "PFS:f49523b850900007e0",
+   "text": "« Bah ! Ces raisins sont sûrement trop verts ! » dit le renard. Pourtant, il n’en a pas goûté un seul.",
+   "kind": "fable",
+   "day": 58
+  },
+  {
+   "key": "PFS:f4bb858962355111cb",
+   "text": "La patte",
+   "kind": "fable",
+   "day": 40
+  },
+  {
+   "key": "PFS:f4f1fb91d9d09a2aff",
+   "text": "Par la fenêtre",
+   "kind": "fable",
+   "day": 45
+  },
+  {
+   "key": "PFS:f53c8a711118ce3c7c",
+   "text": "Au fond des bois",
+   "kind": "fable",
+   "day": 28
+  },
+  {
+   "key": "PFS:f54426564d77c2ca6c",
+   "text": "Son bec tape contre l’assiette",
+   "kind": "fable",
+   "day": 83
+  },
+  {
+   "key": "PFS:f58647d4a157916cfb",
+   "text": "Le corbeau ouvre le bec",
+   "kind": "fable",
+   "day": 78
+  },
+  {
+   "key": "PFS:f5c91f1e49c961fd43",
+   "text": "La tortue marche doucement.",
+   "kind": "fable",
+   "day": 1
+  },
+  {
+   "key": "PFS:f65a9087963337c701",
+   "text": "Toc, toc ! La cigale frappe chez la fourmi. « Peux-tu me prêter quelques graines ? »",
+   "kind": "fable",
+   "day": 18
+  },
+  {
+   "key": "PFS:f82e1dd2f70e5bc1e8",
+   "text": "Il court",
+   "kind": "fable",
+   "day": 9
+  },
+  {
+   "key": "PFS:f8820972096d052c0b",
+   "text": "De chanter",
+   "kind": "fable",
+   "day": 76
+  },
+  {
+   "key": "PFS:f8a7ab1585fdf4e665",
+   "text": "Le renard essaie de glisser son museau dans le vase. L’ouverture est trop petite. Même le bout de sa langue n’atteint pas la soupe.",
+   "kind": "fable",
+   "day": 87
+  },
+  {
+   "key": "PFS:f8d2318afd0c92eef0",
+   "text": "« Que faisais-tu cet été ? » demande la fourmi. « Je chantais », répond la cigale.",
+   "kind": "fable",
+   "day": 19
+  },
+  {
+   "key": "PFS:f904571275357c61be",
+   "text": "Il saute",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:fa1218b937fd21d2cb",
+   "text": "Pour plonger au fond de la mare",
+   "kind": "fable",
+   "day": 93
+  },
+  {
+   "key": "PFS:fa83976329ed8f2af1",
+   "text": "La terre se soulève",
+   "kind": "fable",
+   "day": 68
+  },
+  {
+   "key": "PFS:fadfc199aa06deb9c2",
+   "text": "Le renard repart le ventre vide. Il dit que les raisins sont mauvais. En vérité, ils étaient trop haut pour lui.",
+   "kind": "fable",
+   "day": 60
+  },
+  {
+   "key": "PFS:fb07aa383f778419e6",
+   "text": "Dans la forêt, le loup cherche à manger. Son ventre fait un grand bruit. Il a tellement faim !",
+   "kind": "fable",
+   "day": 21
+  },
+  {
+   "key": "PFS:fb3bda7a0a193537fe",
+   "text": "Le loup pense au bon repas. Puis il regarde la forêt. « Je préfère courir où je veux ! »",
+   "kind": "fable",
+   "day": 29
+  },
+  {
+   "key": "PFS:fbfca58a73dbdab8ef",
+   "text": "Une dernière rafale secoue le chêne. Crac ! Ses racines sortent de terre. Le grand arbre tombe au bord de l’eau.",
+   "kind": "fable",
+   "day": 69
+  },
+  {
+   "key": "PFS:fd37c89690fd8dcd26",
+   "text": "Avoir plus de fromage",
+   "kind": "fable",
+   "day": 49
+  },
+  {
+   "key": "PFS:fdab32788a2743ee57",
+   "text": "Qui est devant ?",
+   "kind": "fable",
+   "day": 6
+  },
+  {
+   "key": "PFS:fdc951eca6fc29ca4c",
+   "text": "La fourmi rentre chez elle. Elle range ses graines dans un petit coin bien sec.",
+   "kind": "fable",
+   "day": 14
+  },
+  {
+   "key": "PFS:fec99e1342372d4ca7",
+   "text": "Que se passe-t-il sous le chêne ?",
+   "kind": "fable",
+   "day": 68
+  },
+  {
+   "key": "PFS:ff74c9cd01115b4729",
+   "text": "Qui vient en visite ?",
+   "kind": "fable",
+   "day": 41
   },
   {
    "key": "PFT:001",
@@ -13673,6 +16517,13 @@
    "day": 64
   },
   {
+   "key": "RW:bas",
+   "text": "bas",
+   "kind": "word",
+   "day": 0,
+   "training": true
+  },
+  {
    "key": "RW:beau",
    "text": "beau",
    "kind": "word",
@@ -13714,6 +16565,13 @@
    "text": "bouche",
    "kind": "word",
    "day": 49
+  },
+  {
+   "key": "RW:bras",
+   "text": "bras",
+   "kind": "word",
+   "day": 0,
+   "training": true
   },
   {
    "key": "RW:brebis",
@@ -14016,13 +16874,6 @@
    "day": 67
   },
   {
-   "key": "RW:escargot",
-   "text": "escargot",
-   "kind": "word",
-   "day": 0,
-   "training": true
-  },
-  {
    "key": "RW:est",
    "text": "est",
    "kind": "word",
@@ -14161,6 +17012,13 @@
    "day": 72
   },
   {
+   "key": "RW:gris",
+   "text": "gris",
+   "kind": "word",
+   "day": 0,
+   "training": true
+  },
+  {
    "key": "RW:géant",
    "text": "géant",
    "kind": "word",
@@ -14270,13 +17128,6 @@
    "day": 6
   },
   {
-   "key": "RW:lavabo",
-   "text": "lavabo",
-   "kind": "word",
-   "day": 0,
-   "training": true
-  },
-  {
    "key": "RW:lave",
    "text": "lave",
    "kind": "word",
@@ -14341,6 +17192,13 @@
    "text": "Lola",
    "kind": "word",
    "day": 7
+  },
+  {
+   "key": "RW:long",
+   "text": "long",
+   "kind": "word",
+   "day": 0,
+   "training": true
   },
   {
    "key": "RW:lou",
@@ -14615,8 +17473,8 @@
    "day": 18
   },
   {
-   "key": "RW:numéro",
-   "text": "numéro",
+   "key": "RW:nuit",
+   "text": "nuit",
    "kind": "word",
    "day": 0,
    "training": true
@@ -14816,6 +17674,13 @@
    "day": 93
   },
   {
+   "key": "RW:pont",
+   "text": "pont",
+   "kind": "word",
+   "day": 0,
+   "training": true
+  },
+  {
    "key": "RW:pou",
    "text": "pou",
    "kind": "word",
@@ -14869,13 +17734,6 @@
    "text": "pé",
    "kind": "word",
    "day": 29
-  },
-  {
-   "key": "RW:pédalo",
-   "text": "pédalo",
-   "kind": "word",
-   "day": 0,
-   "training": true
   },
   {
    "key": "RW:quand",
@@ -14944,6 +17802,13 @@
    "day": 49
   },
   {
+   "key": "RW:rond",
+   "text": "rond",
+   "kind": "word",
+   "day": 0,
+   "training": true
+  },
+  {
    "key": "RW:route",
    "text": "route",
    "kind": "word",
@@ -14980,13 +17845,6 @@
    "day": 51
   },
   {
-   "key": "RW:salami",
-   "text": "salami",
-   "kind": "word",
-   "day": 0,
-   "training": true
-  },
-  {
    "key": "RW:sali",
    "text": "sali",
    "kind": "word",
@@ -15003,13 +17861,6 @@
    "text": "salé",
    "kind": "word",
    "day": 28
-  },
-  {
-   "key": "RW:samedi",
-   "text": "samedi",
-   "kind": "word",
-   "day": 0,
-   "training": true
   },
   {
    "key": "RW:sami",
@@ -15205,6 +18056,13 @@
    "text": "une",
    "kind": "word",
    "day": 33
+  },
+  {
+   "key": "RW:vert",
+   "text": "vert",
+   "kind": "word",
+   "day": 0,
+   "training": true
   },
   {
    "key": "RW:veut",

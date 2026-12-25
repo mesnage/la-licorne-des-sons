@@ -131,7 +131,7 @@
       "previous_sha256": "893f0087fe404ef4f760a0d14396bea3780abd09b6797617b07b0440912e8a3c",
       "missions": "",
       "training": true,
-      "status": "pending",
+      "status": "recovered",
       "candidate_source": null
     },
     {
@@ -170,7 +170,7 @@
       "previous_sha256": "f19d361d774ff43485a7d25e02f37d87790eee3586f74685f87433172eaf26f6",
       "missions": "",
       "training": true,
-      "status": "pending",
+      "status": "recovered",
       "candidate_source": null
     },
     {

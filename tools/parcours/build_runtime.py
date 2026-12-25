@@ -849,7 +849,9 @@ def _plan_keys(x, into):
 _said = _plan_keys([missions_out, FABLES_OUT, CHAPTERS_OUT, PROMPTS, list(VOICE_OPTIONAL.items()), POSITIVE, GRAPHEMES, TRAINING], set())
 for _k in [k for k in plan if k not in _said]:
     del plan[_k]
-out = {'version': '3.1.0', 'status': 'pending_specialist_review', 'skills': SKILL_DAY, 'functionWords': FUNCTION_WORDS,
+from fables.short_runtime import compile_short
+short_stories = compile_short(plan)
+out = {'shortStories': short_stories, 'version': '3.1.0', 'status': 'pending_specialist_review', 'skills': SKILL_DAY, 'functionWords': FUNCTION_WORDS,
        # each world: its short title, its full name, the landmark the Lumis light up and the story spine (stories_v2.py)
        'worlds': [{'n': i + 1, 'title': V.TITLES[i], 'missions': [x['day'] for x in w], 'habitat': SWORLDS[i + 1]['habitat'],
                    'name': SWORLDS[i + 1]['name'], 'landmark': SWORLDS[i + 1]['landmark'], 'spine': SWORLDS[i + 1]['spine']}
