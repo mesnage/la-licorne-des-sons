@@ -1,8 +1,13 @@
+import { palace, seaMagic } from './atlantis.js';
+import { reefFriends } from './reef-friends.js';
+
 export const REEF_SPECIES = ['baleine','dauphin','poisson-clown','poisson-papillon','chirurgien','anthias'];
 
 // The same water stays behind the walking trail and the question doors.
 export function createReef(view, reduced) {
   const canvas = document.createElement('canvas');
+  // Keep the high-DPI backing store in CSS pixel coordinates, including tap targets.
+  canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
   canvas.className = 'pixi-landscape';
   canvas.setAttribute('aria-hidden', 'true');
   view.insertBefore(canvas, document.getElementById('worldA'));
@@ -69,6 +74,8 @@ export function createReef(view, reduced) {
     return tile;
   }
   const reefs=[garden(0),garden(1)];
+  const city=palace(), {halo,star,mermaid}=seaMagic(c,path,oval,shade);
+  let onTrail,atDoors;
   let time=0, glow=0, targets=[];
   function mammal(x,y,size,dir,whale,phase,alpha) {
     c.save();c.translate(x,y);c.scale(size*dir,size);c.rotate(.115*cos(phase*.52));c.globalAlpha=alpha;
@@ -120,11 +127,19 @@ export function createReef(view, reduced) {
     c.setTransform(ratio,0,0,ratio,0,0);
     c.fillStyle=shade(0,h,'#8ff5ee','#16b4d2','#087eb0','#095688','#092f62');
     c.fillRect(0,0,w,h);
+    (question ? atDoors : onTrail)?.(t);
+    c.globalAlpha=.46+.33*sin(t*.27);
+    c.fillStyle=shade(0,h,'#ffded7','#4e9cd8','#5143b4','#282469');
+    c.fillRect(0,0,w,h);
+    c.globalAlpha=1;
+    halo(w*(.48+.38*sin(t*.18)),0,h*.79,'#fffebe99');
     for(let i=0;i<18;i++){
       const x=(i*.081-.09)*w+sin(t*.35+i)*w*.024, width=w*(.014+.052*(1+sin(i*27)));
-      c.fillStyle=shade(0,h*.79,'#eeffeb40','#b5ffff00');
+      c.globalAlpha=.62+.37*sin(t*.6+i);
+      c.fillStyle=shade(0,h*.79,i%3?'#eeffeb55':'#ffcefc55','#b5ffff00');
       c.beginPath();c.moveTo(x,0);c.lineTo(x+width,0);c.lineTo(x+width*2-w*.18,h*.79);c.lineTo(x-width-w*.18,h*.79);c.fill();
     }
+    c.globalAlpha=1;
     for(let i=0;i<96;i++)oval(w*wrap(i*.618+sin(i+t)*.013,1),h*.066*(1+sin(i*33+t*.55))*.5,w*.034,1.2,'#eeffff66',.035*cos(i+t));
     function layer(n,height,shift) {
       const width=height*1440/410;
@@ -132,6 +147,18 @@ export function createReef(view, reduced) {
       for(let x=-wrap(scroll*shift,width);x<w;x+=width)c.drawImage(reefs[n],x,h-height,width+.5,height);
       c.globalAlpha=1;
     }
+    const portrait=w<h, palaceScale=Math.min(w/930,h/745);
+    const cx=w*(portrait?.69:.77)-sin(scroll*.00048)*w*.05;
+    const base=h*(portrait?.413:.615);
+    c.save();c.translate(cx,base);c.scale(palaceScale,palaceScale);
+    c.globalAlpha=question?.45:.92;
+    halo(0,-195,300,'#8effffd9');
+    c.drawImage(city,-270,-420,540,420);
+    for(const [x,y] of [[0,-389],[-133,-311],[133,-311],[0,-105]]){
+      const size=glow?22:9+4*sin(t*1.6+x);
+      halo(x,y,4*size,'#ffea99cc');star(x,y,size);
+    }
+    c.restore();
     layer(0,h*.73,.14);
     targets=[];
     function swim(start,lane,s,dir,whale,speed,phase,alpha=1) {
@@ -152,6 +179,13 @@ export function createReef(view, reduced) {
       const x=wrap(w*(k*.24)+i*scale*12+dir*t*(39+k*7)*scale-scroll*.11,w+90)-45;
       fish(x,h*(.42+.107*k)+scale*(sin(i*68)*31+13*sin(t+i)),scale*(.48+.16*(i%3)),k,dir,t*6+i);
     }
+    const mx=w*(portrait?.36+.095*sin(t*.45):.535+.065*sin(t*.36));
+    const my=h*((portrait?.645:.35)+.038*sin(t*.83));
+    const ms=Math.min(w/540,h/760);
+    c.globalAlpha=question?.64:1;
+    mermaid(mx,my,ms,t,glow>0);
+    c.globalAlpha=1;
+    targets.unshift({x:mx-21*ms,y:my,r:72*ms,species:'sirène'});
     layer(1,Math.min(h*.54,w*.74),.5);
     // Soft foreground sand and luminous pebbles cover the roots of the reef.
     c.fillStyle=shade(h*.88,h,'#276e91','#0d4061');
@@ -159,6 +193,17 @@ export function createReef(view, reduced) {
     for(let x=0;x<=w+10;x+=10)c.lineTo(x,h*(.956+.019*sin((x+scroll*.64)/89)+.009*cos((x+scroll*.64)/39)));
     c.lineTo(w,h);c.fill();
     for(let i=0;i<80;i++)oval(w*wrap(i*.618-scroll*.64/w,1),h*(.982+.014*sin(i*51)),scale*(2+i%4),1.6*scale,'#83decd66');
+    // Air escapes in loose clusters from three vents in the coral.
+    for(let i=0;i<30;i++){
+      const p=wrap(i*.371-t*(.069+.004*(i%4)),1);
+      const x=w*wrap([.084,.57,.928][i%3]+.013*sin(t*1.7+i)+.021*sin(i*8)-scroll*.00008,1);
+      const y=h*p,r=scale*(3+i%6);
+      c.globalAlpha=Math.min(1,p*8,(1-p)*9)*(question?.42:.82);
+      oval(x,y,r,r,'#adffff1f');
+      c.strokeStyle='#c8ffffae';c.lineWidth=1.1;c.stroke();
+      oval(x-r*.35,y-r*.44,r*.29,r*.15,'white',-.62);
+    }
+    c.globalAlpha=1;
     glow=Math.max(0,glow-dt);
     for(let i=0;i<64;i++){
       const x=w*wrap(i*.618+sin(t+i)*.008,1),y=h*wrap(i*.347-t*(.022+.006*(i%5)),1);
@@ -168,7 +213,30 @@ export function createReef(view, reduced) {
     }
   }
   const cheer=()=>{glow=1.6;};
-  return {draw,lightCast(){},cheer,destroy(){canvas.remove();},
+  return {draw,companionGap:168,companionLane:-8,
+    lightCast(el,svg,uni,pal){
+      svg.setAttribute('aria-label','Paillette dans sa bulle et Perle explorent le palais de l’Atlantide.');
+      onTrail=reefFriends(el,uni,pal);
+      onTrail(0);
+    },
+    dressFork({el,svg,hero,duck,paths,deco,layout}){
+      svg.style.background='transparent';
+      svg.querySelector('.fork-distance').setAttribute('display','none');
+      svg.querySelector('.fork-ground').setAttribute('opacity','.12');
+      paths.setAttribute('opacity','.58');
+      deco.setAttribute('display','none');
+      const side=Math.sign(duck.x-hero.x);
+      const space=(side>0?layout.w-hero.x:hero.x)/hero.s;
+      const gap=Math.min(166,space-51);
+      duck.x=hero.x+side*hero.s*gap;
+      // On phones, skim the lower arc instead of swimming beyond the screen.
+      if(gap<155){
+        duck.s*=.82;
+        duck.y=hero.y+hero.s*(Math.sqrt(156**2-gap**2)-44);
+      }
+      atDoors=reefFriends(el,hero,duck,true);
+      atDoors(time);
+    },cheer,destroy(){canvas.remove();},
     fauna:{species:REEF_SPECIES,
       update(){},destroy(){},wave:cheer,cheer,guests:()=>[],targets:()=>targets.map(({x,y,r,species})=>({x:x-r,y:y-r*.45,width:r*2,height:r*.9,species})),
       poke(x,y){const hit=targets.find(a=>Math.hypot(a.x-x,a.y-y)<a.r);if(hit)cheer();return hit?.species;}}};

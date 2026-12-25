@@ -1,5 +1,5 @@
 import { paintedGround, paintedRoadWidth, surfaceSlope, paintWalkingRoad, hoofPose } from '../pixi-worlds/route.js';
-import { ROAD_STYLES } from '../pixi-worlds/road-style.js';
+import { ROAD_STYLES } from '../pixi-worlds/road-style.js?v=atlantis-1';
 import {createRoute,paintCrossings} from './route.js?v=monde-21';
 /* Meadow graphics trial adapted from the supplied Paillette style frame. */
 /* global matchMedia, innerWidth, innerHeight, performance, Path2D, URLSearchParams */
@@ -11,7 +11,7 @@ import { JUNGLE_PALETTE, paintJungle } from './jungle.js?v=review-16';
 import { FOREST_PALETTE, paintForest } from './forest.js?v=review-16';
 import { createJourney } from './journey.js?v=review-16';
 import { createScenery } from './scenery.js?v=monde-21';
-import { createCrossroads } from './crossroads.js?v=roue-2';
+import { createCrossroads } from './crossroads.js?v=atlantis-1';
 import { createBeats, reactionFor } from './gags.js?v=monde-21';
 import { createLanterns } from './lanterns.js?v=monde-21';
 
@@ -36,7 +36,7 @@ let landscape=null;
 if(habitat==='reef'||new URLSearchParams(location.search).has('pixi')){
   try {
     const view=document.getElementById('view');
-    if(habitat==='reef')landscape=(await import('./reef.js')).createReef(view,reduced);
+    if(habitat==='reef')landscape=(await import('./reef.js?v=atlantis-1')).createReef(view,reduced);
     else if(candy)landscape=await (await import('../pixi-candy/candy.js')).createCandy(view,reduced,!embedded);
     else if(jungle)landscape=await (await import('../pixi-jungle/jungle.js')).createJungle(view,reduced);
     else if(beach)landscape=await (await import('../pixi-beach/beach.js')).createBeach(view,reduced);
@@ -61,7 +61,7 @@ if(!embedded&&(forest||jungle||indoor||habitat==='reef'||candy||habitat==='fairy
     svg.setAttribute('aria-label','Paillette et les bonshommes en pain d’épice');
     document.querySelector('#end span').textContent='Bravo, quelle gourmandise !';
   }
-  const invitation=habitat==='reef'?'Nage avec les baleines et les dauphins.':candy?'Touche les sucettes, les biscuits et la fontaine au chocolat.':habitat==='fairy'?'Touche les cristaux pour envoyer un arc-en-ciel à Paillette.':indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
+  const invitation=habitat==='reef'?'Suis Perle et la sirène jusqu’au palais de l’Atlantide.':candy?'Touche les sucettes, les biscuits et la fontaine au chocolat.':habitat==='fairy'?'Touche les cristaux pour envoyer un arc-en-ciel à Paillette.':indoor?'Joue avec les peluches et touche les jouets pour les animer.':jungle?'Traverse les ponts avec Paillette.':'Marche sur les branches avec Paillette.';
   document.querySelector('#start p').textContent=invitation+(candy?' Écoute la lettre et touche le bon biscuit.':indoor?' Écoute la lettre et choisis le bon cube.':habitat==='fairy'?' Écoute la lettre et touche le bon joyau.':' Écoute la lettre et touche la bonne pierre.');
   document.getElementById('note').textContent=theme.name;
   document.title=theme.name+' · La Licorne des Sons';
@@ -153,7 +153,7 @@ function fitRelief(){
   for(const {node,depth,lift=0} of reliefLayers)node.style.top=(-extra*depth-lift*liftK-(embedded&&depth===.12?sceneRaise*Math.max(0,Math.min(1,(.95-innerWidth/innerHeight)/.35)):0)).toFixed(1)+'px';
 }
 const $=id=>document.getElementById(id),wA=$('worldA'),wB=$('worldB'),scratch=$('scratch');
-const sun=document.createElement('div');sun.style.cssText='width:500px;height:500px;top:-20px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,251,232,.95),rgba(253,240,192,.6) 30%,rgba(253,240,192,0))';wA.append(sun);if(habitat==='moon'||indoor)sun.style.display='none';
+const sun=document.createElement('div');sun.style.cssText='width:500px;height:500px;top:-20px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,251,232,.95),rgba(253,240,192,.6) 30%,rgba(253,240,192,0))';wA.append(sun);if(habitat==='moon'||indoor||habitat==='reef')sun.style.display='none';
 function fit(){const a=innerWidth/innerHeight;VW=Math.max(640,Math.min(1500,750*a));VH=VW/a;if(VH<750){VH=750;VW=750*a;}
   svg.setAttribute('viewBox',`0 ${750-VH} ${VW} ${VH}`);K=innerHeight/VH;
   const t=`translate(0px,${(-(750-VH)*K).toFixed(2)}px) scale(${K.toFixed(5)})`;wA.style.transform=t;wB.style.transform=t;
@@ -520,7 +520,7 @@ const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
 }
 const crossingFront=layer(1,wB,GW,180,1300,{depth:.12,route:true});
-if(paintedPanorama&&!iceSea&&!landscape.road)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,dash,speck,style:ROAD_STYLES[habitat==='reef'?'beach':habitat]});
+if(paintedPanorama&&!iceSea&&!landscape.road)paintWalkingRoad({el,ground:Lground,front:crossingFront,route,width:GW,scenery,dash,speck,style:ROAD_STYLES[habitat]});
 else if(!paintedPanorama)paintCrossings(route,{el,ground:Lground,front:crossingFront,groundY,habitat});
 const dusk=$('dusk');
 const fork=embedded?createCrossroads({view:$('view'),W:WL,wa,habitat,finishArt:landscape?.dressFork,paintHouse:landscape?.paintHouse,sky:()=>$('skyg').style.background,shade:scenery.shade,reduced,R:(a,b)=>a+Math.random()*(b-a),speck:liveSpeck,shadeHex}):null;
@@ -912,7 +912,7 @@ uni.x=X0-260;pal.x=X0-400;cam=0;
 if(embedded){
   onFit=()=>{fork.resize();posts.forEach(placePost);paintLandscape(0,fork.visible);};
   const cancel=()=>{prepareVersion++;pinnedRange=null;journey.cancel();document.body.dataset.moving='false';uni.v=0;backwards=false;scheduled.length=0;};
-  started=true;paused=false;state='external';$('start').hidden=true;uni.x=X0;pal.x=X0-128;
+  started=true;paused=false;state='external';$('start').hidden=true;uni.x=X0;pal.x=X0-(habitat==='reef'?168:128);
   window.meadowScene={
     setLayoutListener(fn){layoutListener=fn;},
     // Questions open the crossroads view; the walking view keeps its own framing throughout.
