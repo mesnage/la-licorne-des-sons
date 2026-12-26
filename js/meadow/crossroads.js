@@ -166,7 +166,7 @@ export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,paintHous
     {const hx0=-fr*.1,hy0=-dh*.23,q=5.2*k;P(leaf,`M${r1(hx0)} ${r1(hy0+q*1.5)}C${r1(hx0-q*2.6)} ${r1(hy0-q*.4)} ${r1(hx0-q*1.2)} ${r1(hy0-q*1.9)} ${r1(hx0)} ${r1(hy0-q*.5)}C${r1(hx0+q*1.2)} ${r1(hy0-q*1.9)} ${r1(hx0+q*2.6)} ${r1(hy0-q*.4)} ${r1(hx0)} ${r1(hy0+q*1.5)}Z`,'#fff4c4',{stroke:dark,'stroke-width':1.6});}
     E(leaf,fr*.62,-dh*.25,dw*.055,dw*.055,'#f3d37c',{stroke:'#c79a3e','stroke-width':1.5});E(leaf,fr*.6,-dh*.262,dw*.02,dw*.02,'#fff',{opacity:.8});
     P(g,`M${r1(-hw*1.08)} 1Q0 ${r1(-5*k)} ${r1(hw*1.08)} 1Q0 ${r1(8*k)} ${r1(-hw*1.08)} 1Z`,stony?W.stone:FRAME[style]??W.stone.fill,{opacity:.95});
-    if(stony){
+    if(stony&&habitat!=='reef'){
       // ivy up one side and a star above the arch
       const vine=lush?W.leafB:W.leafA;S(g,`M${r1(-hw*1.02)} 0Q${r1(-hw*1.2)} ${r1(-dh*.5)} ${r1(-hw*.8)} ${r1(-dh*.86)}Q${r1(-hw*.4)} ${r1(-dh*1.04)} ${r1(hw*.1)} ${r1(-dh*1.02)}`,vine.hex,2.6);
       for(let q=0;q<9;q++){const t=q/8,u=1-t,vx=u*u*-hw*1.02+2*u*t*-hw*1.2+t*t*-hw*.8,vy=u*u*0+2*u*t*-dh*.5+t*t*-dh*.86;E(g,vx+(q%2?6:-5)*k,vy,5.4*k,3.4*k,vine,{transform:`rotate(${q%2?-35:35} ${r1(vx+(q%2?6:-5)*k)} ${r1(vy)})`});if(lush&&q%3===1)E(g,vx+7*k,vy-4*k,3*k,3*k,'#f6cfd6');}
@@ -262,10 +262,12 @@ export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,paintHous
         L.push([px+dy/len*hw,py-dx/len*hw]);Rr.unshift([px-dy/len*hw,py+dx/len*hw]);}
       return 'M'+[...L,...Rr].map(q=>r1(q[0])+' '+r1(q[1])).join('L')+'Z';};
     const trunk=pad=>{if(!tall){const rx=hs*150+pad,ry=hs*40+pad,cx=jx-hs*40,cy=hy-hs*8;return `M${r1(cx-rx)} ${r1(cy)}a${r1(rx)} ${r1(ry)} 0 1 0 ${r1(2*rx)} 0a${r1(rx)} ${r1(ry)} 0 1 0 ${r1(-2*rx)} 0Z`;}const a=Math.max(dw*.4,footW*.34)+pad,b2=footW*.62+pad*2;return `M${r1(jx-a)} ${r1(jy-hs*30)}Q${r1(jx-a*1.02)} ${r1((jy+fy)/2)} ${r1(jx-b2)} ${r1(fy)}H${r1(jx+b2)}Q${r1(jx+a*1.02)} ${r1((jy+fy)/2)} ${r1(jx+a)} ${r1(jy-hs*30)}Q${r1(jx)} ${r1(jy-hs*74)} ${r1(jx-a)} ${r1(jy-hs*30)}Z`;};
-    P(paths,trunk(7),W.pathEdge.fill,{opacity:.8});
-    for(const x of xs)P(paths,branch(x,7),W.pathEdge.fill,{opacity:.8});
-    for(const x of xs)P(paths,branch(x,0),W.path.fill);
-    P(paths,trunk(0),W.path.fill);
+    const rim=habitat==='reef'?'#ffde98':W.pathEdge.fill;
+    const floor=habitat==='reef'?'#75e4ef':W.path.fill;
+    P(paths,trunk(7),rim,{opacity:.8});
+    for(const x of xs)P(paths,branch(x,7),rim,{opacity:.8});
+    for(const x of xs)P(paths,branch(x,0),floor);
+    P(paths,trunk(0),floor);
     for(let i=0;i<26;i++){const x=xs[i%n]+R(-dw*.3,dw*.3),t=R(0,1),px=x+(hx-x)*t,py=base+(hy-base)*t+R(-4,4);E(paths,px,py,R(2,5),R(1,2),W.pathEdge.fill,{opacity:.6});}
     // a guest from this world comes to watch
     for(const g0 of guests)g0.hide();guest=guests.length?guests[shows%guests.length]:null;
@@ -278,9 +280,9 @@ export function createCrossroads({view,W,wa,habitat,sky,finishArt=null,paintHous
     // doors with bushes at their sides, drawn far to near
     const dg=el('g',{},svg),order=xs.map((x,i)=>({x,i,y:base-(tall&&n>2&&i>0&&i<n-1?dh*.05:0)}));
     for(const o of order){const k=dw/118;
-      if(style==='stone'){bush(dg,o.x-dw*.6,o.y+3,k*.85);bush(dg,o.x+dw*.62,o.y+5,k*.7);}
+      if(style==='stone'&&habitat!=='reef'){bush(dg,o.x-dw*.6,o.y+3,k*.85);bush(dg,o.x+dw*.62,o.y+5,k*.7);}
       doors[o.i]=makeDoor(dg,o.x,o.y,dw,dh,o.i,k,m.slot/2+3);
-      if(!indoor){tuft(dg,o.x-dw*.46,o.y+5,k,cols[0]);tuft(dg,o.x+dw*.44,o.y+6,k,cols[1]);if(lush)bloom(dg,o.x+dw*.55,o.y+7,k,'#fbf3e4');}}
+      if(!indoor&&habitat!=='reef'){tuft(dg,o.x-dw*.46,o.y+5,k,cols[0]);tuft(dg,o.x+dw*.44,o.y+6,k,cols[1]);if(lush)bloom(dg,o.x+dw*.55,o.y+7,k,'#fbf3e4');}}
     // the two friends
     const live=el('g',{},svg);
     duck=makeDuck(live);duck.x=hx+(tall?hs*104:-hs*96);duck.y=hy-hs*4;duck.s=hs*.92;

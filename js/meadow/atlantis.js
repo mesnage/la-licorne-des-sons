@@ -65,6 +65,14 @@ export function palace() {
   for(let i=0;i<6;i++){
     g.fillStyle=i%2?'#4981b0':'#b0eaea';g.fillRect(-58-i*5,369+i*7,116+i*10,8);
   }
+  // A rose window of cut opal above the palace entrance.
+  g.save();g.translate(0,227);
+  for(let i=0;i<12;i++){
+    g.rotate(Math.PI/6);
+    paint('M0 0 Q-10 -12 0 -22 Q10 -12 0 0Z',i%2?'#58ebde':'#8865c4',gold,1.3);
+  }
+  paint('M0 -9 L8 0 L0 9 L-8 0Z','#fff7cb',gold);
+  g.restore();
   g.globalCompositeOperation='destination-in';
   const fog=g.createLinearGradient(0,296,0,408);
   fog.addColorStop(0,'white');fog.addColorStop(1,'transparent');
@@ -105,15 +113,35 @@ export function seaMagic(c, path, oval, shade) {
     path('M-9 -28 L-8 -18 L-19 -14 Q-12 -4 -18 13 Q-3 24 14 12 Q9 5 15 -7 L9 -17 L3 -20 L4 -29Z',shade(-20,17,'#ffe489','#fb6991','#bc4b99'),gold,2);
     path('M-16 9 Q-2 17 12 8 M-12 -16 Q-1 -3 10 -16',null,gold,3);
     oval(-3,-8,3,4,foam);
+    for(let i=0;i<7;i++){
+      const a=i/6;
+      oval(-15+26*a,10+4*sin(Math.PI*a),1.55,1.55,'#fff6dd');
+    }
     oval(-4,-41,25,24,skin);
     path('M-30 -30 C-41 -66 0 -82 19 -52 Q6 -48 -1 -58 Q-8 -42 -26 -39 L-24 -20Z',silk);
+    path('M-28 -48 Q-22 -66 1 -61 M-55 -12 Q-35 -19 -37 -39',null,'#ffb4e2',1.8);
+    const blinking=cos(t*1.72)<-.996;
     for(const a of [-9,11]){
-      oval(a,-40,4.2,5.6,ink);oval(a+1,-42,1.7,1.7,'white');
+      c.save();c.translate(a,-40);
+      if(blinking)path('M-4 0 Q0 4 4 0',null,ink,1.6);
+      else {
+        oval(0,0,4.6,5.9,ink);oval(0,2,3.8,3.2,'#67447a');
+        oval(1,-2,1.9,1.9,'white');oval(-1,3,.8,.8,'#ffcee6');
+        path('M1 -5 Q6 -4 6 -7',null,ink,1.4);
+      }
+      path('M-4 -9 Q0 -12 4 -9',null,'#934b6f',1.3);
+      c.restore();
       oval(a,-32,4,2.2,'#ee8791');
     }
     path('M-3 -32 Q2 -25 7 -32',null,ink,1.8);
     path('M-25 -56 L-34 -73 L-20 -68 L-15 -82 L-5 -70 L6 -77 L1 -62Z',gold,'#fff2bb',1.8);
     oval(-14,-69,4,5,'#4de9e4');star(-25,-43,7);oval(-25,-33,3,4,'#fffad3');
+    // A small orbit of stardust around the mermaid's raised hand.
+    for(let i=0;i<8;i++){
+      const p=(i/8+t*.34)%1;
+      const dx=45+sin(p*9)*p*32,dy=-38-48*p;
+      oval(dx,dy,2*(1-p),2*(1-p),'#fffbc9');
+    }
     const r=cheering?17:10+sin(2*t);
     halo(45,-38,r*3.2,'#ffe184dc');star(45,-38,r);c.restore();
   }

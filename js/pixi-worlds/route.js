@@ -15,7 +15,8 @@ export function paintWalkingRoad({el, ground, front, route, width, scenery, dash
   const volcanic=material==='tuff';
   const sediment=volcanic?dash('#845c4a',3,.63):null;
   const grit=volcanic?speck('#ffdeaa',3,.75):null;
-  const opal=material==='opal';
+  const pearl=material==='pearl';
+  const opal=material==='opal'||pearl;
   const nacre=opal?dash('#ac9bd2',3,.8):null;
   const pitch = 216;
   for (let x = -pitch; x < width; x += pitch) {
@@ -78,6 +79,18 @@ export function paintWalkingRoad({el, ground, front, route, width, scenery, dash
         if(material==='wood')for(const o of [-22,28])el('circle',{cx:d-5,cy:y+o,r:1.2,fill:tones[3]},tile);
       }
     }
+    if(pearl){
+      for(const [a,b,col] of [[-.65,-.61,'#fff6b8'],[.76,.81,'#fff0aa'],[.95,1,'#6cfbf7']])
+        el('path',{d:shape(a,b),fill:col},tile);
+      // Scalloped gilding below the walking surface, clear of the word stones.
+      const level=d=>round(route.y(x+d)+.84*paintedRoadWidth(x+d));
+      for(let d=0;d<pitch;d+=54){
+        const y=level(d), v=level(d+54),mid=(v+y)/2;
+        el('path',{d:`M${d} ${y}Q${d+27} ${mid+30} ${d+54} ${v}`,fill:'none',stroke:'#ffe4a3','stroke-width':1.8},tile);
+        el('path',{d:`M${d+27} ${mid+12}l4 6 -4 7 -4 -7Z`,fill:'#97ffff',stroke:'#fff8ca'},tile);
+      }
+      continue;
+    }
     for (const sign of [-1,1]) {
       const wx=x+(sign>0?138:42), d=wx-x;
       const foot=route.y(wx)+sign*paintedRoadWidth(wx)*1.04;
@@ -111,6 +124,10 @@ export function paintWalkingRoad({el, ground, front, route, width, scenery, dash
         const y=nail(x);
         el('path',{d:`M${x-4} ${y+3}l1 -25q3 -7 6 0l1 25Z`,fill:rail},segment);
         el('path',{d:`M${x-1} ${y-21}v21`,stroke:'#f1d8d1','stroke-width':1.5},segment);
+        if(pearl){
+          el('ellipse',{cx:x,cy:y-27,rx:9,ry:9,fill:'#fff8b6',opacity:.28},segment);
+          el('circle',{cx:x,cy:y-27,r:4.7,fill:'#fffbdc',stroke:'#dfb469','stroke-width':1.3},segment);
+        }
         if(i===0)continue;
         const p=points[i-1], py=nail(p), mid=(p+x)*.5;
         const d=`M${p} ${py-20}Q${mid} ${(py+y)*.5-2} ${x} ${y-20}`;

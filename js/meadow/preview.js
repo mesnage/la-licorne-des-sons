@@ -1,5 +1,5 @@
 import { paintedGround, paintedRoadWidth, surfaceSlope, paintWalkingRoad, hoofPose } from '../pixi-worlds/route.js';
-import { ROAD_STYLES } from '../pixi-worlds/road-style.js?v=atlantis-1';
+import { ROAD_STYLES } from '../pixi-worlds/road-style.js?v=reef-2';
 import {createRoute,paintCrossings} from './route.js?v=monde-21';
 /* Meadow graphics trial adapted from the supplied Paillette style frame. */
 /* global matchMedia, innerWidth, innerHeight, performance, Path2D, URLSearchParams */
@@ -11,7 +11,7 @@ import { JUNGLE_PALETTE, paintJungle } from './jungle.js?v=review-16';
 import { FOREST_PALETTE, paintForest } from './forest.js?v=review-16';
 import { createJourney } from './journey.js?v=review-16';
 import { createScenery } from './scenery.js?v=monde-21';
-import { createCrossroads } from './crossroads.js?v=atlantis-1';
+import { createCrossroads } from './crossroads.js?v=reef-2';
 import { createBeats, reactionFor } from './gags.js?v=monde-21';
 import { createLanterns } from './lanterns.js?v=monde-21';
 
@@ -36,7 +36,7 @@ let landscape=null;
 if(habitat==='reef'||new URLSearchParams(location.search).has('pixi')){
   try {
     const view=document.getElementById('view');
-    if(habitat==='reef')landscape=(await import('./reef.js?v=atlantis-1')).createReef(view,reduced);
+    if(habitat==='reef')landscape=(await import('./reef.js?v=reef-2')).createReef(view,reduced);
     else if(candy)landscape=await (await import('../pixi-candy/candy.js')).createCandy(view,reduced,!embedded);
     else if(jungle)landscape=await (await import('../pixi-jungle/jungle.js')).createJungle(view,reduced);
     else if(beach)landscape=await (await import('../pixi-beach/beach.js')).createBeach(view,reduced);
@@ -694,7 +694,7 @@ if(herd||landscape?.fauna)rabS.div.style.display='none';
 const fauna=herd?{species:wildlife.species,update(){},cheer:()=>herd.cheer(),poke:(x,y)=>herd.poke(x,y),targets:()=>herd.targets(),wave:x=>herd.wave(x),
   guests:(...args)=>wildlife.guests(...args),destroy:()=>wildlife.destroy()}:wildlife;
 const heroInfo={x:0,y:0,scale:1,moving:false};
-if(!embedded&&(forest||indoor||candy||habitat==='fairy')&&(herd||landscape?.fauna)){
+if(!embedded&&(forest||indoor||candy||habitat==='fairy'||habitat==='reef')&&(herd||landscape?.fauna)){
   $('view').addEventListener('pointerdown',event=>{
     if(started&&!paused&&!event.target.closest('.stone,button,a'))fauna.poke(event.clientX,event.clientY);
   });
