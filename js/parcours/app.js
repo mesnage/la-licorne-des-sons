@@ -20,6 +20,7 @@ import { registerOffline, keepVoices, countKept, persistStorage, onOfflineChange
 import { ambience } from './ambience.js';
 import { createRewards, PRIZES, SEGMENTS } from '../reward-store.js';
 import { icon, STOP_PICTURES, avatarPicture } from './icons.js';
+import { drawAtlas, atlasIcon } from './atlas.js';
 import { worldModel, chapterModel, currentWorld, renderWorlds, renderPath, miniStones, lumiStars, stoneFace, revMarks, thumb, panorama, PANORAMA } from './map.js';
 const PANORAMA_OF = h => !!PANORAMA[h];
 import { plushArt, costumeArt, prizeArt } from './art.js';
@@ -151,6 +152,7 @@ addEventListener('storage', e => {
   if (document.body.dataset.pscreen === 'screenHome') home();
   else if (document.body.dataset.pscreen === 'screenMap') openMap(mapWorld);
   else if (document.body.dataset.pscreen === 'screenWorlds') openWorlds();
+  else if (document.body.dataset.pscreen === 'screenAtlas') openAtlas();
 });
 
 /* ---------- Back button: pause in a mission, home elsewhere ---------- */
@@ -358,6 +360,10 @@ function wire() {
   $('#wheelDialog').addEventListener('cancel', e => { if ($('#wheelClose').hidden) e.preventDefault(); });
   $('#parentClose').innerHTML = icon('back');
   $('#btnAdventure').addEventListener('click', once(() => openMap()));
+  document.querySelectorAll('[data-atlas]').forEach(button => {
+    button.insertAdjacentHTML('afterbegin', atlasIcon);
+    button.onclick = () => openAtlas(document.body.dataset.pscreen);
+  });
   $('#btnWorlds').addEventListener('click', once(() => openWorlds()));
   // « Continuer mon aventure » does what the home's gold tile does: today's path, Paillette on her stone (item 5)
   $('#worldsContinue').addEventListener('click', once(() => openMap()));
@@ -694,6 +700,21 @@ function stickHead() {
   head.style.marginBottom = stuck ? (14 + before - head.offsetHeight) + 'px' : '';
 }
 addEventListener('scroll', stickHead, { passive: true });
+let atlasOrigin;
+function openAtlas(origin = atlasOrigin) {
+  if (!store.profile) return home();
+  atlasOrigin = origin;
+  stop();
+  clearTimeout(arrive.t);
+  show('screenAtlas');
+  $('#atlasBack').onclick = () => origin === 'screenRoom' ? room() : openMap(mapWorld);
+  const chapters = chapterModel(content, store.profile, { next: store.nextDay() });
+  drawAtlas($('#screenAtlas'), chapters, day => {
+    const group = pathModel().find(w => w.stones.some(stone => stone.day === day));
+    if (group?.open) openMap(group.n, { focus: day });
+  }, () => sfx.fanfare());
+}
+
 function openWorlds() {
   run = null; stop();
   const model = pathModel(), w = currentWorld(model), p = store.profile;

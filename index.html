@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/parcours-training.css?v=roue-2">
 <link rel="stylesheet" href="css/parcours-grand.css?v=grand-1">
 <script src="js/parcours/support.js?v=e1"></script>
+<link rel="stylesheet" href="css/atlas.css">
 </head>
 <body class="painted-game parcours">
 <p id="bootStatus" class="boot" role="status">Paillette prépare le voyage…</p>
@@ -112,9 +113,25 @@
   <header class="p-sheet pm-head">
     <button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button>
     <div class="pm-head-copy"><span id="mapLabel" class="pm-label"></span><h1 id="mapTitle" class="p-title"></h1><span id="mapLumis"></span></div>
-    <button id="btnWorlds" class="p-icon-btn pm-worlds-btn" type="button" aria-label="Les sept mondes"><span class="p-icon-label">Les mondes</span></button>
+    <div class="atlas-links"><button type="button" class="p-pill atlas-link" data-atlas aria-label="La grande carte"><span>La grande carte</span></button><button id="btnWorlds" class="p-icon-btn pm-worlds-btn" type="button" aria-label="Les sept mondes"><span class="p-icon-label">Les mondes</span></button></div>
   </header>
   <section id="mapTrail" class="pm-trail" aria-label="Le chemin"></section>
+</main>
+
+<main id="screenAtlas" data-screen hidden aria-labelledby="atlasTitle">
+  <header>
+    <button id="atlasBack" class="p-icon-btn" data-ico="back" aria-label="Retour"></button>
+    <div><h1 id="atlasTitle">La grande carte</h1><div class="atlas-caption" aria-live="polite"></div></div>
+    <strong id="atlasCount"></strong>
+  </header>
+  <div class="atlas-window"><div class="atlas-stage"></div></div>
+  <footer>
+    <div class="atlas-key"><span>Mission finie</span><span>Deux révisions</span><span>À découvrir</span></div>
+    <div class="atlas-actions">
+      <button id="atlasHome" aria-label="Retrouver Paillette"><img src="assets/storybook/paillette-peinte.svg" alt=""></button>
+      <button id="atlasGo"><span aria-live="polite"></span><i data-ico="next"></i></button>
+    </div>
+  </footer>
 </main>
 
 <!-- Mission -->
@@ -169,7 +186,7 @@
 </main>
 
 <main id="screenRoom" data-screen hidden class="p-screen p-painted p-list-screen" data-habitat="peluches">
-  <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button></header>
+  <header class="p-topbar"><button class="p-icon-btn" type="button" data-home aria-label="Retour à la maison"></button><button type="button" class="p-pill atlas-link" data-atlas aria-label="La grande carte"><span>La grande carte</span></button></header>
   <section class="p-sheet">
     <h1 class="p-title p-title-ico" id="roomTitle">Ma chambre</h1>
     <h2 class="p-section">Mes étoiles</h2>
