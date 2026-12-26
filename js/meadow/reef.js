@@ -101,9 +101,9 @@ export function createReef(view, reduced) {
       for(let x=-wrap(scroll*shift,width);x<w;x+=width)c.drawImage(garden,x,h-height,width+.5,height);
       c.globalAlpha=1;
     }
-    const portrait=w<h, palaceScale=Math.min(w/930,h/745);
-    const cx=w*(portrait?.69:.77)-sin(scroll*.00048)*w*.05;
-    const base=h*(portrait?.413:.615);
+    const portrait=w<h, palaceScale=Math.min(w/590,h/(portrait?780:610));
+    const cx=w*(portrait?.555:.675)-sin(scroll*.00048)*w*.027;
+    const base=h*.05+420*palaceScale;
     targets=[];
     function swim(start,lane,s,dir,whale,speed,phase,alpha=1) {
       const z=scale*s,margin=165*z,cycle=w+2*margin;
@@ -134,13 +134,13 @@ export function createReef(view, reduced) {
       else oval(x,y,2,2,'#fff6c1');
     }
     c.restore();
-    c.drawImage(city,-270,-420,540,420);
+    c.drawImage(city,-480,-420,960,420);
     for(let i=-6;i<=6;i++){
       const x=i*28;
       halo(x,-79,19+7*sin(1.7*t+i),'#ffbc5a8a');
       oval(x,-82,2.6,5,'#ffeda1');
     }
-    for(const [x,y] of [[0,-389],[-133,-311],[133,-311],[0,-105]]){
+    for(const [x,y] of [[0,-399],[-133,-311],[133,-311],[-269,-310],[269,-310],[0,-105]]){
       const size=glow?22:9+4*sin(t*1.6+x);
       halo(x,y,4*size,'#ffea99cc');star(x,y,size);
     }
@@ -164,7 +164,7 @@ export function createReef(view, reduced) {
       const x=wrap(w*(k*.24)+i*scale*12+dir*t*(39+k*7)*scale-scroll*.11,w+90)-45;
       fish(x,h*([.44,.78,.85,.365][k])+scale*(sin(i*68)*31+13*sin(t+i)),scale*(.48+.16*(i%3)),k,dir,t*6+i);
     }
-    const mx=w*(portrait?.36+.095*sin(t*.45):.535+.065*sin(t*.36));
+    const mx=w*(portrait?.36+.095*sin(t*.45):.392+.047*sin(t*.36));
     const my=h*((portrait?.645:.35)+.038*sin(t*.83));
     const ms=Math.min(w/540,h/760);
     c.globalAlpha=question?.64:1;

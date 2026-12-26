@@ -1,9 +1,9 @@
 // Paint the architecture once. Only the light around its pearls changes each frame.
 export function palace() {
   const tile=document.createElement('canvas');
-  tile.width=1080; tile.height=840;
+  tile.width=1920; tile.height=840;
   const g=tile.getContext('2d');
-  g.scale(2,2);g.translate(270,0);
+  g.scale(2,2);g.translate(480,0);
   const gold='#ffe7a0';
   function paint(d,fill,line,width=2){
     const p=new window.Path2D(d);
@@ -41,12 +41,50 @@ export function palace() {
     }
     g.restore();
   }
+  // The distant city is veiled by water behind the two suspended galleries.
+  for(const side of [-1,1]){
+    g.save();g.scale(side,1);
+    g.globalAlpha=.31;
+    for(const [x,y,r] of [[115,144,14],[161,183,17],[221,211,22],[250,193,12],[302,159,18],[335,200,20],[362,236,16],[408,242,22],[444,277,15]]){
+      tower(x,y,r,'#6db5cd');
+    }
+    g.globalAlpha=1;
+    for(const [x,y,r] of [[376,286,23],[315,249,21],[269,221,35]]){
+      tower(x,y,r,'#6754b9');
+    }
+    // A chain of lit pointed arches sweeps down towards the outer harbour.
+    for(let i=0;i<8;i++){
+      g.save();g.translate(158+i*33,247+11*i);
+      paint('M0 148 V0 L33 11 V148 H28 V47 Q28 31 16 21 Q5 27 5 43 V148Z',
+        enamel(30,'#32568e','#87d9d4','#5066ab'),gold,1.3);
+      paint('M0 6 L33 17 M0 0 V-12 Q14 8 33 -1 V11',null,gold,1.4);
+      paint('M0 -19 Q8 -13 0 -7 Q-8 -13 0 -19','#fffacc',gold,1);
+      g.restore();
+    }
+    tower(267,302,24,'#1eaeb7');
+    tower(420,343,19,'#4396c1');
+    g.restore();
+  }
+  // Fade the extremities into the ocean, keeping the central facade crisp.
+  g.globalCompositeOperation='destination-in';
+  g.fillStyle=enamel(480,'transparent','#ffffff85','white','white','white','#ffffff85','transparent');
+  g.fillRect(-480,0,960,420);
+  g.globalCompositeOperation='source-over';
   for(const s of [-1,1]){
     tower(s*202,280,18,'#2fbdbb');
     tower(s*62,166,23,'#8366db');
     tower(s*133,191,26,'#228eba');
   }
   tower(0,144,40,'#975acd');
+  // Gold ribs and a suspended jewel crown the tallest dome.
+  for(const side of [-1,1]){
+    g.save();g.scale(side,1);
+    paint('M0 14 Q9 40 49 67 Q23 58 0 34Z','#ffedaa63',gold,1.4);
+    paint('M0 30 Q31 88 77 91 M0 30 Q27 106 88 103',null,gold,1.2);
+    g.restore();
+  }
+  paint('M0 5 L8 21 L0 36 L-8 21Z','#fbfff0',gold,2);
+  paint('M0 11 L4 21 L0 30 L-4 21Z','#58e2ed');
   for(const s of [-1,1]){
     tower(s*89,239,30,'#52bfc3');
     tower(s*171,272,23,'#9b69db');
@@ -57,6 +95,8 @@ export function palace() {
     g.save();g.translate(i*28,296);
     paint('M-10 90 V31 Q-10 12 0 5 Q10 12 10 31 V90','#275698',gold);
     paint('M-14 0 H14',null,gold,5);
+    paint('M-7 83 V34 Q-7 19 0 13 Q7 19 7 34 V83Z',enamel(7,'#466cb5','#66e4e1','#43599c'));
+    paint('M0 16 V32 M-4 36 L0 29 L4 36 L0 44Z','#fff2ab',gold,1.2);
     g.restore();
   }
   tower(0,244,51,'#267ac4');
@@ -74,9 +114,9 @@ export function palace() {
   paint('M0 -9 L8 0 L0 9 L-8 0Z','#fff7cb',gold);
   g.restore();
   g.globalCompositeOperation='destination-in';
-  const fog=g.createLinearGradient(0,296,0,408);
+  const fog=g.createLinearGradient(0,328,0,418);
   fog.addColorStop(0,'white');fog.addColorStop(1,'transparent');
-  g.fillStyle=fog;g.fillRect(-270,0,540,420);
+  g.fillStyle=fog;g.fillRect(-480,0,960,420);
   return tile;
 }
 
