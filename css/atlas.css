@@ -21,12 +21,12 @@
 #screenAtlas header,#screenAtlas footer{width:min(100%,1300px);margin:auto}
 #atlasBack,#atlasHome{width:46px;height:46px;flex:none}
 #atlasTitle{font:600 clamp(21px,3vw,34px)/1 var(--display);margin:0;text-shadow:0 2px 3px #102033}
-#atlasCount{font-size:clamp(16px,2.4vw,25px);color:#ffe49e;font-weight:600}
+#atlasCount{white-space:nowrap;font-size:clamp(16px,2.4vw,25px);color:#ffe49e;font-weight:600}
 .atlas-stage>svg{display:block;width:100%;height:100%}
 .atlas-stage [role=button]{cursor:pointer;outline:none}
 .atlas-stage [role=button]:focus-visible{outline:4px solid #813cca;outline-offset:3px}
 .atlas-stage .beacon{transform-box:fill-box;transform-origin:center;animation:beacon 1.8s ease-in-out infinite}
-@keyframes beacon{50%{transform:translateY(-7px)}}
+@keyframes beacon{50%{transform:translateY(-3px)}}
 .atlas-key{gap:18px;font-size:16px}
 .atlas-key span{display:flex;align-items:center;gap:6px}
 .atlas-key span:before{content:"";width:15px;height:15px;background:#ffd344;border-radius:50%;border:2px solid ivory;box-shadow:inset 0 -3px #583a2738}

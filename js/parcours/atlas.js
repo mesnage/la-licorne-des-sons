@@ -38,7 +38,23 @@ export function atlasModel(chapters) {
 
 const lock = '<path d="M-8 0V-7a8 8 0 0 1 16 0V0" fill="none" stroke="#fff9e0" stroke-width="5"/><rect x="-13" y="-2" width="26" height="19" rx="4" fill="#fff9e0"/><circle cy="6" r="3" fill="#485065"/>';
 const star = '<path d="M0 -15L5 -5L16 -4L8 4L10 15L0 10L-10 15L-8 4L-16 -4L-5 -5Z" fill="#fff6ae" stroke="#a46222" stroke-width="2"/>';
+// Place Paillette on the free side of each bend, clear of the mission numbers.
+export function markerAngle([x,y]) {
+  const stones = trail.flat();
+  let best = -Infinity, angle = 0;
+  for (let a = 0; a < 360; a += 15) {
+    const u = x + 44*Math.sin(a*Math.PI/180), v = y - 44*Math.cos(a*Math.PI/180);
+    const space = Math.min(u,1200-u,v,800-v,
+      ...stones.map(([sx,sy]) => Math.hypot(u-sx,v-sy)-13),
+      ...pins.map(([px,py]) => Math.hypot(u-px,v-py)-28));
+    if (space > best) { best=space; angle=a; }
+    if (space >= 30) break;
+  }
+  return angle;
+}
+
 function painting(model) {
+  const angle = model.current ? markerAngle(model.current.point) : 0;
   const {stones,awake,won} = model;
   const colors = {green:'#40df84',gold:'#ffd12e',future:'#abb4c1',current:'#f778b3'};
   const route = arr => arr.map(s => s.point.join(',')).join(' ');
@@ -77,7 +93,7 @@ function painting(model) {
       <g transform="translate(1035 176) scale(1.65)"><circle r="22" fill="${won?'#df8a30':'#46536b'}" stroke="#ffe59e" stroke-width="3"/>${won?star:lock}</g>
     </g>
     ${model.current?`<g transform="translate(${model.current.point[0]},${model.current.point[1]})" data-here="" role="button" tabindex="0" aria-label="Rejoindre Paillette">
-      <g transform="rotate(${model.current.point[1]<98?180:0})"><g class="beacon"><path d="M-14 -30L0 -10 14 -30" fill="#ffec94"/><circle cy="-56" r="34" fill="#fff7eb" stroke="#ac5478" stroke-width="6"/><image transform="rotate(${model.current.point[1]<98?180:0} 0 -56)" href="assets/storybook/paillette-peinte.svg" x="-29" y="-85" width="58" height="58"/></g></g></g>`:''}
+      <g transform="rotate(${angle})"><g class="beacon"><path d="M-11 -28L0 -12 11 -28" fill="#ffec94"/><circle cy="-44" r="23" fill="#fff7eb" stroke="#ac5478" stroke-width="4"/><image transform="rotate(${-angle} 0 -44)" href="assets/storybook/paillette-peinte.svg" x="-20" y="-64" width="40" height="40"/></g></g></g>`:''}
   </svg>`;
 }
 
