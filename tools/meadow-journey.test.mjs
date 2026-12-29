@@ -58,3 +58,18 @@ test('crossings join the trail continuously in every world',()=>{
     assert.ok(route.hop(midair)>0);assert.equal(route.hop(midair,true),0);
   }
 });
+
+test('answer walks finish at the reward, comic or checkpoint time', async () => {
+  for (const [options, seconds] of [
+    [{reward:true}, 4.5], [{reward:true, comic:true}, 6], [{returning:true}, 2.2]
+  ]) {
+    const j = createJourney({step:640});
+    j.reset(20, options.returning ? 2 : 0);
+    const arrival = j.moveTo(1, options);
+    j.update(seconds - .01);
+    assert.equal(j.state().moving, true);
+    j.update(.011);
+    assert.equal(await arrival, true);
+    assert.equal(j.state().count, 1);
+  }
+});

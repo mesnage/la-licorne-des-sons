@@ -12,9 +12,12 @@ export function createJourney({start=320,end=4420,step=0,reduced=false}={}){
   function cancel(){if(move){const pending=move;move=null;pending.resolve(false);}}
   return {
     reset(length,at=0){cancel();total=Math.max(1,length);count=clamp(at);x=point(count);},
-    moveTo(at,{returning=false,gentle=false}={}){
+    moveTo(at,{returning=false,gentle=false,reward=false,comic=false}={}){
       cancel();at=clamp(at);
-      return new Promise(resolve=>{move={from:x,to:point(at),count:at,elapsed:0,duration:reduced?.01:returning?2.2:step?2.6:gentle?.65:1.8,returning,resolve};});
+      const duration = reduced ? .01 : returning ? 2.2
+        : reward ? (comic ? 6 : 4.5)
+        : step ? 2.6 : gentle ? .65 : 1.8;
+      return new Promise(resolve=>{move={from:x,to:point(at),count:at,elapsed:0,duration,returning,resolve};});
     },
     update(dt){
       if(paused||!move)return false;

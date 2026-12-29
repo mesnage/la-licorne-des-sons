@@ -2087,7 +2087,7 @@ async function trainingWalk(token, to, opts = {}) {
   const gag = opts.returning ? null : gagFor(to, sceneHabitat || wantHabitat);
   if (gag && !matchMedia('(prefers-reduced-motion: reduce)').matches) ambience.beat(gag);
   // a world still loading (just chosen) is waited for by world.js itself, so her place on the road stays right
-  const moving = worldReady && world ? world.moveTo(to, opts) : wait(FAST ? 20 : 900);
+  const moving = worldReady && world ? world.moveTo(to, { ...opts, reward: !opts.returning, comic: !!gag }) : wait(FAST ? 20 : 900);
   // never stuck on a walk (a scene that cannot load): at most nine seconds, a new world's loading included
   await Promise.race([moving, wait(FAST ? 60 : 9000)]);
   await whenRunning();
