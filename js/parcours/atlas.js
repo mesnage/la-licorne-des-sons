@@ -66,7 +66,10 @@ function painting(model) {
   return `<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" aria-label="Les dix fables et leurs cent missions">
     <defs>
       <clipPath id="revealed">${borders.map((d,i)=>awake[i]?`<path d="${d}"/>`:'').join('')}${won?`<path d="${castle}"/>`:''}</clipPath>
-      <image id="kingdom" width="1200" height="800" href="assets/parcours/royaume-mini.jpg"/>
+      <filter id="atlasInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 12 -1 0 -1 0" divisor="8" preserveAlpha="true"/>
+      </filter>
+      <image filter="url(#atlasInk)" id="kingdom" width="1200" height="800" href="assets/parcours/royaume.jpg"/>
       <radialGradient id="shine"><stop stop-color="#fffab4"/><stop offset="1" stop-color="#ffdc49" stop-opacity="0"/></radialGradient>
     </defs>
     <use href="#kingdom" style="filter:grayscale(1)"/>
@@ -97,15 +100,18 @@ function painting(model) {
   </svg>`;
 }
 
-// The viewport covers one eighth of the painting, regardless of orientation.
-export function atlasSize(width, height) {
+// Close-up covers an eighth. The wider view limits enlargement on large screens.
+export function atlasSize(width, height, close = true) {
   const scale = Math.max(width/1200, height/800, Math.sqrt(8*width*height/(1200*800)));
-  return [1200*scale, 800*scale];
+  const wide = Math.max(width/1200, height/800, Math.min(1.28, scale));
+  const size = close ? scale : wide;
+  return [1200*size, 800*size];
 }
 
 let activeView;
-function panAtlas(view, stage, start) {
+function panAtlas(view, stage, start, zoom) {
   activeView?.disconnect();
+  let close = false;
   let width = 0, height = 0, drag = null, moved = false;
   function centre([x,y]) {
     view.scrollLeft = stage.offsetWidth*x/1200 - width/2;
@@ -117,11 +123,22 @@ function panAtlas(view, stage, start) {
       (view.scrollTop+height/2)*800/stage.offsetHeight] : start;
     width=view.clientWidth;
     height=view.clientHeight;
-    const [w,h]=atlasSize(width,height);
+    const [w,h]=atlasSize(width,height,close);
+    zoom.hidden = atlasSize(width,height,false)[0] === atlasSize(width,height,true)[0];
+    zoom.textContent = close ? '−' : '+';
+    zoom.setAttribute('aria-label',close ? 'Voir plus de la carte' : 'Agrandir la carte');
     stage.style.width=w+'px';
     stage.style.height=h+'px';
     centre(point);
   }
+  zoom.onclick = () => {
+    // When zooming in near the edge, keep the current mission in reach.
+    const x = start[0]*stage.offsetWidth/1200 - view.scrollLeft;
+    const y = start[1]*stage.offsetHeight/800 - view.scrollTop;
+    close = !close;
+    fit();
+    if (close && x>=0 && x<=width && y>=0 && y<=height) centre(start);
+  };
   fit();
   activeView = new ResizeObserver(fit);
   activeView.observe(view);
@@ -157,12 +174,10 @@ export function drawAtlas(root, chapters, visit, celebrate) {
   get('#atlasCount').textContent = count + ' / 100';
   stage.innerHTML = painting(model);
   const image = get('#kingdom');
-  // The small painting ships with the game. The worker keeps the detailed one after a visit.
-  const full = new window.Image();
-  full.onload = () => image.setAttribute('href', full.src);
-  full.src = 'assets/parcours/royaume.jpg';
+  // Request the detailed painting immediately. A fresh offline install has only the miniature.
+  image.addEventListener('error', () => image.setAttribute('href','assets/parcours/royaume-mini.jpg'), {once:true});
   const start = current?.point || [1035,176];
-  const pan = panAtlas(view,stage,start);
+  const pan = panAtlas(view,stage,start,get('#atlasZoom'));
   home.setAttribute('aria-label',won?'Retrouver le château':'Retrouver Paillette');
   function action(label,fn) {
     go.querySelector('span').textContent = label;

@@ -9982,5 +9982,404 @@
   },
   "review": "pending listening",
   "duration_seconds": 3.12
+ },
+ "RX:limu": {
+  "file": "parcours/guillaume-19db78cac3e87bf9b877b851.mp3",
+  "sha256": "19db78cac3e87bf9b877b851bc8094d3db5d60585ca898b1bc4ea05a0a657553",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "limu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Lie-mu."
+  },
+  "replaces": "parcours/89bf5fbdcc2dd05f8f7c.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:lifu": {
+  "file": "parcours/guillaume-8bf9ab43ad5e5242dcc0255a.mp3",
+  "sha256": "8bf9ab43ad5e5242dcc0255aa5355b3001802a64c7733bfb384d32fea3da6a72",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "lifu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Lifû."
+  },
+  "replaces": "parcours/0d980c093c97fdb772e4.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:milu": {
+  "file": "parcours/guillaume-6216c41e69eaa0e8ffba091c.mp3",
+  "sha256": "6216c41e69eaa0e8ffba091c4cf35b15dac6955283e5e30498ddf6b9d2a9eebd",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "milu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Mi-lu."
+  },
+  "replaces": "parcours/fb85cdcfe47d37c025e3.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:momu": {
+  "file": "parcours/guillaume-56ca02c52debb93dc6fdda12.mp3",
+  "sha256": "56ca02c52debb93dc6fdda12fb351baf82bca6ad440ff5c38e3082db1f2b4fb2",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "momu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Mot-mu."
+  },
+  "replaces": "parcours/2b6fb52a2c31540aadc4.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:toutu": {
+  "file": "parcours/guillaume-ad0a082f4c22f50251dc4440.mp3",
+  "sha256": "ad0a082f4c22f50251dc4440f8b1a31763806737b812ab0d2bd968e706fc900f",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "toutu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Toutû."
+  },
+  "replaces": "parcours/1ee520fb1b0b8b62b66d.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:mufi": {
+  "file": "parcours/guillaume-ec0bc907fe3726d8d32602dd.mp3",
+  "sha256": "ec0bc907fe3726d8d32602dd7c407ddf3553ee8f4001d7fc56f436cdd6ee62fe",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "mufi",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Mue-fi."
+  },
+  "replaces": "parcours/168f2823d496a865fab1.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:chupa": {
+  "file": "parcours/guillaume-5045b4ea0057bdef5a313201.mp3",
+  "sha256": "5045b4ea0057bdef5a31320141d3a04cb99e87ce572909bb2a7f0e829e8a4df4",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "chupa",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Chue-pas."
+  },
+  "replaces": "parcours/6b745a2e99cc28be0d72.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:chupon": {
+  "file": "parcours/guillaume-97444bd1ac20f17ad0445574.mp3",
+  "sha256": "97444bd1ac20f17ad04455745c486475ebd0d37b413d6e87ecee0d0ef17bae37",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "chupon",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Chue-pon."
+  },
+  "replaces": "parcours/ee186de239e07a0a614a.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:jidu": {
+  "file": "parcours/guillaume-b6518b09810b2c85c37ac8ad.mp3",
+  "sha256": "b6518b09810b2c85c37ac8adca3e27374f6db1ea7d0009bf1632f3099172bc3b",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "jidu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "J’y-du."
+  },
+  "replaces": "parcours/3974115413803fe5efd6.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:difru": {
+  "file": "parcours/guillaume-e69edbfb6f912448c38e1eaa.mp3",
+  "sha256": "e69edbfb6f912448c38e1eaa4ad8ffd20a5ebdc1948aa2621fa174b960899704",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "difru",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Di-fru."
+  },
+  "replaces": "parcours/34e63537bd93f7038f0f.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:lamu": {
+  "file": "parcours/guillaume-33ba80ce011f812d4af7b562.mp3",
+  "sha256": "33ba80ce011f812d4af7b562223f97a99afa28f2c1a9edaef3af01215fd5a84d",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "lamu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "La-mu."
+  },
+  "replaces": "parcours/d3e9eb38dac390d35a94.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:sumi": {
+  "file": "parcours/guillaume-6c65d4f67e06e0a3354ead39.mp3",
+  "sha256": "6c65d4f67e06e0a3354ead3926d1f12fb6157c67d80e4e36c5fefc7cf7db42b1",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "sumi",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Su-mie."
+  },
+  "replaces": "parcours/eca3a22f30381381dd98.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:sifu": {
+  "file": "parcours/guillaume-5f7570b544da47b05af537d9.mp3",
+  "sha256": "5f7570b544da47b05af537d9e29652bf131f1753d2556f46a9ad6f4d1ac67361",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "sifu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Scie-fût."
+  },
+  "replaces": "parcours/03448c2486b330db1809.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:nuna": {
+  "file": "parcours/guillaume-1e14fec99a3639bdf51f4c16.mp3",
+  "sha256": "1e14fec99a3639bdf51f4c16e89700626bc23258f472c97cd66d39f23ceb8601",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "nuna",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Nue-na."
+  },
+  "replaces": "parcours/2eac16ceeb478f939e95.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:sulo": {
+  "file": "parcours/guillaume-4188228a5b898ad77dc06672.mp3",
+  "sha256": "4188228a5b898ad77dc06672fedf5fed3c47dad7bb4639e2c5164effb01dba03",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "sulo",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Su-l’eau."
+  },
+  "replaces": "parcours/7589f0fafe97528cccb9.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:chufi": {
+  "file": "parcours/guillaume-cd34ab144e18bb3b774a2355.mp3",
+  "sha256": "cd34ab144e18bb3b774a2355305c4aa86ebc60c4b3b54fd8618ce5c3594cfc96",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "chufi",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Chue-fi."
+  },
+  "replaces": "parcours/18d71ffdc960492ff9ee.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:lufi": {
+  "file": "parcours/guillaume-e160ac6447f92a45f4320e1f.mp3",
+  "sha256": "e160ac6447f92a45f4320e1f62b1f6f9357b053caf6db9a347259d005b5765c5",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "lufi",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Lue-fi."
+  },
+  "replaces": "parcours/e9a2a72ced7d5a452e4c.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:jitu": {
+  "file": "parcours/guillaume-3c234a9f29f9c8b2727e23fe.mp3",
+  "sha256": "3c234a9f29f9c8b2727e23fe5c969ef650aca1ac8bee025936a31209ceee6426",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "jitu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "J’y-tu."
+  },
+  "replaces": "parcours/655ed14911199a5b0ade.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:jindu": {
+  "file": "parcours/guillaume-07d24d74a824eda5d22153f7.mp3",
+  "sha256": "07d24d74a824eda5d22153f70b27e4e0743158057c525c200e2d262ffe33a56b",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "jindu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "J’indu."
+  },
+  "replaces": "parcours/ef5f679fe7359381a741.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:ponchu": {
+  "file": "parcours/guillaume-5bc1a358f7149aa50ecb615c.mp3",
+  "sha256": "5bc1a358f7149aa50ecb615cca530fe51cd0f47e9d2588d782070c1e4edcb13f",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "ponchu",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Pont-chu."
+  },
+  "replaces": "parcours/cf7bd26c7eb7cd7310d8.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
+ },
+ "RX:candul": {
+  "file": "parcours/guillaume-5993086a3835d22831f3f64c.mp3",
+  "sha256": "5993086a3835d22831f3f64ce41bf9ccde09828fa5f652b48359d02339230eb3",
+  "voice": "Guillaume - Narrator",
+  "voice_id": "ohItIVrXTBI80RrUECOD",
+  "text": "candul",
+  "request": {
+   "model_id": "eleven_v4",
+   "language_code": "fr",
+   "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "seed": 57,
+   "text": "Candule."
+  },
+  "replaces": "parcours/7453926a12acd62b619c.mp3",
+  "review": "AI listening check for French /y/, 2026-12-31"
  }
 }

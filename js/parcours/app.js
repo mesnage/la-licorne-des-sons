@@ -39,7 +39,7 @@ const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const HABITAT_ID = { meadow: 0, forest: 1, jungle: 2, beach: 3, ice: 4, clouds: 5, moon: 6, prehistoric: 7, desert: 8, fairy: 9, peluches: 10, candy: 11, reef: 12 };
+const HABITAT_ID = Object.fromEntries(PAINTED_WORLDS.map(t => [t.habitat, t.id]));
 export const PLUSH = ['🧸 Ourson Caramel', '🐰 Lapin Câlin', '🦊 Renard Roux', '🐼 Panda Doux', '🐨 Koala Kiwi', '🦁 Lion Léon', '🐷 Cochon Rose', '🐸 Grenouille Gigi',
   '🐧 Pingouin Pom', '🦉 Hibou Hugo', '🐶 Chien Chouquette', '🐱 Chat Moustache', '🦄 Licorne Étoile', '🐢 Tortue Tilda', '🐘 Éléphant Elio', '🦒 Girafe Gaïa',
   '🐳 Baleine Bulle', '🐵 Singe Sacha', '🦔 Hérisson Hop', '🐭 Souris Mimi'];
@@ -1137,7 +1137,7 @@ function poster(on) {
   box.classList.add('gone'); poster.t = setTimeout(() => { box.hidden = true; box.classList.remove('gone'); }, FAST ? 320 : 780);
 }
 function mountWorld(habitat) {
-  const painting = `url("${new URL(`assets/storybook/${habitat === 'reef' ? 'beach.webp' : habitat === 'candy' ? habitat + '.webp' : STORYBOOK[habitat] || 'meadow.webp'}`, location.href).href}")`;
+  const painting = `url("${new URL(`assets/storybook/${habitat === 'noel' ? 'noel.jpg' : habitat === 'reef' ? 'beach.webp' : habitat === 'candy' ? habitat + '.webp' : STORYBOOK[habitat] || 'meadow.webp'}`, location.href).href}")`;
   // the world's painting shows at once and stays if the live scene cannot load; the scene covers it when painted
   $('#pWorld').style.background = `#cfe3d6 ${painting} center/cover no-repeat`;
   $('#pPoster').style.setProperty('--poster', painting);
@@ -2095,7 +2095,7 @@ async function trainingWalk(token, to, opts = {}) {
   run.walking = false;
   return true;
 }
-/* The world picker (online: the world's name → « Choisis ton monde », js/prototype/app.js openWorldPicker): the eleven
+/* The world picker (online: the world's name → « Choisis ton monde », js/prototype/app.js openWorldPicker): the
  * painted worlds, the current one ticked. Changing world keeps the question, the crystals and the round; never during
  * a walk or an answer's feedback. Her choice is kept (licorne.world-choice.v1) for the next rounds. */
 let pickerFromPause = false;

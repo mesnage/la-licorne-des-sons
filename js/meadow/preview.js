@@ -28,15 +28,17 @@ const readingLayout=new URLSearchParams(location.search).has('reading');
 const theme=PAINTED_WORLDS.find(t=>t.habitat===new URLSearchParams(location.search).get('habitat'))??PAINTED_WORLDS[0];
 const metrics={frames:0,slowFrames:0,workMs:0,maxWorkMs:0,paintMs:0,tiles:0,travelTiles:0};
 const perf=new URLSearchParams(location.search).has('perf');
-const habitat=theme.habitat,forest=habitat==='forest',jungle=habitat==='jungle',beach=habitat==='beach',custom=HABITATS[habitat],indoor=habitat==='peluches';
+const terrain=theme.habitat==='noel'?'ice':theme.habitat;
+const habitat=theme.habitat,forest=habitat==='forest',jungle=habitat==='jungle',beach=habitat==='beach',custom=HABITATS[terrain],indoor=habitat==='peluches';
 const candy=habitat==='candy';
 const promenade=jungle && new URLSearchParams(location.search).has('promenade');
 document.body.dataset.habitat=habitat;
 let landscape=null;
-if(habitat==='reef'||new URLSearchParams(location.search).has('pixi')){
+if(habitat==='noel'||habitat==='reef'||new URLSearchParams(location.search).has('pixi')){
   try {
     const view=document.getElementById('view');
-    if(habitat==='reef')landscape=(await import('./reef.js?v=reef-2')).createReef(view,reduced);
+    if(habitat==='noel')landscape=await (await import('./noel.js')).createNoel(view,reduced);
+    else if(habitat==='reef')landscape=(await import('./reef.js?v=reef-2')).createReef(view,reduced);
     else if(candy)landscape=await (await import('../pixi-candy/candy.js')).createCandy(view,reduced,!embedded);
     else if(jungle)landscape=await (await import('../pixi-jungle/jungle.js')).createJungle(view,reduced);
     else if(beach)landscape=await (await import('../pixi-beach/beach.js')).createBeach(view,reduced);
@@ -483,7 +485,7 @@ if(paintedPanorama){
   pal.g.dataset.roadTraveller='momo';
   pal.facing=1;
 }
-landscape?.lightCast(el,svg,uni,pal);
+landscape?.lightCast?.(el,svg,uni,pal);
 const sparks=el('g',{},Llive);
 /* Comic beats, tap reactions and the stop's lantern posts: a handful of flat nodes, all on the scene clock. */
 const MOUTH={smile:'M66-97Q72-92 78-97',open:'M64-98Q72-86 80-98Z',flat:'M67-95Q72-96 77-95',grin:'M64-98Q72-88 80-98',o:'M68.5-96a3.5 4 0 1 0 7 0a3.5 4 0 1 0-7 0Z',yawn:'M66-98a6 8 0 1 0 12 0a6 8 0 1 0-12 0Z'};
@@ -514,7 +516,7 @@ for(let x=120;x<TWD;x+=R(620,1050)){const sc=R(1,1.5),dir=rnd()<.5?1:-1,h=el('g'
   for(let i=0;i<7;i++)el('circle',{cx:f1(R(-150,130)*dir),cy:f1(R(20,130)),r:f1(R(3,5)),fill:pick(['#e59aa4','#f2c4bd']),opacity:.9},c);}
 if(forest)paintForest({S:scenery,el,wa,W,blob,R,tree,mushroom,sprig,groundY,pathWidth,midY,nearY,layers:{valley:Lsea,mid:Lmid,near:Lnear,grove:Lgrove,ground:Lground},widths:{mid:MIDW,near:NEARW,ground:GW}});
 if(jungle)paintJungle({S:scenery,el,wa,W,blob,R,ridge,groundY,pathWidth,midY,nearY,layers:{valley:Lsea,mid:Lmid,near:Lnear,grove:Lgrove,ground:Lground},widths:{mid:MIDW,near:NEARW,ground:GW}});
-const customScatter=custom&&paintHabitat(habitat,{el,wa,W,blob,R,pick,ridge,smooth,tree,mushroom,patch,flower,thrift,fringe,sway,f1,groundY,pathWidth,meadowEdge,midY,nearY,S:scenery,layers:{sky:Lsky,mountains:Lmount,valley:Lsea,mid:Lmid,near:Lnear,grove:Lgrove,ground:Lground,foreground:Lfg,top:Ltop},widths:{mid:MIDW,near:NEARW,ground:GW,foreground:FW,top:TWD}});
+const customScatter=custom&&paintHabitat(terrain,{el,wa,W,blob,R,pick,ridge,smooth,tree,mushroom,patch,flower,thrift,fringe,sway,f1,groundY,pathWidth,meadowEdge,midY,nearY,S:scenery,layers:{sky:Lsky,mountains:Lmount,valley:Lsea,mid:Lmid,near:Lnear,grove:Lgrove,ground:Lground,foreground:Lfg,top:Ltop},widths:{mid:MIDW,near:NEARW,ground:GW,foreground:FW,top:TWD}});
 // The same brush adds tufts, flower drifts, pebbles and depth haze to every world's clearing.
 const woodScatter=(x,y,k,i)=>[()=>scenery.log(Lground,x,y,k),()=>scenery.boulder(Lground,x,y,k,W.stone,'#7fa35c'),()=>scenery.grassClump(Lground,x,y,k*1.1,[W.leafA.hex,W.meadowD.hex,W.leafC.hex],pick(['#e59aa4','#fbf3e4','#e0ad4c'])),()=>mushroom(Lground,x,y,k*1.3),()=>{for(const dx of [-18,0,17])flower(Lground,x+dx,y+R(-5,5),k*R(1,1.4),pick(['#fbf3e4','#f2c4bd','#e0ad4c']));},()=>thrift(Lground,x,y,k*1.2)][i%6]();
 scenery.ground(Lground,habitat,{width:GW,edge:meadowEdge,groundY,pathWidth,scatter:customScatter||woodScatter});
@@ -706,7 +708,7 @@ scratch.remove();fit();
 
 // A few far-off birds cross the sky; each is one tiny bitmap moved and flapped with transforms.
 const flock=[];
-if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches','fairy','candy','reef','forest'].includes(habitat))for(let i=0;i<5;i++){
+if(!reduced&&!(landscape&&beach)&&!['moon','clouds','desert','peluches','fairy','candy','reef','noel','forest'].includes(habitat))for(let i=0;i<5;i++){
   const n=sprite(g=>el('path',{d:'M-11 1Q-6-7 0 0Q6-7 11 1Q6-3 0 3Q-6-3-11 1Z',fill:habitat==='ice'?'#6f8fa4':'#5f6f6a',opacity:.75},g),0,0);
   n.style.left=n.style.top='0';birdS.div.append(n);flock.push({n,x:R(0,1700),y:R(40,170)+(i%2?-R(120,420):0),v:R(14,26),p:R(0,6),s:R(.7,1.25)});}
 

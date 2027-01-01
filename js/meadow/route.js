@@ -37,7 +37,8 @@ const STONE={
  * stone and ice arches with parapets, chunky stepping stones with ripples, and rainbow cloud bridges.
  * Only path/ellipse/circle with flat fills, so the tile baker can draw them. */
 export function paintCrossings(route,{el,ground,front,groundY,habitat}){
-  const T=TONE[habitat]??TONE.meadow,ST=STONE[habitat]??STONE.prehistoric,icy=habitat==='ice';
+  const surface=habitat==='noel'?'ice':habitat;
+  const T=TONE[surface]??TONE.meadow,ST=STONE[surface]??STONE.prehistoric,icy=surface==='ice';
   const r=n=>Math.round(n*10)/10;
   const fill=(g,d,color,o={})=>el('path',{d,fill:color,...o},g);
   const line=(g,d,color,width=2,o={})=>el('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',...o},g);

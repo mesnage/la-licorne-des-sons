@@ -8,6 +8,7 @@ export const GROUND_DETAIL={
   forest:{shade:'#2f4a38',tufts:['#39593c','#7f9a5a','#2f4a38'],blooms:[['#9fb0de','#e4e8f8'],['#f1e6c4','#d9a441']],litter:['#c9a35a','#b77862','#d8bd7a'],haze:'#cfdcb0',density:.9},
   jungle:{shade:'#255a44',tufts:['#2f6a48','#8fc06a','#255a44'],blooms:[['#e88b6a','#f6d08a'],['#f2c35e','#fff0c0'],['#e0708a','#f9d4dc']],haze:'#d2e8b4',density:1},
   beach:{shade:'#c2a56c',tufts:['#a99d62','#8f9a62'],pebbles:['#f0b9a8','#fff3dc','#d9b98f','#c5d5d0'],ripples:'#fff4d6',haze:'#fff3d2',density:.3},
+  noel:{shade:'#9fc3d6',pebbles:['#ffffff','#cfe6ee','#b3d5e2'],ripples:'#b7d6e2',sparkle:'#ffffff',haze:'#ffffff',density:.5},
   ice:{shade:'#9fc3d6',pebbles:['#ffffff','#cfe6ee','#b3d5e2'],ripples:'#b7d6e2',sparkle:'#ffffff',haze:'#ffffff',density:.5},
   clouds:{shade:'#9fb6ee',puffs:['#ffffff','#fff6ea','#fde6ee'],sparkle:'#f6c66a',haze:'#ffffff',density:.6},
   moon:{shade:'#5a54a8',pebbles:['#e6e0fb','#6a63bc','#c6c0f0'],ripples:'#c6c0f0',sparkle:'#8fe0d2',haze:'#c6c0f0',density:.5},

@@ -34,3 +34,11 @@ test('atlas shows an eighth of the painting in portrait and landscape',()=>{
     assert.ok(x>w && y>h);
   }
 });
+test('wide atlas keeps the painting at native width where the viewport allows',()=>{
+  for (const [w,h] of [[390,680],[1024,710],[1920,970]]) {
+    const [x,y]=atlasSize(w,h,false);
+    assert.ok(x>=w && y>=h && x<=atlasSize(w,h)[0]);
+    assert.ok(x<=Math.max(1536,w,h*1.5));
+    assert.equal(x/y,1.5);
+  }
+});

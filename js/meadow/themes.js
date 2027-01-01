@@ -12,6 +12,7 @@ export const PAINTED_WORLDS = [
   {id:9,habitat:'fairy',name:'Le royaume des licornes',icon:'rainbow',sky:'#ced8f3'},
   {id:10,habitat:'peluches',name:'Le monde des peluches',icon:'teddy',sky:'#f6dccf'},
   {id:11,habitat:'candy',name:'Le pays des sucettes',icon:'candy',sky:'#ffe0dc'},
-  {id:12,habitat:'reef',name:'Le récif des baleines',icon:'whale',sky:'#77e1ed'}
+  {id:12,habitat:'reef',name:'Le récif des baleines',icon:'whale',sky:'#77e1ed'},
+  {id:13,habitat:'noel',name:'Le monde du Père Noël',icon:'gift',sky:'#a7c7ff'}
 ];
 export const paintedWorld = id => PAINTED_WORLDS.find(world=>world.id===id) ?? PAINTED_WORLDS[0];
